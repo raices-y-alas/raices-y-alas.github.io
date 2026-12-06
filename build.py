@@ -239,24 +239,36 @@ def destacados_html(trabajos, base):
 </section>"""
 
 
+ICONOS_RECOMENDADO = {"lectura": "📖", "video": "▶", "imagen": "🔭", "sitio": "🌎"}
+
+
 def recomendados_html():
     ruta = CONTENIDO / "recomendados.yaml"
     if not ruta.exists():
         return ""
     items = yaml.safe_load(ruta.read_text(encoding="utf-8")) or []
-    lis = "".join(
-        f"""<li class="reco">
-  <span class="reco-tipo reco-{esc(r.get('tipo', 'sitio'))}">{TIPOS_RECOMENDADO.get(r.get('tipo'), 'Sitio')}</span>
-  <a href="{esc(r['enlace'])}" target="_blank" rel="noopener">{esc(r['titulo'])}</a>
-  <span class="reco-fuente">{esc(r.get('fuente', ''))}</span>
-  <p>{esc(r.get('descripcion', ''))}</p>
-</li>"""
-        for r in items
-    )
+    tarjetas = []
+    for r in items:
+        tipo = r.get("tipo", "sitio")
+        if r.get("imagen"):
+            # Imagen propia en contenido/recomendados/ (opcional)
+            portada = f'<img src="recomendados/{esc(r["imagen"])}" alt="" loading="lazy">'
+        else:
+            portada = (
+                f'<span class="reco-icono">{ICONOS_RECOMENDADO.get(tipo, "🌎")}</span>'
+                f'<span class="reco-marca">{esc(r.get("fuente", ""))}</span>'
+            )
+        tarjetas.append(f"""<a class="reco" href="{esc(r['enlace'])}" target="_blank" rel="noopener">
+  <span class="reco-portada reco-fondo-{esc(tipo)}">{portada}<span class="reco-chip">{TIPOS_RECOMENDADO.get(tipo, 'Sitio')}</span></span>
+  <span class="reco-cuerpo">
+    <span class="reco-titulo">{esc(r['titulo'])}</span>
+    <span class="reco-texto">{esc(r.get('descripcion', ''))}</span>
+  </span>
+</a>""")
     return f"""<aside class="recomendados" aria-label="Contenido recomendado">
   <h2>Recomendado para ti</h2>
   <p class="nota-reco">Lecturas, videos e imágenes elegidos por el docente.</p>
-  <ul>{lis}</ul>
+  <div class="reco-lista">{''.join(tarjetas)}</div>
 </aside>"""
 
 
@@ -375,6 +387,9 @@ def main():
     medios = CONTENIDO / "trabajos" / "medios"
     if medios.exists():
         shutil.copytree(medios, SALIDA / "trabajos" / "medios")
+    reco_img = CONTENIDO / "recomendados"
+    if reco_img.exists():
+        shutil.copytree(reco_img, SALIDA / "recomendados")
     pdfs = CONTENIDO / "trabajos" / "pdf"
     if pdfs.exists():
         shutil.copytree(pdfs, SALIDA / "trabajos" / "pdf")
