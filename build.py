@@ -620,6 +620,7 @@ def construir_juegos(datos):
         memo.append(m)
     datos["memorama"] = memo
     datos["escribe"] = [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in datos.get("escribe", [])]
+    datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
     tiles = [
         ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
@@ -629,6 +630,7 @@ def construir_juegos(datos):
         ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
         ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
         ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
+        ("papa", "💣", "Papa caliente", "Escribe una palabra con la letra antes de que explote la bomba. Solo o pasando el celular."),
     ]
     menu = "".join(f"""<a class="juego-tile juego-{k}" href="#{k}"><span class="juego-ico">{i}</span><span><strong>{t}</strong><span>{d}</span></span>{'<span id="reto-estado" class="reto-estado"></span>' if k == 'reto' else ''}</a>""" for k, i, t, d in tiles)
     contenido = f"""<section id="menu-juegos">

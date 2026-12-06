@@ -502,7 +502,215 @@
     ronda();
   }
 
-  var juegos = { reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia };
+  // ---------- Papa caliente ----------
+  var papaEstado = { materia: MATERIAS[0].n, modo: "grupo", jugadores: ["", "", ""], segundos: 10 };
+  function bancoPapa(nombre) {
+    var b = [].concat((D.papa || {})[nombre] || [], (D.sopa || {})[nombre] || [], ((D.palabra || {})[nombre] || []).map(function (x) { return x[0]; }));
+    var vistos = {}, out = [];
+    b.forEach(function (w) { var k = norm(String(w)); if (k && !vistos[k]) { vistos[k] = 1; out.push(k); } });
+    return out;
+  }
+  var audio = null;
+  function sonido(f, dur, tipo, vol) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.type = tipo || "square"; o.frequency.value = f; g.gain.value = vol || 0.05;
+      o.connect(g); g.connect(audio.destination); o.start();
+      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur);
+      o.stop(audio.currentTime + dur);
+    } catch (e) {}
+  }
+  function explosion() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var n = audio.sampleRate * 0.8, buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+      var s = audio.createBufferSource(), g = audio.createGain(); g.gain.value = 0.5;
+      s.buffer = buf; s.connect(g); g.connect(audio.destination); s.start();
+    } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate([300, 80, 300]);
+  }
+
+  function papa() {
+    var st = papaEstado, m = materia(st.materia);
+    cabecera("Papa caliente", "Te toca la bomba: escribe una palabra que empiece con la letra antes de que explote.");
+    tema(panel, m);
+    panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; papa(); }));
+    var caja = el("div", "papa-config"); panel.appendChild(caja);
+
+    caja.appendChild(el("p", "papa-etiqueta", "¿Cómo juegan?"));
+    var modos = el("div", "chips");
+    [["grupo", "👥 En grupo (pasan el celular)"], ["solo", "🙋 Yo solo"]].forEach(function (x) {
+      var b = el("button", "chip" + (st.modo === x[0] ? " activo" : ""), x[1]);
+      b.onclick = function () { st.modo = x[0]; papa(); };
+      modos.appendChild(b);
+    });
+    caja.appendChild(modos);
+
+    if (st.modo === "grupo") {
+      caja.appendChild(el("p", "papa-etiqueta", "Jugadores (de 2 a 8). Escriban sus nombres si quieren."));
+      var lista = el("div", "papa-jugadores"); caja.appendChild(lista);
+      st.jugadores.forEach(function (j, i) {
+        var inp = el("input"); inp.type = "text"; inp.maxLength = 14; inp.value = j; inp.placeholder = "Jugador " + (i + 1);
+        inp.oninput = function () { st.jugadores[i] = inp.value; };
+        lista.appendChild(inp);
+      });
+      var fila = el("div", "fila-botones");
+      var menos = el("button", "boton-claro", "− Quitar"); menos.disabled = st.jugadores.length <= 2;
+      menos.onclick = function () { st.jugadores.pop(); papa(); };
+      var mas = el("button", "boton-claro", "+ Agregar"); mas.disabled = st.jugadores.length >= 8;
+      mas.onclick = function () { st.jugadores.push(""); papa(); };
+      fila.appendChild(menos); fila.appendChild(mas); caja.appendChild(fila);
+    }
+
+    caja.appendChild(el("p", "papa-etiqueta", "Segundos por turno"));
+    var segs = el("div", "chips");
+    [5, 8, 10, 15, 20].forEach(function (s) {
+      var b = el("button", "chip" + (st.segundos === s ? " activo" : ""), s + " s");
+      b.onclick = function () { st.segundos = s; papa(); };
+      segs.appendChild(b);
+    });
+    caja.appendChild(segs);
+
+    if (st.modo === "solo") {
+      var rec = lee("papa-record", {})[st.materia + "|" + st.segundos];
+      if (rec) caja.appendChild(el("p", "racha", "🏆 Tu récord en " + m.corto + " con " + st.segundos + " s: " + rec + " palabras"));
+    }
+    var reglas = el("ul", "papa-reglas");
+    ["La palabra debe empezar con la letra que sale y tener al menos 3 letras.",
+     "No se vale repetir palabras.",
+     "Las palabras de " + m.corto + " valen doble ⭐.",
+     st.modo === "grupo" ? "Cada quien tiene 2 vidas. Si alguien escribe algo que no existe, toquen «✋ No vale» y pierde una vida." : "Si la bomba explota, se acaba el juego."
+    ].forEach(function (t) { reglas.appendChild(el("li", null, t)); });
+    caja.appendChild(reglas);
+    var go = el("button", "boton papa-empezar", "💣 Empezar");
+    go.onclick = function () { sonido(440, 0.1); jugarPapa(); };
+    caja.appendChild(go);
+  }
+
+  function jugarPapa() {
+    var st = papaEstado, m = materia(st.materia), solo = st.modo === "solo";
+    var banco = bancoPapa(st.materia);
+    var letras = {}; banco.forEach(function (w) { if (/[a-zñ]/.test(w[0])) letras[w[0]] = (letras[w[0]] || 0) + 1; });
+    var opciones = Object.keys(letras).filter(function (l) { return letras[l] >= 2; });
+    if (opciones.length < 5) opciones = "abcdefgilmnoprst".split("");
+    var jug = solo ? [{ n: "Tú", vidas: 1, pts: 0 }] : st.jugadores.map(function (j, i) { return { n: j.trim() || "Jugador " + (i + 1), vidas: 2, pts: 0 }; });
+    var usadas = {}, turno = 0, letra = "", fin = 0, id = null, ultimo = null, palabrasSolo = 0;
+
+    cabecera("Papa caliente", m.n + " · " + st.segundos + " s por turno");
+    tema(panel, m);
+    var marcador = el("div", "papa-marcador"); panel.appendChild(marcador);
+    var zona = el("div", "papa-zona"); panel.appendChild(zona);
+
+    function pinta() {
+      marcador.innerHTML = "";
+      jug.forEach(function (j, i) {
+        var c = el("span", "papa-jug" + (i === turno ? " turno" : "") + (j.vidas <= 0 ? " fuera" : ""));
+        c.appendChild(el("strong", null, j.n));
+        c.appendChild(el("span", null, (j.vidas > 0 ? "❤️".repeat(j.vidas) : "💀") + " " + j.pts + " pts"));
+        marcador.appendChild(c);
+      });
+    }
+    function vivos() { return jug.filter(function (j) { return j.vidas > 0; }); }
+    function siguiente() { if (solo) return; do { turno = (turno + 1) % jug.length; } while (jug[turno].vidas <= 0); }
+    function nuevaLetra() { var l; do { l = opciones[Math.floor(Math.random() * opciones.length)]; } while (l === letra && opciones.length > 1); letra = l; }
+
+    function turnoNuevo() {
+      if (!panel.isConnected || panel.hidden) return;
+      nuevaLetra(); pinta();
+      zona.innerHTML = "";
+      zona.appendChild(el("p", "papa-quien", solo ? "¡Rápido!" : "💣 La tiene: " + jug[turno].n));
+      var bomba = el("div", "papa-bomba");
+      bomba.appendChild(imagen(D.bomba && D.bomba.bomba ? { img: D.bomba.bomba } : "💣", "papa-bomba-img"));
+      var num = el("span", "papa-cuenta", String(st.segundos)); bomba.appendChild(num);
+      zona.appendChild(bomba);
+      var reto = el("p", "papa-reto"); reto.appendChild(document.createTextNode("Palabra que empiece con"));
+      reto.appendChild(el("span", "papa-letra", letra.toUpperCase())); zona.appendChild(reto);
+      var f = el("form", "escribe");
+      var inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "none"); inp.setAttribute("autocorrect", "off"); inp.spellcheck = false; inp.placeholder = letra.toUpperCase() + "…";
+      var b = el("button", "boton", "Pasar 💣"); b.type = "submit";
+      f.appendChild(inp); f.appendChild(b); zona.appendChild(f);
+      var fb = el("p", "quiz-explica"); zona.appendChild(fb);
+      if (ultimo && !solo) {
+        var nv = el("button", "boton-claro papa-novale", "✋ No vale «" + ultimo.w + "»");
+        var u = ultimo;
+        nv.onclick = function () {
+          nv.remove(); u.j.vidas--; u.j.pts -= u.p; delete usadas[u.w]; ultimo = null; pinta();
+          fb.textContent = u.j.n + " pierde una vida."; fb.className = "quiz-explica mal";
+          if (vivos().length <= 1) { clearInterval(id); terminar(); }
+        };
+        zona.appendChild(nv);
+      }
+      f.onsubmit = function (e) {
+        e.preventDefault();
+        var w = norm(inp.value);
+        if (!w) return;
+        if (w[0] !== letra) { fb.textContent = "Tiene que empezar con " + letra.toUpperCase() + "."; fb.className = "quiz-explica mal"; inp.select(); return; }
+        if (w.replace(/ /g, "").length < 3) { fb.textContent = "Muy corta: mínimo 3 letras."; fb.className = "quiz-explica mal"; inp.select(); return; }
+        if (usadas[w]) { fb.textContent = "Esa ya salió. Otra."; fb.className = "quiz-explica mal"; inp.select(); return; }
+        clearInterval(id);
+        var estrella = banco.indexOf(w) >= 0, p = estrella ? 2 : 1;
+        usadas[w] = 1; jug[turno].pts += p; palabrasSolo++;
+        ultimo = { w: w, j: jug[turno], p: p };
+        sonido(estrella ? 880 : 660, 0.12, "sine", 0.08);
+        siguiente(); turnoNuevo();
+        var aviso = el("p", "papa-ok", (estrella ? "⭐ «" + w + "» es de " + m.corto + ": +2" : "✓ «" + w + "»: +1"));
+        zona.insertBefore(aviso, zona.firstChild);
+      };
+      inp.focus();
+      fin = Date.now() + st.segundos * 1000;
+      var ultimoSeg = st.segundos;
+      id = setInterval(function () {
+        if (!panel.isConnected || panel.hidden || !bomba.isConnected) return clearInterval(id);
+        var resta = fin - Date.now(), seg = Math.ceil(resta / 1000);
+        num.textContent = Math.max(0, seg);
+        var frac = Math.max(0, resta / (st.segundos * 1000));
+        bomba.style.setProperty("--tiembla", (1 - frac) * 6 + "px");
+        bomba.classList.toggle("urgente", frac < 0.35);
+        if (seg < ultimoSeg && seg > 0) { ultimoSeg = seg; sonido(seg <= 3 ? 1000 : 600, 0.06); }
+        if (resta <= 0) { clearInterval(id); boom(); }
+      }, 100);
+    }
+
+    function boom() {
+      explosion();
+      var j = jug[turno]; j.vidas--; ultimo = null; pinta();
+      zona.innerHTML = "";
+      var b = el("div", "papa-bomba boom"); b.appendChild(imagen(D.bomba && D.bomba.boom ? { img: D.bomba.boom } : "💥", "papa-bomba-img")); zona.appendChild(b);
+      zona.appendChild(el("p", "papa-quien", solo ? "¡BOOM!" : "¡BOOM! " + j.n + (j.vidas > 0 ? " pierde una vida." : " queda fuera.")));
+      var ej = banco.filter(function (w) { return w[0] === letra && !usadas[w]; }).slice(0, 4);
+      if (ej.length) zona.appendChild(el("p", "quiz-explica", "Con " + letra.toUpperCase() + " podías escribir: " + ej.join(", ") + "."));
+      if (solo || vivos().length <= 1) { var t = el("button", "boton", "Ver resultado"); t.onclick = terminar; zona.appendChild(t); return; }
+      siguiente();
+      var s = el("button", "boton", "Pasa el celular a " + jug[turno].n + " y toca aquí");
+      s.onclick = turnoNuevo; zona.appendChild(s);
+    }
+
+    function terminar() {
+      pinta(); zona.innerHTML = "";
+      var c = el("div", "fin-juego"); zona.appendChild(c);
+      if (solo) {
+        var k = st.materia + "|" + st.segundos, r = lee("papa-record", {}), antes = r[k] || 0;
+        c.appendChild(el("p", "quiz-puntos", palabrasSolo + (palabrasSolo === 1 ? " palabra" : " palabras")));
+        c.appendChild(el("p", null, jug[0].pts + " puntos"));
+        if (palabrasSolo > antes) { r[k] = palabrasSolo; guarda("papa-record", r); c.appendChild(el("p", "racha", "🏆 ¡Nuevo récord!")); if (antes) fiesta(); }
+        else c.appendChild(el("p", "racha", "🏆 Récord: " + antes));
+      } else {
+        var orden = jug.slice().sort(function (a, b) { return (b.vidas > 0) - (a.vidas > 0) || b.pts - a.pts; });
+        c.appendChild(el("p", "quiz-puntos", "🏆 " + orden[0].n));
+        c.appendChild(el("p", null, "¡Ganó la papa caliente!"));
+        var ol = el("ol", "papa-tabla");
+        orden.forEach(function (j) { ol.appendChild(el("li", null, j.n + " · " + j.pts + " pts")); });
+        c.appendChild(ol); fiesta();
+      }
+      var o = el("button", "boton", "Jugar otra vez"); o.onclick = jugarPapa; c.appendChild(o);
+      var cfg = el("button", "boton-claro", "Cambiar opciones"); cfg.onclick = papa; c.appendChild(cfg);
+    }
+    turnoNuevo();
+  }
+
+  var juegos = { reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa };
   function ruta() {
     var h = location.hash.slice(1);
     var menu = $("#menu-juegos");
