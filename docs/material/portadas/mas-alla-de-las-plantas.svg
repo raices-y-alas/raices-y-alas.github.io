@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#efe6cf"/>
+  <rect x="30" y="30" width="540" height="840" fill="none" stroke="#7a5c2e" stroke-width="3"/>
+  <text x="300" y="330" font-family="Georgia, serif" font-size="50" font-weight="700" fill="#3b2f1e" text-anchor="middle">Más allá</text>
+  <text x="300" y="395" font-family="Georgia, serif" font-size="50" font-weight="700" fill="#3b2f1e" text-anchor="middle">de las plantas</text>
+  <text x="300" y="470" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#7a5c2e" text-anchor="middle">Atlas ilustrado</text>
+  <text x="300" y="800" font-family="Georgia, serif" font-size="24" fill="#3b2f1e" text-anchor="middle">Luis Enrique Báez Padilla</text>
+</svg>

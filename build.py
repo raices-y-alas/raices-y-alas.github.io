@@ -293,27 +293,29 @@ def recomendados_html():
 
 
 TIPOS_MATERIAL = {
-    "apuntes": ("Apuntes", "📝"),
+    "apuntes": ("Clase", "📝"),
+    "guia": ("Guía de estudio", "🧭"),
+    "actividad": ("Actividad", "✏️"),
+    "practica": ("Práctica", "🧪"),
     "planeacion": ("Planeación", "🗂️"),
     "formato": ("Formato", "📋"),
     "libro": ("Libro", "📚"),
+    "articulo": ("Artículo", "📄"),
 }
 
 
 def cargar_material():
     ruta = CONTENIDO / "material.yaml"
-    if not ruta.exists():
-        return []
-    items = yaml.safe_load(ruta.read_text(encoding="utf-8")) or []
-    items.sort(key=lambda m: str(m.get("fecha", "")), reverse=True)
-    return items
+    datos = yaml.safe_load(ruta.read_text(encoding="utf-8")) if ruta.exists() else None
+    datos = datos or {}
+    return {k: datos.get(k) or [] for k in ("publicaciones", "formatos", "clases")}
 
 
 def tarjeta_material(m, base):
-    tipo = m.get("tipo", "apuntes")
+    tipo = m.get("tipo", "libro")
     nombre, icono = TIPOS_MATERIAL.get(tipo, ("Material", "📝"))
     if m.get("portada"):
-        portada = f'<img src="{base}material/{esc(m["portada"])}" alt="" loading="lazy">'
+        portada = f'<img src="{base}material/{esc(m["portada"])}" alt="Portada de {esc(m["titulo"])}" loading="lazy">'
     else:
         portada = f'<span class="mat-icono">{icono}</span>'
     acciones = ""
@@ -324,13 +326,14 @@ def tarjeta_material(m, base):
     if m.get("enlace"):
         texto = "Ver en Amazon" if "amazon." in str(m["enlace"]) else "Abrir"
         acciones += f'<a class="accion" href="{esc(m["enlace"])}" target="_blank" rel="noopener">{texto}</a>'
-    datos = " · ".join(esc(x) for x in (m.get("materia"), m.get("nivel")) if x)
+    datos = " · ".join(esc(str(x)) for x in (nombre, m.get("anio")) if x)
     if m.get("doi"):
         datos += f' · DOI <a href="https://doi.org/{esc(m["doi"])}" target="_blank" rel="noopener">{esc(m["doi"])}</a>'
-    return f"""<article class="material" data-tipo="{esc(tipo)}">
-  <div class="mat-portada mat-{esc(tipo)}">{portada}<span class="reco-chip">{nombre}</span></div>
+    sub = f'<p class="mat-sub">{esc(m["subtitulo"])}</p>' if m.get("subtitulo") else ""
+    return f"""<article class="material libro-tarjeta">
+  <div class="libro-portada">{portada}</div>
   <div class="mat-cuerpo">
-    <h3>{esc(m['titulo'])}</h3>
+    <h3>{esc(m['titulo'])}</h3>{sub}
     <p class="mat-datos">{datos}</p>
     <p class="mat-texto">{esc(m.get('descripcion', ''))}</p>
     <div class="post-acciones">{acciones}</div>
@@ -338,42 +341,81 @@ def tarjeta_material(m, base):
 </article>"""
 
 
+def fila_material(m, base):
+    nombre, icono = TIPOS_MATERIAL.get(m.get("tipo", "apuntes"), ("Material", "📝"))
+    desc = f'<span class="mat-desc">{esc(m["descripcion"])}</span>' if m.get("descripcion") else ""
+    return f"""<li class="mat-item" data-tipo="{esc(m.get('tipo', 'apuntes'))}">
+  <span class="mat-ico" aria-hidden="true">{icono}</span>
+  <span class="mat-info"><span class="mat-nombre">{esc(m['titulo'])}</span><span class="mat-tipo">{nombre}</span>{desc}</span>
+  <a class="accion" href="{base}material/{esc(m['archivo'])}" download aria-label="Descargar {esc(m['titulo'])}">⬇ PDF</a>
+</li>"""
+
+
 def material_inicio(material, base):
-    if not material:
+    pubs = material["publicaciones"]
+    if not pubs:
         return ""
-    tarjetas = "".join(tarjeta_material(m, base) for m in material[:3])
+    tarjetas = "".join(tarjeta_material(m, base) for m in pubs[:3])
+    n = len(material["clases"])
     return f"""<section class="material-inicio" aria-label="Material didáctico">
   <div class="titulo-seccion"><h2>Material didáctico</h2><a href="{base}material.html">Ver todo →</a></div>
-  <p class="nota-reco">Apuntes, planeaciones, formatos y libros del docente para descargar.</p>
+  <p class="nota-reco">Libros del docente y {n} materiales de clase para descargar, ordenados por ciclo escolar.</p>
   <div class="mat-fila">{tarjetas}</div>
 </section>"""
 
 
 def construir_material(material):
     base = ""
-    presentes = [k for k in TIPOS_MATERIAL if any(m.get("tipo") == k for m in material)]
+    libros = "".join(tarjeta_material(m, base) for m in material["publicaciones"])
+    formatos = "".join(fila_material(dict(m, tipo="formato"), base) for m in material["formatos"])
+    ciclos = {}
+    for c in material["clases"]:
+        ciclos.setdefault(str(c["ciclo"]), {}).setdefault((c["materia"], c.get("nivel", "")), []).append(c)
+    bloques = ""
+    for i, ciclo in enumerate(sorted(ciclos, reverse=True)):
+        materias = ""
+        for (materia, nivel), lista in ciclos[ciclo].items():
+            lista.sort(key=lambda c: c.get("orden", 0))
+            filas = "".join(fila_material(c, base) for c in lista)
+            materias += f"""<details class="mat-materia" open>
+  <summary><strong>{esc(materia)}</strong> <span class="mat-nivel">{esc(nivel)} · {len(lista)} archivos</span></summary>
+  <ol class="mat-lista">{filas}</ol>
+</details>"""
+        bloques += f"""<details class="mat-ciclo"{' open' if i == 0 else ''}>
+  <summary><h3>Ciclo escolar {esc(ciclo)}</h3></summary>
+  {materias}
+</details>"""
+    usados = [k for k in ("apuntes", "guia", "actividad", "practica", "planeacion")
+              if any(c.get("tipo") == k for c in material["clases"])]
     chips = '<button class="chip activo" data-chip="">Todo</button>' + "".join(
-        f'<button class="chip" data-chip="{k}">{TIPOS_MATERIAL[k][0]}</button>' for k in presentes
-    )
-    tarjetas = "".join(tarjeta_material(m, base) for m in material) or "<p>Todavía no hay material publicado.</p>"
+        f'<button class="chip" data-chip="{k}">{TIPOS_MATERIAL[k][0]}</button>' for k in usados)
     contenido = f"""<section class="autor">
   <h1>Material didáctico</h1>
-  <p>Apuntes de clase, planeaciones, formatos y libros que preparo para mis materias. Puedes descargarlos y usarlos para estudiar.</p>
+  <p>Libros, apuntes de clase, guías de estudio y formatos. Todo se puede descargar gratis para estudiar.</p>
+  <nav class="mat-indice"><a href="#libros">Libros y artículos</a><a href="#clases">Material de clase</a><a href="#formatos">Formatos</a></nav>
 </section>
+<section id="libros"><h2>Libros y artículos</h2>
+<div class="mat-rejilla">{libros or "<p>Todavía no hay libros publicados.</p>"}</div></section>
+<section id="clases"><h2>Material de clase</h2>
+<p class="nota-reco">Ordenado por ciclo escolar y materia, en el orden en que se vio en clase.</p>
 <div class="chips">{chips}</div>
-<section class="mat-rejilla" id="material">{tarjetas}</section>
+{bloques or "<p>Todavía no hay material de clase.</p>"}</section>
+<section id="formatos"><h2>Formatos</h2>
+<p class="nota-reco">Para publicar un trabajo en Raíces y Alas.</p>
+<ul class="mat-lista">{formatos}</ul></section>
 <script>
 document.querySelectorAll("[data-chip]").forEach(function (b) {{
   b.addEventListener("click", function () {{
     document.querySelectorAll("[data-chip]").forEach(function (x) {{ x.classList.toggle("activo", x === b); }});
-    document.querySelectorAll("#material .material").forEach(function (m) {{
+    document.querySelectorAll("#clases .mat-item").forEach(function (m) {{
       m.hidden = b.dataset.chip && m.dataset.tipo !== b.dataset.chip;
     }});
+    if (b.dataset.chip) document.querySelectorAll("#clases details").forEach(function (d) {{ d.open = true; }});
   }});
 }});
 </script>"""
     (SALIDA / "material.html").write_text(
-        pagina("Material didáctico", contenido, base, "Apuntes, planeaciones, formatos y libros del docente de Raíces y Alas."),
+        pagina("Material didáctico", contenido, base, "Libros, apuntes de clase, guías y formatos del docente de Raíces y Alas."),
         encoding="utf-8",
     )
 

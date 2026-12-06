@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#14361f"/>
+  <rect x="30" y="30" width="540" height="840" fill="none" stroke="#d4a843" stroke-width="3"/>
+  <text x="300" y="330" font-family="Georgia, serif" font-size="50" font-weight="700" fill="#f5ecd7" text-anchor="middle">Las plantas que</text>
+  <text x="300" y="395" font-family="Georgia, serif" font-size="50" font-weight="700" fill="#f5ecd7" text-anchor="middle">conquistaron la Tierra</text>
+  <text x="300" y="470" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#d4a843" text-anchor="middle">Una historia de 470 millones de años</text>
+  <text x="300" y="800" font-family="Georgia, serif" font-size="24" fill="#f5ecd7" text-anchor="middle">Luis Enrique Báez Padilla</text>
+</svg>

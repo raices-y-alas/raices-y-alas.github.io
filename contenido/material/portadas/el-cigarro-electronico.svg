@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#374151"/>
+  <rect x="30" y="30" width="540" height="840" fill="none" stroke="#d1d5db" stroke-width="3"/>
+  <text x="300" y="330" font-family="Georgia, serif" font-size="50" font-weight="700" fill="#ffffff" text-anchor="middle">El cigarro electrónico</text>
+  <text x="300" y="395" font-family="Georgia, serif" font-size="50" font-weight="700" fill="#ffffff" text-anchor="middle"></text>
+  <text x="300" y="470" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#d1d5db" text-anchor="middle">Lo que sabemos hoy</text>
+  <text x="300" y="800" font-family="Georgia, serif" font-size="24" fill="#ffffff" text-anchor="middle">Luis Enrique Báez Padilla</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#0f5c4d"/>
+  <rect x="30" y="30" width="540" height="840" fill="none" stroke="#fcd34d" stroke-width="3"/>
+  <text x="300" y="330" font-family="Georgia, serif" font-size="56" font-weight="700" fill="#ffffff" text-anchor="middle">Libro</text>
+  <text x="300" y="400" font-family="Georgia, serif" font-size="56" font-weight="700" fill="#ffffff" text-anchor="middle">de Inglés</text>
+  <text x="300" y="475" font-family="Georgia, serif" font-size="26" font-style="italic" fill="#fcd34d" text-anchor="middle">Del nivel A1 al C2, paso a paso</text>
+  <text x="300" y="800" font-family="Georgia, serif" font-size="24" fill="#ffffff" text-anchor="middle">Luis Enrique Báez Padilla</text>
+</svg>

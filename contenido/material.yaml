@@ -1,14 +1,318 @@
-# Material didáctico del docente: apuntes, planeaciones, formatos y libros.
-# tipo: apuntes | planeacion | formato | libro
-# archivo: PDF guardado en contenido/material/ (se descarga desde el sitio)
-# zenodo: enlace al registro en Zenodo (va primero: descarga gratis)
-# doi: DOI del registro (por ejemplo 10.5281/zenodo.1234567)
-# enlace: para libros u otros sitios (por ejemplo, Amazon)
-# portada: imagen opcional en contenido/material/ (por ejemplo, la portada de un libro)
-- tipo: formato
-  titulo: "Formato de entrega de trabajo"
-  materia: "Todas"
-  nivel: "Preparatoria y Universidad"
-  fecha: 2026-12-05
-  descripcion: "La hoja que se llena y se entrega junto con cada trabajo que se quiere publicar en Raíces y Alas."
+# Material didáctico del docente.
+# publicaciones: libros y artículos (Zenodo primero; también pueden llevar 'archivo' PDF o 'enlace' de Amazon).
+# formatos: documentos para trámites de Raíces y Alas.
+# clases: material de clase por ciclo escolar y materia. tipo: apuntes | guia | actividad | practica.
+# Los PDF van en contenido/material/<ciclo>/<materia>/. No subir proyectos ni exámenes.
+publicaciones:
+- titulo: Las plantas que conquistaron la Tierra
+  subtitulo: Cómo viven, cómo evolucionaron y cómo reconocerlas hasta género
+  tipo: libro
+  anio: 2026
+  doi: 10.5281/zenodo.24066731
+  zenodo: https://doi.org/10.5281/zenodo.24066731
+  portada: portadas/las-plantas-que-conquistaron-la-tierra.svg
+  descripcion: 'Libro de divulgación sobre las plantas vasculares: su historia de 470 millones de años, cómo están hechas y cómo reconocerlas hasta género, con claves, fotos y mapas de México.'
+- titulo: Más allá de las plantas
+  subtitulo: Atlas ilustrado de cianobacterias, mixomicetos, hongos, líquenes, algas y briofitas
+  tipo: libro
+  anio: 2026
+  doi: 10.5281/zenodo.23934675
+  zenodo: https://doi.org/10.5281/zenodo.23934675
+  portada: portadas/mas-alla-de-las-plantas.svg
+  descripcion: Atlas de divulgación sobre cianobacterias, mixomicetos, hongos, líquenes, algas y briofitas, con 159 fichas de especies, ciclos de vida y un árbol evolutivo.
+- titulo: Libro de Inglés
+  subtitulo: Del nivel A1 al C2
+  tipo: libro
+  anio: 2026
+  archivo: libros/libro-de-ingles-a1-a-c2.pdf
+  portada: portadas/libro-de-ingles-a1-a-c2.svg
+  descripcion: 'Libro de trabajo para Inglés I a V de preparatoria: gramática, vocabulario y ejercicios que avanzan del nivel A1 al C2.'
+- titulo: Cuadernos de biología
+  subtitulo: De la célula a los ecosistemas
+  tipo: libro
+  anio: 2026
+  doi: 10.5281/zenodo.23822141
+  zenodo: https://doi.org/10.5281/zenodo.23822141
+  portada: portadas/cuadernos-de-biologia.svg
+  descripcion: 'Antología de divulgación con 25 trabajos de la licenciatura en Biología (UAZ), revisados y ampliados: de la célula y los microbios a los ecosistemas y la biogeografía de México.'
+- titulo: 'El cigarro electrónico: lo que sabemos hoy'
+  subtitulo: ''
+  tipo: articulo
+  anio: 2026
+  doi: 10.5281/zenodo.23935506
+  zenodo: https://doi.org/10.5281/zenodo.23935506
+  portada: portadas/el-cigarro-electronico.svg
+  descripcion: Artículo de divulgación sobre lo que se sabe hoy de los efectos del cigarro electrónico en la salud.
+formatos:
+- titulo: Formato de entrega de trabajo
   archivo: formato-de-entrega.pdf
+  descripcion: Se llena y se entrega junto con cada trabajo que se quiere publicar.
+- titulo: Reglas para publicar un trabajo
+  archivo: formatos/reglas-calidad.pdf
+  descripcion: Lo que debe cumplir un trabajo para publicarse en Raíces y Alas.
+- titulo: Permiso de madre, padre o tutor
+  archivo: formatos/permiso-padres.pdf
+  descripcion: 'Para alumnos de preparatoria: autorización para publicar su trabajo.'
+- titulo: Consentimiento para alumnos de universidad
+  archivo: formatos/consentimiento-universidad.pdf
+  descripcion: El alumno universitario autoriza la publicación de su propio trabajo.
+clases:
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Enlaces químicos
+  orden: 0
+  archivo: 2026-2027/quimica/01-clase-de-enlaces-quimicos.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: guia
+  titulo: 'Cuadro sinóptico: enlaces químicos'
+  orden: 1
+  archivo: 2026-2027/quimica/02-cuadro-sinoptico-enlaces-quimicos.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: guia
+  titulo: 'Guía de estudio: enlace iónico y covalente'
+  orden: 2
+  archivo: 2026-2027/quimica/03-guia-enlace-ionico-y-covalente.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Excepciones a la regla del octeto
+  orden: 3
+  archivo: 2026-2027/quimica/04-clase-de-excepciones-a-la-regla-del-octeto.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Enlace metálico y semiconductores
+  orden: 4
+  archivo: 2026-2027/quimica/05-clase-de-enlace-metalico-y-semiconductores.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Teoría de bandas
+  orden: 5
+  archivo: 2026-2027/quimica/06-clase-de-teoria-de-bandas.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Configuración electrónica
+  orden: 6
+  archivo: 2026-2027/quimica/07-clase-de-configuracion-electronica.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: actividad
+  titulo: 'Configuración electrónica: encuentra el error'
+  orden: 7
+  archivo: 2026-2027/quimica/08-actividad-configuracion-electronica-encuentra-el-error.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: apuntes
+  titulo: 'Metalurgia: del mineral a la pieza'
+  orden: 8
+  archivo: 2026-2027/quimica/09-clase-de-metalurgia.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: practica
+  titulo: 'Práctica: ¿de qué está hecha mi escuela?'
+  orden: 9
+  archivo: 2026-2027/quimica/10-practica-de-que-esta-hecha-mi-escuela.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: guia
+  titulo: 'Guía para el examen: enlaces, bandas y configuración'
+  orden: 10
+  archivo: 2026-2027/quimica/11-guia-de-estudio-enlaces-bandas-configuracion.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: guia
+  titulo: 'Resumen: reacciones, gases, termoquímica y electroquímica'
+  orden: 11
+  archivo: 2026-2027/quimica/12-resumen-reacciones-gases-termoquimica-electroquimica.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Auditoría de seguridad y mantenimiento
+  orden: 12
+  archivo: 2026-2027/quimica/13-clase-de-auditoria-de-seguridad-y-mantenimiento.pdf
+- ciclo: 2026-2027
+  materia: Química
+  nivel: Universidad
+  tipo: practica
+  titulo: 'Práctica de laboratorio: densidad'
+  orden: 13
+  archivo: 2026-2027/quimica/15-practica-de-laboratorio-densidad.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: El impacto del ser humano en la naturaleza
+  orden: 0
+  archivo: 2026-2027/desarrollo-sustentable/01-clase-del-impacto-del-ser-humano-en-la-naturaleza.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: La Carta de la Tierra y la Agenda 21
+  orden: 1
+  archivo: 2026-2027/desarrollo-sustentable/02-clase-carta-de-la-tierra-y-agenda-21.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Economía y diversidad económica
+  orden: 2
+  archivo: 2026-2027/desarrollo-sustentable/04-clase-de-economia-y-diversidad-economica.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Costos externos y obsolescencia
+  orden: 3
+  archivo: 2026-2027/desarrollo-sustentable/05-clase-de-costos-externos-y-obsolescencia.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: La huella humana en el campus
+  orden: 4
+  archivo: 2026-2027/desarrollo-sustentable/clase-de-la-huella-humana-en-el-campus.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Valoración de servicios ambientales
+  orden: 5
+  archivo: 2026-2027/desarrollo-sustentable/07-clase-de-valoracion-de-servicios-ambientales.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: El valor de la vegetación del campus
+  orden: 6
+  archivo: 2026-2027/desarrollo-sustentable/08-clase-del-valor-de-la-vegetacion-del-campus.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Cálculo del valor de la vegetación
+  orden: 7
+  archivo: 2026-2027/desarrollo-sustentable/09-clase-del-calculo-del-valor-de-la-vegetacion.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Estrategias de sustentabilidad en la economía
+  orden: 8
+  archivo: 2026-2027/desarrollo-sustentable/10-clase-de-estrategias-de-sustentabilidad-en-la-economia.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: La economía en números y el crecimiento de la población
+  orden: 9
+  archivo: 2026-2027/desarrollo-sustentable/11-clase-de-la-economia-en-numeros-y-la-poblacion.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Lo que dicen las hectáreas globales
+  orden: 10
+  archivo: 2026-2027/desarrollo-sustentable/12-clase-de-lo-que-dicen-las-hectareas-globales.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Los fundamentos de una sociedad sustentable
+  orden: 11
+  archivo: 2026-2027/desarrollo-sustentable/13-clase-de-los-fundamentos-de-una-sociedad-sustentable.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Cómo se construye una sociedad sustentable
+  orden: 12
+  archivo: 2026-2027/desarrollo-sustentable/14-clase-de-como-se-construye-una-sociedad-sustentable.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: guia
+  titulo: Guía de estudio para el examen
+  orden: 13
+  archivo: 2026-2027/desarrollo-sustentable/15-guia-de-estudio-desarrollo-sustentable.pdf
+- ciclo: 2026-2027
+  materia: Desarrollo Sustentable
+  nivel: Universidad
+  tipo: apuntes
+  titulo: Cómo planear un gobierno sustentable
+  orden: 14
+  archivo: 2026-2027/desarrollo-sustentable/16-clase-de-como-planear-un-gobierno-sustentable.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: actividad
+  titulo: Verbs from A to Z (verbos en presente y pasado)
+  orden: 0
+  archivo: 2026-2027/ingles/01-verbs-from-a-to-z.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: actividad
+  titulo: 'UNO in English: cartas para imprimir'
+  orden: 1
+  archivo: 2026-2027/ingles/02-uno-en-ingles-cartas.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: actividad
+  titulo: 'UNO in English: reglas del juego'
+  orden: 2
+  archivo: 2026-2027/ingles/03-uno-en-ingles-reglas.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: actividad
+  titulo: 'In the Future: writing practice'
+  orden: 3
+  archivo: 2026-2027/ingles/04-in-the-future-writing.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: actividad
+  titulo: 'At School: writing practice'
+  orden: 4
+  archivo: 2026-2027/ingles/05-at-school-writing.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: actividad
+  titulo: 'The School Trip: reading practice'
+  orden: 5
+  archivo: 2026-2027/ingles/06-the-school-trip-reading.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: actividad
+  titulo: 'At School: practice activities'
+  orden: 6
+  archivo: 2026-2027/ingles/07-at-school-practice.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: actividad
+  titulo: 'People and My Home: writing activities'
+  orden: 7
+  archivo: 2026-2027/ingles/08-people-and-my-home-writing.pdf
