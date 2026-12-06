@@ -1,0 +1,6 @@
+// Paquete de Firebase que usa el juego de cartas (estaticos/firebase.js).
+// Para regenerarlo: cd herramientas/firebase && npm install && npm run build
+import { initializeApp } from "firebase/app";
+import { getAuth, signInAnonymously } from "firebase/auth";
+import { getDatabase, ref, get, set, onValue, runTransaction } from "firebase/database";
+window.RAFirebase = { initializeApp, getAuth, signInAnonymously, getDatabase, ref, get, set, onValue, runTransaction };

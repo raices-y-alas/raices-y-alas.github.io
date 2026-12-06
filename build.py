@@ -32,6 +32,15 @@ SITIO = {
     "url": "https://raices-y-alas.github.io",
     # Código de verificación de Google Search Console (solo el valor de content="...").
     "google": "bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ",
+    # Firebase para el juego de cartas multijugador (Reacción en cadena). Pegar aquí el firebaseConfig
+    # de la consola (apiKey, authDomain, databaseURL, projectId, appId...). No es secreto.
+    "firebase": {
+        "apiKey": "AIzaSyBXmFHxnswJ1-23P6wzNTFrMQnt9q9Ft-Y",
+        "authDomain": "raices-y-alas-juegos.firebaseapp.com",
+        "databaseURL": "https://raices-y-alas-juegos-default-rtdb.firebaseio.com",
+        "projectId": "raices-y-alas-juegos",
+        "appId": "1:155239362640:web:2d2d30bb156969be8e2155",
+    },
     "descripcion": "Raíces y Alas: escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad en México, con material didáctico, juegos y convocatorias.",
 }
 
@@ -620,6 +629,8 @@ def construir_juegos(datos):
         memo.append(m)
     datos["memorama"] = memo
     datos["escribe"] = [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in datos.get("escribe", [])]
+    datos["firebase"] = SITIO.get("firebase") or None
+    datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
     tiles = [
         ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
@@ -629,6 +640,8 @@ def construir_juegos(datos):
         ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
         ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
         ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
+        ("cartas", "🃏", "Reacción en cadena", "Juego de cartas de 2 a 8 jugadores, cada quien en su celular."),
+        ("papa", "💣", "Papa caliente", "Escribe una palabra con la letra antes de que explote la bomba. Solo o pasando el celular."),
     ]
     menu = "".join(f"""<a class="juego-tile juego-{k}" href="#{k}"><span class="juego-ico">{i}</span><span><strong>{t}</strong><span>{d}</span></span>{'<span id="reto-estado" class="reto-estado"></span>' if k == 'reto' else ''}</a>""" for k, i, t, d in tiles)
     contenido = f"""<section id="menu-juegos">
@@ -639,6 +652,7 @@ def construir_juegos(datos):
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
 <p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0.</p>
+<script src="cartas.js?v={version('cartas.js')}"></script>
 <script src="juegos.js?v={version('juegos.js')}"></script>"""
     (SALIDA / "juegos.html").write_text(
         pagina("Juegos", contenido, "", "Reto de la semana y juegos para repasar química, sustentabilidad, biología e inglés desde el celular."),
