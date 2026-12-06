@@ -31,7 +31,7 @@ SITIO = {
     "autor": "Luis Enrique Báez Padilla",
     "url": "https://raices-y-alas.github.io",
     # Código de verificación de Google Search Console (solo el valor de content="...").
-    "google": "",
+    "google": "bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ",
     "descripcion": "Raíces y Alas: escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad en México, con material didáctico, juegos y convocatorias.",
 }
 
