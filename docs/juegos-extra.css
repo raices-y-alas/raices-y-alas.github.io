@@ -1,0 +1,128 @@
+/* Estilos de los juegos de estaticos/juegos-extra.js */
+.juego-panel button.boton, .juego-panel button.boton-claro { font: inherit; font-weight: 700; border: 0; cursor: pointer; margin: .3rem .3rem 0 0; }
+.juego-panel button.boton-claro { background: #f3effc; color: var(--acento); padding: .55rem 1rem; border-radius: 10px; }
+.juego-panel button:disabled { opacity: .55; cursor: default; }
+.fin-juego .boton-claro { background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+.juego-panel .chips .chip { min-height: 2.4rem; }
+
+/* Ahorcado científico */
+.aho { text-align: center; }
+.aho-planta { width: 9.5rem; margin: 0 auto -.4rem; }
+.aho-planta svg { width: 100%; display: block; overflow: visible; }
+.aho-planta .tallo { fill: none; stroke: #2f9e44; stroke-width: 4; stroke-linecap: round; transition: stroke .8s; }
+.aho-planta .hoja { fill: #51cf66; stroke: #2b8a3e; stroke-width: 1; transform-box: fill-box; transform-origin: center; transition: transform 1s ease-in, opacity 1s, fill .3s; }
+.aho-planta .hoja.cae { fill: #d9a35b; stroke: #a87b4f; transform: translate(0, 60px) rotate(80deg); opacity: 0; }
+.aho-planta .maceta { fill: #c2703d; }
+.aho-planta .maceta-borde { fill: #a85a2a; }
+.aho-planta .flor circle { fill: #f783ac; }
+.aho-planta .flor .centro { fill: #fcc419; }
+.aho-planta .flor { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+.aho-planta.florece .flor { transform: scale(1); }
+.aho-planta.marchita .tallo { stroke: #a87b4f; }
+.aho-planta.marchita svg { transform: rotate(-8deg); transform-origin: 50% 90%; transition: transform 1s; }
+.aho-vidas { font-size: 1.1rem; letter-spacing: .1em; margin: .3rem 0; }
+.aho-palabra { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; margin: .6rem 0; }
+.aho-grupo { display: inline-flex; gap: .2rem; }
+.aho-letra { width: clamp(1.45rem, 7.2vw, 2rem); height: 2.3rem; display: grid; place-items: center; font-weight: 900; font-size: clamp(1rem, 5vw, 1.35rem); border-bottom: 3px solid var(--c); color: var(--c); }
+.aho-letra.revela { animation: aho-sube .35s; }
+.aho-letra.faltaba { color: #e03131; border-color: #e03131; }
+.aho-signo { font-weight: 900; font-size: 1.3rem; align-self: end; }
+@keyframes aho-sube { 0% { transform: translateY(6px) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* Balancea la ecuación */
+.ecu-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .3rem; margin: .4rem 0 1rem; }
+.ecu-pieza { display: grid; justify-items: center; gap: .1rem; padding: .3rem .35rem; border-radius: 12px; background: color-mix(in srgb, var(--c) 8%, #fff); }
+.ecu-btn { width: 2.6rem; height: 2rem; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--c) 18%, #fff); color: var(--c); font-size: .9rem; cursor: pointer; }
+.ecu-btn:active { transform: scale(.92); }
+.ecu-coef { font-size: 1.6rem; font-weight: 900; color: var(--c); min-width: 2rem; text-align: center; cursor: pointer; user-select: none; }
+.ecu-coef.uno { opacity: .45; }
+.ecu-formula { font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
+.ecu-formula sub { font-size: .7em; }
+.ecu-flecha { font-size: 1.6rem; font-weight: 900; color: var(--c); padding: 0 .15rem; }
+.ecu-mas { font-size: 1.3rem; font-weight: 800; color: var(--suave); }
+.ecu-tabla { width: 100%; border-collapse: collapse; font-size: .95rem; text-align: center; }
+.ecu-tabla th { font-size: .78rem; color: var(--suave); font-weight: 700; padding: .25rem; }
+.ecu-tabla td { padding: .35rem; border-top: 1px solid #eee; font-weight: 700; }
+.ecu-tabla tr.igual td { background: #ebfbee; color: #2b8a3e; }
+.ecu-tabla tr.dif td { background: #fff5f5; color: #c92a2a; }
+
+/* Clasifica rápido */
+.clas-mazos { display: grid; gap: .6rem; }
+@media (min-width: 640px) { .clas-mazos { grid-template-columns: repeat(2, 1fr); } }
+.clas-mazo { display: grid; gap: .15rem; padding: .9rem 1rem; border-radius: 14px; background: #fff; border-left: 6px solid var(--c); box-shadow: 0 1px 3px #0001; text-decoration: none; color: var(--tinta); }
+.clas-mazo span { font-size: .85rem; color: var(--suave); }
+.clas-mazo .clas-rec { color: var(--c); font-weight: 700; }
+.clas-mesa { position: relative; height: 15rem; margin: .4rem 0; border-radius: 18px; background: color-mix(in srgb, var(--c) 7%, #fff); overflow: hidden; }
+.clas-lado { position: absolute; top: 0; bottom: 0; width: 23%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; padding: .3rem; font-weight: 800; font-size: .78rem; line-height: 1.15; text-align: center; color: var(--c); transition: background .15s; overflow-wrap: anywhere; }
+.clas-lado b { font-size: 1.5rem; }
+.clas-lado.izq { left: 0; }
+.clas-lado.der { right: 0; }
+.clas-lado.activo { background: color-mix(in srgb, var(--c) 22%, transparent); }
+.clas-pila { position: absolute; inset: 1rem 24%; display: grid; place-items: center; }
+.clas-carta { position: relative; z-index: 2; grid-area: 1 / 1; width: 100%; max-width: 15rem; min-height: 9rem; display: grid; place-items: center; padding: 1rem; border-radius: 18px; background: #fff; border: 3px solid var(--c); box-shadow: 0 6px 18px #0002; font-weight: 800; font-size: clamp(1.05rem, 5vw, 1.35rem); text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; transition: transform .25s, opacity .25s; }
+.clas-carta.arrastra { transition: none; cursor: grabbing; }
+.clas-carta.atras { z-index: 1; transform: translateY(8px) scale(.94); opacity: .6; box-shadow: none; }
+.clas-carta.sale { opacity: 0; transition: transform .3s ease-in, opacity .3s; }
+.clas-carta.ok { border-color: #2b8a3e; background: #ebfbee; }
+.clas-carta.mal { border-color: #e03131; background: #fff5f5; }
+.clas-fb { text-align: center; font-weight: 700; min-height: 1.5em; margin: .3rem 0; }
+.clas-fb.ok { color: #2b8a3e; }
+.clas-fb.mal { color: #c92a2a; }
+.clas-botones { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.juego-panel button.clas-b { margin: 0; min-height: 3.2rem; background: var(--c, var(--acento)); }
+.clas-botones { --c: var(--acento); }
+.clas-errores { text-align: left; margin: .3rem 0 .8rem; padding-left: 1.2rem; }
+
+/* Dictado en inglés */
+.dic-oir { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin: .6rem 0; }
+.juego-panel button.dic-grande { font-size: 1.1rem; padding: .8rem 1.3rem; margin: 0; }
+.dic-form { display: grid; gap: .5rem; }
+.dic-form textarea { width: 100%; font: inherit; font-size: 1.1rem; padding: .7rem .8rem; border-radius: 12px; border: 2px solid #e3def0; resize: vertical; }
+.dic-form textarea:focus { outline: none; border-color: var(--c); }
+.dic-res { font-size: 1.15rem; line-height: 1.8; }
+.dic-ok { color: #2b8a3e; font-weight: 700; }
+.dic-sobra { color: #c92a2a; text-decoration: line-through; }
+.dic-falta { color: #e67700; text-decoration: underline wavy; font-weight: 700; }
+.dic-leyenda { font-size: .78rem; color: var(--suave); margin: 0; }
+.dic-correcta { font-weight: 700; padding: .5rem .8rem; border-radius: 10px; background: #fff4e6; }
+
+/* Trivia en vivo */
+.trivia-entrar { display: grid; grid-template-columns: 1fr 6rem; gap: .5rem; }
+.trivia-entrar input { font: inherit; font-size: 1.1rem; padding: .7rem .8rem; border-radius: 12px; border: 2px solid #e3def0; min-width: 0; }
+.trivia-entrar .trivia-cod { text-transform: uppercase; letter-spacing: .2em; font-weight: 800; text-align: center; }
+.trivia-entrar button { grid-column: 1 / -1; }
+.trivia-crear { margin-top: 1.2rem; padding-top: .6rem; border-top: 1px dashed #e3def0; }
+.trivia-ops { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.trivia-op { display: flex; align-items: center; gap: .5rem; min-height: 4.8rem; padding: .7rem; border: 0; border-radius: 14px; color: #fff; font: inherit; font-weight: 800; font-size: 1rem; text-align: left; cursor: pointer; box-shadow: 0 4px 0 #0003; }
+.trivia-op:active { transform: translateY(3px); box-shadow: 0 1px 0 #0003; }
+.trivia-op:disabled { opacity: .45; cursor: default; }
+.trivia-op.elegida { opacity: 1; outline: 4px solid #1f2430; outline-offset: 2px; }
+.t0 { background: #e8590c; } .t1 { background: #1c7ed6; } .t2 { background: #2b8a3e; } .t3 { background: #7b4bd6; }
+.trivia-forma { font-size: 1.3rem; flex: 0 0 auto; }
+.trivia-reloj { text-align: center; font-size: 2.2rem; font-weight: 900; color: var(--acento); margin: .2rem 0 .5rem; }
+.trivia-cuantos { text-align: center; font-weight: 700; color: var(--suave); }
+.trivia-grande { text-align: center; font-size: 1.5rem; font-weight: 900; margin: .6rem 0; color: var(--acento); }
+.trivia-grande.ok { color: #2b8a3e; }
+.trivia-grande.mal { color: #c92a2a; }
+.trivia-barras { display: grid; gap: .35rem; margin: .5rem 0; }
+.trivia-barra { position: relative; display: flex; align-items: center; gap: .5rem; padding: .5rem .7rem; border-radius: 10px; color: #fff; font-weight: 700; opacity: .55; }
+.trivia-barra.correcta { opacity: 1; box-shadow: 0 0 0 3px #1f2430; }
+.trivia-barra-txt { flex: 1; }
+.trivia-barra-n { min-width: 2.2rem; text-align: right; font-size: 1.2rem; font-weight: 900; }
+.trivia-top { padding-left: 1.6rem; margin: .8rem 0; }
+.trivia-top li { padding: .3rem 0; border-bottom: 1px solid #f1f3f5; }
+.trivia-top li span { margin-right: .5rem; }
+.trivia-top li strong { float: right; color: var(--acento); }
+.trivia-podio { display: flex; justify-content: center; align-items: flex-end; gap: .4rem; margin: .8rem 0; }
+.podio-col { flex: 1; max-width: 8rem; display: grid; justify-items: center; gap: .15rem; text-align: center; }
+.podio-nombre { font-weight: 800; overflow-wrap: anywhere; }
+.podio-pts { font-size: .8rem; color: var(--suave); }
+.podio-base { width: 100%; display: grid; place-items: center; font-size: 2rem; border-radius: 12px 12px 0 0; background: linear-gradient(#f3effc, #e5dbff); }
+.p1 .podio-base { height: 7rem; background: linear-gradient(#fff3bf, #ffd43b); }
+.p2 .podio-base { height: 5rem; background: linear-gradient(#f1f3f5, #ced4da); }
+.p3 .podio-base { height: 3.8rem; background: linear-gradient(#ffe8cc, #ffa94d); }
+.trivia-nombres { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0 .8rem; }
+.trivia-nombre { padding: .3rem .7rem; border-radius: 99px; background: #f3effc; font-weight: 700; font-size: .9rem; animation: aho-sube .3s; }
+.trivia-espera { height: 1rem; margin: 1rem auto; width: 4rem; background: radial-gradient(circle, var(--acento) 40%, transparent 42%) 0 50% / 1.33rem 1rem repeat-x; animation: trivia-puntos 1s steps(3) infinite; }
+@keyframes trivia-puntos { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.anfitrion .cartas-codigo { --c: var(--acento); }

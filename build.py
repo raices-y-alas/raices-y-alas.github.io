@@ -642,6 +642,11 @@ def construir_juegos(datos):
         ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
         ("cartas", "🃏", "Reacción en cadena", "Juego de cartas de 2 a 8 jugadores, cada quien en su celular."),
         ("papa", "💣", "Papa caliente", "Escribe una palabra con la letra antes de que explote la bomba. Solo o pasando el celular."),
+        ("trivia", "📡", "Trivia en vivo", "El maestro abre una sala y todos responden a la vez desde su celular. Con ranking."),
+        ("ahorcado", "🌱", "Ahorcado científico", "Adivina el término letra por letra antes de que la planta pierda sus hojas."),
+        ("ecuacion", "⚖️", "Balancea la ecuación", "Ajusta los coeficientes hasta que los átomos cuadren en los dos lados."),
+        ("clasifica", "👆", "Clasifica rápido", "Desliza cada tarjeta a su lado: renovable o no, metal o no metal y más."),
+        ("dictado", "🎧", "Dictado en inglés", "Escucha la frase y escríbela. El celular te dice qué palabras fallaste."),
     ]
     menu = "".join(f"""<a class="juego-tile juego-{k}" href="#{k}"><span class="juego-ico">{i}</span><span><strong>{t}</strong><span>{d}</span></span>{'<span id="reto-estado" class="reto-estado"></span>' if k == 'reto' else ''}</a>""" for k, i, t, d in tiles)
     contenido = f"""<section id="menu-juegos">
@@ -649,6 +654,7 @@ def construir_juegos(datos):
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
   <div class="juegos-menu">{menu}</div>
 </section>
+<link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
 <p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.</p>
