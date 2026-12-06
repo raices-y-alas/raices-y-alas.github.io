@@ -1,0 +1,12 @@
+# Material didáctico del docente: apuntes, planeaciones, formatos y libros.
+# tipo: apuntes | planeacion | formato | libro
+# archivo: PDF guardado en contenido/material/ (se descarga desde el sitio)
+# enlace: para libros u otros sitios (por ejemplo, Amazon)
+# portada: imagen opcional en contenido/material/ (por ejemplo, la portada de un libro)
+- tipo: formato
+  titulo: "Formato de entrega de trabajo"
+  materia: "Todas"
+  nivel: "Preparatoria y Universidad"
+  fecha: 2026-12-05
+  descripcion: "La hoja que se llena y se entrega junto con cada trabajo que se quiere publicar en Raíces y Alas."
+  archivo: formato-de-entrega.pdf

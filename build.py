@@ -75,6 +75,7 @@ def pagina(titulo, contenido, base, descripcion=""):
   <nav>
     <a href="{base}index.html">Trabajos</a>
     <a href="{base}autores/index.html">Autores</a>
+    <a href="{base}material.html">Material</a>
     <a href="{base}acerca.html">Acerca</a>
   </nav>
 </header>
@@ -272,6 +273,88 @@ def recomendados_html():
 </aside>"""
 
 
+TIPOS_MATERIAL = {
+    "apuntes": ("Apuntes", "📝"),
+    "planeacion": ("Planeación", "🗂️"),
+    "formato": ("Formato", "📋"),
+    "libro": ("Libro", "📚"),
+}
+
+
+def cargar_material():
+    ruta = CONTENIDO / "material.yaml"
+    if not ruta.exists():
+        return []
+    items = yaml.safe_load(ruta.read_text(encoding="utf-8")) or []
+    items.sort(key=lambda m: str(m.get("fecha", "")), reverse=True)
+    return items
+
+
+def tarjeta_material(m, base):
+    tipo = m.get("tipo", "apuntes")
+    nombre, icono = TIPOS_MATERIAL.get(tipo, ("Material", "📝"))
+    if m.get("portada"):
+        portada = f'<img src="{base}material/{esc(m["portada"])}" alt="" loading="lazy">'
+    else:
+        portada = f'<span class="mat-icono">{icono}</span>'
+    acciones = ""
+    if m.get("archivo"):
+        acciones += f'<a class="accion" href="{base}material/{esc(m["archivo"])}" download>⬇ Descargar PDF</a>'
+    if m.get("enlace"):
+        texto = "Ver en Amazon" if "amazon." in str(m["enlace"]) else "Abrir"
+        acciones += f'<a class="accion" href="{esc(m["enlace"])}" target="_blank" rel="noopener">{texto}</a>'
+    datos = " · ".join(esc(x) for x in (m.get("materia"), m.get("nivel")) if x)
+    return f"""<article class="material" data-tipo="{esc(tipo)}">
+  <div class="mat-portada mat-{esc(tipo)}">{portada}<span class="reco-chip">{nombre}</span></div>
+  <div class="mat-cuerpo">
+    <h3>{esc(m['titulo'])}</h3>
+    <p class="mat-datos">{datos}</p>
+    <p class="mat-texto">{esc(m.get('descripcion', ''))}</p>
+    <div class="post-acciones">{acciones}</div>
+  </div>
+</article>"""
+
+
+def material_inicio(material, base):
+    if not material:
+        return ""
+    tarjetas = "".join(tarjeta_material(m, base) for m in material[:3])
+    return f"""<section class="material-inicio" aria-label="Material didáctico">
+  <div class="titulo-seccion"><h2>Material didáctico</h2><a href="{base}material.html">Ver todo →</a></div>
+  <p class="nota-reco">Apuntes, planeaciones, formatos y libros del docente para descargar.</p>
+  <div class="mat-fila">{tarjetas}</div>
+</section>"""
+
+
+def construir_material(material):
+    base = ""
+    presentes = [k for k in TIPOS_MATERIAL if any(m.get("tipo") == k for m in material)]
+    chips = '<button class="chip activo" data-chip="">Todo</button>' + "".join(
+        f'<button class="chip" data-chip="{k}">{TIPOS_MATERIAL[k][0]}</button>' for k in presentes
+    )
+    tarjetas = "".join(tarjeta_material(m, base) for m in material) or "<p>Todavía no hay material publicado.</p>"
+    contenido = f"""<section class="autor">
+  <h1>Material didáctico</h1>
+  <p>Apuntes de clase, planeaciones, formatos y libros que preparo para mis materias. Puedes descargarlos y usarlos para estudiar.</p>
+</section>
+<div class="chips">{chips}</div>
+<section class="mat-rejilla" id="material">{tarjetas}</section>
+<script>
+document.querySelectorAll("[data-chip]").forEach(function (b) {{
+  b.addEventListener("click", function () {{
+    document.querySelectorAll("[data-chip]").forEach(function (x) {{ x.classList.toggle("activo", x === b); }});
+    document.querySelectorAll("#material .material").forEach(function (m) {{
+      m.hidden = b.dataset.chip && m.dataset.tipo !== b.dataset.chip;
+    }});
+  }});
+}});
+</script>"""
+    (SALIDA / "material.html").write_text(
+        pagina("Material didáctico", contenido, base, "Apuntes, planeaciones, formatos y libros del docente de Raíces y Alas."),
+        encoding="utf-8",
+    )
+
+
 def construir_inicio(trabajos):
     base = ""
     valores = lambda campo: sorted({str(t[campo]) for t in trabajos})
@@ -289,6 +372,7 @@ def construir_inicio(trabajos):
   <p><a class="boton-acerca" href="acerca.html">Conoce el proyecto</a></p>
 </section>
 {destacados_html(trabajos, base)}
+{material_inicio(cargar_material(), base)}
 <div class="inicio">
   <section class="muro" aria-label="Publicaciones">
     <h2>Lo más reciente</h2>
@@ -387,6 +471,9 @@ def main():
     medios = CONTENIDO / "trabajos" / "medios"
     if medios.exists():
         shutil.copytree(medios, SALIDA / "trabajos" / "medios")
+    mat = CONTENIDO / "material"
+    if mat.exists():
+        shutil.copytree(mat, SALIDA / "material")
     reco_img = CONTENIDO / "recomendados"
     if reco_img.exists():
         shutil.copytree(reco_img, SALIDA / "recomendados")
@@ -399,6 +486,7 @@ def main():
     for t in trabajos:
         construir_trabajo(t)
     construir_autores(trabajos)
+    construir_material(cargar_material())
     construir_paginas()
     print(f"Listo: {len(trabajos)} trabajos en {SALIDA}")
 
