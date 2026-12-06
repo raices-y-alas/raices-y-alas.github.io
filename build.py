@@ -122,6 +122,7 @@ def tarjeta(t, base):
     <div class="etiquetas">{etiquetas(t)}</div>
     <h3><a href="{base}trabajos/{t['slug']}.html">{esc(t['titulo'])}</a></h3>
     <p class="por">{autores_html(t, base)}</p>
+    {'<p class="tiene-pdf">PDF disponible</p>' if t.get("tiene_pdf") else ""}
     <p class="resumen">{esc(t['resumen'])}</p>
   </div>
 </article>"""
@@ -139,6 +140,7 @@ def cargar_trabajos():
         if isinstance(meta["autores"], str):
             meta["autores"] = [meta["autores"]]
         meta["slug"] = ruta.stem
+        meta["tiene_pdf"] = (CONTENIDO / "trabajos" / "pdf" / f"{ruta.stem}.pdf").exists()
         meta["cuerpo"] = md_a_html(cuerpo)
         meta.setdefault("palabras_clave", [])
         meta.setdefault("fecha", "")
@@ -195,6 +197,12 @@ def construir_trabajo(t):
         )
     elif t.get("imagen"):
         imagen = f'<img class="imagen-principal" src="{esc(t["imagen"])}" alt="">'
+    boton_pdf = ""
+    if t["tiene_pdf"]:
+        boton_pdf = (
+            f'<a class="boton-pdf" href="pdf/{t["slug"]}.pdf" download>'
+            'Descargar PDF</a>'
+        )
     enlace = f"{SITIO['url']}/trabajos/{t['slug']}.html"
     contenido = f"""<article class="trabajo borde-{t['tipo']}">
   <div class="etiquetas">{etiquetas(t)}</div>
@@ -202,6 +210,7 @@ def construir_trabajo(t):
   <p class="por">Por {autores_html(t, base)}</p>
   <p class="resumen-grande">{esc(t['resumen'])}</p>
   {clave}
+  {boton_pdf}
   {imagen}
   <div class="texto">{t['cuerpo']}</div>
   <aside class="cita">
@@ -257,6 +266,9 @@ def main():
     medios = CONTENIDO / "trabajos" / "medios"
     if medios.exists():
         shutil.copytree(medios, SALIDA / "trabajos" / "medios")
+    pdfs = CONTENIDO / "trabajos" / "pdf"
+    if pdfs.exists():
+        shutil.copytree(pdfs, SALIDA / "trabajos" / "pdf")
     (SALIDA / ".nojekyll").write_text("")
     trabajos = cargar_trabajos()
     construir_inicio(trabajos)

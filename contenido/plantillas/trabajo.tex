@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=2.2cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{longtable,booktabs,array,calc}
+
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\setkeys{Gin}{width=\linewidth,keepaspectratio}
+\graphicspath{{<<RUTA_TRABAJOS>>/}}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+\definecolor{escrito}{HTML}{2F6FDF}
+\definecolor{cartel}{HTML}{F07A1A}
+\definecolor{proyecto}{HTML}{1F9D63}
+\definecolor{acento}{HTML}{7B4BD6}
+\definecolor{suave}{HTML}{5D6472}
+\colorlet{tipo}{<<TIPO>>}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{suave}\textbf{Raíces y Alas} · de las aulas al mundo}
+\fancyhead[R]{\small\color{suave}<<TIPO_NOMBRE>>}
+\fancyfoot[L]{\scriptsize\color{suave}<<URL>>}
+\fancyfoot[R]{\scriptsize\color{suave}\thepage\ de \pageref{LastPage}}
+
+\begin{document}
+
+{\color{tipo}\rule{\textwidth}{4pt}}
+
+\vspace{4pt}
+{\small\color{tipo}\textbf{\MakeUppercase{<<TIPO_NOMBRE>>}}}\quad
+{\small\color{suave}<<NIVEL>> · <<MATERIA>> · Generación <<GENERACION>>}
+
+\vspace{2pt}
+{\LARGE\bfseries <<TITULO>>\par}
+
+\vspace{4pt}
+{\large <<AUTORES>>\par}
+
+\begin{tcolorbox}[colback=tipo!6, colframe=tipo, boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=6pt, bottom=6pt]
+\textbf{Resumen.} <<RESUMEN>>
+
+<<CLAVE>>
+\end{tcolorbox}
+
+<<IMAGEN>>
+
+<<CUERPO>>
+
+\vfill
+\begin{tcolorbox}[colback=acento!5, colframe=acento!40, boxrule=0.4pt, arc=2pt, left=8pt, right=8pt]
+\small\textbf{Cómo citar este trabajo}\\
+<<CITA>>
+
+\smallskip
+\footnotesize\color{suave}Publicado en Raíces y Alas el <<FECHA>>. El trabajo pertenece a sus autores.
+\end{tcolorbox}
+
+\end{document}

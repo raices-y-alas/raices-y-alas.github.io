@@ -116,6 +116,13 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 }
 .lista-autores span { color: var(--suave); }
 
+.boton-pdf {
+  display: inline-block; margin: .3rem 0 1rem; padding: .7rem 1.2rem; border-radius: 10px;
+  background: var(--acento); color: #fff; font-weight: 700; text-decoration: none;
+}
+.boton-pdf:hover { filter: brightness(1.1); }
+.tiene-pdf { margin: .3rem 0 0; font-size: .8rem; font-weight: 700; color: var(--acento); }
+
 .pie { text-align: center; color: var(--suave); font-size: .85rem; padding: 2rem 1rem; }
 .pie p { margin: .2rem 0; }
 

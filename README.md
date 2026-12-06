@@ -15,6 +15,7 @@ Para generar el sitio:
 
 ```
 pip install markdown pyyaml
+python3 pdf.py      # PDF de cada trabajo (pandoc + pdflatex)
 python3 build.py
 ```
 
