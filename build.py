@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Genera el sitio Raíces y Alas en docs/ a partir de contenido/.
+
+Uso: python3 build.py
+Requiere: pip install markdown pyyaml
+"""
+import html
+import json
+import re
+import shutil
+import unicodedata
+from pathlib import Path
+
+import markdown
+import yaml
+
+RAIZ = Path(__file__).parent
+CONTENIDO = RAIZ / "contenido"
+SALIDA = RAIZ / "docs"
+ESTATICOS = RAIZ / "estaticos"
+
+SITIO = {
+    "nombre": "Raíces y Alas",
+    "lema": "de las aulas al mundo",
+    "autor": "Luis Enrique Báez Padilla",
+}
+
+TIPOS = {
+    "escrito": "Escrito",
+    "cartel": "Cartel",
+    "proyecto": "Proyecto",
+}
+
+
+def slug(texto):
+    t = unicodedata.normalize("NFKD", str(texto)).encode("ascii", "ignore").decode()
+    t = re.sub(r"[^a-zA-Z0-9]+", "-", t).strip("-").lower()
+    return t or "sin-nombre"
+
+
+def esc(t):
+    return html.escape(str(t), quote=True)
+
+
+def leer_md(ruta):
+    texto = ruta.read_text(encoding="utf-8")
+    if texto.startswith("---"):
+        _, meta, cuerpo = texto.split("---", 2)
+        return yaml.safe_load(meta) or {}, cuerpo.strip()
+    return {}, texto.strip()
+
+
+def md_a_html(texto):
+    return markdown.markdown(texto, extensions=["extra", "sane_lists", "smarty"])
+
+
+def pagina(titulo, contenido, base, descripcion=""):
+    desc = esc(descripcion or f"{SITIO['nombre']}: {SITIO['lema']}. Trabajos de alumnos de preparatoria y universidad.")
+    titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(titulo_completo)}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{esc(titulo_completo)}">
+<meta property="og:description" content="{desc}">
+<link rel="stylesheet" href="{base}estilos.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="{base}index.html"><span class="marca-nombre">{SITIO['nombre']}</span><span class="marca-lema">{SITIO['lema']}</span></a>
+  <nav>
+    <a href="{base}index.html">Trabajos</a>
+    <a href="{base}autores/index.html">Autores</a>
+    <a href="{base}acerca.html">Acerca</a>
+  </nav>
+</header>
+<main>
+{contenido}
+</main>
+<footer class="pie">
+  <p>{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}.</p>
+  <p>Cada trabajo pertenece a sus autores.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def etiquetas(t):
+    return (
+        f'<span class="etq tipo-{t["tipo"]}">{TIPOS[t["tipo"]]}</span>'
+        f'<span class="etq">{esc(t["nivel"])}</span>'
+        f'<span class="etq">{esc(t["materia"])}</span>'
+        f'<span class="etq">Gen. {esc(t["generacion"])}</span>'
+    )
+
+
+def autores_html(t, base):
+    return ", ".join(
+        f'<a href="{base}autores/{slug(a)}.html">{esc(a)}</a>' for a in t["autores"]
+    )
+
+
+def tarjeta(t, base):
+    portada = ""
+    if t.get("imagen"):
+        portada = f'<img class="portada" src="{base}trabajos/{esc(t["imagen"])}" alt="" loading="lazy">'
+    datos = {
+        "tipo": t["tipo"],
+        "nivel": t["nivel"],
+        "materia": t["materia"],
+        "generacion": str(t["generacion"]),
+    }
+    attrs = " ".join(f'data-{k}="{esc(v)}"' for k, v in datos.items())
+    return f"""<article class="tarjeta borde-{t['tipo']}" {attrs}>
+  {portada}
+  <div class="tarjeta-cuerpo">
+    <div class="etiquetas">{etiquetas(t)}</div>
+    <h3><a href="{base}trabajos/{t['slug']}.html">{esc(t['titulo'])}</a></h3>
+    <p class="por">{autores_html(t, base)}</p>
+    <p class="resumen">{esc(t['resumen'])}</p>
+  </div>
+</article>"""
+
+
+def cargar_trabajos():
+    trabajos = []
+    for ruta in sorted((CONTENIDO / "trabajos").glob("*.md")):
+        meta, cuerpo = leer_md(ruta)
+        faltan = [c for c in ("titulo", "autores", "tipo", "nivel", "materia", "generacion", "resumen") if not meta.get(c)]
+        if faltan:
+            raise SystemExit(f"{ruta.name}: faltan campos {faltan}")
+        if meta["tipo"] not in TIPOS:
+            raise SystemExit(f"{ruta.name}: tipo debe ser uno de {list(TIPOS)}")
+        if isinstance(meta["autores"], str):
+            meta["autores"] = [meta["autores"]]
+        meta["slug"] = ruta.stem
+        meta["cuerpo"] = md_a_html(cuerpo)
+        meta.setdefault("palabras_clave", [])
+        meta.setdefault("fecha", "")
+        trabajos.append(meta)
+    trabajos.sort(key=lambda t: (str(t.get("fecha", "")), t["titulo"]), reverse=True)
+    return trabajos
+
+
+def opciones(nombre, valores, etiqueta):
+    ops = "".join(f'<option value="{esc(v)}">{esc(TIPOS.get(v, v))}</option>' for v in valores)
+    return f'<label>{etiqueta}<select data-filtro="{nombre}"><option value="">Todos</option>{ops}</select></label>'
+
+
+def construir_inicio(trabajos):
+    base = ""
+    valores = lambda campo: sorted({str(t[campo]) for t in trabajos})
+    filtros = (
+        opciones("tipo", [k for k in TIPOS if k in valores("tipo")], "Tipo")
+        + opciones("nivel", valores("nivel"), "Nivel")
+        + opciones("materia", valores("materia"), "Materia")
+        + opciones("generacion", valores("generacion"), "Generación")
+    )
+    tarjetas = "\n".join(tarjeta(t, base) for t in trabajos)
+    contenido = f"""<section class="portada-sitio">
+  <h1>{SITIO['nombre']}</h1>
+  <p class="lema">{SITIO['lema'].capitalize()}</p>
+  <p>Escritos, carteles y proyectos hechos por alumnos de preparatoria y universidad. Cada trabajo tiene su propia página y su enlace permanente, para que sus autores lo puedan mostrar hoy y cuando egresen.</p>
+  <div class="leyenda">
+    <span class="etq tipo-escrito">Escrito</span>
+    <span class="etq tipo-cartel">Cartel</span>
+    <span class="etq tipo-proyecto">Proyecto</span>
+  </div>
+</section>
+<section class="filtros" aria-label="Filtros">{filtros}</section>
+<p class="conteo" id="conteo"></p>
+<section class="rejilla" id="rejilla">
+{tarjetas}
+</section>
+<script src="filtros.js"></script>"""
+    (SALIDA / "index.html").write_text(pagina("", contenido, base), encoding="utf-8")
+
+
+def construir_trabajo(t):
+    base = "../"
+    clave = ""
+    if t["palabras_clave"]:
+        clave = '<p class="clave"><strong>Palabras clave:</strong> ' + ", ".join(esc(p) for p in t["palabras_clave"]) + "</p>"
+    imagen = ""
+    if t.get("imagen") and t["tipo"] == "cartel":
+        imagen = (
+            f'<a class="cartel" href="{esc(t["imagen"])}" target="_blank" rel="noopener">'
+            f'<img src="{esc(t["imagen"])}" alt="Cartel: {esc(t["titulo"])}"></a>'
+            '<p class="nota">Toca la imagen para verla completa.</p>'
+        )
+    elif t.get("imagen"):
+        imagen = f'<img class="imagen-principal" src="{esc(t["imagen"])}" alt="">'
+    enlace = f"https://anacleto777.github.io/raices-y-alas/trabajos/{t['slug']}.html"
+    contenido = f"""<article class="trabajo borde-{t['tipo']}">
+  <div class="etiquetas">{etiquetas(t)}</div>
+  <h1>{esc(t['titulo'])}</h1>
+  <p class="por">Por {autores_html(t, base)}</p>
+  <p class="resumen-grande">{esc(t['resumen'])}</p>
+  {clave}
+  {imagen}
+  <div class="texto">{t['cuerpo']}</div>
+  <aside class="cita">
+    <strong>Cómo citar este trabajo</strong>
+    <p>{esc(', '.join(t['autores']))} ({esc(t['generacion'])}). <em>{esc(t['titulo'])}</em>. {SITIO['nombre']}. {enlace}</p>
+  </aside>
+</article>"""
+    destino = SALIDA / "trabajos" / f"{t['slug']}.html"
+    destino.write_text(pagina(t["titulo"], contenido, base, t["resumen"]), encoding="utf-8")
+
+
+def construir_autores(trabajos):
+    por_autor = {}
+    for t in trabajos:
+        for a in t["autores"]:
+            por_autor.setdefault(a, []).append(t)
+    base = "../"
+    (SALIDA / "autores").mkdir(exist_ok=True)
+    for autor, lista in por_autor.items():
+        tarjetas = "\n".join(tarjeta(t, base) for t in lista)
+        n = len(lista)
+        contenido = f"""<section class="autor">
+  <h1>{esc(autor)}</h1>
+  <p>{n} trabajo{'s' if n != 1 else ''} publicado{'s' if n != 1 else ''} en {SITIO['nombre']}.</p>
+</section>
+<section class="rejilla">{tarjetas}</section>"""
+        (SALIDA / "autores" / f"{slug(autor)}.html").write_text(
+            pagina(autor, contenido, base, f"Trabajos de {autor} en {SITIO['nombre']}."), encoding="utf-8"
+        )
+    items = "".join(
+        f'<li><a href="{slug(a)}.html">{esc(a)}</a> <span>{len(l)}</span></li>'
+        for a, l in sorted(por_autor.items(), key=lambda x: slug(x[0]))
+    )
+    contenido = f'<section class="autor"><h1>Autores</h1><ul class="lista-autores">{items}</ul></section>'
+    (SALIDA / "autores" / "index.html").write_text(pagina("Autores", contenido, base), encoding="utf-8")
+
+
+def construir_paginas():
+    for ruta in sorted((CONTENIDO / "paginas").glob("*.md")):
+        meta, cuerpo = leer_md(ruta)
+        contenido = f'<article class="trabajo"><div class="texto">{md_a_html(cuerpo)}</div></article>'
+        (SALIDA / f"{ruta.stem}.html").write_text(
+            pagina(meta.get("titulo", ruta.stem), contenido, ""), encoding="utf-8"
+        )
+
+
+def main():
+    if SALIDA.exists():
+        shutil.rmtree(SALIDA)
+    (SALIDA / "trabajos").mkdir(parents=True)
+    for f in ESTATICOS.iterdir():
+        shutil.copy(f, SALIDA / f.name)
+    medios = CONTENIDO / "trabajos" / "medios"
+    if medios.exists():
+        shutil.copytree(medios, SALIDA / "trabajos" / "medios")
+    (SALIDA / ".nojekyll").write_text("")
+    trabajos = cargar_trabajos()
+    construir_inicio(trabajos)
+    for t in trabajos:
+        construir_trabajo(t)
+    construir_autores(trabajos)
+    construir_paginas()
+    print(f"Listo: {len(trabajos)} trabajos en {SALIDA}")
+
+
+if __name__ == "__main__":
+    main()

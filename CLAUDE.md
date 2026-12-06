@@ -1,0 +1,28 @@
+# Raíces y Alas: instrucciones para Claude
+
+Sitio estático en GitHub Pages con trabajos de alumnos (escritos, carteles y proyectos). El plan completo está en `PLAN.md`. Todo el sitio y los mensajes al docente van en español.
+
+## Cómo funciona
+
+- El contenido vive en `contenido/`:
+  - `contenido/trabajos/<slug>.md`: un archivo por trabajo, con la ficha en YAML (ver `contenido/plantillas/trabajo.md`).
+  - `contenido/trabajos/medios/`: imágenes de carteles y fotos de proyectos.
+  - `contenido/paginas/`: páginas fijas (Acerca).
+- `estaticos/` tiene el CSS y el JS.
+- `python3 build.py` genera el sitio en `docs/`. GitHub Pages publica desde `main` → `/docs`.
+- Las páginas de autor se generan solas a partir del campo `autores`.
+
+## Agregar un trabajo
+
+1. Extraer el texto del archivo que manda el docente (Word, PDF o foto).
+2. Crear `contenido/trabajos/<slug>.md` con la ficha completa. El slug va en minúsculas, sin acentos y con guiones.
+3. Solo dar formato. No cambiar el contenido del alumno; corregir ortografía solo si el docente lo pide.
+4. Proponer resumen y palabras clave y pedir al docente que los apruebe.
+5. Ejecutar `python3 build.py`, revisar el resultado y hacer commit de `contenido/` y `docs/` juntos.
+
+## Reglas
+
+- No usar nombres ni logos de escuelas. Solo nivel: Preparatoria o Universidad.
+- No publicar fotos con rostros de alumnos.
+- Los trabajos `ejemplo-*` son de muestra. Se borran cuando haya trabajos reales.
+- No renombrar el archivo de un trabajo publicado: su enlace debe ser permanente.
