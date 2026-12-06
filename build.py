@@ -651,7 +651,7 @@ def construir_juegos(datos):
 </section>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
-<p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0.</p>
+<p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.</p>
 <script src="cartas.js?v={version('cartas.js')}"></script>
 <script src="juegos.js?v={version('juegos.js')}"></script>"""
     (SALIDA / "juegos.html").write_text(
