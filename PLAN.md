@@ -7,7 +7,7 @@ Vitrina en línea con trabajos de alumnos de preparatoria y universidad, de cual
 | Punto | Decisión |
 |---|---|
 | Nombre | Raíces y Alas, con el subtítulo "de las aulas al mundo" |
-| Plataforma | GitHub Pages (gratis): anacleto777.github.io/raices-y-alas |
+| Plataforma | GitHub Pages (gratis): raices-y-alas.github.io (organización raices-y-alas) |
 | Organización | Por nivel (Preparatoria / Universidad), materia y generación |
 | Escuelas | Sin nombres ni logos por ahora |
 | Estilo | Moderno y colorido, pensado primero para el celular |

@@ -2,7 +2,7 @@
 
 Vitrina de trabajos de alumnos de preparatoria y universidad: escritos, carteles y proyectos de cualquier materia.
 
-Sitio: https://anacleto777.github.io/raices-y-alas/
+Sitio: https://raices-y-alas.github.io/
 
 ## Estructura
 

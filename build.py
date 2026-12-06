@@ -23,6 +23,7 @@ SITIO = {
     "nombre": "Raíces y Alas",
     "lema": "de las aulas al mundo",
     "autor": "Luis Enrique Báez Padilla",
+    "url": "https://raices-y-alas.github.io",
 }
 
 TIPOS = {
@@ -194,7 +195,7 @@ def construir_trabajo(t):
         )
     elif t.get("imagen"):
         imagen = f'<img class="imagen-principal" src="{esc(t["imagen"])}" alt="">'
-    enlace = f"https://anacleto777.github.io/raices-y-alas/trabajos/{t['slug']}.html"
+    enlace = f"{SITIO['url']}/trabajos/{t['slug']}.html"
     contenido = f"""<article class="trabajo borde-{t['tipo']}">
   <div class="etiquetas">{etiquetas(t)}</div>
   <h1>{esc(t['titulo'])}</h1>
