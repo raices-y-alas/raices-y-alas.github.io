@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://raices-y-alas.github.io/</loc><priority>1.0</priority></url>
+  <url><loc>https://raices-y-alas.github.io/acerca.html</loc><priority>0.8</priority></url>
+  <url><loc>https://raices-y-alas.github.io/convocatorias.html</loc><priority>0.8</priority></url>
+  <url><loc>https://raices-y-alas.github.io/juegos.html</loc><priority>0.8</priority></url>
+  <url><loc>https://raices-y-alas.github.io/material.html</loc><priority>0.8</priority></url>
+  <url><loc>https://raices-y-alas.github.io/noticias.html</loc><priority>0.8</priority></url>
+  <url><loc>https://raices-y-alas.github.io/trabajos.html</loc><priority>0.8</priority></url>
+  <url><loc>https://raices-y-alas.github.io/autores/index.html</loc><priority>0.6</priority></url>
+  <url><loc>https://raices-y-alas.github.io/autores/trabajo-de-ejemplo.html</loc><priority>0.6</priority></url>
+  <url><loc>https://raices-y-alas.github.io/trabajos/ejemplo-cartel-murcielagos.html</loc><priority>0.6</priority></url>
+  <url><loc>https://raices-y-alas.github.io/trabajos/ejemplo-escrito-acuiferos.html</loc><priority>0.6</priority></url>
+  <url><loc>https://raices-y-alas.github.io/trabajos/ejemplo-proyecto-dureza.html</loc><priority>0.6</priority></url>
+</urlset>

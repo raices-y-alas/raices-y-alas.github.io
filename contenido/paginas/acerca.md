@@ -1,5 +1,6 @@
 ---
 titulo: Acerca
+descripcion: Qué es Raíces y Alas, por qué nació y quién está detrás de este espacio donde alumnos de preparatoria y universidad publican su trabajo.
 ---
 
 # Acerca de Raíces y Alas

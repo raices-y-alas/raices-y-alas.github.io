@@ -30,7 +30,13 @@ SITIO = {
     "lema": "de las aulas al mundo",
     "autor": "Luis Enrique Báez Padilla",
     "url": "https://raices-y-alas.github.io",
+    # Código de verificación de Google Search Console (solo el valor de content="...").
+    "google": "",
+    "descripcion": "Raíces y Alas: escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad en México, con material didáctico, juegos y convocatorias.",
 }
+
+# Marcador que finalizar_seo() cambia por la ruta real de cada página.
+RUTA = "%%RUTA%%"
 
 TIPOS = {
     "escrito": "Escrito",
@@ -61,9 +67,25 @@ def md_a_html(texto):
     return markdown.markdown(texto, extensions=["extra", "sane_lists", "smarty"])
 
 
-def pagina(titulo, contenido, base, descripcion=""):
-    desc = esc(descripcion or f"{SITIO['nombre']}: {SITIO['lema']}. Trabajos de alumnos de preparatoria y universidad.")
+def recortar(texto, n=158):
+    """Deja la descripción en un largo que Google muestra completo."""
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", str(texto))).strip()
+    if len(t) <= n:
+        return t
+    return t[:n].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+
+
+def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=None, indexar=True, imagen=""):
+    desc = esc(recortar(descripcion or SITIO["descripcion"]))
     titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
+    img = imagen or f"{SITIO['url']}/compartir.png"
+    extra = ""
+    if not indexar:
+        extra += '<meta name="robots" content="noindex, follow">\n'
+    if SITIO["google"] and not base:
+        extra += f'<meta name="google-site-verification" content="{esc(SITIO["google"])}">\n'
+    for d in datos or []:
+        extra += '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -71,9 +93,18 @@ def pagina(titulo, contenido, base, descripcion=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(titulo_completo)}</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="{esc(titulo_completo)}">
+<link rel="canonical" href="{SITIO['url']}/{RUTA}">
+<meta property="og:site_name" content="{SITIO['nombre']}">
+<meta property="og:locale" content="es_MX">
+<meta property="og:type" content="{og_tipo}">
+<meta property="og:title" content="{esc(titulo or titulo_completo)}">
 <meta property="og:description" content="{desc}">
-<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
+<meta property="og:url" content="{SITIO['url']}/{RUTA}">
+<meta property="og:image" content="{esc(img)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7b4bd6">
+<link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
+{extra}<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
 </head>
 <body>
 <header class="barra">
@@ -478,7 +509,7 @@ def construir_noticias(noticias):
     contenido = f"""<section class="autor"><h1>Noticias</h1>
   <p>Cada semana, una noticia del mundo académico y escolar que vale la pena conocer.</p></section>
 <div class="lista-noticias">{lista}</div>"""
-    (SALIDA / "noticias.html").write_text(pagina("Noticias", contenido, ""), encoding="utf-8")
+    (SALIDA / "noticias.html").write_text(pagina("Noticias", contenido, "", "Noticias de educación, becas y logros de estudiantes en México, explicadas en corto para alumnos de preparatoria y universidad."), encoding="utf-8")
 
 
 
@@ -662,7 +693,7 @@ def construir_buscar(trabajos, material, noticias, convs):
   var p = new URLSearchParams(location.search).get("q"); if (p) {{ q.value = p; busca(); }}
 }})();
 </script>"""
-    (SALIDA / "buscar.html").write_text(pagina("Buscar", contenido, "", "Busca trabajos, material, noticias y convocatorias de Raíces y Alas."), encoding="utf-8")
+    (SALIDA / "buscar.html").write_text(pagina("Buscar", contenido, "", "Busca trabajos, material, noticias y convocatorias de Raíces y Alas.", indexar=False), encoding="utf-8")
 
 def construir_inicio(trabajos):
     base = ""
@@ -700,7 +731,21 @@ def construir_inicio(trabajos):
 {material_inicio(cargar_material(), base)}
 {SCRIPT_CONVOCATORIAS}
 <script>window.JUEGOS = {json.dumps({'retos': [{'titulo': r['titulo'], 'materia': r['materia']} for r in cargar_yaml('juegos.yaml', {}).get('retos', [])]}, ensure_ascii=False)};(function(){{var R=window.JUEGOS.retos;if(!R.length)return;var s=Math.floor((Date.now()/86400000+3)/7);var r=R[((s%R.length)+R.length)%R.length];document.getElementById('reto-titulo').textContent=r.titulo+' · '+r.materia;}})();</script>"""
-    (SALIDA / "index.html").write_text(pagina("", contenido, base), encoding="utf-8")
+    datos = [{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": SITIO["nombre"],
+        "alternateName": f"{SITIO['nombre']}: {SITIO['lema']}",
+        "url": SITIO["url"] + "/",
+        "inLanguage": "es-MX",
+        "description": SITIO["descripcion"],
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": SITIO["url"] + "/buscar.html?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+        },
+    }]
+    (SALIDA / "index.html").write_text(pagina("", contenido, base, datos=datos), encoding="utf-8")
 
 
 def construir_muro(trabajos):
@@ -726,7 +771,7 @@ def construir_muro(trabajos):
   {recomendados_html()}
 </div>
 <script src="filtros.js?v={version('filtros.js')}"></script>"""
-    (SALIDA / "trabajos.html").write_text(pagina("Trabajos", contenido, base), encoding="utf-8")
+    (SALIDA / "trabajos.html").write_text(pagina("Trabajos", contenido, base, "Escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad: química, biología, ecología, sustentabilidad e inglés."), encoding="utf-8")
 
 
 def construir_trabajo(t):
@@ -765,7 +810,33 @@ def construir_trabajo(t):
   </aside>
 </article>"""
     destino = SALIDA / "trabajos" / f"{t['slug']}.html"
-    destino.write_text(pagina(t["titulo"], contenido, base, t["resumen"]), encoding="utf-8")
+    datos = {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle" if t["tipo"] == "escrito" else "CreativeWork",
+        "headline": t["titulo"],
+        "name": t["titulo"],
+        "description": t["resumen"],
+        "author": [{"@type": "Person", "name": a} for a in t["autores"]],
+        "inLanguage": "es-MX",
+        "url": enlace,
+        "isPartOf": {"@type": "WebSite", "name": SITIO["nombre"], "url": SITIO["url"] + "/"},
+        "educationalLevel": str(t["nivel"]),
+        "about": str(t["materia"]),
+    }
+    if t["palabras_clave"]:
+        datos["keywords"] = ", ".join(map(str, t["palabras_clave"]))
+    if t.get("fecha"):
+        datos["datePublished"] = str(t["fecha"])
+    img = ""
+    if t.get("imagen") and not str(t["imagen"]).lower().endswith(".svg"):
+        img = str(t["imagen"])
+        if not img.startswith("http"):
+            img = SITIO["url"] + "/trabajos/" + img.lstrip("./")
+        datos["image"] = img
+    destino.write_text(
+        pagina(t["titulo"], contenido, base, t["resumen"], og_tipo="article", datos=[datos], imagen=img),
+        encoding="utf-8",
+    )
 
 
 def construir_autores(trabajos):
@@ -791,7 +862,7 @@ def construir_autores(trabajos):
         for a, l in sorted(por_autor.items(), key=lambda x: slug(x[0]))
     )
     contenido = f'<section class="autor"><h1>Autores</h1><ul class="lista-autores">{items}</ul></section>'
-    (SALIDA / "autores" / "index.html").write_text(pagina("Autores", contenido, base), encoding="utf-8")
+    (SALIDA / "autores" / "index.html").write_text(pagina("Autores", contenido, base, f"Alumnos que han publicado escritos, carteles y proyectos en {SITIO['nombre']}."), encoding="utf-8")
 
 
 def construir_paginas():
@@ -799,8 +870,37 @@ def construir_paginas():
         meta, cuerpo = leer_md(ruta)
         contenido = f'<article class="trabajo"><div class="texto">{md_a_html(cuerpo)}</div></article>'
         (SALIDA / f"{ruta.stem}.html").write_text(
-            pagina(meta.get("titulo", ruta.stem), contenido, ""), encoding="utf-8"
+            pagina(meta.get("titulo", ruta.stem), contenido, "", meta.get("descripcion", "")), encoding="utf-8"
         )
+
+
+def finalizar_seo():
+    """Pone la dirección canónica de cada página y genera sitemap.xml y robots.txt."""
+    urls = []
+    for ruta in sorted(SALIDA.rglob("*.html")):
+        rel = ruta.relative_to(SALIDA).as_posix()
+        publica = "" if rel == "index.html" else rel
+        texto = ruta.read_text(encoding="utf-8")
+        if RUTA not in texto:
+            continue
+        texto = texto.replace(RUTA, publica)
+        ruta.write_text(texto, encoding="utf-8")
+        if 'content="noindex' not in texto:
+            prioridad = "1.0" if not publica else ("0.8" if publica.count("/") == 0 else "0.6")
+            urls.append((f"{SITIO['url']}/{publica}", prioridad))
+    urls.sort(key=lambda x: (-float(x[1]), x[0]))
+    filas = "\n".join(
+        f"  <url><loc>{esc(u)}</loc><priority>{p}</priority></url>" for u, p in urls
+    )
+    (SALIDA / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{filas}\n</urlset>\n",
+        encoding="utf-8",
+    )
+    (SALIDA / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITIO['url']}/sitemap.xml\n", encoding="utf-8"
+    )
 
 
 def main():
@@ -838,6 +938,7 @@ def main():
     construir_convocatorias(convs)
     construir_juegos(cargar_yaml('juegos.yaml', {}))
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
+    finalizar_seo()
     print(f"Listo: {len(trabajos)} trabajos en {SALIDA}")
 
 
