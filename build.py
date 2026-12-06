@@ -7,12 +7,18 @@ Requiere: pip install markdown pyyaml
 import html
 import json
 import re
+import hashlib
 import shutil
 import unicodedata
 from pathlib import Path
 
 import markdown
 import yaml
+
+def version(nombre):
+    """Huella corta del archivo estático para que el navegador no use una copia vieja."""
+    ruta = Path(__file__).parent / "estaticos" / nombre
+    return hashlib.md5(ruta.read_bytes()).hexdigest()[:8] if ruta.exists() else "1"
 
 RAIZ = Path(__file__).parent
 CONTENIDO = RAIZ / "contenido"
@@ -67,7 +73,7 @@ def pagina(titulo, contenido, base, descripcion=""):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{esc(titulo_completo)}">
 <meta property="og:description" content="{desc}">
-<link rel="stylesheet" href="{base}estilos.css">
+<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
 </head>
 <body>
 <header class="barra">
@@ -483,7 +489,7 @@ def construir_muro(trabajos):
   </section>
   {recomendados_html()}
 </div>
-<script src="filtros.js"></script>"""
+<script src="filtros.js?v={version('filtros.js')}"></script>"""
     (SALIDA / "trabajos.html").write_text(pagina("Trabajos", contenido, base), encoding="utf-8")
 
 
