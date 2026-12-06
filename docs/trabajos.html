@@ -86,33 +86,80 @@
   </section>
   <aside class="recomendados" aria-label="Contenido recomendado">
   <h2>Recomendado para ti</h2>
-  <p class="nota-reco">Lecturas, videos e imágenes elegidos por el docente.</p>
-  <div class="reco-lista"><a class="reco" href="https://www.comoves.unam.mx/" target="_blank" rel="noopener">
+  <p class="nota-reco">Lecturas, videos e imágenes elegidos por el docente. Cambian cada semana.</p>
+  <div class="reco-lista" id="reco-lista"><a class="reco" data-i="0" href="https://www.comoves.unam.mx/" target="_blank" rel="noopener">
   <span class="reco-portada reco-fondo-lectura"><span class="reco-icono">📖</span><span class="reco-marca">Revista de divulgación de la ciencia, UNAM</span><span class="reco-chip">Lectura</span></span>
   <span class="reco-cuerpo">
     <span class="reco-titulo">¿Cómo ves?</span>
     <span class="reco-texto">Artículos cortos sobre ciencia escritos para jóvenes. Buen modelo para ver cómo se escribe un texto de divulgación.</span>
   </span>
-</a><a class="reco" href="https://www.youtube.com/@CuriosaMente" target="_blank" rel="noopener">
+</a><a class="reco" data-i="1" href="https://www.youtube.com/@CuriosaMente" target="_blank" rel="noopener">
   <span class="reco-portada reco-fondo-video"><span class="reco-icono">▶</span><span class="reco-marca">Canal de YouTube</span><span class="reco-chip">Video</span></span>
   <span class="reco-cuerpo">
     <span class="reco-titulo">CuriosaMente</span>
     <span class="reco-texto">Videos animados de unos minutos que responden preguntas de ciencia, historia y filosofía.</span>
   </span>
-</a><a class="reco" href="https://apod.nasa.gov/apod/" target="_blank" rel="noopener">
+</a><a class="reco" data-i="2" href="https://apod.nasa.gov/apod/" target="_blank" rel="noopener">
   <span class="reco-portada reco-fondo-imagen"><span class="reco-icono">🔭</span><span class="reco-marca">NASA</span><span class="reco-chip">Imagen</span></span>
   <span class="reco-cuerpo">
     <span class="reco-titulo">Imagen astronómica del día</span>
     <span class="reco-texto">Cada día una foto del universo con su explicación. Está en inglés, así que también sirve para practicar.</span>
   </span>
-</a><a class="reco" href="https://enciclovida.mx/" target="_blank" rel="noopener">
+</a><a class="reco" data-i="3" href="https://enciclovida.mx/" target="_blank" rel="noopener">
   <span class="reco-portada reco-fondo-sitio"><span class="reco-icono">🌎</span><span class="reco-marca">CONABIO</span><span class="reco-chip">Sitio</span></span>
   <span class="reco-cuerpo">
     <span class="reco-titulo">EncicloVida</span>
     <span class="reco-texto">Busca cualquier planta o animal de México y consulta su descripción, fotos y dónde vive.</span>
   </span>
+</a><a class="reco" data-i="4" href="https://ciencia.unam.mx/" target="_blank" rel="noopener" hidden>
+  <span class="reco-portada reco-fondo-lectura"><span class="reco-icono">📖</span><span class="reco-marca">UNAM</span><span class="reco-chip">Lectura</span></span>
+  <span class="reco-cuerpo">
+    <span class="reco-titulo">Ciencia UNAM</span>
+    <span class="reco-texto">Artículos, entrevistas y videos sobre ciencia, humanidades y ciencias sociales, escritos para cualquier lector.</span>
+  </span>
+</a><a class="reco" data-i="5" href="https://www.youtube.com/@QuantumFracture" target="_blank" rel="noopener" hidden>
+  <span class="reco-portada reco-fondo-video"><span class="reco-icono">▶</span><span class="reco-marca">Canal de YouTube</span><span class="reco-chip">Video</span></span>
+  <span class="reco-cuerpo">
+    <span class="reco-titulo">QuantumFracture</span>
+    <span class="reco-texto">Animaciones que explican lo más raro del universo: física, astronomía y matemáticas.</span>
+  </span>
+</a><a class="reco" data-i="6" href="https://phet.colorado.edu/es/" target="_blank" rel="noopener" hidden>
+  <span class="reco-portada reco-fondo-sitio"><span class="reco-icono">🌎</span><span class="reco-marca">Universidad de Colorado</span><span class="reco-chip">Sitio</span></span>
+  <span class="reco-cuerpo">
+    <span class="reco-titulo">Simulaciones PhET</span>
+    <span class="reco-texto">Simulaciones gratis de química, física, biología y matemáticas para experimentar desde el celular.</span>
+  </span>
+</a><a class="reco" data-i="7" href="https://www.youtube.com/@dateunvlog" target="_blank" rel="noopener" hidden>
+  <span class="reco-portada reco-fondo-video"><span class="reco-icono">▶</span><span class="reco-marca">Canal de YouTube</span><span class="reco-chip">Video</span></span>
+  <span class="reco-cuerpo">
+    <span class="reco-titulo">Date un Vlog</span>
+    <span class="reco-texto">Divulgación de física y ciencia en general, con explicaciones sencillas y mucho humor.</span>
+  </span>
+</a><a class="reco" data-i="8" href="https://es.khanacademy.org/" target="_blank" rel="noopener" hidden>
+  <span class="reco-portada reco-fondo-sitio"><span class="reco-icono">🌎</span><span class="reco-marca">Khan Academy</span><span class="reco-chip">Sitio</span></span>
+  <span class="reco-cuerpo">
+    <span class="reco-titulo">Khan Academy en español</span>
+    <span class="reco-texto">Cursos gratis con videos y ejercicios de matemáticas, química, biología y más. Útil para repasar antes de un examen.</span>
+  </span>
+</a><a class="reco" data-i="9" href="https://cuentame.inegi.org.mx/" target="_blank" rel="noopener" hidden>
+  <span class="reco-portada reco-fondo-sitio"><span class="reco-icono">🌎</span><span class="reco-marca">INEGI</span><span class="reco-chip">Sitio</span></span>
+  <span class="reco-cuerpo">
+    <span class="reco-titulo">Cuéntame de México</span>
+    <span class="reco-texto">Datos de población, territorio y economía de México explicados de forma sencilla. Sirve para trabajos de estadística.</span>
+  </span>
 </a></div>
 </aside>
+<script>
+(function () {
+  // Cada semana (de lunes a domingo) se muestran 4 recomendados distintos del banco.
+  var items = document.querySelectorAll("#reco-lista .reco"), n = items.length, k = Math.min(4, n);
+  if (!n) return;
+  var semana = Math.floor((Date.now() / 86400000 + 3) / 7);
+  var inicio = (semana * k) % n;
+  items.forEach(function (el) { el.hidden = true; });
+  for (var j = 0; j < k; j++) items[(inicio + j) % n].hidden = false;
+})();
+</script>
 </div>
 <script src="filtros.js"></script>
 </main>

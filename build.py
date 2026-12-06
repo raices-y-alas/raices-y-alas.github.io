@@ -250,7 +250,7 @@ def recomendados_html():
         return ""
     items = yaml.safe_load(ruta.read_text(encoding="utf-8")) or []
     tarjetas = []
-    for r in items:
+    for i, r in enumerate(items):
         tipo = r.get("tipo", "sitio")
         if r.get("imagen"):
             # Imagen propia en contenido/recomendados/ (opcional)
@@ -260,7 +260,8 @@ def recomendados_html():
                 f'<span class="reco-icono">{ICONOS_RECOMENDADO.get(tipo, "🌎")}</span>'
                 f'<span class="reco-marca">{esc(r.get("fuente", ""))}</span>'
             )
-        tarjetas.append(f"""<a class="reco" href="{esc(r['enlace'])}" target="_blank" rel="noopener">
+        oculto = " hidden" if i >= 4 else ""
+        tarjetas.append(f"""<a class="reco" data-i="{i}" href="{esc(r['enlace'])}" target="_blank" rel="noopener"{oculto}>
   <span class="reco-portada reco-fondo-{esc(tipo)}">{portada}<span class="reco-chip">{TIPOS_RECOMENDADO.get(tipo, 'Sitio')}</span></span>
   <span class="reco-cuerpo">
     <span class="reco-titulo">{esc(r['titulo'])}</span>
@@ -269,9 +270,20 @@ def recomendados_html():
 </a>""")
     return f"""<aside class="recomendados" aria-label="Contenido recomendado">
   <h2>Recomendado para ti</h2>
-  <p class="nota-reco">Lecturas, videos e imágenes elegidos por el docente.</p>
-  <div class="reco-lista">{''.join(tarjetas)}</div>
-</aside>"""
+  <p class="nota-reco">Lecturas, videos e imágenes elegidos por el docente. Cambian cada semana.</p>
+  <div class="reco-lista" id="reco-lista">{''.join(tarjetas)}</div>
+</aside>
+<script>
+(function () {{
+  // Cada semana (de lunes a domingo) se muestran 4 recomendados distintos del banco.
+  var items = document.querySelectorAll("#reco-lista .reco"), n = items.length, k = Math.min(4, n);
+  if (!n) return;
+  var semana = Math.floor((Date.now() / 86400000 + 3) / 7);
+  var inicio = (semana * k) % n;
+  items.forEach(function (el) {{ el.hidden = true; }});
+  for (var j = 0; j < k; j++) items[(inicio + j) % n].hidden = false;
+}})();
+</script>"""
 
 
 TIPOS_MATERIAL = {
@@ -376,6 +388,44 @@ def tarjeta_noticia(t, base):
 </article>"""
 
 
+def cargar_noticias():
+    ruta = CONTENIDO / "noticias.yaml"
+    if not ruta.exists():
+        return []
+    items = yaml.safe_load(ruta.read_text(encoding="utf-8")) or []
+    items.sort(key=lambda n: str(n.get("fecha", "")), reverse=True)
+    return items
+
+
+def noticia_html(n, grande=True):
+    parrafos = "".join(f"<p>{esc(p.strip())}</p>" for p in str(n.get("resumen", "")).split("\n\n") if p.strip())
+    importa = f'<p class="importa"><strong>¿Por qué te importa?</strong> {esc(n["por_que_importa"])}</p>' if n.get("por_que_importa") else ""
+    return f"""<article class="noticia-semana{' grande' if grande else ''}">
+  <p class="noticia-etiqueta">📰 Noticia de la semana · {fecha_texto(n.get('fecha', ''))}</p>
+  <h3>{esc(n['titulo'])}</h3>
+  {parrafos}
+  {importa}
+  <p class="noticia-fuente">Fuente: <a href="{esc(n['enlace'])}" target="_blank" rel="noopener">{esc(n.get('fuente', 'Ver nota original'))}</a></p>
+</article>"""
+
+
+def noticia_inicio(noticias):
+    if not noticias:
+        return ""
+    return f"""<section class="seccion-noticia" aria-label="Noticia de la semana">
+  {noticia_html(noticias[0])}
+  <p class="centro"><a class="leer-mas" href="noticias.html">Noticias anteriores →</a></p>
+</section>"""
+
+
+def construir_noticias(noticias):
+    lista = "".join(noticia_html(n, grande=False) for n in noticias) or "<p>Todavía no hay noticias.</p>"
+    contenido = f"""<section class="autor"><h1>Noticias</h1>
+  <p>Cada semana, una noticia del mundo académico y escolar que vale la pena conocer.</p></section>
+<div class="lista-noticias">{lista}</div>"""
+    (SALIDA / "noticias.html").write_text(pagina("Noticias", contenido, ""), encoding="utf-8")
+
+
 def construir_inicio(trabajos):
     base = ""
     ultimas = "".join(tarjeta_noticia(t, base) for t in trabajos[:3])
@@ -400,6 +450,7 @@ def construir_inicio(trabajos):
     <a class="boton" href="acerca.html">Saber más</a>
   </div>
 </section>
+{noticia_inicio(cargar_noticias())}
 {destacados_html(trabajos, base)}
 <section class="ultimas">
   <h2 class="titulo-centro">Últimas publicaciones</h2>
@@ -532,6 +583,7 @@ def main():
     trabajos = cargar_trabajos()
     construir_inicio(trabajos)
     construir_muro(trabajos)
+    construir_noticias(cargar_noticias())
     for t in trabajos:
         construir_trabajo(t)
     construir_autores(trabajos)
