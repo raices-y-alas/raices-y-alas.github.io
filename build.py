@@ -81,9 +81,12 @@ def pagina(titulo, contenido, base, descripcion=""):
   <nav>
     <a href="{base}index.html">Inicio</a>
     <a href="{base}trabajos.html">Trabajos</a>
-    <a href="{base}autores/index.html">Autores</a>
     <a href="{base}material.html">Material</a>
+    <a href="{base}juegos.html">Juegos</a>
+    <a href="{base}convocatorias.html">Convocatorias</a>
+    <a href="{base}autores/index.html">Autores</a>
     <a href="{base}acerca.html">Acerca</a>
+    <a href="{base}buscar.html" aria-label="Buscar">🔍</a>
   </nav>
 </header>
 <main>
@@ -478,6 +481,167 @@ def construir_noticias(noticias):
     (SALIDA / "noticias.html").write_text(pagina("Noticias", contenido, ""), encoding="utf-8")
 
 
+
+MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+
+def cargar_yaml(nombre, defecto):
+    ruta = CONTENIDO / nombre
+    return (yaml.safe_load(ruta.read_text(encoding="utf-8")) if ruta.exists() else None) or defecto
+
+
+def tarjeta_convocatoria(c):
+    cierre = c.get("cierre")
+    if cierre:
+        fecha = f'<span class="conv-fecha"><span class="conv-dia">{cierre.day}</span><span class="conv-mes">{MESES_CORTOS[cierre.month - 1]} {cierre.year}</span></span>'
+        data = f' data-cierre="{cierre.isoformat()}"'
+    else:
+        fecha = '<span class="conv-fecha sin-fecha"><span class="conv-dia">📌</span><span class="conv-mes">Sin fecha fija</span></span>'
+        data = ""
+    niveles = "".join(f'<span class="etiqueta">{esc(n)}</span>' for n in c.get("nivel", []))
+    cuando = f'<p class="conv-cuando">{esc(c["cuando"])}</p>' if c.get("cuando") else ""
+    return f"""<article class="convocatoria"{data}>
+  {fecha}
+  <div class="conv-cuerpo">
+    <p class="conv-tema">{esc(c.get('tema', ''))} <span class="conv-faltan"></span></p>
+    <h3>{esc(c['titulo'])}</h3>
+    <p class="conv-organiza">{esc(c.get('organiza', ''))}</p>
+    {cuando}
+    <p>{esc(c.get('descripcion', ''))}</p>
+    <div class="conv-pie">{niveles}<a class="accion" href="{esc(c['enlace'])}" target="_blank" rel="noopener">Ver convocatoria</a></div>
+  </div>
+</article>"""
+
+
+SCRIPT_CONVOCATORIAS = """<script>
+(function () {
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  var cerradas = document.getElementById("conv-cerradas");
+  document.querySelectorAll(".convocatoria[data-cierre]").forEach(function (c) {
+    var f = new Date(c.dataset.cierre + "T23:59:59");
+    var dias = Math.ceil((f - hoy) / 86400000);
+    var faltan = c.querySelector(".conv-faltan");
+    if (f < new Date()) { c.classList.add("cerrada"); faltan.textContent = "· Cerrada"; if (cerradas) { cerradas.appendChild(c); cerradas.parentNode.hidden = false; } else c.hidden = true; }
+    else if (dias <= 14) { faltan.textContent = dias <= 1 ? "· ¡Cierra hoy!" : "· Faltan " + dias + " días"; c.classList.add("urgente"); }
+  });
+  var inicio = document.querySelector(".conv-inicio .conv-lista");
+  if (inicio) Array.prototype.slice.call(inicio.children, 3).forEach(function (c) { if (!c.hidden) c.hidden = true; });
+})();
+</script>"""
+
+
+def construir_convocatorias(convs):
+    con = sorted([c for c in convs if c.get("cierre")], key=lambda c: c["cierre"])
+    sin = [c for c in convs if not c.get("cierre")]
+    contenido = f"""<section class="autor">
+  <h1>Convocatorias</h1>
+  <p>Concursos, ferias de ciencia, olimpiadas, becas y apoyos para estudiantes de todo México. Revisa la fecha de cierre y entra a la convocatoria oficial antes de registrarte.</p>
+</section>
+<h2>Con fecha de cierre</h2>
+<div class="conv-lista">{''.join(tarjeta_convocatoria(c) for c in con)}</div>
+<h2>Sin fecha fija o por anunciarse</h2>
+<div class="conv-lista">{''.join(tarjeta_convocatoria(c) for c in sin)}</div>
+<details class="conv-cerradas-caja" hidden><summary>Ya cerraron</summary><div class="conv-lista" id="conv-cerradas"></div></details>
+<p class="nota-reco">¿Conoces una convocatoria que falte? Díselo a tu docente.</p>
+{SCRIPT_CONVOCATORIAS}"""
+    (SALIDA / "convocatorias.html").write_text(
+        pagina("Convocatorias", contenido, "", "Calendario de concursos, ferias de ciencia, olimpiadas y becas para estudiantes de México."),
+        encoding="utf-8")
+
+
+def convocatorias_inicio(convs):
+    con = sorted([c for c in convs if c.get("cierre")], key=lambda c: c["cierre"])
+    if not con:
+        return ""
+    return f"""<section class="conv-inicio" aria-label="Convocatorias">
+  <div class="titulo-seccion"><h2>Próximos cierres de convocatorias</h2><a href="convocatorias.html">Ver calendario →</a></div>
+  <div class="conv-lista">{''.join(tarjeta_convocatoria(c) for c in con)}</div>
+</section>"""
+
+
+def juegos_inicio():
+    return """<section class="juegos-inicio">
+  <div class="juegos-texto">
+    <p class="conv-tema">🎯 Reto de la semana</p>
+    <h2 id="reto-titulo">Pon a prueba lo que sabes</h2>
+    <p>Cada lunes hay un reto nuevo de 5 preguntas. También hay memorama, ordenar oraciones, escribir y pronunciar en inglés.</p>
+    <a class="boton" href="juegos.html#reto">Jugar el reto</a> <a class="boton-claro" href="juegos.html">Ver todos los juegos</a>
+  </div>
+</section>"""
+
+
+def construir_juegos(datos):
+    tiles = [
+        ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
+        ("memorama", "🧠", "Memorama", "Encuentra las parejas: verbos, elementos y conceptos."),
+        ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
+        ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
+        ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
+    ]
+    menu = "".join(f"""<a class="juego-tile juego-{k}" href="#{k}"><span class="juego-ico">{i}</span><span><strong>{t}</strong><span>{d}</span></span>{'<span id="reto-estado" class="reto-estado"></span>' if k == 'reto' else ''}</a>""" for k, i, t, d in tiles)
+    contenido = f"""<section id="menu-juegos">
+  <section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tu racha y tus récords se guardan en tu teléfono.</p>
+  <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
+  <div class="juegos-menu">{menu}</div>
+</section>
+<section id="juego" class="juego-panel" hidden></section>
+<script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
+<script src="juegos.js?v={version('juegos.js')}"></script>"""
+    (SALIDA / "juegos.html").write_text(
+        pagina("Juegos", contenido, "", "Reto de la semana y juegos para repasar química, sustentabilidad, biología e inglés desde el celular."),
+        encoding="utf-8")
+
+
+def construir_buscar(trabajos, material, noticias, convs):
+    idx = []
+    for t in trabajos:
+        idx.append({"t": t["titulo"], "c": "Trabajo · " + TIPOS[t["tipo"]],
+                    "d": t["resumen"], "u": f"trabajos/{t['slug']}.html",
+                    "x": " ".join([", ".join(t["autores"]), t["materia"], t["nivel"], " ".join(t.get("palabras_clave", []))])})
+    for m in material["publicaciones"]:
+        idx.append({"t": m["titulo"], "c": TIPOS_MATERIAL.get(m.get("tipo"), ("Material",))[0], "d": m.get("descripcion", ""),
+                    "u": "material.html#libros", "x": m.get("subtitulo", "")})
+    for m in material["clases"]:
+        idx.append({"t": m["titulo"], "c": f"Material de clase · {m['materia']}", "d": f"{TIPOS_MATERIAL.get(m.get('tipo'), ('Material',))[0]} · Ciclo {m['ciclo']}",
+                    "u": f"material/{m['archivo']}", "x": m["nivel"]})
+    for m in material["formatos"]:
+        idx.append({"t": m["titulo"], "c": "Formato", "d": m.get("descripcion", ""), "u": f"material/{m['archivo']}", "x": ""})
+    for n in noticias:
+        idx.append({"t": n["titulo"], "c": "Noticia", "d": n.get("fuente", ""), "u": "noticias.html", "x": " ".join(str(v) for v in n.values())})
+    for c in convs:
+        idx.append({"t": c["titulo"], "c": "Convocatoria · " + c.get("tema", ""), "d": c.get("cuando") or f"Cierra el {fecha_texto(c['cierre'])}", "u": "convocatorias.html",
+                    "x": c.get("descripcion", "") + " " + c.get("organiza", "")})
+    contenido = f"""<section class="autor"><h1>Buscar</h1>
+  <form class="buscador" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Busca un tema, un autor, una materia…" autocomplete="off" autofocus aria-label="Buscar"></form>
+  <p class="nota-reco" id="q-info">Busca entre trabajos, material de clase, libros, noticias y convocatorias.</p></section>
+<ul class="resultados" id="resultados"></ul>
+<script>
+(function () {{
+  var I = {json.dumps(idx, ensure_ascii=False)};
+  var n = function (t) {{ return (t || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, ""); }};
+  I.forEach(function (r) {{ r.b = n(r.t + " " + r.c + " " + r.d + " " + r.x); r.tn = n(r.t); }});
+  var q = document.getElementById("q"), ul = document.getElementById("resultados"), info = document.getElementById("q-info");
+  function busca() {{
+    var palabras = n(q.value).split(/\\s+/).filter(Boolean);
+    ul.innerHTML = "";
+    if (!palabras.length) {{ info.textContent = "Busca entre trabajos, material de clase, libros, noticias y convocatorias."; return; }}
+    var res = I.filter(function (r) {{ return palabras.every(function (p) {{ return r.b.indexOf(p) >= 0; }}); }})
+      .sort(function (a, b) {{ return palabras.filter(function (p) {{ return b.tn.indexOf(p) >= 0; }}).length - palabras.filter(function (p) {{ return a.tn.indexOf(p) >= 0; }}).length; }});
+    info.textContent = res.length ? res.length + (res.length === 1 ? " resultado" : " resultados") : "No encontré nada. Prueba con otra palabra.";
+    res.slice(0, 50).forEach(function (r) {{
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = r.u; a.innerHTML = "<span class='res-cat'></span><strong></strong><span class='res-desc'></span>";
+      a.children[0].textContent = r.c; a.children[1].textContent = r.t; a.children[2].textContent = r.d;
+      li.appendChild(a); ul.appendChild(li);
+    }});
+    history.replaceState(null, "", "?q=" + encodeURIComponent(q.value));
+  }}
+  q.addEventListener("input", busca);
+  var p = new URLSearchParams(location.search).get("q"); if (p) {{ q.value = p; busca(); }}
+}})();
+</script>"""
+    (SALIDA / "buscar.html").write_text(pagina("Buscar", contenido, "", "Busca trabajos, material, noticias y convocatorias de Raíces y Alas."), encoding="utf-8")
+
 def construir_inicio(trabajos):
     base = ""
     ultimas = "".join(tarjeta_noticia(t, base) for t in trabajos[:3])
@@ -503,13 +667,17 @@ def construir_inicio(trabajos):
   </div>
 </section>
 {noticia_inicio(cargar_noticias())}
+{juegos_inicio()}
 {destacados_html(trabajos, base)}
 <section class="ultimas">
   <h2 class="titulo-centro">Últimas publicaciones</h2>
   <div class="noticias">{ultimas}</div>
   <p class="centro"><a class="boton" href="trabajos.html">Ver todos los trabajos</a></p>
 </section>
-{material_inicio(cargar_material(), base)}"""
+{convocatorias_inicio(cargar_yaml('convocatorias.yaml', []))}
+{material_inicio(cargar_material(), base)}
+{SCRIPT_CONVOCATORIAS}
+<script>window.JUEGOS = {json.dumps({'retos': [{'titulo': r['titulo'], 'materia': r['materia']} for r in cargar_yaml('juegos.yaml', {}).get('retos', [])]}, ensure_ascii=False)};(function(){{var R=window.JUEGOS.retos;if(!R.length)return;var s=Math.floor((Date.now()/86400000+3)/7);var r=R[((s%R.length)+R.length)%R.length];document.getElementById('reto-titulo').textContent=r.titulo+' · '+r.materia;}})();</script>"""
     (SALIDA / "index.html").write_text(pagina("", contenido, base), encoding="utf-8")
 
 
@@ -641,6 +809,10 @@ def main():
     construir_autores(trabajos)
     construir_material(cargar_material())
     construir_paginas()
+    convs = cargar_yaml('convocatorias.yaml', [])
+    construir_convocatorias(convs)
+    construir_juegos(cargar_yaml('juegos.yaml', {}))
+    construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
     print(f"Listo: {len(trabajos)} trabajos en {SALIDA}")
 
 
