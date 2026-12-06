@@ -564,16 +564,37 @@ def juegos_inicio():
   <div class="juegos-texto">
     <p class="conv-tema">🎯 Reto de la semana</p>
     <h2 id="reto-titulo">Pon a prueba lo que sabes</h2>
-    <p>Cada lunes hay un reto nuevo de 5 preguntas. También hay memorama, ordenar oraciones, escribir y pronunciar en inglés.</p>
+    <p>Cada lunes hay un reto nuevo de 5 preguntas. También hay memorama con imágenes, palabra secreta, sopa de letras y juegos para escribir y pronunciar en inglés.</p>
     <a class="boton" href="juegos.html#reto">Jugar el reto</a> <a class="boton-claro" href="juegos.html">Ver todos los juegos</a>
   </div>
 </section>"""
 
 
+def emoji_img(e):
+    """Ruta del SVG de Twemoji para un emoji, o None si no está en estaticos/juegos-img/."""
+    codigo = "-".join(f"{ord(c):x}" for c in str(e) if ord(c) != 0xFE0F)
+    if (ESTATICOS / "juegos-img" / f"{codigo}.svg").exists():
+        return f"juegos-img/{codigo}.svg"
+    print(f"Aviso: falta la imagen de {e} ({codigo}.svg) en estaticos/juegos-img/; se usará el emoji.")
+    return None
+
+
 def construir_juegos(datos):
+    datos = dict(datos)
+    memo = []
+    for m in datos.get("memorama", []):
+        m = dict(m)
+        if m.get("imagenes"):
+            m["pares"] = [[{"img": emoji_img(a), "alt": a}, b] for a, b in m["pares"]]
+        memo.append(m)
+    datos["memorama"] = memo
+    datos["escribe"] = [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in datos.get("escribe", [])]
+    datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
     tiles = [
         ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
-        ("memorama", "🧠", "Memorama", "Encuentra las parejas: verbos, elementos y conceptos."),
+        ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),
+        ("palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos. Las letras te dan pistas."),
+        ("sopa", "🔤", "Sopa de letras", "Encuentra 8 palabras escondidas de cada materia."),
         ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
         ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
         ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
@@ -586,6 +607,7 @@ def construir_juegos(datos):
 </section>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
+<p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0.</p>
 <script src="juegos.js?v={version('juegos.js')}"></script>"""
     (SALIDA / "juegos.html").write_text(
         pagina("Juegos", contenido, "", "Reto de la semana y juegos para repasar química, sustentabilidad, biología e inglés desde el celular."),
@@ -786,7 +808,10 @@ def main():
         shutil.rmtree(SALIDA)
     (SALIDA / "trabajos").mkdir(parents=True)
     for f in ESTATICOS.iterdir():
-        shutil.copy(f, SALIDA / f.name)
+        if f.is_dir():
+            shutil.copytree(f, SALIDA / f.name)
+        else:
+            shutil.copy(f, SALIDA / f.name)
     medios = CONTENIDO / "trabajos" / "medios"
     if medios.exists():
         shutil.copytree(medios, SALIDA / "trabajos" / "medios")

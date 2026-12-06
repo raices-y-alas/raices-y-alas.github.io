@@ -1,7 +1,8 @@
 # Juegos de Raíces y Alas. Todo funciona en el navegador del celular, sin cuentas.
 # retos: banco del "Reto de la semana". Cada semana el sitio muestra el siguiente, en orden y rotando solo.
 #   r es el número de la opción correcta, contando desde 0.
-# memorama: parejas para voltear. ordena: oraciones en inglés. escribe: palabras para escribir en inglés.
+# memorama: parejas para voltear (con imágenes). sopa: sopa de letras. palabra: palabra secreta.
+# ordena: oraciones en inglés. escribe: palabras para escribir en inglés.
 # pronuncia: frases en inglés para decir en voz alta (usa el micrófono del celular).
 retos:
 - titulo: Enlaces químicos
@@ -189,12 +190,103 @@ retos:
     r: 1
     explica: Homework es la tarea que se hace fuera de clase. Housework es el quehacer de la casa.
 memorama:
-- titulo: Verbos irregulares
-  pares: [[go, went], [eat, ate], [see, saw], [buy, bought], [write, wrote], [speak, spoke], [take, took], [make, made]]
-- titulo: Elementos químicos
-  pares: [[Na, Sodio], [K, Potasio], [Fe, Hierro], [Cu, Cobre], [Ag, Plata], [Au, Oro], [Pb, Plomo], [Hg, Mercurio]]
-- titulo: Conceptos de sustentabilidad
-  pares: [[Huella ecológica, Hectáreas globales], [Agenda 21, Río 1992], [Obsolescencia, Durar poco], [Polinización, Servicio ambiental], [Acuífero, Agua subterránea], [Reciclar, Volver a usar material]]
+# Cada juego tiene materia y título. Con imagenes: si, el primer elemento de cada pareja es un emoji
+# que se muestra como ilustración (las imágenes están en estaticos/juegos-img/, de Twemoji).
+# Se juegan 6 u 8 parejas al azar de cada lista, así que conviene tener 10 o más.
+- materia: Desarrollo Sustentable
+  titulo: Vivir sustentable
+  imagenes: si
+  pares: [["♻️", Reciclar], ["☀️", Energía solar], ["🌬️", Energía eólica], ["🚲", Movilidad sustentable], ["💧", Cuidar el agua], ["🏭", Contaminación del aire], ["🗑️", Residuos sólidos], ["🌍", Huella ecológica], ["🛍️", Consumo responsable], ["🌽", Milpa], ["💡", Ahorro de energía], ["🛢️", Combustible fósil]]
+- materia: Desarrollo Sustentable
+  titulo: Conceptos clave
+  pares: [[Huella ecológica, Hectáreas globales], [Agenda 21, Río 1992], [Obsolescencia, Durar poco], [Polinización, Servicio ambiental], [Acuífero, Agua subterránea], [Reciclar, Volver a usar material], [Costo externo, Daño que paga otro], [Energía renovable, No se agota]]
+- materia: Química
+  titulo: La química de todos los días
+  imagenes: si
+  pares: [["🧂", NaCl], ["💧", H₂O], ["🍋", Ácido], ["🧼", Base], ["🧊", Sólido], ["💨", Gas], ["🔥", Combustión], ["⚖️", Masa], ["🌡️", Temperatura], ["🧪", Tubo de ensayo], ["⚛️", Átomo], ["🥇", Au], ["🫧", CO₂], ["🧲", Fe]]
+- materia: Química
+  titulo: Símbolos químicos
+  pares: [[Na, Sodio], [K, Potasio], [Fe, Hierro], [Cu, Cobre], [Ag, Plata], [Au, Oro], [Pb, Plomo], [Hg, Mercurio], [Ca, Calcio], [Zn, Zinc]]
+- materia: Ecología y medio ambiente
+  titulo: Seres vivos y ecosistemas
+  imagenes: si
+  pares: [["🐝", Polinizador], ["🍄", Descomponedor], ["🌱", Productor], ["🦅", Depredador], ["🐛", Herbívoro], ["🌵", Desierto], ["🌳", Bosque], ["🪸", Arrecife de coral], ["🌧️", Precipitación], ["🐺", Especie en peligro], ["🦋", Metamorfosis], ["🍃", Fotosíntesis], ["🐸", Anfibio], ["🦠", Microorganismo]]
+- materia: Inglés
+  titulo: Vocabulary
+  imagenes: si
+  pares: [["🍎", apple], ["🐶", dog], ["📚", books], ["🏠", house], ["🚌", bus], ["⚽", soccer], ["🎸", guitar], ["✈️", airplane], ["🍕", pizza], ["🐱", cat], ["☕", coffee], ["🌧️", rain], ["🏫", school], ["👟", sneakers], ["📱", cell phone]]
+- materia: Inglés
+  titulo: Verbos irregulares
+  pares: [[go, went], [eat, ate], [see, saw], [buy, bought], [write, wrote], [speak, spoke], [take, took], [make, made], [drink, drank], [come, came]]
+sopa:
+# Sopa de letras: palabras de hasta 10 letras, sin acentos. Cada juego toma 8 al azar.
+  Desarrollo Sustentable: [RECICLAR, ENERGIA, SOLAR, EOLICA, AGUA, RESIDUOS, HUELLA, CONSUMO, AGENDA, SUELO, BIOMASA, REUSAR, COMPOSTA, EQUIDAD, ECONOMIA]
+  Química: [ATOMO, MOLECULA, ENLACE, ION, ACIDO, BASE, PROTON, NEUTRON, ELECTRON, MASA, MEZCLA, ELEMENTO, REACCION, VALENCIA, ISOTOPO]
+  Ecología y medio ambiente: [ECOSISTEMA, BIOMA, HABITAT, NICHO, ESPECIE, POBLACION, DESIERTO, BOSQUE, ARRECIFE, ACUIFERO, POLINIZAR, CADENA, PRESA, HONGO, MANGLAR]
+  Inglés: [TEACHER, SCHOOL, FRIEND, FAMILY, HOUSE, WATER, APPLE, GREEN, PLANET, RIVER, FOREST, ANIMAL, MONDAY, KITCHEN, WINDOW]
+palabra:
+# Palabra secreta: palabras de 4 a 7 letras, sin acentos, con su pista.
+  Desarrollo Sustentable:
+  - [SOLAR, "Energía que llega del Sol y se aprovecha con paneles."]
+  - [EOLICA, "Energía que se obtiene del viento."]
+  - [REUSAR, "Usar otra vez algo en lugar de tirarlo."]
+  - [HUELLA, "La ecológica mide lo que consumimos del planeta."]
+  - [CONSUMO, "Lo que compramos y usamos. Puede ser responsable."]
+  - [AGENDA, "La 21 y la 2030 son planes de la ONU."]
+  - [RESIDUO, "Lo que sobra después de usar algo. Se separa para reciclar."]
+  - [EQUIDAD, "Que todos tengan las mismas oportunidades."]
+  - [BIOGAS, "Gas que sale de la basura orgánica y sirve de combustible."]
+  - [AHORRO, "Gastar menos agua o luz."]
+  - [CLIMA, "El cambio de este preocupa a todo el mundo."]
+  - [SUELO, "Capa de tierra donde crecen las plantas. Se erosiona."]
+  - [MILPA, "Siembra tradicional de maíz, frijol y calabaza."]
+  - [BASURA, "Si no se separa, termina en el tiradero."]
+  Química:
+  - [ATOMO, "La partícula más pequeña de un elemento."]
+  - [ACIDO, "Tiene pH menor que 7, como el limón."]
+  - [PROTON, "Partícula con carga positiva del núcleo."]
+  - [ENLACE, "Une a los átomos. Puede ser iónico o covalente."]
+  - [MEZCLA, "Dos o más sustancias juntas que se pueden separar."]
+  - [CATION, "Ion con carga positiva."]
+  - [ANION, "Ion con carga negativa."]
+  - [METAL, "Brilla, conduce la electricidad y está a la izquierda de la tabla."]
+  - [OXIDO, "Compuesto de un elemento con oxígeno."]
+  - [SODIO, "Elemento Na. Forma la sal con el cloro."]
+  - [CARBONO, "Elemento C, la base de la química de la vida."]
+  - [ISOTOPO, "Átomo del mismo elemento con distinto número de neutrones."]
+  - [VAPOR, "Agua en estado gaseoso."]
+  - [SOLUTO, "Lo que se disuelve en una disolución."]
+  Ecología y medio ambiente:
+  - [BIOMA, "Gran región con clima, plantas y animales parecidos."]
+  - [NICHO, "El papel que cumple una especie en su ecosistema."]
+  - [HABITAT, "El lugar donde vive un ser vivo."]
+  - [ESPECIE, "Grupo de seres vivos que se reproducen entre sí."]
+  - [BOSQUE, "Ecosistema con muchos árboles."]
+  - [HONGO, "Descomponedor como el champiñón."]
+  - [PRESA, "Animal que es cazado por un depredador."]
+  - [ABEJA, "Insecto polinizador que hace miel."]
+  - [CORAL, "Animal marino que forma arrecifes."]
+  - [SELVA, "Ecosistema cálido y húmedo con gran biodiversidad."]
+  - [MANGLAR, "Bosque de árboles que crecen en agua salada de la costa."]
+  - [CADENA, "La alimenticia muestra quién se come a quién."]
+  - [LIQUEN, "Alianza de un hongo y un alga sobre las rocas."]
+  - [MUSGO, "Planta pequeña sin vasos que vive en lugares húmedos."]
+  Inglés:
+  - [APPLE, "manzana"]
+  - [HOUSE, "casa"]
+  - [WATER, "agua"]
+  - [GREEN, "verde"]
+  - [RIVER, "río"]
+  - [PLANET, "planeta"]
+  - [FOREST, "bosque"]
+  - [SCHOOL, "escuela"]
+  - [FRIEND, "amigo o amiga"]
+  - [TEACHER, "maestro o maestra"]
+  - [KITCHEN, "cocina"]
+  - [WINDOW, "ventana"]
+  - [LEARN, "aprender"]
+  - [HAPPY, "feliz"]
+  - [CLOUD, "nube"]
 ordena:
 - I go to school by bus
 - She is my best friend
