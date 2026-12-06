@@ -10,9 +10,34 @@
   var raiz = $("#panel-clase"), N = window.RANube, quitar = null;
   if (!window.RA_FIREBASE && !N.local) { raiz.appendChild(el("p", "aviso", "Falta conectar Firebase.")); return; }
 
+  var yo = null;
+  function acceso(msg) {
+    raiz.innerHTML = "";
+    var caja = el("div", "papa-config"); raiz.appendChild(caja);
+    caja.appendChild(el("p", "papa-etiqueta", "🔒 Solo para el docente"));
+    if (msg) caja.appendChild(el("p", "quiz-explica mal", msg));
+    var f = el("form", "acceso-docente");
+    var c = el("input"); c.type = "email"; c.placeholder = "Correo"; c.autocomplete = "username";
+    var k = el("input"); k.type = "password"; k.placeholder = "Contraseña"; k.autocomplete = "current-password";
+    var b = el("button", "boton", "Entrar"); b.type = "submit";
+    f.appendChild(c); f.appendChild(k); f.appendChild(b); caja.appendChild(f);
+    f.onsubmit = function (e) {
+      e.preventDefault(); if (!c.value || !k.value) return;
+      b.disabled = true; b.textContent = "Entrando…";
+      N.docente.entrar(c.value.trim(), k.value).then(function (u) { yo = u; ruta(); })
+        .catch(function (er) { acceso(/network/.test(er && er.code || "") ? "No se pudo conectar. Revisa tu internet." : "Correo o contraseña incorrectos."); });
+    };
+  }
+  function barraDocente() {
+    var bar = el("p", "nota-reco docente-barra", "Sesión de " + yo.correo + " · ");
+    var s = el("a", null, "Cerrar sesión"); s.href = "#";
+    s.onclick = function (e) { e.preventDefault(); N.docente.salir().then(function () { yo = null; location.hash = ""; acceso(); }); };
+    bar.appendChild(s); raiz.appendChild(bar);
+  }
   function inicio(msg) {
     if (quitar) { quitar(); quitar = null; }
     raiz.innerHTML = "";
+    barraDocente();
     var caja = el("div", "papa-config"); raiz.appendChild(caja);
     if (msg) caja.appendChild(el("p", "quiz-explica mal", msg));
     caja.appendChild(el("p", "papa-etiqueta", "Nueva sesión"));
@@ -43,12 +68,13 @@
 
   function sesion(c) {
     raiz.innerHTML = "";
+    barraDocente();
     var v = el("a", "volver", "← Mis sesiones"); v.href = "#"; raiz.appendChild(v);
     var cab = el("div", "papa-config"); raiz.appendChild(cab);
     var cuerpo = el("div"); raiz.appendChild(cuerpo);
     cab.appendChild(el("p", null, "Cargando…"));
     quitar = N.clase.escuchar(c, function (s) {
-      if (!s) { cab.innerHTML = ""; cab.appendChild(el("p", "quiz-explica mal", "No encontré la sesión " + c + " o se abrió en otro celular.")); return; }
+      if (!s) { cab.innerHTML = ""; cab.appendChild(el("p", "quiz-explica mal", "No encontré la sesión " + c + " o no es de tu cuenta.")); return; }
       cab.innerHTML = ""; cuerpo.innerHTML = "";
       cab.appendChild(el("p", "papa-etiqueta", s.titulo || "Sesión"));
       cab.appendChild(el("p", "cartas-codigo", c));
@@ -101,6 +127,7 @@
 
   function ruta() {
     if (quitar) { quitar(); quitar = null; }
+    if (!yo) { raiz.innerHTML = ""; raiz.appendChild(el("p", "nota-reco", "Cargando…")); return N.docente.actual().then(function (u) { if (u) { yo = u; ruta(); } else acceso(); }).catch(function () { acceso("No se pudo conectar. Revisa tu internet."); }); }
     var h = location.hash.slice(1).toUpperCase();
     if (/^[A-Z0-9]{5}$/.test(h)) sesion(h); else inicio();
   }

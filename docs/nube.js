@@ -1,24 +1,51 @@
 // Conexión a Firebase compartida por el juego de cartas, el registro de clase y el panel del docente.
 // window.RA_FIREBASE trae la configuración (la pone build.py). Carga firebase.js solo cuando hace falta.
 window.RANube = (function () {
-  var promesa = null;
-  function conectar() {
-    if (promesa) return promesa;
-    promesa = new Promise(function (ok, mal) {
+  var local = /[?&]local=1/.test(location.search);
+  var base = null, promesa = null;
+  // Carga el SDK y espera a saber si ya hay alguien con sesión (el docente, por ejemplo).
+  function cargar() {
+    if (base) return base;
+    base = new Promise(function (ok, mal) {
       if (!window.RA_FIREBASE) return mal(new Error("sin configuración"));
       var listo = function () {
-        var F = window.RAFirebase, app = F.initializeApp(window.RA_FIREBASE);
-        var db = F.getDatabase(app);
-        F.signInAnonymously(F.getAuth(app)).then(function (c) { ok({ uid: c.user.uid, F: F, db: db }); }).catch(mal);
+        var F = window.RAFirebase, app = F.initializeApp(window.RA_FIREBASE), auth = F.getAuth(app);
+        auth.authStateReady().then(function () { ok({ F: F, auth: auth, db: F.getDatabase(app) }); }).catch(mal);
       };
       if (window.RAFirebase) return listo();
       var sc = document.createElement("script");
       sc.src = (window.RA_BASE || "") + "firebase.js"; sc.onload = listo; sc.onerror = function () { mal(new Error("sin conexión")); };
       document.head.appendChild(sc);
     });
+    base.catch(function () { base = null; });
+    return base;
+  }
+  // Conexión para jugar: usa la sesión que ya exista o entra como anónimo.
+  function conectar() {
+    if (promesa) return promesa;
+    promesa = cargar().then(function (B) {
+      var u = B.auth.currentUser;
+      return (u ? Promise.resolve(u) : B.F.signInAnonymously(B.auth).then(function (c) { return c.user; }))
+        .then(function (user) { return { uid: user.uid, F: B.F, db: B.db }; });
+    });
     promesa.catch(function () { promesa = null; });
     return promesa;
   }
+  // Sesión del docente (correo y contraseña en Firebase Authentication).
+  var docente = {
+    actual: function () {
+      if (local) return Promise.resolve(sessionStorage.getItem("ra-docente-local") ? { correo: "prueba@local" } : null);
+      return cargar().then(function (B) { var u = B.auth.currentUser; return u && !u.isAnonymous ? { correo: u.email, uid: u.uid } : null; });
+    },
+    entrar: function (correo, clave) {
+      if (local) { sessionStorage.setItem("ra-docente-local", "1"); return Promise.resolve({ correo: correo }); }
+      return cargar().then(function (B) { return B.F.signInWithEmailAndPassword(B.auth, correo, clave); }).then(function (c) { promesa = null; return { correo: c.user.email, uid: c.user.uid }; });
+    },
+    salir: function () {
+      if (local) { sessionStorage.removeItem("ra-docente-local"); return Promise.resolve(); }
+      return cargar().then(function (B) { promesa = null; return B.F.signOut(B.auth); });
+    }
+  };
   // Código de comprobación de una constancia: 4 caracteres que dependen de nombre, juego, resultado y hora.
   function codigo(nombre, juego, resultado, t) {
     var d = new Date(t), min = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate() + " " + d.getHours() + ":" + d.getMinutes();
@@ -31,7 +58,6 @@ window.RANube = (function () {
   function limpia(n) { return String(n || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim(); }
   // Registro de clase: clases/<CÓDIGO> = { docente, titulo, creado, abierta, resultados: {...} }.
   // Con ?local=1 todo se guarda en este navegador (para probar sin Firebase).
-  var local = /[?&]local=1/.test(location.search);
   var canal = local && window.BroadcastChannel ? new BroadcastChannel("ra-clases") : null;
   function lLee(c) { try { return JSON.parse(localStorage.getItem("ra-clase-local-" + c)); } catch (e) { return null; } }
   function lGuarda(c, v) { localStorage.setItem("ra-clase-local-" + c, JSON.stringify(v)); if (canal) canal.postMessage(c); }
@@ -107,5 +133,5 @@ window.RANube = (function () {
     return conexion;
   }
 
-  return { conectar: conectar, codigo: codigo, clase: clase, local: local, salas: salas };
+  return { conectar: conectar, codigo: codigo, clase: clase, local: local, salas: salas, docente: docente };
 })();
