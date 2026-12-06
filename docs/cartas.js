@@ -7,68 +7,10 @@ window.RACartas = function (J, arg) {
   var clon = function (o) { return JSON.parse(JSON.stringify(o)); };
   var LETRAS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
   var MANO = 7, MAX = 8;
-  var local = /[?&]local=1/.test(location.search);
+  var local = window.RANube.local;
   var nombre = J.lee("cartas-nombre", "");
 
-  // ---------- Conexión (Firebase o sala local de prueba) ----------
-  function backendLocal() {
-    var id = sessionStorage.getItem("ra-cartas-id") || ("l" + Math.random().toString(36).slice(2, 9));
-    sessionStorage.setItem("ra-cartas-id", id);
-    var canal = new BroadcastChannel("ra-cartas");
-    return {
-      uid: id,
-      sala: function (c) {
-        var k = "ra-sala-" + c;
-        var leer = function () { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; };
-        return {
-          leer: function () { return Promise.resolve(leer()); },
-          crear: function (s) { localStorage.setItem(k, JSON.stringify(s)); canal.postMessage(c); return Promise.resolve(); },
-          escuchar: function (cb) {
-            var f = function (e) { if (e.data === c) cb(leer()); };
-            canal.addEventListener("message", f); setTimeout(function () { cb(leer()); });
-            return function () { canal.removeEventListener("message", f); };
-          },
-          transaccion: function (fn) {
-            var r = fn(leer());
-            if (r !== undefined && r !== null) { localStorage.setItem(k, JSON.stringify(r)); canal.postMessage(c); setTimeout(function () { canal.dispatchEvent(new MessageEvent("message", { data: c })); }); }
-            return Promise.resolve(r !== undefined && r !== null);
-          }
-        };
-      }
-    };
-  }
-  var conexion = null;
-  function conectar() {
-    if (conexion) return conexion;
-    if (local) return (conexion = Promise.resolve(backendLocal()));
-    conexion = new Promise(function (ok, mal) {
-      var listo = function () {
-        var F = window.RAFirebase;
-        var app = F.initializeApp(D.firebase);
-        var auth = F.getAuth(app), db = F.getDatabase(app);
-        F.signInAnonymously(auth).then(function (c) {
-          ok({
-            uid: c.user.uid,
-            sala: function (cod) {
-              var r = F.ref(db, "salas/" + cod);
-              return {
-                leer: function () { return F.get(r).then(function (x) { return x.val(); }); },
-                crear: function (s) { return F.set(r, s); },
-                escuchar: function (cb) { return F.onValue(r, function (x) { cb(x.val()); }); },
-                transaccion: function (fn) { return F.runTransaction(r, function (s) { if (s === null) return null; return fn(s); }).then(function (x) { return x.committed; }); }
-              };
-            }
-          });
-        }).catch(mal);
-      };
-      if (window.RAFirebase) return listo();
-      var sc = document.createElement("script");
-      sc.src = "firebase.js"; sc.onload = listo; sc.onerror = function () { mal(new Error("sin conexión")); };
-      document.head.appendChild(sc);
-    });
-    conexion.catch(function () { conexion = null; });
-    return conexion;
-  }
+  function conectar() { return window.RANube.salas(); }
 
   // ---------- Cartas ----------
   // "m:t" donde m es la materia (0 a 3) y t es 0-9, S (salta), R (reversa), +2 o ? (pregunta).
@@ -203,7 +145,7 @@ window.RACartas = function (J, arg) {
   }
 
   // ---------- Pantallas ----------
-  var sala = null, cod = null, quitar = null, yo = null, ultimoN = null;
+  var sala = null, cod = null, quitar = null, yo = null, ultimoN = null, constN = null;
   function cerrar() { if (quitar) { quitar(); quitar = null; } }
   function aviso(t) { var p = el("p", "aviso", t); panel.appendChild(p); return p; }
 
@@ -361,6 +303,12 @@ window.RACartas = function (J, arg) {
       if (s.host === yo) { var o = el("button", "boton", "Otra partida"); o.onclick = function () { accion("otra"); }; fin.appendChild(o); }
       else fin.appendChild(el("p", "nota-reco", "El anfitrión puede empezar otra partida."));
       panel.appendChild(fin);
+      var mia = (s.manos[yo] || []).length;
+      {
+        if (!constN || constN.n !== s.n) constN = { n: s.n, t: Date.now(), enviado: false };
+        J.constancia(fin, "Reacción en cadena (" + s.jugadores.length + " jugadores)", "", s.ganador === yo ? "Ganó la partida" : "Terminó con " + mia + (mia === 1 ? " carta" : " cartas") + " (ganó " + (g ? g.n : "") + ")", s.ganador === yo ? 1 : 0, { t: constN.t, enviado: constN.enviado });
+        constN.enviado = true;
+      }
       if (s.n !== ultimoN) J.fiesta();
       ultimoN = s.n;
       return;

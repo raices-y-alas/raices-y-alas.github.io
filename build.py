@@ -647,16 +647,33 @@ def construir_juegos(datos):
     contenido = f"""<section id="menu-juegos">
   <section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tu racha y tus récords se guardan en tu teléfono.</p>
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
+  <div id="clase-barra" class="clase-barra"></div>
   <div class="juegos-menu">{menu}</div>
 </section>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
+<p class="creditos-juegos"><a href="clase.html">Panel del docente: registro de clase</a></p>
 <p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.</p>
+{script_nube()}
 <script src="cartas.js?v={version('cartas.js')}"></script>
 <script src="juegos.js?v={version('juegos.js')}"></script>"""
     (SALIDA / "juegos.html").write_text(
         pagina("Juegos", contenido, "", "Reto de la semana y juegos para repasar química, sustentabilidad, biología e inglés desde el celular."),
         encoding="utf-8")
+
+
+def script_nube():
+    return f"""<script>window.RA_FIREBASE = {json.dumps(SITIO.get("firebase") or None)};</script>
+<script src="nube.js?v={version('nube.js')}"></script>"""
+
+
+def construir_clase():
+    contenido = f"""<section class="autor"><h1>Registro de clase</h1>
+<p>Para el docente. Abre una sesión, comparte el código con el grupo y aquí verás en vivo quién terminó cada juego, con su resultado y su código de constancia. Al final puedes descargar la lista para Excel.</p></section>
+<section id="panel-clase" class="juego-panel"></section>
+{script_nube()}
+<script src="clase.js?v={version('clase.js')}"></script>"""
+    (SALIDA / "clase.html").write_text(pagina("Registro de clase", contenido, "", "Panel del docente para registrar los juegos de la clase.", indexar=False), encoding="utf-8")
 
 
 def construir_buscar(trabajos, material, noticias, convs):
@@ -951,6 +968,7 @@ def main():
     convs = cargar_yaml('convocatorias.yaml', [])
     construir_convocatorias(convs)
     construir_juegos(cargar_yaml('juegos.yaml', {}))
+    construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
     finalizar_seo()
     print(f"Listo: {len(trabajos)} trabajos en {SALIDA}")
