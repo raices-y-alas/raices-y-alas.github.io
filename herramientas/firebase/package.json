@@ -1,0 +1,7 @@
+{
+  "name": "raices-y-alas-firebase",
+  "private": true,
+  "scripts": { "build": "esbuild entrada.js --bundle --minify --format=iife --legal-comments=none --outfile=../../estaticos/firebase.js" },
+  "dependencies": { "firebase": "13.4.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

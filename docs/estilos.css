@@ -576,3 +576,49 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .papa-letra { display: block; font-size: 4rem; font-weight: 900; line-height: 1.1; color: var(--c); }
 .papa-novale { margin-top: .5rem; font: inherit; }
 .papa-tabla { text-align: left; display: inline-block; }
+
+/* Reacción en cadena (cartas) */
+.juego-cartas .juego-ico { background: #e7f5ff; }
+.carta { --c: #343a40; --c2: #adb5bd; position: relative; display: inline-flex; align-items: center; justify-content: center; width: 4.6rem; height: 6.6rem; flex: 0 0 auto; border-radius: 12px; border: 3px solid #fff; background: linear-gradient(150deg, var(--c), color-mix(in srgb, var(--c) 65%, var(--c2))); color: #fff; box-shadow: 0 3px 8px #0003; font-weight: 900; user-select: none; }
+.carta-centro { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 78%; height: 70%; border-radius: 50% / 40%; background: #fff; color: var(--c); transform: rotate(-12deg); }
+.carta-num { font-size: 1.5rem; line-height: 1; transform: rotate(12deg); }
+.carta-ico { width: 1.4rem; height: 1.4rem; transform: rotate(12deg); }
+.carta-esq { position: absolute; top: .15rem; left: .3rem; font-size: .8rem; }
+.carta-esq.abajo { top: auto; left: auto; bottom: .15rem; right: .3rem; transform: rotate(180deg); }
+.carta.comodin { background: conic-gradient(#2b8a3e 0 25%, #5f3dc4 0 50%, #0b7285 0 75%, #d9480f 0); }
+.carta.comodin .carta-centro { background: #212529; color: #fff; }
+.carta.reverso { background: repeating-linear-gradient(45deg, #7b4bd6 0 8px, #6741c2 8px 16px); cursor: pointer; font: inherit; }
+.carta.reverso .carta-centro { background: #fff; color: #7b4bd6; font-size: 1rem; font-weight: 900; }
+.carta.reverso:disabled { opacity: .55; cursor: default; }
+.cartas-muestra { display: flex; justify-content: center; margin: .4rem 0 1rem; }
+.cartas-muestra .carta { margin: 0 -.6rem; }
+.cartas-muestra .carta:nth-child(1) { transform: rotate(-14deg) translateY(.5rem); }
+.cartas-muestra .carta:nth-child(2) { transform: rotate(-7deg); }
+.cartas-muestra .carta:nth-child(4) { transform: rotate(7deg); }
+.cartas-muestra .carta:nth-child(5) { transform: rotate(14deg) translateY(.5rem); }
+.cartas-input, .cartas-inicio .escribe input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.1rem; padding: .65rem .8rem; border-radius: 12px; border: 2px solid #e3def0; margin-bottom: .6rem; }
+.cartas-inicio .escribe input { text-transform: uppercase; letter-spacing: .2em; margin: 0; }
+.cartas-input.falta { border-color: #e03131; }
+.cartas-reglas { margin-top: 1rem; font-size: .9rem; color: var(--suave); }
+.cartas-reglas summary { font-weight: 700; color: var(--tinta); cursor: pointer; }
+.cartas-codigo { font-size: 3rem; font-weight: 900; letter-spacing: .25em; text-align: center; margin: .2rem 0 .6rem; color: var(--c); }
+.cartas-lista { list-style: none; padding: 0; font-size: 1.05rem; }
+.cartas-lista li { padding: .35rem 0; border-bottom: 1px solid var(--linea); }
+.cartas-mesa { padding: .6rem; border-radius: 18px; background: color-mix(in srgb, var(--c) 14%, #fff); transition: background .4s; }
+.cartas-dir { text-align: center; font-weight: 700; color: var(--c); margin: .2rem 0; }
+.cartas-centro { display: flex; justify-content: center; gap: 1.4rem; margin: .6rem 0; }
+.cartas-centro .carta { width: 5.4rem; height: 7.8rem; }
+.cartas-log { text-align: center; font-size: .92rem; min-height: 1.3em; margin: .2rem 0; }
+.cartas-turno { text-align: center; font-weight: 800; font-size: 1.1rem; margin: .8rem 0 .3rem; color: var(--suave); }
+.cartas-turno.mio { color: #e8590c; animation: late 1s infinite alternate; }
+@keyframes late { to { transform: scale(1.05); } }
+.cartas-mano { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; padding: .4rem 0 .8rem; }
+.carta-btn { padding: 0; border: 0; background: none; cursor: pointer; transition: transform .15s; }
+.carta-btn:disabled { cursor: default; filter: saturate(.35) brightness(.92); }
+.carta-btn.vale { transform: translateY(-6px); }
+.carta-btn.vale .carta { box-shadow: 0 0 0 3px #ffd43b, 0 6px 12px #0004; }
+.papa-jug.ganador { background: #f59f00; color: #fff; }
+.cartas-pregunta { margin: .8rem 0; padding: 1rem; border-radius: 16px; background: #fff; border: 3px solid var(--c); }
+.cartas-capa { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0008; padding: 1rem; }
+.cartas-elige { background: #fff; border-radius: 18px; padding: 1rem; width: min(26rem, 100%); text-align: center; }
+.boton-claro.chico { font-size: .8rem; }

@@ -710,11 +710,14 @@
     turnoNuevo();
   }
 
-  var juegos = { reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa };
+  var juegos = { reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
+    cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas({ D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda }, arg); } };
+  var cerrarCartas = null;
   function ruta() {
-    var h = location.hash.slice(1);
+    var partes = location.hash.slice(1).split("/"), h = partes[0];
     var menu = $("#menu-juegos");
-    if (juegos[h]) { menu.hidden = true; panel.hidden = false; juegos[h](); window.scrollTo(0, 0); }
+    if (cerrarCartas) { cerrarCartas(); cerrarCartas = null; }
+    if (juegos[h]) { menu.hidden = true; panel.hidden = false; juegos[h](partes[1]); window.scrollTo(0, 0); }
     else { menu.hidden = false; panel.hidden = true; panel.innerHTML = ""; }
   }
   window.addEventListener("hashchange", ruta);
