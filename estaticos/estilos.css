@@ -622,3 +622,29 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .cartas-capa { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0008; padding: 1rem; }
 .cartas-elige { background: #fff; border-radius: 18px; padding: 1rem; width: min(26rem, 100%); text-align: center; }
 .boton-claro.chico { font-size: .8rem; }
+
+/* Constancia y registro de clase */
+.constancia { margin: 1rem auto .6rem; padding: .9rem 1rem; max-width: 24rem; border-radius: 14px; background: #fffdf3; border: 2px dashed #f59f00; text-align: center; color: var(--tinta); }
+.constancia p { margin: .2rem 0; }
+.constancia-titulo { font-weight: 800; color: #e67700; letter-spacing: .03em; }
+.constancia-nombre { font-size: 1.35rem; font-weight: 900; }
+.constancia-resultado { font-size: 1.1rem; font-weight: 800; color: var(--c, #7b4bd6); }
+.constancia-dato { font-size: .88rem; color: var(--suave); }
+.constancia-dato.ok { color: #2b8a3e; font-weight: 700; }
+.constancia-dato.mal { color: #c92a2a; font-weight: 700; }
+.constancia-codigo { font-family: ui-monospace, monospace; font-size: 1.25rem; font-weight: 800; letter-spacing: .15em; }
+.constancia-vivo { display: inline-block; width: .55rem; height: .55rem; margin-right: .35rem; border-radius: 50%; background: #e03131; animation: late .6s infinite alternate; }
+.clase-barra { margin: .2rem 0 1rem; }
+.clase-barra[hidden] { display: none; }
+.clase-barra.activa { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .9rem; border-radius: 12px; background: #ebfbee; color: #2b8a3e; font-weight: 700; }
+.clase-barra > .boton-claro { width: 100%; font: inherit; font-weight: 700; }
+.clase-form { display: grid; grid-template-columns: 1fr 6.5rem auto; gap: .4rem; }
+.clase-form input { font: inherit; padding: .6rem .7rem; border-radius: 10px; border: 2px solid #e3def0; min-width: 0; }
+.clase-form input:nth-child(2) { text-transform: uppercase; letter-spacing: .1em; }
+@media (max-width: 420px) { .clase-form { grid-template-columns: 1fr 1fr; } .clase-form input:first-child { grid-column: 1 / -1; } }
+.tabla-envoltura { overflow-x: auto; }
+.tabla-clase { width: 100%; border-collapse: collapse; font-size: .9rem; background: #fff; }
+.tabla-clase th, .tabla-clase td { padding: .45rem .5rem; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.tabla-clase th { background: #f3effc; }
+.tabla-clase .codigo { font-family: ui-monospace, monospace; font-weight: 700; }
+.clase-barra.activa .boton-claro { width: auto; flex: 0 0 auto; }

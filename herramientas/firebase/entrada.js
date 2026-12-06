@@ -2,5 +2,5 @@
 // Para regenerarlo: cd herramientas/firebase && npm install && npm run build
 import { initializeApp } from "firebase/app";
 import { getAuth, signInAnonymously } from "firebase/auth";
-import { getDatabase, ref, get, set, onValue, runTransaction } from "firebase/database";
-window.RAFirebase = { initializeApp, getAuth, signInAnonymously, getDatabase, ref, get, set, onValue, runTransaction };
+import { getDatabase, ref, get, set, push, update, onValue, runTransaction } from "firebase/database";
+window.RAFirebase = { initializeApp, getAuth, signInAnonymously, getDatabase, ref, get, set, push, update, onValue, runTransaction };
