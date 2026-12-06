@@ -127,7 +127,7 @@
     var enviado = !!op.enviado;
     function pinta() {
       caja.innerHTML = "";
-      var n = miNombre();
+      var n = op.nombre || miNombre();
       caja.appendChild(el("p", "constancia-titulo", "📋 Constancia"));
       if (!n) {
         caja.appendChild(el("p", null, "Escribe tu nombre para que tu maestro vea que lo hiciste."));
@@ -143,7 +143,7 @@
       caja.appendChild(el("p", "constancia-dato", "Terminado: " + fechaHora(t)));
       var reloj = el("p", "constancia-dato"); var punto = el("span", "constancia-vivo"); reloj.appendChild(punto);
       var hora = el("span"); reloj.appendChild(hora); caja.appendChild(reloj);
-      var tick = function () { if (!hora.isConnected) return clearInterval(id); var d = new Date(); hora.textContent = "Hora actual: " + dosD(d.getHours()) + ":" + dosD(d.getMinutes()) + ":" + dosD(d.getSeconds()); };
+      var visto = false, tick = function () { if (hora.isConnected) visto = true; else if (visto) return clearInterval(id); var d = new Date(); hora.textContent = "Hora actual: " + dosD(d.getHours()) + ":" + dosD(d.getMinutes()) + ":" + dosD(d.getSeconds()); };
       var id = setInterval(tick, 1000); tick();
       caja.appendChild(el("p", "constancia-codigo", "Código: " + window.RANube.codigo(n, juego, resultado, t)));
       var c = claseActiva(), est = el("p", "constancia-dato");
@@ -630,7 +630,8 @@
     diccionarios[idioma].catch(function () { delete diccionarios[idioma]; });
     return diccionarios[idioma];
   }
-  function papa() {
+  function papa(arg) {
+    if (arg && window.RAPapaSala) { cerrarCartas = window.RAPapaSala(api(), arg === "sala" ? null : arg); return; }
     var st = papaEstado, m = materia(st.materia);
     cabecera("Papa caliente", "Te toca la bomba: escribe una palabra que empiece con la letra antes de que explote.");
     tema(panel, m);
@@ -639,9 +640,9 @@
 
     caja.appendChild(el("p", "papa-etiqueta", "¿Cómo juegan?"));
     var modos = el("div", "chips");
-    [["grupo", "👥 En grupo (pasan el celular)"], ["solo", "🙋 Yo solo"]].forEach(function (x) {
+    [["grupo", "👥 Un celular para todos"], ["sala", "📱 Cada quien en su celular"], ["solo", "🙋 Yo solo"]].forEach(function (x) {
       var b = el("button", "chip" + (st.modo === x[0] ? " activo" : ""), x[1]);
-      b.onclick = function () { st.modo = x[0]; papa(); };
+      b.onclick = function () { if (x[0] === "sala") { location.hash = "papa/sala"; return; } st.modo = x[0]; papa(); };
       modos.appendChild(b);
     });
     caja.appendChild(modos);
@@ -818,7 +819,11 @@
   }
 
   var juegos = { reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
-    cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas({ D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, constancia: constancia }, arg); } };
+    cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas(api(), arg); } };
+  function api() {
+    return { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, explosion: explosion,
+      lee: lee, guarda: guarda, constancia: constancia, norm: norm, materia: materia, bancoPapa: bancoPapa, diccionario: diccionario, papaEstado: papaEstado, chipsMaterias: chipsMaterias };
+  }
   var cerrarCartas = null;
   function ruta() {
     var partes = location.hash.slice(1).split("/"), h = partes[0];

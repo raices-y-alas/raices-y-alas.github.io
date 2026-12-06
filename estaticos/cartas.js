@@ -306,7 +306,7 @@ window.RACartas = function (J, arg) {
       var mia = (s.manos[yo] || []).length;
       {
         if (!constN || constN.n !== s.n) constN = { n: s.n, t: Date.now(), enviado: false };
-        J.constancia(fin, "Reacción en cadena (" + s.jugadores.length + " jugadores)", "", s.ganador === yo ? "Ganó la partida" : "Terminó con " + mia + (mia === 1 ? " carta" : " cartas") + " (ganó " + (g ? g.n : "") + ")", s.ganador === yo ? 1 : 0, { t: constN.t, enviado: constN.enviado });
+        J.constancia(fin, "Reacción en cadena (" + s.jugadores.length + " jugadores)", "", s.ganador === yo ? "Ganó la partida" : "Terminó con " + mia + (mia === 1 ? " carta" : " cartas") + " (ganó " + (g ? g.n : "") + ")", s.ganador === yo ? 1 : 0, { t: constN.t, enviado: constN.enviado, nombre: (s.jugadores[s.jugadores.findIndex(function (j) { return j.id === yo; })] || {}).n });
         constN.enviado = true;
       }
       if (s.n !== ultimoN) J.fiesta();
