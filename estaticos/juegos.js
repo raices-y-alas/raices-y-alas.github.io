@@ -70,47 +70,326 @@
     pregunta();
   }
 
-  // ---------- Memorama ----------
-  function memorama(k) {
-    k = k || 0;
-    var s = D.memorama[k];
-    cabecera("Memorama", "Voltea dos cartas y encuentra las parejas. Ejercita tu memoria.");
-    var chips = el("div", "chips");
-    D.memorama.forEach(function (m, i) {
-      var c = el("button", "chip" + (i === k ? " activo" : ""), m.titulo);
-      c.onclick = function () { memorama(i); };
-      chips.appendChild(c);
+  // ---------- Materias (colores e íconos compartidos) ----------
+  var MATERIAS = [
+    { n: "Desarrollo Sustentable", corto: "Sustentable", c: "#2b8a3e", c2: "#8ce99a" },
+    { n: "Química", corto: "Química", c: "#5f3dc4", c2: "#b197fc" },
+    { n: "Ecología y medio ambiente", corto: "Ecología", c: "#0b7285", c2: "#66d9e8" },
+    { n: "Inglés", corto: "Inglés", c: "#d9480f", c2: "#ffc078" }
+  ];
+  function materia(nombre) { for (var i = 0; i < MATERIAS.length; i++) if (MATERIAS[i].n === nombre) return MATERIAS[i]; return MATERIAS[0]; }
+  function imagen(o, cls) {
+    if (o && o.img) { var i = el("img", cls); i.src = o.img; i.alt = ""; i.draggable = false; return i; }
+    return el("span", (cls || "") + " emoji-img", o ? (o.alt || o) : "");
+  }
+  function chipsMaterias(actual, alElegir) {
+    var fila = el("div", "chips materias");
+    MATERIAS.forEach(function (m) {
+      var c = el("button", "chip-materia" + (m.n === actual ? " activo" : ""));
+      c.style.setProperty("--c", m.c); c.style.setProperty("--c2", m.c2);
+      if (D.iconos && D.iconos[m.n]) c.appendChild(imagen({ img: D.iconos[m.n] }, "chip-ico"));
+      c.appendChild(el("span", null, m.corto));
+      c.onclick = function () { alElegir(m.n); };
+      fila.appendChild(c);
     });
-    panel.appendChild(chips);
-    var info = el("p", "memo-info", "Movimientos: 0"); panel.appendChild(info);
-    var tablero = el("div", "memo"); panel.appendChild(tablero);
+    return fila;
+  }
+  function fiesta() {
+    var capa = el("div", "fiesta"); document.body.appendChild(capa);
+    var colores = ["#2b8a3e", "#5f3dc4", "#0b7285", "#d9480f", "#f59f00", "#e64980"];
+    for (var i = 0; i < 40; i++) {
+      var p = el("i"); p.style.left = Math.random() * 100 + "%"; p.style.background = colores[i % colores.length];
+      p.style.animationDelay = Math.random() * 0.6 + "s"; p.style.animationDuration = 1.6 + Math.random() * 1.2 + "s";
+      p.style.transform = "rotate(" + Math.random() * 360 + "deg)"; capa.appendChild(p);
+    }
+    setTimeout(function () { capa.remove(); }, 3200);
+  }
+  function reloj(nodo) {
+    var t0 = Date.now(), id = setInterval(function () { if (!nodo.isConnected) return clearInterval(id); nodo.textContent = "⏱ " + mmss(Date.now() - t0); }, 500);
+    return { para: function () { clearInterval(id); return Date.now() - t0; } };
+  }
+  function mmss(ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function tema(nodo, m) { nodo.style.setProperty("--c", m.c); nodo.style.setProperty("--c2", m.c2); }
+
+  // ---------- Memorama ----------
+  var memoEstado = { materia: MATERIAS[0].n, set: 0, pares: 6 };
+  function memorama() {
+    var st = memoEstado, m = materia(st.materia);
+    var sets = D.memorama.filter(function (x) { return x.materia === st.materia; });
+    if (!sets.length) sets = D.memorama;
+    if (st.set >= sets.length) st.set = 0;
+    var s = sets[st.set];
+    cabecera("Memorama", "Voltea dos cartas y encuentra las parejas.");
+    panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; st.set = 0; memorama(); }));
+    var opciones = el("div", "chips");
+    sets.forEach(function (x, i) {
+      var c = el("button", "chip" + (i === st.set ? " activo" : ""), (x.imagenes ? "🖼️ " : "🔤 ") + x.titulo);
+      c.onclick = function () { st.set = i; memorama(); };
+      opciones.appendChild(c);
+    });
+    [6, 8].forEach(function (n) {
+      var c = el("button", "chip" + (n === st.pares ? " activo" : ""), n === 6 ? "Fácil · 6" : "Difícil · 8");
+      c.onclick = function () { st.pares = n; memorama(); };
+      opciones.appendChild(c);
+    });
+    panel.appendChild(opciones);
+    var barra = el("div", "barra-juego"); tema(barra, m);
+    var movsN = el("span", null, "Movimientos: 0"), tiempo = el("span", null, "⏱ 0:00"), paresN = el("span");
+    barra.appendChild(movsN); barra.appendChild(paresN); barra.appendChild(tiempo); panel.appendChild(barra);
+    var pares = mezcla(s.pares).slice(0, st.pares);
+    paresN.textContent = "Parejas: 0/" + pares.length;
+    var tablero = el("div", "memo2"); tema(tablero, m); panel.appendChild(tablero);
     var cartas = [];
-    s.pares.forEach(function (p, i) { cartas.push({ t: p[0], id: i }, { t: p[1], id: i }); });
-    var abiertas = [], movs = 0, hechos = 0, bloqueo = false;
+    pares.forEach(function (p, i) { cartas.push({ v: p[0], id: i }, { v: p[1], id: i }); });
+    var abiertas = [], movs = 0, hechos = 0, bloqueo = false, crono = null;
+    var clave = "memo-" + s.titulo + "-" + st.pares;
     mezcla(cartas).forEach(function (c) {
-      var b = el("button", "carta"); b.setAttribute("aria-label", "Carta");
-      var cara = el("span", "cara", c.t); b.appendChild(cara);
+      var b = el("button", "carta2"); b.setAttribute("aria-label", "Carta");
+      var giro = el("span", "giro"), dorso = el("span", "dorso"), frente = el("span", "frente");
+      if (D.iconos && D.iconos[m.n]) dorso.appendChild(imagen({ img: D.iconos[m.n] }, "dorso-ico"));
+      if (typeof c.v === "object") { frente.appendChild(imagen(c.v, "carta-img")); frente.classList.add("con-img"); }
+      else { var t = el("span", "carta-txt", c.v); if (c.v.length > 12) t.classList.add("largo"); frente.appendChild(t); }
+      giro.appendChild(dorso); giro.appendChild(frente); b.appendChild(giro);
       b.onclick = function () {
         if (bloqueo || b.classList.contains("abierta")) return;
+        if (!crono) crono = reloj(tiempo);
         b.classList.add("abierta"); abiertas.push({ b: b, c: c });
-        if (abiertas.length === 2) {
-          movs++; info.textContent = "Movimientos: " + movs;
-          var a = abiertas[0], z = abiertas[1];
-          if (a.c.id === z.c.id) {
-            a.b.classList.add("hecha"); z.b.classList.add("hecha"); abiertas = []; hechos++;
-            if (hechos === s.pares.length) {
-              var mejor = lee("memo-" + k, null);
-              if (mejor == null || movs < mejor) guarda("memo-" + k, movs);
-              info.textContent = "¡Lo lograste en " + movs + " movimientos! Tu mejor marca: " + lee("memo-" + k, movs) + ".";
-            }
-          } else {
-            bloqueo = true;
-            setTimeout(function () { a.b.classList.remove("abierta"); z.b.classList.remove("abierta"); abiertas = []; bloqueo = false; }, 900);
+        if (abiertas.length < 2) return;
+        movs++; movsN.textContent = "Movimientos: " + movs;
+        var x = abiertas[0], z = abiertas[1]; abiertas = [];
+        if (x.c.id === z.c.id) {
+          hechos++; paresN.textContent = "Parejas: " + hechos + "/" + pares.length;
+          setTimeout(function () { x.b.classList.add("hecha"); z.b.classList.add("hecha"); }, 350);
+          if (hechos === pares.length) {
+            var ms = crono.para();
+            var estrellas = movs <= pares.length + 3 ? 3 : movs <= pares.length * 2 ? 2 : 1;
+            var mejor = lee(clave, null);
+            var record = mejor == null || movs < mejor;
+            if (record) guarda(clave, movs);
+            setTimeout(function () {
+              fiesta();
+              var fin = el("div", "fin-juego"); tema(fin, m);
+              fin.appendChild(el("p", "estrellas", "★★★".slice(0, estrellas) + "☆☆☆".slice(0, 3 - estrellas)));
+              fin.appendChild(el("p", "quiz-puntos", "¡Lo lograste!"));
+              fin.appendChild(el("p", null, movs + " movimientos en " + mmss(ms) + ". " + (record ? "¡Nuevo récord!" : "Tu mejor marca: " + mejor + " movimientos.")));
+              var otra = el("button", "boton", "Jugar otra vez"); otra.onclick = memorama; fin.appendChild(otra);
+              panel.appendChild(fin); fin.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 700);
           }
+        } else {
+          bloqueo = true;
+          setTimeout(function () { x.b.classList.add("fallo"); z.b.classList.add("fallo"); }, 300);
+          setTimeout(function () { x.b.classList.remove("abierta", "fallo"); z.b.classList.remove("abierta", "fallo"); bloqueo = false; }, 1100);
         }
       };
       tablero.appendChild(b);
     });
+  }
+
+  // ---------- Sopa de letras ----------
+  var sopaEstado = { materia: MATERIAS[0].n, dificil: false };
+  function sopa() {
+    var st = sopaEstado, m = materia(st.materia);
+    cabecera("Sopa de letras", "Desliza el dedo sobre la palabra, o toca la primera y la última letra.");
+    panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; sopa(); }));
+    var opc = el("div", "chips");
+    [false, true].forEach(function (d) {
+      var c = el("button", "chip" + (d === st.dificil ? " activo" : ""), d ? "Difícil (también al revés)" : "Fácil");
+      c.onclick = function () { st.dificil = d; sopa(); };
+      opc.appendChild(c);
+    });
+    panel.appendChild(opc);
+    var N = 10, ingles = st.materia === "Inglés";
+    var dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+    if (st.dificil) dirs = dirs.concat([[0, -1], [-1, 0], [-1, -1], [1, -1]]);
+    var celdas = [], colocadas = [];
+    for (var i = 0; i < N * N; i++) celdas.push("");
+    var banco = mezcla((D.sopa[st.materia] || []).filter(function (w) { return w.length <= N; }));
+    banco.slice(0, 12).sort(function (a, b) { return b.length - a.length; }).forEach(function (w) {
+      if (colocadas.length >= 8) return;
+      for (var intento = 0; intento < 300; intento++) {
+        var d = dirs[Math.floor(Math.random() * dirs.length)];
+        var f = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N);
+        var ff = f + d[0] * (w.length - 1), cf = c + d[1] * (w.length - 1);
+        if (ff < 0 || ff >= N || cf < 0 || cf >= N) continue;
+        var ok = true;
+        for (var k = 0; k < w.length; k++) { var x = celdas[(f + d[0] * k) * N + c + d[1] * k]; if (x && x !== w[k]) { ok = false; break; } }
+        if (!ok) continue;
+        var pos = [];
+        for (k = 0; k < w.length; k++) { var ix = (f + d[0] * k) * N + c + d[1] * k; celdas[ix] = w[k]; pos.push(ix); }
+        colocadas.push({ w: w, pos: pos });
+        return;
+      }
+    });
+    var abc = ingles ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+    celdas = celdas.map(function (x) { return x || abc[Math.floor(Math.random() * abc.length)]; });
+    var barra = el("div", "barra-juego"); tema(barra, m);
+    var cuenta = el("span", null, "Encontradas: 0/" + colocadas.length), tiempo = el("span", null, "⏱ 0:00");
+    barra.appendChild(cuenta); barra.appendChild(tiempo); panel.appendChild(barra);
+    var crono = reloj(tiempo);
+    var rejilla = el("div", "sopa"); tema(rejilla, m); rejilla.style.gridTemplateColumns = "repeat(" + N + ", 1fr)";
+    var nodos = celdas.map(function (x, i) { var b = el("span", "letra", x); b.dataset.i = i; rejilla.appendChild(b); return b; });
+    panel.appendChild(rejilla);
+    var lista = el("ul", "sopa-lista");
+    colocadas.sort(function (a, b) { return a.w < b.w ? -1 : 1; }).forEach(function (p) { p.li = el("li", null, p.w); lista.appendChild(p.li); });
+    panel.appendChild(lista);
+    var tonos = ["#ffd43b", "#8ce99a", "#74c0fc", "#ffa8a8", "#d0bfff", "#ffc078", "#63e6be", "#faa2c1"];
+    var encontradas = 0, inicio = null, linea = [], arrastro = false;
+    function celdaEn(x, y) { var t = document.elementFromPoint(x, y); return t && t.classList && t.classList.contains("letra") && rejilla.contains(t) ? +t.dataset.i : null; }
+    function camino(a, b) {
+      var f1 = Math.floor(a / N), c1 = a % N, f2 = Math.floor(b / N), c2 = b % N;
+      var df = f2 - f1, dc = c2 - c1;
+      if (df !== 0 && dc !== 0 && Math.abs(df) !== Math.abs(dc)) {
+        if (Math.abs(df) > Math.abs(dc) * 2) dc = 0; else if (Math.abs(dc) > Math.abs(df) * 2) df = 0;
+        else { var l = Math.min(Math.abs(df), Math.abs(dc)); df = l * Math.sign(df); dc = l * Math.sign(dc); }
+      }
+      var n = Math.max(Math.abs(df), Math.abs(dc)), sf = Math.sign(df), sc = Math.sign(dc), r = [];
+      for (var k = 0; k <= n; k++) r.push((f1 + sf * k) * N + c1 + sc * k);
+      return r;
+    }
+    function pinta(r) { linea.forEach(function (i) { nodos[i].classList.remove("sel"); }); linea = r; r.forEach(function (i) { nodos[i].classList.add("sel"); }); }
+    function revisa() {
+      var txt = linea.map(function (i) { return celdas[i]; }).join(""), rev = txt.split("").reverse().join("");
+      var hallada = null;
+      colocadas.forEach(function (p) { if (!p.ok && (p.w === txt || p.w === rev)) hallada = p; });
+      if (hallada) {
+        hallada.ok = true; var color = tonos[encontradas % tonos.length]; encontradas++;
+        linea.forEach(function (i) { nodos[i].classList.add("hallada"); nodos[i].style.background = color; });
+        hallada.li.classList.add("tachada"); hallada.li.style.background = color;
+        cuenta.textContent = "Encontradas: " + encontradas + "/" + colocadas.length;
+        if (encontradas === colocadas.length) {
+          var ms = crono.para(), clave = "sopa-" + st.materia + (st.dificil ? "-d" : ""), mejor = lee(clave, null);
+          if (mejor == null || ms < mejor) guarda(clave, ms);
+          setTimeout(function () {
+            fiesta();
+            var fin = el("div", "fin-juego"); tema(fin, m);
+            fin.appendChild(el("p", "quiz-puntos", "¡Todas!"));
+            fin.appendChild(el("p", null, "Tiempo: " + mmss(ms) + ". " + (mejor == null || ms < mejor ? "¡Nuevo récord!" : "Tu mejor tiempo: " + mmss(mejor) + ".")));
+            var otra = el("button", "boton", "Otra sopa"); otra.onclick = sopa; fin.appendChild(otra);
+            panel.appendChild(fin); fin.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 300);
+        }
+      } else if (linea.length > 1) {
+        var ls = linea.slice(); ls.forEach(function (i) { nodos[i].classList.add("error"); });
+        setTimeout(function () { ls.forEach(function (i) { nodos[i].classList.remove("error"); }); }, 400);
+      }
+      pinta([]);
+    }
+    rejilla.addEventListener("pointerdown", function (e) {
+      var i = celdaEn(e.clientX, e.clientY); if (i == null) return;
+      e.preventDefault();
+      if (inicio != null && i !== inicio) { pinta(camino(inicio, i)); nodos[inicio].classList.remove("inicio"); inicio = null; revisa(); return; }
+      inicio = i; arrastro = false; pinta([i]);
+      try { rejilla.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    rejilla.addEventListener("pointermove", function (e) {
+      if (inicio == null || !e.buttons && e.pointerType === "mouse") return;
+      if (!rejilla.hasPointerCapture || !rejilla.hasPointerCapture(e.pointerId)) return;
+      var i = celdaEn(e.clientX, e.clientY); if (i == null) return;
+      if (i !== inicio) arrastro = true;
+      if (arrastro) pinta(camino(inicio, i));
+    });
+    rejilla.addEventListener("pointerup", function (e) {
+      if (inicio == null) return;
+      try { rejilla.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (arrastro) { inicio = null; revisa(); }
+      else { nodos[inicio].classList.add("inicio"); }
+    });
+  }
+
+  // ---------- Palabra secreta ----------
+  var palEstado = { materia: MATERIAS[0].n };
+  function palabra() {
+    var st = palEstado, m = materia(st.materia), ingles = st.materia === "Inglés";
+    cabecera("Palabra secreta", "Adivina la palabra en 6 intentos. Después de cada intento, las letras te dicen qué tan cerca estás.");
+    panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; palabra(); }));
+    var ley = el("div", "leyenda");
+    [["bien", "En su lugar"], ["cerca", "Está, en otro lugar"], ["no", "No está"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "hex mini " + x[0])); s.appendChild(document.createTextNode(x[1])); ley.appendChild(s); });
+    panel.appendChild(ley);
+    var banco = D.palabra[st.materia] || [], vistas = lee("pal-vistas-" + st.materia, []);
+    var libres = banco.filter(function (x) { return vistas.indexOf(x[0]) < 0; });
+    if (!libres.length) { libres = banco; vistas = []; }
+    var elegida = libres[Math.floor(Math.random() * libres.length)], meta = elegida[0], L = meta.length, INT = 6;
+    var barra = el("div", "barra-juego"); tema(barra, m);
+    var stats = lee("pal-stats", { ganadas: 0, racha: 0 });
+    barra.appendChild(el("span", null, L + " letras · " + m.corto));
+    barra.appendChild(el("span", null, "🔥 Racha: " + stats.racha));
+    panel.appendChild(barra);
+    var tab = el("div", "pal-tablero"); tema(tab, m); panel.appendChild(tab);
+    var filas = [];
+    for (var r = 0; r < INT; r++) {
+      var fila = el("div", "pal-fila"); fila.style.gridTemplateColumns = "repeat(" + L + ", 1fr)";
+      var cs = []; for (var c = 0; c < L; c++) { var h = el("span", "hex"); fila.appendChild(h); cs.push(h); }
+      tab.appendChild(fila); filas.push({ n: fila, c: cs });
+    }
+    var msg = el("p", "pal-msg", "Escribe cualquier palabra de " + L + " letras."); panel.appendChild(msg);
+    var pistaB = el("button", "boton-claro pista-btn", "💡 Ver pista"); panel.appendChild(pistaB);
+    var pistaP = el("p", "pal-pista"); pistaP.hidden = true; panel.appendChild(pistaP);
+    function verPista() { pistaP.hidden = false; pistaP.textContent = (ingles ? "En español: " : "Pista: ") + elegida[1]; pistaB.hidden = true; }
+    pistaB.onclick = verPista;
+    var teclado = el("div", "pal-teclado"), teclas = {};
+    var filasT = ingles ? ["QWERTYUIOP", "ASDFGHJKL", "<ZXCVBNM>"] : ["QWERTYUIOP", "ASDFGHJKLÑ", "<ZXCVBNM>"];
+    filasT.forEach(function (f) {
+      var fl = el("div", "pal-tfila");
+      f.split("").forEach(function (k) {
+        var b = el("button", "tecla" + (k === "<" || k === ">" ? " ancha" : ""), k === "<" ? "⌫" : k === ">" ? "Probar" : k);
+        b.onclick = function () { tecla(k); };
+        if (k !== "<" && k !== ">") teclas[k] = b;
+        fl.appendChild(b);
+      });
+      teclado.appendChild(fl);
+    });
+    panel.appendChild(teclado);
+    var actual = "", fila = 0, fin = false, rango = { no: 0, cerca: 1, bien: 2 };
+    function dibuja() { var f = filas[fila]; for (var i = 0; i < L; i++) { f.c[i].textContent = actual[i] || ""; f.c[i].classList.toggle("llena", !!actual[i]); } }
+    function tecla(k) {
+      if (fin) return;
+      if (k === "<") { actual = actual.slice(0, -1); return dibuja(); }
+      if (k === ">") return probar();
+      if (actual.length < L) { actual += k; dibuja(); }
+    }
+    function probar() {
+      if (actual.length < L) { msg.textContent = "Faltan letras: la palabra tiene " + L + "."; filas[fila].n.classList.add("sacude"); setTimeout(function () { filas[fila].n.classList.remove("sacude"); }, 400); return; }
+      var res = [], quedan = {};
+      for (var i = 0; i < L; i++) { if (actual[i] === meta[i]) res[i] = "bien"; else quedan[meta[i]] = (quedan[meta[i]] || 0) + 1; }
+      for (i = 0; i < L; i++) if (!res[i]) { if (quedan[actual[i]]) { res[i] = "cerca"; quedan[actual[i]]--; } else res[i] = "no"; }
+      var f = filas[fila], intento = actual;
+      res.forEach(function (r, i) {
+        setTimeout(function () {
+          f.c[i].classList.add(r, "revela");
+          var t = teclas[intento[i]]; if (t) { var prev = t.dataset.e; if (!prev || rango[r] > rango[prev]) { t.dataset.e = r; t.className = "tecla " + r; } }
+        }, i * 140);
+      });
+      fila++; actual = "";
+      var gano = intento === meta;
+      setTimeout(function () {
+        if (gano || fila >= INT) {
+          fin = true;
+          vistas.push(meta); guarda("pal-vistas-" + st.materia, vistas);
+          stats.racha = gano ? stats.racha + 1 : 0; if (gano) stats.ganadas++; guarda("pal-stats", stats);
+          if (gano) fiesta();
+          var caja = el("div", "fin-juego"); tema(caja, m);
+          caja.appendChild(el("p", "quiz-puntos", gano ? ["¡Genial!", "¡Excelente!", "¡Muy bien!", "¡Bien!", "¡Lo lograste!", "¡Por poco!"][fila - 1] : "Era: " + meta));
+          caja.appendChild(el("p", null, (gano ? "La adivinaste en " + fila + (fila === 1 ? " intento. " : " intentos. ") : "") + (ingles ? meta + " significa: " : meta + ": ") + elegida[1]));
+          caja.appendChild(el("p", "racha", "🔥 Racha: " + stats.racha + " · Ganadas: " + stats.ganadas));
+          var otra = el("button", "boton", "Otra palabra"); otra.onclick = palabra; caja.appendChild(otra);
+          msg.textContent = ""; pistaB.hidden = true; teclado.hidden = true;
+          panel.appendChild(caja); caja.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          msg.textContent = "Te quedan " + (INT - fila) + " intentos.";
+          if (fila === 3 && pistaP.hidden) { verPista(); msg.textContent += " Te regalo la pista."; }
+        }
+      }, L * 140 + 250);
+    }
+    function fisico(e) {
+      if (!panel.contains(teclado) || e.ctrlKey || e.metaKey || e.altKey) return;
+      var k = e.key;
+      if (k === "Enter") { e.preventDefault(); tecla(">"); }
+      else if (k === "Backspace") { e.preventDefault(); tecla("<"); }
+      else if (/^[a-zñ]$/i.test(k) && (k.toUpperCase() !== "Ñ" || !ingles)) tecla(k.toUpperCase());
+    }
+    if (window._palTeclas) document.removeEventListener("keydown", window._palTeclas);
+    window._palTeclas = fisico; document.addEventListener("keydown", fisico);
   }
 
   // ---------- Ordena la oración ----------
@@ -158,7 +437,7 @@
       if (n >= lista.length) { caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length)); var o = el("button", "boton", "Jugar otra vez"); o.onclick = escribe; caja.appendChild(o); return; }
       var w = lista[n], intento = 0;
       caja.appendChild(el("p", "quiz-avance", "Palabra " + (n + 1) + " de " + lista.length));
-      caja.appendChild(el("p", "emoji-grande", w[0]));
+      var fig = el("p", "emoji-grande"); fig.appendChild(imagen(w[0], "escribe-img")); caja.appendChild(fig);
       caja.appendChild(el("p", "quiz-pregunta centro", w[1]));
       var pista = el("p", "pista", w[2].replace(/./g, "_ ").trim()); caja.appendChild(pista);
       var f = el("form", "escribe");
@@ -223,7 +502,7 @@
     ronda();
   }
 
-  var juegos = { reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: function () { memorama(0); }, ordena: ordena, escribe: escribe, pronuncia: pronuncia };
+  var juegos = { reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia };
   function ruta() {
     var h = location.hash.slice(1);
     var menu = $("#menu-juegos");
