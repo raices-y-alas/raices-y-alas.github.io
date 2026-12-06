@@ -532,6 +532,17 @@
     if (navigator.vibrate) navigator.vibrate([300, 80, 300]);
   }
 
+  var diccionarios = {};
+  function diccionario(idioma) {
+    if (diccionarios[idioma]) return diccionarios[idioma];
+    diccionarios[idioma] = fetch("diccionario-" + idioma + ".txt").then(function (r) { if (!r.ok) throw new Error(); return r.text(); }).then(function (t) {
+      var set = new Set(), prev = "";
+      t.split("\n").forEach(function (l) { var k = l.charCodeAt(0) - 48; prev = prev.slice(0, k) + l.slice(1); set.add(prev); });
+      return set;
+    });
+    diccionarios[idioma].catch(function () { delete diccionarios[idioma]; });
+    return diccionarios[idioma];
+  }
   function papa() {
     var st = papaEstado, m = materia(st.materia);
     cabecera("Papa caliente", "Te toca la bomba: escribe una palabra que empiece con la letra antes de que explote.");
@@ -578,18 +589,24 @@
       if (rec) caja.appendChild(el("p", "racha", "🏆 Tu récord en " + m.corto + " con " + st.segundos + " s: " + rec + " palabras"));
     }
     var reglas = el("ul", "papa-reglas");
-    ["La palabra debe empezar con la letra que sale y tener al menos 3 letras.",
+    ["La palabra debe existir" + (st.materia === "Inglés" ? " en inglés" : " en español") + ", empezar con la letra que sale y tener al menos 3 letras. El juego la revisa en el diccionario.",
      "No se vale repetir palabras.",
      "Las palabras de " + m.corto + " valen doble ⭐.",
-     st.modo === "grupo" ? "Cada quien tiene 2 vidas. Si alguien escribe algo que no existe, toquen «✋ No vale» y pierde una vida." : "Si la bomba explota, se acaba el juego."
+     st.modo === "grupo" ? "Cada quien tiene 2 vidas. Si alguien escribe una grosería o hace trampa, toquen «✋ No vale» y pierde una vida." : "Si la bomba explota, se acaba el juego."
     ].forEach(function (t) { reglas.appendChild(el("li", null, t)); });
     caja.appendChild(reglas);
     var go = el("button", "boton papa-empezar", "💣 Empezar");
-    go.onclick = function () { sonido(440, 0.1); jugarPapa(); };
+    go.onclick = function () {
+      sonido(440, 0.1); go.disabled = true; go.textContent = "Cargando diccionario…";
+      diccionario(st.materia === "Inglés" ? "en" : "es").then(function (dic) { jugarPapa(dic); }).catch(function () {
+        go.disabled = false; go.textContent = "💣 Empezar";
+        caja.appendChild(el("p", "quiz-explica mal", "No se pudo cargar el diccionario. Revisa tu internet e inténtalo otra vez."));
+      });
+    };
     caja.appendChild(go);
   }
 
-  function jugarPapa() {
+  function jugarPapa(dic) {
     var st = papaEstado, m = materia(st.materia), solo = st.modo === "solo";
     var banco = bancoPapa(st.materia);
     var letras = {}; banco.forEach(function (w) { if (/[a-zñ]/.test(w[0])) letras[w[0]] = (letras[w[0]] || 0) + 1; });
@@ -648,6 +665,7 @@
         if (!w) return;
         if (w[0] !== letra) { fb.textContent = "Tiene que empezar con " + letra.toUpperCase() + "."; fb.className = "quiz-explica mal"; inp.select(); return; }
         if (w.replace(/ /g, "").length < 3) { fb.textContent = "Muy corta: mínimo 3 letras."; fb.className = "quiz-explica mal"; inp.select(); return; }
+        if (banco.indexOf(w) < 0 && !dic.has(w)) { fb.textContent = "«" + w + "» no está en el diccionario" + (st.materia === "Inglés" ? " de inglés" : "") + ". Prueba otra."; fb.className = "quiz-explica mal"; inp.select(); return; }
         if (usadas[w]) { fb.textContent = "Esa ya salió. Otra."; fb.className = "quiz-explica mal"; inp.select(); return; }
         clearInterval(id);
         var estrella = banco.indexOf(w) >= 0, p = estrella ? 2 : 1;
@@ -704,7 +722,7 @@
         orden.forEach(function (j) { ol.appendChild(el("li", null, j.n + " · " + j.pts + " pts")); });
         c.appendChild(ol); fiesta();
       }
-      var o = el("button", "boton", "Jugar otra vez"); o.onclick = jugarPapa; c.appendChild(o);
+      var o = el("button", "boton", "Jugar otra vez"); o.onclick = function () { jugarPapa(dic); }; c.appendChild(o);
       var cfg = el("button", "boton-claro", "Cambiar opciones"); cfg.onclick = papa; c.appendChild(cfg);
     }
     turnoNuevo();
