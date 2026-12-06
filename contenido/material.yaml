@@ -1,6 +1,8 @@
 # Material didáctico del docente: apuntes, planeaciones, formatos y libros.
 # tipo: apuntes | planeacion | formato | libro
 # archivo: PDF guardado en contenido/material/ (se descarga desde el sitio)
+# zenodo: enlace al registro en Zenodo (va primero: descarga gratis)
+# doi: DOI del registro (por ejemplo 10.5281/zenodo.1234567)
 # enlace: para libros u otros sitios (por ejemplo, Amazon)
 # portada: imagen opcional en contenido/material/ (por ejemplo, la portada de un libro)
 - tipo: formato

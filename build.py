@@ -319,10 +319,14 @@ def tarjeta_material(m, base):
     acciones = ""
     if m.get("archivo"):
         acciones += f'<a class="accion" href="{base}material/{esc(m["archivo"])}" download>⬇ Descargar PDF</a>'
+    if m.get("zenodo"):
+        acciones += f'<a class="accion" href="{esc(m["zenodo"])}" target="_blank" rel="noopener">Ver en Zenodo (gratis)</a>'
     if m.get("enlace"):
         texto = "Ver en Amazon" if "amazon." in str(m["enlace"]) else "Abrir"
         acciones += f'<a class="accion" href="{esc(m["enlace"])}" target="_blank" rel="noopener">{texto}</a>'
     datos = " · ".join(esc(x) for x in (m.get("materia"), m.get("nivel")) if x)
+    if m.get("doi"):
+        datos += f' · DOI <a href="https://doi.org/{esc(m["doi"])}" target="_blank" rel="noopener">{esc(m["doi"])}</a>'
     return f"""<article class="material" data-tipo="{esc(tipo)}">
   <div class="mat-portada mat-{esc(tipo)}">{portada}<span class="reco-chip">{nombre}</span></div>
   <div class="mat-cuerpo">
