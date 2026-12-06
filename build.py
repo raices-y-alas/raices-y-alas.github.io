@@ -73,7 +73,8 @@ def pagina(titulo, contenido, base, descripcion=""):
 <header class="barra">
   <a class="marca" href="{base}index.html"><span class="marca-nombre">{SITIO['nombre']}</span><span class="marca-lema">{SITIO['lema']}</span></a>
   <nav>
-    <a href="{base}index.html">Trabajos</a>
+    <a href="{base}index.html">Inicio</a>
+    <a href="{base}trabajos.html">Trabajos</a>
     <a href="{base}autores/index.html">Autores</a>
     <a href="{base}material.html">Material</a>
     <a href="{base}acerca.html">Acerca</a>
@@ -235,7 +236,7 @@ def destacados_html(trabajos, base):
     if not tarjetas:
         return ""
     return f"""<section class="destacados" aria-label="Trabajos destacados">
-  <h2>Destacados</h2>
+  <h2 class="titulo-centro">Destacados</h2>
   <div class="destacados-fila">{''.join(tarjetas)}</div>
 </section>"""
 
@@ -355,7 +356,61 @@ document.querySelectorAll("[data-chip]").forEach(function (b) {{
     )
 
 
+def tarjeta_noticia(t, base):
+    enlace = f"{base}trabajos/{t['slug']}.html"
+    if t.get("imagen"):
+        portada = f'<img src="{base}trabajos/{esc(t["imagen"])}" alt="" loading="lazy">'
+    else:
+        portada = (
+            f'<span class="noticia-sin-imagen fondo-{t["tipo"]}"><span class="ns-icono">📄</span>'
+            f'<span class="ns-titulo">{esc(t["titulo"])}</span></span>'
+        )
+    return f"""<article class="noticia">
+  <a class="noticia-portada" href="{enlace}">{portada}</a>
+  <div class="noticia-cuerpo">
+    <h3><a href="{enlace}">{esc(t['titulo'])}</a></h3>
+    <p class="noticia-fecha">{fecha_texto(t.get('fecha', ''))} · {TIPOS[t['tipo']]}</p>
+    <p class="noticia-texto">{esc(t['resumen'])}</p>
+    <a class="leer-mas" href="{enlace}">Leer más</a>
+  </div>
+</article>"""
+
+
 def construir_inicio(trabajos):
+    base = ""
+    ultimas = "".join(tarjeta_noticia(t, base) for t in trabajos[:3])
+    contenido = f"""<div class="franja-aviso">
+  <p>¿Hiciste un buen trabajo en clase y quieres que más gente lo lea? Pídele a tu docente que lo publique en Raíces y Alas.</p>
+  <a class="boton-claro" href="material/formato-de-entrega.pdf" download>Formato de entrega</a>
+</div>
+<section class="heroe">
+  <div class="heroe-texto">
+    <h1>Raíces y Alas, la vitrina de los trabajos de alumnos</h1>
+    <p>De las aulas al mundo: escritos, carteles y proyectos de preparatoria y universidad.</p>
+    <a class="boton" href="trabajos.html">Ver trabajos</a>
+  </div>
+  <div class="heroe-imagen mancha-1"><img src="ilustracion-portada.svg" alt=""></div>
+</section>
+<section class="sobre">
+  <div class="sobre-imagen mancha-2"><img src="ilustracion-sobre.svg" alt=""></div>
+  <div class="sobre-texto">
+    <h2>Sobre Raíces y Alas</h2>
+    <p>Muchos trabajos excelentes se quedan en una clase o en una revisión. Raíces y Alas los publica para que más gente los lea, y les da a sus autores un primer acercamiento a la publicación académica.</p>
+    <p>Cada trabajo tiene su propia página y un enlace permanente, para que sus autores lo puedan mostrar hoy y cuando egresen.</p>
+    <a class="boton" href="acerca.html">Saber más</a>
+  </div>
+</section>
+{destacados_html(trabajos, base)}
+<section class="ultimas">
+  <h2 class="titulo-centro">Últimas publicaciones</h2>
+  <div class="noticias">{ultimas}</div>
+  <p class="centro"><a class="boton" href="trabajos.html">Ver todos los trabajos</a></p>
+</section>
+{material_inicio(cargar_material(), base)}"""
+    (SALIDA / "index.html").write_text(pagina("", contenido, base), encoding="utf-8")
+
+
+def construir_muro(trabajos):
     base = ""
     valores = lambda campo: sorted({str(t[campo]) for t in trabajos})
     filtros = (
@@ -365,17 +420,10 @@ def construir_inicio(trabajos):
         + opciones("generacion", valores("generacion"), "Generación")
     )
     posts = "\n".join(publicacion(t, base) for t in trabajos)
-    contenido = f"""<section class="portada-sitio">
-  <h1>{SITIO['nombre']}</h1>
-  <p class="lema">{SITIO['lema'].capitalize()}</p>
-  <p>Una vitrina en línea para los escritos, carteles y proyectos de alumnos de preparatoria y universidad. Muchos trabajos excelentes se quedan en una clase o en una revisión. Aquí se publican para que más gente los lea, y cada uno tiene un enlace permanente para que sus autores lo puedan mostrar hoy y cuando egresen.</p>
-  <p><a class="boton-acerca" href="acerca.html">Conoce el proyecto</a></p>
-</section>
-{destacados_html(trabajos, base)}
-{material_inicio(cargar_material(), base)}
+    contenido = f"""<h1 class="titulo-muro">Trabajos</h1>
+<p class="nota-reco">Escritos, carteles y proyectos de alumnos. Lee, descarga y comparte.</p>
 <div class="inicio">
   <section class="muro" aria-label="Publicaciones">
-    <h2>Lo más reciente</h2>
     <div class="filtros" aria-label="Filtros">{filtros}</div>
     <p class="conteo" id="conteo"></p>
     <div class="feed" id="rejilla">
@@ -385,7 +433,7 @@ def construir_inicio(trabajos):
   {recomendados_html()}
 </div>
 <script src="filtros.js"></script>"""
-    (SALIDA / "index.html").write_text(pagina("", contenido, base), encoding="utf-8")
+    (SALIDA / "trabajos.html").write_text(pagina("Trabajos", contenido, base), encoding="utf-8")
 
 
 def construir_trabajo(t):
@@ -483,6 +531,7 @@ def main():
     (SALIDA / ".nojekyll").write_text("")
     trabajos = cargar_trabajos()
     construir_inicio(trabajos)
+    construir_muro(trabajos)
     for t in trabajos:
         construir_trabajo(t)
     construir_autores(trabajos)
