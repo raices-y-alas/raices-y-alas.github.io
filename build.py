@@ -34,7 +34,13 @@ SITIO = {
     "google": "bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ",
     # Firebase para el juego de cartas multijugador (Reacción en cadena). Pegar aquí el firebaseConfig
     # de la consola (apiKey, authDomain, databaseURL, projectId, appId...). No es secreto.
-    "firebase": {},
+    "firebase": {
+        "apiKey": "AIzaSyBXmFHxnswJ1-23P6wzNTFrMQnt9q9Ft-Y",
+        "authDomain": "raices-y-alas-juegos.firebaseapp.com",
+        "databaseURL": "https://raices-y-alas-juegos-default-rtdb.firebaseio.com",
+        "projectId": "raices-y-alas-juegos",
+        "appId": "1:155239362640:web:2d2d30bb156969be8e2155",
+    },
     "descripcion": "Raíces y Alas: escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad en México, con material didáctico, juegos y convocatorias.",
 }
 
