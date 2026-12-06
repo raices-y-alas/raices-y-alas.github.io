@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "salas": {
+      "$codigo": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".validate": "$codigo.matches(/^[A-Z]{4}$/)"
+      }
+    },
+    "clases": {
+      "$c": {
+        ".read": "auth != null && data.child('docente').val() === auth.uid",
+        ".write": "auth != null && ((!data.exists() && newData.child('docente').val() === auth.uid) || data.child('docente').val() === auth.uid)",
+        ".validate": "$c.matches(/^[A-Z0-9]{5}$/)",
+        "abierta": { ".read": "auth != null" },
+        "resultados": {
+          "$r": {
+            ".write": "auth != null && !data.exists() && root.child('clases').child($c).child('abierta').val() === true",
+            ".validate": "newData.hasChildren(['n', 'j', 'r', 't']) && newData.child('n').isString() && newData.child('n').val().length <= 40"
+          }
+        }
+      }
+    }
+  }
+}

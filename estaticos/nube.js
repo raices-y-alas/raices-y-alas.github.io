@@ -1,0 +1,111 @@
+// Conexión a Firebase compartida por el juego de cartas, el registro de clase y el panel del docente.
+// window.RA_FIREBASE trae la configuración (la pone build.py). Carga firebase.js solo cuando hace falta.
+window.RANube = (function () {
+  var promesa = null;
+  function conectar() {
+    if (promesa) return promesa;
+    promesa = new Promise(function (ok, mal) {
+      if (!window.RA_FIREBASE) return mal(new Error("sin configuración"));
+      var listo = function () {
+        var F = window.RAFirebase, app = F.initializeApp(window.RA_FIREBASE);
+        var db = F.getDatabase(app);
+        F.signInAnonymously(F.getAuth(app)).then(function (c) { ok({ uid: c.user.uid, F: F, db: db }); }).catch(mal);
+      };
+      if (window.RAFirebase) return listo();
+      var sc = document.createElement("script");
+      sc.src = (window.RA_BASE || "") + "firebase.js"; sc.onload = listo; sc.onerror = function () { mal(new Error("sin conexión")); };
+      document.head.appendChild(sc);
+    });
+    promesa.catch(function () { promesa = null; });
+    return promesa;
+  }
+  // Código de comprobación de una constancia: 4 caracteres que dependen de nombre, juego, resultado y hora.
+  function codigo(nombre, juego, resultado, t) {
+    var d = new Date(t), min = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate() + " " + d.getHours() + ":" + d.getMinutes();
+    var s = ["RyA", limpia(nombre), juego, resultado, min].join("|"), h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
+    for (var k = 0; k < 4; k++) { out += A[h % 32]; h = Math.floor(h / 32); }
+    return out;
+  }
+  function limpia(n) { return String(n || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim(); }
+  // Registro de clase: clases/<CÓDIGO> = { docente, titulo, creado, abierta, resultados: {...} }.
+  // Con ?local=1 todo se guarda en este navegador (para probar sin Firebase).
+  var local = /[?&]local=1/.test(location.search);
+  var canal = local && window.BroadcastChannel ? new BroadcastChannel("ra-clases") : null;
+  function lLee(c) { try { return JSON.parse(localStorage.getItem("ra-clase-local-" + c)); } catch (e) { return null; } }
+  function lGuarda(c, v) { localStorage.setItem("ra-clase-local-" + c, JSON.stringify(v)); if (canal) canal.postMessage(c); }
+  var clase = local ? {
+    abierta: function (c) { var v = lLee(c); return Promise.resolve(!!(v && v.abierta)); },
+    enviar: function (c, d) { var v = lLee(c); if (!v || !v.abierta) return Promise.reject(new Error("cerrada")); v.resultados = v.resultados || {}; v.resultados["r" + Date.now() + Math.random().toString(36).slice(2, 5)] = d; lGuarda(c, v); return Promise.resolve(); },
+    crear: function (c, titulo) { if (lLee(c)) return Promise.reject(new Error("ocupada")); lGuarda(c, { docente: "local", titulo: titulo, creado: Date.now(), abierta: true }); return Promise.resolve(); },
+    escuchar: function (c, cb) { var f = function (e) { if (e.data === c) cb(lLee(c)); }; if (canal) canal.addEventListener("message", f); setTimeout(function () { cb(lLee(c)); }); return function () { if (canal) canal.removeEventListener("message", f); }; },
+    abrir: function (c, si) { var v = lLee(c); v.abierta = si; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); }
+  } : {
+    abierta: function (c) { return conectar().then(function (N) { return N.F.get(N.F.ref(N.db, "clases/" + c + "/abierta")).then(function (x) { return x.val() === true; }); }); },
+    enviar: function (c, d) { return conectar().then(function (N) { return N.F.push(N.F.ref(N.db, "clases/" + c + "/resultados"), d); }); },
+    crear: function (c, titulo) {
+      return conectar().then(function (N) {
+        var r = N.F.ref(N.db, "clases/" + c);
+        return N.F.set(r, { docente: N.uid, titulo: titulo, creado: Date.now(), abierta: true });
+      });
+    },
+    escuchar: function (c, cb) {
+      var quitar = null, vivo = true;
+      conectar().then(function (N) { if (vivo) quitar = N.F.onValue(N.F.ref(N.db, "clases/" + c), function (x) { cb(x.val()); }, function () { cb(null); }); });
+      return function () { vivo = false; if (quitar) quitar(); };
+    },
+    abrir: function (c, si) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/abierta"), si); }); }
+  };
+  // Salas de juego multijugador (salas/<CÓDIGO>): cartas y papa caliente.
+  function backendLocal() {
+    var id = sessionStorage.getItem("ra-cartas-id") || ("l" + Math.random().toString(36).slice(2, 9));
+    sessionStorage.setItem("ra-cartas-id", id);
+    var canal = new BroadcastChannel("ra-cartas");
+    return {
+      uid: id,
+      sala: function (c) {
+        var k = "ra-sala-" + c;
+        var leer = function () { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; };
+        return {
+          leer: function () { return Promise.resolve(leer()); },
+          crear: function (s) { localStorage.setItem(k, JSON.stringify(s)); canal.postMessage(c); return Promise.resolve(); },
+          escuchar: function (cb) {
+            var f = function (e) { if (e.data === c) cb(leer()); };
+            canal.addEventListener("message", f); setTimeout(function () { cb(leer()); });
+            return function () { canal.removeEventListener("message", f); };
+          },
+          transaccion: function (fn) {
+            var r = fn(leer());
+            if (r !== undefined && r !== null) { localStorage.setItem(k, JSON.stringify(r)); canal.postMessage(c); setTimeout(function () { canal.dispatchEvent(new MessageEvent("message", { data: c })); }); }
+            return Promise.resolve(r !== undefined && r !== null);
+          }
+        };
+      }
+    };
+  }
+  var conexion = null;
+  function salas() {
+    if (conexion) return conexion;
+    if (local) return (conexion = Promise.resolve(backendLocal()));
+    conexion = conectar().then(function (N) {
+      var F = N.F, db = N.db;
+      return {
+        uid: N.uid,
+        sala: function (cod) {
+          var r = F.ref(db, "salas/" + cod);
+          return {
+            leer: function () { return F.get(r).then(function (x) { return x.val(); }); },
+            crear: function (s) { return F.set(r, s); },
+            escuchar: function (cb) { return F.onValue(r, function (x) { cb(x.val()); }); },
+            transaccion: function (fn) { return F.runTransaction(r, function (s) { if (s === null) return null; return fn(s); }).then(function (x) { return x.committed; }); }
+          };
+        }
+      };
+    });
+    conexion.catch(function () { conexion = null; });
+    return conexion;
+  }
+
+  return { conectar: conectar, codigo: codigo, clase: clase, local: local, salas: salas };
+})();
