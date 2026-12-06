@@ -1,0 +1,22 @@
+# Contenido recomendado que aparece en la portada.
+# tipo: lectura | video | imagen | sitio
+- tipo: lectura
+  titulo: "¿Cómo ves?"
+  fuente: "Revista de divulgación de la ciencia, UNAM"
+  enlace: "https://www.comoves.unam.mx/"
+  descripcion: "Artículos cortos sobre ciencia escritos para jóvenes. Buen modelo para ver cómo se escribe un texto de divulgación."
+- tipo: video
+  titulo: "CuriosaMente"
+  fuente: "Canal de YouTube"
+  enlace: "https://www.youtube.com/@CuriosaMente"
+  descripcion: "Videos animados de unos minutos que responden preguntas de ciencia, historia y filosofía."
+- tipo: imagen
+  titulo: "Imagen astronómica del día"
+  fuente: "NASA"
+  enlace: "https://apod.nasa.gov/apod/"
+  descripcion: "Cada día una foto del universo con su explicación. Está en inglés, así que también sirve para practicar."
+- tipo: sitio
+  titulo: "EncicloVida"
+  fuente: "CONABIO"
+  enlace: "https://enciclovida.mx/"
+  descripcion: "Busca cualquier planta o animal de México y consulta su descripción, fotos y dónde vive."

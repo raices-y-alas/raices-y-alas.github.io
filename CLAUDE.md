@@ -11,6 +11,8 @@ Sitio estático en GitHub Pages con trabajos de alumnos (escritos, carteles y pr
 - `estaticos/` tiene el CSS y el JS.
 - `python3 build.py` genera el sitio en `docs/`. GitHub Pages publica desde `main` → `/docs`.
 - Las páginas de autor se generan solas a partir del campo `autores`.
+- Portada tipo red social: "Destacados" sale del campo `destacado: semana | mes | año` de cada ficha (solo debe haber un trabajo por periodo; al cambiarlo, quitar la marca del anterior). "Recomendado para ti" sale de `contenido/recomendados.yaml`, que elige el docente.
+- La portada habla del proyecto, no del docente. Su presentación va en "Acerca".
 - `python3 pdf.py` genera el PDF con diseño de Raíces y Alas de cada trabajo (plantilla `contenido/plantillas/trabajo.tex`) en `contenido/trabajos/pdf/`. Requiere pandoc, pdflatex y rsvg-convert. Si existe el PDF, la página del trabajo muestra el botón "Descargar PDF". Con `pdf: no` en la ficha no se genera.
 
 ## Agregar un trabajo

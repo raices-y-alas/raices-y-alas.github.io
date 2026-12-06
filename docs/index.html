@@ -22,49 +22,116 @@
 <section class="portada-sitio">
   <h1>Raíces y Alas</h1>
   <p class="lema">De las aulas al mundo</p>
-  <p>Soy Luis Enrique Báez Padilla, biólogo y docente en Zacatecas. Muchos trabajos excelentes de mis alumnos se quedaban en una clase o en una revisión, así que les hice un lugar donde publicarlos.</p>
-  <p>Aquí hay escritos, carteles y proyectos de alumnos de preparatoria y universidad. Cada trabajo tiene su propia página y un enlace permanente, para que sus autores lo puedan mostrar hoy y cuando egresen.</p>
+  <p>Una vitrina en línea para los escritos, carteles y proyectos de alumnos de preparatoria y universidad. Muchos trabajos excelentes se quedan en una clase o en una revisión. Aquí se publican para que más gente los lea, y cada uno tiene un enlace permanente para que sus autores lo puedan mostrar hoy y cuando egresen.</p>
   <p><a class="boton-acerca" href="acerca.html">Conoce el proyecto</a></p>
-  <div class="leyenda">
+</section>
+<section class="destacados" aria-label="Trabajos destacados">
+  <h2>Destacados</h2>
+  <div class="destacados-fila"><a class="destacado borde-escrito" href="trabajos/ejemplo-escrito-acuiferos.html">
+  <span class="insignia">★ Trabajo de la semana</span>
+  <span class="destacado-resumen">Explica qué es un acuífero y por qué los que abastecen a la zona más poblada de Zacatecas pierden casi el doble de agua de la que reciben cada año. Termina con acciones concretas para cuidarlos.</span>
+  <span class="destacado-titulo">El agua que no vemos: los acuíferos de Zacatecas</span>
+  <span class="destacado-por">TRABAJO DE EJEMPLO · Escrito</span>
+</a><a class="destacado borde-cartel" href="trabajos/ejemplo-cartel-murcielagos.html">
+  <span class="insignia">★ Trabajo del mes</span>
+  <img src="trabajos/medios/ejemplo-cartel-murcielagos.jpg" alt="" loading="lazy">
+  <span class="destacado-titulo">Murciélagos magueyeros: los polinizadores de la noche</span>
+  <span class="destacado-por">TRABAJO DE EJEMPLO · Cartel</span>
+</a><a class="destacado borde-proyecto" href="trabajos/ejemplo-proyecto-dureza.html">
+  <span class="insignia">★ Trabajo del año</span>
+  <img src="trabajos/medios/ejemplo-proyecto-dureza-grafica.png" alt="" loading="lazy">
+  <span class="destacado-titulo">¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua</span>
+  <span class="destacado-por">TRABAJO DE EJEMPLO · Proyecto</span>
+</a></div>
+</section>
+<div class="inicio">
+  <section class="muro" aria-label="Publicaciones">
+    <h2>Lo más reciente</h2>
+    <div class="filtros" aria-label="Filtros"><label>Tipo<select data-filtro="tipo"><option value="">Todos</option><option value="escrito">Escrito</option><option value="cartel">Cartel</option><option value="proyecto">Proyecto</option></select></label><label>Nivel<select data-filtro="nivel"><option value="">Todos</option><option value="Preparatoria">Preparatoria</option><option value="Universidad">Universidad</option></select></label><label>Materia<select data-filtro="materia"><option value="">Todos</option><option value="Biología">Biología</option><option value="Ecología y medio ambiente">Ecología y medio ambiente</option><option value="Química">Química</option></select></label><label>Generación<select data-filtro="generacion"><option value="">Todos</option><option value="2027">2027</option></select></label></div>
+    <p class="conteo" id="conteo"></p>
+    <div class="feed" id="rejilla">
+<article class="tarjeta post borde-escrito" data-tipo="escrito" data-nivel="Preparatoria" data-materia="Ecología y medio ambiente" data-generacion="2027">
+  <header class="post-cabeza">
+    <span class="avatar fondo-escrito" aria-hidden="true">TD</span>
+    <div class="post-quien">
+      <p class="post-autores"><a href="autores/trabajo-de-ejemplo.html">TRABAJO DE EJEMPLO</a></p>
+      <p class="post-meta">Preparatoria · Ecología y medio ambiente · 5 de diciembre de 2026</p>
+    </div>
     <span class="etq tipo-escrito">Escrito</span>
+  </header>
+  <h3><a href="trabajos/ejemplo-escrito-acuiferos.html">El agua que no vemos: los acuíferos de Zacatecas</a></h3>
+  <p class="resumen">Explica qué es un acuífero y por qué los que abastecen a la zona más poblada de Zacatecas pierden casi el doble de agua de la que reciben cada año. Termina con acciones concretas para cuidarlos.</p>
+  
+  <footer class="post-acciones">
+    <a class="accion" href="trabajos/ejemplo-escrito-acuiferos.html">Leer completo</a>
+    <a class="accion" href="trabajos/pdf/ejemplo-escrito-acuiferos.pdf" download>⬇ PDF</a>
+    <button class="accion compartir" type="button" data-url="https://raices-y-alas.github.io/trabajos/ejemplo-escrito-acuiferos.html" data-titulo="El agua que no vemos: los acuíferos de Zacatecas">Compartir</button>
+  </footer>
+</article>
+<article class="tarjeta post borde-cartel" data-tipo="cartel" data-nivel="Preparatoria" data-materia="Biología" data-generacion="2027">
+  <header class="post-cabeza">
+    <span class="avatar fondo-cartel" aria-hidden="true">TD</span>
+    <div class="post-quien">
+      <p class="post-autores"><a href="autores/trabajo-de-ejemplo.html">TRABAJO DE EJEMPLO</a></p>
+      <p class="post-meta">Preparatoria · Biología · 4 de diciembre de 2026</p>
+    </div>
     <span class="etq tipo-cartel">Cartel</span>
+  </header>
+  <h3><a href="trabajos/ejemplo-cartel-murcielagos.html">Murciélagos magueyeros: los polinizadores de la noche</a></h3>
+  <p class="resumen">Cartel sobre los murciélagos que polinizan agaves y cactos. Cuenta cómo una de sus especies pasó de menos de mil individuos en 1988 a cerca de 200,000 en 2018.</p>
+  <a href="trabajos/ejemplo-cartel-murcielagos.html"><img class="post-imagen" src="trabajos/medios/ejemplo-cartel-murcielagos.jpg" alt="" loading="lazy"></a>
+  <footer class="post-acciones">
+    <a class="accion" href="trabajos/ejemplo-cartel-murcielagos.html">Leer completo</a>
+    <a class="accion" href="trabajos/pdf/ejemplo-cartel-murcielagos.pdf" download>⬇ PDF</a>
+    <button class="accion compartir" type="button" data-url="https://raices-y-alas.github.io/trabajos/ejemplo-cartel-murcielagos.html" data-titulo="Murciélagos magueyeros: los polinizadores de la noche">Compartir</button>
+  </footer>
+</article>
+<article class="tarjeta post borde-proyecto" data-tipo="proyecto" data-nivel="Universidad" data-materia="Química" data-generacion="2027">
+  <header class="post-cabeza">
+    <span class="avatar fondo-proyecto" aria-hidden="true">TD</span>
+    <div class="post-quien">
+      <p class="post-autores"><a href="autores/trabajo-de-ejemplo.html">TRABAJO DE EJEMPLO</a></p>
+      <p class="post-meta">Universidad · Química · 3 de diciembre de 2026</p>
+    </div>
     <span class="etq tipo-proyecto">Proyecto</span>
-  </div>
-</section>
-<section class="filtros" aria-label="Filtros"><label>Tipo<select data-filtro="tipo"><option value="">Todos</option><option value="escrito">Escrito</option><option value="cartel">Cartel</option><option value="proyecto">Proyecto</option></select></label><label>Nivel<select data-filtro="nivel"><option value="">Todos</option><option value="Preparatoria">Preparatoria</option><option value="Universidad">Universidad</option></select></label><label>Materia<select data-filtro="materia"><option value="">Todos</option><option value="Biología">Biología</option><option value="Desarrollo Sustentable">Desarrollo Sustentable</option><option value="Química">Química</option></select></label><label>Generación<select data-filtro="generacion"><option value="">Todos</option><option value="2027">2027</option></select></label></section>
-<p class="conteo" id="conteo"></p>
-<section class="rejilla" id="rejilla">
-<article class="tarjeta borde-escrito" data-tipo="escrito" data-nivel="Preparatoria" data-materia="Biología" data-generacion="2027">
-  
-  <div class="tarjeta-cuerpo">
-    <div class="etiquetas"><span class="etq tipo-escrito">Escrito</span><span class="etq">Preparatoria</span><span class="etq">Biología</span><span class="etq">Gen. 2027</span></div>
-    <h3><a href="trabajos/ejemplo-escrito-agua.html">Ejemplo: ¿A dónde va el agua de mi casa?</a></h3>
-    <p class="por"><a href="autores/autor-de-ejemplo.html">Autor de ejemplo</a></p>
-    <p class="tiene-pdf">PDF disponible</p>
-    <p class="resumen">Trabajo de muestra para ver cómo se publica un escrito. Sigue el recorrido del agua desde la llave hasta la planta de tratamiento.</p>
-  </div>
+  </header>
+  <h3><a href="trabajos/ejemplo-proyecto-dureza.html">¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua</a></h3>
+  <p class="resumen">Proyecto de laboratorio que mide la dureza del agua de la llave, de garrafón y de lluvia con una titulación con EDTA, y compara los resultados con el límite de la NOM-127-SSA1-2021.</p>
+  <a href="trabajos/ejemplo-proyecto-dureza.html"><img class="post-imagen" src="trabajos/medios/ejemplo-proyecto-dureza-grafica.png" alt="" loading="lazy"></a>
+  <footer class="post-acciones">
+    <a class="accion" href="trabajos/ejemplo-proyecto-dureza.html">Leer completo</a>
+    <a class="accion" href="trabajos/pdf/ejemplo-proyecto-dureza.pdf" download>⬇ PDF</a>
+    <button class="accion compartir" type="button" data-url="https://raices-y-alas.github.io/trabajos/ejemplo-proyecto-dureza.html" data-titulo="¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua">Compartir</button>
+  </footer>
 </article>
-<article class="tarjeta borde-cartel" data-tipo="cartel" data-nivel="Universidad" data-materia="Desarrollo Sustentable" data-generacion="2027">
-  <img class="portada" src="trabajos/medios/ejemplo-cartel-reciclaje.svg" alt="" loading="lazy">
-  <div class="tarjeta-cuerpo">
-    <div class="etiquetas"><span class="etq tipo-cartel">Cartel</span><span class="etq">Universidad</span><span class="etq">Desarrollo Sustentable</span><span class="etq">Gen. 2027</span></div>
-    <h3><a href="trabajos/ejemplo-cartel-reciclaje.html">Ejemplo: Separa tus residuos</a></h3>
-    <p class="por"><a href="autores/autor-de-ejemplo.html">Autor de ejemplo</a></p>
-    <p class="tiene-pdf">PDF disponible</p>
-    <p class="resumen">Cartel de muestra para ver cómo se publica un cartel. Explica en tres pasos cómo separar residuos en casa.</p>
-  </div>
-</article>
-<article class="tarjeta borde-proyecto" data-tipo="proyecto" data-nivel="Universidad" data-materia="Química" data-generacion="2027">
-  
-  <div class="tarjeta-cuerpo">
-    <div class="etiquetas"><span class="etq tipo-proyecto">Proyecto</span><span class="etq">Universidad</span><span class="etq">Química</span><span class="etq">Gen. 2027</span></div>
-    <h3><a href="trabajos/ejemplo-proyecto-huerto.html">Ejemplo: Huerto vertical con botellas</a></h3>
-    <p class="por"><a href="autores/autor-de-ejemplo.html">Autor de ejemplo</a>, <a href="autores/coautor-de-ejemplo.html">Coautor de ejemplo</a></p>
-    <p class="tiene-pdf">PDF disponible</p>
-    <p class="resumen">Proyecto de muestra para ver cómo se publica un proyecto. Un huerto vertical hecho con botellas de PET y riego por goteo.</p>
-  </div>
-</article>
-</section>
+    </div>
+  </section>
+  <aside class="recomendados" aria-label="Contenido recomendado">
+  <h2>Recomendado para ti</h2>
+  <p class="nota-reco">Lecturas, videos e imágenes elegidos por el docente.</p>
+  <ul><li class="reco">
+  <span class="reco-tipo reco-lectura">Lectura</span>
+  <a href="https://www.comoves.unam.mx/" target="_blank" rel="noopener">¿Cómo ves?</a>
+  <span class="reco-fuente">Revista de divulgación de la ciencia, UNAM</span>
+  <p>Artículos cortos sobre ciencia escritos para jóvenes. Buen modelo para ver cómo se escribe un texto de divulgación.</p>
+</li><li class="reco">
+  <span class="reco-tipo reco-video">Video</span>
+  <a href="https://www.youtube.com/@CuriosaMente" target="_blank" rel="noopener">CuriosaMente</a>
+  <span class="reco-fuente">Canal de YouTube</span>
+  <p>Videos animados de unos minutos que responden preguntas de ciencia, historia y filosofía.</p>
+</li><li class="reco">
+  <span class="reco-tipo reco-imagen">Imagen</span>
+  <a href="https://apod.nasa.gov/apod/" target="_blank" rel="noopener">Imagen astronómica del día</a>
+  <span class="reco-fuente">NASA</span>
+  <p>Cada día una foto del universo con su explicación. Está en inglés, así que también sirve para practicar.</p>
+</li><li class="reco">
+  <span class="reco-tipo reco-sitio">Sitio</span>
+  <a href="https://enciclovida.mx/" target="_blank" rel="noopener">EncicloVida</a>
+  <span class="reco-fuente">CONABIO</span>
+  <p>Busca cualquier planta o animal de México y consulta su descripción, fotos y dónde vive.</p>
+</li></ul>
+</aside>
+</div>
 <script src="filtros.js"></script>
 </main>
 <footer class="pie">

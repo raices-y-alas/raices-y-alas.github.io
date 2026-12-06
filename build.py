@@ -154,6 +154,112 @@ def opciones(nombre, valores, etiqueta):
     return f'<label>{etiqueta}<select data-filtro="{nombre}"><option value="">Todos</option>{ops}</select></label>'
 
 
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+         "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+DESTACADOS = {
+    "semana": "Trabajo de la semana",
+    "mes": "Trabajo del mes",
+    "año": "Trabajo del año",
+}
+
+TIPOS_RECOMENDADO = {
+    "lectura": "Lectura",
+    "video": "Video",
+    "imagen": "Imagen",
+    "sitio": "Sitio",
+}
+
+
+def fecha_texto(valor):
+    if hasattr(valor, "month"):
+        return f"{valor.day} de {MESES[valor.month - 1]} de {valor.year}"
+    return esc(valor)
+
+
+def iniciales(nombre):
+    partes = [p for p in re.split(r"\s+", str(nombre)) if p]
+    return "".join(p[0] for p in partes[:2]).upper() or "?"
+
+
+def publicacion(t, base):
+    """Tarjeta tipo red social para la portada."""
+    datos = {"tipo": t["tipo"], "nivel": t["nivel"], "materia": t["materia"], "generacion": str(t["generacion"])}
+    attrs = " ".join(f'data-{k}="{esc(v)}"' for k, v in datos.items())
+    enlace = f"{base}trabajos/{t['slug']}.html"
+    imagen = ""
+    if t.get("imagen"):
+        imagen = f'<a href="{enlace}"><img class="post-imagen" src="{base}trabajos/{esc(t["imagen"])}" alt="" loading="lazy"></a>'
+    pdf = f'<a class="accion" href="{base}trabajos/pdf/{t["slug"]}.pdf" download>⬇ PDF</a>' if t.get("tiene_pdf") else ""
+    url = f"{SITIO['url']}/trabajos/{t['slug']}.html"
+    return f"""<article class="tarjeta post borde-{t['tipo']}" {attrs}>
+  <header class="post-cabeza">
+    <span class="avatar fondo-{t['tipo']}" aria-hidden="true">{esc(iniciales(t['autores'][0]))}</span>
+    <div class="post-quien">
+      <p class="post-autores">{autores_html(t, base)}</p>
+      <p class="post-meta">{esc(t['nivel'])} · {esc(t['materia'])} · {fecha_texto(t.get('fecha', ''))}</p>
+    </div>
+    <span class="etq tipo-{t['tipo']}">{TIPOS[t['tipo']]}</span>
+  </header>
+  <h3><a href="{enlace}">{esc(t['titulo'])}</a></h3>
+  <p class="resumen">{esc(t['resumen'])}</p>
+  {imagen}
+  <footer class="post-acciones">
+    <a class="accion" href="{enlace}">Leer completo</a>
+    {pdf}
+    <button class="accion compartir" type="button" data-url="{esc(url)}" data-titulo="{esc(t['titulo'])}">Compartir</button>
+  </footer>
+</article>"""
+
+
+def destacados_html(trabajos, base):
+    tarjetas = []
+    for clave, etiqueta in DESTACADOS.items():
+        for t in trabajos:
+            marcas = t.get("destacado") or []
+            if isinstance(marcas, str):
+                marcas = [marcas]
+            if clave in [str(m).lower() for m in marcas]:
+                if t.get("imagen"):
+                    img = f'<img src="{base}trabajos/{esc(t["imagen"])}" alt="" loading="lazy">'
+                else:
+                    img = f'<span class="destacado-resumen">{esc(t["resumen"])}</span>'
+                tarjetas.append(f"""<a class="destacado borde-{t['tipo']}" href="{base}trabajos/{t['slug']}.html">
+  <span class="insignia">★ {etiqueta}</span>
+  {img}
+  <span class="destacado-titulo">{esc(t['titulo'])}</span>
+  <span class="destacado-por">{esc(', '.join(t['autores']))} · {TIPOS[t['tipo']]}</span>
+</a>""")
+                break
+    if not tarjetas:
+        return ""
+    return f"""<section class="destacados" aria-label="Trabajos destacados">
+  <h2>Destacados</h2>
+  <div class="destacados-fila">{''.join(tarjetas)}</div>
+</section>"""
+
+
+def recomendados_html():
+    ruta = CONTENIDO / "recomendados.yaml"
+    if not ruta.exists():
+        return ""
+    items = yaml.safe_load(ruta.read_text(encoding="utf-8")) or []
+    lis = "".join(
+        f"""<li class="reco">
+  <span class="reco-tipo reco-{esc(r.get('tipo', 'sitio'))}">{TIPOS_RECOMENDADO.get(r.get('tipo'), 'Sitio')}</span>
+  <a href="{esc(r['enlace'])}" target="_blank" rel="noopener">{esc(r['titulo'])}</a>
+  <span class="reco-fuente">{esc(r.get('fuente', ''))}</span>
+  <p>{esc(r.get('descripcion', ''))}</p>
+</li>"""
+        for r in items
+    )
+    return f"""<aside class="recomendados" aria-label="Contenido recomendado">
+  <h2>Recomendado para ti</h2>
+  <p class="nota-reco">Lecturas, videos e imágenes elegidos por el docente.</p>
+  <ul>{lis}</ul>
+</aside>"""
+
+
 def construir_inicio(trabajos):
     base = ""
     valores = lambda campo: sorted({str(t[campo]) for t in trabajos})
@@ -163,24 +269,25 @@ def construir_inicio(trabajos):
         + opciones("materia", valores("materia"), "Materia")
         + opciones("generacion", valores("generacion"), "Generación")
     )
-    tarjetas = "\n".join(tarjeta(t, base) for t in trabajos)
+    posts = "\n".join(publicacion(t, base) for t in trabajos)
     contenido = f"""<section class="portada-sitio">
   <h1>{SITIO['nombre']}</h1>
   <p class="lema">{SITIO['lema'].capitalize()}</p>
-  <p>Soy Luis Enrique Báez Padilla, biólogo y docente en Zacatecas. Muchos trabajos excelentes de mis alumnos se quedaban en una clase o en una revisión, así que les hice un lugar donde publicarlos.</p>
-  <p>Aquí hay escritos, carteles y proyectos de alumnos de preparatoria y universidad. Cada trabajo tiene su propia página y un enlace permanente, para que sus autores lo puedan mostrar hoy y cuando egresen.</p>
+  <p>Una vitrina en línea para los escritos, carteles y proyectos de alumnos de preparatoria y universidad. Muchos trabajos excelentes se quedan en una clase o en una revisión. Aquí se publican para que más gente los lea, y cada uno tiene un enlace permanente para que sus autores lo puedan mostrar hoy y cuando egresen.</p>
   <p><a class="boton-acerca" href="acerca.html">Conoce el proyecto</a></p>
-  <div class="leyenda">
-    <span class="etq tipo-escrito">Escrito</span>
-    <span class="etq tipo-cartel">Cartel</span>
-    <span class="etq tipo-proyecto">Proyecto</span>
-  </div>
 </section>
-<section class="filtros" aria-label="Filtros">{filtros}</section>
-<p class="conteo" id="conteo"></p>
-<section class="rejilla" id="rejilla">
-{tarjetas}
-</section>
+{destacados_html(trabajos, base)}
+<div class="inicio">
+  <section class="muro" aria-label="Publicaciones">
+    <h2>Lo más reciente</h2>
+    <div class="filtros" aria-label="Filtros">{filtros}</div>
+    <p class="conteo" id="conteo"></p>
+    <div class="feed" id="rejilla">
+{posts}
+    </div>
+  </section>
+  {recomendados_html()}
+</div>
 <script src="filtros.js"></script>"""
     (SALIDA / "index.html").write_text(pagina("", contenido, base), encoding="utf-8")
 
@@ -197,7 +304,7 @@ def construir_trabajo(t):
             f'<img src="{esc(t["imagen"])}" alt="Cartel: {esc(t["titulo"])}"></a>'
             '<p class="nota">Toca la imagen para verla completa.</p>'
         )
-    elif t.get("imagen"):
+    elif t.get("imagen") and t["imagen"] not in t["cuerpo"]:
         imagen = f'<img class="imagen-principal" src="{esc(t["imagen"])}" alt="">'
     boton_pdf = ""
     if t["tiene_pdf"]:
