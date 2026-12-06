@@ -1,4 +1,4 @@
-# Contenido recomendado que aparece en la portada.
+# Banco de contenido recomendado. Cada semana se muestran 4, en orden, y van rotando solos.
 # tipo: lectura | video | imagen | sitio
 - tipo: lectura
   titulo: "¿Cómo ves?"
@@ -20,3 +20,33 @@
   fuente: "CONABIO"
   enlace: "https://enciclovida.mx/"
   descripcion: "Busca cualquier planta o animal de México y consulta su descripción, fotos y dónde vive."
+- tipo: lectura
+  titulo: "Ciencia UNAM"
+  fuente: "UNAM"
+  enlace: "https://ciencia.unam.mx/"
+  descripcion: "Artículos, entrevistas y videos sobre ciencia, humanidades y ciencias sociales, escritos para cualquier lector."
+- tipo: video
+  titulo: "QuantumFracture"
+  fuente: "Canal de YouTube"
+  enlace: "https://www.youtube.com/@QuantumFracture"
+  descripcion: "Animaciones que explican lo más raro del universo: física, astronomía y matemáticas."
+- tipo: sitio
+  titulo: "Simulaciones PhET"
+  fuente: "Universidad de Colorado"
+  enlace: "https://phet.colorado.edu/es/"
+  descripcion: "Simulaciones gratis de química, física, biología y matemáticas para experimentar desde el celular."
+- tipo: video
+  titulo: "Date un Vlog"
+  fuente: "Canal de YouTube"
+  enlace: "https://www.youtube.com/@dateunvlog"
+  descripcion: "Divulgación de física y ciencia en general, con explicaciones sencillas y mucho humor."
+- tipo: sitio
+  titulo: "Khan Academy en español"
+  fuente: "Khan Academy"
+  enlace: "https://es.khanacademy.org/"
+  descripcion: "Cursos gratis con videos y ejercicios de matemáticas, química, biología y más. Útil para repasar antes de un examen."
+- tipo: sitio
+  titulo: "Cuéntame de México"
+  fuente: "INEGI"
+  enlace: "https://cuentame.inegi.org.mx/"
+  descripcion: "Datos de población, territorio y economía de México explicados de forma sencilla. Sirve para trabajos de estadística."
