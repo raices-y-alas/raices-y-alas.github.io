@@ -4,6 +4,8 @@
 # memorama: parejas para voltear (con imágenes). sopa: sopa de letras. palabra: palabra secreta.
 # ordena: oraciones en inglés. escribe: palabras para escribir en inglés.
 # pronuncia: frases en inglés para decir en voz alta (usa el micrófono del celular).
+# ahorcado, ecuaciones, clasifica y dictado: ver la nota al inicio de cada sección.
+# La trivia en vivo usa las preguntas de retos.
 retos:
 - titulo: Enlaces químicos
   materia: Química
@@ -189,6 +191,302 @@ retos:
     opciones: [Trabajo de la casa, Tarea, Examen, Recreo]
     r: 1
     explica: Homework es la tarea que se hace fuera de clase. Housework es el quehacer de la casa.
+ahorcado:
+# Ahorcado científico: [término, pista]. Puede llevar acentos y espacios; se adivina letra por letra.
+  Desarrollo Sustentable:
+  - [Economía circular, "Modelo en el que los productos se reparan, se reusan y se reciclan en lugar de tirarse."]
+  - [Huella hídrica, "Toda el agua que se usa para producir lo que consumimos."]
+  - [Energía renovable, "La que viene de fuentes que no se agotan, como el sol y el viento."]
+  - [Compostaje, "Convertir los restos de comida y hojas en abono para la tierra."]
+  - [Deforestación, "Tala de bosques y selvas que no se vuelven a plantar."]
+  - [Consumo responsable, "Comprar solo lo necesario y pensar en el impacto de lo que compras."]
+  - [Calentamiento global, "Aumento de la temperatura promedio del planeta."]
+  - [Captación pluvial, "Juntar el agua de lluvia para usarla después."]
+  - [Agroecología, "Sembrar cuidando el suelo, el agua y la biodiversidad, sin tantos químicos."]
+  - [Movilidad sustentable, "Moverse a pie, en bici o en transporte público para contaminar menos."]
+  - [Reciclaje, "Transformar un residuo en materia prima para hacer algo nuevo."]
+  - [Biodiversidad, "La variedad de seres vivos que hay en un lugar."]
+  - [Panel solar, "Aparato que convierte la luz del sol en electricidad."]
+  - [Desarrollo sustentable, "Cubrir lo que necesitamos hoy sin quitarle recursos a las generaciones futuras."]
+  - [Efecto invernadero, "Algunos gases atrapan el calor en la atmósfera como el plástico de un vivero."]
+  Química:
+  - [Tabla periódica, "Ordena todos los elementos por su número atómico."]
+  - [Electrón, "Partícula con carga negativa que gira alrededor del núcleo."]
+  - [Neutrón, "Partícula sin carga que está en el núcleo."]
+  - [Isótopo, "Átomo del mismo elemento con distinto número de neutrones."]
+  - [Molécula, "Dos o más átomos unidos por enlaces."]
+  - [Enlace covalente, "Unión en la que los átomos comparten electrones."]
+  - [Catalizador, "Sustancia que acelera una reacción sin gastarse."]
+  - [Número atómico, "Cantidad de protones de un átomo. Define al elemento."]
+  - [Valencia, "Número de electrones que un átomo puede ganar, perder o compartir."]
+  - [Neutralización, "Reacción entre un ácido y una base que forma sal y agua."]
+  - [Oxidación, "Cuando una sustancia pierde electrones. El hierro se pone café por esto."]
+  - [Mezcla homogénea, "No se distinguen sus componentes a simple vista, como el agua con sal."]
+  - [Estequiometría, "Cálculo de las cantidades de reactivos y productos en una reacción."]
+  - [Electronegatividad, "Qué tanto jala un átomo los electrones de un enlace."]
+  - [Reacción química, "Proceso en el que unas sustancias se transforman en otras nuevas."]
+  - [Gases nobles, "Grupo 18. Casi no reaccionan porque tienen su última capa llena."]
+  Ecología y medio ambiente:
+  - [Ecosistema, "Los seres vivos de un lugar y el ambiente físico donde viven."]
+  - [Cadena trófica, "Muestra quién se come a quién en un ecosistema."]
+  - [Productor, "Organismo que fabrica su propio alimento, como las plantas."]
+  - [Descomponedor, "Hongos y bacterias que reciclan la materia muerta."]
+  - [Fotosíntesis, "Proceso con el que las plantas usan luz, agua y CO₂ para hacer azúcar."]
+  - [Simbiosis, "Relación estrecha entre dos especies que viven juntas."]
+  - [Depredador, "Animal que caza a otros para alimentarse."]
+  - [Hábitat, "El lugar donde vive una especie."]
+  - [Nicho ecológico, "El papel o función que cumple una especie en su ecosistema."]
+  - [Bioma, "Gran región con clima, plantas y animales parecidos, como el desierto."]
+  - [Polinización, "Transporte del polen de una flor a otra. Lo hacen abejas y murciélagos."]
+  - [Especie endémica, "Especie que solo vive en una región del mundo."]
+  - [Mutualismo, "Relación en la que las dos especies salen ganando."]
+  - [Comensalismo, "Una especie se beneficia y a la otra ni le va ni le viene."]
+  - [Sucesión ecológica, "Cambio gradual de las especies de un lugar después de un disturbio."]
+  - [Población, "Todos los individuos de una misma especie en un lugar."]
+  Inglés:
+  - [Butterfly, "Mariposa"]
+  - [Environment, "Medio ambiente"]
+  - [Knowledge, "Conocimiento"]
+  - [Breakfast, "Desayuno"]
+  - [Neighbor, "Vecino"]
+  - [Weather, "El clima de hoy"]
+  - [Library, "Biblioteca (no librería)"]
+  - [Beautiful, "Hermoso"]
+  - [Thursday, "Jueves"]
+  - [Wednesday, "Miércoles"]
+  - [Kitchen, "Cocina"]
+  - [Daughter, "Hija"]
+  - [Scientist, "Científico"]
+  - [Homework, "Tarea"]
+  - [Although, "Aunque"]
+  - [Climate change, "Cambio climático"]
+ecuaciones:
+# Balancea la ecuación: r son los reactivos y p los productos. sol son los coeficientes correctos
+# (primero los de r y luego los de p), con los números enteros más pequeños.
+- {nivel: Fácil, nombre: Formación del agua, r: [H2, O2], p: [H2O], sol: [2, 1, 2], dato: "Así funcionan las celdas de combustible: hidrógeno y oxígeno dan agua y energía."}
+- {nivel: Fácil, nombre: Síntesis del amoniaco, r: [N2, H2], p: [NH3], sol: [1, 3, 2], dato: "El amoniaco se usa para fabricar fertilizantes. Este proceso alimenta a medio mundo."}
+- {nivel: Fácil, nombre: Formación de la sal, r: [Na, Cl2], p: [NaCl], sol: [2, 1, 2], dato: "Un metal muy reactivo y un gas venenoso forman la sal de mesa."}
+- {nivel: Fácil, nombre: Combustión del magnesio, r: [Mg, O2], p: [MgO], sol: [2, 1, 2], dato: "El magnesio arde con una luz blanca muy brillante. Se usaba en los flashes antiguos."}
+- {nivel: Fácil, nombre: Ácido clorhídrico, r: [H2, Cl2], p: [HCl], sol: [1, 1, 2], dato: "El HCl disuelto en agua es el ácido que tienes en el estómago."}
+- {nivel: Fácil, nombre: Agua oxigenada, r: [H2O2], p: [H2O, O2], sol: [2, 2, 1], dato: "Por eso el agua oxigenada hace burbujas en una herida: suelta oxígeno."}
+- {nivel: Fácil, nombre: Zinc en ácido, r: [Zn, HCl], p: [ZnCl2, H2], sol: [1, 2, 1, 1], dato: "Las burbujas que salen son hidrógeno."}
+- {nivel: Fácil, nombre: Trióxido de azufre, r: [SO2, O2], p: [SO3], sol: [2, 1, 2], dato: "El SO₃ con agua forma ácido sulfúrico, uno de los causantes de la lluvia ácida."}
+- {nivel: Medio, nombre: Combustión del metano, r: [CH4, O2], p: [CO2, H2O], sol: [1, 2, 1, 2], dato: "El metano es el gas natural de la estufa. Al quemarse suelta CO₂."}
+- {nivel: Medio, nombre: Óxido de aluminio, r: [Al, O2], p: [Al2O3], sol: [4, 3, 2], dato: "Esta capa de óxido protege al aluminio y evita que se siga corroyendo."}
+- {nivel: Medio, nombre: Oxidación del hierro, r: [Fe, O2], p: [Fe2O3], sol: [4, 3, 2], dato: "El Fe₂O₃ es el óxido café rojizo que ves en las rejas viejas."}
+- {nivel: Medio, nombre: Clorato de potasio, r: [KClO3], p: [KCl, O2], sol: [2, 2, 3], dato: "Se usaba en laboratorios escolares para obtener oxígeno."}
+- {nivel: Medio, nombre: Neutralización con cal, r: ["Ca(OH)2", HCl], p: [CaCl2, H2O], sol: [1, 2, 1, 2], dato: "Un ácido y una base forman sal y agua."}
+- {nivel: Medio, nombre: Ácido sulfúrico y sosa, r: [H2SO4, NaOH], p: [Na2SO4, H2O], sol: [1, 2, 1, 2], dato: "Otra neutralización: el sulfato de sodio se usa en detergentes."}
+- {nivel: Medio, nombre: Sodio en agua, r: [Na, H2O], p: [NaOH, H2], sol: [2, 2, 2, 1], dato: "El sodio reacciona tan fuerte con el agua que puede encender el hidrógeno."}
+- {nivel: Medio, nombre: Dióxido de nitrógeno, r: [N2, O2], p: [NO2], sol: [1, 2, 2], dato: "El NO₂ es el gas café de la contaminación de las ciudades."}
+- {nivel: Difícil, nombre: Combustión del propano, r: [C3H8, O2], p: [CO2, H2O], sol: [1, 5, 3, 4], dato: "El gas LP de los tanques de casa es sobre todo propano y butano."}
+- {nivel: Difícil, nombre: Respiración celular, r: [C6H12O6, O2], p: [CO2, H2O], sol: [1, 6, 6, 6], dato: "Tus células queman glucosa así para obtener energía."}
+- {nivel: Difícil, nombre: Fotosíntesis, r: [CO2, H2O], p: [C6H12O6, O2], sol: [6, 6, 1, 6], dato: "Es la respiración al revés: las plantas usan la luz para fabricar glucosa."}
+- {nivel: Difícil, nombre: Alto horno, r: [Fe2O3, CO], p: [Fe, CO2], sol: [1, 3, 2, 3], dato: "Así se obtiene el hierro a partir del mineral en las siderúrgicas."}
+- {nivel: Difícil, nombre: Aluminio en ácido, r: [Al, HCl], p: [AlCl3, H2], sol: [2, 6, 2, 3], dato: "El aluminio pierde 3 electrones; por eso el cloruro lleva 3 cloros."}
+- {nivel: Difícil, nombre: Combustión del etano, r: [C2H6, O2], p: [CO2, H2O], sol: [2, 7, 4, 6], dato: "Truco: balancea con ½ de O₂ y luego multiplica todo por 2."}
+- {nivel: Difícil, nombre: Oxidación del amoniaco, r: [NH3, O2], p: ["NO", H2O], sol: [4, 5, 4, 6], dato: "Es el primer paso para fabricar ácido nítrico."}
+- {nivel: Difícil, nombre: Antiácido de aluminio, r: ["Al(OH)3", H2SO4], p: ["Al2(SO4)3", H2O], sol: [2, 3, 1, 6], dato: "Cuenta el SO₄ como un bloque: es más fácil."}
+- {nivel: Difícil, nombre: Cobre en ácido nítrico, r: [Cu, HNO3], p: ["Cu(NO3)2", "NO", H2O], sol: [3, 8, 3, 2, 4], dato: "Esta es de las difíciles: el nitrógeno se reparte en dos productos."}
+clasifica:
+# Clasifica rápido: lados son las dos categorías (izquierda y derecha). En tarjetas, 0 = izquierda y 1 = derecha.
+- titulo: Energía renovable o no renovable
+  materia: Desarrollo Sustentable
+  lados: [Renovable, No renovable]
+  tarjetas:
+  - [☀️ Solar, 0]
+  - [💨 Eólica, 0]
+  - [🛢️ Petróleo, 1]
+  - [⚫ Carbón mineral, 1]
+  - [🔥 Gas natural, 1]
+  - [🌋 Geotérmica, 0]
+  - [💧 Hidroeléctrica, 0]
+  - [☢️ Uranio (nuclear), 1]
+  - [🌽 Biomasa, 0]
+  - [🌊 Mareomotriz, 0]
+  - [⛽ Gasolina, 1]
+  - [🐄 Biogás, 0]
+  - [🚚 Diésel, 1]
+- titulo: Residuo orgánico o inorgánico
+  materia: Desarrollo Sustentable
+  lados: [Orgánico, Inorgánico]
+  tarjetas:
+  - [🍌 Cáscara de plátano, 0]
+  - [🧴 Botella de PET, 1]
+  - [☕ Restos de café, 0]
+  - [🥫 Lata de aluminio, 1]
+  - [🍂 Hojas secas, 0]
+  - [🫙 Frasco de vidrio, 1]
+  - [🥚 Cascarón de huevo, 0]
+  - [🛍️ Bolsa de plástico, 1]
+  - [🫓 Tortilla vieja, 0]
+  - [🥡 Unicel, 1]
+  - [🍎 Corazón de manzana, 0]
+  - [🥤 Popote de plástico, 1]
+  - [🌿 Pasto cortado, 0]
+- titulo: Metal o no metal
+  materia: Química
+  lados: [Metal, No metal]
+  tarjetas:
+  - [Hierro (Fe), 0]
+  - [Oxígeno (O), 1]
+  - [Cobre (Cu), 0]
+  - [Azufre (S), 1]
+  - [Sodio (Na), 0]
+  - [Carbono (C), 1]
+  - [Aluminio (Al), 0]
+  - [Nitrógeno (N), 1]
+  - [Oro (Au), 0]
+  - [Cloro (Cl), 1]
+  - [Magnesio (Mg), 0]
+  - [Fósforo (P), 1]
+  - [Plata (Ag), 0]
+  - [Yodo (I), 1]
+  - [Calcio (Ca), 0]
+- titulo: Ácido o base
+  materia: Química
+  lados: [Ácido, Base]
+  tarjetas:
+  - [🍋 Jugo de limón, 0]
+  - [🧼 Jabón, 1]
+  - [Vinagre, 0]
+  - [Bicarbonato de sodio, 1]
+  - [🥤 Refresco de cola, 0]
+  - [Leche de magnesia, 1]
+  - [🍅 Jitomate, 0]
+  - [Cloro para ropa, 1]
+  - [Jugo gástrico, 0]
+  - [Amoniaco, 1]
+  - [🍊 Jugo de naranja, 0]
+  - [💊 Antiácido, 1]
+  - [Pasta de dientes, 1]
+- titulo: Mezcla o sustancia pura
+  materia: Química
+  lados: [Mezcla, Sustancia pura]
+  tarjetas:
+  - [🌊 Agua de mar, 0]
+  - [💨 Aire, 0]
+  - [🧂 Sal (NaCl), 1]
+  - [Agua destilada, 1]
+  - [🥇 Oro puro, 1]
+  - [🥗 Ensalada, 0]
+  - [🪨 Granito, 0]
+  - [Azúcar (sacarosa), 1]
+  - [🥤 Refresco, 0]
+  - [Oxígeno (O₂), 1]
+  - [🥛 Leche, 0]
+  - [💎 Diamante, 1]
+  - [🔔 Bronce, 0]
+  - [Concreto, 0]
+- titulo: Factor biótico o abiótico
+  materia: Ecología y medio ambiente
+  lados: [Biótico, Abiótico]
+  tarjetas:
+  - [🍄 Hongo, 0]
+  - [💧 Agua, 1]
+  - [☀️ Luz solar, 1]
+  - [🦠 Bacteria, 0]
+  - [🌡️ Temperatura, 1]
+  - [🪨 Roca, 1]
+  - [🐦 Pájaro, 0]
+  - [Musgo, 0]
+  - [💨 Viento, 1]
+  - [Humedad, 1]
+  - [🪱 Lombriz, 0]
+  - [Minerales del suelo, 1]
+  - [🦗 Chapulín, 0]
+  - [🌿 Helecho, 0]
+- titulo: Productor o consumidor
+  materia: Ecología y medio ambiente
+  lados: [Productor, Consumidor]
+  tarjetas:
+  - [🌵 Nopal, 0]
+  - [🐇 Conejo, 1]
+  - [🦅 Águila real, 1]
+  - [Alga, 0]
+  - [🌾 Pasto, 0]
+  - [🐺 Coyote, 1]
+  - [🐄 Vaca, 1]
+  - [🌳 Mezquite, 0]
+  - [🦗 Chapulín, 1]
+  - [Fitoplancton, 0]
+  - [🧍 Ser humano, 1]
+  - [🌻 Girasol, 0]
+  - [🦇 Murciélago, 1]
+  - [Maguey, 0]
+- titulo: Verbo regular o irregular
+  materia: Inglés
+  lados: [Regular, Irregular]
+  tarjetas:
+  - [play, 0]
+  - [go, 1]
+  - [walk, 0]
+  - [eat, 1]
+  - [study, 0]
+  - [write, 1]
+  - [cook, 0]
+  - [buy, 1]
+  - [dance, 0]
+  - [take, 1]
+  - [watch, 0]
+  - [see, 1]
+  - [clean, 0]
+  - [drink, 1]
+  - [visit, 0]
+  - [think, 1]
+- titulo: Countable or uncountable
+  materia: Inglés
+  lados: [Countable, Uncountable]
+  tarjetas:
+  - [apple, 0]
+  - [water, 1]
+  - [book, 0]
+  - [rice, 1]
+  - [chair, 0]
+  - [information, 1]
+  - [car, 0]
+  - [money, 1]
+  - [egg, 0]
+  - [milk, 1]
+  - [student, 0]
+  - [advice, 1]
+  - [tree, 0]
+  - [furniture, 1]
+dictado:
+# Dictado en inglés: el celular lee la frase en voz alta y el alumno la escribe. [frase, traducción].
+  Básico:
+  - ["My name is Ana and I am fifteen.", "Me llamo Ana y tengo quince años."]
+  - ["I live in a small town.", "Vivo en un pueblo pequeño."]
+  - ["She has two brothers and one sister.", "Ella tiene dos hermanos y una hermana."]
+  - ["We go to school by bus.", "Vamos a la escuela en camión."]
+  - ["The cat is under the table.", "El gato está debajo de la mesa."]
+  - ["It is very hot today.", "Hoy hace mucho calor."]
+  - ["I like apples but I don't like bananas.", "Me gustan las manzanas pero no me gustan los plátanos."]
+  - ["What time is it?", "¿Qué hora es?"]
+  - ["My favorite color is green.", "Mi color favorito es el verde."]
+  - ["They play soccer on Saturdays.", "Ellos juegan futbol los sábados."]
+  Intermedio:
+  - ["Yesterday I watched a movie with my friends.", "Ayer vi una película con mis amigos."]
+  - ["We are going to visit my grandmother next weekend.", "Vamos a visitar a mi abuela el próximo fin de semana."]
+  - ["Plants need water and sunlight to grow.", "Las plantas necesitan agua y luz del sol para crecer."]
+  - ["He didn't finish his homework last night.", "Él no terminó su tarea anoche."]
+  - ["Can you help me with this exercise?", "¿Me puedes ayudar con este ejercicio?"]
+  - ["The weather is colder in the mountains.", "El clima es más frío en las montañas."]
+  - ["I have never been to the beach.", "Nunca he ido a la playa."]
+  - ["She was reading when the phone rang.", "Ella estaba leyendo cuando sonó el teléfono."]
+  - ["We should turn off the lights to save energy.", "Deberíamos apagar las luces para ahorrar energía."]
+  - ["How long have you lived here?", "¿Cuánto tiempo has vivido aquí?"]
+  Avanzado:
+  - ["If we recycled more, there would be less garbage in our streets.", "Si recicláramos más, habría menos basura en nuestras calles."]
+  - ["The experiment was repeated three times to get reliable results.", "El experimento se repitió tres veces para obtener resultados confiables."]
+  - ["Scientists believe that climate change is affecting rainfall patterns.", "Los científicos creen que el cambio climático está afectando los patrones de lluvia."]
+  - ["I wish I had studied more for the test.", "Ojalá hubiera estudiado más para el examen."]
+  - ["Water boils at one hundred degrees Celsius at sea level.", "El agua hierve a cien grados Celsius al nivel del mar."]
+  - ["Although it was raining, they decided to go hiking.", "Aunque estaba lloviendo, decidieron ir de excursión."]
+  - ["The bats that pollinate agave plants are in danger.", "Los murciélagos que polinizan los agaves están en peligro."]
+  - ["By the time we arrived, the class had already started.", "Para cuando llegamos, la clase ya había empezado."]
+  - ["Renewable energy can reduce our dependence on fossil fuels.", "La energía renovable puede reducir nuestra dependencia de los combustibles fósiles."]
+  - ["She asked me whether I could explain the results.", "Ella me preguntó si podía explicar los resultados."]
 memorama:
 # Cada juego tiene materia y título. Con imagenes: si, el primer elemento de cada pareja es un emoji
 # que se muestra como ilustración (las imágenes están en estaticos/juegos-img/, de Twemoji).
