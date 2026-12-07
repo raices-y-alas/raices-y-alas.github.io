@@ -79,12 +79,20 @@
 .dic-form { display: grid; gap: .5rem; }
 .dic-form textarea { width: 100%; font: inherit; font-size: 1.1rem; padding: .7rem .8rem; border-radius: 12px; border: 2px solid #e3def0; resize: vertical; }
 .dic-form textarea:focus { outline: none; border-color: var(--c); }
+.dic-frases { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; margin: 0 0 .6rem; }
+.juego-panel button.dic-frase { width: 2.4rem; height: 2.4rem; margin: 0; padding: 0; border-radius: 50%; border: 2px solid #e3def0; background: var(--tarjeta, #fff); color: var(--tinta); font-weight: 800; cursor: pointer; }
+.dic-una { grid-template-columns: 1fr auto; }
+.dic-una input { font: inherit; font-size: 1.2rem; padding: .7rem .8rem; border-radius: 12px; border: 2px solid #e3def0; min-width: 0; }
+.dic-una .boton { margin: 0 !important; }
+.dic-palabra { font-size: 1.3rem; font-weight: 800; margin: .6rem 0 .2rem; }
+.dic-palabra.correcta { color: #2b8a3e; }
+.dic-palabra.incorrecta { color: #c92a2a; }
 .dic-res { font-size: 1.15rem; line-height: 1.8; }
 .dic-ok { color: #2b8a3e; font-weight: 700; }
 .dic-sobra { color: #c92a2a; text-decoration: line-through; }
 .dic-falta { color: #e67700; text-decoration: underline wavy; font-weight: 700; }
 .dic-leyenda { font-size: .78rem; color: var(--suave); margin: 0; }
-.dic-correcta { font-weight: 700; padding: .5rem .8rem; border-radius: 10px; background: #fff4e6; }
+.dic-correcta { font-weight: 700; padding: .5rem .8rem; border-radius: 10px; background: var(--fondo-calido, #fff4e6); }
 
 /* Trivia en vivo */
 .trivia-entrar { display: grid; grid-template-columns: 1fr 6rem; gap: .5rem; }

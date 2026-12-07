@@ -331,7 +331,7 @@ window.RAJuegosExtra = function (H) {
   // ======================================================================
   // Dictado en inglés: escucha la frase y escríbela.
   // ======================================================================
-  var dicEstado = { nivel: "Básico" };
+  var dicEstado = { modo: "texto", tema: null, nivel: "Chico", tipo: "Las dos" };
   var vozIngles = null;
   function buscaVoz() {
     if (!window.speechSynthesis) return null;
@@ -363,60 +363,114 @@ window.RAJuegosExtra = function (H) {
     return { partes: out, ok: ok, total: a.length };
   }
   function dictado() {
-    var st = dicEstado, m = materia("Inglés"), NIVELES = Object.keys(D.dictado || {});
-    if (NIVELES.indexOf(st.nivel) < 0) st.nivel = NIVELES[0];
-    var lista = mezcla((D.dictado || {})[st.nivel] || []).slice(0, 6), n = 0, suma = 0, total = 0;
+    var st = dicEstado, m = materia("Inglés"), DD = D.dictado || {};
+    var TEMAS = Object.keys(DD.textos || DD.palabras || {}), TAM = ["Chico", "Mediano", "Largo"], TIPOS = ["Palabras", "Verbos", "Las dos"];
+    if (TEMAS.indexOf(st.tema) < 0) st.tema = TEMAS[0];
+    if (TAM.indexOf(st.nivel) < 0) st.nivel = TAM[0];
+    if (TIPOS.indexOf(st.tipo) < 0) st.tipo = TIPOS[2];
+    cabecera("Dictado en inglés", st.modo === "palabras" ? "Escucha cada palabra y escríbela en inglés." : "Escucha el texto completo y escríbelo. Puedes repetirlo todo o frase por frase.");
+    panel.appendChild(chips(["📄 Texto completo", "🔤 Palabras y verbos"], st.modo === "palabras" ? "🔤 Palabras y verbos" : "📄 Texto completo", function (x) { st.modo = /Palabras/.test(x) ? "palabras" : "texto"; dictado(); }));
+    panel.appendChild(el("p", "nota-reco", "Temática"));
+    panel.appendChild(chips(TEMAS, st.tema, function (x) { st.tema = x; dictado(); }));
+    if (st.modo === "palabras") panel.appendChild(chips(TIPOS, st.tipo, function (x) { st.tipo = x; dictado(); }));
+    else { panel.appendChild(el("p", "nota-reco", "Tamaño del texto")); panel.appendChild(chips(TAM, st.nivel, function (x) { st.nivel = x; dictado(); })); }
+    var caja = el("div", "quiz dic"); tema(caja, m); panel.appendChild(caja);
+    if (!window.speechSynthesis) { caja.appendChild(el("p", "quiz-explica mal", "Tu navegador no puede leer en voz alta. Prueba en Chrome.")); return; }
+    if (st.modo === "palabras") dicPalabras(caja); else dicTexto(caja);
+  }
+  function dicTexto(caja) {
+    var st = dicEstado, banco = (((D.dictado || {}).textos || {})[st.tema] || {})[st.nivel] || [];
+    if (!banco.length) { caja.appendChild(el("p", "quiz-explica", "Aún no hay textos de este tamaño.")); return; }
+    // No repetir el último texto que salió de esta temática y tamaño.
+    var clave = st.tema + "|" + st.nivel, ult = lee("dic-ultimo", {}), op = banco.filter(function (x) { return x.t !== ult[clave]; });
+    var tx = mezcla(op.length ? op : banco)[0]; ult[clave] = tx.t; guarda("dic-ultimo", ult);
+    var frases = tx.t.match(/[^.!?]+[.!?]+["”]?/g) || [tx.t];
+    caja.appendChild(el("p", "papa-etiqueta", st.tema + " · " + st.nivel + " · " + tx.t.split(/\s+/).length + " palabras"));
+    var fila = el("div", "dic-oir"); caja.appendChild(fila);
+    fila.appendChild(boton("🔊 Escuchar todo", "boton dic-grande", function () { habla(tx.t, 0.85); }));
+    fila.appendChild(boton("🐢 Lento", "boton-claro dic-grande", function () { habla(tx.t, 0.55); }));
+    fila.appendChild(boton("⏹ Parar", "boton-claro dic-grande", function () { speechSynthesis.cancel(); }));
+    if (frases.length > 1) {
+      caja.appendChild(el("p", "nota-reco", "Repite una frase:"));
+      var fr = el("div", "dic-frases"); caja.appendChild(fr);
+      frases.forEach(function (f, i) { fr.appendChild(boton(String(i + 1), "dic-frase", function () { habla(f.trim(), 0.7); })); });
+    }
+    var f = el("form", "dic-form"); caja.appendChild(f);
+    var t = el("textarea"); t.rows = st.nivel === "Largo" ? 9 : st.nivel === "Mediano" ? 6 : 3; t.placeholder = "Escribe aquí todo lo que escuchas…";
+    t.setAttribute("autocapitalize", "sentences"); t.setAttribute("autocorrect", "off"); t.spellcheck = false; t.lang = "en";
+    f.appendChild(t);
+    var rev = el("button", "boton", "Revisar"); rev.type = "submit"; f.appendChild(rev);
+    var res = el("div"); caja.appendChild(res);
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      if (!t.value.trim()) { t.focus(); return; }
+      speechSynthesis.cancel();
+      var c = compara(tx.t, t.value), pct = Math.round(100 * c.ok / c.total);
+      t.disabled = true; rev.hidden = true;
+      res.appendChild(el("p", "quiz-puntos", pct + " %"));
+      res.appendChild(el("p", null, c.ok + " de " + c.total + " palabras bien escritas."));
+      var p = el("p", "dic-res");
+      c.partes.forEach(function (x) { p.appendChild(el("span", "dic-" + x.t, x.w)); p.appendChild(document.createTextNode(" ")); });
+      res.appendChild(p);
+      if (pct < 100) { res.appendChild(el("p", "dic-leyenda", "Verde: bien · Tachado: sobra o está mal escrito · Subrayado: te faltó")); res.appendChild(el("p", "dic-correcta", tx.t)); }
+      res.appendChild(el("p", "quiz-explica", "En español: " + tx.es));
+      var rk = "texto " + st.nivel, r = lee("dic-record", {});
+      if (pct > (r[rk] || 0)) { r[rk] = pct; guarda("dic-record", r); res.appendChild(el("p", "racha", "🏆 ¡Nuevo récord en textos de tamaño " + st.nivel.toLowerCase() + "!")); }
+      if (pct >= 90) fiesta(); else sonido(pct >= 70 ? 660 : 220, 0.12, "sine", 0.06);
+      constancia(res, "Dictado en inglés (texto " + st.nivel.toLowerCase() + ")", "Inglés", st.tema + ": " + pct + " % (" + c.ok + " de " + c.total + " palabras)", pct);
+      res.appendChild(boton("Otro texto", "boton", dictado));
+    };
+    setTimeout(function () { habla(tx.t, 0.85); }, 400);
+  }
+  function dicPalabras(caja) {
+    var st = dicEstado, b = (((D.dictado || {}).palabras || {})[st.tema]) || {};
+    var pool = (st.tipo !== "Verbos" ? (b.palabras || []) : []).concat(st.tipo !== "Palabras" ? (b.verbos || []) : []);
+    if (!pool.length) { caja.appendChild(el("p", "quiz-explica", "Aún no hay palabras de esta temática.")); return; }
+    var lista = mezcla(pool).slice(0, 10), n = 0, bien = 0;
+    var limpia = function (x) { return String(x).toLowerCase().replace(/[’`´]/g, "'").replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim().replace(/^to /, ""); };
+    var zona = el("div"); caja.appendChild(zona);
     function ronda() {
-      cabecera("Dictado en inglés", "Escucha la frase y escríbela tal cual. Puedes oírla las veces que quieras.");
-      panel.appendChild(chips(NIVELES, st.nivel, function (x) { st.nivel = x; dictado(); }));
-      var caja = el("div", "quiz dic"); tema(caja, m); panel.appendChild(caja);
-      if (!window.speechSynthesis) { caja.appendChild(el("p", "quiz-explica mal", "Tu navegador no puede leer en voz alta. Prueba en Chrome.")); return; }
-      if (n >= lista.length) return final(caja);
-      var fr = lista[n];
-      caja.appendChild(el("p", "quiz-avance", "Frase " + (n + 1) + " de " + lista.length));
-      var fila = el("div", "dic-oir"); caja.appendChild(fila);
-      var veces = 0;
-      fila.appendChild(boton("🔊 Escuchar", "boton dic-grande", function () { veces++; habla(fr[0], 0.9); }));
-      fila.appendChild(boton("🐢 Lento", "boton-claro dic-grande", function () { veces++; habla(fr[0], 0.55); }));
-      var f = el("form", "dic-form"); caja.appendChild(f);
-      var t = el("textarea"); t.rows = 3; t.placeholder = "Escribe aquí lo que escuchas…";
-      t.setAttribute("autocapitalize", "sentences"); t.setAttribute("autocorrect", "off"); t.spellcheck = false; t.lang = "en";
-      f.appendChild(t);
+      zona.innerHTML = "";
+      if (n >= lista.length) return final();
+      var w = lista[n];
+      zona.appendChild(el("p", "quiz-avance", (st.tipo === "Verbos" ? "Verbo " : "Palabra ") + (n + 1) + " de " + lista.length));
+      var fila = el("div", "dic-oir"); zona.appendChild(fila);
+      fila.appendChild(boton("🔊 Escuchar", "boton dic-grande", function () { habla(w[0], 0.8); }));
+      fila.appendChild(boton("🐢 Lento", "boton-claro dic-grande", function () { habla(w[0], 0.45); }));
+      var pista = el("p", "quiz-explica"); var bp = boton("💡 ¿Qué significa?", "boton-claro", function () { pista.textContent = "En español: " + w[1]; bp.hidden = true; });
+      zona.appendChild(bp); zona.appendChild(pista);
+      var f = el("form", "dic-form dic-una"); zona.appendChild(f);
+      var inp = el("input"); inp.placeholder = "Escribe la palabra en inglés"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "none"); inp.setAttribute("autocorrect", "off"); inp.spellcheck = false; inp.lang = "en";
+      f.appendChild(inp);
       var rev = el("button", "boton", "Revisar"); rev.type = "submit"; f.appendChild(rev);
-      var res = el("div"); caja.appendChild(res);
-      t.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); f.requestSubmit ? f.requestSubmit() : rev.click(); } });
+      var res = el("div"); zona.appendChild(res);
       f.onsubmit = function (e) {
         e.preventDefault();
-        if (!t.value.trim()) { t.focus(); return; }
-        var c = compara(fr[0], t.value), pct = Math.round(100 * c.ok / c.total);
-        suma += c.ok; total += c.total; t.disabled = true; rev.hidden = true;
-        var p = el("p", "dic-res");
-        c.partes.forEach(function (x) { p.appendChild(el("span", "dic-" + x.t, x.w)); p.appendChild(document.createTextNode(" ")); });
-        res.appendChild(el("p", "papa-etiqueta", pct === 100 ? "¡Perfecto!" : pct + " % de las palabras"));
-        res.appendChild(p);
-        if (pct < 100) {
-          res.appendChild(el("p", "dic-leyenda", "Verde: bien · Tachado: sobra o está mal escrito · Subrayado: te faltó"));
-          res.appendChild(el("p", "dic-correcta", fr[0]));
-        }
-        res.appendChild(el("p", "quiz-explica", "En español: " + fr[1]));
-        sonido(pct === 100 ? 880 : pct >= 70 ? 660 : 220, 0.12, "sine", 0.06);
-        res.appendChild(boton(n + 1 < lista.length ? "Siguiente →" : "Ver resultado", "boton", function () { n++; ronda(); }));
+        if (!inp.value.trim()) { inp.focus(); return; }
+        var ok = limpia(inp.value) === limpia(w[0]);
+        inp.disabled = true; rev.hidden = true; bp.hidden = true; pista.textContent = "";
+        if (ok) bien++;
+        res.appendChild(el("p", ok ? "dic-palabra correcta" : "dic-palabra incorrecta", ok ? "✓ " + w[0] : "✗ Se escribe: " + w[0]));
+        res.appendChild(el("p", "quiz-explica", "En español: " + w[1]));
+        var sig = boton(n + 1 < lista.length ? "Siguiente →" : "Ver resultado", "boton", function () { n++; ronda(); });
+        res.appendChild(sig); sig.focus();
       };
-      setTimeout(function () { habla(fr[0], 0.9); }, 350);
-      if (!(window.matchMedia && matchMedia("(pointer: coarse)").matches)) t.focus();
+      setTimeout(function () { habla(w[0], 0.8); }, 350);
+      if (!(window.matchMedia && matchMedia("(pointer: coarse)").matches)) inp.focus();
     }
-    function final(caja) {
-      var pct = total ? Math.round(100 * suma / total) : 0;
-      caja.appendChild(el("p", "quiz-puntos", pct + " %"));
-      caja.appendChild(el("p", null, suma + " de " + total + " palabras bien escritas."));
-      var r = lee("dic-record", {}); if (pct > (r[st.nivel] || 0)) { r[st.nivel] = pct; guarda("dic-record", r); caja.appendChild(el("p", "racha", "🏆 ¡Nuevo récord en " + st.nivel + "!")); }
-      else caja.appendChild(el("p", "racha", "🏆 Récord en " + st.nivel + ": " + r[st.nivel] + " %"));
+    function final() {
+      var pct = Math.round(100 * bien / lista.length);
+      zona.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length));
+      zona.appendChild(el("p", null, (st.tipo === "Verbos" ? "Verbos" : "Palabras") + " bien escritas de " + st.tema.toLowerCase() + "."));
+      var r = lee("dic-record", {}), rk = "palabras " + st.tipo;
+      if (pct > (r[rk] || 0)) { r[rk] = pct; guarda("dic-record", r); zona.appendChild(el("p", "racha", "🏆 ¡Nuevo récord!")); }
       if (pct >= 90) fiesta();
-      constancia(caja, "Dictado en inglés (" + st.nivel + ")", "Inglés", pct + " % (" + suma + " de " + total + " palabras)", pct);
-      caja.appendChild(boton("Otro dictado", "boton", dictado));
+      constancia(zona, "Dictado en inglés (" + st.tipo.toLowerCase() + ")", "Inglés", st.tema + ": " + bien + " de " + lista.length, pct);
+      zona.appendChild(boton("Otra ronda", "boton", dictado));
     }
     ronda();
   }
+  if (H.fijaNivel) H.fijaNivel.dictado = function (n) { dicEstado.modo = "texto"; dicEstado.nivel = { facil: "Chico", medio: "Mediano", dificil: "Largo" }[n] || "Chico"; };
 
   // ======================================================================
   // Trivia en vivo por sala (Firebase: salas/<CÓDIGO>, tipo "trivia").
@@ -1276,6 +1330,8 @@ window.RAJuegosExtra = function (H) {
         if (!dibujo && ui.L) ui.L.pinta(s.t);
         var ac = (s.ac || {})["r" + s.r] || {};
         if (ac[yo] != null && !dibujo && !ui.yaDije) { ui.yaDije = true; if (ui.aviso) { ui.aviso.textContent = "¡Adivinaste! Es «" + desofusca(s.w) + "». Ya no la escribas en el chat."; ui.aviso.className = "dib-aviso ok fuerte"; } }
+        // Intentos que llegan de celulares con la versión anterior del juego: el anfitrión descubre sus letras.
+        if (esHost && s.g) { var pal = desofusca(s.w || ""); Object.keys(s.g).forEach(function (k) { if (gHechos[k]) return; gHechos[k] = 1; if (pal && s.g[k] && s.g[k].x) descubre(s, pal, s.g[k].x); }); }
         var faltan = ids.filter(function (id) { return id !== quien && ac[id] == null; });
         if (esHost && ids.length > 1 && !faltan.length) cierraTurno(s.r);
       }
@@ -1294,6 +1350,15 @@ window.RAJuegosExtra = function (H) {
       box.appendChild(el("p", "nota-reco", "Sin enlaces ni groserías. Máximo 60 letras."));
       ui.form.onsubmit = function (e) { e.preventDefault(); mensaje(ui.inp.value); };
     }
+    function letrasDe(palabra) { var hay = {}; palabra.split("").forEach(function (ch) { var bb = baseL(ch); if (/[a-zñ]/.test(bb)) hay[bb.toUpperCase()] = 1; }); return Object.keys(hay); }
+    // Como en el ahorcado. Para no regalar la palabra: cada intento descubre hasta 2 letras y nunca más de la mitad.
+    function descubre(s, palabra, t) {
+      var hay = letrasDe(palabra), le = s.le = s.le || {}, nuevas = 0;
+      var tope = Math.max(1, Math.floor(hay.length / 2)) - Object.keys(le).length;
+      String(t).split("").forEach(function (ch) { var L = baseL(ch).toUpperCase(); if (hay.indexOf(L) >= 0 && !le[L] && nuevas < 2 && nuevas < tope) { le[L] = true; nuevas++; sala.poner("le/" + L, true); } });
+      return nuevas;
+    }
+    var gHechos = {};
     function avisa(t, cls) { if (!ui.aviso) return; ui.aviso.textContent = t; ui.aviso.className = "dib-aviso" + (cls ? " " + cls : ""); }
     function mensaje(txt) {
       var s = sAct, t = String(txt || "").trim(); if (!s || !t) return;
@@ -1319,11 +1384,8 @@ window.RAJuegosExtra = function (H) {
         sonido(300, 0.06, "sine", 0.04);
         // Como en el ahorcado: las letras del intento que están en la palabra se quedan descubiertas para todos.
         if (t.length <= palabra.length + 2) {
-          // Para que no se regale la palabra: cada intento descubre hasta 2 letras y nunca más de la mitad.
-          var hay = {}, le = s.le || {}, nuevas = 0;
-          palabra.split("").forEach(function (ch) { var bb = baseL(ch); if (/[a-zñ]/.test(bb)) hay[bb.toUpperCase()] = 1; });
-          var tope = Math.max(1, Math.floor(Object.keys(hay).length / 2)) - Object.keys(le).length;
-          t.split("").forEach(function (ch) { var L = baseL(ch).toUpperCase(); if (hay[L] && !le[L] && nuevas < 2 && nuevas < tope) { le[L] = true; nuevas++; sala.poner("le/" + L, true); } });
+          var nuevas = descubre(s, palabra, t), tope = nuevas;
+          if (!nuevas) tope = Math.max(1, Math.floor(letrasDe(palabra).length / 2)) - Object.keys(s.le || {}).length;
           avisa(nuevas ? "No es, pero descubriste " + nuevas + (nuevas === 1 ? " letra." : " letras.") : tope <= 0 ? "No es. Ya no hay más pistas: ¡fíjate en el dibujo!" : "No es. Intenta otra vez.");
         } else avisa("No es. Escribe solo la palabra para descubrir letras.");
       }

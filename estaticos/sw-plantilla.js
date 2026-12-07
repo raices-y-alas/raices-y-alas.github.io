@@ -18,11 +18,12 @@ self.addEventListener("fetch", function (e) {
     }).catch(function () { return caches.match(r, { ignoreSearch: true }).then(function (m) { return m || caches.match("juegos.html"); }); }));
     return;
   }
-  // Archivos (CSS, JS, imágenes, diccionarios): la copia guardada; si no está, se descarga y se guarda.
-  e.respondWith(caches.match(r, { ignoreSearch: true }).then(function (m) {
+  // Archivos (CSS, JS, imágenes, diccionarios): la copia guardada de ESA versión (?v=...); si no está, se descarga y se guarda.
+  // Solo sin internet se usa una copia de otra versión, para no mezclar archivos viejos con páginas nuevas.
+  e.respondWith(caches.match(r).then(function (m) {
     return m || fetch(r).then(function (resp) {
       if (resp.ok) { var copia = resp.clone(); caches.open(VERSION).then(function (c) { c.put(r, copia); }); }
       return resp;
-    });
+    }).catch(function () { return caches.match(r, { ignoreSearch: true }); });
   }));
 });
