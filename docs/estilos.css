@@ -1045,3 +1045,16 @@ html.oscuro .cupon.mal { background: #3b1219; color: #ffa8a8; }
 .cuenta-cap.domina { background: #2b8a3e; color: #fff; }
 .cuenta-cap.domina strong { color: #fff; }
 html.oscuro .cuenta-cap { background: linear-gradient(to top, #8a4b00 var(--p, 0%), var(--fondo-calido) var(--p, 0%)); }
+
+/* Repaso espaciado, avisos y misiones (puntos.js) */
+.cuenta-aviso { display: block; width: 100%; margin: .1rem 0 0; font-size: .9rem; font-weight: 600; color: var(--tinta); text-decoration: none; }
+a.cuenta-aviso:hover { text-decoration: underline; }
+.juegos-cuenta:not(.activa) .cuenta-aviso { margin-top: .4rem; padding: .5rem .8rem; border-radius: 10px; background: var(--tinte); }
+.cuenta-mision { padding: .5rem 0; border-top: 1px dashed rgba(0,0,0,.12); }
+.cuenta-mision:first-of-type { border-top: 0; }
+.cuenta-mision p { margin: .2rem 0; }
+.repasa-tarjeta { margin: .8rem 0; padding: 1.4rem 1rem; border-radius: 16px; background: var(--tarjeta); box-shadow: 0 2px 8px rgba(0,0,0,.08); text-align: center; min-height: 8rem; }
+.repasa-q { font-size: 1.25rem; font-weight: 800; }
+.repasa-botones { display: flex; gap: .6rem; justify-content: center; margin-top: .6rem; }
+.mision-form { display: flex; flex-wrap: wrap; gap: .4rem; }
+.mision-form select { max-width: 100%; }

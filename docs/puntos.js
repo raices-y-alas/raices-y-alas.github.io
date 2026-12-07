@@ -92,10 +92,37 @@
     ok.forEach(function (e) { if (!alto || NIVELES.indexOf(e.n) > NIVELES.indexOf(alto.n)) alto = e; });
     return { examenes: ex, primero: ok[0] || null, alto: alto };
   }
+  // Misiones semanales que pone el docente. tipo: juegos | cap | materia | dificil
+  var TIPOS_MISION = { juegos: "Terminar juegos", cap: "Juegos de un capítulo del libro", materia: "Juegos de una materia", dificil: "Ganar juegos en difícil" };
+  function textoMision(m) {
+    var n = m.n + (m.n === 1 ? " juego" : " juegos");
+    return m.tipo === "cap" ? "Termina " + n + " del capítulo " + m.v + " del libro de inglés" : m.tipo === "materia" ? "Termina " + n + " de " + m.v : m.tipo === "dificil" ? "Gana " + n + " en difícil" : "Termina " + n + " esta semana";
+  }
+  function avanceMision(m, cons) {
+    var n = 0;
+    Object.keys(cons || {}).forEach(function (k) {
+      var x = cons[k]; if (!x || x.t < m.desde || x.t >= m.hasta) return;
+      if (m.tipo === "cap" && String(x.cap) !== String(m.v)) return;
+      if (m.tipo === "materia" && x.m !== m.v) return;
+      if (m.tipo === "dificil" && !(x.ok && x.dif)) return;
+      n++;
+    });
+    return Math.min(n, m.n);
+  }
+  function misionesPara(misiones, g, t) {
+    t = t || ahora();
+    return Object.keys(misiones || {}).map(function (k) { return Object.assign({ id: k }, misiones[k]); })
+      .filter(function (m) { return m.desde <= t && t < m.hasta && (!m.g || m.g === g); })
+      .sort(function (a, b) { return a.hasta - b.hasta; });
+  }
+  // Repaso espaciado del cuaderno: si lo sabe, sube de caja y vuelve en 1, 3, 7, 14 y 30 días; a la 6.ª vez se da por aprendido.
+  var CAJAS = [1, 3, 7, 14, 30];
+  function pendientes(cuad, hoyK) { hoyK = hoyK || dia(); return Object.keys(cuad || {}).filter(function (k) { return (cuad[k].p || "0") <= hoyK; }); }
+
   function idError(q) { var h = 2166136261; q = String(q); for (var i = 0; i < q.length; i++) { h ^= q.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return "e" + h.toString(36); }
 
   var base = {
-    REGLAS: REGLAS, DOMINA: DOMINA, capitulos: capitulos, nivel: nivel, idError: idError, TABLA: TABLA, dia: dia, diaAntes: diaAntes, racha: racha, revisa: revisa, valor: valor, cumplido: cumplido,
+    REGLAS: REGLAS, DOMINA: DOMINA, TIPOS_MISION: TIPOS_MISION, textoMision: textoMision, avanceMision: avanceMision, misionesPara: misionesPara, capitulos: capitulos, nivel: nivel, idError: idError, TABLA: TABLA, dia: dia, diaAntes: diaAntes, racha: racha, revisa: revisa, valor: valor, cumplido: cumplido,
     // Clave corta de alumno: hasta 4 letras del nombre + 2 números (por ejemplo ANA27). No se repite entre grupos.
     clave: function (nombre, usadas) {
       var limpia = String(nombre || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z ]/g, "");
@@ -139,18 +166,23 @@
         var a = el("a", "boton-claro chico", "Entrar con mi clave"); a.href = "#puntos"; n1.appendChild(a);
         return n1;
       }
-      var n = nodoCupon("cargando"); n.appendChild(el("p", null, "🎟 Preparando tu cupón…"));
+      return emite(c, info.id, p, juego, null);
+    }
+    // Crea el cupón en la nube respetando los límites. mi = id de misión semanal (un cupón por misión).
+    function emite(c, id, p, juego, mi) {
+      var n = nodoCupon("cargando");
       function intenta() {
         n.className = "cupon cargando"; n.innerHTML = ""; n.appendChild(el("p", null, "🎟 Preparando tu cupón…"));
         // En fila con los demás registros, para que dos cupones seguidos respeten los límites.
         var paso = cola.then(function () { return Promise.all([nube().parcial(), nube().misCupones(c.c)]); }).then(function (r) {
           var parcial = r[0], mios = r[1] || {}, rev = revisa(mios, parcial), hoyK = dia(), pd = rev.porDia[hoyK] || { n: 0, ids: {} };
-          if (pd.ids[info.id]) throw { aviso: "Hoy ya ganaste un cupón de este juego. Prueba otro juego o vuelve mañana." };
+          if (mi && Object.keys(mios).some(function (k) { return mios[k] && mios[k].mi === mi; })) throw { aviso: "Ya reclamaste el cupón de esta misión." };
+          if (pd.ids[id]) throw { aviso: mi ? "Hoy ya reclamaste un cupón de misión. Reclama este mañana." : "Hoy ya ganaste un cupón de este juego. Prueba otro juego o vuelve mañana." };
           if (pd.n >= REGLAS.porDia) throw { aviso: "Hoy ya juntaste " + REGLAS.porDia + " cupones, el máximo por día. Vuelve mañana." };
           if (rev.suma >= REGLAS.tope) throw { aviso: "Ya tienes los " + REGLAS.tope + " puntos de cupones de este parcial. ¡Felicidades!" };
-          var vale = Math.min(p, REGLAS.tope - rev.suma), k = codigoNuevo();
-          return nube().cupon(c.c, k, { id: info.id, j: String(juego).slice(0, 80), p: vale, par: parcial && parcial.n || "" })
-            .then(function (d) { return { k: k, d: d, suma: rev.suma + vale }; });
+          var vale = Math.min(p, REGLAS.tope - rev.suma), k = codigoNuevo(), d = { id: id, j: String(juego).slice(0, 80), p: vale, par: parcial && parcial.n || "" };
+          if (mi) d.mi = mi;
+          return nube().cupon(c.c, k, d).then(function (d) { return { k: k, d: d, suma: rev.suma + vale }; });
         });
         cola = paso.catch(function () {});
         paso.then(function (x) {
@@ -221,6 +253,13 @@
     }
     function salir() { var c = cuenta(); guarda("cuenta", null); guarda("cuenta-hoy", null); if (c && nube()) nube().salir(c.c).catch(function () {}); barra(); }
 
+    function resumenMisiones(misiones, cons, cups) {
+      var c = cuenta(); if (!c) return [];
+      return misionesPara(misiones, c.g).map(function (m) {
+        var ya = Object.keys(cups || {}).filter(function (k) { return cups[k] && cups[k].mi === m.id; })[0];
+        return { id: m.id, txt: m.txt || textoMision(m), a: avanceMision(m, cons), n: m.n, p: m.p, ya: ya || "", hasta: m.hasta };
+      });
+    }
     // Franja en el menú de Juegos.
     var revisada = false;
     function barra() {
@@ -228,10 +267,13 @@
       cont.innerHTML = "";
       if (!nube() || (!window.RA_FIREBASE && !window.RANube.local)) { cont.hidden = true; return; }
       var c = cuenta();
+      var pend = pendientes(lee("cuaderno", {})).length;
       if (!c) {
         cont.className = "juegos-cuenta";
         var a = el("a", "boton-claro", "👤 Entrar con mi clave de alumno (opcional)"); a.href = "#puntos";
-        cont.appendChild(a); return;
+        cont.appendChild(a);
+        if (pend) { var ap = el("a", "cuenta-aviso", "🧠 Tienes " + pend + (pend === 1 ? " repaso" : " repasos") + " para hoy en tu cuaderno de errores →"); ap.href = "#repasa"; cont.appendChild(ap); }
+        return;
       }
       cont.className = "juegos-cuenta activa";
       var h = lee("cuenta-hoy", null), hoyK = dia(), j = h && h.d === hoyK ? h.j : 0;
@@ -239,11 +281,24 @@
       var rr = h ? h.r : 0; cont.appendChild(el("span", null, "🔥 " + rr + (rr === 1 ? " día" : " días")));
       cont.appendChild(el("span", null, "🎯 Hoy " + Math.min(j, REGLAS.mision) + "/" + REGLAS.mision));
       var l = el("a", "boton-claro chico", "🎟 Mis puntos"); l.href = "#puntos"; cont.appendChild(l);
+      // Avisos personales: lo más urgente primero.
+      var av = [], r0 = h && h.d === hoyK ? h.r : (h ? h.r : 0), mis = lee("cuenta-misiones", []);
+      if (j < REGLAS.mision) av.push(["🎯 Te " + (REGLAS.mision - j === 1 ? "falta 1 juego" : "faltan " + (REGLAS.mision - j) + " juegos") + " para cumplir la misión de hoy" + (r0 ? " y no perder tu racha de " + r0 + (r0 === 1 ? " día" : " días") : ""), ""]);
+      if (pend) av.push(["🧠 Tienes " + pend + (pend === 1 ? " repaso" : " repasos") + " para hoy", "#repasa"]);
+      mis.forEach(function (m) { if (m.a < m.n) av.push(["🗓 Misión de la semana: " + m.txt + " (" + m.a + "/" + m.n + ")", "#puntos"]); else if (!m.ya) av.push(["🎁 ¡Cumpliste una misión! Reclama tu cupón de " + m.p + (m.p === 1 ? " punto" : " puntos"), "#puntos"]); });
+      if (r0) { var falta = REGLAS.cada - r0 % REGLAS.cada; av.push(["⭐ Te " + (falta === 1 ? "falta 1 día" : "faltan " + falta + " días") + " para tu siguiente punto de racha", "#puntos"]); }
+      av.slice(0, 2).forEach(function (x) { var n = el(x[1] ? "a" : "p", "cuenta-aviso", x[0]); if (x[1]) n.href = x[1]; cont.appendChild(n); });
       if (!revisada) {
         revisada = true;
         // Si el docente restableció el PIN, este celular ya no tiene sesión.
         nube().sigoDentro(c.c).then(function (si) { if (!si) { guarda("cuenta", null); H.aviso("Tu sesión se cerró. Vuelve a entrar con tu clave."); barra(); return; }
-          return nube().misDias(c.c).then(function (dias) { var r = racha(dias); guarda("cuenta-hoy", { d: dia(), j: r.hoy, r: r.actual }); if (!h || h.r !== r.actual || j !== r.hoy) barra(); }); }).catch(function () {});
+          // Si el docente lo pasó de grupo (nuevo ciclo), se actualiza aquí.
+          nube().cuenta(c.c).then(function (x) { if (x && (x.g !== c.g || x.n !== c.n)) { c.g = x.g || ""; c.n = x.n; guarda("cuenta", c); barra(); } }).catch(function () {});
+          return Promise.all([nube().misDias(c.c), nube().misiones(), nube().misConstancias(c.c), nube().misCupones(c.c)]).then(function (x) {
+            var r = racha(x[0]); guarda("cuenta-hoy", { d: dia(), j: r.hoy, r: r.actual });
+            guarda("cuenta-misiones", resumenMisiones(x[1], x[2], x[3]));
+            barra();
+          }); }).catch(function () {});
       }
     }
 
@@ -265,7 +320,7 @@
       panel.appendChild(cab);
       var cuerpo = el("div"); panel.appendChild(cuerpo);
       cuerpo.appendChild(el("p", "nota-reco", "Cargando tus puntos…"));
-      Promise.all([nube().misDias(c.c), nube().misCupones(c.c), nube().parcial(), nube().misConstancias(c.c)]).then(function (r) {
+      Promise.all([nube().misDias(c.c), nube().misCupones(c.c), nube().parcial(), nube().misConstancias(c.c), nube().misiones()]).then(function (r) {
         cuerpo.innerHTML = "";
         var dias = r[0] || {}, ra = racha(dias), rev = revisa(r[1], r[2]);
         guarda("cuenta-hoy", { d: dia(), j: ra.hoy, r: ra.actual }); barra();
@@ -290,6 +345,22 @@
         }
         cuerpo.appendChild(el("h3", null, "Mis últimos 28 días"));
         cuerpo.appendChild(cal);
+        // Misiones de la semana
+        var ms = resumenMisiones(r[4], r[3], r[1]); guarda("cuenta-misiones", ms);
+        if (ms.length) {
+          var cm = el("div", "cuenta-caja");
+          cm.appendChild(el("h3", null, "🗓 Misiones de la semana"));
+          ms.forEach(function (m) {
+            var b = el("div", "cuenta-mision");
+            b.appendChild(el("p", null, m.txt + " · premio: cupón de " + m.p + (m.p === 1 ? " punto" : " puntos")));
+            var br = el("div", "cuenta-barra"), ll = el("span"); ll.style.width = (100 * m.a / m.n) + "%"; br.appendChild(ll); b.appendChild(br);
+            b.appendChild(el("p", "constancia-dato", m.a + " de " + m.n + " · termina el " + new Date(m.hasta - 1).toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" })));
+            if (m.ya) b.appendChild(el("p", "constancia-dato ok", "✓ Cupón reclamado: " + m.ya));
+            else if (m.a >= m.n) { var rc = el("button", "boton", "🎁 Reclamar mi cupón"); rc.onclick = function () { rc.replaceWith(emite(c, "mision", m.p, "Misión: " + m.txt, m.id)); }; b.appendChild(rc); }
+            cm.appendChild(b);
+          });
+          cuerpo.appendChild(cm);
+        }
         // Nivel de inglés guardado
         var nv = nivel(r[3]);
         var cn = el("div", "cuenta-caja");
@@ -346,7 +417,7 @@
       items.forEach(function (x) {
         if (!x || !x.q) return;
         var q = String(x.q).slice(0, 200), id = idError(q), prev = loc[id];
-        var v = { q: q, a: String(x.a || "").slice(0, 200), e: String(x.e || "").slice(0, 200), m: String(x.m || "").slice(0, 40), n: (prev ? prev.n : 0) + 1, t: t };
+        var v = { q: q, a: String(x.a || "").slice(0, 200), e: String(x.e || "").slice(0, 200), m: String(x.m || "").slice(0, 40), n: (prev ? prev.n : 0) + 1, t: t, r: 0, p: diaAntes(dia(), -1) };
         loc[id] = v; cambios[id] = v;
       });
       // Se guardan los 200 más recientes.
@@ -361,12 +432,65 @@
         });
       }).catch(function () {});
     }
+    function traeCuaderno() {
+      var c = cuenta();
+      var p = c && nube() ? nube().misErrores(c.c).then(function (rem) { var loc = lee("cuaderno", {}); Object.keys(rem || {}).forEach(function (k) { if (!loc[k] || loc[k].t < rem[k].t) loc[k] = rem[k]; }); guarda("cuaderno", loc); return loc; }) : Promise.resolve(lee("cuaderno", {}));
+      return p.catch(function () { return lee("cuaderno", {}); });
+    }
+    function guardaItem(k, v) {
+      if (v) v.t = ahora();
+      var loc = lee("cuaderno", {}); if (v) loc[k] = v; else delete loc[k]; guarda("cuaderno", loc);
+      var c = cuenta(); if (c && nube()) { var o = {}; o[k] = v || null; nube().anotaErrores(c.c, o).catch(function () {}); }
+    }
+    // Repaso espaciado (#repasa): tarjetas del cuaderno que tocan hoy.
+    function repasaPagina() {
+      H.cabecera("🧠 Repaso de hoy", "Lo que fallaste vuelve a aparecer en unos días. Si lo sabes, tarda más en volver; si no, regresa mañana.");
+      var panel = H.panel, cont = el("div"); panel.appendChild(cont);
+      cont.appendChild(el("p", "nota-reco", "Cargando…"));
+      traeCuaderno().then(function (todo) {
+        var hoyK = dia(), ks = pendientes(todo, hoyK).sort(function () { return Math.random() - .5; }).slice(0, 15), i = 0, sabia = 0;
+        function fin() {
+          cont.innerHTML = "";
+          var f = el("div", "fin-juego");
+          f.appendChild(el("p", "quiz-puntos", ks.length ? sabia + " / " + ks.length : "¡Al día!"));
+          f.appendChild(el("p", null, ks.length ? "Terminaste el repaso de hoy. Lo que no sabías regresa mañana." : "Hoy no tienes nada que repasar. Lo que falles en los juegos aparecerá aquí al día siguiente."));
+          var prox = Object.keys(todo).map(function (k) { return todo[k].p; }).filter(function (x) { return x && x > hoyK; }).sort()[0];
+          if (prox) f.appendChild(el("p", "constancia-dato", "Tu siguiente repaso: " + prox.split("-").reverse().join("/") + "."));
+          if (ks.length >= 5) registra({ j: "Repaso del cuaderno", m: "", r: sabia + " de " + ks.length + " las sabía", k: "", t: ahora() });
+          var a = el("a", "boton-claro", "📒 Ver mi cuaderno"); a.href = "#cuaderno"; f.appendChild(a);
+          cont.appendChild(f); barra();
+        }
+        function tarjeta() {
+          if (i >= ks.length) return fin();
+          cont.innerHTML = "";
+          var k = ks[i], x = todo[k];
+          cont.appendChild(el("p", "nota-reco", "Tarjeta " + (i + 1) + " de " + ks.length + (x.m ? " · " + x.m : "")));
+          var t = el("div", "repasa-tarjeta");
+          t.appendChild(el("p", "repasa-q", x.q));
+          var resp = el("div", "repasa-r"); resp.hidden = true;
+          if (x.a) resp.appendChild(el("p", "cuaderno-r", "✓ " + x.a));
+          if (x.e) resp.appendChild(el("p", "constancia-dato", x.e));
+          t.appendChild(resp); cont.appendChild(t);
+          var ver = el("button", "boton", "Ver respuesta"), bs = el("div", "repasa-botones"); bs.hidden = true;
+          var si = el("button", "boton", "😊 Lo sabía"), no = el("button", "boton-claro", "😕 No lo sabía");
+          bs.appendChild(no); bs.appendChild(si); cont.appendChild(ver); cont.appendChild(bs);
+          ver.onclick = function () { resp.hidden = false; ver.hidden = true; bs.hidden = false; };
+          si.onclick = function () {
+            sabia++; var nr = (x.r || 0) + 1;
+            if (nr > CAJAS.length) { delete todo[k]; guardaItem(k, null); H.aviso("🎓 ¡Aprendido! Sale de tu cuaderno."); }
+            else { x.r = nr; x.p = diaAntes(hoyK, -CAJAS[nr - 1]); guardaItem(k, x); }
+            i++; tarjeta();
+          };
+          no.onclick = function () { x.r = 0; x.p = diaAntes(hoyK, -1); guardaItem(k, x); i++; tarjeta(); };
+        }
+        tarjeta();
+      });
+    }
     function cuadernoPagina() {
       H.cabecera("📒 Mi cuaderno de errores", "Lo que has fallado en los juegos, para estudiarlo antes del examen. Cuando ya lo sepas, márcalo y desaparece.");
       var panel = H.panel, c = cuenta(), cont = el("div"); panel.appendChild(cont);
       cont.appendChild(el("p", "nota-reco", "Cargando…"));
-      var trae = c && nube() ? nube().misErrores(c.c).then(function (rem) { var loc = lee("cuaderno", {}); Object.keys(rem || {}).forEach(function (k) { if (!loc[k] || loc[k].t < rem[k].t) loc[k] = rem[k]; }); return loc; }) : Promise.resolve(lee("cuaderno", {}));
-      trae.catch(function () { return lee("cuaderno", {}); }).then(function (todo) {
+      traeCuaderno().then(function (todo) {
         var filtro = "";
         function pinta() {
           cont.innerHTML = "";
@@ -375,6 +499,8 @@
           var ch = el("div", "chips");
           [""].concat(Object.keys(mats).sort()).forEach(function (mm) { var b = el("button", "chip" + (mm === filtro ? " activo" : ""), (mm || "Todas") + (mm ? " · " + mats[mm] : " · " + Object.keys(todo).length)); b.onclick = function () { filtro = mm; pinta(); }; ch.appendChild(b); });
           cont.appendChild(ch);
+          var pend = pendientes(todo).length;
+          if (pend) { var rp = el("a", "boton", "🧠 Repasar ahora (" + pend + " para hoy)"); rp.href = "#repasa"; cont.appendChild(rp); }
           if (!ks.length) { cont.appendChild(el("p", "nota-reco", "Tu cuaderno está vacío. ¡Bien! Lo que falles en los juegos aparecerá aquí.")); return; }
           if (!c) cont.appendChild(el("p", "nota-reco", "Se guarda en este celular. Con tu clave de alumno también se guarda en tu cuenta."));
           var ul = el("ul", "cuaderno");
@@ -385,11 +511,7 @@
             if (x.e) li.appendChild(el("span", "constancia-dato", x.e));
             li.appendChild(el("span", "constancia-dato", (x.m ? x.m + " · " : "") + "Fallado " + x.n + (x.n === 1 ? " vez" : " veces")));
             var b = el("button", "boton-claro chico", "✓ Ya lo sé");
-            b.onclick = function () {
-              delete todo[k]; var loc = lee("cuaderno", {}); delete loc[k]; guarda("cuaderno", loc);
-              if (c && nube()) { var o = {}; o[k] = null; nube().anotaErrores(c.c, o).catch(function () {}); }
-              pinta();
-            };
+            b.onclick = function () { delete todo[k]; guardaItem(k, null); pinta(); };
             li.appendChild(b); ul.appendChild(li);
           });
           cont.appendChild(ul);
@@ -397,7 +519,7 @@
         pinta();
       });
     }
-    return { cuenta: cuenta, registra: registra, cupon: cupon, barra: barra, pagina: pagina, anota: anota, cuaderno: cuadernoPagina };
+    return { cuenta: cuenta, registra: registra, cupon: cupon, barra: barra, pagina: pagina, anota: anota, cuaderno: cuadernoPagina, repasa: repasaPagina };
   };
   Object.keys(base).forEach(function (k) { window.RAPuntos[k] = base[k]; });
 })();

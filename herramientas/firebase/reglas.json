@@ -102,6 +102,12 @@
             ".validate": "$e.matches(/^e[0-9a-z]{1,8}$/) && newData.child('q').isString() && newData.child('q').val().length <= 200 && newData.child('a').isString() && newData.child('a').val().length <= 200 && newData.child('n').isNumber() && newData.child('n').val() <= 1000"
           }
         }
+      },
+      "misiones": {
+        ".read": "auth != null",
+        "$m": {
+          ".validate": "newData.child('n').isNumber() && newData.child('p').isNumber() && newData.child('p').val() >= 1 && newData.child('p').val() <= 3 && newData.child('desde').isNumber() && newData.child('hasta').isNumber()"
+        }
       }
     }
   }
