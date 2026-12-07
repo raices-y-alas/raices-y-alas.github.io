@@ -1325,41 +1325,50 @@ window.RAJuegosArcade = function (H) {
   }
 
   // ======================================================================
-  // Corre, liebre: carrera sin fin de 3 carriles por la sierra.
-  // Cada tanto llega un arco con tres letreros: hay que pasar por el
-  // carril de la respuesta correcta. Se esquivan nopales, piedras y ramas
-  // y se juntan semillas. Diseño propio (liebre del semidesierto).
+  // Corre, liebre: carrera libre y sin fin de 3 carriles por la sierra.
+  // Se esquivan nopales, piedras y ramas y se juntan semillas. Al tocar un
+  // poder, el juego se pausa con una pregunta: bien = el poder dura el doble
+  // y los puntos valen x2 mientras dure; mal = dura la mitad; saltar = normal.
+  // Diseño propio (liebre del semidesierto).
   // ======================================================================
   var liebreEstado = { materia: MATERIAS[0].n, nivel: "medio" };
   var LIE_NIV = {
-    facil: { v0: 8, vmax: 12, acel: 0.06, vidas: 4, obst: 0.55 },
-    medio: { v0: 10, vmax: 15, acel: 0.09, vidas: 3, obst: 0.75 },
-    dificil: { v0: 12, vmax: 18, acel: 0.12, vidas: 3, obst: 0.95 }
+    facil: { v0: 5.5, vmax: 10, acel: 0.035, vidas: 4, obst: 0.45 },
+    medio: { v0: 6.5, vmax: 12, acel: 0.05, vidas: 3, obst: 0.6 },
+    dificil: { v0: 8, vmax: 14, acel: 0.065, vidas: 3, obst: 0.8 }
   };
-  var LIE_GANA = 12, LIE_BONO = 20;
+  var LIE_GANA = 8, LIE_BONO = 12, LIE_DURA = 10;
+  var PODERES = {
+    iman: { ico: "🧲", n: "Imán", d: "atrae las semillas de los 3 carriles" },
+    escudo: { ico: "🛡️", n: "Escudo", d: "los obstáculos no te quitan vidas" },
+    resorte: { ico: "🦘", n: "Súper salto", d: "saltas tan alto que pasas sobre todo" },
+    doble: { ico: "🌻", n: "Cosecha doble", d: "cada semilla vale el doble" }
+  };
   function liebre() {
     var st = liebreEstado, m = materia(st.materia), N = LIE_NIV[st.nivel] || LIE_NIV.medio, recK = st.materia + "|" + st.nivel;
-    cabecera("Corre, liebre", "Carrera sin fin por la sierra. Cambia de carril, salta y agáchate para esquivar, y pasa por el arco que tiene la respuesta correcta.");
+    cabecera("Corre, liebre", "Carrera libre por la sierra. Esquiva, junta semillas y gana poderes respondiendo preguntas.");
     panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; liebre(); }));
     panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; liebre(); }, { facil: "4 vidas, más lento", medio: "3 vidas", dificil: "más rápido y más obstáculos" }));
-    var preguntas = banco(st.materia, { max: 40 });
+    var preguntas = banco(st.materia, { max: 60 });
     var zona = el("div", "quiz esc-zona lie"); tema(zona, m); panel.appendChild(zona);
     if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
-    inicio(zona, m, "🐇 ¡A correr!", "Desliza el dedo (o usa las flechas): ← → cambias de carril, ↑ saltas las piedras y ↓ te agachas bajo las ramas. A los nopales solo se les esquiva. Cuando llegue el arco, pasa por el letrero correcto. Tienes " + N.vidas + " vidas.", "lie-record", recK, jugar);
+    inicio(zona, m, "🐇 ¡A correr!", "Desliza el dedo (o usa las flechas): ← → cambias de carril, ↑ saltas las piedras y ↓ te agachas bajo las ramas. A los nopales solo se les esquiva. Toca un poder (🧲 🛡️ 🦘 🌻) y el juego se pausa con una pregunta: si aciertas, el poder dura el doble y tus puntos valen x2; si fallas, dura la mitad; si la saltas, dura lo normal. Tienes " + N.vidas + " vidas.", "lie-record", recK, jugar);
+    var lp = el("ul", "lie-poderes"); zona.appendChild(lp);
+    Object.keys(PODERES).forEach(function (k) { lp.appendChild(el("li", null, PODERES[k].ico + " " + PODERES[k].n + ": " + PODERES[k].d + ".")); });
 
     function jugar() {
       zona.innerHTML = "";
-      var sig = cola(preguntas), q = null, num = 0, bien = 0, mal = 0, errores = [], pts = 0, semillas = 0, dist = 0, fin = false, pausa = false;
-      var vidas = N.vidas, v = N.v0, t = 0, inv = 0, racha = 0;
-      var P = panelPregunta(zona);
-      var carriles = el("div", "lie-ops"); zona.appendChild(carriles);
+      var sig = cola(preguntas), bien = 0, mal = 0, saltadas = 0, errores = [], pts = 0, semillas = 0, dist = 0, fin = false, pausa = false, preguntando = false;
+      var vidas = N.vidas, v = N.v0, t = 0, inv = 0, activos = {}, mult = 0;
       var campo = el("div", "esc-campo lie-campo"); zona.appendChild(campo);
-      var L = lienzo(campo, 1.25, 0.6), c = L.ctx;
+      var L = lienzo(campo, 1.35, 0.72), c = L.ctx;
       var hud = el("div", "esc-hud lie-hud"); campo.appendChild(hud);
       var hV = el("span"), hP = el("span"); hud.appendChild(hV); hud.appendChild(hP);
+      var barra = el("div", "lie-activos"); campo.appendChild(barra);
       var bPausa = boton("⏸", "lie-pausa", function () { alterna(); }); campo.appendChild(bPausa);
       var aviso = el("div", "esc-aviso"); campo.appendChild(aviso);
       var velo = el("div", "lie-velo"); velo.hidden = true; campo.appendChild(velo);
+      var capa = el("div", "lie-pregunta"); capa.hidden = true; campo.appendChild(capa);
       var pie = el("div", "esc-pie lie-pie"); zona.appendChild(pie);
       // Botones de control: responden al tocar (pointerdown) y también con teclado (Enter).
       function control(txt, etiqueta, f) {
@@ -1370,20 +1379,21 @@ window.RAJuegosArcade = function (H) {
       }
       control("◀", "Carril de la izquierda", function () { carril(-1); }); control("⤒", "Saltar", function () { salta(); });
       control("⤓", "Agacharse", function () { agacha(); }); control("▶", "Carril de la derecha", function () { carril(1); });
-      var fb = el("p", "quiz-explica"); zona.appendChild(fb);
       try { zona.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
 
       // Mundo: z = distancia hacia adelante (en unidades), x = carril −1, 0, 1.
-      var LEJOS = 80, CAM = 6, objetos = [], deco = [], polvo = [], proxObst = 18, esperaArco = 0, arcoVivo = null;
+      var LEJOS = 80, CAM = 6, objetos = [], deco = [], polvo = [], proxObst = 22, proxPoder = 25;
       var jug = { x: 0, meta: 0, y: 0, vy: 0, agacha: 0, golpe: 0 };
-      function avisa(txt, cls) { aviso.textContent = txt; aviso.className = "esc-aviso ver " + cls; clearTimeout(avisa.t); avisa.t = setTimeout(function () { aviso.className = "esc-aviso"; }, 1000); }
-      function carril(d) { if (fin || pausa) return; jug.meta = Math.max(-1, Math.min(1, jug.meta + d)); sonido(d < 0 ? 420 : 480, 0.05, "triangle", 0.04); }
-      function salta() { if (fin || pausa || jug.y > 0.01) return; jug.vy = 6.2; jug.agacha = 0; sonido(600, 0.1, "square", 0.04); }
-      function agacha() { if (fin || pausa) return; jug.agacha = 0.75; if (jug.y > 0) jug.vy = Math.min(jug.vy, -8); sonido(260, 0.08, "triangle", 0.04); }
+      function quieto() { return fin || pausa || preguntando; }
+      function avisa(txt, cls) { aviso.textContent = txt; aviso.className = "esc-aviso ver " + cls; clearTimeout(avisa.t); avisa.t = setTimeout(function () { aviso.className = "esc-aviso"; }, 1100); }
+      function carril(d) { if (quieto()) return; jug.meta = Math.max(-1, Math.min(1, jug.meta + d)); sonido(d < 0 ? 420 : 480, 0.05, "triangle", 0.04); }
+      function salta() { if (quieto() || jug.y > 0.01) return; jug.vy = activos.resorte ? 9.5 : 6.2; jug.agacha = 0; sonido(600, 0.1, "square", 0.04); }
+      function agacha() { if (quieto()) return; jug.agacha = 0.75; if (jug.y > 0) jug.vy = Math.min(jug.vy, -8); sonido(260, 0.08, "triangle", 0.04); }
       function alterna() {
-        if (fin) return; pausa = !pausa; bPausa.textContent = pausa ? "▶" : "⏸"; velo.hidden = !pausa; velo.textContent = pausa ? "En pausa · toca ▶ para seguir" : "";
-        if (!pausa) { ultimo = performance.now(); requestAnimationFrame(cuadro); }
+        if (fin || preguntando) return; pausa = !pausa; bPausa.textContent = pausa ? "▶" : "⏸"; velo.hidden = !pausa; velo.textContent = pausa ? "En pausa · toca ▶ para seguir" : "";
+        if (!pausa) sigue();
       }
+      function sigue() { ultimo = performance.now(); requestAnimationFrame(cuadro); }
       // Gestos en el lienzo
       var ini = null;
       L.cv.addEventListener("pointerdown", function (e) { e.preventDefault(); ini = { x: e.clientX, y: e.clientY, hecho: false }; try { L.cv.setPointerCapture(e.pointerId); } catch (er) {} });
@@ -1398,75 +1408,95 @@ window.RAJuegosArcade = function (H) {
       });
       function tecla(e) {
         if (!zona.isConnected) return quita();
+        if (preguntando) { var n = parseInt(e.key, 10); if (n >= 1 && n <= 4 && capa.ops && capa.ops[n - 1]) { capa.ops[n - 1].click(); e.preventDefault(); } return; }
         var k = e.key;
         if (k === "ArrowLeft" || k === "a") carril(-1); else if (k === "ArrowRight" || k === "d") carril(1);
         else if (k === "ArrowUp" || k === " " || k === "w") salta(); else if (k === "ArrowDown" || k === "s") agacha();
         else if (k === "p" || k === "Escape") alterna(); else return;
         e.preventDefault();
       }
-      function oculta() { if (document.hidden && !pausa && !fin) alterna(); }
+      function oculta() { if (document.hidden && !pausa && !fin && !preguntando) alterna(); }
       function quita() { document.removeEventListener("keydown", tecla); document.removeEventListener("visibilitychange", oculta); L.quita(); }
       document.addEventListener("keydown", tecla); document.addEventListener("visibilitychange", oculta);
 
-      // Preguntas: siempre 3 respuestas, una por carril (en V/F, el carril de en medio va cerrado).
-      function nueva() {
-        num++;
-        var base = sig(), idx = base.o.map(function (_, i) { return i; });
-        if (!base.vf) {
-          var malas = mezcla(idx.filter(function (i) { return i !== base.r; })).slice(0, 2);
-          idx = mezcla([base.r].concat(malas));
-        }
-        var o = idx.map(function (i) { return base.o[i]; }), r = idx.indexOf(base.r);
-        if (base.vf) { o = [o[0], null, o[1]]; r = r === 0 ? 0 : 2; }
-        q = { p: base.p, o: o, r: r, e: base.e, orig: base };
-        P.num.textContent = "Arco " + num; P.preg.textContent = q.p;
-        carriles.innerHTML = "";
-        ["◀", "▲", "▶"].forEach(function (f, i) {
-          var d = el("div", "lie-op" + (o[i] == null ? " cerrado" : ""));
-          d.appendChild(el("span", "lie-flecha", f)); d.appendChild(el("span", null, o[i] == null ? "🌵 cerrado" : o[i]));
-          carriles.appendChild(d);
+      // Poder + pregunta: el juego se detiene hasta que responda o la salte.
+      function poder(tipo) {
+        preguntando = true;
+        var P = PODERES[tipo], q = prepara(sig(), st.nivel);
+        sonido(880, 0.12, "sine", 0.05);
+        capa.innerHTML = ""; capa.hidden = false; capa.ops = [];
+        var caja = el("div", "lie-caja"); capa.appendChild(caja);
+        caja.appendChild(el("p", "lie-poder", P.ico + " " + P.n + " · " + P.d));
+        caja.appendChild(el("p", "lie-q", q.p));
+        var ops = el("div", "quiz-opciones" + (q.o.length === 2 ? " dos" : "")); caja.appendChild(ops);
+        var fbp = el("p", "quiz-explica"); caja.appendChild(fbp);
+        var listo = false;
+        q.o.forEach(function (o, i) {
+          var b = boton((i + 1) + ". " + o, "opcion", function () { responde(i, b); }); ops.appendChild(b); capa.ops.push(b);
         });
-        esperaArco = 4;
+        var bSalta = boton("Saltar pregunta (dura lo normal) ⏭", "boton-claro chico lie-saltar", function () { if (listo) return; listo = true; saltadas++; activa(tipo, 1, false); cierra(); });
+        caja.appendChild(bSalta);
+        function responde(i, b) {
+          if (listo) return; listo = true;
+          capa.ops.forEach(function (x, j) { x.disabled = true; if (j === q.r) x.classList.add("correcta"); });
+          bSalta.remove();
+          if (i === q.r) {
+            bien++; fbp.textContent = "✓ ¡Correcto! " + P.n + " dura el doble y tus puntos valen x2." + (q.e ? " " + q.e : ""); fbp.className = "quiz-explica ok";
+            activa(tipo, 2, true); setTimeout(cierra, 1300);
+          } else {
+            mal++; b.classList.add("incorrecta"); errores.push(q);
+            fbp.textContent = "✗ La respuesta era: " + q.o[q.r] + "." + (q.e ? " " + q.e : "") + " " + P.n + " dura la mitad."; fbp.className = "quiz-explica mal";
+            activa(tipo, 0.5, false);
+            caja.appendChild(boton("Seguir corriendo ▶", "boton", cierra));
+          }
+        }
+        function cierra() {
+          capa.hidden = true; capa.innerHTML = ""; capa.ops = null;
+          preguntando = false; inv = Math.max(inv, 1); avisa("¡Ya!", "ok");
+          if (!pausa && !fin) sigue();
+        }
       }
-      function marcaCarril() { var k = Math.round(jug.x) + 1; Array.prototype.forEach.call(carriles.children, function (d, i) { d.classList.toggle("aqui", i === k); }); }
+      function activa(tipo, factor, x2) {
+        var dura = LIE_DURA * factor;
+        activos[tipo] = { fin: t + dura, total: dura };
+        if (x2) mult = Math.max(mult, t + dura);
+      }
+      function pinta_activos() {
+        barra.innerHTML = "";
+        if (mult > t) barra.appendChild(el("span", "lie-x2", "x2"));
+        Object.keys(activos).forEach(function (k) {
+          var a = activos[k], s = el("span", "lie-activo"); s.appendChild(document.createTextNode(PODERES[k].ico + " " + Math.ceil(a.fin - t) + " s"));
+          var b = el("i"); b.style.width = Math.max(0, 100 * (a.fin - t) / a.total) + "%"; s.appendChild(b); barra.appendChild(s);
+        });
+      }
+      function suma(p) { pts += p * (mult > t ? 2 : 1); }
 
-      function pega(txt) {
+      function pega(txt, o) {
+        if (activos.escudo) { if (o) { o.roto = true; for (var i = 0; i < 10; i++) polvo.push({ x: o.x, z: 0.3, y: 0.4, vx: (Math.random() - 0.5) * 3, vy: 1 + Math.random() * 3, vida: 0.8, col: "#74c0fc" }); } avisa("🛡️ ¡Escudo!", "ok"); sonido(700, 0.1, "triangle", 0.05); return; }
         if (inv > 0) return;
-        vidas--; inv = 1.6; jug.golpe = 0.5; racha = 0; efecto("mal");
+        vidas--; inv = 1.6; jug.golpe = 0.5; efecto("mal");
         sonido(180, 0.25, "sawtooth", 0.06); avisa(txt, "mal");
         if (navigator.vibrate) try { navigator.vibrate(120); } catch (e) {}
         if (vidas <= 0) setTimeout(termina, 600);
       }
-      function cruzaArco(a) {
-        var k = Math.round(jug.x) + 1, ok = k === a.q.r;
-        a.paso = true;
-        Array.prototype.forEach.call(carriles.children, function (d, i) { if (i === a.q.r) d.classList.add("correcta"); else if (i === k) d.classList.add("incorrecta"); });
-        if (ok) {
-          bien++; racha++; var g = 100 + Math.min(racha - 1, 5) * 20; pts += g;
-          avisa("¡Correcto! +" + g, "ok"); efecto("bien"); sonido(660, 0.08, "square", 0.05); setTimeout(function () { sonido(990, 0.12, "square", 0.05); }, 90);
-          fb.textContent = q.e ? "✓ " + q.e : "✓ ¡Bien!"; fb.className = "quiz-explica ok";
-          for (var i = 0; i < 18; i++) polvo.push({ x: jug.x, z: 0.5, y: 1 + Math.random(), vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3, vida: 1, col: ["#ffd43b", "#69db7c", "#74c0fc"][i % 3] });
-        } else {
-          mal++; errores.push({ p: q.p, o: q.o.filter(function (x) { return x != null; }), r: q.o.filter(function (x) { return x != null; }).indexOf(q.o[q.r]), e: q.e });
-          fb.textContent = (q.o[k] == null ? "Ese carril estaba cerrado. " : "Pasaste por «" + q.o[k] + "». ") + "La respuesta era: " + q.o[q.r] + (q.e ? ". " + q.e : ""); fb.className = "quiz-explica mal";
-          inv = 0; pega("✗ Arco equivocado");
-        }
-        if (vidas > 0) setTimeout(function () { if (!fin) nueva(); }, 700);
-      }
 
       // Generación del camino
-      function hayArcoCerca(z) { return objetos.some(function (o) { return o.tipo === "arco" && Math.abs(o.z - z) < 9; }); }
       function generaObst(z) {
-        if (hayArcoCerca(z)) return;
         var libres = mezcla([-1, 0, 1]), n = Math.random() < N.obst * 0.45 ? 2 : 1;
         for (var i = 0; i < n; i++) {
           var r = Math.random(), tipo = r < 0.4 ? "piedra" : r < 0.7 ? "rama" : "nopal";
           objetos.push({ tipo: tipo, x: libres[i], z: z });
         }
-        // Semillas en el carril libre
         var lx = libres[2];
-        if (Math.random() < 0.7) for (var s = 0; s < 5; s++) objetos.push({ tipo: "semilla", x: lx, z: z + 3 + s * 1.6, y: 0 });
-        if (vidas < N.vidas && Math.random() < 0.05) objetos.push({ tipo: "vida", x: libres[1] != null && n === 1 ? libres[1] : lx, z: z + 6 });
+        if (Math.random() < 0.75) for (var s = 0; s < 5; s++) objetos.push({ tipo: "semilla", x: lx, z: z + 3 + s * 1.6 });
+        if (vidas < N.vidas && Math.random() < 0.05) objetos.push({ tipo: "vida", x: n === 1 ? libres[1] : lx, z: z + 6 });
+      }
+      function generaPoder(z) {
+        var tipos = Object.keys(PODERES).filter(function (k) { return !activos[k]; });
+        if (!tipos.length) return;
+        var x = [-1, 0, 1][Math.floor(Math.random() * 3)];
+        objetos = objetos.filter(function (o) { return !(Math.abs(o.z - z) < 5 && o.tipo !== "semilla"); });
+        objetos.push({ tipo: "poder", p: tipos[Math.floor(Math.random() * tipos.length)], x: x, z: z });
       }
       for (var i = 0; i < 30; i++) deco.push({ lado: i % 2 ? 1 : -1, z: Math.random() * LEJOS, tipo: Math.random() < 0.5 ? "maguey" : Math.random() < 0.6 ? "nopalito" : "roca", d: 2.4 + Math.random() * 2.5 });
 
@@ -1480,39 +1510,41 @@ window.RAJuegosArcade = function (H) {
       var ultimo = performance.now();
       function cuadro(ahora) {
         if (!campo.isConnected) return quita();
-        if (pausa) return;
+        if (pausa || preguntando || fin) return;
         var dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora; t += dt;
-        if (!fin) {
-          v = Math.min(N.vmax, v + N.acel * dt);
-          var dz = v * dt; dist += dz;
-          // Jugadora
-          jug.x += (jug.meta - jug.x) * Math.min(1, dt * 14);
-          if (jug.y > 0 || jug.vy > 0) { jug.vy -= 16 * dt; jug.y = Math.max(0, jug.y + jug.vy * dt); if (jug.y === 0) jug.vy = 0; }
-          jug.agacha = Math.max(0, jug.agacha - dt); jug.golpe = Math.max(0, jug.golpe - dt); inv = Math.max(0, inv - dt);
-          // Avanza el mundo
-          proxObst -= dz; if (proxObst <= 0) { generaObst(LEJOS); proxObst = 6 + (1 - N.obst) * 14 + Math.random() * 8; }
-          if (q && !arcoVivo && esperaArco > 0) { esperaArco -= dz; if (esperaArco <= 0) { arcoVivo = { tipo: "arco", z: LEJOS, q: q }; objetos.push(arcoVivo); objetos = objetos.filter(function (o) { return o === arcoVivo || o.tipo === "semilla" || Math.abs(o.z - LEJOS) > 8; }); } }
-          var carrilJ = Math.round(jug.x);
-          objetos.forEach(function (o) {
-            var antes = o.z; o.z -= dz;
-            if (o.toca || o.paso) return;
-            if (o.tipo === "arco") { if (antes > 0 && o.z <= 0) { cruzaArco(o); arcoVivo = null; } return; }
-            if (Math.abs(o.z) > 0.7 || o.x !== carrilJ || Math.abs(jug.x - carrilJ) > 0.35) return;
-            if (o.tipo === "semilla") { if (jug.y < 1.6) { o.toca = true; semillas++; pts += 10; sonido(1200 + (semillas % 5) * 80, 0.04, "sine", 0.03); } return; }
-            if (o.tipo === "vida") { o.toca = true; if (vidas < N.vidas) { vidas++; avisa("+1 vida", "ok"); sonido(880, 0.15, "sine", 0.05); } return; }
-            if (o.tipo === "piedra" && jug.y > 0.45) return;
-            if (o.tipo === "rama" && jug.agacha > 0) return;
-            o.toca = true; pega(o.tipo === "nopal" ? "¡Auch, un nopal!" : o.tipo === "piedra" ? "¡Tropezaste!" : "¡Una rama!");
-          });
-          objetos = objetos.filter(function (o) { return o.z > -CAM * 0.8 && !(o.toca && (o.tipo === "semilla" || o.tipo === "vida")); });
-          deco.forEach(function (d) { d.z -= dz; if (d.z < -2) { d.z += LEJOS + 2; d.d = 2.4 + Math.random() * 2.5; } });
-          if (Math.random() < dt * 14 && jug.y === 0) polvo.push({ x: jug.x + (Math.random() - 0.5) * 0.3, z: -0.2, y: 0.1, vx: (Math.random() - 0.5), vy: 0.6 + Math.random(), vida: 0.6, col: "#d9b38c" });
-        }
+        v = Math.min(N.vmax, v + N.acel * dt);
+        var dz = v * dt; dist += dz; suma(dz);
+        jug.x += (jug.meta - jug.x) * Math.min(1, dt * 14);
+        if (jug.y > 0 || jug.vy > 0) { jug.vy -= 16 * dt; jug.y = Math.max(0, jug.y + jug.vy * dt); if (jug.y === 0) jug.vy = 0; }
+        jug.agacha = Math.max(0, jug.agacha - dt); jug.golpe = Math.max(0, jug.golpe - dt); inv = Math.max(0, inv - dt);
+        Object.keys(activos).forEach(function (k) { if (activos[k].fin <= t) { delete activos[k]; avisa(PODERES[k].ico + " se acabó", ""); } });
+        proxObst -= dz; if (proxObst <= 0) { generaObst(LEJOS); proxObst = 7 + (1 - N.obst) * 14 + Math.random() * 8; }
+        proxPoder -= dz; if (proxPoder <= 0) { generaPoder(LEJOS); proxPoder = 70 + Math.random() * 40; }
+        var carrilJ = Math.round(jug.x), toca = null;
+        objetos.forEach(function (o) {
+          o.z -= dz;
+          if (o.toca || o.roto) return;
+          if (activos.iman && o.tipo === "semilla" && o.z < 10) o.x += (jug.x - o.x) * Math.min(1, dt * 6);
+          if (Math.abs(o.z) > 0.7) return;
+          var mismo = o.tipo === "semilla" && activos.iman ? Math.abs(o.x - jug.x) < 0.6 : o.x === carrilJ && Math.abs(jug.x - carrilJ) <= 0.35;
+          if (!mismo) return;
+          if (o.tipo === "semilla") { o.toca = true; semillas += activos.doble ? 2 : 1; suma(activos.doble ? 20 : 10); sonido(1200 + (semillas % 5) * 80, 0.04, "sine", 0.03); return; }
+          if (o.tipo === "vida") { o.toca = true; if (vidas < N.vidas) { vidas++; avisa("+1 vida", "ok"); sonido(880, 0.15, "sine", 0.05); } return; }
+          if (o.tipo === "poder") { o.toca = true; toca = o.p; return; }
+          if (activos.resorte && jug.y > 0.45) return;
+          if (o.tipo === "piedra" && jug.y > 0.45) return;
+          if (o.tipo === "rama" && jug.agacha > 0) return;
+          o.toca = true; pega(o.tipo === "nopal" ? "¡Auch, un nopal!" : o.tipo === "piedra" ? "¡Tropezaste!" : "¡Una rama!", o);
+        });
+        objetos = objetos.filter(function (o) { return o.z > -CAM * 0.8 && !o.roto && !(o.toca && (o.tipo === "semilla" || o.tipo === "vida" || o.tipo === "poder")); });
+        deco.forEach(function (d) { d.z -= dz; if (d.z < -2) { d.z += LEJOS + 2; d.d = 2.4 + Math.random() * 2.5; } });
+        if (Math.random() < dt * 14 && jug.y === 0) polvo.push({ x: jug.x + (Math.random() - 0.5) * 0.3, z: -0.2, y: 0.1, vx: (Math.random() - 0.5), vy: 0.6 + Math.random(), vida: 0.6, col: "#d9b38c" });
         polvo = polvo.filter(function (p) { p.x += p.vx * dt * 0.3; p.y += p.vy * dt; p.vy -= 4 * dt; p.vida -= dt; return p.vida > 0; });
         pinta();
-        marcaCarril();
         hV.textContent = "❤️".repeat(Math.max(0, vidas)) + "🤍".repeat(Math.max(0, N.vidas - vidas));
-        hP.textContent = Math.floor(dist) + " m · 🌱 " + semillas + " · ✓ " + bien;
+        hP.textContent = Math.floor(dist) + " m · 🌱 " + semillas + " · ★ " + Math.floor(pts);
+        pinta_activos();
+        if (toca) { poder(toca); return; }
         if (!fin) requestAnimationFrame(cuadro);
       }
 
@@ -1589,27 +1621,14 @@ window.RAJuegosArcade = function (H) {
         } else if (o.tipo === "vida") {
           var vy = y - u * 0.25 - Math.sin(t * 4) * u * 0.04, r = u * 0.07;
           c.fillStyle = "#f03e3e"; c.beginPath(); c.moveTo(x, vy + r * 1.3); c.bezierCurveTo(x - r * 2, vy, x - r, vy - r * 1.3, x, vy - r * 0.4); c.bezierCurveTo(x + r, vy - r * 1.3, x + r * 2, vy, x, vy + r * 1.3); c.fill();
-        } else if (o.tipo === "arco") {
-          var a = o.q, top = y - u * 1.05;
-          c.fillStyle = "#7f5539"; c.fillRect(sx(-1.55, o.z) - u * 0.04, top, u * 0.08, y - top); c.fillRect(sx(1.55, o.z) - u * 0.04, top, u * 0.08, y - top);
-          c.fillRect(sx(-1.6, o.z), top - u * 0.05, sx(1.6, o.z) - sx(-1.6, o.z), u * 0.08);
-          [-1, 0, 1].forEach(function (cx, i) {
-            var px = sx(cx, o.z), w = u * 0.92, hh = u * 0.4, ty = top + u * 0.06, txt = a.o[i];
-            if (txt == null) { dibuja({ tipo: "nopal" }, px, y, u * 1.4, s); return; }
-            var col = o.paso ? (i === a.r ? "#d3f9d8" : "#ffe3e3") : "#fff9db";
-            c.fillStyle = "#5c3d1e"; c.fillRect(px - u * 0.015, ty, u * 0.03, hh * 0.3);
-            c.fillStyle = col; rRect(c, px - w / 2, ty + hh * 0.25, w, hh, Math.max(2, u * 0.04)); c.fill();
-            c.strokeStyle = o.paso && i === a.r ? "#2b8a3e" : "#7f5539"; c.lineWidth = Math.max(1, u * 0.02); c.stroke();
-            if (u > 22) {
-              var fs = Math.max(7, Math.min(18, u * 0.1)); c.font = "800 " + fs + "px system-ui, sans-serif";
-              var lin = lineas(c, txt, w - 6); if (lin.length > 3) { lin = lin.slice(0, 3); lin[2] += "…"; }
-              while (lin.length * fs * 1.1 > hh - 4 && fs > 7) { fs--; c.font = "800 " + fs + "px system-ui, sans-serif"; lin = lineas(c, txt, w - 6).slice(0, 3); }
-              c.fillStyle = "#212529"; c.textAlign = "center"; c.textBaseline = "middle";
-              lin.forEach(function (l, j) { c.fillText(l, px, ty + hh * 0.25 + hh / 2 + (j - (lin.length - 1) / 2) * fs * 1.1, w - 4); });
-            }
-            c.fillStyle = "#7f5539"; c.font = "900 " + Math.max(8, u * 0.09) + "px system-ui, sans-serif"; c.textAlign = "center";
-            c.fillText(["◀", "▲", "▶"][i], px, ty + hh * 0.25 + hh + u * 0.09);
-          });
+        } else if (o.tipo === "poder") {
+          var py = y - u * 0.32 - Math.sin(t * 4 + o.z) * u * 0.05, pr = u * 0.17;
+          var g = c.createRadialGradient(x, py, pr * 0.2, x, py, pr * 1.6); g.addColorStop(0, "rgba(255,244,140,.9)"); g.addColorStop(1, "rgba(255,244,140,0)");
+          c.fillStyle = g; c.beginPath(); c.arc(x, py, pr * 1.6, 0, 7); c.fill();
+          c.fillStyle = "#fff"; c.strokeStyle = "#f59f00"; c.lineWidth = Math.max(1.5, u * 0.02); c.beginPath(); c.arc(x, py, pr, 0, 7); c.fill(); c.stroke();
+          c.font = Math.max(8, pr * 1.2) + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#000";
+          c.fillText(PODERES[o.p].ico, x, py + pr * 0.06);
+          c.fillStyle = "rgba(0,0,0,.15)"; c.beginPath(); c.ellipse(x, y, pr * 0.8, pr * 0.2, 0, 0, 7); c.fill();
         }
       }
       // La liebre, vista desde atrás: orejas largas de puntas negras, cola blanca.
@@ -1644,25 +1663,27 @@ window.RAJuegosArcade = function (H) {
           c.restore();
         });
         c.restore();
+        if (activos.escudo) { c.strokeStyle = "rgba(116,192,252," + (0.6 + Math.sin(t * 8) * 0.25) + ")"; c.lineWidth = 4; c.beginPath(); c.ellipse(x, y0 - salto - tam * 0.5, tam * 0.55, tam * 0.75, 0, 0, 7); c.stroke(); }
       }
+
 
       function termina() {
         if (fin) return; fin = true; quita();
+        capa.hidden = true;
         zona.innerHTML = "";
         var cj = el("div", "fin-juego"); tema(cj, m); zona.appendChild(cj);
-        var metros = Math.floor(dist); pts += metros;
+        var metros = Math.floor(dist), total = Math.floor(pts);
         cj.appendChild(el("p", "trivia-grande", "🐇 Corriste " + metros + " metros"));
-        cj.appendChild(el("p", "quiz-puntos", pts + " puntos"));
-        cj.appendChild(el("p", null, bien + (bien === 1 ? " arco correcto" : " arcos correctos") + " de " + (bien + mal) + " · 🌱 " + semillas + " semillas"));
+        cj.appendChild(el("p", "quiz-puntos", total + " puntos"));
+        cj.appendChild(el("p", null, "🌱 " + semillas + " semillas · ✓ " + bien + " de " + (bien + mal) + " preguntas" + (saltadas ? " · " + saltadas + " saltadas" : "")));
         var gano = bien >= LIE_GANA;
-        if (!gano) cj.appendChild(el("p", "constancia-dato", "Meta: " + LIE_GANA + " arcos correctos en una carrera."));
-        if (record("lie-record", recK, pts, cj)) fiesta();
-        if (bien >= 10) logro("liebre");
+        if (!gano) cj.appendChild(el("p", "constancia-dato", "Meta: " + LIE_GANA + " preguntas correctas en una carrera."));
+        if (record("lie-record", recK, total, cj)) fiesta();
+        if (bien >= LIE_GANA) logro("liebre");
         listaRepaso(cj, errores, m.n);
-        constancia(cj, "Corre, liebre", m.n, metros + " m y " + bien + " arcos correctos de " + (bien + mal), pts, { cupon: { id: "liebre", gano: gano, dif: st.nivel === "dificil", bono: bien >= LIE_BONO } });
+        constancia(cj, "Corre, liebre", m.n, metros + " m y " + bien + " de " + (bien + mal) + " preguntas correctas", total, { cupon: { id: "liebre", gano: gano, dif: st.nivel === "dificil", bono: bien >= LIE_BONO } });
         cj.appendChild(boton("Correr otra vez", "boton", jugar));
       }
-      nueva();
       requestAnimationFrame(function (a) { ultimo = a; cuadro(a); });
     }
   }
