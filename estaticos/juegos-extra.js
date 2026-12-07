@@ -486,7 +486,8 @@ window.RAJuegosExtra = function (H) {
   var DUR_OPC = [15, 20, 30];
   var quitarTrivia = null;
   function salirTrivia() { if (quitarTrivia) { quitarTrivia(); quitarTrivia = null; } }
-  window.addEventListener("hashchange", function () { if (location.hash.indexOf("#trivia") !== 0) salirTrivia(); });
+  // Al cambiar de pantalla se deja de escuchar la sala (la nueva pantalla vuelve a conectarse si hace falta).
+  window.addEventListener("hashchange", salirTrivia);
 
   function puntos(ms, durMs) { return 500 + Math.round(500 * Math.max(0, 1 - ms / durMs)); }
   function revelada(s, qi) { return qi < s.q || (qi === s.q && (s.fase === "resultado" || s.fase === "fin")); }
@@ -792,9 +793,520 @@ window.RAJuegosExtra = function (H) {
     }
   }
 
+  // ======================================================================
+  // Verdadero o falso relámpago: 60 segundos, las rachas suman más.
+  // ======================================================================
+  var vofEstado = { materia: MATERIAS[0].n };
+  var VOF_SEG = 60;
+  function vof() {
+    var st = vofEstado, m = materia(st.materia);
+    cabecera("Verdadero o falso relámpago", "Tienes " + VOF_SEG + " segundos. Cada 3 aciertos seguidos, cada respuesta vale un punto más.");
+    panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; vof(); }));
+    var banco = (D.vof || {})[st.materia] || [];
+    var zona = el("div", "quiz vof"); tema(zona, m); panel.appendChild(zona);
+    if (!banco.length) { zona.appendChild(el("p", "aviso", "Todavía no hay afirmaciones de esta materia.")); return; }
+    var rec = lee("vof-record", {});
+    zona.appendChild(el("p", "trivia-grande", "¿Listo?"));
+    zona.appendChild(el("p", null, "Lee cada afirmación y toca Verdadero o Falso lo más rápido que puedas."));
+    if (rec[st.materia]) zona.appendChild(el("p", "racha", "🏆 Récord en " + m.corto + ": " + rec[st.materia] + " puntos"));
+    zona.appendChild(boton("⚡ ¡Empezar!", "boton vof-empezar", jugar));
+    function jugar() {
+      zona.innerHTML = "";
+      var orden = mezcla(banco), i = 0, pts = 0, racha = 0, mejorRacha = 0, bien = 0, total = 0, errores = [], ocupado = false;
+      var barra = el("div", "barra-juego"); tema(barra, m); zona.appendChild(barra);
+      var bT = el("span"), bP = el("span"); barra.appendChild(bT); barra.appendChild(bP);
+      var tiempo = el("div", "vof-tiempo"); var relleno = el("i"); tiempo.appendChild(relleno); zona.appendChild(tiempo);
+      var carta = el("div", "vof-carta"); zona.appendChild(carta);
+      var fb = el("p", "vof-fb"); zona.appendChild(fb);
+      var bots = el("div", "vof-botones"); zona.appendChild(bots);
+      var bF = boton("✗ Falso", "vof-b falso", function () { responde(false); });
+      var bV = boton("✓ Verdadero", "vof-b verdadero", function () { responde(true); });
+      bots.appendChild(bF); bots.appendChild(bV);
+      var fin = Date.now() + VOF_SEG * 1000;
+      function pintaBarra() { bP.textContent = pts + " pts" + (racha >= 3 ? " · 🔥" + racha : ""); }
+      function muestra() { if (i >= orden.length) { orden = mezcla(banco); i = 0; } carta.textContent = orden[i][0]; carta.className = "vof-carta entra"; pintaBarra(); }
+      function responde(v) {
+        if (ocupado || Date.now() >= fin) return;
+        var a = orden[i], ok = a[1] === v; total++;
+        if (ok) {
+          var gana = 1 + Math.floor(racha / 3); pts += gana; racha++; bien++; mejorRacha = Math.max(mejorRacha, racha);
+          fb.textContent = "+" + gana + (gana > 1 ? " 🔥" : ""); fb.className = "vof-fb ok"; carta.className = "vof-carta ok";
+          sonido(620 + Math.min(racha, 10) * 35, 0.07, "sine", 0.06);
+          i++; ocupado = true; setTimeout(function () { ocupado = false; muestra(); }, 220);
+        } else {
+          racha = 0; errores.push(a);
+          fb.textContent = (a[1] ? "Era verdadera. " : "Era falsa. ") + a[2]; fb.className = "vof-fb mal"; carta.className = "vof-carta mal";
+          sonido(190, 0.18, "triangle", 0.06); if (navigator.vibrate) navigator.vibrate(70);
+          i++; ocupado = true; setTimeout(function () { ocupado = false; muestra(); }, 1500);
+        }
+        pintaBarra();
+      }
+      function tecla(e) {
+        if (!zona.isConnected) return document.removeEventListener("keydown", tecla);
+        var k = (e.key || "").toLowerCase();
+        if (k === "v" || k === "arrowright") responde(true); else if (k === "f" || k === "arrowleft") responde(false);
+      }
+      document.addEventListener("keydown", tecla);
+      var id = setInterval(function () {
+        if (!zona.isConnected) return clearInterval(id);
+        var resta = fin - Date.now();
+        bT.textContent = "⏱ " + Math.max(0, Math.ceil(resta / 1000)) + " s";
+        relleno.style.width = Math.max(0, resta / (VOF_SEG * 1000) * 100) + "%";
+        tiempo.classList.toggle("urgente", resta < 10000);
+        if (resta <= 0) { clearInterval(id); termina(); }
+      }, 100);
+      muestra();
+      function termina() {
+        document.removeEventListener("keydown", tecla);
+        zona.innerHTML = "";
+        var c = el("div", "fin-juego"); tema(c, m); zona.appendChild(c);
+        c.appendChild(el("p", "quiz-puntos", pts + " puntos"));
+        c.appendChild(el("p", null, bien + " de " + total + " correctas · Mejor racha: " + mejorRacha));
+        var r = lee("vof-record", {}), antes = r[st.materia] || 0;
+        if (pts > antes) { r[st.materia] = pts; guarda("vof-record", r); c.appendChild(el("p", "racha", "🏆 ¡Nuevo récord!")); if (antes) fiesta(); }
+        else c.appendChild(el("p", "racha", "🏆 Récord: " + antes + " puntos"));
+        if (errores.length) {
+          c.appendChild(el("p", "papa-etiqueta", "Para repasar"));
+          var ul = el("ul", "clas-errores");
+          errores.forEach(function (a) { ul.appendChild(el("li", null, a[0] + " " + (a[1] ? "Verdadera" : "Falsa") + ": " + a[2])); });
+          c.appendChild(ul);
+        }
+        constancia(c, "Verdadero o falso relámpago", m.n, pts + " puntos (" + bien + " de " + total + " correctas, racha de " + mejorRacha + ")", pts);
+        c.appendChild(boton("Jugar otra vez", "boton", jugar));
+      }
+    }
+  }
+
+  // ======================================================================
+  // Habla y gana: di en inglés lo que muestra la imagen (micrófono, mejor en Chrome).
+  // ======================================================================
+  var hablaEstado = { nivel: null };
+  var limpiaEn = function (t) { return " " + String(t).toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim() + " "; };
+  function hablaOk(oidos, respuestas) {
+    var alts = respuestas.split("|").map(limpiaEn);
+    return oidos.some(function (o) { var t = limpiaEn(o); return alts.some(function (a) { return t.indexOf(a) >= 0; }); });
+  }
+  function hablaGana() {
+    var niveles = Object.keys(D.habla || {}), st = hablaEstado, m = materia("Inglés");
+    if (niveles.indexOf(st.nivel) < 0) st.nivel = niveles[0];
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var lista = mezcla((D.habla || {})[st.nivel] || []).slice(0, 8), n = 0, estrellas = 0;
+    function ronda() {
+      cabecera("Habla y gana", "Mira la imagen y dila en inglés. Tienes 3 intentos; si aciertas al primero ganas 3 estrellas.");
+      panel.appendChild(chips(niveles, st.nivel, function (x) { st.nivel = x; hablaGana(); }));
+      var caja = el("div", "quiz habla"); tema(caja, m); panel.appendChild(caja);
+      if (n >= lista.length) return final(caja);
+      var w = lista[n], resp = w[1], principal = resp.split("|")[0], intento = 0, ayuda = false, listo = false;
+      caja.appendChild(el("p", "quiz-avance", "Imagen " + (n + 1) + " de " + lista.length + " · ⭐ " + estrellas));
+      var fig = el("div", "habla-fig"); fig.appendChild(H.imagen ? H.imagen(w[0], "habla-img") : el("span", "habla-img", w[0].alt)); caja.appendChild(fig);
+      var vidas = el("p", "habla-vidas"); caja.appendChild(vidas);
+      var estado = el("p", "habla-estado", SR ? "Toca el micrófono y habla." : "Tu navegador no reconoce la voz (usa Chrome). Por ahora, escribe la respuesta."); caja.appendChild(estado);
+      var oido = el("p", "habla-oido"); caja.appendChild(oido);
+      var acciones = el("div", "fila-botones"); caja.appendChild(acciones);
+      function pintaVidas() { vidas.textContent = "🎤".repeat(3 - intento) + "·".repeat(intento); }
+      pintaVidas();
+      var mic = null, form = null;
+      if (SR) {
+        mic = el("button", "habla-mic", "🎤"); mic.type = "button"; mic.setAttribute("aria-label", "Hablar");
+        caja.insertBefore(mic, estado);
+        mic.onclick = escucha;
+      } else {
+        form = el("form", "escribe"); var inp = el("input"); inp.placeholder = "Escribe en inglés"; inp.setAttribute("autocapitalize", "none");
+        var b = el("button", "boton", "Revisar"); b.type = "submit"; form.appendChild(inp); form.appendChild(b); caja.insertBefore(form, estado);
+        form.onsubmit = function (e) { e.preventDefault(); if (inp.value.trim()) revisa([inp.value]); inp.value = ""; };
+      }
+      var bAyuda = boton("💡 Ayuda", "boton-claro", function () { ayuda = true; bAyuda.hidden = true; caja.insertBefore(el("p", "pal-pista", "En español: " + w[2]), oido); });
+      var bSalta = boton("Saltar", "boton-claro", function () { if (!listo) termina(false); });
+      acciones.appendChild(bAyuda); acciones.appendChild(bSalta);
+      var rec = null;
+      function escucha() {
+        if (listo || rec) return;
+        try { rec = new SR(); } catch (e) { estado.textContent = "No se pudo usar el micrófono."; return; }
+        rec.lang = "en-US"; rec.maxAlternatives = 5; rec.interimResults = false; rec.continuous = false;
+        var oyo = false;
+        mic.classList.add("escuchando"); estado.textContent = "Te escucho… di la palabra en inglés.";
+        rec.onresult = function (e) {
+          oyo = true; var alts = [];
+          for (var k = 0; k < e.results[0].length; k++) alts.push(e.results[0][k].transcript);
+          revisa(alts);
+        };
+        rec.onerror = function (e) {
+          estado.textContent = e.error === "not-allowed" || e.error === "service-not-allowed" ? "Da permiso al micrófono en tu navegador y vuelve a intentar." : e.error === "no-speech" ? "No te escuché. Toca el micrófono y habla más fuerte." : "No se pudo escuchar (" + e.error + "). Intenta otra vez.";
+        };
+        rec.onend = function () { rec = null; mic.classList.remove("escuchando"); if (!oyo && !listo && /Te escucho/.test(estado.textContent)) estado.textContent = "No te escuché. Toca el micrófono otra vez."; };
+        try { rec.start(); } catch (e) { rec = null; mic.classList.remove("escuchando"); }
+      }
+      function revisa(alts) {
+        if (listo) return;
+        oido.textContent = "Escuché: «" + alts[0] + "»";
+        if (hablaOk(alts, resp)) return termina(true);
+        intento++; pintaVidas();
+        sonido(200, 0.15, "triangle", 0.05);
+        if (intento >= 3) return termina(false);
+        estado.textContent = "Casi. Te quedan " + (3 - intento) + (3 - intento === 1 ? " intento." : " intentos.");
+      }
+      function termina(ok) {
+        listo = true; if (mic) mic.disabled = true; if (form) form.hidden = true; acciones.innerHTML = "";
+        var e = ok ? Math.max(1, 3 - intento - (ayuda ? 1 : 0)) : 0; estrellas += e;
+        estado.textContent = ok ? "¡Muy bien! " + "⭐".repeat(e) : "Se dice: " + principal;
+        estado.className = "habla-estado " + (ok ? "ok" : "mal");
+        if (ok) { sonido(880, 0.18, "sine", 0.08); if (intento === 0 && !ayuda) fiesta(); }
+        if (ok && principal) caja.insertBefore(el("p", "nota-reco", "Respuesta: " + principal.replace(/\|.*/, "") + " (" + w[2] + ")"), acciones);
+        acciones.appendChild(boton("🔊 Oír", "boton-claro", function () { habla(principal, 0.85); }));
+        acciones.appendChild(boton(n + 1 < lista.length ? "Siguiente →" : "Ver resultado", "boton", function () { n++; ronda(); }));
+      }
+    }
+    function final(caja) {
+      var max = lista.length * 3;
+      caja.appendChild(el("p", "quiz-puntos", "⭐ " + estrellas + " / " + max));
+      var r = lee("habla-record", {}), antes = r[st.nivel] || 0;
+      if (estrellas > antes) { r[st.nivel] = estrellas; guarda("habla-record", r); caja.appendChild(el("p", "racha", "🏆 ¡Nuevo récord en " + st.nivel + "!")); }
+      else caja.appendChild(el("p", "racha", "🏆 Récord en " + st.nivel + ": " + antes + " estrellas"));
+      if (estrellas >= max * 0.8) fiesta();
+      constancia(caja, "Habla y gana (" + st.nivel + ")", "Inglés", estrellas + " de " + max + " estrellas", estrellas);
+      caja.appendChild(boton("Jugar otra vez", "boton", hablaGana));
+    }
+    ronda();
+  }
+
+  // ======================================================================
+  // Pictionary científico en sala (salas/<CÓDIGO>, tipo "dibuja").
+  // Uno dibuja en su celular y los demás adivinan desde el suyo. El creador de la sala controla los turnos.
+  // ======================================================================
+  var dibEstado = { materia: MATERIAS[0].n, rondas: "Todos", dur: 80 };
+  var COLORES = ["#1f2430", "#e03131", "#1c7ed6", "#2b8a3e", "#f08c00", "#ffffff"];
+  var GROSOR = [6, 14, 30];
+  var ofusca = function (w) { try { return btoa(unescape(encodeURIComponent(w.split("").reverse().join("")))); } catch (e) { return ""; } };
+  var desofusca = function (x) { try { return decodeURIComponent(escape(atob(x))).split("").reverse().join(""); } catch (e) { return ""; } };
+  var normEs = function (t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim().replace(/^(el|la|los|las|un|una|the|a|an) /, ""); };
+  function dibujante(s) { return s.orden ? s.orden[s.r % s.orden.length] : null; }
+  function puntosDib(s) {
+    var js = s.j || {}, ac = s.ac || {}, t = {}, durMs = (s.dur || 80) * 1000;
+    Object.keys(js).forEach(function (id) { t[id] = { id: id, n: js[id].n, pts: 0, ok: 0 }; });
+    Object.keys(ac).forEach(function (rk) {
+      var r = +rk.slice(1), quien = s.orden ? s.orden[r % s.orden.length] : null, a = ac[rk] || {};
+      Object.keys(a).forEach(function (id) {
+        if (!t[id] || a[id] == null) return;
+        t[id].pts += 50 + Math.round(50 * Math.max(0, 1 - a[id] / durMs)); t[id].ok++;
+        if (quien && t[quien]) t[quien].pts += 25;
+      });
+    });
+    return Object.keys(t).map(function (k) { return t[k]; }).sort(function (a, b) { return b.pts - a.pts || a.n.localeCompare(b.n); });
+  }
+  function tablaDib(s, k) {
+    var ol = el("ol", "trivia-top");
+    puntosDib(s).slice(0, k).forEach(function (j) { var li = el("li"); li.appendChild(el("span", null, j.n)); li.appendChild(el("strong", null, j.pts + " pts")); ol.appendChild(li); });
+    return ol;
+  }
+  function patron(w, mostrarInicial) {
+    return w.split(" ").map(function (p) { return p.split("").map(function (c, i) { return mostrarInicial && i === 0 ? c.toUpperCase() : "_"; }).join(" "); }).join("   ");
+  }
+  function lienzo() {
+    var c = el("canvas", "dib-lienzo"); c.width = c.height = 800;
+    var ctx = c.getContext("2d");
+    function pinta(trazos) {
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 800, 800);
+      Object.keys(trazos || {}).sort().forEach(function (k) {
+        var t = trazos[k]; if (!t || !t.p) return;
+        var pts = t.p.split(" ").map(function (xy) { var a = xy.split(","); return [a[0] * 0.8, a[1] * 0.8]; });
+        ctx.strokeStyle = t.c || "#1f2430"; ctx.lineWidth = (t.w || 6) * 0.8; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        if (pts.length === 1) ctx.lineTo(pts[0][0] + 0.1, pts[0][1]);
+        for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.stroke();
+      });
+    }
+    pinta({});
+    return { c: c, pinta: pinta };
+  }
+
+  function irDib(c) { if (location.hash === "#dibuja/" + c) dibuja(c); else location.hash = "dibuja/" + c; }
+  function dibuja(arg) {
+    salirTrivia();
+    cabecera("Pictionary científico", "Cada quien en su celular: uno dibuja un concepto y los demás escriben qué es. Gana quien adivine más rápido.");
+    var caja = el("div", "quiz trivia"); panel.appendChild(caja);
+    if (!configFirebase() && !local && !window.RANube) { caja.appendChild(el("p", "quiz-explica", "Muy pronto: falta conectar la base de datos de las salas.")); return; }
+    var cod = arg ? String(arg).toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4) : "";
+    if (cod.length === 4) {
+      caja.appendChild(el("p", null, "Conectando con la sala " + cod + "…"));
+      conectar().then(function (N) {
+        return N.sala(cod).leer().then(function (s) {
+          if (!caja.isConnected) return;
+          if (s && s.tipo === "dibuja" && s.j && s.j[N.uid]) salaDib(N, cod); else formulario();
+        });
+      }).catch(formulario);
+    } else formulario();
+    function formulario() {
+      if (!caja.isConnected) return;
+      caja.innerHTML = "";
+      caja.appendChild(el("p", "papa-etiqueta", "Entrar a una sala"));
+      var f = el("form", "trivia-entrar");
+      var inN = el("input"); inN.maxLength = 20; inN.placeholder = "Tu nombre"; inN.value = lee("cartas-nombre", ""); inN.autocomplete = "off";
+      var inC = el("input"); inC.maxLength = 4; inC.placeholder = "Código"; inC.setAttribute("autocapitalize", "characters"); inC.autocomplete = "off"; inC.className = "trivia-cod"; inC.value = cod;
+      var b = el("button", "boton", "Entrar"); b.type = "submit";
+      f.appendChild(inN); f.appendChild(inC); f.appendChild(b); caja.appendChild(f);
+      var msg = el("p", "quiz-explica"); caja.appendChild(msg);
+      f.onsubmit = function (e) {
+        e.preventDefault();
+        var n = inN.value.trim(), c = inC.value.toUpperCase().replace(/[^A-Z]/g, "");
+        if (!n) return inN.focus(); if (c.length !== 4) return inC.focus();
+        b.disabled = true; msg.textContent = "Buscando la sala…"; msg.className = "quiz-explica"; guarda("cartas-nombre", n);
+        conectar().then(function (N) {
+          var sala = N.sala(c);
+          return sala.leer().then(function (s) {
+            if (!s || s.tipo !== "dibuja") throw new Error("No encontré un Pictionary con el código " + c + ".");
+            if (s.fase === "fin") throw new Error("Ese Pictionary ya terminó.");
+            return ((s.j || {})[N.uid] ? Promise.resolve() : sala.poner("j/" + N.uid, { n: n, t: Date.now() })).then(function () { irDib(c); });
+          });
+        }).catch(function (err) { b.disabled = false; msg.textContent = err && /Pictionary/.test(err.message || "") ? err.message : "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+      };
+      // Crear sala
+      var st = dibEstado;
+      var crea = el("div", "trivia-crear"); caja.appendChild(crea);
+      crea.appendChild(el("p", "papa-etiqueta", "Crear una sala"));
+      crea.appendChild(chipsMaterias(st.materia, function (x) { st.materia = x; formulario(); }));
+      crea.appendChild(el("p", "nota-reco", "Turnos para dibujar"));
+      crea.appendChild(chips(["5", "10", "Todos"], st.rondas, function (x) { st.rondas = x; formulario(); }));
+      crea.appendChild(el("p", "nota-reco", "Segundos por dibujo"));
+      crea.appendChild(chips(["60", "80", "100"], String(st.dur), function (x) { st.dur = +x; formulario(); }));
+      var bc = boton("Crear sala", "boton", function () {
+        var n = inN.value.trim(); if (!n) { inN.focus(); msg.textContent = "Escribe tu nombre para crear la sala."; msg.className = "quiz-explica mal"; return; }
+        guarda("cartas-nombre", n); bc.disabled = true;
+        conectar().then(function (N) {
+          var intento = 0;
+          (function prueba() {
+            var c = ""; for (var i = 0; i < 4; i++) c += LETRAS[Math.floor(Math.random() * LETRAS.length)];
+            var sala = N.sala(c);
+            sala.leer().then(function (s) {
+              if (s && intento++ < 5) return prueba();
+              var j = {}; j[N.uid] = { n: n, t: Date.now() };
+              return sala.crear({ tipo: "dibuja", host: N.uid, creado: Date.now(), materia: st.materia, dur: st.dur, rondas: st.rondas === "Todos" ? -1 : +st.rondas, fase: "espera", r: -1, j: j }).then(function () { irDib(c); });
+            }).catch(function () { bc.disabled = false; msg.textContent = "No se pudo crear la sala. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+          })();
+        }).catch(function () { bc.disabled = false; msg.textContent = "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+      });
+      crea.appendChild(bc);
+    }
+  }
+
+  function salaDib(N, c) {
+    salirTrivia();
+    var sala = N.sala(c), yo = N.uid, vista = null, reloj = null, ui = {}, cierreAuto = null, constanciaHecha = false;
+    cabecera("Pictionary · Sala " + c, null);
+    var caja = el("div", "quiz trivia dib"); panel.appendChild(caja);
+    var quitar = sala.escuchar(function (s) {
+      if (!s) { caja.innerHTML = ""; caja.appendChild(el("p", "quiz-explica mal", "La sala ya no existe.")); return; }
+      pinta(s);
+    });
+    quitarTrivia = function () { quitar(); if (reloj) clearInterval(reloj); if (cierreAuto) clearTimeout(cierreAuto); };
+    function cambia(fn) { return sala.transaccion(function (s) { if (!s) return s; fn(s); return s; }); }
+    function siguiente(s0) {
+      cambia(function (s) {
+        if (s.r !== s0.r) return;
+        if (s.r + 1 >= s.total) { s.fase = "fin"; return; }
+        s.r++; s.fase = "elige"; s.t = null; s.g = null; s.w = null; s.len = null;
+      });
+    }
+    function cierraTurno(r) { cambia(function (s) { if (s.r === r && (s.fase === "dibuja" || s.fase === "elige")) s.fase = "revela"; }); }
+    function pinta(s) {
+      var esHost = s.host === yo, quien = dibujante(s), dibujo = quien === yo, js = s.j || {};
+      if (!js[yo]) { caja.innerHTML = ""; caja.appendChild(el("p", "quiz-explica mal", "Ya no estás en esta sala.")); return; }
+      var clave = s.fase + ":" + s.r;
+      if (clave !== vista) {
+        vista = clave; caja.innerHTML = ""; ui = {}; if (reloj) { clearInterval(reloj); reloj = null; } if (cierreAuto) { clearTimeout(cierreAuto); cierreAuto = null; }
+        construye(s, esHost, quien, dibujo);
+      }
+      actualiza(s, esHost, quien, dibujo);
+    }
+    function nombre(s, id) { return ((s.j || {})[id] || {}).n || "Alguien"; }
+    function construye(s, esHost, quien, dibujo) {
+      var js = s.j || {}, ids = Object.keys(js);
+      if (s.fase === "espera") {
+        caja.appendChild(el("p", "papa-etiqueta", s.materia + " · " + s.dur + " s por dibujo"));
+        caja.appendChild(el("p", null, "Entren a Juegos → Pictionary científico con este código:"));
+        caja.appendChild(el("p", "cartas-codigo", c));
+        ui.cuantos = el("p", "papa-etiqueta"); caja.appendChild(ui.cuantos);
+        ui.nombres = el("div", "trivia-nombres"); caja.appendChild(ui.nombres);
+        if (esHost) {
+          ui.empezar = boton("Empezar", "boton", function () {
+            cambia(function (x) {
+              if (x.fase !== "espera") return;
+              var js2 = x.j || {};
+              x.orden = mezcla(Object.keys(js2));
+              x.total = x.rondas > 0 ? x.rondas : x.orden.length;
+              x.r = 0; x.fase = "elige"; x.usadas = [];
+            });
+          });
+          caja.appendChild(ui.empezar);
+          caja.appendChild(el("p", "nota-reco", "Se necesitan al menos 2 personas. Tú también juegas."));
+        } else caja.appendChild(el("div", "trivia-espera"));
+        return;
+      }
+      if (s.fase === "elige") {
+        caja.appendChild(el("p", "quiz-avance", "Turno " + (s.r + 1) + " de " + s.total));
+        if (dibujo) {
+          caja.appendChild(el("p", "trivia-grande", "¡Te toca dibujar!"));
+          caja.appendChild(el("p", null, "Elige una palabra. Nadie más la ve."));
+          var banco = ((D.dibuja || {})[s.materia] || []).filter(function (w) { return (s.usadas || []).indexOf(w) < 0; });
+          if (banco.length < 3) banco = (D.dibuja || {})[s.materia] || [];
+          var ops = el("div", "quiz-opciones"); caja.appendChild(ops);
+          mezcla(banco).slice(0, 3).forEach(function (w) {
+            var b = el("button", "opcion dib-palabra", w);
+            b.onclick = function () {
+              ops.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+              cambia(function (x) {
+                if (x.fase !== "elige" || x.r !== s.r) return;
+                x.w = ofusca(w); x.len = w.length; x.fase = "dibuja"; x.inicio = Date.now(); x.t = null; x.g = null;
+                x.usadas = (x.usadas || []).concat([w]);
+              });
+            };
+            ops.appendChild(b);
+          });
+        } else {
+          caja.appendChild(el("p", "trivia-grande", "✏️ " + nombre(s, quien) + " está eligiendo qué dibujar…"));
+          caja.appendChild(el("div", "trivia-espera"));
+        }
+        if (esHost && !dibujo) caja.appendChild(boton("Saltar este turno", "boton-claro", function () { cierraTurno(s.r); }));
+        return;
+      }
+      if (s.fase === "dibuja") {
+        var palabra = desofusca(s.w || "");
+        ui.cab = el("div", "dib-cab"); caja.appendChild(ui.cab);
+        ui.reloj = el("span", "dib-reloj"); ui.cab.appendChild(ui.reloj);
+        ui.quien = el("span", null, dibujo ? "Dibuja: " : "✏️ " + nombre(s, quien)); ui.cab.appendChild(ui.quien);
+        if (dibujo) ui.quien.appendChild(el("strong", "dib-secreta", palabra));
+        ui.patron = el("p", "dib-patron"); if (!dibujo) caja.appendChild(ui.patron);
+        var L = lienzo(); ui.L = L; caja.appendChild(L.c);
+        if (dibujo) herramientas(s, L); 
+        else {
+          ui.form = el("form", "dib-adivina");
+          ui.inp = el("input"); ui.inp.placeholder = "¿Qué es?"; ui.inp.autocomplete = "off"; ui.inp.setAttribute("autocapitalize", "none"); ui.inp.spellcheck = false;
+          var b = el("button", "boton", "Enviar"); b.type = "submit"; ui.form.appendChild(ui.inp); ui.form.appendChild(b);
+          caja.appendChild(ui.form);
+          ui.form.onsubmit = function (e) {
+            e.preventDefault();
+            var g = ui.inp.value.trim(); if (!g || ui.acerte) return;
+            ui.inp.value = "";
+            if (normEs(g) === normEs(palabra)) {
+              ui.acerte = true; ui.form.hidden = true;
+              sonido(880, 0.2, "sine", 0.08);
+              sala.poner("ac/r" + s.r + "/" + yo, Math.min(Date.now() - ui.t0, s.dur * 1000));
+            } else {
+              sonido(300, 0.06, "sine", 0.04);
+              sala.poner("g/" + Date.now().toString(36) + yo.slice(0, 4), { n: nombre(s, yo), x: g.slice(0, 30) });
+            }
+          };
+        }
+        ui.feed = el("div", "dib-feed"); caja.appendChild(ui.feed);
+        ui.t0 = Date.now();
+        var fin = ui.t0 + s.dur * 1000, r = s.r;
+        var tick = function () {
+          var resta = fin - Date.now(), seg = Math.max(0, Math.ceil(resta / 1000));
+          ui.reloj.textContent = "⏱ " + seg;
+          ui.reloj.classList.toggle("urgente", seg <= 10);
+          if (!dibujo) ui.patron.textContent = patron(palabra, resta < s.dur * 500);
+          if (resta <= 0) { clearInterval(reloj); reloj = null; if (ui.form) ui.form.hidden = true; if (esHost) cierraTurno(r); }
+        };
+        reloj = setInterval(tick, 250); tick();
+        if (esHost) caja.appendChild(boton("Terminar turno", "boton-claro", function () { cierraTurno(r); }));
+        return;
+      }
+      if (s.fase === "revela") {
+        var pal = desofusca(s.w || "");
+        caja.appendChild(el("p", "quiz-avance", "Turno " + (s.r + 1) + " de " + s.total));
+        caja.appendChild(el("p", "trivia-grande", pal ? "Era: " + pal : "Turno saltado"));
+        var L2 = lienzo(); L2.pinta(s.t); caja.appendChild(L2.c); L2.c.classList.add("chico");
+        var ac = (s.ac || {})["r" + s.r] || {}, quienes = Object.keys(ac);
+        caja.appendChild(el("p", "papa-etiqueta", quienes.length ? "Adivinaron: " + quienes.map(function (id) { return nombre(s, id); }).join(", ") : "Nadie adivinó esta vez."));
+        caja.appendChild(tablaDib(s, 5));
+        if (esHost) {
+          var ultimo = s.r + 1 >= s.total;
+          caja.appendChild(boton(ultimo ? "Ver podio final 🏆" : "Siguiente turno →", "boton", function () { siguiente(s); }));
+          caja.appendChild(el("p", "nota-reco", "Sigue solo en 10 segundos."));
+          cierreAuto = setTimeout(function () { siguiente(s); }, 10000);
+        } else caja.appendChild(el("p", "nota-reco", "Espera el siguiente turno…"));
+        return;
+      }
+      if (s.fase === "fin") {
+        var t = puntosDib(s), pos = -1; t.forEach(function (j, i) { if (j.id === yo) pos = i; });
+        caja.appendChild(podio(t));
+        caja.appendChild(el("p", "trivia-grande", "Quedaste en " + lugar(pos) + " lugar"));
+        caja.appendChild(tablaDib(s, 100));
+        fiesta();
+        var mio = t[pos] || { pts: 0, ok: 0 };
+        if (!constanciaHecha) { constanciaHecha = true; constancia(caja, "Pictionary científico", s.materia, lugar(pos) + " lugar de " + t.length + ", adivinó " + mio.ok + ", " + mio.pts + " puntos", mio.pts); }
+        caja.appendChild(boton("Salir", "boton-claro", function () { location.hash = "dibuja"; }));
+      }
+    }
+    function actualiza(s, esHost, quien, dibujo) {
+      var js = s.j || {}, ids = Object.keys(js);
+      if (s.fase === "espera") {
+        ui.cuantos.textContent = ids.length + (ids.length === 1 ? " persona dentro" : " personas dentro");
+        ui.nombres.innerHTML = ""; ids.forEach(function (id) { ui.nombres.appendChild(el("span", "trivia-nombre", js[id].n)); });
+        if (ui.empezar) ui.empezar.disabled = ids.length < 2;
+        return;
+      }
+      if (s.fase === "dibuja") {
+        if (!dibujo && ui.L) ui.L.pinta(s.t);
+        var ac = (s.ac || {})["r" + s.r] || {};
+        // Mensajes: intentos fallidos y quién ya adivinó.
+        var g = s.g || {}, items = Object.keys(g).map(function (k) { return { k: k, n: g[k].n, x: g[k].x }; });
+        Object.keys(ac).forEach(function (id) { items.push({ k: "zz" + ac[id], n: nombre(s, id), ok: true }); });
+        items.sort(function (a, b) { return a.k < b.k ? -1 : 1; });
+        ui.feed.innerHTML = "";
+        items.slice(-6).forEach(function (it) { ui.feed.appendChild(el("p", it.ok ? "ok" : null, it.ok ? "✓ " + it.n + " adivinó" : it.n + ": " + it.x)); });
+        if (ac[yo] != null && !dibujo) { ui.acerte = true; if (ui.form) ui.form.hidden = true; if (!ui.yaDije) { ui.yaDije = true; ui.feed.insertBefore(el("p", "ok fuerte", "¡Adivinaste! Es «" + desofusca(s.w) + "»"), ui.feed.firstChild); } }
+        var faltan = ids.filter(function (id) { return id !== quien && ac[id] == null; });
+        if (esHost && ids.length > 1 && !faltan.length) cierraTurno(s.r);
+      }
+    }
+    function herramientas(s, L) {
+      var trazos = {}, n = 0, color = COLORES[0], grosor = GROSOR[0], actual = null, ultimoEnvio = 0, pend = null;
+      if (s.t) { trazos = JSON.parse(JSON.stringify(s.t)); n = Object.keys(trazos).length; }
+      L.pinta(trazos);
+      var barra = el("div", "dib-herr"); caja.insertBefore(barra, L.c.nextSibling);
+      COLORES.forEach(function (col) {
+        var b = el("button", "dib-color" + (col === color ? " activo" : "")); b.type = "button"; b.style.background = col; b.title = col === "#ffffff" ? "Borrador" : "Color";
+        if (col === "#ffffff") b.textContent = "🧽";
+        b.onclick = function () { color = col; barra.querySelectorAll(".dib-color").forEach(function (x) { x.classList.remove("activo"); }); b.classList.add("activo"); };
+        barra.appendChild(b);
+      });
+      GROSOR.forEach(function (g) {
+        var b = el("button", "dib-grosor" + (g === grosor ? " activo" : "")); b.type = "button"; var p = el("i"); p.style.width = p.style.height = (g / 2 + 4) + "px"; b.appendChild(p);
+        b.onclick = function () { grosor = g; barra.querySelectorAll(".dib-grosor").forEach(function (x) { x.classList.remove("activo"); }); b.classList.add("activo"); };
+        barra.appendChild(b);
+      });
+      var und = boton("↶", "dib-accion", function () { var ks = Object.keys(trazos).sort(); if (!ks.length) return; var k = ks[ks.length - 1]; delete trazos[k]; L.pinta(trazos); sala.poner("t/" + k, null); });
+      und.title = "Deshacer";
+      var bor = boton("🗑️", "dib-accion", function () { trazos = {}; L.pinta(trazos); sala.poner("t", null); });
+      bor.title = "Borrar todo";
+      barra.appendChild(und); barra.appendChild(bor);
+      function punto(e) { var r = L.c.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 1000), Math.round((e.clientY - r.top) / r.height * 1000)]; }
+      function envia(k) { ultimoEnvio = Date.now(); if (trazos[k]) sala.poner("t/" + k, trazos[k]); }
+      L.c.addEventListener("pointerdown", function (e) {
+        e.preventDefault(); try { L.c.setPointerCapture(e.pointerId); } catch (er) {}
+        var k = "s" + ("000" + (n++)).slice(-4), p = punto(e);
+        actual = { k: k, pts: [p] }; trazos[k] = { c: color, w: grosor, p: p.join(",") }; L.pinta(trazos);
+      });
+      L.c.addEventListener("pointermove", function (e) {
+        if (!actual) return;
+        var p = punto(e), u = actual.pts[actual.pts.length - 1];
+        if (Math.abs(p[0] - u[0]) + Math.abs(p[1] - u[1]) < 6) return;
+        actual.pts.push(p); trazos[actual.k].p += " " + p.join(","); L.pinta(trazos);
+        if (Date.now() - ultimoEnvio > 250) envia(actual.k);
+        else if (!pend) { var k = actual.k; pend = setTimeout(function () { pend = null; envia(k); }, 260); }
+      });
+      var suelta = function () { if (!actual) return; var k = actual.k; actual = null; envia(k); };
+      L.c.addEventListener("pointerup", suelta); L.c.addEventListener("pointercancel", suelta);
+    }
+  }
+
   H.juegos.ahorcado = ahorcado;
   H.juegos.ecuacion = ecuacion;
   H.juegos.clasifica = clasifica;
   H.juegos.dictado = dictado;
   H.juegos.trivia = trivia;
+  H.juegos.vof = vof;
+  H.juegos.habla = hablaGana;
+  H.juegos.dibuja = dibuja;
 };

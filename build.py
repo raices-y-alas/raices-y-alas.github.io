@@ -631,6 +631,7 @@ def construir_juegos(datos):
         memo.append(m)
     datos["memorama"] = memo
     datos["escribe"] = [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in datos.get("escribe", [])]
+    datos["habla"] = {k: [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in v] for k, v in datos.get("habla", {}).items()}
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
@@ -649,6 +650,9 @@ def construir_juegos(datos):
         ("ecuacion", "⚖️", "Balancea la ecuación", "Ajusta los coeficientes hasta que los átomos cuadren en los dos lados."),
         ("clasifica", "👆", "Clasifica rápido", "Desliza cada tarjeta a su lado: renovable o no, metal o no metal y más."),
         ("dictado", "🎧", "Dictado en inglés", "Escucha la frase y escríbela. El celular te dice qué palabras fallaste."),
+        ("dibuja", "🎨", "Pictionary científico", "Uno dibuja un concepto en su celular y los demás adivinan desde el suyo. En sala."),
+        ("vof", "⚡", "Verdadero o falso relámpago", "60 segundos para responder todas las que puedas. Las rachas valen doble."),
+        ("habla", "🗣️", "Habla y gana", "Mira la imagen y dila en inglés con el micrófono."),
     ]
     menu = "".join(f"""<a class="juego-tile juego-{k}" href="#{k}"><span class="juego-ico">{i}</span><span><strong>{t}</strong><span>{d}</span></span>{'<span id="reto-estado" class="reto-estado"></span>' if k == 'reto' else ''}</a>""" for k, i, t, d in tiles)
     contenido = f"""<section id="menu-juegos">
