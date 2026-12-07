@@ -125,6 +125,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
     <a href="{base}index.html">Inicio</a>
     <a href="{base}trabajos.html">Trabajos</a>
     <a href="{base}material.html">Material</a>
+    <a href="{base}glosario.html">Glosario</a>
     <a href="{base}juegos.html">Juegos</a>
     <a href="{base}convocatorias.html">Convocatorias</a>
     <a href="{base}orientacion.html">Orientación</a>
@@ -878,6 +879,142 @@ def orientacion_inicio():
 </section>"""
 
 
+def glosario_inicio():
+    n = len(cargar_yaml('glosario.yaml', {}).get("terminos", []))
+    if not n:
+        return ""
+    return f"""<section class="ov-inicio glo-inicio">
+  <span class="ov-emoji">📖</span>
+  <div><p class="conv-tema">Glosario científico</p><h2>¿No entendiste una palabra?</h2>
+  <p>{n} términos de Química, Biología y Desarrollo Sustentable, explicados con ejemplos.</p>
+  <form class="glo-mini" action="glosario.html" role="search"><input name="q" type="search" placeholder="Ej. pH, mitosis, huella hídrica" aria-label="Buscar en el glosario"><button class="boton" type="submit">Buscar</button></form></div>
+</section>"""
+
+
+SCRIPT_GLOSARIO = """<script>
+(function () {
+  var n = function (t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, ""); };
+  var q = document.getElementById("glo-q"), info = document.getElementById("glo-info");
+  var items = [].slice.call(document.querySelectorAll(".glo-termino"));
+  var grupos = [].slice.call(document.querySelectorAll(".glo-letra"));
+  var materia = "todas";
+  items.forEach(function (it) { it._b = n(it.textContent); it._t = n(it.querySelector("h3").textContent); });
+  function filtra(inicio) {
+    var palabras = n(q.value).split(/\\s+/).filter(Boolean), vistos = 0;
+    items.forEach(function (it) {
+      var ok = (materia === "todas" || it.dataset.m === materia) && palabras.every(function (p) { return it._b.indexOf(p) >= 0; });
+      it.hidden = !ok; if (ok) vistos++;
+    });
+    grupos.forEach(function (g) { g.hidden = !g.querySelector(".glo-termino:not([hidden])"); });
+    document.getElementById("glo-vacio").hidden = vistos > 0;
+    info.textContent = vistos + (vistos === 1 ? " término" : " términos");
+    if (inicio === true) return;
+    if (palabras.length || materia !== "todas") history.replaceState(null, "", "?" + (q.value ? "q=" + encodeURIComponent(q.value) : "") + (materia !== "todas" ? (q.value ? "&" : "") + "m=" + materia : ""));
+    else history.replaceState(null, "", location.pathname);
+  }
+  q.addEventListener("input", filtra);
+  q.form.addEventListener("submit", function (e) { e.preventDefault(); q.blur(); });
+  document.querySelectorAll("#glo-materias .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#glo-materias .chip").forEach(function (x) { x.classList.toggle("activo", x === b); });
+      materia = b.dataset.f; filtra();
+    });
+  });
+  document.querySelectorAll(".glo-ver a, .glo-abc a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (q.value || materia !== "todas") { q.value = ""; materia = "todas"; document.querySelectorAll("#glo-materias .chip").forEach(function (x) { x.classList.toggle("activo", x.dataset.f === "todas"); }); filtra(); }
+    });
+  });
+  // Término del día: cambia solo cada día (hora de México).
+  var dia = Math.floor((Date.now() - 216e5) / 864e5), t = items[(dia * 37) % items.length];
+  if (t) {
+    var c = document.getElementById("glo-dia");
+    c.querySelector("strong").textContent = t.querySelector("h3").textContent;
+    c.querySelector("p").textContent = t.querySelector(".glo-def").textContent;
+    c.querySelector("a").href = "#" + t.id; c.hidden = false;
+  }
+  var p = new URLSearchParams(location.search);
+  if (p.get("q")) q.value = p.get("q");
+  var m = p.get("m");
+  if (m) { var b = document.querySelector('#glo-materias .chip[data-f="' + m + '"]'); if (b) b.click(); }
+  filtra(true);
+  var arriba = document.getElementById("glo-arriba");
+  addEventListener("scroll", function () { arriba.hidden = scrollY < 600; }, { passive: true });
+  arriba.addEventListener("click", function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); setTimeout(function () { q.focus(); }, 400); });
+  document.querySelectorAll(".glo-copiar").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var url = location.origin + location.pathname + "#" + b.closest(".glo-termino").id;
+      if (navigator.share) navigator.share({ title: b.closest(".glo-termino").querySelector("h3").textContent, url: url }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = "✓ Enlace copiado"; setTimeout(function () { b.textContent = "🔗 Compartir"; }, 1800); });
+    });
+  });
+})();
+</script>"""
+
+
+def orden_glosario(t):
+    return unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()
+
+
+def construir_glosario(datos):
+    materias = {m["id"]: m for m in datos.get("materias", [])}
+    terminos = sorted(datos.get("terminos", []), key=lambda t: orden_glosario(t["termino"]))
+    if not terminos:
+        return
+    ids = {t["termino"]: slug(t["termino"]) for t in terminos}
+    grupos = {}
+    for t in terminos:
+        letra = orden_glosario(t["termino"])[0].upper()
+        grupos.setdefault(letra if letra.isalpha() else "#", []).append(t)
+    abc = "".join(f'<a href="#letra-{l}">{l}</a>' for l in grupos)
+    chips = '<button type="button" class="chip activo" data-f="todas">Todas</button>' + "".join(
+        f'<button type="button" class="chip" data-f="{esc(m["id"])}">{m["emoji"]} {esc(m["nombre"])}</button>' for m in materias.values())
+    bloques = []
+    for letra, lista in grupos.items():
+        tarjetas = []
+        for t in lista:
+            m = materias.get(t["materia"], {"nombre": "", "emoji": "", "id": t["materia"]})
+            ejemplo = f'<p class="glo-ej"><strong>Ejemplo:</strong> {esc(t["ejemplo"])}</p>' if t.get("ejemplo") else ""
+            ver = "".join(f'<a href="#{ids[v]}">{esc(v)}</a>' for v in t.get("ver", []) if v in ids)
+            ver = f'<p class="glo-ver"><span>Ver también:</span> {ver}</p>' if ver else ""
+            tarjetas.append(f"""<article class="glo-termino glo-{esc(m['id'])}" id="{ids[t['termino']]}" data-m="{esc(t['materia'])}">
+  <h3>{esc(t['termino'])}</h3>
+  <span class="glo-materia">{m['emoji']} {esc(m['nombre'])}</span>
+  <p class="glo-def">{esc(t['definicion'])}</p>
+  {ejemplo}{ver}
+  <button type="button" class="glo-copiar">🔗 Compartir</button>
+</article>""")
+        bloques.append(f'<section class="glo-letra" id="letra-{letra}"><h2>{letra}</h2><div class="glo-lista">{"".join(tarjetas)}</div></section>')
+    cuenta = ", ".join(f"{sum(1 for t in terminos if t['materia'] == k)} de {m['nombre']}" for k, m in materias.items())
+    contenido = f"""<section class="autor">
+  <h1>Glosario científico</h1>
+  <p>Las palabras que más usamos en clase, explicadas en corto y con ejemplos: {len(terminos)} términos ({cuenta}).</p>
+</section>
+<div class="glo-buscador">
+  <form class="buscador" role="search"><input id="glo-q" type="search" placeholder="Escribe una palabra: átomo, mitosis, pH…" autocomplete="off" aria-label="Buscar en el glosario"></form>
+  <div class="chips" id="glo-materias">{chips}</div>
+  <nav class="glo-abc" aria-label="Ir a la letra">{abc}</nav>
+  <p class="nota-reco" id="glo-info">{len(terminos)} términos</p>
+</div>
+<aside class="glo-dia" id="glo-dia" hidden><span class="conv-tema">Término del día</span><strong></strong><p></p><a href="#">Ver completo</a></aside>
+<p id="glo-vacio" class="ov-pronto" hidden>No encontré esa palabra. Prueba con otra o revisa cómo la escribiste. Si crees que debería estar, pídesela a tu docente.</p>
+{''.join(bloques)}
+<a class="glo-arriba" href="#glo-q" id="glo-arriba" hidden>🔍 Buscar</a>
+{SCRIPT_GLOSARIO}"""
+    datos_ld = [{
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "name": f"Glosario científico de {SITIO['nombre']}",
+        "inLanguage": "es-MX",
+        "url": f"{SITIO['url']}/glosario.html",
+        "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t["termino"], "description": t["definicion"],
+                            "url": f"{SITIO['url']}/glosario.html#{ids[t['termino']]}"} for t in terminos],
+    }]
+    (SALIDA / "glosario.html").write_text(
+        pagina("Glosario científico", contenido, "", f"Glosario de {len(terminos)} términos de Química, Biología y Desarrollo Sustentable explicados con ejemplos, para buscar desde el celular.", datos=datos_ld),
+        encoding="utf-8")
+
+
 def construir_buscar(trabajos, material, noticias, convs):
     idx = []
     for t in trabajos:
@@ -902,9 +1039,11 @@ def construir_buscar(trabajos, material, noticias, convs):
         idx.append({"t": c["nombre"], "c": "Orientación vocacional · Carrera", "d": c["que"], "u": "orientacion.html#carreras", "x": c["trabajo"] + " " + c["materias"]})
     for u in ov.get("universidades", []):
         idx.append({"t": u["nombre"], "c": "Orientación vocacional · Universidad", "d": u.get("ofrece", ""), "u": f"orientacion.html#u-{u['id']}", "x": u.get("donde", "")})
+    for t in cargar_yaml('glosario.yaml', {}).get("terminos", []):
+        idx.append({"t": t["termino"], "c": "Glosario", "d": t["definicion"], "u": f"glosario.html#{slug(t['termino'])}", "x": t.get("ejemplo", "")})
     contenido = f"""<section class="autor"><h1>Buscar</h1>
   <form class="buscador" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Busca un tema, un autor, una materia…" autocomplete="off" autofocus aria-label="Buscar"></form>
-  <p class="nota-reco" id="q-info">Busca entre trabajos, material de clase, libros, noticias y convocatorias.</p></section>
+  <p class="nota-reco" id="q-info">Busca entre trabajos, material de clase, libros, noticias, convocatorias y el glosario.</p></section>
 <ul class="resultados" id="resultados"></ul>
 <script>
 (function () {{
@@ -915,7 +1054,7 @@ def construir_buscar(trabajos, material, noticias, convs):
   function busca() {{
     var palabras = n(q.value).split(/\\s+/).filter(Boolean);
     ul.innerHTML = "";
-    if (!palabras.length) {{ info.textContent = "Busca entre trabajos, material de clase, libros, noticias y convocatorias."; return; }}
+    if (!palabras.length) {{ info.textContent = "Busca entre trabajos, material de clase, libros, noticias, convocatorias y el glosario."; return; }}
     var res = I.filter(function (r) {{ return palabras.every(function (p) {{ return r.b.indexOf(p) >= 0; }}); }})
       .sort(function (a, b) {{ return palabras.filter(function (p) {{ return b.tn.indexOf(p) >= 0; }}).length - palabras.filter(function (p) {{ return a.tn.indexOf(p) >= 0; }}).length; }});
     info.textContent = res.length ? res.length + (res.length === 1 ? " resultado" : " resultados") : "No encontré nada. Prueba con otra palabra.";
@@ -966,6 +1105,7 @@ def construir_inicio(trabajos):
   <p class="centro"><a class="boton" href="trabajos.html">Ver todos los trabajos</a></p>
 </section>
 {orientacion_inicio()}
+{glosario_inicio()}
 {convocatorias_inicio(cargar_yaml('convocatorias.yaml', []))}
 {material_inicio(cargar_material(), base)}
 {SCRIPT_CONVOCATORIAS}
@@ -1195,6 +1335,7 @@ def main():
     construir_convocatorias(convs)
     construir_juegos(cargar_yaml('juegos.yaml', {}))
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
+    construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
     finalizar_seo()
