@@ -127,6 +127,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
     <a href="{base}material.html">Material</a>
     <a href="{base}juegos.html">Juegos</a>
     <a href="{base}convocatorias.html">Convocatorias</a>
+    <a href="{base}orientacion.html">Orientación</a>
     <a href="{base}autores/index.html">Autores</a>
     <a href="{base}acerca.html">Acerca</a>
     <a href="{base}buscar.html" aria-label="Buscar">🔍</a>
@@ -723,6 +724,131 @@ def construir_clase():
     (SALIDA / "clase.html").write_text(pagina("Registro de clase", contenido, "", "Panel del docente para registrar los juegos de la clase.", indexar=False), encoding="utf-8")
 
 
+SCRIPT_ORIENTACION = """<script>
+(function () {
+  var form = document.getElementById("ov-test"); if (!form) return;
+  var res = document.getElementById("ov-resultado");
+  var areas = JSON.parse(form.dataset.areas);
+  form.addEventListener("click", function (e) {
+    var b = e.target.closest(".ov-op"); if (!b) return;
+    b.parentNode.querySelectorAll(".ov-op").forEach(function (x) { x.classList.toggle("activo", x === b); });
+    b.closest(".ov-pregunta").dataset.valor = b.dataset.v;
+    var faltan = form.querySelectorAll(".ov-pregunta:not([data-valor])").length;
+    document.getElementById("ov-faltan").textContent = faltan ? "Te faltan " + faltan + " de " + form.querySelectorAll(".ov-pregunta").length + "." : "¡Listo! Ya puedes ver tu resultado.";
+    document.getElementById("ov-ver").disabled = faltan > 0;
+  });
+  document.getElementById("ov-ver").addEventListener("click", function () {
+    var puntos = {};
+    form.querySelectorAll(".ov-pregunta").forEach(function (p) { puntos[p.dataset.area] = (puntos[p.dataset.area] || 0) + Number(p.dataset.valor || 0); });
+    var orden = areas.slice().sort(function (a, b) { return (puntos[b.id] || 0) - (puntos[a.id] || 0); });
+    var top = orden.filter(function (a, i) { return i < 2 || (i === 2 && (puntos[a.id] || 0) >= 3); }).filter(function (a) { return puntos[a.id] > 0; });
+    if (!top.length) { res.innerHTML = "<p>Parece que nada te llamó la atención todavía. No pasa nada: lee las carreras de abajo y vuelve a intentarlo otro día.</p>"; res.hidden = false; return; }
+    res.innerHTML = "<h3>Tus áreas con más puntos</h3>" + top.map(function (a) {
+      return '<div class="ov-area-res"><span class="ov-emoji">' + a.emoji + '</span><div><strong>' + a.nombre + '</strong> · ' + puntos[a.id] + ' de 4 puntos<p>' + a.descripcion + '</p><button type="button" class="accion" data-area="' + a.id + '">Ver sus carreras</button></div></div>';
+    }).join("") + '<p class="nota-reco">El test es una guía para empezar a buscar, no una respuesta final. Platica tus resultados con tu familia y con tus profes.</p>';
+    res.hidden = false;
+    try { localStorage.setItem("ra-orientacion", JSON.stringify({ a: top.map(function (a) { return a.id; }), d: Date.now() })); } catch (e) {}
+    res.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  res.addEventListener("click", function (e) { var b = e.target.closest("[data-area]"); if (!b) return; filtra(b.dataset.area); document.getElementById("carreras").scrollIntoView({ behavior: "smooth" }); });
+  var chips = document.querySelectorAll("#ov-filtro .chip");
+  function filtra(area) {
+    chips.forEach(function (c) { c.classList.toggle("activo", c.dataset.f === area); });
+    document.querySelectorAll(".ov-carrera").forEach(function (c) { c.hidden = area !== "todas" && c.dataset.area !== area; });
+  }
+  chips.forEach(function (c) { c.addEventListener("click", function () { filtra(c.dataset.f); }); });
+})();
+</script>"""
+
+
+def construir_orientacion(datos):
+    areas = datos.get("areas", [])
+    nombre_area = {a["id"]: a for a in areas}
+    unis = {u["id"]: u for u in datos.get("universidades", [])}
+    opciones_ov = "".join(f'<button type="button" class="ov-op" data-v="{v}">{t}</button>' for v, t in ((2, "Me encanta"), (1, "Más o menos"), (0, "No mucho")))
+    preguntas = "".join(
+        f'<div class="ov-pregunta" data-area="{esc(p["area"])}"><p><span class="ov-num">{i}</span>{esc(p["texto"])}</p><div class="ov-ops">{opciones_ov}</div></div>'
+        for i, p in enumerate(datos.get("test", []), 1))
+    chips = '<button type="button" class="chip activo" data-f="todas">Todas</button>' + "".join(
+        f'<button type="button" class="chip" data-f="{esc(a["id"])}">{a["emoji"]} {esc(a["nombre"])}</button>' for a in areas)
+    tarjetas = []
+    for c in datos.get("carreras", []):
+        a = nombre_area.get(c["area"], {"nombre": "", "emoji": ""})
+        donde = ", ".join(f'<a href="#u-{esc(u)}">{esc(unis[u]["nombre"].split(" (")[0])}</a>' for u in c.get("donde", []) if u in unis)
+        tarjetas.append(f"""<details class="ov-carrera" data-area="{esc(c['area'])}">
+  <summary><span class="ov-emoji">{c.get('emoji', '')}</span><span><strong>{esc(c['nombre'])}</strong><span class="ov-area">{esc(a['nombre'])}</span></span></summary>
+  <dl>
+    <dt>¿Qué se estudia?</dt><dd>{esc(c['que'])}</dd>
+    <dt>Materias de prepa que ayudan</dt><dd>{esc(c['materias'])}</dd>
+    <dt>¿Dónde se trabaja?</dt><dd>{esc(c['trabajo'])}</dd>
+    <dt>¿Dónde estudiarla en Zacatecas?</dt><dd>{donde}</dd>
+  </dl>
+</details>""")
+    lista_unis = []
+    for u in datos.get("universidades", []):
+        enlace = f'<a class="accion" href="{esc(u["enlace"])}" target="_blank" rel="noopener">Sitio oficial</a>' if u.get("enlace") else ""
+        lista_unis.append(f"""<article class="ov-uni" id="u-{esc(u['id'])}">
+  <h3>{esc(u['nombre'])}</h3>
+  <p class="conv-organiza">📍 {esc(u.get('donde', ''))}</p>
+  <p>{esc(u.get('ofrece', ''))}</p>
+  <p class="ov-admision"><strong>Admisión:</strong> {esc(u.get('admision', ''))}</p>
+  {enlace}
+</article>""")
+    pasos = "".join(f'<li><strong>{esc(p["titulo"])}</strong><span>{esc(p["texto"])}</span></li>' for p in datos.get("pasos", []))
+    testimonios = datos.get("testimonios") or []
+    if testimonios:
+        tes = '<div class="ov-testimonios">' + "".join(
+            f'<blockquote class="ov-testimonio"><p>{esc(t["texto"])}</p><footer>{esc(t.get("nombre", "Exalumno"))} · {esc(t.get("carrera", ""))}{(" · " + esc(t["escuela"])) if t.get("escuela") else ""}</footer></blockquote>'
+            for t in testimonios) + "</div>"
+    else:
+        tes = '<div class="ov-pronto"><span class="ov-emoji">🎓</span><div><strong>Muy pronto</strong><p>Aquí vas a leer a exalumnos que ya están en la universidad: qué estudian, qué les costó trabajo y qué consejo te darían. ¿Eres exalumno y quieres participar? Cuéntale a tu docente.</p></div></div>'
+    contenido = f"""<section class="autor">
+  <h1>Orientación vocacional</h1>
+  <p>¿No sabes qué estudiar después de la prepa? Haz el test, conoce las carreras y revisa dónde puedes estudiarlas en Zacatecas y cuándo abren sus convocatorias.</p>
+  <div class="chips ov-saltos"><a class="chip" href="#test">🧭 Test</a><a class="chip" href="#carreras">📚 Carreras</a><a class="chip" href="#universidades">🏫 Universidades</a><a class="chip" href="#pasos">🗓️ Pasos de admisión</a><a class="chip" href="#testimonios">🎓 Testimonios</a></div>
+</section>
+<section id="test" class="ov-caja">
+  <h2>🧭 ¿Qué me late?</h2>
+  <p class="nota-reco">Responde las 12 frases con lo primero que pienses. No hay respuestas buenas ni malas, y nadie más ve tus resultados.</p>
+  <div id="ov-test" data-areas="{esc(json.dumps(areas, ensure_ascii=False))}">{preguntas}</div>
+  <p id="ov-faltan" class="nota-reco">Te faltan {len(datos.get('test', []))} de {len(datos.get('test', []))}.</p>
+  <button type="button" id="ov-ver" class="boton" disabled>Ver mi resultado</button>
+  <div id="ov-resultado" class="ov-resultado" hidden></div>
+</section>
+<section id="carreras">
+  <h2>📚 Carreras explicadas</h2>
+  <p class="nota-reco">Toca una carrera para ver qué se estudia, qué materias de prepa ayudan y dónde se trabaja.</p>
+  <div class="chips" id="ov-filtro">{chips}</div>
+  <div class="ov-carreras">{''.join(tarjetas)}</div>
+</section>
+<section id="universidades">
+  <h2>🏫 ¿Dónde estudiar en Zacatecas?</h2>
+  <p class="nota-reco">Escuelas públicas del estado. Las fechas cambian cada año: confírmalas siempre en el sitio oficial. Becas y concursos están en <a href="convocatorias.html">Convocatorias</a>.</p>
+  <div class="ov-unis">{''.join(lista_unis)}</div>
+</section>
+<section id="pasos" class="ov-caja">
+  <h2>🗓️ Pasos para entrar a la universidad</h2>
+  <ol class="ov-pasos">{pasos}</ol>
+</section>
+<section id="testimonios">
+  <h2>🎓 Testimonios de exalumnos</h2>
+  {tes}
+</section>
+{SCRIPT_ORIENTACION}"""
+    (SALIDA / "orientacion.html").write_text(
+        pagina("Orientación vocacional", contenido, "", "Test vocacional, carreras explicadas, universidades de Zacatecas y pasos de admisión para alumnos de preparatoria."),
+        encoding="utf-8")
+
+
+def orientacion_inicio():
+    return """<section class="ov-inicio">
+  <span class="ov-emoji">🧭</span>
+  <div><p class="conv-tema">Orientación vocacional</p><h2>¿Qué vas a estudiar después de la prepa?</h2>
+  <p>Haz un test de 12 frases, conoce 16 carreras y revisa dónde estudiarlas en Zacatecas.</p></div>
+  <a class="boton" href="orientacion.html">Hacer el test</a>
+</section>"""
+
+
 def construir_buscar(trabajos, material, noticias, convs):
     idx = []
     for t in trabajos:
@@ -742,6 +868,11 @@ def construir_buscar(trabajos, material, noticias, convs):
     for c in convs:
         idx.append({"t": c["titulo"], "c": "Convocatoria · " + c.get("tema", ""), "d": c.get("cuando") or f"Cierra el {fecha_texto(c['cierre'])}", "u": "convocatorias.html",
                     "x": c.get("descripcion", "") + " " + c.get("organiza", "")})
+    ov = cargar_yaml('orientacion.yaml', {})
+    for c in ov.get("carreras", []):
+        idx.append({"t": c["nombre"], "c": "Orientación vocacional · Carrera", "d": c["que"], "u": "orientacion.html#carreras", "x": c["trabajo"] + " " + c["materias"]})
+    for u in ov.get("universidades", []):
+        idx.append({"t": u["nombre"], "c": "Orientación vocacional · Universidad", "d": u.get("ofrece", ""), "u": f"orientacion.html#u-{u['id']}", "x": u.get("donde", "")})
     contenido = f"""<section class="autor"><h1>Buscar</h1>
   <form class="buscador" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Busca un tema, un autor, una materia…" autocomplete="off" autofocus aria-label="Buscar"></form>
   <p class="nota-reco" id="q-info">Busca entre trabajos, material de clase, libros, noticias y convocatorias.</p></section>
@@ -805,6 +936,7 @@ def construir_inicio(trabajos):
   <div class="noticias">{ultimas}</div>
   <p class="centro"><a class="boton" href="trabajos.html">Ver todos los trabajos</a></p>
 </section>
+{orientacion_inicio()}
 {convocatorias_inicio(cargar_yaml('convocatorias.yaml', []))}
 {material_inicio(cargar_material(), base)}
 {SCRIPT_CONVOCATORIAS}
@@ -1033,6 +1165,7 @@ def main():
     convs = cargar_yaml('convocatorias.yaml', [])
     construir_convocatorias(convs)
     construir_juegos(cargar_yaml('juegos.yaml', {}))
+    construir_orientacion(cargar_yaml('orientacion.yaml', {}))
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
     finalizar_seo()
