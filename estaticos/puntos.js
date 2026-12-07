@@ -371,6 +371,7 @@
       var cyo = el("div", "perfil-cab"); cyo.appendChild(nodoAvatar(lee("cuenta-perfil", null), "")); cyo.appendChild(el("p", "cuenta-nombre", c.n)); cab.appendChild(cyo);
       cab.appendChild(el("p", "constancia-dato", (c.g ? c.g + " · " : "") + "Clave " + c.c));
       var pf = el("a", "boton-claro chico", "🎨 Mi perfil, logros y tienda"); pf.href = "#perfil"; cab.appendChild(pf);
+      var en = el("a", "boton-claro chico", "📥 Entregar un trabajo"); en.href = "#entregar"; cab.appendChild(en);
       var s = el("button", "boton-claro chico", "Salir de mi cuenta"); s.onclick = function () { salir(); pagina(); }; cab.appendChild(s);
       panel.appendChild(cab);
       var cuerpo = el("div"); panel.appendChild(cuerpo);
@@ -629,7 +630,85 @@
         pinta();
       }).catch(function () { cont.innerHTML = ""; cont.appendChild(el("p", "quiz-explica mal", "No se pudo cargar tu perfil. Revisa tu internet.")); });
     }
-    return { cuenta: cuenta, registra: registra, perfil: perfilPagina, cupon: cupon, barra: barra, pagina: pagina, anota: anota, cuaderno: cuadernoPagina, repasa: repasaPagina };
+    // ---------- Entrega de trabajos (#entregar) ----------
+    // El alumno manda su escrito, cartel o proyecto; el docente lo revisa en el panel y decide si se publica en el sitio.
+    var TIPOS_ENTREGA = [["escrito", "📝 Escrito"], ["cartel", "🖼 Cartel"], ["proyecto", "🔬 Proyecto"]];
+    var ESTADOS = { ok: ["✅ Aprobado", "ok"], pub: ["🌐 Publicado en el sitio", "ok"], cambia: ["✏️ Hacerle cambios", "mal"], no: ["❌ No aprobado", "mal"] };
+    function achica(archivo) {
+      return new Promise(function (res, rej) {
+        var url = URL.createObjectURL(archivo), img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, 1200 / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+          cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+          var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+          URL.revokeObjectURL(url);
+          var q = 0.8, d = cv.toDataURL("image/jpeg", q);
+          while (d.length > 450000 && q > 0.3) { q -= 0.1; d = cv.toDataURL("image/jpeg", q); }
+          if (d.length > 450000) return rej(new Error("grande"));
+          res(d);
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); rej(new Error("imagen")); };
+        img.src = url;
+      });
+    }
+    function entregarPagina() {
+      var c = cuenta();
+      H.cabecera("📥 Entregar un trabajo", "Manda tu escrito, cartel o proyecto. Tu profe lo revisa y, si está listo, puede salir publicado en Raíces y Alas.");
+      var panel = H.panel;
+      if (!c) { var a0 = el("a", "boton", "Entrar con mi clave"); a0.href = "#puntos"; panel.appendChild(el("p", null, "Para entregar trabajos necesitas entrar con tu clave de alumno.")); panel.appendChild(a0); return; }
+      var f = el("form", "entrega-form"), imagen = null;
+      function campo(txt, nodo) { var l = el("label", "entrega-campo"); l.appendChild(el("span", null, txt)); l.appendChild(nodo); f.appendChild(l); return nodo; }
+      var ti = campo("Título", el("input")); ti.maxLength = 80; ti.required = true;
+      var tp = campo("Tipo", el("select")); TIPOS_ENTREGA.forEach(function (x) { var o = el("option", null, x[1]); o.value = x[0]; tp.appendChild(o); });
+      var d = campo("Descripción o texto (también puedes pegar aquí tu escrito)", el("textarea")); d.maxLength = 4000; d.rows = 6;
+      var l = campo("Enlace (opcional: Google Drive, Docs, Canva…)", el("input")); l.type = "url"; l.maxLength = 300; l.placeholder = "https://";
+      var fi = el("input"); fi.type = "file"; fi.accept = "image/*"; campo("Foto o imagen (opcional)", fi);
+      var vista = el("div", "entrega-vista"); f.appendChild(vista);
+      f.appendChild(el("p", "nota-reco", "⚠️ No subas fotos donde se vean caras ni datos personales (dirección, teléfono, nombre de la escuela)."));
+      var b = el("button", "boton", "📤 Entregar"); b.type = "submit"; f.appendChild(b);
+      var msg = el("p", "quiz-explica"); f.appendChild(msg);
+      panel.appendChild(f);
+      fi.onchange = function () {
+        vista.innerHTML = ""; imagen = null;
+        if (!fi.files[0]) return;
+        vista.appendChild(el("p", "nota-reco", "Preparando la imagen…"));
+        achica(fi.files[0]).then(function (dat) { imagen = dat; vista.innerHTML = ""; var im = el("img"); im.src = dat; im.alt = "Vista previa"; vista.appendChild(im); })
+          .catch(function () { vista.innerHTML = ""; fi.value = ""; vista.appendChild(el("p", "quiz-explica mal", "No pude usar esa imagen. Prueba con otra foto.")); });
+      };
+      f.onsubmit = function (e) {
+        e.preventDefault();
+        var t = ti.value.trim(), dd = d.value.trim(), ll = l.value.trim();
+        if (!t) return ti.focus();
+        if (!dd && !ll && !imagen) { msg.textContent = "Agrega el texto, un enlace o una imagen de tu trabajo."; msg.className = "quiz-explica mal"; return; }
+        if (ll && !/^https:\/\/\S+$/.test(ll)) { msg.textContent = "El enlace debe empezar con https://"; msg.className = "quiz-explica mal"; return; }
+        var v = { ti: t, tp: tp.value }; if (dd) v.d = dd; if (ll) v.l = ll; if (imagen) v.im = imagen;
+        b.disabled = true; msg.textContent = "Enviando…"; msg.className = "quiz-explica";
+        nube().entrega(c.c, "e" + ahora(), v).then(function () {
+          H.efecto && H.efecto("gana"); H.aviso("📥 ¡Trabajo entregado!");
+          f.reset(); vista.innerHTML = ""; imagen = null; b.disabled = false; msg.textContent = ""; lista();
+        }).catch(function () { b.disabled = false; msg.textContent = "No se pudo enviar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+      };
+      var mias = el("div"); panel.appendChild(mias);
+      function lista() {
+        mias.innerHTML = ""; mias.appendChild(el("h3", null, "📚 Mis entregas"));
+        nube().misEntregas(c.c).then(function (v) {
+          var ks = Object.keys(v || {}).sort().reverse();
+          if (!ks.length) { mias.appendChild(el("p", "nota-reco", "Aún no entregas trabajos.")); return; }
+          ks.forEach(function (k) {
+            var x = v[k], card = el("div", "entrega-item");
+            var tt = el("p", "cuenta-nombre", x.ti); card.appendChild(tt);
+            var tip = TIPOS_ENTREGA.filter(function (y) { return y[0] === x.tp; })[0];
+            card.appendChild(el("p", "constancia-dato", (tip ? tip[1] : "") + " · " + new Date(x.t).toLocaleDateString("es-MX", { day: "numeric", month: "short" })));
+            var es = ESTADOS[x.e]; card.appendChild(el("p", "quiz-explica " + (es ? es[1] : ""), es ? es[0] : "⏳ Esperando revisión"));
+            if (x.im || x.l) card.appendChild(el("p", "constancia-dato", (x.im ? "🖼 Con imagen" : "") + (x.im && x.l ? " · " : "") + (x.l ? "🔗 Con enlace" : "")));
+            if (x.no) card.appendChild(el("p", "entrega-nota", "Nota de tu profe: " + x.no));
+            mias.appendChild(card);
+          });
+        }).catch(function () { mias.appendChild(el("p", "quiz-explica mal", "No se pudieron cargar tus entregas.")); });
+      }
+      lista();
+    }
+    return { cuenta: cuenta, registra: registra, perfil: perfilPagina, entregar: entregarPagina, cupon: cupon, barra: barra, pagina: pagina, anota: anota, cuaderno: cuadernoPagina, repasa: repasaPagina };
   };
   Object.keys(base).forEach(function (k) { window.RAPuntos[k] = base[k]; });
 })();

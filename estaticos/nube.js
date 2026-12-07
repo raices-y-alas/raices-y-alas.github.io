@@ -154,6 +154,14 @@ window.RANube = (function () {
     push: function (ruta, v) { return conectar().then(function (N) { return N.F.push(N.F.ref(N.db, "puntos/" + ruta), v); }); }
   };
   function uno(ruta, v) { var o = {}; o[ruta] = v; return BD.upd(o); }
+  // Imágenes de entregas aparte (puntos-img/<CLAVE>/<id>) para que el panel no descargue todas al abrir.
+  var IMG = local ? {
+    get: function (r) { var t = {}; try { t = JSON.parse(localStorage.getItem("ra-puntos-img-local")) || {}; } catch (e) {} return Promise.resolve(t[r] || null); },
+    put: function (r, v) { var t = {}; try { t = JSON.parse(localStorage.getItem("ra-puntos-img-local")) || {}; } catch (e) {} Object.keys(t).forEach(function (k) { if (v == null && (k === r || k.indexOf(r + "/") === 0)) delete t[k]; }); if (v != null) t[r] = v; localStorage.setItem("ra-puntos-img-local", JSON.stringify(t)); return Promise.resolve(); }
+  } : {
+    get: function (r) { return conectar().then(function (N) { return N.F.get(N.F.ref(N.db, "puntos-img/" + r)).then(function (x) { return x.val(); }); }); },
+    put: function (r, v) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "puntos-img/" + r), v); }); }
+  };
   var puntos = {
     ahora: ahora,
     parcial: function () { return BD.get("parcial"); },
@@ -186,13 +194,22 @@ window.RANube = (function () {
     misErrores: function (c) { return BD.get("errores/" + c); },
     anotaErrores: function (c, cambios) { var o = {}; Object.keys(cambios).forEach(function (k) { o["errores/" + c + "/" + k] = cambios[k]; }); return BD.upd(o); },
     constancia: function (c, d) { return BD.push("constancias/" + c, d); },
+    // Entregas de trabajos: puntos/entregas/<CLAVE>/<id> = { ti, tp, d, l, im, t } y lo que pone el docente: e (estado), no (nota)
+    misEntregas: function (c) { return BD.get("entregas/" + c); },
+    entrega: function (c, id, d) {
+      var im = d.im; delete d.im; d.t = ahora(); if (im) d.im = true;
+      return (im ? IMG.put(c + "/" + id, im) : Promise.resolve()).then(function () { return uno("entregas/" + c + "/" + id, d); });
+    },
+    imagenEntrega: function (c, id) { return IMG.get(c + "/" + id); },
+    revisaEntrega: function (c, id, e, no) { var o = {}; o["entregas/" + c + "/" + id + "/e"] = e || null; o["entregas/" + c + "/" + id + "/no"] = no || null; return BD.upd(o); },
+    quitaEntrega: function (c, id) { return uno("entregas/" + c + "/" + id, null).then(function () { return IMG.put(c + "/" + id, null); }); },
     // Docente
     todo: function () { return BD.get(""); },
     alta: function (lista) { var o = {}; lista.forEach(function (a) { o["claves/" + a.c] = { n: a.n, g: a.g, ci: a.ci || "", p: false }; }); return BD.upd(o); },
     // Cambios del docente en las claves (grupo, ciclo, baja, historial). cambios = { "claves/ANA27/g": "Inglés IV A", ... }
     cambia: function (cambios) { return BD.upd(cambios); },
     restablece: function (c) { var o = {}; o["pins/" + c] = null; o["sesiones/" + c] = null; o["claves/" + c + "/p"] = false; return BD.upd(o); },
-    borra: function (c) { var o = {}; ["claves", "pins", "sesiones", "dias", "cupones", "constancias", "errores", "perfil", "tienda"].forEach(function (k) { o[k + "/" + c] = null; }); return BD.upd(o); },
+    borra: function (c) { var o = {}; ["claves", "pins", "sesiones", "dias", "cupones", "constancias", "errores", "perfil", "tienda", "entregas"].forEach(function (k) { o[k + "/" + c] = null; }); return BD.upd(o).then(function () { return IMG.put(c, null).catch(function () {}); }); },
     canjea: function (c, k, si) { return uno("cupones/" + c + "/" + k + "/c", si ? ahora() : null); }
   };
   // Salas de juego multijugador (salas/<CÓDIGO>): cartas y papa caliente.
