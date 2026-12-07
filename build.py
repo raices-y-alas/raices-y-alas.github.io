@@ -34,6 +34,8 @@ SITIO = {
     "google": "bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ",
     # Firebase para el juego de cartas multijugador (Reacción en cadena). Pegar aquí el firebaseConfig
     # de la consola (apiKey, authDomain, databaseURL, projectId, appId...). No es secreto.
+    # Clave del sitio de reCAPTCHA v3 para Firebase App Check (pública). Vacía = sin App Check.
+    "appcheck": "",
     "firebase": {
         "apiKey": "AIzaSyBXmFHxnswJ1-23P6wzNTFrMQnt9q9Ft-Y",
         "authDomain": "raices-y-alas-juegos.firebaseapp.com",
@@ -670,7 +672,7 @@ def construir_juegos(datos):
 
 
 def script_nube():
-    return f"""<script>window.RA_FIREBASE = {json.dumps(SITIO.get("firebase") or None)};</script>
+    return f"""<script>window.RA_FIREBASE = {json.dumps(SITIO.get("firebase") or None)}; window.RA_APPCHECK = {json.dumps(SITIO.get("appcheck") or None)};</script>
 <script src="nube.js?v={version('nube.js')}"></script>"""
 
 

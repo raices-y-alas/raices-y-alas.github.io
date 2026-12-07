@@ -9,7 +9,10 @@ window.RANube = (function () {
     base = new Promise(function (ok, mal) {
       if (!window.RA_FIREBASE) return mal(new Error("sin configuración"));
       var listo = function () {
-        var F = window.RAFirebase, app = F.initializeApp(window.RA_FIREBASE), auth = F.getAuth(app);
+        var F = window.RAFirebase, app = F.initializeApp(window.RA_FIREBASE);
+        // App Check: Firebase solo acepta peticiones que vienen de este sitio (reCAPTCHA v3, invisible).
+        if (window.RA_APPCHECK) { try { F.initializeAppCheck(app, { provider: new F.ReCaptchaV3Provider(window.RA_APPCHECK), isTokenAutoRefreshEnabled: true }); } catch (e) {} }
+        var auth = F.getAuth(app);
         auth.authStateReady().then(function () { ok({ F: F, auth: auth, db: F.getDatabase(app) }); }).catch(mal);
       };
       if (window.RAFirebase) return listo();
@@ -36,10 +39,6 @@ window.RANube = (function () {
     actual: function () {
       if (local) return Promise.resolve(sessionStorage.getItem("ra-docente-local") ? { correo: "prueba@local" } : null);
       return cargar().then(function (B) { var u = B.auth.currentUser; return u && !u.isAnonymous ? { correo: u.email, uid: u.uid } : null; });
-    },
-    entrar: function (correo, clave) {
-      if (local) { sessionStorage.setItem("ra-docente-local", "1"); return Promise.resolve({ correo: correo }); }
-      return cargar().then(function (B) { return B.F.signInWithEmailAndPassword(B.auth, correo, clave); }).then(function (c) { promesa = null; return { correo: c.user.email, uid: c.user.uid }; });
     },
     google: function () {
       if (local) { sessionStorage.setItem("ra-docente-local", "1"); return Promise.resolve({ correo: "prueba@gmail.com" }); }
@@ -70,6 +69,7 @@ window.RANube = (function () {
     enviar: function (c, d) { var v = lLee(c); if (!v || !v.abierta) return Promise.reject(new Error("cerrada")); v.resultados = v.resultados || {}; v.resultados["r" + Date.now() + Math.random().toString(36).slice(2, 5)] = d; lGuarda(c, v); return Promise.resolve(); },
     crear: function (c, titulo) { if (lLee(c)) return Promise.reject(new Error("ocupada")); lGuarda(c, { docente: "local", titulo: titulo, creado: Date.now(), abierta: true }); return Promise.resolve(); },
     escuchar: function (c, cb) { var f = function (e) { if (e.data === c) cb(lLee(c)); }; if (canal) canal.addEventListener("message", f); setTimeout(function () { cb(lLee(c)); }); return function () { if (canal) canal.removeEventListener("message", f); }; },
+    borrar: function (c) { localStorage.removeItem("ra-clase-local-" + c); if (canal) canal.postMessage(c); return Promise.resolve(); },
     abrir: function (c, si) { var v = lLee(c); v.abierta = si; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); }
   } : {
     abierta: function (c) { return conectar().then(function (N) { return N.F.get(N.F.ref(N.db, "clases/" + c + "/abierta")).then(function (x) { return x.val() === true; }); }); },
@@ -85,6 +85,7 @@ window.RANube = (function () {
       conectar().then(function (N) { if (vivo) quitar = N.F.onValue(N.F.ref(N.db, "clases/" + c), function (x) { cb(x.val()); }, function () { cb(null); }); });
       return function () { vivo = false; if (quitar) quitar(); };
     },
+    borrar: function (c) { return conectar().then(function (N) { return N.F.remove(N.F.ref(N.db, "clases/" + c)); }); },
     abrir: function (c, si) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/abierta"), si); }); }
   };
   // Salas de juego multijugador (salas/<CÓDIGO>): cartas y papa caliente.
