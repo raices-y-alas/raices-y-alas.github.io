@@ -617,6 +617,11 @@ JUEGO_DIA = [
     ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 o repaso de verbos, con constancia."),
     ("dictado", "🎧", "Dictado en inglés", "Escucha y escribe lo que oyes."),
     ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
+    ("gallina", "🐔", "Gallina al otro lado", "Responde bien para que la gallina cruce hasta la granja."),
+    ("escuadron", "🚀", "Escuadrón del saber", "Lleva tu flota hacia la respuesta correcta."),
+    ("defensa", "🌎", "Defensa de la Tierra", "Destruye el meteorito con la respuesta correcta."),
+    ("pesca", "🎣", "Pesca de conceptos", "Pesca el pez que trae la respuesta correcta."),
+    ("carrera", "🏎️", "Carrera de autos", "Responde bien para avanzar; tres seguidas dan turbo."),
 ]
 SCRIPT_JUEGO_DIA = "<script>(function(){var J=" + json.dumps([list(x) for x in JUEGO_DIA], ensure_ascii=False) + ";var d=Math.floor((Date.now()-216e5)/864e5),j=J[((d%J.length)+J.length)%J.length];var c=document.getElementById('juego-dia');if(c){c.querySelector('.jd-ico').textContent=j[1];c.querySelector('.jd-nombre').textContent=j[2];c.querySelector('.jd-desc').textContent=j[3];c.querySelector('a').href=c.dataset.base+'#'+j[0];c.hidden=false;}var t=document.querySelector('.juego-tile.juego-'+j[0]);if(t){t.classList.add('es-dia');var b=document.createElement('span');b.className='badge-dia';b.textContent='Juego del día';t.appendChild(b);}})();</script>"
 
@@ -667,6 +672,11 @@ def construir_juegos(datos):
     tiles = [
         ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
         ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 y repaso de verbos regulares e irregulares. Con constancia."),
+        ("gallina", "🐔", "Gallina al otro lado", "Responde bien y la gallina cruza una calle más hasta llegar a la granja."),
+        ("escuadron", "🚀", "Escuadrón del saber", "Lleva tu flota de naves hacia la respuesta correcta y esquiva asteroides."),
+        ("defensa", "🌎", "Defensa de la Tierra", "Caen meteoritos con respuestas: destruye el correcto antes de que choque."),
+        ("pesca", "🎣", "Pesca de conceptos", "Baja el anzuelo y pesca el pez que trae la respuesta correcta."),
+        ("carrera", "🏎️", "Carrera de autos", "Cada acierto avanza tu auto y tres seguidos dan turbo. En vivo con tu grupo o contra la computadora."),
         ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),
         ("palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos. Las letras te dan pistas."),
         ("sopa", "🔤", "Sopa de letras", "Encuentra 8 palabras escondidas de cada materia."),
@@ -695,6 +705,7 @@ def construir_juegos(datos):
   <div class="juegos-menu">{menu}</div>
 </section>
 <link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
+<link rel="stylesheet" href="juegos-arcade.css?v={version('juegos-arcade.css')}"><script src="juegos-arcade.js?v={version('juegos-arcade.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
 {SCRIPT_JUEGO_DIA}
