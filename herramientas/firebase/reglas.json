@@ -93,6 +93,15 @@
             ".validate": "newData.hasChildren(['j', 'r', 't']) && newData.child('j').isString() && newData.child('j').val().length <= 100 && newData.child('r').isString() && newData.child('r').val().length <= 200 && newData.child('t').isNumber() && newData.child('t').val() >= now - 600000 && newData.child('t').val() <= now + 600000"
           }
         }
+      },
+      "errores": {
+        "$c": {
+          ".read": "auth != null && root.child('puntos').child('sesiones').child($c).child(auth.uid).exists()",
+          "$e": {
+            ".write": "auth != null && root.child('puntos').child('sesiones').child($c).child(auth.uid).exists()",
+            ".validate": "$e.matches(/^e[0-9a-z]{1,8}$/) && newData.child('q').isString() && newData.child('q').val().length <= 200 && newData.child('a').isString() && newData.child('a').val().length <= 200 && newData.child('n').isNumber() && newData.child('n').val() <= 1000"
+          }
+        }
       }
     }
   }

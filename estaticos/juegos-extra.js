@@ -116,6 +116,7 @@ window.RAJuegosExtra = function (H) {
       caja.appendChild(el("p", "quiz-puntos", gano ? (errores === 0 ? "¡Perfecto!" : "¡Lo salvaste!") : "Era: " + meta));
       caja.appendChild(el("p", null, (gano ? "Adivinaste con " + errores + (errores === 1 ? " error. " : " errores. ") : "") + meta + (ingles ? " = " : ": ") + elegida[1]));
       caja.appendChild(el("p", "racha", "🔥 Racha: " + stats.racha + " · Ganadas: " + stats.ganadas));
+      if (!gano && H.cuaderno) H.cuaderno([{ q: elegida[1], a: meta, e: "", m: m.n }]);
       constancia(caja, "Ahorcado científico", m.n, gano ? "Adivinó «" + meta + "» con " + errores + " errores" : "No adivinó «" + meta + "»", gano ? MAX - errores : 0, { cupon: { id: "ahorcado", gano: gano, dif: st.nivel === "dificil", bono: errores <= 1 } });
       caja.appendChild(boton("Otra palabra", "boton", ahorcado));
       zona.appendChild(caja);
@@ -318,6 +319,7 @@ window.RAJuegosExtra = function (H) {
         caja.appendChild(el("p", "papa-etiqueta", "Para repasar"));
         var ul = el("ul", "clas-errores");
         errores.forEach(function (c) { ul.appendChild(el("li", null, c[0] + " → " + mz.lados[c[1]])); });
+        if (H.cuaderno) H.cuaderno(errores.map(function (c) { return { q: c[0], a: mz.lados[c[1]], e: mz.regla || "", m: m.n }; }));
         caja.appendChild(ul);
         if (mz.regla) caja.appendChild(el("p", "quiz-explica", "Recuerda: " + mz.regla));
       } else fiesta();
@@ -939,6 +941,7 @@ window.RAJuegosExtra = function (H) {
           c.appendChild(el("p", "papa-etiqueta", "Para repasar"));
           var ul = el("ul", "clas-errores");
           errores.forEach(function (a) { ul.appendChild(el("li", null, a[0] + " " + (a[1] ? "Verdadera" : "Falsa") + ": " + a[2])); });
+          if (H.cuaderno) H.cuaderno(errores.map(function (a) { return { q: a[0], a: a[1] ? "Verdadera" : "Falsa", e: a[2] || "", m: m.n }; }));
           c.appendChild(ul);
         }
         constancia(c, "Verdadero o falso relámpago", m.n, pts + " puntos (" + bien + " de " + total + " correctas, racha de " + mejorRacha + ")", pts, { cupon: { id: "vof", gano: bien >= 10 && bien >= total * 0.8, dif: st.nivel === "dificil", bono: mejorRacha >= 10 } });
