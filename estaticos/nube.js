@@ -41,6 +41,10 @@ window.RANube = (function () {
       if (local) { sessionStorage.setItem("ra-docente-local", "1"); return Promise.resolve({ correo: correo }); }
       return cargar().then(function (B) { return B.F.signInWithEmailAndPassword(B.auth, correo, clave); }).then(function (c) { promesa = null; return { correo: c.user.email, uid: c.user.uid }; });
     },
+    google: function () {
+      if (local) { sessionStorage.setItem("ra-docente-local", "1"); return Promise.resolve({ correo: "prueba@gmail.com" }); }
+      return cargar().then(function (B) { return B.F.signInWithPopup(B.auth, new B.F.GoogleAuthProvider()); }).then(function (c) { promesa = null; return { correo: c.user.email, uid: c.user.uid }; });
+    },
     salir: function () {
       if (local) { sessionStorage.removeItem("ra-docente-local"); return Promise.resolve(); }
       return cargar().then(function (B) { promesa = null; return B.F.signOut(B.auth); });

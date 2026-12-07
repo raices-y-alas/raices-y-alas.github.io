@@ -16,6 +16,14 @@
     var caja = el("div", "papa-config"); raiz.appendChild(caja);
     caja.appendChild(el("p", "papa-etiqueta", "🔒 Solo para el docente"));
     if (msg) caja.appendChild(el("p", "quiz-explica mal", msg));
+    var g = el("button", "boton papa-empezar boton-google", "Entrar con Google");
+    g.onclick = function () {
+      g.disabled = true;
+      N.docente.google().then(function (u) { yo = u; ruta(); })
+        .catch(function (er) { acceso(/popup-closed|cancelled/.test(er && er.code || "") ? "" : /unauthorized-domain/.test(er && er.code || "") ? "Falta agregar este sitio en Firebase: Authentication → Configuración → Dominios autorizados." : "No se pudo entrar con Google. Inténtalo otra vez."); });
+    };
+    caja.appendChild(g);
+    caja.appendChild(el("p", "nota-reco", "o con correo y contraseña:"));
     var f = el("form", "acceso-docente");
     var c = el("input"); c.type = "email"; c.placeholder = "Correo"; c.autocomplete = "username";
     var k = el("input"); k.type = "password"; k.placeholder = "Contraseña"; k.autocomplete = "current-password";
@@ -29,7 +37,7 @@
     };
   }
   function barraDocente() {
-    var bar = el("p", "nota-reco docente-barra", "Sesión de " + yo.correo + " · ");
+    var bar = el("p", "nota-reco docente-barra", "Sesión de " + yo.correo + (yo.uid ? " (UID " + yo.uid + ")" : "") + " · ");
     var s = el("a", null, "Cerrar sesión"); s.href = "#";
     s.onclick = function (e) { e.preventDefault(); N.docente.salir().then(function () { yo = null; location.hash = ""; acceso(); }); };
     bar.appendChild(s); raiz.appendChild(bar);
@@ -52,7 +60,7 @@
       N.clase.crear(c, tit).then(function () {
         var mis = lee("mis-clases", []); mis.unshift({ c: c, t: tit, f: Date.now() }); guarda("mis-clases", mis.slice(0, 40));
         location.hash = c;
-      }).catch(function () { inicio("No se pudo abrir la sesión. Revisa tu internet e inténtalo otra vez."); });
+      }).catch(function (er) { inicio(/PERMISSION/i.test(er && (er.code || er.message) || "") ? "Esta cuenta no tiene permiso para abrir clases. Tu UID es " + yo.uid + "." : "No se pudo abrir la sesión. Revisa tu internet e inténtalo otra vez."); });
     };
     var mis = lee("mis-clases", []);
     if (mis.length) {
