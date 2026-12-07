@@ -708,3 +708,41 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .chip.nivel-facil.activo { background: #2b8a3e; border-color: #2b8a3e; color: #fff; }
 .chip.nivel-medio.activo { background: #e67700; border-color: #e67700; color: #fff; }
 .chip.nivel-dificil.activo { background: #c92a2a; border-color: #c92a2a; color: #fff; }
+/* Pantalla grande (marcador en vivo para proyectar) */
+body.modo-grande { background: #14112b; color: #f1f0ff; }
+body.modo-grande .barra, body.modo-grande .pie, body.modo-grande main > .autor { display: none; }
+body.modo-grande main { max-width: none; padding: 1rem 2vw; }
+body.modo-grande .juego-panel { max-width: none; background: none; box-shadow: none; padding: 0; }
+.grande-top { display: flex; justify-content: space-between; gap: .5rem; opacity: .7; }
+.grande-top .boton-claro { background: transparent; color: #f1f0ff; border-color: #5c5680; }
+.grande-cab { display: flex; align-items: center; justify-content: space-between; gap: 2vw; flex-wrap: wrap; margin: 1.5vh 0; }
+.grande-titulo { font-size: clamp(1.6rem, 4vw, 3.4rem); font-weight: 800; margin: 0; }
+.grande-instr { font-size: clamp(1rem, 1.8vw, 1.6rem); opacity: .85; margin: .3rem 0 0; }
+.grande-codigo { font-size: clamp(3rem, 11vw, 9rem); font-weight: 900; letter-spacing: .15em; margin: 0; padding: .5vh 2vw; border-radius: 24px; background: #f59f00; color: #14112b; line-height: 1.1; }
+.grande-act { font-size: clamp(1.2rem, 2.6vw, 2.4rem); font-weight: 800; background: #5f3dc4; border-radius: 16px; padding: .6rem 1.2rem; margin: 0 0 1.5vh; }
+.grande-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2vw; }
+@media (max-width: 720px) { .grande-cols { grid-template-columns: 1fr; } }
+.grande-caja { background: #221d45; border-radius: 22px; padding: 1rem 1.4rem; }
+.grande-caja h2 { font-size: clamp(1.2rem, 2.4vw, 2.2rem); margin: 0 0 .6rem; color: #f1f0ff; }
+.grande-vacio { font-size: clamp(1rem, 2vw, 1.8rem); opacity: .7; }
+.grande-ranking { list-style: none; margin: 0; padding: 0; }
+.grande-ranking li { display: grid; grid-template-columns: 3.2rem 1fr auto; align-items: center; gap: .6rem; font-size: clamp(1.1rem, 2.2vw, 2rem); font-weight: 700; padding: .35rem .5rem; border-bottom: 1px solid #332d63; }
+.grande-ranking .pos { text-align: center; }
+.grande-ranking .num { background: #2b8a3e; border-radius: 999px; padding: 0 .8rem; min-width: 2.6rem; text-align: center; }
+.grande-ranking .podio.p0 { color: #ffd43b; }
+.grande-feed { list-style: none; margin: 0; padding: 0; }
+.grande-feed li { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: baseline; font-size: clamp(.95rem, 1.7vw, 1.5rem); padding: .4rem .3rem; border-bottom: 1px solid #332d63; }
+.grande-feed li span { opacity: .85; }
+.grande-feed li small { opacity: .6; }
+.grande-feed li.nuevo { animation: grande-nuevo 1.2s ease-out 2; border-radius: 10px; }
+@keyframes grande-nuevo { 0% { background: #f59f00; color: #14112b; } 100% { background: transparent; } }
+.grande-total { text-align: center; font-size: clamp(1rem, 2vw, 1.8rem); opacity: .8; margin-top: 1.5vh; }
+/* Estadísticas por alumno */
+.est-filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+.est-filtros select { flex: 1 1 10rem; font: inherit; padding: .5rem; border-radius: 10px; border: 1px solid #ced4da; background: var(--tarjeta); color: inherit; }
+.est-alumno { background: var(--tarjeta); border-radius: 14px; padding: .7rem .9rem; margin: .5rem 0; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.est-alumno summary { cursor: pointer; display: flex; flex-direction: column; gap: .1rem; }
+.est-alumno summary span { font-size: .9rem; opacity: .75; }
+.est-juego ul { margin: .2rem 0 .6rem; padding-left: 1.2rem; font-size: .92rem; }
+.grande-cab > div { flex: 1 1 22rem; }
+.grande-codigo { font-size: clamp(3rem, 8vw, 7rem); }

@@ -50,6 +50,8 @@
         location.hash = c;
       }).catch(function (er) { inicio(/PERMISSION/i.test(er && (er.code || er.message) || "") ? "Esta cuenta no tiene permiso para abrir clases. Tu UID es " + yo.uid + "." : "No se pudo abrir la sesión. Revisa tu internet e inténtalo otra vez."); });
     };
+    var est = el("a", "boton-claro", "📊 Estadísticas por alumno"); est.href = "#estadisticas";
+    caja.appendChild(est);
     var mis = lee("mis-clases", []);
     if (mis.length) {
       caja.appendChild(el("p", "papa-etiqueta", "Sesiones anteriores (en este celular)"));
@@ -87,7 +89,9 @@
       var res = Object.keys(s.resultados || {}).map(function (k) { return s.resultados[k]; }).sort(function (a, b) { return b.t - a.t; });
       var csv = el("button", "boton", "⬇ Descargar Excel (CSV)"); csv.disabled = !res.length;
       csv.onclick = function () { descarga(c, s, res); };
-      fila.appendChild(csv); cab.appendChild(fila);
+      fila.appendChild(csv);
+      var gr = el("a", "boton-claro", "📺 Pantalla grande"); gr.href = "#grande/" + c; fila.appendChild(gr);
+      cab.appendChild(fila);
       cab.appendChild(botonBorrar("🗑 Borrar esta sesión y sus resultados", function (b) {
         N.clase.borrar(c).then(function () { quitarDeLista(c); location.hash = ""; })
           .catch(function () { b.disabled = false; b.textContent = "No se pudo borrar. Inténtalo otra vez."; });
@@ -187,11 +191,150 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
 
+  // ---------- Pantalla grande: marcador en vivo para proyectar ----------
+  var sinAcento = function (t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim(); };
+  function grande(c) {
+    document.body.classList.add("modo-grande");
+    raiz.innerHTML = "";
+    var top = el("div", "grande-top");
+    var sal = el("a", "boton-claro chico", "← Salir"); sal.href = "#" + c;
+    var full = el("button", "boton-claro chico", "⛶ Pantalla completa");
+    full.onclick = function () { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); };
+    top.appendChild(sal); top.appendChild(full); raiz.appendChild(top);
+    var cab = el("div", "grande-cab"); raiz.appendChild(cab);
+    var cuerpo = el("div", "grande-cuerpo"); raiz.appendChild(cuerpo);
+    cab.appendChild(el("p", null, "Cargando…"));
+    var reloj = null;
+    quitar = N.clase.escuchar(c, function (s) {
+      cab.innerHTML = ""; cuerpo.innerHTML = "";
+      if (!s) { cab.appendChild(el("p", null, "No encontré la sesión " + c + ".")); return; }
+      var izq = el("div");
+      izq.appendChild(el("p", "grande-titulo", s.titulo || "Clase"));
+      izq.appendChild(el("p", "grande-instr", "Entra a raices-y-alas.github.io/juegos.html, toca «🏫 ¿Estás en clase?» y escribe:"));
+      cab.appendChild(izq);
+      cab.appendChild(el("p", "grande-codigo", c));
+      var j = s.actividad && JUEGOS.filter(function (x) { return x[0] === s.actividad.juego; })[0];
+      if (j) cuerpo.appendChild(el("p", "grande-act", "Ahora jugamos: " + j[1] + (s.actividad.materia ? " · " + s.actividad.materia : "")));
+      var res = Object.keys(s.resultados || {}).map(function (k) { return s.resultados[k]; }).sort(function (a, b) { return b.t - a.t; });
+      var alumnos = {};
+      res.forEach(function (r) { var k = sinAcento(r.n); var a = alumnos[k] = alumnos[k] || { n: r.n, c: 0, u: 0 }; a.c++; a.u = Math.max(a.u, r.t); });
+      var lista = Object.keys(alumnos).map(function (k) { return alumnos[k]; }).sort(function (a, b) { return b.c - a.c || a.u - b.u; });
+      var cols = el("div", "grande-cols");
+      var rk = el("div", "grande-caja");
+      rk.appendChild(el("h2", null, "🏆 Juegos terminados"));
+      if (!lista.length) rk.appendChild(el("p", "grande-vacio", "Esperando al primero…"));
+      var ol = el("ol", "grande-ranking");
+      lista.slice(0, 10).forEach(function (a, i) {
+        var li = el("li", i < 3 ? "podio p" + i : "");
+        li.appendChild(el("span", "pos", ["🥇", "🥈", "🥉"][i] || String(i + 1)));
+        li.appendChild(el("span", "nom", a.n));
+        li.appendChild(el("span", "num", String(a.c)));
+        ol.appendChild(li);
+      });
+      rk.appendChild(ol); cols.appendChild(rk);
+      var feed = el("div", "grande-caja");
+      feed.appendChild(el("h2", null, "⚡ Lo último"));
+      var ul = el("ul", "grande-feed");
+      res.slice(0, 7).forEach(function (r, i) {
+        var li = el("li", i === 0 && Date.now() - r.t < 15000 ? "nuevo" : "");
+        li.appendChild(el("strong", null, r.n));
+        li.appendChild(el("span", null, r.j + " · " + r.r));
+        li.appendChild(el("small", null, hora(r.t)));
+        ul.appendChild(li);
+      });
+      feed.appendChild(ul); cols.appendChild(feed);
+      cuerpo.appendChild(cols);
+      cuerpo.appendChild(el("p", "grande-total", lista.length + (lista.length === 1 ? " alumno" : " alumnos") + " · " + res.length + (res.length === 1 ? " juego terminado" : " juegos terminados") + (s.abierta ? "" : " · Registro cerrado")));
+    });
+  }
+
+  // ---------- Estadísticas por alumno (todas las sesiones del docente) ----------
+  function estadisticas() {
+    raiz.innerHTML = "";
+    barraDocente();
+    var v = el("a", "volver", "← Mis sesiones"); v.href = "#"; raiz.appendChild(v);
+    raiz.appendChild(el("h2", null, "📊 Estadísticas por alumno"));
+    var caja = el("div"); raiz.appendChild(caja);
+    caja.appendChild(el("p", "nota-reco", "Cargando todas tus sesiones…"));
+    N.clase.todas().then(function (todas) {
+      caja.innerHTML = "";
+      var grupos = {}, alumnos = {};
+      Object.keys(todas).forEach(function (c) {
+        var s = todas[c]; if (!s) return;
+        var g = s.titulo || c; grupos[g] = true;
+        Object.keys(s.resultados || {}).forEach(function (k) {
+          var r = s.resultados[k], key = sinAcento(r.n);
+          var a = alumnos[key] = alumnos[key] || { n: r.n, res: [], ses: {}, grupos: {} };
+          a.res.push({ j: r.j, m: r.m, r: r.r, p: r.p, t: r.t, g: g, c: c }); a.ses[c] = 1; a.grupos[g] = 1;
+        });
+      });
+      var lista = Object.keys(alumnos).map(function (k) { var a = alumnos[k]; a.res.sort(function (x, y) { return x.t - y.t; }); return a; });
+      if (!lista.length) { caja.appendChild(el("p", "nota-reco", "Todavía no hay resultados en tus sesiones.")); return; }
+      var gs = Object.keys(grupos).sort();
+      var filtro = el("select"); filtro.setAttribute("aria-label", "Grupo");
+      [""].concat(gs).forEach(function (g) { var o = el("option", null, g || "Todos los grupos"); o.value = g; filtro.appendChild(o); });
+      var orden = el("select"); orden.setAttribute("aria-label", "Ordenar");
+      [["n", "Ordenar por nombre"], ["c", "Más juegos primero"], ["u", "Menos juegos primero"]].forEach(function (x) { var o = el("option", null, x[1]); o.value = x[0]; orden.appendChild(o); });
+      var bar = el("div", "est-filtros"); bar.appendChild(filtro); bar.appendChild(orden);
+      var csv = el("button", "boton-claro", "⬇ Excel"); bar.appendChild(csv);
+      caja.appendChild(bar);
+      var cont = el("div"); caja.appendChild(cont);
+      function visibles() {
+        var l = lista.filter(function (a) { return !filtro.value || a.grupos[filtro.value]; });
+        if (orden.value === "c") l.sort(function (a, b) { return b.res.length - a.res.length; });
+        else if (orden.value === "u") l.sort(function (a, b) { return a.res.length - b.res.length; });
+        else l.sort(function (a, b) { return a.n.localeCompare(b.n, "es"); });
+        return l;
+      }
+      function resumen(a) {
+        var porJuego = {};
+        a.res.forEach(function (r) { (porJuego[r.j] = porJuego[r.j] || []).push(r); });
+        var fav = Object.keys(porJuego).sort(function (x, y) { return porJuego[y].length - porJuego[x].length; })[0];
+        return { porJuego: porJuego, fav: fav, sesiones: Object.keys(a.ses).length, ultima: a.res[a.res.length - 1].t };
+      }
+      function pinta() {
+        cont.innerHTML = "";
+        var l = visibles();
+        cont.appendChild(el("p", "nota-reco", l.length + (l.length === 1 ? " alumno" : " alumnos") + ". Toca un nombre para ver su avance."));
+        l.forEach(function (a) {
+          var z = resumen(a);
+          var d = el("details", "est-alumno"), sm = el("summary");
+          sm.appendChild(el("strong", null, a.n));
+          sm.appendChild(el("span", null, a.res.length + (a.res.length === 1 ? " juego" : " juegos") + " · " + z.sesiones + (z.sesiones === 1 ? " sesión" : " sesiones") + " · última: " + fecha(z.ultima)));
+          d.appendChild(sm);
+          d.appendChild(el("p", "nota-reco", "Grupo: " + Object.keys(a.grupos).join(", ") + ". Juego que más jugó: " + z.fav + "."));
+          Object.keys(z.porJuego).forEach(function (j) {
+            var rs = z.porJuego[j];
+            var b = el("div", "est-juego");
+            b.appendChild(el("p", "papa-etiqueta", j + " · " + rs.length + (rs.length === 1 ? " vez" : " veces")));
+            var ul = el("ul");
+            rs.forEach(function (r) { ul.appendChild(el("li", null, fecha(r.t) + " " + hora(r.t) + " · " + r.r + (r.m ? " (" + r.m + ")" : ""))); });
+            b.appendChild(ul); d.appendChild(b);
+          });
+          cont.appendChild(d);
+        });
+      }
+      filtro.onchange = orden.onchange = pinta;
+      csv.onclick = function () {
+        var q = function (x) { x = x == null ? "" : String(x); return '"' + x.replace(/"/g, '""') + '"'; };
+        var filas = [["Alumno", "Grupo", "Juegos terminados", "Sesiones", "Juego que más jugó", "Última vez"]];
+        visibles().forEach(function (a) { var z = resumen(a); filas.push([a.n, Object.keys(a.grupos).join(" / "), a.res.length, z.sesiones, z.fav, fecha(z.ultima)]); });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob(["\ufeff" + filas.map(function (f) { return f.map(q).join(","); }).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+        a.download = "estadisticas-alumnos.csv"; document.body.appendChild(a); a.click(); a.remove();
+      };
+      pinta();
+    }).catch(function () { caja.innerHTML = ""; caja.appendChild(el("p", "quiz-explica mal", "No se pudieron leer tus sesiones. Revisa tu internet o vuelve a pegar las reglas de Firebase.")); });
+  }
+
   function ruta() {
     if (quitar) { quitar(); quitar = null; }
+    document.body.classList.remove("modo-grande");
     if (!yo) { raiz.innerHTML = ""; raiz.appendChild(el("p", "nota-reco", "Cargando…")); return N.docente.actual().then(function (u) { if (u) { yo = u; ruta(); } else acceso(); }).catch(function () { acceso("No se pudo conectar. Revisa tu internet."); }); }
     var h = location.hash.slice(1).toUpperCase();
-    if (/^[A-Z0-9]{5}$/.test(h)) sesion(h); else inicio();
+    if (/^GRANDE\/[A-Z0-9]{5}$/.test(h)) grande(h.slice(7));
+    else if (h === "ESTADISTICAS") estadisticas();
+    else if (/^[A-Z0-9]{5}$/.test(h)) sesion(h); else inicio();
   }
   window.addEventListener("hashchange", ruta);
   ruta();
