@@ -1,0 +1,335 @@
+{
+ "eraser": {
+  "titulo": "File:Pink Pearl eraser.jpg",
+  "licencia": "Public domain",
+  "autor": "ZooFari",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pink_Pearl_eraser.jpg",
+  "archivo": "eraser.jpg",
+  "descartadas": []
+ },
+ "board": {
+  "titulo": "File:Chokai JHS 2B classroom 2.jpg",
+  "licencia": "CC BY 3.0",
+  "autor": "Douglas P Perkins",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chokai_JHS_2B_classroom_2.jpg",
+  "archivo": "board.jpg",
+  "descartadas": []
+ },
+ "bedroom": {
+  "titulo": "File:Grandma's room.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Wilfredo Rodríguez (Wilfredor)",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Grandma%27s_room.jpg",
+  "archivo": "bedroom.jpg",
+  "descartadas": []
+ },
+ "garage": {
+  "titulo": "File:Painted door (Magician). Funchal, Madeira.jpg",
+  "licencia": "CC BY-SA 3.0",
+  "autor": "Ввласенко",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Painted_door_(Magician)._Funchal,_Madeira.jpg",
+  "archivo": "garage.jpg",
+  "descartadas": []
+ },
+ "fridge": {
+  "titulo": "File:Open refrigerator with food at night.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "W.carter",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Open_refrigerator_with_food_at_night.jpg",
+  "archivo": "fridge.jpg",
+  "descartadas": []
+ },
+ "sink": {
+  "titulo": "File:Messy kitchen sink.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "W.carter",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Messy_kitchen_sink.jpg",
+  "archivo": "sink.jpg",
+  "descartadas": []
+ },
+ "cupboard": {
+  "titulo": "File:Cupboard in Malbork.jpg",
+  "licencia": "CC BY-SA 3.0",
+  "autor": "DerHexer",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cupboard_in_Malbork.jpg",
+  "archivo": "cupboard.jpg",
+  "descartadas": []
+ },
+ "curtains": {
+  "titulo": "File:Interior of Willistead Manor (two chairs by window), Windsor, Ontario, 2025-06-07.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Crisco 1492",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Interior_of_Willistead_Manor_(two_chairs_by_window),_Windsor,_Ontario,_2025-06-07.jpg",
+  "archivo": "curtains.jpg",
+  "descartadas": []
+ },
+ "breakfast": {
+  "titulo": "File:Full English breakfast at the Chalet Cafe, Cowfold, West Sussex, England.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Acabashi",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Full_English_breakfast_at_the_Chalet_Cafe,_Cowfold,_West_Sussex,_England.jpg",
+  "archivo": "breakfast.jpg",
+  "descartadas": []
+ },
+ "library": {
+  "titulo": "File:13-11-02-olb-by-RalfR-03.jpg",
+  "licencia": "CC BY 3.0",
+  "autor": "Ralf Roletschek",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:13-11-02-olb-by-RalfR-03.jpg",
+  "archivo": "library.jpg",
+  "descartadas": []
+ },
+ "vacuum": {
+  "titulo": "File:2023 Air Duster (1).jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Jacek Halicki",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:2023_Air_Duster_(1).jpg",
+  "archivo": "vacuum.jpg",
+  "descartadas": []
+ },
+ "costume": {
+  "titulo": "File:Dog costume parade in Sunset Park (16432).jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Rhododendrites",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Dog_costume_parade_in_Sunset_Park_(16432).jpg",
+  "archivo": "costume.jpg",
+  "descartadas": []
+ },
+ "parade": {
+  "titulo": "File:Mi caballo.jpg",
+  "licencia": "CC BY 4.0",
+  "autor": "TomRPoole",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Mi_caballo.jpg",
+  "archivo": "parade.jpg",
+  "descartadas": []
+ },
+ "USB drive": {
+  "titulo": "File:2023 Pendrive'y Verbatim Store ‘n’ Click 16 GB (1).jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Jacek Halicki",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:2023_Pendrive%27y_Verbatim_Store_%E2%80%98n%E2%80%99_Click_16_GB_(1).jpg",
+  "archivo": "usb-drive.jpg",
+  "descartadas": []
+ },
+ "river": {
+  "titulo": "File:Dülmen, Umland, Sonnenaufgang -- 2012 -- 8084.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Dietmar Rabich",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Umland,_Sonnenaufgang_--_2012_--_8084.jpg",
+  "archivo": "river.jpg",
+  "descartadas": []
+ },
+ "lake": {
+  "titulo": "File:Fjallsárlón glacier lake, Iceland, 20240719 1720 2774.jpg",
+  "licencia": "CC BY 4.0",
+  "autor": "Jakub Hałun",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fjalls%C3%A1rl%C3%B3n_glacier_lake,_Iceland,_20240719_1720_2774.jpg",
+  "archivo": "lake.jpg",
+  "descartadas": []
+ },
+ "valley": {
+  "titulo": "File:Autumn landscape near Gullesfjordbotn, Hinnøya, 2010 September.jpg",
+  "licencia": "CC BY-SA 3.0",
+  "autor": "Ximonic (Simo Räsänen)",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Autumn_landscape_near_Gullesfjordbotn,_Hinn%C3%B8ya,_2010_September.jpg",
+  "archivo": "valley.jpg",
+  "descartadas": []
+ },
+ "waterfall": {
+  "titulo": "File:Montmorency waterfall, Québec, Québec.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Wilfredo Rodríguez (Wilfredor)",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Montmorency_waterfall,_Qu%C3%A9bec,_Qu%C3%A9bec.jpg",
+  "archivo": "waterfall.jpg",
+  "descartadas": []
+ },
+ "canyon": {
+  "titulo": "File:Copper Canyon near Creel Mexico - panoramio.jpg",
+  "licencia": "CC BY 3.0",
+  "autor": "David Broad",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Copper_Canyon_near_Creel_Mexico_-_panoramio.jpg",
+  "archivo": "canyon.jpg",
+  "descartadas": []
+ },
+ "car wash": {
+  "titulo": "File:2015 Kłodzko, ul. Dusznicka, myjnia samochodowa 02.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Jacek Halicki",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:2015_K%C5%82odzko,_ul._Dusznicka,_myjnia_samochodowa_02.jpg",
+  "archivo": "car-wash.jpg",
+  "descartadas": []
+ },
+ "souvenir": {
+  "titulo": "File:Quito Panecillo shopping.jpg",
+  "licencia": "CC BY-SA 3.0",
+  "autor": "Cayambe",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Quito_Panecillo_shopping.jpg",
+  "archivo": "souvenir.jpg",
+  "descartadas": []
+ },
+ "sleeping bag": {
+  "titulo": "File:Nomad, OutDoor 2018, Friedrichshafen (1X7A0320).jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Matti Blume",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Nomad,_OutDoor_2018,_Friedrichshafen_(1X7A0320).jpg",
+  "archivo": "sleeping-bag.jpg",
+  "descartadas": []
+ },
+ "flood": {
+  "titulo": "File:Flooded Albizia Saman (rain tree) in the Mekong.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Basile Morin",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Flooded_Albizia_Saman_(rain_tree)_in_the_Mekong.jpg",
+  "archivo": "flood.jpg",
+  "descartadas": []
+ },
+ "drought": {
+  "titulo": "File:Klimawandel 003 2016 06 06.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Friedrich Haag",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Klimawandel_003_2016_06_06.jpg",
+  "archivo": "drought.jpg",
+  "descartadas": []
+ },
+ "oats": {
+  "titulo": "File:Rolled oats.jpg",
+  "licencia": "Public domain",
+  "autor": "en:user:Hankwang",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Rolled_oats.jpg",
+  "archivo": "oats.jpg",
+  "descartadas": []
+ },
+ "jam": {
+  "titulo": "File:Jam jar, Kazakhstan.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Nurken",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Jam_jar,_Kazakhstan.jpg",
+  "archivo": "jam.jpg",
+  "descartadas": []
+ },
+ "jar": {
+  "titulo": "File:Illuminated wooden shelf with many glass jars containing cookies for sale in Tokyo.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Basile Morin",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Illuminated_wooden_shelf_with_many_glass_jars_containing_cookies_for_sale_in_Tokyo.jpg",
+  "archivo": "jar.jpg",
+  "descartadas": []
+ },
+ "loaf": {
+  "titulo": "File:Breads of Russia.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Dmitry Makeev",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Breads_of_Russia.jpg",
+  "archivo": "loaf.jpg",
+  "descartadas": []
+ },
+ "bunch": {
+  "titulo": "File:Bunch of bananas on sale.jpg",
+  "licencia": "CC0",
+  "autor": "Wilfredo Rodríguez (Wilfredor)",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bunch_of_bananas_on_sale.jpg",
+  "archivo": "bunch.jpg",
+  "descartadas": []
+ },
+ "furniture": {
+  "titulo": "File:Carved wooden bench furniture and crafts at Heuan Chan heritage house in Luang Prabang Laos.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Basile Morin",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Carved_wooden_bench_furniture_and_crafts_at_Heuan_Chan_heritage_house_in_Luang_Prabang_Laos.jpg",
+  "archivo": "furniture.jpg",
+  "descartadas": []
+ },
+ "jail": {
+  "titulo": "File:Prison Bars Jail Cell.jpg",
+  "licencia": "CC BY 2.0",
+  "autor": "Jobs For Felons Hub",
+  "licencia_url": "https://creativecommons.org/licenses/by/2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Prison_Bars_Jail_Cell.jpg",
+  "archivo": "jail.jpg",
+  "descartadas": []
+ },
+ "town hall": {
+  "titulo": "File:Town hall of Aosta (3).jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Krzysztof Golik",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Town_hall_of_Aosta_(3).jpg",
+  "archivo": "town-hall.jpg",
+  "descartadas": []
+ },
+ "courthouse": {
+  "titulo": "File:North Butte County Courthouse at sunset.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Frank Schulenburg",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:North_Butte_County_Courthouse_at_sunset.jpg",
+  "archivo": "courthouse.jpg",
+  "descartadas": []
+ },
+ "embassy": {
+  "titulo": "File:German Embassy Ottawa.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Matti Blume",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:German_Embassy_Ottawa.jpg",
+  "archivo": "embassy.jpg",
+  "descartadas": []
+ },
+ "haunted": {
+  "titulo": "File:Morgan House Kalimpong 3.jpg",
+  "licencia": "CC0",
+  "autor": "Subhrajyoti07",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Morgan_House_Kalimpong_3.jpg",
+  "archivo": "haunted.jpg",
+  "descartadas": []
+ },
+ "farther": {
+  "titulo": "File:A5 with Frankfurt airport on the horizon - Autobahn A5 mit Flughafen Frankfurt am Horizont - 02.jpg",
+  "licencia": "CC BY-SA 3.0",
+  "autor": "Norbert Nagel",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:A5_with_Frankfurt_airport_on_the_horizon_-_Autobahn_A5_mit_Flughafen_Frankfurt_am_Horizont_-_02.jpg",
+  "archivo": "farther.jpg",
+  "descartadas": []
+ },
+ "midnight": {
+  "titulo": "File:London, Greenwich, Royal Greenwich Observatory -- 2016 -- 4745-6-8.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Dietmar Rabich",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:London,_Greenwich,_Royal_Greenwich_Observatory_--_2016_--_4745-6-8.jpg",
+  "archivo": "midnight.jpg",
+  "descartadas": []
+ }
+}

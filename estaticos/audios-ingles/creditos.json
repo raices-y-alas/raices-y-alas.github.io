@@ -1,0 +1,2570 @@
+{
+ "goodbye": {
+  "archivo": "goodbye.mp3",
+  "titulo": "File:En-us-goodbye.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-goodbye.ogg"
+ },
+ "green": {
+  "archivo": "green.mp3",
+  "titulo": "File:En-us-green.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-green.ogg"
+ },
+ "orange": {
+  "archivo": "orange.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Aquild-orange.wav",
+  "autor": "Speaker: Aquild Recorder: Aquild",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Aquild-orange.wav"
+ },
+ "pen": {
+  "archivo": "pen.mp3",
+  "titulo": "File:En-us-pen.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-pen.ogg"
+ },
+ "notebook": {
+  "archivo": "notebook.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-notebook.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-notebook.wav"
+ },
+ "backpack": {
+  "archivo": "backpack.mp3",
+  "titulo": "File:En-uk-backpack.ogg",
+  "autor": "Association Shtooka, Judith Franck",
+  "licencia": "CC BY 3.0 us",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-backpack.ogg"
+ },
+ "ruler": {
+  "archivo": "ruler.mp3",
+  "titulo": "File:En-us-ruler.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ruler.ogg"
+ },
+ "computer": {
+  "archivo": "computer.mp3",
+  "titulo": "File:En-us-computer.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-computer.ogg"
+ },
+ "clock": {
+  "archivo": "clock.mp3",
+  "titulo": "File:En-us-clock.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-clock.ogg"
+ },
+ "eraser": {
+  "archivo": "eraser.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-eraser.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-eraser.wav"
+ },
+ "desk": {
+  "archivo": "desk.mp3",
+  "titulo": "File:En-us-desk.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-desk.ogg"
+ },
+ "dictionary": {
+  "archivo": "dictionary.mp3",
+  "titulo": "File:En-us-dictionary.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dictionary.ogg"
+ },
+ "twenty": {
+  "archivo": "twenty.mp3",
+  "titulo": "File:En-us-twenty.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-twenty.ogg"
+ },
+ "engineer": {
+  "archivo": "engineer.mp3",
+  "titulo": "File:En-us-engineer.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-engineer.ogg"
+ },
+ "firefighter": {
+  "archivo": "firefighter.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-firefighter.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-firefighter.wav"
+ },
+ "soccer": {
+  "archivo": "soccer.mp3",
+  "titulo": "File:LL-Q1860 (eng)-StalJosA-Soccer.wav",
+  "autor": "Speaker: StalJosA Recorder: StalJosA",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-StalJosA-Soccer.wav"
+ },
+ "basketball": {
+  "archivo": "basketball.mp3",
+  "titulo": "File:En-us-basketball.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-basketball.ogg"
+ },
+ "baseball": {
+  "archivo": "baseball.mp3",
+  "titulo": "File:En-us-baseball.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-baseball.ogg"
+ },
+ "tennis": {
+  "archivo": "tennis.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-tennis.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-tennis.wav"
+ },
+ "boxing": {
+  "archivo": "boxing.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-boxing.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-boxing.wav"
+ },
+ "music": {
+  "archivo": "music.mp3",
+  "titulo": "File:En-us-music.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-music.ogg"
+ },
+ "Mexican": {
+  "archivo": "mexican.mp3",
+  "titulo": "File:En-au-Mexican.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-Mexican.ogg"
+ },
+ "Canada": {
+  "archivo": "canada.mp3",
+  "titulo": "File:En-us-Canada.ogg",
+  "autor": "EncycloPetey",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Canada.ogg"
+ },
+ "married": {
+  "archivo": "married.mp3",
+  "titulo": "File:En-us-married.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-married.ogg"
+ },
+ "single": {
+  "archivo": "single.mp3",
+  "titulo": "File:En-us-single.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-single.ogg"
+ },
+ "father": {
+  "archivo": "father.mp3",
+  "titulo": "File:En-us-father.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-father.ogg"
+ },
+ "cousin": {
+  "archivo": "cousin.mp3",
+  "titulo": "File:En-us-cousin.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cousin.ogg"
+ },
+ "cat": {
+  "archivo": "cat.mp3",
+  "titulo": "File:En-us-cat.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cat.ogg"
+ },
+ "monkey": {
+  "archivo": "monkey.mp3",
+  "titulo": "File:En-us-monkey.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-monkey.ogg"
+ },
+ "elephant": {
+  "archivo": "elephant.mp3",
+  "titulo": "File:En-us-elephant.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-elephant.ogg"
+ },
+ "parrot": {
+  "archivo": "parrot.mp3",
+  "titulo": "File:En-us-parrot.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-parrot.ogg"
+ },
+ "eye": {
+  "archivo": "eye.mp3",
+  "titulo": "File:En-us-eye.ogg",
+  "autor": "No machine-readable author provided. Muke assumed (based on copyright claims).",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-eye.ogg"
+ },
+ "ear": {
+  "archivo": "ear.mp3",
+  "titulo": "File:En-us-ear.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ear.ogg"
+ },
+ "dress": {
+  "archivo": "dress.mp3",
+  "titulo": "File:En-us-dress.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dress.ogg"
+ },
+ "shirt": {
+  "archivo": "shirt.mp3",
+  "titulo": "File:En-us-shirt.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-shirt.ogg"
+ },
+ "jeans": {
+  "archivo": "jeans.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-jeans.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-jeans.wav"
+ },
+ "socks": {
+  "archivo": "socks.mp3",
+  "titulo": "File:En-uk-socks.ogg",
+  "autor": "Association Shtooka, Judith Franck",
+  "licencia": "CC BY 3.0 us",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-socks.ogg"
+ },
+ "glasses": {
+  "archivo": "glasses.mp3",
+  "titulo": "File:En-uk-glasses.ogg",
+  "autor": "Association Shtooka, Judith Franck",
+  "licencia": "CC BY 3.0 us",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-glasses.ogg"
+ },
+ "tall": {
+  "archivo": "tall.mp3",
+  "titulo": "File:En-us-tall.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tall.ogg"
+ },
+ "curly": {
+  "archivo": "curly.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-curly.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-curly.wav"
+ },
+ "worn": {
+  "archivo": "worn.mp3",
+  "titulo": "File:En-us-worn.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-worn.ogg"
+ },
+ "kitchen": {
+  "archivo": "kitchen.mp3",
+  "titulo": "File:En-us-kitchen.ogg",
+  "autor": "EncycloPetey",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-kitchen.ogg"
+ },
+ "living room": {
+  "archivo": "living-room.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vininn126-living room.wav",
+  "autor": "Speaker: Vininn126 Recorder: Vininn126",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vininn126-living_room.wav"
+ },
+ "garden": {
+  "archivo": "garden.mp3",
+  "titulo": "File:En-us-garden.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-garden.ogg"
+ },
+ "bed": {
+  "archivo": "bed.mp3",
+  "titulo": "File:En-us-bed.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg"
+ },
+ "lamp": {
+  "archivo": "lamp.mp3",
+  "titulo": "File:En-us-lamp.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lamp.ogg"
+ },
+ "mirror": {
+  "archivo": "mirror.mp3",
+  "titulo": "File:En-us-mirror.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mirror.ogg"
+ },
+ "bathtub": {
+  "archivo": "bathtub.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vininn126-bathtub.wav",
+  "autor": "Speaker: Vininn126 Recorder: Vininn126",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vininn126-bathtub.wav"
+ },
+ "fridge": {
+  "archivo": "fridge.mp3",
+  "titulo": "File:En-uk-fridge.ogg",
+  "autor": "Association Shtooka, Judith Franck",
+  "licencia": "CC BY 3.0 us",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-fridge.ogg"
+ },
+ "sink": {
+  "archivo": "sink.mp3",
+  "titulo": "File:En-us-sink.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sink.ogg"
+ },
+ "cupboard": {
+  "archivo": "cupboard.mp3",
+  "titulo": "File:En-us-cupboard.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cupboard.ogg"
+ },
+ "house": {
+  "archivo": "house.mp3",
+  "titulo": "File:En-uk-house.ogg",
+  "autor": "Association Shtooka, Judith Franck",
+  "licencia": "CC BY 3.0 us",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-house.ogg"
+ },
+ "under": {
+  "archivo": "under.mp3",
+  "titulo": "File:En-us-under.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-under.ogg"
+ },
+ "next to": {
+  "archivo": "next-to.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-next to.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-next_to.wav"
+ },
+ "cheap": {
+  "archivo": "cheap.mp3",
+  "titulo": "File:En-uk-cheap.ogg",
+  "autor": "Association Shtooka, Judith Franck",
+  "licencia": "CC BY 3.0 us",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-cheap.ogg"
+ },
+ "bread": {
+  "archivo": "bread.mp3",
+  "titulo": "File:En-us-bread.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bread.ogg"
+ },
+ "egg": {
+  "archivo": "egg.mp3",
+  "titulo": "File:En-us-egg.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-egg.ogg"
+ },
+ "fish": {
+  "archivo": "fish.mp3",
+  "titulo": "File:En-us-fish.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fish.ogg"
+ },
+ "apple": {
+  "archivo": "apple.mp3",
+  "titulo": "File:En-us-apple.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-apple.ogg"
+ },
+ "strawberry": {
+  "archivo": "strawberry.mp3",
+  "titulo": "File:En-us-strawberry.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-strawberry.ogg"
+ },
+ "grapes": {
+  "archivo": "grapes.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-grapes.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-grapes.wav"
+ },
+ "water": {
+  "archivo": "water.mp3",
+  "titulo": "File:En-us-water.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-water.ogg"
+ },
+ "coffee": {
+  "archivo": "coffee.mp3",
+  "titulo": "File:En-us-coffee.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-coffee.ogg"
+ },
+ "tea": {
+  "archivo": "tea.mp3",
+  "titulo": "File:En-us-tea.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tea.ogg"
+ },
+ "knife": {
+  "archivo": "knife.mp3",
+  "titulo": "File:En-us-knife.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-knife.ogg"
+ },
+ "spoon": {
+  "archivo": "spoon.mp3",
+  "titulo": "File:En-us-spoon.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-spoon.ogg"
+ },
+ "fork": {
+  "archivo": "fork.mp3",
+  "titulo": "File:En-us-fork.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fork.ogg"
+ },
+ "spicy": {
+  "archivo": "spicy.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-spicy.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-spicy.wav"
+ },
+ "salty": {
+  "archivo": "salty.mp3",
+  "titulo": "File:En-au-salty.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-salty.ogg"
+ },
+ "cut": {
+  "archivo": "cut.mp3",
+  "titulo": "File:En-us-cut.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cut.ogg"
+ },
+ "boil": {
+  "archivo": "boil.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-boil.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-boil.wav"
+ },
+ "boiled": {
+  "archivo": "boiled.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-boiled.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-boiled.wav"
+ },
+ "baked": {
+  "archivo": "baked.mp3",
+  "titulo": "File:En-au-baked.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-baked.ogg"
+ },
+ "eat": {
+  "archivo": "eat.mp3",
+  "titulo": "File:En-us-eat.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-eat.ogg"
+ },
+ "drink": {
+  "archivo": "drink.mp3",
+  "titulo": "File:En-us-drink.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-drink.ogg"
+ },
+ "twentieth": {
+  "archivo": "twentieth.mp3",
+  "titulo": "File:En-us-twentieth.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-twentieth.ogg"
+ },
+ "birthday": {
+  "archivo": "birthday.mp3",
+  "titulo": "File:En-us-birthday.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-birthday.ogg"
+ },
+ "address": {
+  "archivo": "address.mp3",
+  "titulo": "File:En-us-address.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-address.ogg"
+ },
+ "arrive": {
+  "archivo": "arrive.mp3",
+  "titulo": "File:En-us-arrive.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-arrive.ogg"
+ },
+ "them": {
+  "archivo": "them.mp3",
+  "titulo": "File:En-us-them.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-them.ogg"
+ },
+ "take": {
+  "archivo": "take.mp3",
+  "titulo": "File:En-us-take.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-take.ogg"
+ },
+ "left": {
+  "archivo": "left.mp3",
+  "titulo": "File:En-us-left.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-left.ogg"
+ },
+ "known": {
+  "archivo": "known.mp3",
+  "titulo": "File:En-us-known.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-known.ogg"
+ },
+ "post office": {
+  "archivo": "post-office.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-post office.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-post_office.wav"
+ },
+ "drugstore": {
+  "archivo": "drugstore.mp3",
+  "titulo": "File:En-uk-drugstore.ogg",
+  "autor": "Association Shtooka, Judith Franck",
+  "licencia": "CC BY 3.0 us",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-drugstore.ogg"
+ },
+ "movie theater": {
+  "archivo": "movie-theater.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-movie theater.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-movie_theater.wav"
+ },
+ "gas station": {
+  "archivo": "gas-station.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-gas station.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-gas_station.wav"
+ },
+ "police station": {
+  "archivo": "police-station.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-police station.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-police_station.wav"
+ },
+ "bus station": {
+  "archivo": "bus-station.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-bus station.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-bus_station.wav"
+ },
+ "monument": {
+  "archivo": "monument.mp3",
+  "titulo": "File:En-us-monument.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-monument.ogg"
+ },
+ "Thursday": {
+  "archivo": "thursday.mp3",
+  "titulo": "File:En-us-Thursday.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Thursday.ogg"
+ },
+ "spring": {
+  "archivo": "spring.mp3",
+  "titulo": "File:En-us-spring.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-spring.ogg"
+ },
+ "fall": {
+  "archivo": "fall.mp3",
+  "titulo": "File:En-us-fall.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fall.ogg"
+ },
+ "winter": {
+  "archivo": "winter.mp3",
+  "titulo": "File:En-us-winter.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-winter.ogg"
+ },
+ "quarter": {
+  "archivo": "quarter.mp3",
+  "titulo": "File:En-us-quarter.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-quarter.ogg"
+ },
+ "turn": {
+  "archivo": "turn.mp3",
+  "titulo": "File:En-us-turn.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-turn.ogg"
+ },
+ "cross": {
+  "archivo": "cross.mp3",
+  "titulo": "File:En-us-cross.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cross.ogg"
+ },
+ "closed": {
+  "archivo": "closed.mp3",
+  "titulo": "File:En-us-closed.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-closed.ogg"
+ },
+ "see": {
+  "archivo": "see.mp3",
+  "titulo": "File:En-us-see.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-see.ogg"
+ },
+ "look": {
+  "archivo": "look.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-look.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-look.wav"
+ },
+ "piano": {
+  "archivo": "piano.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-piano.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-piano.wav"
+ },
+ "trumpet": {
+  "archivo": "trumpet.mp3",
+  "titulo": "File:En-us-trumpet.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-trumpet.ogg"
+ },
+ "saxophone": {
+  "archivo": "saxophone.mp3",
+  "titulo": "File:En-us-saxophone.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-saxophone.ogg"
+ },
+ "chess": {
+  "archivo": "chess.mp3",
+  "titulo": "File:En-us-chess.ogg",
+  "autor": "BirdHopper",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-chess.ogg"
+ },
+ "camping": {
+  "archivo": "camping.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-camping.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-camping.wav"
+ },
+ "dance": {
+  "archivo": "dance.mp3",
+  "titulo": "File:En-us-dance.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dance.ogg"
+ },
+ "photos": {
+  "archivo": "photos.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Back ache-photos.wav",
+  "autor": "Speaker: Back ache Recorder: Back ache",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-photos.wav"
+ },
+ "gym": {
+  "archivo": "gym.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vininn126-gym.wav",
+  "autor": "Speaker: Vininn126 Recorder: Vininn126",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vininn126-gym.wav"
+ },
+ "vacuum": {
+  "archivo": "vacuum.mp3",
+  "titulo": "File:En-us-vacuum.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-vacuum.ogg"
+ },
+ "relaxing": {
+  "archivo": "relaxing.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-relaxing.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-relaxing.wav"
+ },
+ "tiring": {
+  "archivo": "tiring.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-tiring.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-tiring.wav"
+ },
+ "swum": {
+  "archivo": "swum.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Pvanp7-swum.wav",
+  "autor": "Speaker: Pvanp7 Recorder: Pvanp7",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Pvanp7-swum.wav"
+ },
+ "ride": {
+  "archivo": "ride.mp3",
+  "titulo": "File:En-us-ride.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ride.ogg"
+ },
+ "ridden": {
+  "archivo": "ridden.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-ridden.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-ridden.wav"
+ },
+ "draw": {
+  "archivo": "draw.mp3",
+  "titulo": "File:En-us-draw.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-draw.ogg"
+ },
+ "do": {
+  "archivo": "do.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-do.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-do.wav"
+ },
+ "did": {
+  "archivo": "did.mp3",
+  "titulo": "File:En-ca-did.ogg",
+  "autor": "No machine-readable author provided. Tawker assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-ca-did.ogg"
+ },
+ "done": {
+  "archivo": "done.mp3",
+  "titulo": "File:En-ca-done.ogg",
+  "autor": "No machine-readable author provided. Tawker assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-ca-done.ogg"
+ },
+ "rainy": {
+  "archivo": "rainy.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-rainy.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-rainy.wav"
+ },
+ "windy": {
+  "archivo": "windy.mp3",
+  "titulo": "File:En-au-windy.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-windy.ogg"
+ },
+ "foggy": {
+  "archivo": "foggy.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-foggy.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-foggy.wav"
+ },
+ "storm": {
+  "archivo": "storm.mp3",
+  "titulo": "File:En-us-storm.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-storm.ogg"
+ },
+ "cold": {
+  "archivo": "cold.mp3",
+  "titulo": "File:En-us-cold.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cold.ogg"
+ },
+ "warm": {
+  "archivo": "warm.mp3",
+  "titulo": "File:En-us-warm.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-warm.ogg"
+ },
+ "cool": {
+  "archivo": "cool.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-cool.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-cool.wav"
+ },
+ "freezing": {
+  "archivo": "freezing.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-freezing.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-freezing.wav"
+ },
+ "pumpkin": {
+  "archivo": "pumpkin.mp3",
+  "titulo": "File:En-us-pumpkin.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-pumpkin.ogg"
+ },
+ "turkey": {
+  "archivo": "turkey.mp3",
+  "titulo": "File:En-us-Turkey.ogg",
+  "autor": "EncycloPetey",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Turkey.ogg"
+ },
+ "Christmas tree": {
+  "archivo": "christmas-tree.mp3",
+  "titulo": "File:En-us-Christmas tree.oga",
+  "autor": "Paul2520",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Christmas_tree.oga"
+ },
+ "present": {
+  "archivo": "present.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-present.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-present.wav"
+ },
+ "candles": {
+  "archivo": "candles.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Wodencafe-candles.wav",
+  "autor": "Speaker: Wodencafe Recorder: Wodencafe",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-candles.wav"
+ },
+ "birthday cake": {
+  "archivo": "birthday-cake.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-birthday cake.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-birthday_cake.wav"
+ },
+ "heart": {
+  "archivo": "heart.mp3",
+  "titulo": "File:En-us-heart.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-heart.ogg"
+ },
+ "snow": {
+  "archivo": "snow.mp3",
+  "titulo": "File:En-us-snow.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-snow.ogg"
+ },
+ "hotter": {
+  "archivo": "hotter.mp3",
+  "titulo": "File:En-au-hotter.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-hotter.ogg"
+ },
+ "happier": {
+  "archivo": "happier.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-happier.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-happier.wav"
+ },
+ "mountain": {
+  "archivo": "mountain.mp3",
+  "titulo": "File:En-us-mountain.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mountain.ogg"
+ },
+ "get": {
+  "archivo": "get.mp3",
+  "titulo": "File:En-us-get.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-get.ogg"
+ },
+ "start": {
+  "archivo": "start.mp3",
+  "titulo": "File:En-us-start.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-start.ogg"
+ },
+ "headphones": {
+  "archivo": "headphones.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Aadenboy-headphones.wav",
+  "autor": "Speaker: Aadenboy Recorder: Aadenboy",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Aadenboy-headphones.wav"
+ },
+ "charger": {
+  "archivo": "charger.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-charger.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-charger.wav"
+ },
+ "wallet": {
+  "archivo": "wallet.mp3",
+  "titulo": "File:En-au-wallet.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-wallet.ogg"
+ },
+ "keys": {
+  "archivo": "keys.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Wodencafe-keys.wav",
+  "autor": "Speaker: Wodencafe Recorder: Wodencafe",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-keys.wav"
+ },
+ "water bottle": {
+  "archivo": "water-bottle.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-water bottle.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-water_bottle.wav"
+ },
+ "lunch box": {
+  "archivo": "lunch-box.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-lunch box.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-lunch_box.wav"
+ },
+ "laptop": {
+  "archivo": "laptop.mp3",
+  "titulo": "File:En-us-laptop.ogg",
+  "autor": "G. Allen Morris III",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-laptop.ogg"
+ },
+ "cell phone": {
+  "archivo": "cell-phone.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-cell phone.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-cell_phone.wav"
+ },
+ "term": {
+  "archivo": "term.mp3",
+  "titulo": "File:En-us-term.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-term.ogg"
+ },
+ "small talk": {
+  "archivo": "small-talk.mp3",
+  "titulo": "File:En-au-small talk.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-small_talk.ogg"
+ },
+ "homework": {
+  "archivo": "homework.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-homework.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-homework.wav"
+ },
+ "amusement park": {
+  "archivo": "amusement-park.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-amusement park.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-amusement_park.wav"
+ },
+ "art gallery": {
+  "archivo": "art-gallery.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-art gallery.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-art_gallery.wav"
+ },
+ "bowling alley": {
+  "archivo": "bowling-alley.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-bowling alley.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-bowling_alley.wav"
+ },
+ "fair": {
+  "archivo": "fair.mp3",
+  "titulo": "File:En-us-fair.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fair.ogg"
+ },
+ "wolf": {
+  "archivo": "wolf.mp3",
+  "titulo": "File:En-us-wolf.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wolf.ogg"
+ },
+ "giraffe": {
+  "archivo": "giraffe.mp3",
+  "titulo": "File:En-us-giraffe.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-giraffe.ogg"
+ },
+ "snake": {
+  "archivo": "snake.mp3",
+  "titulo": "File:En-us-snake.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-snake.ogg"
+ },
+ "crocodile": {
+  "archivo": "crocodile.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-crocodile.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-crocodile.wav"
+ },
+ "shark": {
+  "archivo": "shark.mp3",
+  "titulo": "File:En-us-shark.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-shark.ogg"
+ },
+ "bored": {
+  "archivo": "bored.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Wodencafe-bored.wav",
+  "autor": "Speaker: Wodencafe Recorder: Wodencafe",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-bored.wav"
+ },
+ "be": {
+  "archivo": "be.mp3",
+  "titulo": "File:En-us-be.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-be.ogg"
+ },
+ "was": {
+  "archivo": "was.mp3",
+  "titulo": "File:En-us-was.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-was.ogg"
+ },
+ "say": {
+  "archivo": "say.mp3",
+  "titulo": "File:En-us-say.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-say.ogg"
+ },
+ "told": {
+  "archivo": "told.mp3",
+  "titulo": "File:En-us-told.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-told.ogg"
+ },
+ "given": {
+  "archivo": "given.mp3",
+  "titulo": "File:En-us-given.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-given.ogg"
+ },
+ "sang": {
+  "archivo": "sang.mp3",
+  "titulo": "File:En-us-sang.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sang.ogg"
+ },
+ "sleep": {
+  "archivo": "sleep.mp3",
+  "titulo": "File:En-us-sleep.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sleep.ogg"
+ },
+ "forest": {
+  "archivo": "forest.mp3",
+  "titulo": "File:En-us-forest.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-forest.ogg"
+ },
+ "island": {
+  "archivo": "island.mp3",
+  "titulo": "File:En-us-island.ogg",
+  "autor": "stalker of Amanda T and Amanda found out Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-island.ogg"
+ },
+ "valley": {
+  "archivo": "valley.mp3",
+  "titulo": "File:En-us-valley.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-valley.ogg"
+ },
+ "canyon": {
+  "archivo": "canyon.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-canyon.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-canyon.wav"
+ },
+ "tournament": {
+  "archivo": "tournament.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-tournament.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-tournament.wav"
+ },
+ "bake sale": {
+  "archivo": "bake-sale.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-bake sale.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-bake_sale.wav"
+ },
+ "car wash": {
+  "archivo": "car-wash.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-car wash.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-car_wash.wav"
+ },
+ "souvenir": {
+  "archivo": "souvenir.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-souvenir.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-souvenir.wav"
+ },
+ "hiking": {
+  "archivo": "hiking.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-hiking.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-hiking.wav"
+ },
+ "won": {
+  "archivo": "won.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Pvanp7-won.wav",
+  "autor": "Speaker: Pvanp7 Recorder: Pvanp7",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Pvanp7-won.wav"
+ },
+ "lost": {
+  "archivo": "lost.mp3",
+  "titulo": "File:En-uk-lost.ogg",
+  "autor": "No machine-readable author provided. Celestianpower assumed (based on copyright claims).",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-lost.ogg"
+ },
+ "scientist": {
+  "archivo": "scientist.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-scientist.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-scientist.wav"
+ },
+ "journalist": {
+  "archivo": "journalist.mp3",
+  "titulo": "File:En-uk-journalist.ogg",
+  "autor": "Association Shtooka, Judith Franck",
+  "licencia": "CC BY 3.0 us",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-journalist.ogg"
+ },
+ "pilot": {
+  "archivo": "pilot.mp3",
+  "titulo": "File:En-us-pilot.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-pilot.ogg"
+ },
+ "plumber": {
+  "archivo": "plumber.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-plumber.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-plumber.wav"
+ },
+ "electrician": {
+  "archivo": "electrician.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-electrician.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-electrician.wav"
+ },
+ "hairdresser": {
+  "archivo": "hairdresser.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-hairdresser.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-hairdresser.wav"
+ },
+ "truck driver": {
+  "archivo": "truck-driver.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-truck driver.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-truck_driver.wav"
+ },
+ "veterinarian": {
+  "archivo": "veterinarian.mp3",
+  "titulo": "File:En-us-veterinarian.ogg",
+  "autor": "CavinSays",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-veterinarian.ogg"
+ },
+ "motorcycle": {
+  "archivo": "motorcycle.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-motorcycle.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-motorcycle.wav"
+ },
+ "sleeping bag": {
+  "archivo": "sleeping-bag.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-sleeping bag.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-sleeping_bag.wav"
+ },
+ "campfire": {
+  "archivo": "campfire.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-campfire.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-campfire.wav"
+ },
+ "flashlight": {
+  "archivo": "flashlight.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-flashlight.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-flashlight.wav"
+ },
+ "compass": {
+  "archivo": "compass.mp3",
+  "titulo": "File:En-us-compass.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-compass.ogg"
+ },
+ "lightning": {
+  "archivo": "lightning.mp3",
+  "titulo": "File:En-us-lightning.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lightning.ogg"
+ },
+ "hurricane": {
+  "archivo": "hurricane.mp3",
+  "titulo": "File:En-us-hurricane.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hurricane.ogg"
+ },
+ "flood": {
+  "archivo": "flood.mp3",
+  "titulo": "File:En-us-flood.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-flood.ogg"
+ },
+ "drought": {
+  "archivo": "drought.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-drought.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-drought.wav"
+ },
+ "grown": {
+  "archivo": "grown.mp3",
+  "titulo": "File:En-us-grown.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-grown.ogg"
+ },
+ "throw": {
+  "archivo": "throw.mp3",
+  "titulo": "File:En-us-throw.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-throw.ogg"
+ },
+ "built": {
+  "archivo": "built.mp3",
+  "titulo": "File:En-us-built.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-built.ogg"
+ },
+ "chose": {
+  "archivo": "chose.mp3",
+  "titulo": "File:En-us-chose.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-chose.ogg"
+ },
+ "chosen": {
+  "archivo": "chosen.mp3",
+  "titulo": "File:En-us-chosen.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-chosen.ogg"
+ },
+ "prediction": {
+  "archivo": "prediction.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-prediction.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-prediction.wav"
+ },
+ "sunscreen": {
+  "archivo": "sunscreen.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-sunscreen.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-sunscreen.wav"
+ },
+ "who": {
+  "archivo": "who.mp3",
+  "titulo": "File:En-us-who.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-who.ogg"
+ },
+ "enough": {
+  "archivo": "enough.mp3",
+  "titulo": "File:En-us-enough.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-enough.ogg"
+ },
+ "airline": {
+  "archivo": "airline.mp3",
+  "titulo": "File:LL-Q1860 (eng)-TranqyPoo-airline.wav",
+  "autor": "Speaker: TranqyPoo Recorder: TranqyPoo",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-TranqyPoo-airline.wav"
+ },
+ "fishing": {
+  "archivo": "fishing.mp3",
+  "titulo": "File:En-us-fishing.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fishing.ogg"
+ },
+ "until": {
+  "archivo": "until.mp3",
+  "titulo": "File:En-us-until.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-until.ogg"
+ },
+ "lend": {
+  "archivo": "lend.mp3",
+  "titulo": "File:En-us-lend.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lend.ogg"
+ },
+ "lent": {
+  "archivo": "lent.mp3",
+  "titulo": "File:En-us-lent.ogg",
+  "autor": "Whitecane17",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lent.ogg"
+ },
+ "mind": {
+  "archivo": "mind.mp3",
+  "titulo": "File:En-us-mind.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mind.ogg"
+ },
+ "minded": {
+  "archivo": "minded.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-minded.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-minded.wav"
+ },
+ "jam": {
+  "archivo": "jam.mp3",
+  "titulo": "File:En-us-jam.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-jam.ogg"
+ },
+ "carton": {
+  "archivo": "carton.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-carton.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-carton.wav"
+ },
+ "loaf": {
+  "archivo": "loaf.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-loaf.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-loaf.wav"
+ },
+ "luggage": {
+  "archivo": "luggage.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-luggage.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-luggage.wav"
+ },
+ "furniture": {
+  "archivo": "furniture.mp3",
+  "titulo": "File:En-us-furniture.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-furniture.ogg"
+ },
+ "knitting": {
+  "archivo": "knitting.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-knitting.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-knitting.wav"
+ },
+ "try on": {
+  "archivo": "try-on.mp3",
+  "titulo": "File:En-au-try on.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-try_on.ogg"
+ },
+ "take up": {
+  "archivo": "take-up.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-take up.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-take_up.wav"
+ },
+ "weighed": {
+  "archivo": "weighed.mp3",
+  "titulo": "File:LL-Q1860 (eng)-I learned some phrases-weighed.wav",
+  "autor": "Speaker: I learned some phrases Recorder: I learned some phrases",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-I_learned_some_phrases-weighed.wav"
+ },
+ "forehead": {
+  "archivo": "forehead.mp3",
+  "titulo": "File:En-us-forehead.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-forehead.ogg"
+ },
+ "cheek": {
+  "archivo": "cheek.mp3",
+  "titulo": "File:En-us-cheek.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cheek.ogg"
+ },
+ "wrist": {
+  "archivo": "wrist.mp3",
+  "titulo": "File:En-us-wrist.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wrist.ogg"
+ },
+ "ankle": {
+  "archivo": "ankle.mp3",
+  "titulo": "File:En-us-ankle.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ankle.ogg"
+ },
+ "thief": {
+  "archivo": "thief.mp3",
+  "titulo": "File:En-us-thief.ogg",
+  "autor": "TreeMama",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-thief.ogg"
+ },
+ "burglar": {
+  "archivo": "burglar.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-burglar.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-burglar.wav"
+ },
+ "suspect": {
+  "archivo": "suspect.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Wodencafe-suspect.wav",
+  "autor": "Speaker: Wodencafe Recorder: Wodencafe",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-suspect.wav"
+ },
+ "clue": {
+  "archivo": "clue.mp3",
+  "titulo": "File:En-au-clue.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-clue.ogg"
+ },
+ "detective": {
+  "archivo": "detective.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-detective.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-detective.wav"
+ },
+ "jail": {
+  "archivo": "jail.mp3",
+  "titulo": "File:En-us-jail.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-jail.ogg"
+ },
+ "ghost": {
+  "archivo": "ghost.mp3",
+  "titulo": "File:En-us-ghost.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ghost.ogg"
+ },
+ "gloves": {
+  "archivo": "gloves.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-gloves.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-gloves.wav"
+ },
+ "steal": {
+  "archivo": "steal.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-steal.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-steal.wav"
+ },
+ "arrest": {
+  "archivo": "arrest.mp3",
+  "titulo": "File:En-us-arrest.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-arrest.ogg"
+ },
+ "solve": {
+  "archivo": "solve.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-solve.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-solve.wav"
+ },
+ "bleed": {
+  "archivo": "bleed.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-bleed.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-bleed.wav"
+ },
+ "bled": {
+  "archivo": "bled.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-bled.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-bled.wav"
+ },
+ "town hall": {
+  "archivo": "town-hall.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-town hall.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-town_hall.wav"
+ },
+ "courthouse": {
+  "archivo": "courthouse.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Qwertygiy-courthouse.wav",
+  "autor": "Speaker: Qwertygiy Recorder: Qwertygiy",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Qwertygiy-courthouse.wav"
+ },
+ "embassy": {
+  "archivo": "embassy.mp3",
+  "titulo": "File:En-us-embassy.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-embassy.ogg"
+ },
+ "parking lot": {
+  "archivo": "parking-lot.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-parking lot.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-parking_lot.wav"
+ },
+ "interview": {
+  "archivo": "interview.mp3",
+  "titulo": "File:En-us-interview.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-interview.ogg"
+ },
+ "lecture": {
+  "archivo": "lecture.mp3",
+  "titulo": "File:En-us-lecture.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lecture.ogg"
+ },
+ "steam": {
+  "archivo": "steam.mp3",
+  "titulo": "File:En-us-steam.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-steam.ogg"
+ },
+ "sushi": {
+  "archivo": "sushi.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-sushi.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-sushi.wav"
+ },
+ "certificate": {
+  "archivo": "certificate.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-certificate.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-certificate.wav"
+ },
+ "hire": {
+  "archivo": "hire.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-hire.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-hire.wav"
+ },
+ "fire": {
+  "archivo": "fire.mp3",
+  "titulo": "File:En-us-fire.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fire.ogg"
+ },
+ "fired": {
+  "archivo": "fired.mp3",
+  "titulo": "File:En-us-fired.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fired.ogg"
+ },
+ "helmet": {
+  "archivo": "helmet.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-helmet.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-helmet.wav"
+ },
+ "repair": {
+  "archivo": "repair.mp3",
+  "titulo": "File:En-us-repair.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-repair.ogg"
+ },
+ "remind": {
+  "archivo": "remind.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-remind.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-remind.wav"
+ },
+ "apologize": {
+  "archivo": "apologize.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-apologize.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-apologize.wav"
+ },
+ "Swiss": {
+  "archivo": "swiss.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-Swiss.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-Swiss.wav"
+ },
+ "Peruvian": {
+  "archivo": "peruvian.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-Peruvian.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-Peruvian.wav"
+ },
+ "entrance": {
+  "archivo": "entrance.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-entrance.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-entrance.wav"
+ },
+ "among": {
+  "archivo": "among.mp3",
+  "titulo": "File:En-us-among.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-among.ogg"
+ },
+ "beyond": {
+  "archivo": "beyond.mp3",
+  "titulo": "File:En-us-beyond.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-beyond.ogg"
+ },
+ "wonder": {
+  "archivo": "wonder.mp3",
+  "titulo": "File:En-us-wonder.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wonder.ogg"
+ },
+ "wondered": {
+  "archivo": "wondered.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-wondered.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-wondered.wav"
+ },
+ "stepbrother": {
+  "archivo": "stepbrother.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-stepbrother.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-stepbrother.wav"
+ },
+ "only child": {
+  "archivo": "only-child.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-only child.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-only_child.wav"
+ },
+ "twins": {
+  "archivo": "twins.mp3",
+  "titulo": "File:En-au-twins.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-twins.ogg"
+ },
+ "scarf": {
+  "archivo": "scarf.mp3",
+  "titulo": "File:En-au-scarf.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-scarf.ogg"
+ },
+ "bracelet": {
+  "archivo": "bracelet.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-bracelet.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-bracelet.wav"
+ },
+ "ponytail": {
+  "archivo": "ponytail.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-ponytail.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-ponytail.wav"
+ },
+ "braids": {
+  "archivo": "braids.mp3",
+  "titulo": "File:En-us-braids.ogg",
+  "autor": "BirdHopper",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-braids.ogg"
+ },
+ "scruffy": {
+  "archivo": "scruffy.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-scruffy.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-scruffy.wav"
+ },
+ "dye": {
+  "archivo": "dye.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-dye.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-dye.wav"
+ },
+ "dyed": {
+  "archivo": "dyed.mp3",
+  "titulo": "File:LL-Q1860 (eng)-AnotherFriendlyHuman-dyed.wav",
+  "autor": "Speaker: AnotherFriendlyHuman Recorder: AnotherFriendlyHuman",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-AnotherFriendlyHuman-dyed.wav"
+ },
+ "solar system": {
+  "archivo": "solar-system.mp3",
+  "titulo": "File:LL-Q1860 (eng)-PerfectSoundWhatever-solar system.wav",
+  "autor": "Speaker: PerfectSoundWhatever Recorder: PerfectSoundWhatever",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-PerfectSoundWhatever-solar_system.wav"
+ },
+ "planet": {
+  "archivo": "planet.mp3",
+  "titulo": "File:En-us-planet.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-planet.ogg"
+ },
+ "moon": {
+  "archivo": "moon.mp3",
+  "titulo": "File:En-us-moon.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-moon.ogg"
+ },
+ "black hole": {
+  "archivo": "black-hole.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-black hole.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-black_hole.wav"
+ },
+ "gravity": {
+  "archivo": "gravity.mp3",
+  "titulo": "File:En-us-gravity.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-gravity.ogg"
+ },
+ "astronaut": {
+  "archivo": "astronaut.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Wodencafe-astronaut.wav",
+  "autor": "Speaker: Wodencafe Recorder: Wodencafe",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-astronaut.wav"
+ },
+ "spaceship": {
+  "archivo": "spaceship.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-spaceship.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-spaceship.wav"
+ },
+ "satellite": {
+  "archivo": "satellite.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-satellite.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-satellite.wav"
+ },
+ "crew": {
+  "archivo": "crew.mp3",
+  "titulo": "File:En-us-crew.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-crew.ogg"
+ },
+ "mission": {
+  "archivo": "mission.mp3",
+  "titulo": "File:En-us-mission.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mission.ogg"
+ },
+ "look up": {
+  "archivo": "look-up.mp3",
+  "titulo": "File:En-au-look up.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-look_up.ogg"
+ },
+ "look for": {
+  "archivo": "look-for.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vininn126-look for.wav",
+  "autor": "Speaker: Vininn126 Recorder: Vininn126",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vininn126-look_for.wav"
+ },
+ "look after": {
+  "archivo": "look-after.mp3",
+  "titulo": "File:En-au-look after.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-look_after.ogg"
+ },
+ "look into": {
+  "archivo": "look-into.mp3",
+  "titulo": "File:En-au-look into.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-look_into.ogg"
+ },
+ "look down on": {
+  "archivo": "look-down-on.mp3",
+  "titulo": "File:En-au-look down on.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-look_down_on.ogg"
+ },
+ "password": {
+  "archivo": "password.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-password.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-password.wav"
+ },
+ "upload": {
+  "archivo": "upload.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-upload.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-upload.wav"
+ },
+ "update": {
+  "archivo": "update.mp3",
+  "titulo": "File:En-us-update.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-update.ogg"
+ },
+ "log in": {
+  "archivo": "log-in.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-log in.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-log_in.wav"
+ },
+ "heatwave": {
+  "archivo": "heatwave.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Qwertygiy-heatwave.wav",
+  "autor": "Speaker: Qwertygiy Recorder: Qwertygiy",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Qwertygiy-heatwave.wav"
+ },
+ "hailstorm": {
+  "archivo": "hailstorm.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-hailstorm.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-hailstorm.wav"
+ },
+ "wildfire": {
+  "archivo": "wildfire.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-wildfire.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-wildfire.wav"
+ },
+ "work out": {
+  "archivo": "work-out.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Persent101-work out.wav",
+  "autor": "Speaker: Persent101 Recorder: Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-work_out.wav"
+ },
+ "junk food": {
+  "archivo": "junk-food.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-junk food.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-junk_food.wav"
+ },
+ "phone call": {
+  "archivo": "phone-call.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-phone call.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-phone_call.wav"
+ },
+ "signal": {
+  "archivo": "signal.mp3",
+  "titulo": "File:En-us-signal.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-signal.ogg"
+ },
+ "put through": {
+  "archivo": "put-through.mp3",
+  "titulo": "File:En-au-put through.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-put_through.ogg"
+ },
+ "froze": {
+  "archivo": "froze.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-froze.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-froze.wav"
+ },
+ "in case": {
+  "archivo": "in-case.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-in case.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-in_case.wav"
+ },
+ "essay": {
+  "archivo": "essay.mp3",
+  "titulo": "File:En-us-essay.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-essay.ogg"
+ },
+ "argue": {
+  "archivo": "argue.mp3",
+  "titulo": "File:En-us-argue.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-argue.ogg"
+ },
+ "believe": {
+  "archivo": "believe.mp3",
+  "titulo": "File:En-us-believe.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-believe.ogg"
+ },
+ "believed": {
+  "archivo": "believed.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Wodencafe-believed.wav",
+  "autor": "Speaker: Wodencafe Recorder: Wodencafe",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-believed.wav"
+ },
+ "insist": {
+  "archivo": "insist.mp3",
+  "titulo": "File:En-us-insist.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-insist.ogg"
+ },
+ "vital": {
+  "archivo": "vital.mp3",
+  "titulo": "File:En-us-vital.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-vital.ogg"
+ },
+ "as if": {
+  "archivo": "as-if.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-as if.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-as_if.wav"
+ },
+ "dare": {
+  "archivo": "dare.mp3",
+  "titulo": "File:En-us-dare.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dare.ogg"
+ },
+ "summit": {
+  "archivo": "summit.mp3",
+  "titulo": "File:En-us-summit.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-summit.ogg"
+ },
+ "suggest": {
+  "archivo": "suggest.mp3",
+  "titulo": "File:En-us-suggest.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-suggest.ogg"
+ },
+ "commence": {
+  "archivo": "commence.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-commence.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-commence.wav"
+ },
+ "conclude": {
+  "archivo": "conclude.mp3",
+  "titulo": "File:En-us-conclude.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-conclude.ogg"
+ },
+ "tip of the iceberg": {
+  "archivo": "tip-of-the-iceberg.mp3",
+  "titulo": "File:En-au-tip of the iceberg.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-tip_of_the_iceberg.ogg"
+ },
+ "pull someone's leg": {
+  "archivo": "pull-someone-s-leg.mp3",
+  "titulo": "File:En-au-pull someone's leg.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-pull_someone%27s_leg.ogg"
+ },
+ "thrifty": {
+  "archivo": "thrifty.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-thrifty.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-thrifty.wav"
+ },
+ "hedging": {
+  "archivo": "hedging.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Vealhurl-hedging.wav",
+  "autor": "Speaker: Vealhurl Recorder: Vealhurl",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-hedging.wav"
+ },
+ "put off": {
+  "archivo": "put-off.mp3",
+  "titulo": "File:En-au-put off.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-put_off.ogg"
+ },
+ "bring up": {
+  "archivo": "bring-up.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-bring up.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-bring_up.wav"
+ },
+ "turn down": {
+  "archivo": "turn-down.mp3",
+  "titulo": "File:En-au-turn down.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-turn_down.ogg"
+ },
+ "make out": {
+  "archivo": "make-out.mp3",
+  "titulo": "File:En-au-make out.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-make_out.ogg"
+ },
+ "pick up": {
+  "archivo": "pick-up.mp3",
+  "titulo": "File:LL-Q1860 (eng)-Flame, not lame-pick up.wav",
+  "autor": "Speaker: Flame, not lame Recorder: Flame, not lame",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-pick_up.wav"
+ },
+ "take off": {
+  "archivo": "take-off.mp3",
+  "titulo": "File:En-au-take off.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-take_off.ogg"
+ }
+}
