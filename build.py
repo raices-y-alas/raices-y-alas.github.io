@@ -721,6 +721,38 @@ def emoji_img(e):
     return None
 
 
+def creditos_medios(carpeta):
+    """Créditos (creditos.json) de los audios o fotos que el docente descarga con los scripts de Wikimedia.
+
+    Solo cuenta los archivos que sí existen en estaticos/<carpeta>/.
+    """
+    archivo = ESTATICOS / carpeta / "creditos.json"
+    if not archivo.exists():
+        return {}
+    datos = json.loads(archivo.read_text(encoding="utf-8"))
+    return {k.strip().lower(): c for k, c in datos.items()
+            if c.get("archivo") and (ESTATICOS / carpeta / c["archivo"]).exists()}
+
+
+AUDIOS = creditos_medios("audios-ingles")
+FOTOS_VOCAB = creditos_medios("juegos-fotos")
+
+
+def audios_ingles():
+    """Palabra en inglés → ruta de su pronunciación grabada (para estaticos/voz.js)."""
+    return {k: f"audios-ingles/{c['archivo']}" for k, c in sorted(AUDIOS.items())}
+
+
+def imagen_vocab(v):
+    """Imagen de una palabra del vocabulario: el emoji de Twemoji o, si no tiene, la foto descargada."""
+    if len(v) > 2 and v[2]:
+        return {"img": emoji_img(v[2]), "alt": v[2]}
+    foto = FOTOS_VOCAB.get(str(v[0]).strip().lower())
+    if foto:
+        return {"img": f"juegos-fotos/{foto['archivo']}", "alt": v[0], "foto": 1}
+    return None
+
+
 def libro_ingles():
     """Capítulos del libro de inglés (contenido/libro-ingles.yaml) listos para los juegos.
 
@@ -729,7 +761,7 @@ def libro_ingles():
     caps = []
     for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", []):
         c = dict(c)
-        c["vocab"] = [[v[0], v[1]] + ([{"img": emoji_img(v[2]), "alt": v[2]}] if len(v) > 2 and v[2] else []) for v in c.get("vocab", [])]
+        c["vocab"] = [[v[0], v[1]] + ([imagen_vocab(v)] if imagen_vocab(v) else []) for v in c.get("vocab", [])]
         caps.append(c)
     return caps
 
@@ -786,19 +818,41 @@ def construir_juegos(datos):
   {juego_dia_html("")}
   <div class="juegos-menu">{menu}</div>
 </section>
+<script>window.AUDIOS = {json.dumps(audios_ingles(), ensure_ascii=False)};</script><script src="voz.js?v={version('voz.js')}"></script>
 <link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
 <link rel="stylesheet" href="juegos-arcade.css?v={version('juegos-arcade.css')}"><script src="juegos-arcade.js?v={version('juegos-arcade.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
 {SCRIPT_JUEGO_DIA}
 <p class="creditos-juegos"><a href="clase.html">Panel del docente: registro de clase</a></p>
-<p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.</p>
+<p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.{' Pronunciaciones y fotos: <a href="creditos.html">Wikimedia Commons y Lingua Libre</a> (ver autores y licencias).' if AUDIOS or FOTOS_VOCAB else ''}</p>
 {script_nube()}
 <script src="cartas.js?v={version('cartas.js')}"></script>
 <script src="papa-sala.js?v={version('papa-sala.js')}"></script>
 <script src="juegos.js?v={version('juegos.js')}"></script>"""
     (SALIDA / "juegos.html").write_text(
         pagina("Juegos", contenido, "", "Reto de la semana y juegos para repasar química, sustentabilidad, biología e inglés desde el celular."),
+        encoding="utf-8")
+
+
+def construir_creditos():
+    """creditos.html: autor, licencia y fuente de cada audio y foto de Wikimedia usados en los juegos."""
+    if not (AUDIOS or FOTOS_VOCAB):
+        return
+    def lista(titulo, datos, nota):
+        filas = "".join(
+            f'<li><strong>{esc(k)}</strong>: «{esc(c.get("titulo", "").removeprefix("File:"))}», de {esc(c.get("autor", "Autor desconocido"))}. '
+            f'<a href="{esc(c.get("licencia_url") or c.get("fuente", ""))}">{esc(c.get("licencia", ""))}</a> · '
+            f'<a href="{esc(c.get("fuente", ""))}">Ver en Wikimedia Commons</a></li>'
+            for k, c in sorted(datos.items()))
+        return f'<h2>{titulo} ({len(datos)})</h2><p>{nota}</p><ul class="creditos-lista">{filas}</ul>' if datos else ""
+    contenido = f"""<section class="autor"><h1>Créditos de audios y fotos</h1>
+<p>Los juegos de inglés usan pronunciaciones grabadas por personas reales y fotos con licencia libre de <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> y <a href="https://lingualibre.org/">Lingua Libre</a>. Gracias a cada autor. Si una palabra no tiene grabación, el juego usa la voz del navegador.</p></section>
+{lista("Pronunciaciones en inglés", AUDIOS, "Audios convertidos a MP3 por Wikimedia Commons. Se usan sin otros cambios.")}
+{lista("Fotos del vocabulario", FOTOS_VOCAB, "Fotos reducidas de tamaño para los juegos.")}
+<p class="creditos-juegos">Ilustraciones de los juegos: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0.</p>"""
+    (SALIDA / "creditos.html").write_text(
+        pagina("Créditos de audios y fotos", contenido, "", "Autores y licencias de las pronunciaciones y fotos libres que usan los juegos de inglés de Raíces y Alas.", indexar=False),
         encoding="utf-8")
 
 
@@ -1403,6 +1457,7 @@ def main():
     convs = cargar_yaml('convocatorias.yaml', [])
     construir_convocatorias(convs)
     construir_juegos(cargar_yaml('juegos.yaml', {}))
+    construir_creditos()
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
     construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_clase()
