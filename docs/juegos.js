@@ -448,6 +448,11 @@
     ["sopa", "🔤", "Buen ojo", "Completaste una sopa de letras."],
     ["papa10", "💣", "Sin miedo a la bomba", "10 palabras en papa caliente."],
     ["cartas", "🃏", "Reacción ganadora", "Ganaste una partida de Reacción en cadena."],
+    ["gallina", "🐔", "Gallina valiente", "Llevaste a la gallina hasta la granja."],
+    ["escuadron", "🚀", "Misión cumplida", "Terminaste el Escuadrón del saber con naves de sobra."],
+    ["defensa", "🌎", "Guardián de la Tierra", "Destruiste 10 meteoritos correctos en una partida."],
+    ["pesca", "🎣", "Buen pescador", "Pescaste 10 peces correctos en una partida."],
+    ["carrera", "🏎️", "Primer lugar", "Ganaste una carrera de autos."],
     ["ingles", "💬", "Speaker", "Terminaste 10 juegos de Inglés."],
     ["clase", "🏫", "En clase", "Mandaste un resultado a la clase de tu maestro."]
   ];
@@ -1391,7 +1396,10 @@
   }
   var cerrarCartas = null;
   // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
-  if (window.RAJuegosExtra) window.RAJuegosExtra({ D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, chipsNivel: chipsNivel });
+  var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, chipsNivel: chipsNivel };
+  if (window.RAJuegosExtra) window.RAJuegosExtra(herramientas);
+  // Juegos de acción con preguntas (estaticos/juegos-arcade.js).
+  if (window.RAJuegosArcade) window.RAJuegosArcade(herramientas);
   function ruta() {
     var partes = location.hash.slice(1).split("/"), h = partes[0];
     var menu = $("#menu-juegos");

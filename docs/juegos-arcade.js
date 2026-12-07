@@ -1,0 +1,1016 @@
+// Juegos de acción con preguntas: Gallina al otro lado, Escuadrón del saber,
+// Defensa de la Tierra, Pesca de conceptos y Carrera de autos (en vivo por sala). Usan el banco de "retos" y de "vof" de cada materia.
+// juegos.js llama a RAJuegosArcade con sus herramientas, igual que RAJuegosExtra.
+window.RAJuegosArcade = function (H) {
+  var D = H.D, el = H.el, panel = H.panel, MATERIAS = H.MATERIAS;
+  var cabecera = H.cabecera, tema = H.tema, mezcla = H.mezcla, fiesta = H.fiesta, lee = H.lee, guarda = H.guarda;
+  var sonido = H.sonido || function () {}, efecto = H.efecto || function () {}, logro = H.logro || function () {};
+  function materia(n) { for (var i = 0; i < MATERIAS.length; i++) if (MATERIAS[i].n === n) return MATERIAS[i]; return MATERIAS[0]; }
+  function constancia(cont, juego, mat, resultado, puntos) { if (typeof H.constancia === "function") H.constancia(cont, juego, mat, resultado, puntos); }
+  function chipsNivel(actual, alElegir, detalle) { return H.chipsNivel ? H.chipsNivel(actual, alElegir, detalle) : el("span"); }
+  function boton(txt, cls, fn) { var b = el("button", cls || "boton", txt); b.type = "button"; b.onclick = fn; return b; }
+  function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+  // ---------- Banco de preguntas ----------
+  // Los retos de Biología y Ciencias cuentan como Ecología y medio ambiente.
+  var ALIAS = { "Biología": "Ecología y medio ambiente", "Ciencias": "Ecología y medio ambiente" };
+  function banco(mat, op) {
+    op = op || {};
+    var out = [];
+    (D.retos || []).forEach(function (r) {
+      if ((ALIAS[r.materia] || r.materia) !== mat) return;
+      r.preguntas.forEach(function (q) {
+        if (op.max && q.opciones.some(function (o) { return String(o).length > op.max; })) return;
+        out.push({ p: q.p, o: q.opciones.map(String), r: q.r, e: q.explica || "" });
+      });
+    });
+    if (op.vof !== false) ((D.vof || {})[mat] || []).forEach(function (a) { out.push({ p: a[0], o: ["Verdadero", "Falso"], r: a[1] ? 0 : 1, e: a[2] || "", vf: true }); });
+    return out;
+  }
+  // Prepara una pregunta: revuelve las opciones y, en fácil, quita una incorrecta.
+  function prepara(q, nivel) {
+    var idx = q.o.map(function (_, i) { return i; });
+    if (!q.vf) {
+      if (nivel === "facil" && idx.length > 3) { var malas = idx.filter(function (i) { return i !== q.r; }); idx.splice(idx.indexOf(malas[Math.floor(Math.random() * malas.length)]), 1); }
+      idx = mezcla(idx);
+    }
+    return { p: q.p, o: idx.map(function (i) { return q.o[i]; }), r: idx.indexOf(q.r), e: q.e, vf: q.vf, orig: q };
+  }
+  function cola(lista) {
+    var orden = mezcla(lista), i = 0;
+    return function () { if (i >= orden.length) { orden = mezcla(lista); i = 0; } return orden[i++]; };
+  }
+  function listaRepaso(c, errores) {
+    if (!errores.length) return;
+    c.appendChild(el("p", "papa-etiqueta", "Para repasar"));
+    var ul = el("ul", "clas-errores");
+    errores.slice(0, 8).forEach(function (q) { ul.appendChild(el("li", null, q.p + " → " + q.o[q.r] + (q.e ? ". " + q.e : ""))); });
+    c.appendChild(ul);
+  }
+  function record(clave, k, pts, c) {
+    var r = lee(clave, {}), antes = r[k] || 0;
+    if (pts > antes) { r[k] = pts; guarda(clave, r); c.appendChild(el("p", "racha", "🏆 ¡Nuevo récord!")); return true; }
+    c.appendChild(el("p", "racha", "🏆 Récord: " + antes + " puntos"));
+    return false;
+  }
+  function inicio(zona, m, titulo, texto, recClave, recK, alEmpezar) {
+    zona.appendChild(el("p", "trivia-grande", titulo));
+    zona.appendChild(el("p", null, texto));
+    var rec = lee(recClave, {});
+    if (rec[recK]) zona.appendChild(el("p", "racha", "🏆 Récord en " + m.corto + ": " + rec[recK] + " puntos"));
+    zona.appendChild(boton("▶ ¡Empezar!", "boton vof-empezar", alEmpezar));
+  }
+
+  // ======================================================================
+  // Gallina al otro lado: cada respuesta correcta la hace cruzar una calle.
+  // ======================================================================
+  var GALLINA = '<svg viewBox="0 0 44 48" aria-hidden="true">' +
+    '<path class="pata" d="M17 38 v7 m-3 0 h6 M26 38 v7 m-3 0 h6"/>' +
+    '<path class="cola" d="M8 24 l-6 -8 l2 10 l-3 4z"/>' +
+    '<ellipse class="cuerpo" cx="20" cy="28" rx="14" ry="12"/>' +
+    '<path class="ala" d="M12 26 q8 -4 13 3 q-6 6 -13 -3z"/>' +
+    '<circle class="cuerpo" cx="31" cy="15" r="8"/>' +
+    '<path class="cresta" d="M27 8 q1 -6 4 -2 q2 -5 4 0 q3 -3 3 3 q-5 2 -11 -1z"/>' +
+    '<path class="pico" d="M38 14 l6 2.5 l-6 2.5z"/>' +
+    '<path class="barba" d="M36 19 q2 5 -1 6 q-2 -3 1 -6z"/>' +
+    '<circle class="ojo" cx="33.5" cy="13.5" r="1.7"/></svg>';
+  var COLORES_AUTO = ["#e03131", "#1c7ed6", "#f59f00", "#7048e8", "#0ca678", "#e64980", "#495057"];
+  function autoSVG(color, camion) {
+    if (camion) return '<svg viewBox="0 0 80 32" aria-hidden="true"><rect x="2" y="4" width="52" height="22" rx="3" fill="' + color + '"/><rect x="54" y="9" width="22" height="17" rx="4" fill="#dee2e6"/><rect x="62" y="11" width="11" height="7" rx="2" fill="#a5d8ff"/><circle cx="16" cy="27" r="5" fill="#212529"/><circle cx="64" cy="27" r="5" fill="#212529"/><circle cx="16" cy="27" r="2" fill="#adb5bd"/><circle cx="64" cy="27" r="2" fill="#adb5bd"/></svg>';
+    return '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M4 22 v-7 q0 -4 5 -4 h6 l7 -7 h17 l8 7 h5 q5 0 5 5 v6z" fill="' + color + '"/><path d="M24 6 h6 v6 h-12z M33 6 h5 l6 6 h-11z" fill="#d0ebff"/><rect x="51" y="14" width="4" height="3" rx="1" fill="#ffe066"/><circle cx="15" cy="23" r="5" fill="#212529"/><circle cx="45" cy="23" r="5" fill="#212529"/><circle cx="15" cy="23" r="2" fill="#adb5bd"/><circle cx="45" cy="23" r="2" fill="#adb5bd"/></svg>';
+  }
+  var TRONCO = '<svg viewBox="0 0 90 22" aria-hidden="true"><rect x="1" y="2" width="88" height="18" rx="9" fill="#8d5a2b"/><path d="M12 7 h30 M50 14 h28 M20 15 h14" stroke="#6b4220" stroke-width="2" stroke-linecap="round"/><ellipse cx="80" cy="11" rx="6" ry="8" fill="#c8915a"/><ellipse cx="80" cy="11" rx="3" ry="4" fill="none" stroke="#8d5a2b"/></svg>';
+
+  var galEstado = { materia: MATERIAS[0].n, nivel: "medio" };
+  var GAL_NIV = {
+    facil: { calles: 6, seg: 25, vidas: 4, atras: false },
+    medio: { calles: 8, seg: 18, vidas: 3, atras: false },
+    dificil: { calles: 10, seg: 12, vidas: 3, atras: true }
+  };
+  function gallina() {
+    var st = galEstado, m = materia(st.materia), N = GAL_NIV[st.nivel] || GAL_NIV.medio;
+    var recK = st.materia + "|" + st.nivel;
+    cabecera("Gallina al otro lado", "Ayuda a la gallina a llegar a la granja. Cada respuesta correcta la hace cruzar una calle.");
+    panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; gallina(); }));
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; gallina(); }, { facil: GAL_NIV.facil.calles + " calles", medio: GAL_NIV.medio.calles + " calles", dificil: GAL_NIV.dificil.calles + " y si fallas retrocede" }));
+    var preguntas = banco(st.materia);
+    var zona = el("div", "quiz gal"); tema(zona, m); panel.appendChild(zona);
+    if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
+    inicio(zona, m, "🐔 ¿Lista para cruzar?", "Tienes " + N.seg + " segundos por pregunta y " + N.vidas + " plumas. Si fallas, se asusta y pierde una pluma" + (N.atras ? " y regresa una calle." : "."), "gal-record", recK, jugar);
+
+    function jugar() {
+      zona.innerHTML = "";
+      var sig = cola(preguntas), fila = 0, vidas = N.vidas, pts = 0, bien = 0, total = 0, errores = [], t0 = Date.now(), fin = false;
+      var barra = el("div", "barra-juego"); tema(barra, m); zona.appendChild(barra);
+      var bV = el("span"), bA = el("span"), bP = el("span"); barra.appendChild(bV); barra.appendChild(bA); barra.appendChild(bP);
+      // Tablero: franjas seguras y calles (o río) alternadas, de abajo hacia arriba.
+      var ventana = el("div", "gal-ventana"); zona.appendChild(ventana);
+      var mundo = el("div", "gal-mundo"); ventana.appendChild(mundo);
+      var ALTO_F = 34, ALTO_C = 46, pos = [], y = 0, carriles = [];
+      for (var i = 0; i <= N.calles; i++) {
+        var f = el("div", "gal-franja" + (i === 0 ? " salida" : i === N.calles ? " meta" : ""));
+        f.style.bottom = y + "px"; f.style.height = ALTO_F + "px";
+        if (i === 0) f.appendChild(el("span", "gal-letrero", "Salida"));
+        if (i === N.calles) f.innerHTML = '<span class="gal-letrero">🏡 Granja · 🌽🌽🌽</span>';
+        else if (i > 0) f.appendChild(el("span", "gal-flores", "✿   ❀      ✿    ❀   ✿"));
+        mundo.appendChild(f); pos.push(y + 3); y += ALTO_F;
+        if (i < N.calles) {
+          var rio = (i % 3 === 2), c = el("div", "gal-calle" + (rio ? " rio" : ""));
+          c.style.bottom = y + "px"; c.style.height = ALTO_C + "px";
+          var izq = i % 2 === 1, vel = 4.5 + Math.random() * 3.5;
+          for (var k = 0; k < (rio ? 2 : 3); k++) {
+            var a = el("div", (rio ? "gal-tronco" : "gal-auto") + (izq ? " izq" : ""));
+            a.innerHTML = rio ? TRONCO : autoSVG(COLORES_AUTO[Math.floor(Math.random() * COLORES_AUTO.length)], !rio && Math.random() < 0.25);
+            a.style.animationDuration = vel + "s"; a.style.animationDelay = (-vel * k / (rio ? 2 : 3) - Math.random()) + "s";
+            c.appendChild(a);
+          }
+          mundo.appendChild(c); carriles.push(c); y += ALTO_C;
+        }
+      }
+      var altoMundo = y; mundo.style.height = altoMundo + "px";
+      var gal = el("div", "gal-gallina"); gal.innerHTML = GALLINA; mundo.appendChild(gal);
+      function camara() {
+        var vh = ventana.clientHeight || 240;
+        var off = Math.max(0, Math.min(altoMundo - vh, pos[fila] - vh * 0.3));
+        mundo.style.transform = "translateY(" + off + "px)";
+        gal.style.bottom = pos[fila] + "px";
+      }
+      camara();
+      var tiempo = el("div", "vof-tiempo"); var relleno = el("i"); tiempo.appendChild(relleno); zona.appendChild(tiempo);
+      var preg = el("p", "quiz-pregunta"); zona.appendChild(preg);
+      var ops = el("div", "quiz-opciones"); zona.appendChild(ops);
+      var fb = el("p", "quiz-explica"); zona.appendChild(fb);
+      var q, limite, id, contestada;
+      function pinta() {
+        bV.textContent = "🪶".repeat(vidas) + (N.vidas - vidas > 0 ? "·".repeat(N.vidas - vidas) : "");
+        bA.textContent = "🛣️ " + fila + "/" + N.calles;
+        bP.textContent = pts + " pts";
+      }
+      function nueva() {
+        if (fin) return;
+        q = prepara(sig(), st.nivel); contestada = false;
+        preg.textContent = q.p; ops.innerHTML = ""; fb.textContent = ""; fb.className = "quiz-explica";
+        ops.className = "quiz-opciones" + (q.vf ? " dos" : "");
+        q.o.forEach(function (o, i) { ops.appendChild(boton((i + 1) + ". " + o, "opcion", function () { responde(i, this); })); });
+        limite = Date.now() + N.seg * 1000; pinta();
+      }
+      function responde(i, b) {
+        if (contestada || fin) return;
+        contestada = true; total++;
+        var botones = ops.querySelectorAll("button");
+        botones.forEach(function (x, j) { x.disabled = true; if (j === q.r) x.classList.add("correcta"); });
+        if (i === q.r) {
+          bien++; var resta = Math.max(0, (limite - Date.now()) / 1000);
+          var gana = 10 + Math.round(resta / N.seg * 10); pts += gana;
+          fb.textContent = "¡Bien! +" + gana; fb.className = "quiz-explica ok";
+          salta(1);
+          setTimeout(function () { if (fila >= N.calles) gana_(); else nueva(); }, 900);
+        } else {
+          if (b) b.classList.add("incorrecta");
+          errores.push(q); susto();
+          fb.textContent = (i < 0 ? "Se acabó el tiempo. " : "Casi. ") + "Era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal";
+          if (vidas <= 0) { setTimeout(pierde, 1600); return; }
+          var s = boton("Seguir →", "boton", function () { s.remove(); nueva(); }); zona.appendChild(s);
+        }
+        pinta();
+      }
+      function salta(d) {
+        fila = Math.max(0, Math.min(N.calles, fila + d));
+        gal.classList.remove("salta", "atras"); void gal.offsetWidth; gal.classList.add(d > 0 ? "salta" : "atras");
+        sonido(d > 0 ? 520 : 300, 0.08, "square", 0.05); setTimeout(function () { sonido(d > 0 ? 780 : 220, 0.08, "square", 0.05); }, 90);
+        camara();
+      }
+      function susto() {
+        vidas--;
+        // Pasa un auto frente a ella y sale volando una pluma.
+        var c = carriles[Math.min(fila, carriles.length - 1)];
+        if (c) { var z = el("div", "gal-auto zum"); z.innerHTML = autoSVG("#e03131"); c.appendChild(z); setTimeout(function () { z.remove(); }, 900); }
+        sonido(440, 0.12, "sawtooth", 0.05); setTimeout(function () { sonido(440, 0.2, "sawtooth", 0.05); }, 160);
+        gal.classList.remove("susto"); void gal.offsetWidth; gal.classList.add("susto");
+        var p = el("span", "gal-pluma", "🪶"); p.style.bottom = (pos[fila] + 20) + "px"; mundo.appendChild(p); setTimeout(function () { p.remove(); }, 1300);
+        if (navigator.vibrate) navigator.vibrate(80);
+        if (N.atras && fila > 0) setTimeout(function () { salta(-1); }, 450);
+      }
+      id = setInterval(function () {
+        if (!zona.isConnected) return clearInterval(id);
+        if (fin || contestada) return;
+        var resta = limite - Date.now();
+        relleno.style.width = Math.max(0, resta / (N.seg * 1000) * 100) + "%";
+        tiempo.classList.toggle("urgente", resta < 4000);
+        if (resta <= 0) responde(-1, null);
+      }, 100);
+      function tecla(e) {
+        if (!zona.isConnected) return document.removeEventListener("keydown", tecla);
+        var n = parseInt(e.key, 10); if (n >= 1 && q && n <= q.o.length) responde(n - 1, ops.children[n - 1]);
+      }
+      document.addEventListener("keydown", tecla);
+      function cierra() { fin = true; clearInterval(id); document.removeEventListener("keydown", tecla); }
+      function gana_() {
+        cierra(); pts += vidas * 15;
+        gal.classList.add("baila"); fiesta(); logro("gallina");
+        setTimeout(function () { final(true); }, 1400);
+      }
+      function pierde() { cierra(); final(false); }
+      function final(llego) {
+        zona.innerHTML = "";
+        var c = el("div", "fin-juego"); tema(c, m); zona.appendChild(c);
+        c.appendChild(el("p", "trivia-grande", llego ? "🐔🏡 ¡Llegó a la granja!" : "🐔 Se quedó en la calle " + fila + " de " + N.calles));
+        c.appendChild(el("p", "quiz-puntos", pts + " puntos"));
+        c.appendChild(el("p", null, bien + " de " + total + " correctas · " + mmss((Date.now() - t0) / 1000) + " min" + (llego ? " · 🪶 " + vidas + " plumas de sobra" : "")));
+        record("gal-record", recK, pts, c);
+        listaRepaso(c, errores);
+        constancia(c, "Gallina al otro lado", m.n, (llego ? "Cruzó las " + N.calles + " calles" : "Llegó a la calle " + fila + " de " + N.calles) + " (" + bien + " de " + total + " correctas)", pts);
+        c.appendChild(boton("Jugar otra vez", "boton", jugar));
+      }
+      nueva();
+    }
+  }
+
+  // ======================================================================
+  // Escuadrón del saber: lleva la flota hacia la tarjeta correcta.
+  // ======================================================================
+  var escEstado = { materia: MATERIAS[0].n, nivel: "medio" };
+  var ESC_NIV = {
+    facil: { seg: 14, naves: 10, preguntas: 8, roca: 0.25, dano: 1 },
+    medio: { seg: 11, naves: 10, preguntas: 10, roca: 0.55, dano: 2 },
+    dificil: { seg: 8, naves: 8, preguntas: 12, roca: 0.9, dano: 2 }
+  };
+  function escuadron() {
+    var st = escEstado, m = materia(st.materia), N = ESC_NIV[st.nivel] || ESC_NIV.medio;
+    var recK = st.materia + "|" + st.nivel;
+    cabecera("Escuadrón del saber", "Mueve tu flota con el dedo hacia la tarjeta con la respuesta correcta antes de que llegue. Esquiva los asteroides.");
+    panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; escuadron(); }));
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; escuadron(); }, { facil: ESC_NIV.facil.seg + " s", medio: ESC_NIV.medio.seg + " s", dificil: ESC_NIV.dificil.seg + " s" }));
+    var preguntas = banco(st.materia, { max: 34 });
+    var zona = el("div", "quiz esc-zona"); tema(zona, m); panel.appendChild(zona);
+    if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
+    inicio(zona, m, "🚀 Escuadrón listo", N.preguntas + " preguntas. Cada tarjeta tarda " + N.seg + " s en llegar. Acierto: +2 naves. Error: −3 naves. Asteroide: −" + N.dano + ". Las ⭐ dan una nave más. Usa ⚡ Turbo para ganar puntos extra.", "esc-record", recK, jugar);
+
+    function jugar() {
+      zona.innerHTML = "";
+      var sig = cola(preguntas), num = 0, naves = N.naves, pts = 0, bien = 0, errores = [], t0 = Date.now(), fin = false;
+      var cab = el("div", "esc-cab"); zona.appendChild(cab);
+      var cNum = el("span", "esc-num"), cPreg = el("p", "esc-pregunta"); cab.appendChild(cNum); cab.appendChild(cPreg);
+      var campo = el("div", "esc-campo"); zona.appendChild(campo);
+      var cv = el("canvas"); campo.appendChild(cv);
+      var capa = el("div", "esc-capa"); campo.appendChild(capa);
+      var hud = el("div", "esc-hud"); campo.appendChild(hud);
+      var hT = el("span", "esc-reloj"), hP = el("span", "esc-pts"); hud.appendChild(hT); hud.appendChild(hP);
+      var aviso = el("div", "esc-aviso"); campo.appendChild(aviso);
+      var pie = el("div", "esc-pie"); zona.appendChild(pie);
+      var bIzq = boton("◀", "esc-flecha"), bTurbo = boton("⚡ Turbo", "esc-turbo"), bDer = boton("▶", "esc-flecha");
+      pie.appendChild(bIzq); pie.appendChild(bTurbo); pie.appendChild(bDer);
+      var fb = el("p", "quiz-explica"); zona.appendChild(fb);
+      var ctx = cv.getContext("2d"), W = 0, Hh = 0, dpr = 1;
+      function medida() {
+        W = campo.clientWidth; Hh = Math.round(Math.min(Math.max(W * 1.15, 380), window.innerHeight * 0.62, 640));
+        campo.style.height = Hh + "px";
+        dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = Hh * dpr; cv.style.width = W + "px"; cv.style.height = Hh + "px";
+      }
+      medida(); window.addEventListener("resize", medida);
+      // Estado del juego
+      var flotaX = 0.5, meta = 0.5, mueve = 0, estrellas = [], rocas = [], chispas = [], tarjetas = [], q = null, prog = 0, turbo = false, pausa = true, scroll = 0;
+      for (var s = 0; s < 70; s++) estrellas.push({ x: Math.random(), y: Math.random(), v: 0.15 + Math.random() * 0.5 });
+      function flotaY() { return Hh * 0.76; }
+      function formacion() {
+        var n = Math.min(naves, 24), cols = Math.min(n, 6), filas = Math.ceil(n / cols), tam = Math.max(12, Math.min(20, W / 26)), sx = tam * 1.25, out = [];
+        for (var i = 0; i < n; i++) {
+          var f = Math.floor(i / cols), enFila = Math.min(cols, n - f * cols), c = i - f * cols;
+          out.push({ x: (c - (enFila - 1) / 2) * sx + (f % 2 ? sx / 4 : 0), y: f * tam * 0.9 - (filas - 1) * tam * 0.45 });
+        }
+        return { pts: out, tam: tam, ancho: cols * sx };
+      }
+      // Control: arrastrar el dedo, flechas del teclado o botones.
+      function apunta(e) { var r = cv.getBoundingClientRect(); meta = Math.max(0.05, Math.min(0.95, (e.clientX - r.left) / r.width)); }
+      campo.addEventListener("pointerdown", function (e) { e.preventDefault(); apunta(e); try { campo.setPointerCapture(e.pointerId); } catch (er) {} });
+      campo.addEventListener("pointermove", function (e) { if (e.buttons || e.pointerType === "touch") apunta(e); });
+      function mantener(b, d) {
+        b.addEventListener("pointerdown", function (e) { e.preventDefault(); mueve = d; });
+        ["pointerup", "pointerleave", "pointercancel"].forEach(function (t) { b.addEventListener(t, function () { if (mueve === d) mueve = 0; }); });
+      }
+      mantener(bIzq, -1); mantener(bDer, 1);
+      bTurbo.onclick = function () { if (!pausa) { turbo = true; bTurbo.classList.add("activo"); sonido(880, 0.15, "sawtooth", 0.04); } };
+      function tecla(e) {
+        if (!zona.isConnected) return quitaTeclas();
+        if (e.key === "ArrowLeft") { mueve = -1; e.preventDefault(); } else if (e.key === "ArrowRight") { mueve = 1; e.preventDefault(); } else if (e.key === " " || e.key === "ArrowUp") { bTurbo.onclick(); e.preventDefault(); }
+      }
+      function suelta(e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") mueve = 0; }
+      function quitaTeclas() { document.removeEventListener("keydown", tecla); document.removeEventListener("keyup", suelta); window.removeEventListener("resize", medida); }
+      document.addEventListener("keydown", tecla); document.addEventListener("keyup", suelta);
+
+      function nueva() {
+        if (num >= N.preguntas || naves <= 0) return termina();
+        num++; q = prepara(sig(), st.nivel); prog = 0; turbo = false; bTurbo.classList.remove("activo");
+        cNum.textContent = "Pregunta " + num + " / " + N.preguntas; cPreg.textContent = q.p;
+        fb.textContent = ""; fb.className = "quiz-explica";
+        capa.innerHTML = ""; tarjetas = [];
+        q.o.forEach(function (o, i) {
+          var t = el("div", "esc-tarjeta" + (o.length > 18 ? " larga" : ""), o); capa.appendChild(t); tarjetas.push(t);
+        });
+        colocaTarjetas(); pausa = false;
+      }
+      function colocaTarjetas() {
+        var k = tarjetas.length, gap = Math.max(6, W * 0.025), ancho = (W - gap * (k + 1)) / k, alto = Math.min(Hh * 0.2, 120);
+        var escala = 0.72 + 0.28 * prog, y = Hh * 0.04 + (flotaY() - alto - Hh * 0.08 - Hh * 0.04) * prog;
+        tarjetas.forEach(function (t, i) {
+          var cx = gap + ancho / 2 + i * (ancho + gap);
+          t.style.width = ancho + "px"; t.style.height = alto + "px";
+          t.style.transform = "translate(" + (cx - ancho / 2) + "px," + y + "px) scale(" + escala + ")";
+          t.dataset.cx = cx;
+        });
+      }
+      function elegida() {
+        var x = flotaX * W, mejor = 0, d = 1e9;
+        tarjetas.forEach(function (t, i) { var dd = Math.abs(+t.dataset.cx - x); if (dd < d) { d = dd; mejor = i; } });
+        return mejor;
+      }
+      function choque(i) {
+        pausa = true;
+        var ok = i === q.r, t = tarjetas[i];
+        tarjetas[q.r].classList.add("correcta");
+        if (ok) {
+          bien++; var extra = turboUsado ? 50 : 0;
+          var gana = 100 + extra + naves * 5; pts += gana; naves += 2;
+          t.classList.add("estalla"); explota(+t.dataset.cx, flotaY() - Hh * 0.12, "#8ce99a", 26);
+          avisa("+" + gana + " · +2 naves", "ok"); efecto("bien");
+          setTimeout(nueva, 1100);
+        } else {
+          t.classList.add("incorrecta"); naves = Math.max(0, naves - 3); errores.push(q);
+          explota(flotaX * W, flotaY(), "#ff8787", 30); avisa("−3 naves", "mal"); efecto("mal");
+          fb.textContent = "Era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal";
+          if (naves <= 0) return setTimeout(termina, 1500);
+          var s = boton("Seguir →", "boton", function () { s.remove(); nueva(); }); zona.appendChild(s);
+          s.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+      var turboUsado = false;
+      function avisa(txt, cls) { aviso.textContent = txt; aviso.className = "esc-aviso ver " + cls; clearTimeout(avisa.t); avisa.t = setTimeout(function () { aviso.className = "esc-aviso"; }, 1100); }
+      function explota(x, y, color, n) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.3, v = 1 + Math.random() * 4; chispas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, c: color }); } }
+
+      var ultimo = performance.now(), roca = 0, estrellaT = 0;
+      function cuadro(ahora) {
+        if (!campo.isConnected) return quitaTeclas();
+        var dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
+        if (mueve) meta = Math.max(0.05, Math.min(0.95, meta + mueve * dt * 0.9));
+        flotaX += (meta - flotaX) * Math.min(1, dt * 9);
+        scroll += dt * (turbo && !pausa ? 3 : 1);
+        if (!pausa && !fin) {
+          if (turbo) turboUsado = true;
+          prog += dt / N.seg * (turbo ? 3.2 : 1);
+          if (prog >= 1) { prog = 1; colocaTarjetas(); var i = elegida(); turbo = false; choque(i); turboUsado = false; }
+          else colocaTarjetas();
+          // Asteroides y estrellas
+          roca += dt * N.roca; if (roca >= 1 && prog < 0.8) { roca = 0; rocas.push({ x: 0.08 + Math.random() * 0.84, y: -0.05, v: 0.22 + Math.random() * 0.18, r: 10 + Math.random() * 10, giro: Math.random() * 6, estrella: false }); }
+          estrellaT += dt * 0.18; if (estrellaT >= 1) { estrellaT = 0; rocas.push({ x: 0.1 + Math.random() * 0.8, y: -0.05, v: 0.25, r: 11, giro: 0, estrella: true }); }
+        }
+        var F = formacion(), fy = flotaY(), fx = flotaX * W;
+        rocas = rocas.filter(function (r) {
+          r.y += r.v * dt; r.giro += dt * 2;
+          var rx = r.x * W, ry = r.y * Hh;
+          if (!fin && Math.abs(ry - fy) < r.r + F.tam && Math.abs(rx - fx) < F.ancho / 2 + r.r * 0.6) {
+            if (r.estrella) { naves++; avisa("⭐ +1 nave", "ok"); sonido(1200, 0.12, "sine", 0.06); explota(rx, ry, "#ffe066", 14); }
+            else { naves = Math.max(0, naves - N.dano); avisa("💥 −" + N.dano, "mal"); sonido(120, 0.3, "sawtooth", 0.06); explota(rx, ry, "#ffa94d", 22); if (navigator.vibrate) navigator.vibrate(60); if (naves <= 0) { pausa = true; setTimeout(termina, 900); } }
+            return false;
+          }
+          return r.y < 1.1;
+        });
+        dibuja(F, fx, fy, dt);
+        hT.textContent = "⏱ " + mmss((Date.now() - t0) / 1000);
+        hP.textContent = "★ " + pts;
+        if (!fin) requestAnimationFrame(cuadro);
+      }
+      function dibuja(F, fx, fy, dt) {
+        var c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, "#050a1f"); g.addColorStop(1, "#0d1b3d"); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+        // Rejilla en perspectiva
+        c.strokeStyle = "rgba(90,160,120,.28)"; c.lineWidth = 1; var hz = Hh * 0.18;
+        for (var i = -6; i <= 6; i++) { c.beginPath(); c.moveTo(W / 2 + i * W * 0.05, hz); c.lineTo(W / 2 + i * W * 0.32, Hh); c.stroke(); }
+        for (var j = 0; j < 7; j++) { var p = ((j + (scroll * 0.6) % 1) / 7), yy = hz + (Hh - hz) * p * p; c.beginPath(); c.moveTo(0, yy); c.lineTo(W, yy); c.stroke(); }
+        // Estrellas fugaces
+        estrellas.forEach(function (s) { s.y += s.v * dt * (turbo ? 3 : 1); if (s.y > 1) { s.y = 0; s.x = Math.random(); } c.strokeStyle = "rgba(255,255,220," + (0.35 + s.v) + ")"; c.beginPath(); c.moveTo(s.x * W, s.y * Hh); c.lineTo(s.x * W, s.y * Hh + 4 + s.v * 14 * (turbo ? 2 : 1)); c.stroke(); });
+        // Asteroides y estrellas para recoger
+        rocas.forEach(function (r) {
+          var x = r.x * W, y = r.y * Hh; c.save(); c.translate(x, y); c.rotate(r.giro);
+          if (r.estrella) { c.fillStyle = "#ffe066"; c.beginPath(); for (var k = 0; k < 10; k++) { var rr = k % 2 ? r.r * 0.45 : r.r, a = k * Math.PI / 5; c.lineTo(Math.sin(a) * rr, -Math.cos(a) * rr); } c.fill(); }
+          else { c.fillStyle = "#8a6f5a"; c.beginPath(); for (var k2 = 0; k2 < 8; k2++) { var a2 = k2 * Math.PI / 4, rr2 = r.r * (0.75 + ((k2 * 37) % 5) / 14); c.lineTo(Math.cos(a2) * rr2, Math.sin(a2) * rr2); } c.fill(); c.fillStyle = "#6b5444"; c.beginPath(); c.arc(r.r * 0.2, -r.r * 0.15, r.r * 0.25, 0, 7); c.fill(); }
+          c.restore();
+        });
+        // Flota
+        var t = performance.now() / 90;
+        c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(fx, fy + F.tam * 1.6, F.ancho / 2, F.tam * 0.3, 0, 0, 7); c.fill();
+        F.pts.forEach(function (p, i) {
+          var x = fx + p.x, y = fy + p.y, s = F.tam;
+          c.fillStyle = (i + Math.floor(t)) % 2 ? "#ffa94d" : "#ffd43b"; c.beginPath(); c.moveTo(x - s * 0.18, y + s * 0.45); c.lineTo(x, y + s * (0.75 + 0.25 * Math.random())); c.lineTo(x + s * 0.18, y + s * 0.45); c.fill();
+          c.fillStyle = "#4dabf7"; c.beginPath(); c.moveTo(x, y - s * 0.6); c.lineTo(x + s * 0.5, y + s * 0.45); c.lineTo(x, y + s * 0.28); c.lineTo(x - s * 0.5, y + s * 0.45); c.closePath(); c.fill();
+          c.fillStyle = "#d0ebff"; c.beginPath(); c.moveTo(x, y - s * 0.6); c.lineTo(x + s * 0.16, y + s * 0.1); c.lineTo(x - s * 0.16, y + s * 0.1); c.fill();
+          c.fillStyle = "#1864ab"; c.beginPath(); c.arc(x, y - s * 0.02, s * 0.09, 0, 7); c.fill();
+        });
+        c.fillStyle = "#d8f5a2"; c.font = "800 " + Math.round(F.tam * 0.95) + "px system-ui, sans-serif"; c.textAlign = "center";
+        c.fillText(naves, fx, fy - F.tam * 1.2 - (Math.ceil(Math.min(naves, 24) / 6) - 1) * F.tam * 0.45);
+        // Chispas
+        chispas = chispas.filter(function (p) { p.x += p.vx; p.y += p.vy; p.vida -= dt * 1.6; c.globalAlpha = Math.max(0, p.vida); c.fillStyle = p.c; c.fillRect(p.x - 2, p.y - 2, 4, 4); return p.vida > 0; });
+        c.globalAlpha = 1;
+      }
+      function termina() {
+        if (fin) return; fin = true; pausa = true; quitaTeclas();
+        var gano = naves > 0;
+        if (gano) { pts += naves * 20; fiesta(); logro("escuadron"); }
+        zona.innerHTML = "";
+        var c = el("div", "fin-juego"); tema(c, m); zona.appendChild(c);
+        c.appendChild(el("p", "trivia-grande", gano ? "🚀 ¡Misión cumplida!" : "💥 Te quedaste sin naves"));
+        c.appendChild(el("p", "quiz-puntos", pts + " puntos"));
+        c.appendChild(el("p", null, bien + " de " + num + " correctas · " + naves + " naves al final · " + mmss((Date.now() - t0) / 1000) + " min"));
+        record("esc-record", recK, pts, c);
+        listaRepaso(c, errores);
+        constancia(c, "Escuadrón del saber", m.n, (gano ? "Misión cumplida con " + naves + " naves" : "Sin naves en la pregunta " + num) + " (" + bien + " de " + num + " correctas)", pts);
+        c.appendChild(boton("Jugar otra vez", "boton", jugar));
+      }
+      nueva();
+      requestAnimationFrame(function (a) { ultimo = a; cuadro(a); });
+    }
+  }
+
+  // ---------- Herramientas de lienzo ----------
+  function lienzo(campo, prop, maxAlto) {
+    var cv = el("canvas"); campo.appendChild(cv);
+    var L = { cv: cv, ctx: cv.getContext("2d"), W: 0, H: 0, dpr: 1 };
+    L.medida = function () {
+      L.W = campo.clientWidth; L.H = Math.round(Math.min(Math.max(L.W * prop, 360), window.innerHeight * (maxAlto || 0.62), 640));
+      campo.style.height = L.H + "px"; L.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = L.W * L.dpr; cv.height = L.H * L.dpr; cv.style.width = L.W + "px"; cv.style.height = L.H + "px";
+    };
+    L.medida(); window.addEventListener("resize", L.medida);
+    L.quita = function () { window.removeEventListener("resize", L.medida); };
+    return L;
+  }
+  function lineas(c, txt, maxW) {
+    var pal = String(txt).split(" "), out = [], act = "";
+    pal.forEach(function (w) { var prueba = act ? act + " " + w : w; if (c.measureText(prueba).width > maxW && act) { out.push(act); act = w; } else act = prueba; });
+    if (act) out.push(act);
+    return out;
+  }
+  function rRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function panelPregunta(zona) {
+    var cab = el("div", "esc-cab"); zona.appendChild(cab);
+    var n = el("span", "esc-num"), p = el("p", "esc-pregunta"); cab.appendChild(n); cab.appendChild(p);
+    return { num: n, preg: p };
+  }
+
+  // ======================================================================
+  // Defensa de la Tierra: dispara al meteorito con la respuesta correcta.
+  // ======================================================================
+  var defEstado = { materia: MATERIAS[0].n, nivel: "medio" };
+  var DEF_NIV = { facil: { seg: 16, escudos: 5, acel: 0.04 }, medio: { seg: 12, escudos: 3, acel: 0.06 }, dificil: { seg: 9, escudos: 3, acel: 0.08 } };
+  function defensa() {
+    var st = defEstado, m = materia(st.materia), N = DEF_NIV[st.nivel] || DEF_NIV.medio, recK = st.materia + "|" + st.nivel;
+    cabecera("Defensa de la Tierra", "Caen meteoritos con respuestas. Toca el que tiene la respuesta correcta para destruirlo antes de que choque.");
+    panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; defensa(); }));
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; defensa(); }, { facil: "5 escudos", medio: "3 escudos", dificil: "más rápido" }));
+    var preguntas = banco(st.materia, { max: 34 });
+    var zona = el("div", "quiz esc-zona def"); tema(zona, m); panel.appendChild(zona);
+    if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
+    inicio(zona, m, "🌎 ¡Defiende la Tierra!", "Tienes " + N.escudos + " escudos. Pierdes uno si disparas al meteorito equivocado o si el correcto llega al suelo. Cada oleada cae un poco más rápido. ¿Cuántas aguantas?", "def-record", recK, jugar);
+
+    function jugar() {
+      zona.innerHTML = "";
+      var sig = cola(preguntas), ola = 0, escudos = N.escudos, pts = 0, bien = 0, errores = [], t0 = Date.now(), fin = false, pausa = true;
+      var P = panelPregunta(zona);
+      var campo = el("div", "esc-campo"); zona.appendChild(campo);
+      var L = lienzo(campo, 1.2), c = L.ctx;
+      var hud = el("div", "esc-hud"); campo.appendChild(hud);
+      var hE = el("span"), hP = el("span"); hud.appendChild(hE); hud.appendChild(hP);
+      var aviso = el("div", "esc-aviso"); campo.appendChild(aviso);
+      var fb = el("p", "quiz-explica"); zona.appendChild(fb);
+      var q, mets = [], rayos = [], chispas = [], estrellas = [], vel = 1, temblor = 0;
+      for (var s = 0; s < 80; s++) estrellas.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.3 });
+      function suelo() { return L.H * 0.86; }
+      function avisa(txt, cls) { aviso.textContent = txt; aviso.className = "esc-aviso ver " + cls; clearTimeout(avisa.t); avisa.t = setTimeout(function () { aviso.className = "esc-aviso"; }, 1100); }
+      function explota(x, y, color, n) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.3, v = 1 + Math.random() * 4; chispas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, c: color }); } }
+      function nueva() {
+        if (escudos <= 0) return termina();
+        ola++; q = prepara(sig(), st.nivel); vel = 1 + (ola - 1) * N.acel;
+        P.num.textContent = "Oleada " + ola; P.preg.textContent = q.p;
+        fb.textContent = ""; fb.className = "quiz-explica";
+        var k = q.o.length, ancho = L.W / k;
+        c.font = "800 14px system-ui, sans-serif";
+        mets = q.o.map(function (o, i) {
+          var r = Math.min(ancho * 0.44, 62);
+          return { i: i, txt: o, x: ancho * (i + 0.5), y: r * 0.6 + Math.random() * L.H * 0.1, r: r, giro: Math.random() * 6, vivo: true, lin: lineas(c, o, ancho * 0.84 - 14) };
+        });
+        pausa = false;
+      }
+      function dispara(e) {
+        if (pausa || fin) return;
+        var rc = L.cv.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top, mejor = null, d = 1e9;
+        mets.forEach(function (mt) { if (!mt.vivo) return; var dd = Math.hypot(mt.x - x, mt.y - y); if (dd < mt.r * 1.25 && dd < d) { d = dd; mejor = mt; } });
+        if (!mejor) return;
+        rayos.push({ x: mejor.x, y: mejor.y, vida: 1 });
+        sonido(900, 0.08, "square", 0.04);
+        golpe(mejor);
+      }
+      L.cv.addEventListener("pointerdown", function (e) { e.preventDefault(); dispara(e); });
+      function golpe(mt) {
+        mt.vivo = false;
+        if (mt.i === q.r) {
+          bien++; var gana = 50 + Math.round(Math.max(0, 1 - mt.y / suelo()) * 50) + (ola - 1) * 5; pts += gana;
+          explota(mt.x, mt.y, "#ffd43b", 34); avisa("+" + gana, "ok"); efecto("bien");
+          mets.forEach(function (o) { if (o.vivo) { o.vivo = false; explota(o.x, o.y, "#adb5bd", 10); } });
+          pausa = true; setTimeout(nueva, 900);
+        } else {
+          explota(mt.x, mt.y, "#ff8787", 18); pierde("Ese no era");
+        }
+      }
+      function pierde(txt) {
+        escudos = Math.max(0, escudos - 1); temblor = 0.4; avisa("🛡️ −1 · " + txt, "mal"); efecto("mal");
+        if (errores.indexOf(q) < 0) errores.push(q);
+        if (escudos <= 0) { pausa = true; fb.textContent = "Era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal"; setTimeout(termina, 1600); }
+      }
+      var ultimo = performance.now();
+      function cuadro(ahora) {
+        if (!campo.isConnected) return L.quita();
+        var dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
+        if (!pausa && !fin) {
+          mets.forEach(function (mt) {
+            if (!mt.vivo) return;
+            mt.y += (suelo() / N.seg) * vel * dt; mt.giro += dt * 0.8;
+            if (mt.y + mt.r * 0.6 >= suelo()) {
+              mt.vivo = false; explota(mt.x, suelo(), "#ffa94d", 26);
+              if (mt.i === q.r) {
+                pierde("Llegó al suelo");
+                if (escudos > 0) { pausa = true; fb.textContent = "Era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal"; mets.forEach(function (o) { o.vivo = false; }); var b = boton("Siguiente oleada →", "boton", function () { b.remove(); nueva(); }); zona.appendChild(b); }
+              }
+            }
+          });
+        }
+        pinta(dt);
+        hE.textContent = "🛡️ " + escudos; hP.textContent = "★ " + pts;
+        if (!fin) requestAnimationFrame(cuadro);
+      }
+      function pinta(dt) {
+        c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+        if (temblor > 0) { temblor -= dt; c.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8); }
+        var g = c.createLinearGradient(0, 0, 0, L.H); g.addColorStop(0, "#03040f"); g.addColorStop(1, "#1a1240"); c.fillStyle = g; c.fillRect(-10, -10, L.W + 20, L.H + 20);
+        estrellas.forEach(function (s) { c.fillStyle = "rgba(255,255,255," + (0.4 + s.r / 3) + ")"; c.fillRect(s.x * L.W, s.y * L.H, s.r, s.r); });
+        // La Tierra
+        var sy = suelo(), R = L.W * 1.4;
+        var gt = c.createRadialGradient(L.W / 2, sy + R, R * 0.9, L.W / 2, sy + R, R); gt.addColorStop(0, "#1971c2"); gt.addColorStop(1, "#4dabf7");
+        c.fillStyle = gt; c.beginPath(); c.arc(L.W / 2, sy + R, R, 0, 7); c.fill();
+        c.fillStyle = "#40c057"; [[0.15, 0.06, 0.12], [0.55, 0.04, 0.18], [0.85, 0.08, 0.1]].forEach(function (k) { c.beginPath(); c.ellipse(L.W * k[0], sy + L.H * k[1], L.W * k[2], L.H * 0.035, 0, 0, 7); c.fill(); });
+        // Escudo
+        c.strokeStyle = "rgba(116,192,252," + (0.25 + 0.12 * escudos) + ")"; c.lineWidth = 3 + escudos; c.beginPath(); c.arc(L.W / 2, sy + R, R + 10, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
+        // Cañón
+        var cx = L.W / 2, cy = sy + 6; c.fillStyle = "#ced4da"; rRect(c, cx - 22, cy - 6, 44, 18, 8); c.fill(); c.fillStyle = "#868e96"; c.fillRect(cx - 5, cy - 22, 10, 18);
+        // Rayos
+        rayos = rayos.filter(function (r) { c.strokeStyle = "rgba(255,236,153," + r.vida + ")"; c.lineWidth = 4 * r.vida; c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(r.x, r.y); c.stroke(); r.vida -= dt * 4; return r.vida > 0; });
+        // Meteoritos
+        mets.forEach(function (mt) {
+          if (!mt.vivo) return;
+          c.save(); c.translate(mt.x, mt.y);
+          var cola = c.createLinearGradient(0, -mt.r * 2.4, 0, 0); cola.addColorStop(0, "rgba(255,146,43,0)"); cola.addColorStop(1, "rgba(255,146,43,.55)");
+          c.fillStyle = cola; c.beginPath(); c.moveTo(-mt.r * 0.8, 0); c.lineTo(0, -mt.r * 2.4); c.lineTo(mt.r * 0.8, 0); c.fill();
+          c.save(); c.rotate(mt.giro); c.fillStyle = "#7a5c48"; c.beginPath();
+          for (var k = 0; k < 9; k++) { var a = k * Math.PI * 2 / 9, rr = mt.r * (0.86 + ((k * 7) % 4) / 20); c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+          c.fill(); c.fillStyle = "#5f4636"; c.beginPath(); c.arc(mt.r * 0.35, mt.r * 0.3, mt.r * 0.16, 0, 7); c.arc(-mt.r * 0.4, -mt.r * 0.25, mt.r * 0.12, 0, 7); c.fill(); c.restore();
+          c.font = "800 14px system-ui, sans-serif"; var lh = 16, alto = mt.lin.length * lh + 8, ancho = 0;
+          mt.lin.forEach(function (l) { ancho = Math.max(ancho, c.measureText(l).width); });
+          c.fillStyle = "rgba(255,255,255,.93)"; rRect(c, -ancho / 2 - 7, -alto / 2, ancho + 14, alto, 8); c.fill();
+          c.fillStyle = "#212529"; c.textAlign = "center"; c.textBaseline = "middle";
+          mt.lin.forEach(function (l, j) { c.fillText(l, 0, -alto / 2 + 4 + lh / 2 + j * lh); });
+          c.restore();
+        });
+        chispas = chispas.filter(function (p) { p.x += p.vx; p.y += p.vy; p.vida -= dt * 1.6; c.globalAlpha = Math.max(0, p.vida); c.fillStyle = p.c; c.fillRect(p.x - 2, p.y - 2, 4, 4); return p.vida > 0; });
+        c.globalAlpha = 1;
+      }
+      function termina() {
+        if (fin) return; fin = true; L.quita();
+        zona.innerHTML = "";
+        var cj = el("div", "fin-juego"); tema(cj, m); zona.appendChild(cj);
+        cj.appendChild(el("p", "trivia-grande", "🌎 Aguantaste " + (ola - 1) + (ola - 1 === 1 ? " oleada" : " oleadas")));
+        cj.appendChild(el("p", "quiz-puntos", pts + " puntos"));
+        cj.appendChild(el("p", null, bien + " meteoritos correctos · " + mmss((Date.now() - t0) / 1000) + " min"));
+        if (record("def-record", recK, pts, cj)) fiesta();
+        if (bien >= 10) logro("defensa");
+        listaRepaso(cj, errores);
+        constancia(cj, "Defensa de la Tierra", m.n, "Aguantó " + (ola - 1) + " oleadas (" + bien + " correctas)", pts);
+        cj.appendChild(boton("Jugar otra vez", "boton", jugar));
+      }
+      nueva();
+      requestAnimationFrame(function (a) { ultimo = a; cuadro(a); });
+    }
+  }
+
+  // ======================================================================
+  // Pesca de conceptos: baja el anzuelo hasta el pez con la respuesta.
+  // ======================================================================
+  var pesEstado = { materia: MATERIAS[0].n, nivel: "medio" };
+  var PES_NIV = { facil: { seg: 120, vel: 0.6 }, medio: { seg: 90, vel: 0.85 }, dificil: { seg: 60, vel: 1.15 } };
+  var COLORES_PEZ = ["#ff922b", "#f06595", "#20c997", "#fab005", "#845ef7"];
+  function pesca() {
+    var st = pesEstado, m = materia(st.materia), N = PES_NIV[st.nivel] || PES_NIV.medio, recK = st.materia + "|" + st.nivel;
+    cabecera("Pesca de conceptos", "Mueve la lancha, toca el agua para bajar el anzuelo y pesca el pez que trae la respuesta correcta.");
+    panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; pesca(); }));
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; pesca(); }, { facil: "2 min", medio: "90 s", dificil: "60 s" }));
+    var preguntas = banco(st.materia, { max: 30 });
+    var zona = el("div", "quiz esc-zona pes"); tema(zona, m); panel.appendChild(zona);
+    if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
+    inicio(zona, m, "🎣 ¡A pescar!", "Tienes " + mmss(N.seg) + " minutos. Cada pez correcto suma puntos; si pescas uno equivocado pierdes 5 segundos. ¿Cuántos sacas?", "pes-record", recK, jugar);
+
+    function jugar() {
+      zona.innerHTML = "";
+      var sig = cola(preguntas), num = 0, pts = 0, bien = 0, mal = 0, errores = [], fin = false, finT = Date.now() + N.seg * 1000;
+      var P = panelPregunta(zona);
+      var campo = el("div", "esc-campo"); zona.appendChild(campo);
+      var L = lienzo(campo, 1.15), c = L.ctx;
+      var hud = el("div", "esc-hud"); campo.appendChild(hud);
+      var hT = el("span"), hP = el("span"); hud.appendChild(hT); hud.appendChild(hP);
+      var aviso = el("div", "esc-aviso"); campo.appendChild(aviso);
+      var pie = el("div", "esc-pie"); zona.appendChild(pie);
+      var bI = boton("◀", "esc-flecha"), bL = boton("🎣 Lanzar", "esc-turbo"), bD = boton("▶", "esc-flecha");
+      pie.appendChild(bI); pie.appendChild(bL); pie.appendChild(bD);
+      var fb = el("p", "quiz-explica"); zona.appendChild(fb);
+      var q, peces = [], lanchaX = 0.5, meta = 0.5, mueve = 0, anz = { y: 0, est: "arriba", pez: null }, burbujas = [], t = 0;
+      function agua() { return L.H * 0.2; }
+      function avisa(txt, cls) { aviso.textContent = txt; aviso.className = "esc-aviso ver " + cls; clearTimeout(avisa.t); avisa.t = setTimeout(function () { aviso.className = "esc-aviso"; }, 1100); }
+      function nueva() {
+        num++; q = prepara(sig(), st.nivel);
+        P.num.textContent = "Pez " + num; P.preg.textContent = q.p;
+        var k = q.o.length, alto = (L.H - agua() - 30) / k;
+        c.font = "800 13px system-ui, sans-serif";
+        var filas = mezcla(q.o.map(function (_, i) { return i; }));
+        peces = q.o.map(function (o, i) {
+          var lin = lineas(c, o, L.W * 0.32), ancho = 0; lin.forEach(function (l) { ancho = Math.max(ancho, c.measureText(l).width); });
+          var dir = Math.random() < 0.5 ? -1 : 1;
+          return { i: i, lin: lin, w: Math.max(80, ancho + 46), h: Math.max(34, lin.length * 15 + 16), y: agua() + 24 + alto * (filas[i] + 0.5), x: Math.random() * L.W, dir: dir, v: (35 + Math.random() * 35) * N.vel, col: COLORES_PEZ[i % COLORES_PEZ.length], vivo: true };
+        });
+      }
+      function lanza() { if (anz.est === "arriba" && !fin) { anz.est = "baja"; anz.x = lanchaX * L.W; sonido(500, 0.08, "sine", 0.05); } }
+      function apunta(e) { var r = L.cv.getBoundingClientRect(); meta = Math.max(0.06, Math.min(0.94, (e.clientX - r.left) / r.width)); }
+      var arrastre = 0;
+      L.cv.addEventListener("pointerdown", function (e) { e.preventDefault(); arrastre = e.clientX; apunta(e); try { L.cv.setPointerCapture(e.pointerId); } catch (er) {} });
+      L.cv.addEventListener("pointermove", function (e) { if (e.buttons || e.pointerType === "touch") apunta(e); });
+      L.cv.addEventListener("pointerup", function (e) { var r = L.cv.getBoundingClientRect(); if (e.clientY - r.top > agua() || Math.abs(e.clientX - arrastre) < 12) lanza(); });
+      function mantener(b, d) {
+        b.addEventListener("pointerdown", function (e) { e.preventDefault(); mueve = d; });
+        ["pointerup", "pointerleave", "pointercancel"].forEach(function (x) { b.addEventListener(x, function () { if (mueve === d) mueve = 0; }); });
+      }
+      mantener(bI, -1); mantener(bD, 1); bL.onclick = lanza;
+      function tecla(e) {
+        if (!zona.isConnected) return quitaTeclas();
+        if (e.key === "ArrowLeft") { mueve = -1; e.preventDefault(); } else if (e.key === "ArrowRight") { mueve = 1; e.preventDefault(); } else if (e.key === " " || e.key === "ArrowDown") { lanza(); e.preventDefault(); }
+      }
+      function suelta(e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") mueve = 0; }
+      function quitaTeclas() { document.removeEventListener("keydown", tecla); document.removeEventListener("keyup", suelta); L.quita(); }
+      document.addEventListener("keydown", tecla); document.addEventListener("keyup", suelta);
+      function sacado(p) {
+        if (p.i === q.r) {
+          bien++; var gana = 100; pts += gana; avisa("¡Correcto! +" + gana, "ok"); efecto("bien");
+          fb.textContent = q.e ? "✓ " + q.e : ""; fb.className = "quiz-explica ok";
+        } else {
+          mal++; finT -= 5000; errores.push(q); avisa("−5 s", "mal"); efecto("mal");
+          fb.textContent = "Ese pez decía «" + q.o[p.i] + "». La respuesta era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal";
+        }
+        nueva();
+      }
+      var ultimo = performance.now();
+      function cuadro(ahora) {
+        if (!campo.isConnected) return quitaTeclas();
+        var dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora; t += dt;
+        var resta = finT - Date.now();
+        if (resta <= 0 && !fin) return termina();
+        if (mueve) meta = Math.max(0.06, Math.min(0.94, meta + mueve * dt * 0.8));
+        if (anz.est === "arriba") lanchaX += (meta - lanchaX) * Math.min(1, dt * 6);
+        peces.forEach(function (p) {
+          if (anz.pez === p) return;
+          p.x += p.dir * p.v * dt;
+          if (p.x > L.W + p.w / 2) p.x = -p.w / 2; if (p.x < -p.w / 2) p.x = L.W + p.w / 2;
+        });
+        var vel = L.H * 0.9;
+        if (anz.est === "baja") {
+          anz.y += vel * dt;
+          var ay = agua() + anz.y;
+          for (var i = 0; i < peces.length; i++) { var p = peces[i]; if (Math.abs(p.x - anz.x) < p.w / 2 && Math.abs(p.y - ay) < p.h / 2) { anz.pez = p; anz.est = "sube"; sonido(300, 0.1, "triangle", 0.06); break; } }
+          if (ay > L.H - 10) anz.est = "sube";
+        } else if (anz.est === "sube") {
+          anz.y -= vel * 1.1 * dt;
+          if (anz.pez) { anz.pez.y = agua() + anz.y; anz.pez.x = anz.x; }
+          if (anz.y <= 0) { anz.y = 0; anz.est = "arriba"; var pz = anz.pez; anz.pez = null; if (pz) sacado(pz); }
+        }
+        if (Math.random() < dt * 3) burbujas.push({ x: Math.random() * L.W, y: L.H, r: 2 + Math.random() * 3 });
+        pinta(dt);
+        hT.textContent = "⏱ " + mmss(resta / 1000); hP.textContent = "🐟 " + bien + " · ★ " + pts;
+        if (!fin) requestAnimationFrame(cuadro);
+      }
+      function pinta(dt) {
+        c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+        var ag = agua();
+        var cielo = c.createLinearGradient(0, 0, 0, ag); cielo.addColorStop(0, "#a5d8ff"); cielo.addColorStop(1, "#e7f5ff"); c.fillStyle = cielo; c.fillRect(0, 0, L.W, ag);
+        c.fillStyle = "#ffd43b"; c.beginPath(); c.arc(L.W * 0.88, ag * 0.3, 16, 0, 7); c.fill();
+        var mar = c.createLinearGradient(0, ag, 0, L.H); mar.addColorStop(0, "#22b8cf"); mar.addColorStop(1, "#0b4f6c"); c.fillStyle = mar; c.fillRect(0, ag, L.W, L.H - ag);
+        c.strokeStyle = "rgba(255,255,255,.6)"; c.lineWidth = 2; c.beginPath();
+        for (var x = 0; x <= L.W; x += 8) c.lineTo(x, ag + Math.sin(x / 18 + t * 2) * 3); c.stroke();
+        // Algas
+        c.strokeStyle = "#2f9e44"; c.lineWidth = 5; c.lineCap = "round";
+        for (var a = 0; a < 7; a++) { var ax = L.W * (a + 0.5) / 7; c.beginPath(); c.moveTo(ax, L.H); c.quadraticCurveTo(ax + Math.sin(t + a) * 10, L.H - 30, ax + Math.sin(t * 1.3 + a) * 6, L.H - 50 - (a % 3) * 12); c.stroke(); }
+        burbujas = burbujas.filter(function (b) { b.y -= 40 * dt; c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 1; c.beginPath(); c.arc(b.x, b.y, b.r, 0, 7); c.stroke(); return b.y > ag; });
+        // Peces
+        peces.forEach(function (p) {
+          c.save(); c.translate(p.x, p.y); var d = anz.pez === p ? 1 : p.dir;
+          c.fillStyle = p.col;
+          c.beginPath(); c.moveTo(-d * p.w / 2, 0); c.lineTo(-d * (p.w / 2 + 16), -12); c.lineTo(-d * (p.w / 2 + 16), 12); c.closePath(); c.fill();
+          c.beginPath(); c.ellipse(0, 0, p.w / 2, p.h / 2, 0, 0, 7); c.fill();
+          c.fillStyle = "#fff"; c.beginPath(); c.arc(d * (p.w / 2 - 12), -p.h * 0.18, 5, 0, 7); c.fill(); c.fillStyle = "#212529"; c.beginPath(); c.arc(d * (p.w / 2 - 11), -p.h * 0.18, 2.4, 0, 7); c.fill();
+          c.fillStyle = "rgba(255,255,255,.92)"; var tw = p.w - 40, th = p.lin.length * 15 + 6; rRect(c, -tw / 2 - d * 6, -th / 2, tw, th, 6); c.fill();
+          c.fillStyle = "#212529"; c.font = "800 13px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+          p.lin.forEach(function (l, j) { c.fillText(l, -d * 6, -th / 2 + 3 + 7.5 + j * 15); });
+          c.restore();
+        });
+        // Lancha y caña
+        var lx = anz.est === "arriba" ? lanchaX * L.W : anz.x, ly = ag - 4;
+        c.fillStyle = "#c2703d"; c.beginPath(); c.moveTo(lx - 34, ly - 12); c.lineTo(lx + 34, ly - 12); c.lineTo(lx + 24, ly + 6); c.lineTo(lx - 24, ly + 6); c.closePath(); c.fill();
+        c.fillStyle = "#ffe066"; c.beginPath(); c.arc(lx - 8, ly - 26, 8, 0, 7); c.fill(); c.fillStyle = "#1c7ed6"; c.fillRect(lx - 15, ly - 19, 14, 8);
+        c.strokeStyle = "#5c3d00"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(lx - 4, ly - 16); c.lineTo(lx + 22, ly - 40); c.stroke();
+        c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 1; c.beginPath(); c.moveTo(lx + 22, ly - 40); c.lineTo(lx + 22, ag + anz.y + 2); c.stroke();
+        c.strokeStyle = "#dee2e6"; c.lineWidth = 2.5; c.beginPath(); c.arc(lx + 18, ag + anz.y + 4, 5, 0, Math.PI); c.stroke();
+        if (anz.est === "arriba") { anz.x = lx + 22; }
+      }
+      function termina() {
+        if (fin) return; fin = true; quitaTeclas();
+        zona.innerHTML = "";
+        var cj = el("div", "fin-juego"); tema(cj, m); zona.appendChild(cj);
+        cj.appendChild(el("p", "trivia-grande", "🎣 Pescaste " + bien + (bien === 1 ? " pez correcto" : " peces correctos")));
+        cj.appendChild(el("p", "quiz-puntos", pts + " puntos"));
+        cj.appendChild(el("p", null, mal + (mal === 1 ? " pez equivocado" : " peces equivocados")));
+        if (record("pes-record", recK, pts, cj)) fiesta();
+        if (bien >= 10) logro("pesca");
+        listaRepaso(cj, errores);
+        constancia(cj, "Pesca de conceptos", m.n, bien + " correctos y " + mal + " equivocados", pts);
+        cj.appendChild(boton("Jugar otra vez", "boton", jugar));
+      }
+      nueva();
+      requestAnimationFrame(function (a) { ultimo = a; cuadro(a); });
+    }
+  }
+
+  // ======================================================================
+  // Carrera de autos: cada acierto avanza; 3 seguidos dan turbo. En vivo
+  // por sala (varios celulares) o de práctica contra la computadora.
+  // ======================================================================
+  var carEstado = { materia: MATERIAS[0].n, nivel: "medio", meta: 12 };
+  var CAR_COLORES = ["#e03131", "#1c7ed6", "#f59f00", "#7048e8", "#0ca678", "#e64980", "#495057", "#fd7e14", "#15aabf", "#82c91e"];
+  var quitarCarrera = null;
+  function salirCarrera() { if (quitarCarrera) { quitarCarrera(); quitarCarrera = null; } }
+  window.addEventListener("hashchange", salirCarrera);
+  function pista(jugadores, meta, yo, maxCarriles) {
+    var ordenados = jugadores.slice().sort(function (a, b) { return b.p - a.p || (a.f || 9e15) - (b.f || 9e15); });
+    var ver = ordenados;
+    if (maxCarriles && ordenados.length > maxCarriles) {
+      ver = ordenados.slice(0, maxCarriles - 1);
+      var mio = ordenados.filter(function (j) { return j.id === yo; })[0];
+      ver.push(mio && ver.indexOf(mio) < 0 ? mio : ordenados[maxCarriles - 1]);
+    }
+    var d = el("div", "car-pista");
+    ver.forEach(function (j) {
+      var f = el("div", "car-carril" + (j.id === yo ? " yo" : ""));
+      f.appendChild(el("span", "car-nombre", (ordenados.indexOf(j) + 1) + ". " + j.n));
+      var auto = el("div", "car-auto" + (j.turbo ? " turbo" : "") + (j.ahogado ? " ahogado" : ""));
+      auto.innerHTML = autoSVG(j.c || "#e03131");
+      auto.style.left = "calc((100% - 3.8rem) * " + Math.min(1, j.p / meta).toFixed(3) + ")";
+      f.appendChild(auto);
+      if (j.f) f.appendChild(el("span", "car-bandera", "🏁"));
+      d.appendChild(f);
+    });
+    return d;
+  }
+  // Panel de preguntas del jugador: avisa con alAvanzar(pasos, turbo) y alFallar().
+  function tablero(cont, st, alAvanzar, alFallar) {
+    var sig = cola(banco(st.materia)), racha = 0, bloqueado = false;
+    var caja = el("div", "car-preguntas"); cont.appendChild(caja);
+    var preg = el("p", "quiz-pregunta"), ops = el("div", "quiz-opciones"), fb = el("p", "quiz-explica"), estado = el("p", "car-estado");
+    caja.appendChild(estado); caja.appendChild(preg); caja.appendChild(ops); caja.appendChild(fb);
+    var q;
+    function nueva() {
+      q = prepara(sig(), st.nivel); preg.textContent = q.p; ops.innerHTML = "";
+      ops.className = "quiz-opciones" + (q.vf ? " dos" : "");
+      q.o.forEach(function (o, i) { ops.appendChild(boton(o, "opcion", function () { responde(i, this); })); });
+      estado.textContent = racha >= 2 ? "🔥 Un acierto más y tienes TURBO" : "";
+    }
+    function responde(i, b) {
+      if (bloqueado) return; bloqueado = true;
+      ops.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === q.r) x.classList.add("correcta"); });
+      if (i === q.r) {
+        racha++; var turbo = racha >= 3; if (turbo) racha = 0;
+        fb.textContent = turbo ? "⚡ ¡TURBO! +3" : "¡Bien! +1"; fb.className = "quiz-explica ok";
+        sonido(turbo ? 880 : 660, turbo ? 0.3 : 0.1, turbo ? "sawtooth" : "sine", 0.05);
+        alAvanzar(turbo ? 3 : 1, turbo, q);
+        setTimeout(function () { bloqueado = false; if (caja.isConnected) nueva(); }, turbo ? 900 : 450);
+      } else {
+        racha = 0; b.classList.add("incorrecta"); alFallar(q);
+        var s = 3; fb.className = "quiz-explica mal";
+        var tick = function () { fb.textContent = "Motor ahogado " + s + "… Era: " + q.o[q.r] + ". " + q.e; if (s-- <= 0) { bloqueado = false; if (caja.isConnected) nueva(); } else setTimeout(tick, 1000); };
+        sonido(110, 0.4, "sawtooth", 0.05); tick();
+      }
+    }
+    nueva();
+    return { para: function () { bloqueado = true; caja.remove(); } };
+  }
+
+  function carrera(arg) {
+    salirCarrera();
+    var st = carEstado, m = materia(st.materia);
+    cabecera("Carrera de autos", "Cada respuesta correcta avanza tu auto. Tres seguidas te dan turbo. Si fallas, el motor se ahoga 3 segundos.");
+    var caja = el("div", "quiz car"); tema(caja, m); panel.appendChild(caja);
+    var cod = arg ? String(arg).toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4) : "";
+    if (cod.length === 4 && H.conectar) {
+      caja.appendChild(el("p", null, "Conectando con la sala " + cod + "…"));
+      H.conectar().then(function (N) {
+        return N.sala(cod).leer().then(function (s) {
+          if (!caja.isConnected) return;
+          if (s && s.tipo === "carrera" && s.host === N.uid) salaCarrera(N, cod, true);
+          else if (s && s.tipo === "carrera" && s.j && s.j[N.uid]) salaCarrera(N, cod, false);
+          else menu();
+        });
+      }).catch(menu);
+    } else menu();
+    function menu() {
+      if (!caja.isConnected) return;
+      caja.innerHTML = "";
+      caja.appendChild(el("p", "papa-etiqueta", "🏎️ Entrar a una carrera"));
+      var f = el("form", "trivia-entrar");
+      var inN = el("input"); inN.maxLength = 20; inN.placeholder = "Tu nombre"; inN.value = lee("cartas-nombre", ""); inN.autocomplete = "off";
+      var inC = el("input"); inC.maxLength = 4; inC.placeholder = "Código"; inC.className = "trivia-cod"; inC.autocomplete = "off"; inC.setAttribute("autocapitalize", "characters"); inC.value = cod;
+      var b = el("button", "boton", "Entrar"); b.type = "submit";
+      f.appendChild(inN); f.appendChild(inC); f.appendChild(b); caja.appendChild(f);
+      var msg = el("p", "quiz-explica"); caja.appendChild(msg);
+      f.onsubmit = function (e) {
+        e.preventDefault();
+        var n = inN.value.trim(), c = inC.value.toUpperCase().replace(/[^A-Z]/g, "");
+        if (!n) return inN.focus(); if (c.length !== 4) return inC.focus();
+        if (!H.conectar || !H.hayNube()) { msg.textContent = "Muy pronto: falta conectar la base de datos de las salas."; msg.className = "quiz-explica mal"; return; }
+        b.disabled = true; msg.textContent = "Buscando la sala…"; msg.className = "quiz-explica"; guarda("cartas-nombre", n);
+        H.conectar().then(function (N) {
+          var sala = N.sala(c);
+          return sala.leer().then(function (s) {
+            if (!s || s.tipo !== "carrera") throw new Error("No encontré una carrera con el código " + c + ".");
+            if (s.fase === "fin") throw new Error("Esa carrera ya terminó.");
+            var n0 = Object.keys(s.j || {}).length;
+            return (s.j && s.j[N.uid] ? Promise.resolve() : sala.poner("j/" + N.uid, { n: n, c: CAR_COLORES[n0 % CAR_COLORES.length], p: 0 })).then(function () { location.hash = "carrera/" + c; });
+          });
+        }).catch(function (err) { b.disabled = false; msg.textContent = err && /carrera/.test(err.message || "") ? err.message : "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+      };
+      caja.appendChild(el("p", "papa-etiqueta", "Practicar solo"));
+      caja.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; carrera(); }));
+      caja.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; carrera(); }, { facil: "rivales lentos", medio: "", dificil: "rivales veloces" }));
+      caja.appendChild(boton("🏁 Carrera contra la computadora", "boton", practica));
+      var crea = el("div", "trivia-crear"); caja.appendChild(crea);
+      crea.appendChild(el("p", "papa-etiqueta", "¿Eres maestro?"));
+      crea.appendChild(el("p", "nota-reco", "Abre una sala, proyecta tu pantalla y que cada alumno entre con el código. Gana quien llegue primero a la meta."));
+      crea.appendChild(boton("Crear una carrera", "boton-claro", crear));
+    }
+    function crear() {
+      caja.innerHTML = "";
+      caja.appendChild(el("p", "papa-etiqueta", "Materia"));
+      caja.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; m = materia(n); tema(caja, m); crear(); }));
+      caja.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; crear(); }));
+      caja.appendChild(el("p", "papa-etiqueta", "Largo de la pista"));
+      var largos = [[8, "Corta (8)"], [12, "Media (12)"], [20, "Larga (20)"]], fila = el("div", "chips");
+      largos.forEach(function (x) { var b = el("button", "chip" + (st.meta === x[0] ? " activo" : ""), x[1]); b.onclick = function () { st.meta = x[0]; crear(); }; fila.appendChild(b); });
+      caja.appendChild(fila);
+      var msg = el("p", "quiz-explica"); caja.appendChild(msg);
+      var b = boton("Abrir sala", "boton", function () {
+        if (!H.conectar || !H.hayNube()) { msg.textContent = "Muy pronto: falta conectar la base de datos de las salas."; msg.className = "quiz-explica mal"; return; }
+        b.disabled = true; msg.textContent = "Abriendo sala…";
+        H.conectar().then(function (N) {
+          var intento = 0;
+          (function prueba() {
+            var c = ""; for (var i = 0; i < 4; i++) c += H.LETRAS[Math.floor(Math.random() * H.LETRAS.length)];
+            var sala = N.sala(c);
+            sala.leer().then(function (s) {
+              if (s && intento++ < 5) return prueba();
+              return sala.crear({ tipo: "carrera", host: N.uid, creado: Date.now(), fase: "espera", meta: st.meta, materia: st.materia, nivel: st.nivel }).then(function () { location.hash = "carrera/" + c; });
+            }).catch(function () { b.disabled = false; msg.textContent = "No se pudo abrir la sala. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+          })();
+        }).catch(function () { b.disabled = false; msg.textContent = "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+      });
+      caja.appendChild(b);
+      caja.appendChild(boton("← Volver", "boton-claro", menu));
+    }
+    // Práctica: tres rivales de la computadora.
+    function practica() {
+      caja.innerHTML = "";
+      var meta = 12, t0 = Date.now(), fin = false, bien = 0, errores = [];
+      var vel = { facil: 0.1, medio: 0.15, dificil: 0.22 }[st.nivel] || 0.17;
+      var js = [{ id: "yo", n: lee("cartas-nombre", "") || "Tú", c: "#e03131", p: 0 }, { id: "b1", n: "Cometa", c: "#1c7ed6", p: 0 }, { id: "b2", n: "Neutrón", c: "#f59f00", p: 0 }, { id: "b3", n: "Ajolote", c: "#0ca678", p: 0 }];
+      var vista = el("div"); caja.appendChild(vista);
+      var semaforo = el("p", "car-semaforo", "🔴🔴🔴"); caja.appendChild(semaforo);
+      function pinta() { vista.innerHTML = ""; vista.appendChild(pista(js, meta, "yo")); }
+      pinta();
+      var cuenta = 3, tab = null, id = null;
+      var arranque = setInterval(function () {
+        cuenta--; semaforo.textContent = cuenta > 0 ? "🔴".repeat(cuenta) + "⚫".repeat(3 - cuenta) : "🟢 ¡Arranca!";
+        sonido(cuenta > 0 ? 440 : 880, 0.2, "square", 0.05);
+        if (cuenta <= 0) { clearInterval(arranque); empieza(); }
+      }, 800);
+      quitarCarrera = function () { clearInterval(arranque); if (id) clearInterval(id); };
+      function empieza() {
+        t0 = Date.now();
+        tab = tablero(caja, st, function (pasos, turbo) {
+          bien++; js[0].p = Math.min(meta, js[0].p + pasos); js[0].turbo = turbo; setTimeout(function () { js[0].turbo = false; }, 900); revisa();
+        }, function (q) { errores.push(q); js[0].ahogado = true; setTimeout(function () { js[0].ahogado = false; }, 3000); });
+        id = setInterval(function () {
+          if (!caja.isConnected) return clearInterval(id);
+          js.slice(1).forEach(function (b, i) { if (!b.f) { b.p = Math.min(meta, b.p + vel * (0.4 + Math.random() * 1.2) * (1 + i * 0.12)); if (b.p >= meta) b.f = Date.now(); } });
+          pinta(); revisa();
+        }, 500);
+      }
+      function revisa() {
+        if (fin) return;
+        if (js[0].p >= meta && !js[0].f) js[0].f = Date.now();
+        if (js[0].f || js.slice(1).every(function (b) { return b.f; })) {
+          fin = true; clearInterval(id); if (tab) tab.para(); pinta();
+          var lugar = js.slice().sort(function (a, b) { return (a.f || 9e15) - (b.f || 9e15) || b.p - a.p; }).indexOf(js[0]) + 1;
+          var c = el("div", "fin-juego"); tema(c, m); caja.appendChild(c);
+          c.appendChild(el("p", "trivia-grande", lugar === 1 ? "🏆 ¡Ganaste la carrera!" : "🏁 Llegaste en " + lugar + ".º lugar"));
+          c.appendChild(el("p", null, bien + " respuestas correctas · " + mmss((Date.now() - t0) / 1000) + " min"));
+          if (lugar === 1) { fiesta(); logro("carrera"); }
+          semaforo.textContent = "";
+          listaRepaso(c, errores);
+          constancia(c, "Carrera de autos", m.n, "Lugar " + lugar + " de 4 contra la computadora (" + bien + " correctas)", Math.max(0, 5 - lugar));
+          c.appendChild(boton("Otra carrera", "boton", practica));
+          c.appendChild(boton("← Menú de la carrera", "boton-claro", function () { carrera(); }));
+        }
+      }
+    }
+    // En vivo por sala: el maestro proyecta la pista y cada alumno responde en su celular.
+    function salaCarrera(N, c, esHost) {
+      salirCarrera();
+      var sala = N.sala(c), tab = null, ultimo = null, faseVista = null, bien = 0, errores = [], terminoYo = false, enviando = false;
+      caja.innerHTML = "";
+      var cabeza = el("div"), vista = el("div"), zonaJ = el("div"); caja.appendChild(cabeza); caja.appendChild(vista); caja.appendChild(zonaJ);
+      var quitar = sala.escuchar(function (s) {
+        if (!s) { caja.innerHTML = ""; caja.appendChild(el("p", "quiz-explica mal", "La sala ya no existe.")); return; }
+        ultimo = s; pinta(s);
+      });
+      quitarCarrera = function () { quitar(); if (tab) tab.para(); };
+      function lista(s) { var js = s.j || {}; return Object.keys(js).map(function (id) { var j = js[id]; return { id: id, n: j.n, c: j.c, p: j.p || 0, f: j.f, turbo: j.tb && Date.now() - j.tb < 1500 }; }); }
+      function pinta(s) {
+        st.materia = s.materia || st.materia; st.nivel = s.nivel || st.nivel; m = materia(st.materia); tema(caja, m);
+        var js = lista(s);
+        vista.innerHTML = ""; vista.appendChild(pista(js, s.meta, N.uid, esHost ? 0 : 6));
+        if (s.fase !== faseVista) {
+          faseVista = s.fase; cabeza.innerHTML = ""; zonaJ.innerHTML = "";
+          if (s.fase === "espera") {
+            if (esHost) {
+              cabeza.appendChild(el("p", "papa-etiqueta", m.corto + " · pista de " + s.meta));
+              cabeza.appendChild(el("p", null, "Que entren a Raíces y Alas → Juegos → Carrera de autos y escriban este código:"));
+              cabeza.appendChild(el("p", "cartas-codigo", c));
+              var bE = boton("🏁 Arrancar carrera", "boton", function () { sala.transaccion(function (x) { if (!x) return x; x.fase = "carrera"; x.t = Date.now(); return x; }); });
+              zonaJ.appendChild(bE);
+            } else cabeza.appendChild(el("p", "trivia-grande", "Sala " + c + " · esperando la salida…"));
+          } else if (s.fase === "carrera") {
+            cabeza.appendChild(el("p", "car-semaforo", "🟢 ¡En carrera! Meta: " + s.meta));
+            if (esHost) zonaJ.appendChild(boton("Terminar carrera", "boton-claro", function () { sala.transaccion(function (x) { if (!x) return x; x.fase = "fin"; return x; }); }));
+            else if (!terminoYo) {
+              tab = tablero(zonaJ, st, function (pasos, turbo) {
+                bien++;
+                var yo = (ultimo.j || {})[N.uid] || {}, p = Math.min(s.meta, (yo.p || 0) + pasos);
+                sala.poner("j/" + N.uid + "/p", p);
+                if (turbo) sala.poner("j/" + N.uid + "/tb", Date.now());
+                if (p >= s.meta && !enviando) { enviando = true; sala.poner("j/" + N.uid + "/f", Date.now()); }
+              }, function (q) { errores.push(q); });
+            }
+          } else if (s.fase === "fin") { if (tab) { tab.para(); tab = null; } final(s); }
+        }
+        if (s.fase === "carrera") {
+          var yo = js.filter(function (j) { return j.id === N.uid; })[0];
+          if (yo && yo.f && !terminoYo) { terminoYo = true; if (tab) { tab.para(); tab = null; } zonaJ.innerHTML = ""; zonaJ.appendChild(el("p", "trivia-grande ok", "🏁 ¡Llegaste a la meta! Espera a los demás.")); }
+          var todos = js.length && js.every(function (j) { return j.f; });
+          if (esHost && todos) sala.transaccion(function (x) { if (!x) return x; x.fase = "fin"; return x; });
+        }
+      }
+      function final(s) {
+        var js = lista(s).sort(function (a, b) { return (a.f || 9e15) - (b.f || 9e15) || b.p - a.p; });
+        var cj = el("div", "fin-juego"); tema(cj, m); zonaJ.appendChild(cj);
+        cj.appendChild(el("p", "trivia-grande", "🏆 Podio"));
+        var ol = el("ol", "trivia-top");
+        js.forEach(function (j, i) { var li = el("li"); li.appendChild(el("span", null, (i < 3 ? ["🥇", "🥈", "🥉"][i] + " " : "") + j.n)); li.appendChild(el("strong", null, j.f ? mmss((j.f - s.t) / 1000) : j.p + "/" + s.meta)); ol.appendChild(li); });
+        cj.appendChild(ol); fiesta();
+        if (!esHost) {
+          var lugar = js.map(function (j) { return j.id; }).indexOf(N.uid) + 1;
+          if (lugar === 1) logro("carrera");
+          listaRepaso(cj, errores);
+          constancia(cj, "Carrera de autos", m.n, "Lugar " + lugar + " de " + js.length + " en la sala " + c + " (" + bien + " correctas)", bien);
+        } else cj.appendChild(boton("Nueva carrera", "boton", function () { location.hash = "carrera"; }));
+      }
+    }
+  }
+
+  H.juegos.gallina = gallina;
+  H.juegos.escuadron = escuadron;
+  H.juegos.defensa = defensa;
+  H.juegos.pesca = pesca;
+  H.juegos.carrera = carrera;
+  if (H.fijaMateria) { H.fijaMateria.defensa = function (n) { defEstado.materia = n; }; H.fijaMateria.pesca = function (n) { pesEstado.materia = n; }; H.fijaMateria.carrera = function (n) { carEstado.materia = n; }; }
+  if (H.fijaNivel) { H.fijaNivel.defensa = function (n) { defEstado.nivel = n; }; H.fijaNivel.pesca = function (n) { pesEstado.nivel = n; }; H.fijaNivel.carrera = function (n) { carEstado.nivel = n; }; }
+  if (H.fijaMateria) { H.fijaMateria.gallina = function (n) { galEstado.materia = n; }; H.fijaMateria.escuadron = function (n) { escEstado.materia = n; }; }
+  if (H.fijaNivel) { H.fijaNivel.gallina = function (n) { galEstado.nivel = n; }; H.fijaNivel.escuadron = function (n) { escEstado.nivel = n; }; }
+};
