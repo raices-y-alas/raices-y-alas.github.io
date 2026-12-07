@@ -138,7 +138,10 @@
     var sm = el("select"); sm.setAttribute("aria-label", "Materia");
     MATERIAS.forEach(function (m) { var o = el("option", null, m); o.value = m; sm.appendChild(o); });
     var lm = el("label", "nota-reco", "Materia"); 
+    var sn = el("select"); sn.setAttribute("aria-label", "Nivel");
+    [["", "Que cada quien elija"], ["facil", "🟢 Fácil"], ["medio", "🟡 Medio"], ["dificil", "🔴 Difícil"]].forEach(function (x) { var o = el("option", null, x[1]); o.value = x[0]; sn.appendChild(o); });
     caja.appendChild(sj); caja.appendChild(lm); caja.appendChild(sm);
+    caja.appendChild(el("label", "nota-reco", "Nivel")); caja.appendChild(sn);
     var conMateria = function () { var j = JUEGOS.filter(function (x) { return x[0] === sj.value; })[0]; return !!(j && j[2]); };
     sj.onchange = function () { sm.hidden = lm.hidden = !conMateria(); };
     sj.onchange();
@@ -147,7 +150,7 @@
     var msg = el("p", "quiz-explica");
     env.onclick = function () {
       env.disabled = true;
-      N.clase.actividad(c, { juego: sj.value, materia: conMateria() ? sm.value : "", t: Date.now() })
+      N.clase.actividad(c, { juego: sj.value, materia: conMateria() ? sm.value : "", nivel: sn.value, t: Date.now() })
         .then(function () { env.disabled = false; msg.textContent = "Listo. Ya les aparece a tus alumnos."; msg.className = "quiz-explica ok"; })
         .catch(function () { env.disabled = false; msg.textContent = "No se pudo enviar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
     };
@@ -157,7 +160,7 @@
       caja: caja,
       muestra: function (a) {
         var j = a && JUEGOS.filter(function (x) { return x[0] === a.juego; })[0];
-        actual.textContent = j ? "Ahora juegan: " + j[1] + (a.materia ? " · " + a.materia : "") + " (desde las " + hora(a.t) + ")" : "Ahora: juego libre.";
+        actual.textContent = j ? "Ahora juegan: " + j[1] + (a.materia ? " · " + a.materia : "") + (a.nivel ? " · " + { facil: "Fácil", medio: "Medio", dificil: "Difícil" }[a.nivel] : "") + " (desde las " + hora(a.t) + ")" : "Ahora: juego libre.";
         lib.hidden = !j;
       }
     };

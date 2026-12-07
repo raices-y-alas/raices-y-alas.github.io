@@ -700,3 +700,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .profe-act { margin: 1rem 0; padding: .9rem 1rem; border-radius: 14px; background: var(--tinte); }
 .profe-act select { width: 100%; font: inherit; padding: .55rem .6rem; border-radius: 10px; border: 1px solid #ced4da; margin: .3rem 0 .6rem; background: var(--tarjeta); color: inherit; }
 .profe-act .actual { font-weight: 700; margin: .2rem 0 .6rem; }
+/* Materia de hoy y niveles */
+.juegos-tema { margin: 0 0 1rem; padding: .7rem .9rem; border-radius: 14px; background: var(--tinte); }
+.juegos-tema .papa-etiqueta { margin: 0 0 .4rem; }
+.juegos-tema .nota-reco { margin: .4rem 0 0; }
+.chips.niveles { margin: .2rem 0 .6rem; }
+.chip.nivel-facil.activo { background: #2b8a3e; border-color: #2b8a3e; color: #fff; }
+.chip.nivel-medio.activo { background: #e67700; border-color: #e67700; color: #fff; }
+.chip.nivel-dificil.activo { background: #c92a2a; border-color: #c92a2a; color: #fff; }
