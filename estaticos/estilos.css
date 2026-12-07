@@ -648,3 +648,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .tabla-clase th { background: #f3effc; }
 .tabla-clase .codigo { font-family: ui-monospace, monospace; font-weight: 700; }
 .clase-barra.activa .boton-claro { width: auto; flex: 0 0 auto; }
+.acceso-docente { display: grid; gap: .5rem; }
+.acceso-docente input { font: inherit; font-size: 1.05rem; padding: .65rem .8rem; border-radius: 12px; border: 2px solid #e3def0; }
+.docente-barra { text-align: right; font-size: .85rem; }
+.boton-google { margin-bottom: .3rem; }
