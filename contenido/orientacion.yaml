@@ -1,6 +1,6 @@
 # Orientación vocacional (orientacion.html).
 # areas: las 6 áreas del test. Cada carrera lleva su área.
-# test: 12 frases; cada una suma puntos al área que indica (Me encanta = 2, Más o menos = 1, No mucho = 0).
+# test: 30 frases (5 por área, intercaladas); cada una suma puntos al área que indica (Me encanta = 2, Más o menos = 1, No mucho = 0).
 # carreras: ficha breve. "donde" usa los id de universidades.
 # universidades: enlace oficial y cuándo suele abrir su admisión. Revisar cada año en la fuente oficial (campo revisado).
 # testimonios: de exalumnos (nombre de pila o anónimo, sin fotos de rostros). Si está vacío sale "Muy pronto".
@@ -34,27 +34,63 @@ areas:
 test:
   - texto: Me gustaría saber qué hacer si alguien se desmaya o se lastima.
     area: salud
-  - texto: Me interesa cómo funcionan los órganos y por qué nos enfermamos.
-    area: salud
   - texto: Me gusta desarmar aparatos para ver qué tienen dentro.
-    area: ingenieria
-  - texto: Me gustaría programar una app o un videojuego.
     area: ingenieria
   - texto: Disfruto los experimentos del laboratorio de química o de biología.
     area: naturales
-  - texto: Me preocupa el agua, el suelo y los animales de mi región.
-    area: naturales
   - texto: Mis amigos me buscan para contarme sus problemas.
-    area: sociales
-  - texto: Me gustaría explicarle un tema a un grupo de niños o jóvenes.
     area: sociales
   - texto: Llevo bien la cuenta de mi dinero y me gusta ahorrar.
     area: negocios
-  - texto: Me imagino vendiendo algo o teniendo mi propio negocio.
-    area: negocios
   - texto: Hago dibujos, maquetas o diseños en mis ratos libres.
     area: diseno
+  - texto: Me interesa cómo funcionan los órganos y por qué nos enfermamos.
+    area: salud
+  - texto: Me gustaría programar una app o un videojuego.
+    area: ingenieria
+  - texto: Me preocupa el agua, el suelo y los animales de mi región.
+    area: naturales
+  - texto: Me gustaría explicarle un tema a un grupo de niños o jóvenes.
+    area: sociales
+  - texto: Me imagino vendiendo algo o teniendo mi propio negocio.
+    area: negocios
   - texto: Me fijo en cómo están hechas las casas, las calles y los edificios.
+    area: diseno
+  - texto: Veo videos o leo sobre enfermedades, el cuerpo humano o la salud.
+    area: salud
+  - texto: Resolver problemas de matemáticas o de física me deja satisfecho.
+    area: ingenieria
+  - texto: Me gustaría trabajar en el campo, con plantas o con animales.
+    area: naturales
+  - texto: Me molestan las injusticias y me gusta defender a los demás.
+    area: sociales
+  - texto: Cuando hay que organizar una fiesta o un evento, me toca a mí hacer las cuentas.
+    area: negocios
+  - texto: Me fijo en los colores, las formas y cómo se ve un lugar o un objeto.
+    area: diseno
+  - texto: Podría ver sangre o una herida sin ponerme mal.
+    area: salud
+  - texto: Me llama la atención cómo funcionan los robots, los motores o los celulares.
+    area: ingenieria
+  - texto: Me gustaría saber de qué están hechas las rocas, los minerales y los suelos.
+    area: naturales
+  - texto: Me gusta leer, escribir y dar mi opinión sobre lo que pasa en el mundo.
+    area: sociales
+  - texto: Me fijo en los precios y comparo antes de comprar algo.
+    area: negocios
+  - texto: Me gustaría diseñar mi propia casa o remodelar un lugar.
+    area: diseno
+  - texto: Me imagino trabajando en un hospital, una clínica o un consultorio.
+    area: salud
+  - texto: Me gustaría mejorar cómo se fabrica algo para que salga más rápido y mejor.
+    area: ingenieria
+  - texto: Me interesa cuidar el ambiente y encontrar soluciones a la contaminación.
+    area: naturales
+  - texto: Me gusta escuchar a las personas y ayudarlas a resolver sus conflictos.
+    area: sociales
+  - texto: Me gustaría dirigir un equipo de trabajo o una empresa.
+    area: negocios
+  - texto: Uso apps o programas para editar fotos, videos o hacer diseños.
     area: diseno
 
 carreras:

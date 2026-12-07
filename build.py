@@ -751,13 +751,13 @@ SCRIPT_ORIENTACION = """<script>
     document.getElementById("ov-ver").disabled = faltan > 0;
   });
   document.getElementById("ov-ver").addEventListener("click", function () {
-    var puntos = {};
-    form.querySelectorAll(".ov-pregunta").forEach(function (p) { puntos[p.dataset.area] = (puntos[p.dataset.area] || 0) + Number(p.dataset.valor || 0); });
+    var puntos = {}, maximo = {};
+    form.querySelectorAll(".ov-pregunta").forEach(function (p) { puntos[p.dataset.area] = (puntos[p.dataset.area] || 0) + Number(p.dataset.valor || 0); maximo[p.dataset.area] = (maximo[p.dataset.area] || 0) + 2; });
     var orden = areas.slice().sort(function (a, b) { return (puntos[b.id] || 0) - (puntos[a.id] || 0); });
-    var top = orden.filter(function (a, i) { return i < 2 || (i === 2 && (puntos[a.id] || 0) >= 3); }).filter(function (a) { return puntos[a.id] > 0; });
+    var top = orden.filter(function (a, i) { return i < 2 || (i === 2 && (puntos[a.id] || 0) >= maximo[a.id] * 0.6); }).filter(function (a) { return puntos[a.id] > 0; });
     if (!top.length) { res.innerHTML = "<p>Parece que nada te llamó la atención todavía. No pasa nada: lee las carreras de abajo y vuelve a intentarlo otro día.</p>"; res.hidden = false; return; }
     res.innerHTML = "<h3>Tus áreas con más puntos</h3>" + top.map(function (a) {
-      return '<div class="ov-area-res"><span class="ov-emoji">' + a.emoji + '</span><div><strong>' + a.nombre + '</strong> · ' + puntos[a.id] + ' de 4 puntos<p>' + a.descripcion + '</p><button type="button" class="accion" data-area="' + a.id + '">Ver sus carreras</button></div></div>';
+      return '<div class="ov-area-res"><span class="ov-emoji">' + a.emoji + '</span><div><strong>' + a.nombre + '</strong> · ' + puntos[a.id] + ' de ' + maximo[a.id] + ' puntos<p>' + a.descripcion + '</p><button type="button" class="accion" data-area="' + a.id + '">Ver sus carreras</button></div></div>';
     }).join("") + '<p class="nota-reco">El test es una guía para empezar a buscar, no una respuesta final. Platica tus resultados con tu familia y con tus profes.</p>';
     res.hidden = false;
     try { localStorage.setItem("ra-orientacion", JSON.stringify({ a: top.map(function (a) { return a.id; }), d: Date.now() })); } catch (e) {}
@@ -822,7 +822,7 @@ def construir_orientacion(datos):
 </section>
 <section id="test" class="ov-caja">
   <h2>🧭 ¿Qué me late?</h2>
-  <p class="nota-reco">Responde las 12 frases con lo primero que pienses. No hay respuestas buenas ni malas, y nadie más ve tus resultados.</p>
+  <p class="nota-reco">Responde las {len(datos.get('test', []))} frases con lo primero que pienses. Te toma unos 5 minutos. No hay respuestas buenas ni malas, y nadie más ve tus resultados.</p>
   <div id="ov-test" data-areas="{esc(json.dumps(areas, ensure_ascii=False))}">{preguntas}</div>
   <p id="ov-faltan" class="nota-reco">Te faltan {len(datos.get('test', []))} de {len(datos.get('test', []))}.</p>
   <button type="button" id="ov-ver" class="boton" disabled>Ver mi resultado</button>
@@ -857,7 +857,7 @@ def orientacion_inicio():
     return """<section class="ov-inicio">
   <span class="ov-emoji">🧭</span>
   <div><p class="conv-tema">Orientación vocacional</p><h2>¿Qué vas a estudiar después de la prepa?</h2>
-  <p>Haz un test de 12 frases, conoce 16 carreras y revisa dónde estudiarlas en Zacatecas.</p></div>
+  <p>Haz un test de 30 frases, conoce 16 carreras y revisa dónde estudiarlas en Zacatecas.</p></div>
   <a class="boton" href="orientacion.html">Hacer el test</a>
 </section>"""
 
