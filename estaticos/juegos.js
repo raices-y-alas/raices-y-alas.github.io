@@ -1414,7 +1414,7 @@
         var ul = el("ul", "clas-errores"); fallos.forEach(function (t) { ul.appendChild(el("li", null, t)); }); caja.appendChild(ul);
         if (P) P.anota(fallos.map(function (t) { return { q: String(t), a: "", e: "", m: "Inglés" }; }));
       }
-      constancia(caja, "Examen de nivel " + st.nivel + (sec.p[1] ? "" : " (sin pronunciación)"), "Inglés", (paso ? "Aprobó el nivel " + st.nivel : "No aprobó el nivel " + st.nivel) + ": " + bien + " de " + preg.length + " (" + pct + " %)", bien, { cupon: { id: "repaso", gano: paso, dif: ["B1", "B2", "C1", "C2"].indexOf(st.nivel) >= 0, base: { B1: 1, B2: 2, C1: 3, C2: 3 }[st.nivel] || 1 } });
+      constancia(caja, "Examen de nivel " + st.nivel + (sec.p[1] ? "" : " (sin pronunciación)"), "Inglés", (paso ? "Aprobó el nivel " + st.nivel : "No aprobó el nivel " + st.nivel) + ": " + bien + " de " + preg.length + " (" + pct + " %)", bien, { cupon: { id: "repaso", gano: paso, dif: ["B1", "B2", "C1", "C2"].indexOf(st.nivel) >= 0, base: { B1: 2, B2: 3, C1: 3, C2: 3 }[st.nivel] || 2 } });
       var o = el("button", "boton", "Hacer otro examen"); o.onclick = examenNivel; caja.appendChild(o);
     }
     pregunta();

@@ -4,24 +4,25 @@
 (function () {
   var REGLAS = { mision: 3, cada: 10, tope: 10, porDia: 3 };
   // Juegos que dan cupón: [nombre, puntos base, qué hay que lograr en difícil, bono de +1]
+  // Puntos según lo difícil que es ganar cada juego en difícil (el bono nunca pasa de 3).
   var TABLA = {
-    memorama: ["Memorama", 1, "Completarlo en difícil", "+1 si tardas menos de 2 min"],
+    memorama: ["Memorama", 1, "Completarlo en difícil (10 parejas)", "+1 si tardas menos de 2 min"],
     sopa: ["Sopa de letras", 1, "Completarla en difícil", "+1 si tardas menos de 5 min"],
-    palabra: ["Palabra secreta", 1, "Adivinarla en difícil", "+1 en 3 intentos o menos"],
-    ahorcado: ["Ahorcado científico", 1, "Adivinarlo en difícil", "+1 con un error o ninguno"],
     ordena: ["Ordena la oración", 1, "80 % o más en difícil", "+1 si todas bien"],
-    escribe: ["Escribe en inglés", 1, "80 % o más en difícil", "+1 si todas bien"],
-    vof: ["Verdadero o falso relámpago", 1, "10 correctas o más (80 %) en difícil", "+1 con racha de 10"],
-    defensa: ["Defensa de la Tierra", 1, "Aguantar 5 oleadas en difícil", "+1 con 8 oleadas"],
-    pesca: ["Pesca de conceptos", 1, "10 peces correctos y 2 errores o menos en difícil", "+1 con 15 peces"],
     verbos: ["Repaso de verbos", 1, "80 % o más en el repaso de 20 verbos", "+1 con 100 %"],
-    ecuacion: ["Balancea la ecuación", 2, "80 % sin ayuda en difícil", "+1 si todas sin ayuda"],
-    gallina: ["Gallina al otro lado", 2, "Llegar a la granja en difícil", "+1 sin errores"],
-    escuadron: ["Escuadrón del saber", 2, "Misión cumplida en difícil", "+1 con 5 naves o más"],
-    carrera: ["Carrera de autos", 2, "1.er lugar contra la computadora en difícil", ""],
-    ruleta: ["Ruleta del saber", 2, "Juntar todas las semillas en difícil (1 jugador)", "+1 sin errores"],
-    dictado: ["Dictado en inglés", 2, "85 % o más en un texto largo", "+1 con 95 %"],
-    repaso: ["Examen de nivel de inglés", 1, "Aprobar B1 (1 punto), B2 (2) o C1 y C2 (3)", ""]
+    palabra: ["Palabra secreta", 2, "Adivinarla en difícil (sin pista)", "+1 en 3 intentos o menos"],
+    ahorcado: ["Ahorcado científico", 2, "Adivinarlo en difícil (sin pista)", "+1 con un error o ninguno"],
+    escribe: ["Escribe en inglés", 2, "80 % o más en difícil (un intento)", "+1 si todas bien"],
+    vof: ["Verdadero o falso relámpago", 2, "10 correctas o más (80 %) en 40 s", "+1 con racha de 10"],
+    pesca: ["Pesca de conceptos", 2, "10 peces correctos y 2 errores o menos en difícil", "+1 con 15 peces"],
+    defensa: ["Defensa de la Tierra", 2, "Aguantar 5 oleadas en difícil", "+1 con 8 oleadas"],
+    carrera: ["Carrera de autos", 2, "1.er lugar contra la computadora en difícil", "+1 sin errores"],
+    ecuacion: ["Balancea la ecuación", 3, "80 % sin ayuda en difícil", ""],
+    gallina: ["Gallina al otro lado", 3, "Llegar a la granja en difícil (si fallas retrocedes)", ""],
+    escuadron: ["Escuadrón del saber", 3, "Misión cumplida en difícil", ""],
+    ruleta: ["Ruleta del saber", 3, "Juntar todas las semillas en difícil (1 jugador)", ""],
+    dictado: ["Dictado en inglés", 3, "85 % o más en un texto largo", ""],
+    repaso: ["Examen de nivel de inglés", 2, "Aprobar B1 (2 puntos) o B2, C1 y C2 (3)", ""]
   };
   var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function nube() { return window.RANube && window.RANube.puntos; }
@@ -335,7 +336,7 @@
       d.appendChild(el("p", null, "Gana el juego en 🔴 difícil y la constancia te da un cupón con código. Máximo " + REGLAS.porDia + " cupones al día, uno por juego, y " + REGLAS.tope + " puntos de cupones por parcial. Enséñale tus cupones a tu maestro."));
       var t = el("table", "tabla-clase"), th = el("tr");
       ["Juego", "Lo que tienes que lograr", "Puntos"].forEach(function (x) { th.appendChild(el("th", null, x)); }); t.appendChild(th);
-      Object.keys(TABLA).forEach(function (k) { var x = TABLA[k], tr = el("tr"); tr.appendChild(el("td", null, x[0])); tr.appendChild(el("td", null, x[2])); tr.appendChild(el("td", null, k === "repaso" ? "1 a 3" : x[1] + (x[3] ? " (" + x[3] + ")" : ""))); t.appendChild(tr); });
+      Object.keys(TABLA).forEach(function (k) { var x = TABLA[k], tr = el("tr"); tr.appendChild(el("td", null, x[0])); tr.appendChild(el("td", null, x[2])); tr.appendChild(el("td", null, k === "repaso" ? "2 o 3" : x[1] + (x[3] ? " (" + x[3] + ")" : ""))); t.appendChild(tr); });
       d.appendChild(t); cont.appendChild(d);
     }
     // ---------- Cuaderno de errores: en el teléfono siempre y, con cuenta, también en la nube ----------

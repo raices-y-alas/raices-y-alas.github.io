@@ -937,7 +937,7 @@ window.RAJuegosArcade = function (H) {
           if (lugar === 1) { fiesta(); logro("carrera"); }
           semaforo.textContent = "";
           listaRepaso(c, errores, m.n);
-          constancia(c, "Carrera de autos", m.n, "Lugar " + lugar + " de 4 contra la computadora (" + bien + " correctas)", Math.max(0, 5 - lugar), { cupon: { id: "carrera", gano: lugar === 1, dif: st.nivel === "dificil" } });
+          constancia(c, "Carrera de autos", m.n, "Lugar " + lugar + " de 4 contra la computadora (" + bien + " correctas)", Math.max(0, 5 - lugar), { cupon: { id: "carrera", gano: lugar === 1, dif: st.nivel === "dificil", bono: !errores.length } });
           c.appendChild(boton("Otra carrera", "boton", practica));
           c.appendChild(boton("← Menú de la carrera", "boton-claro", function () { carrera(); }));
         }
