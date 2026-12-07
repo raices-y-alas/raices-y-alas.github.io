@@ -518,7 +518,7 @@
         var cons = (D.constancias || {})[c] || {}, ks = Object.keys(cons), ult = 0;
         ks.forEach(function (k) { ult = Math.max(ult, cons[k].t || 0); });
         var err = (D.errores || {})[c] || {};
-        return { c: c, n: a.n, g: a.g || "", ci: a.ci || "", baja: !!a.baja, h: a.h || {}, pin: !!a.p, ra: ra, rev: rev, juegos: ks.length, ult: ult, cons: cons, caps: RP.capitulos(cons), nivel: RP.nivel(cons), err: err };
+        return { c: c, n: a.n, g: a.g || "", ci: a.ci || "", baja: !!a.baja, h: a.h || {}, pin: !!a.p, ra: ra, rev: rev, juegos: ks.length, ult: ult, cons: cons, caps: RP.capitulos(cons), nivel: RP.nivel(cons), err: err, perfil: (D.perfil || {})[c] || null, dias: (D.dias || {})[c] || {} };
       }).sort(function (a, b) { return a.n.localeCompare(b.n, "es"); });
     }
     function pinta() {
@@ -649,8 +649,9 @@
       if (grupoSel && !grupos[grupoSel] && !(grupoSel === BAJA && hayBajas)) grupoSel = "";
       var bar = el("div", "est-filtros"), fg = el("select"); fg.setAttribute("aria-label", "Grupo");
       [""].concat(gs, hayBajas ? [BAJA] : []).forEach(function (g) { var o = el("option", null, g === BAJA ? "🗄 Dados de baja" : g ? g + (ciclos[g] ? " · " + ciclos[g] : "") : "Todos los grupos"); o.value = g; if (g === grupoSel) o.selected = true; fg.appendChild(o); });
-      var csv = el("button", "boton-claro", "⬇ Excel"), imp = el("button", "boton-claro", "🖨 Imprimir claves");
-      bar.appendChild(fg); bar.appendChild(csv); bar.appendChild(imp); cuerpo.appendChild(bar);
+      var csv = el("button", "boton-claro", "⬇ Excel"), imp = el("button", "boton-claro", "🖨 Imprimir claves"), rep = el("button", "boton-claro", "📄 Reportes PDF del grupo");
+      rep.onclick = function () { reporte(visibles()); };
+      bar.appendChild(fg); bar.appendChild(csv); bar.appendChild(imp); bar.appendChild(rep); cuerpo.appendChild(bar);
       // Pasar un grupo completo al siguiente ciclo (conserva claves, racha, cupones e historial).
       var pasa = el("div"); cuerpo.appendChild(pasa);
       function cajaPasar() {
@@ -681,7 +682,8 @@
         cont.appendChild(el("p", "nota-reco", l.length + (l.length === 1 ? " alumno" : " alumnos") + ". Toca un nombre para ver sus cupones, su racha y restablecer su PIN."));
         l.forEach(function (a) {
           var d = el("details", "est-alumno"), sm = el("summary");
-          sm.appendChild(el("strong", null, a.n));
+          var av = RP.avatar(a.perfil), avn = el("span", "avatar chico", av.ico); avn.style.background = av.fondo;
+          var st0 = el("strong"); st0.appendChild(avn); st0.appendChild(document.createTextNode(" " + a.n)); sm.appendChild(st0);
           sm.appendChild(el("span", null, a.c + " · 🔥 " + a.ra.actual + (a.ra.actual === 1 ? " día (" : " días (") + a.ra.puntos + " pts) · 🎟 " + a.rev.suma + "/" + RP.REGLAS.tope + " pts" + (a.pin ? "" : " · sin entrar aún")));
           d.appendChild(sm);
           d.appendChild(el("p", "nota-reco", "Grupo: " + (a.g || "—") + ". Mejor racha: " + a.ra.mejor + (a.ra.mejor === 1 ? " día." : " días.") + " Días cumplidos: " + a.ra.total + ". Juegos terminados con su cuenta: " + a.juegos + (a.ult ? " (último: " + fecha(a.ult) + " " + hora(a.ult) + ")" : "") + "."));
@@ -713,7 +715,8 @@
           };
           var bj = el("button", "boton-claro chico", a.baja ? "↩ Reactivar" : "🗄 Dar de baja");
           bj.onclick = function () { var o = {}; o["claves/" + a.c + "/baja"] = a.baja ? null : true; bj.disabled = true; P.cambia(o).then(carga); };
-          acc.appendChild(cg); acc.appendChild(bj);
+          var rpdf = el("button", "boton-claro chico", "📄 Reporte PDF"); rpdf.onclick = function () { reporte([a]); };
+          acc.appendChild(rpdf); acc.appendChild(cg); acc.appendChild(bj);
           var rp = el("button", "boton-claro chico", a.pin ? "🔑 Restablecer PIN" : "🔑 PIN pendiente");
           rp.disabled = !a.pin;
           rp.onclick = function () { if (!rp.dataset.ok) { rp.dataset.ok = "1"; rp.textContent = "¿Seguro? Se cerrará su sesión en sus celulares"; return; } rp.disabled = true; P.restablece(a.c).then(carga); };
@@ -754,6 +757,39 @@
         w.document.close();
       };
       tabla(); libro(); cajaPasar();
+    }
+    // Reporte por alumno para imprimir o guardar como PDF (juntas con papás, justificar puntos).
+    function reporte(l) {
+      var w = window.open("", "_blank"); if (!w) return;
+      var e = function (t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      var hoyK = RP.dia(), CAPS = window.LIBRO_CAPS || [];
+      var hojas = l.map(function (a) {
+        var porMat = {}; Object.keys(a.cons).forEach(function (k) { var m = a.cons[k].m || "Otros"; porMat[m] = (porMat[m] || 0) + 1; });
+        var cal = ""; for (var i = 55; i >= 0; i--) { var k = RP.diaAntes(hoyK, i); cal += "<i class='" + (RP.cumplido(a.dias, k) ? "ok" : "") + "' title='" + k + "'>" + (+k.slice(8)) + "</i>"; }
+        var cups = a.rev.lista.filter(function (x) { return x.motivo !== "De un parcial anterior"; });
+        var dom = Object.keys(a.caps).filter(function (n) { return a.caps[n].domina; }).map(Number).sort(function (x, y) { return x - y; });
+        var errs = Object.keys(a.err).sort(function (x, y) { return (a.err[y].n || 0) - (a.err[x].n || 0); }).slice(0, 8);
+        var hs = Object.keys(a.h).sort().map(function (k) { return e(a.h[k].g) + (a.h[k].ci ? " (" + e(a.h[k].ci) + ")" : ""); });
+        var av = RP.avatar(a.perfil);
+        return "<section class='hoja'><header><span class='av' style='background:" + e(av.fondo) + "'>" + av.ico + "</span><div><h1>" + e(a.n) + "</h1><p>" + e(a.g) + (a.ci ? " · Ciclo " + e(a.ci) : "") + " · Clave " + e(a.c) + "</p></div><div class='marca'>Raíces y Alas<br><small>Reporte del " + fecha(Date.now()) + "</small></div></header>" +
+          (hs.length ? "<p class='nota'>Grupos anteriores: " + hs.join(" → ") + "</p>" : "") +
+          "<div class='datos'><div><b>" + a.ra.actual + "</b>días de racha</div><div><b>" + a.ra.mejor + "</b>mejor racha</div><div><b>" + a.ra.puntos + "</b>puntos de racha</div><div><b>" + a.rev.suma + "/" + RP.REGLAS.tope + "</b>puntos de cupones" + (D.parcial ? "<br><small>" + e(D.parcial.n) + "</small>" : "") + "</div><div><b>" + a.juegos + "</b>juegos terminados</div><div><b>" + (a.nivel.alto ? a.nivel.alto.n : "—") + "</b>nivel de inglés</div></div>" +
+          "<h2>Constancia diaria (últimas 8 semanas)</h2><div class='cal'>" + cal + "</div><p class='nota'>Naranja: día con la misión cumplida (" + RP.REGLAS.mision + " juegos). Días cumplidos en total: " + a.ra.total + ".</p>" +
+          "<h2>Cupones del parcial</h2>" + (cups.length ? "<table><tr><th>Código</th><th>Juego</th><th>Fecha</th><th>Puntos</th><th>Estado</th></tr>" + cups.map(function (x) { return "<tr><td>" + e(x.k) + "</td><td>" + e(x.j) + "</td><td>" + fecha(x.t) + "</td><td>" + x.cuenta + (x.cuenta !== x.p ? " de " + x.p : "") + "</td><td>" + (x.c ? "Canjeado" : x.cuenta ? "Válido" : e(x.motivo || "")) + "</td></tr>"; }).join("") + "</table>" : "<p class='nota'>Sin cupones en este parcial.</p>") +
+          "<h2>Juegos por materia</h2><p>" + (Object.keys(porMat).map(function (m) { return e(m) + ": " + porMat[m]; }).join(" · ") || "Sin juegos con su cuenta.") + "</p>" +
+          (CAPS.length ? "<h2>Libro de inglés</h2><p>Capítulos dominados (" + dom.length + " de " + CAPS.length + "): " + (dom.length ? dom.join(", ") : "ninguno todavía") + ".</p>" : "") +
+          (a.nivel.examenes.length ? "<p>Exámenes de nivel: " + a.nivel.examenes.map(function (x) { return x.n + (x.ok ? " ✓" : " ✗") + " (" + fecha(x.t) + ")"; }).join(", ") + ".</p>" : "") +
+          (errs.length ? "<h2>Lo que más se le dificulta</h2><ul>" + errs.map(function (k) { var x = a.err[k]; return "<li>" + e(x.q) + (x.a ? " → <b>" + e(x.a) + "</b>" : "") + " <small>(" + e(x.m) + ", " + x.n + "×)</small></li>"; }).join("") + "</ul>" : "") +
+          "<footer>Datos registrados por el alumno en los juegos del sitio Raíces y Alas con su clave personal.</footer></section>";
+      }).join("");
+      w.document.write("<!DOCTYPE html><html lang='es'><meta charset='utf-8'><title>Reporte" + (l.length === 1 ? " · " + e(l[0].n) : "s del grupo") + "</title><style>" +
+        "body{font-family:system-ui,sans-serif;color:#222;margin:0}.hoja{padding:12mm 14mm;page-break-after:always}header{display:flex;gap:12px;align-items:center;border-bottom:3px solid #2b8a3e;padding-bottom:8px}" +
+        "header h1{margin:0;font-size:22px}header p{margin:2px 0;color:#555}.marca{margin-left:auto;text-align:right;font-weight:800;color:#2b8a3e}.av{font-size:30px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center}" +
+        ".datos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.datos div{border:1px solid #ddd;border-radius:8px;padding:6px;text-align:center;font-size:12px}.datos b{display:block;font-size:20px}" +
+        "h2{font-size:15px;margin:12px 0 4px;color:#2b8a3e}.cal{display:grid;grid-template-columns:repeat(14,1fr);gap:2px}.cal i{font-style:normal;font-size:10px;text-align:center;border:1px solid #eee;border-radius:3px;padding:2px 0}.cal i.ok{background:#f76707;color:#fff}" +
+        "table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #ddd;padding:3px 5px;text-align:left}.nota{font-size:12px;color:#555}ul{font-size:12px}footer{margin-top:14px;font-size:10px;color:#777}" +
+        "@media print{.hoja{padding:8mm 10mm}}</style>" + hojas + "<script>setTimeout(function(){print()},300)<\/script></html>");
+      w.document.close();
     }
     function tarjetaCupon(a, x, grande) {
       var c = el("div", "cupon-doc" + (x.c ? " canjeado" : x.cuenta ? " valido" : " no-cuenta"));

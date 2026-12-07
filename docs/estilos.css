@@ -1058,3 +1058,19 @@ a.cuenta-aviso:hover { text-decoration: underline; }
 .repasa-botones { display: flex; gap: .6rem; justify-content: center; margin-top: .6rem; }
 .mision-form { display: flex; flex-wrap: wrap; gap: .4rem; }
 .mision-form select { max-width: 100%; }
+
+/* Perfil, avatar y tienda cosmética (puntos.js) */
+.avatar { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; font-size: 1.7rem; color: #fff; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); vertical-align: middle; }
+.avatar.grande { width: 4.6rem; height: 4.6rem; font-size: 2.6rem; }
+.avatar.chico { width: 1.7rem; height: 1.7rem; font-size: 1rem; box-shadow: none; }
+.perfil-cab { display: flex; align-items: center; gap: .8rem; margin-bottom: .3rem; }
+.perfil-cab p { margin: 0; }
+.perfil-titulo { font-weight: 700; color: var(--suave); font-style: italic; }
+.cuenta-yo { display: inline-flex; align-items: center; gap: .1rem; }
+.tienda { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: .5rem; margin: .4rem 0 1rem; }
+.tienda-item { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .6rem .3rem; border-radius: 12px; border: 2px solid transparent; background: var(--tarjeta); box-shadow: 0 1px 3px rgba(0,0,0,.08); font: inherit; font-size: .8rem; color: var(--tinta); cursor: pointer; }
+.tienda-item strong { font-size: .82rem; text-align: center; }
+.tienda-item span:last-child { color: var(--suave); }
+.tienda-item:not(.tiene) { opacity: .8; }
+.tienda-item.puesto { border-color: #2b8a3e; }
+.tienda-muestra { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; font-size: 1.5rem; background: var(--fondo-calido); }
