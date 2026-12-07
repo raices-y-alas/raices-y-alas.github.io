@@ -16,10 +16,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7b4bd6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Raíces y Alas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
 <meta name="robots" content="noindex, follow">
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
-<link rel="stylesheet" href="estilos.css?v=7472bba1">
+<link rel="stylesheet" href="estilos.css?v=12ece467">
 </head>
 <body>
 <header class="barra">
@@ -49,6 +55,7 @@
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
 <script src="animaciones.js?v=61d6f41f" defer></script>
+<script src="instalar.js?v=bf8d3de8" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 </body>
 </html>

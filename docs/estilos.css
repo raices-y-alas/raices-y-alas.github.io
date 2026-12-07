@@ -1091,3 +1091,27 @@ a.cuenta-aviso:hover { text-decoration: underline; }
 .entrega-doc summary { cursor: pointer; font-weight: 600; }
 .entrega-texto { white-space: pre-wrap; background: var(--tinte); padding: .6rem; border-radius: 8px; max-height: 300px; overflow: auto; }
 .entrega-nota { font-style: italic; }
+
+/* App instalable: aviso para instalar, guía para iPhone y aviso de versión nueva (estaticos/instalar.js) */
+.app-aviso, .app-nueva { position: fixed; left: 50%; bottom: max(.8rem, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 55; display: flex; align-items: center; gap: .7rem; width: min(30rem, calc(100vw - 1.6rem)); padding: .6rem .6rem .6rem .8rem; border-radius: 16px; background: var(--tarjeta); color: var(--tinta); border: 1px solid var(--linea); box-shadow: 0 10px 30px #0003; }
+.app-aviso img { border-radius: 10px; flex: none; }
+.app-aviso-txt { flex: 1; display: flex; flex-direction: column; line-height: 1.25; font-size: .9rem; }
+.app-aviso-txt span { color: var(--suave); }
+.app-nueva { width: auto; max-width: calc(100% - 1.6rem); background: #212529; color: #fff; border: 0; padding-left: 1rem; font-weight: 700; }
+.app-nueva .app-x { color: #fff; }
+button.boton { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+.boton.chico { padding: .45rem .9rem; font-size: .9rem; white-space: nowrap; }
+.app-x { flex: none; border: 0; background: none; color: var(--suave); font-size: 1.1rem; padding: .3rem .4rem; cursor: pointer; }
+.app-capa { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 70; display: grid; place-items: center; background: #0008; padding: 1rem; }
+.app-guia { background: var(--tarjeta); color: var(--tinta); border-radius: 18px; padding: 1.2rem 1.3rem; width: min(26rem, calc(100vw - 2rem)); max-height: 90vh; overflow: auto; box-shadow: 0 12px 40px #0005; }
+.app-guia h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.app-guia h3 { margin: .8rem 0 .3rem; font-size: 1rem; }
+.app-guia ol { padding-left: 1.3rem; margin: .3rem 0 .8rem; }
+.app-guia li { margin: .35rem 0; }
+.app-nota { font-size: .85rem; color: var(--suave); }
+.app-instalar { border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); border-radius: 999px; padding: .45rem .9rem; font: inherit; font-weight: 700; cursor: pointer; }
+/* Dentro de la app instalada: respetar la muesca y el área de gestos del teléfono */
+html.en-app .barra { padding-top: max(.8rem, env(safe-area-inset-top)); }
+html.en-app .pie { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+.sin-conexion { text-align: center; padding: 2rem 1rem; }
+.sin-conexion .boton { margin: .3rem; }

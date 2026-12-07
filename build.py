@@ -177,6 +177,12 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7b4bd6">
 <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="{base}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{base}iconos/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{SITIO['nombre']}">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}}catch(e){{}}</script>
 {extra}<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
 </head>
@@ -204,6 +210,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
 <script src="{base}animaciones.js?v={version('animaciones.js')}" defer></script>
+<script src="{base}instalar.js?v={version('instalar.js')}" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("{base}sw.js").catch(function(){{}});</script>
 </body>
 </html>
@@ -1379,9 +1386,55 @@ def construir_paginas():
         )
 
 
+def construir_app():
+    """App instalable (PWA): manifest con íconos y atajos, y la página que sale sin internet."""
+    iconos = [
+        {"src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "iconos/icono-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+        {"src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    ]
+    atajo = lambda nombre, url, desc: {"name": nombre, "short_name": nombre, "url": url, "description": desc,
+                                       "icons": [{"src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png"}]}
+    manifest = {
+        "id": "./",
+        "name": f"{SITIO['nombre']}: {SITIO['lema']}",
+        "short_name": SITIO["nombre"],
+        "description": "Trabajos de alumnos, juegos para aprender, glosario científico, material didáctico y convocatorias.",
+        "lang": "es-MX",
+        "dir": "ltr",
+        "start_url": "./index.html?app=1",
+        "scope": "./",
+        "display": "standalone",
+        "display_override": ["standalone", "minimal-ui"],
+        "orientation": "any",
+        "background_color": "#fbfaf7",
+        "theme_color": "#7b4bd6",
+        "categories": ["education", "games"],
+        "icons": iconos,
+        "shortcuts": [
+            atajo("Juegos", "juegos.html", "Juegos para aprender"),
+            atajo("Mis puntos", "juegos.html#puntos", "Cupones, racha y misiones"),
+            atajo("Glosario", "glosario.html", "Glosario científico"),
+            atajo("Material", "material.html", "Material didáctico"),
+        ],
+    }
+    (SALIDA / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    contenido = """<section class="sin-conexion">
+<p style="font-size:3rem;margin:0">📶</p>
+<h1>Estás sin internet</h1>
+<p>Esta página todavía no está guardada en tu celular. Cuando tengas señal, ábrela una vez y después funcionará sin internet.</p>
+<p>Mientras tanto, los juegos sí funcionan sin conexión (menos los de sala en vivo).</p>
+<p><a class="boton" href="juegos.html">🎮 Ir a Juegos</a> <a class="boton-claro" href="index.html">Inicio</a></p>
+</section>"""
+    (SALIDA / "sin-conexion.html").write_text(
+        pagina("Sin conexión", contenido, "", "Página que se muestra cuando no hay internet.", indexar=False), encoding="utf-8")
+
+
 def construir_sw():
     """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet."""
-    precarga = ["./", "index.html", "juegos.html", "favicon.svg"]
+    precarga = ["./", "index.html", "juegos.html", "glosario.html", "sin-conexion.html", "favicon.svg", "manifest.webmanifest"]
+    precarga += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
     for f in sorted(SALIDA.iterdir()):
         if f.is_file() and f.suffix in (".css", ".js") and f.name not in ("sw.js", "sw-plantilla.js"):
             precarga.append(f.name)
@@ -1466,6 +1519,7 @@ def main():
     construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
+    construir_app()
     finalizar_seo()
     construir_sw()
     print(f"Listo: {len(trabajos)} trabajos en {SALIDA}")
