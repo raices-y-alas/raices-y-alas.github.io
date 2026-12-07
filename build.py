@@ -651,7 +651,7 @@ def construir_juegos(datos):
         ("ahorcado", "🌱", "Ahorcado científico", "Adivina el término letra por letra antes de que la planta pierda sus hojas."),
         ("ecuacion", "⚖️", "Balancea la ecuación", "Ajusta los coeficientes hasta que los átomos cuadren en los dos lados."),
         ("clasifica", "👆", "Clasifica rápido", "Desliza cada tarjeta a su lado: renovable o no, metal o no metal y más."),
-        ("dictado", "🎧", "Dictado en inglés", "Escucha la frase y escríbela. El celular te dice qué palabras fallaste."),
+        ("dictado", "🎧", "Dictado en inglés", "Escucha un texto completo o palabras y verbos, y escríbelos. Tú eliges la temática."),
         ("dibuja", "🎨", "Pictionary científico", "Uno dibuja un concepto en su celular y los demás adivinan desde el suyo. En sala."),
         ("vof", "⚡", "Verdadero o falso relámpago", "60 segundos para responder todas las que puedas. Las rachas valen doble."),
         ("habla", "🗣️", "Habla y gana", "Mira la imagen y dila en inglés con el micrófono."),

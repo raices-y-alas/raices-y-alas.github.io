@@ -463,40 +463,127 @@ clasifica:
   - [tree, 0]
   - [furniture, 1]
 dictado:
-# Dictado en inglés: el celular lee la frase en voz alta y el alumno la escribe. [frase, traducción].
-  Básico:
-  - ["My name is Ana and I am fifteen.", "Me llamo Ana y tengo quince años."]
-  - ["I live in a small town.", "Vivo en un pueblo pequeño."]
-  - ["She has two brothers and one sister.", "Ella tiene dos hermanos y una hermana."]
-  - ["We go to school by bus.", "Vamos a la escuela en camión."]
-  - ["The cat is under the table.", "El gato está debajo de la mesa."]
-  - ["It is very hot today.", "Hoy hace mucho calor."]
-  - ["I like apples but I don't like bananas.", "Me gustan las manzanas pero no me gustan los plátanos."]
-  - ["What time is it?", "¿Qué hora es?"]
-  - ["My favorite color is green.", "Mi color favorito es el verde."]
-  - ["They play soccer on Saturdays.", "Ellos juegan futbol los sábados."]
-  Intermedio:
-  - ["Yesterday I watched a movie with my friends.", "Ayer vi una película con mis amigos."]
-  - ["We are going to visit my grandmother next weekend.", "Vamos a visitar a mi abuela el próximo fin de semana."]
-  - ["Plants need water and sunlight to grow.", "Las plantas necesitan agua y luz del sol para crecer."]
-  - ["He didn't finish his homework last night.", "Él no terminó su tarea anoche."]
-  - ["Can you help me with this exercise?", "¿Me puedes ayudar con este ejercicio?"]
-  - ["The weather is colder in the mountains.", "El clima es más frío en las montañas."]
-  - ["I have never been to the beach.", "Nunca he ido a la playa."]
-  - ["She was reading when the phone rang.", "Ella estaba leyendo cuando sonó el teléfono."]
-  - ["We should turn off the lights to save energy.", "Deberíamos apagar las luces para ahorrar energía."]
-  - ["How long have you lived here?", "¿Cuánto tiempo has vivido aquí?"]
-  Avanzado:
-  - ["If we recycled more, there would be less garbage in our streets.", "Si recicláramos más, habría menos basura en nuestras calles."]
-  - ["The experiment was repeated three times to get reliable results.", "El experimento se repitió tres veces para obtener resultados confiables."]
-  - ["Scientists believe that climate change is affecting rainfall patterns.", "Los científicos creen que el cambio climático está afectando los patrones de lluvia."]
-  - ["I wish I had studied more for the test.", "Ojalá hubiera estudiado más para el examen."]
-  - ["Water boils at one hundred degrees Celsius at sea level.", "El agua hierve a cien grados Celsius al nivel del mar."]
-  - ["Although it was raining, they decided to go hiking.", "Aunque estaba lloviendo, decidieron ir de excursión."]
-  - ["The bats that pollinate agave plants are in danger.", "Los murciélagos que polinizan los agaves están en peligro."]
-  - ["By the time we arrived, the class had already started.", "Para cuando llegamos, la clase ya había empezado."]
-  - ["Renewable energy can reduce our dependence on fossil fuels.", "La energía renovable puede reducir nuestra dependencia de los combustibles fósiles."]
-  - ["She asked me whether I could explain the results.", "Ella me preguntó si podía explicar los resultados."]
+# Dictado en inglés. Dos versiones:
+# - textos: el celular lee un texto completo por temática y tamaño (Chico, Mediano, Largo). t = texto, es = traducción.
+# - palabras: palabras y verbos sueltos por temática.
+  textos:
+    Vida diaria:
+      Chico:
+      - t: "I wake up at six every morning. I take a shower, eat breakfast with my family and walk to school with my sister."
+        es: "Me despierto a las seis todas las mañanas. Me baño, desayuno con mi familia y camino a la escuela con mi hermana."
+      - t: "On Sundays my family has lunch at my grandmother's house. She cooks beans, rice and chicken, and we talk for hours."
+        es: "Los domingos mi familia come en casa de mi abuela. Ella cocina frijoles, arroz y pollo, y platicamos por horas."
+      Mediano:
+      - t: "My name is Daniel and I live with my parents and my little brother. After school I do my homework and help my mom in the kitchen. In the evening we watch TV together. My brother always falls asleep on the sofa before the movie ends."
+        es: "Me llamo Daniel y vivo con mis papás y mi hermano menor. Después de la escuela hago la tarea y ayudo a mi mamá en la cocina. En la noche vemos la tele juntos. Mi hermano siempre se duerme en el sillón antes de que termine la película."
+      - t: "Saturday is my favorite day of the week. I get up late, clean my room and go to the market with my dad. In the afternoon I meet my friends in the park. We play soccer until it gets dark and then we buy ice cream."
+        es: "El sábado es mi día favorito de la semana. Me levanto tarde, limpio mi cuarto y voy al mercado con mi papá. En la tarde veo a mis amigos en el parque. Jugamos futbol hasta que oscurece y luego compramos helado."
+      Largo:
+      - t: "Last weekend was very busy. On Friday night my cousins arrived from Monterrey, so we cleaned the whole house before dinner. On Saturday morning we went to the main square and took photos of the cathedral. My aunt bought some candies for everybody. In the afternoon it started to rain, so we stayed at home and played board games. My little cousin won almost every game. On Sunday they went back home, and the house felt very quiet again."
+        es: "El fin de semana pasado estuvo muy ocupado. El viernes en la noche llegaron mis primos de Monterrey, así que limpiamos toda la casa antes de la cena. El sábado en la mañana fuimos a la plaza principal y tomamos fotos de la catedral. Mi tía compró dulces para todos. En la tarde empezó a llover, así que nos quedamos en casa y jugamos juegos de mesa. Mi primo pequeño ganó casi todos los juegos. El domingo regresaron a su casa y la casa se sintió muy callada otra vez."
+      - t: "Every person in my house has a job. My mother works at a hospital, so she leaves very early. My father is a mechanic and he usually comes home with dirty hands. My older sister studies at the university and helps me with my English homework. I wash the dishes after dinner and feed our dog, Canelo. Sometimes I forget, and Canelo sits next to his empty plate and looks at me until I remember."
+        es: "Cada persona en mi casa tiene una tarea. Mi mamá trabaja en un hospital, así que sale muy temprano. Mi papá es mecánico y casi siempre llega a casa con las manos sucias. Mi hermana mayor estudia en la universidad y me ayuda con la tarea de inglés. Yo lavo los trastes después de cenar y le doy de comer a nuestro perro, Canelo. A veces se me olvida, y Canelo se sienta junto a su plato vacío y me mira hasta que me acuerdo."
+    La escuela:
+      Chico:
+      - t: "My school has a big yard and a small library. My favorite class is biology because we do experiments in the lab."
+        es: "Mi escuela tiene un patio grande y una biblioteca pequeña. Mi clase favorita es biología porque hacemos experimentos en el laboratorio."
+      - t: "Please open your notebooks and write the date. Today we are going to read a short story and answer five questions."
+        es: "Por favor abran sus cuadernos y escriban la fecha. Hoy vamos a leer un cuento corto y contestar cinco preguntas."
+      Mediano:
+      - t: "Our English teacher is very patient. Every class starts with a short game to practice new words. Then we work in pairs and talk about our routines. At the end of the class she gives us homework, but it is never too long. Most of us really enjoy her class."
+        es: "Nuestro maestro de inglés es muy paciente. Cada clase empieza con un juego corto para practicar palabras nuevas. Luego trabajamos en parejas y hablamos de nuestras rutinas. Al final de la clase nos deja tarea, pero nunca es muy larga. A la mayoría de nosotros nos gusta mucho su clase."
+      - t: "Next week we have a science fair. My team is building a solar oven with a pizza box, aluminum foil and black paper. We want to show that the sun can cook food. If it works, we are going to make quesadillas for the judges."
+        es: "La próxima semana tenemos una feria de ciencias. Mi equipo está construyendo un horno solar con una caja de pizza, papel aluminio y papel negro. Queremos demostrar que el sol puede cocinar comida. Si funciona, vamos a hacer quesadillas para los jueces."
+      Largo:
+      - t: "The first day of high school was strange for me. I did not know anybody, and the building was much bigger than my old school. I got lost twice looking for my classroom. At lunch I sat alone and ate my sandwich in silence. Then a girl from my chemistry class asked if she could sit with me. We talked about music and found out that we like the same bands. Now she is my best friend, and we always laugh about that first day."
+        es: "El primer día de la prepa fue raro para mí. No conocía a nadie y el edificio era mucho más grande que mi escuela anterior. Me perdí dos veces buscando mi salón. En el recreo me senté solo y me comí mi sándwich en silencio. Entonces una chica de mi clase de química me preguntó si podía sentarse conmigo. Platicamos de música y descubrimos que nos gustan los mismos grupos. Ahora es mi mejor amiga y siempre nos reímos de ese primer día."
+      - t: "Studying for an exam is easier when you have a plan. First, check which topics will be on the test and divide them into small parts. Study one part each day instead of everything the night before. Write short summaries and draw diagrams to remember the important ideas. Ask a classmate to quiz you with questions. Finally, sleep well the night before the exam, because a tired brain forgets things easily."
+        es: "Estudiar para un examen es más fácil cuando tienes un plan. Primero, revisa qué temas vendrán en el examen y divídelos en partes pequeñas. Estudia una parte cada día en vez de todo la noche anterior. Escribe resúmenes cortos y dibuja diagramas para recordar las ideas importantes. Pide a un compañero que te haga preguntas. Por último, duerme bien la noche antes del examen, porque un cerebro cansado olvida las cosas fácilmente."
+    Naturaleza y medio ambiente:
+      Chico:
+      - t: "Trees give us shade and clean air. In our town we planted twenty trees near the river last spring."
+        es: "Los árboles nos dan sombra y aire limpio. En nuestro pueblo plantamos veinte árboles cerca del río la primavera pasada."
+      - t: "Do not throw garbage on the street. Put plastic, paper and glass in different bins so they can be recycled."
+        es: "No tires basura en la calle. Pon el plástico, el papel y el vidrio en botes diferentes para que se puedan reciclar."
+      Mediano:
+      - t: "Water is very important in the desert. Many families in the north of Mexico collect rain in big tanks. They use it to water their plants and clean their houses. Saving water is not difficult. You can close the tap while you brush your teeth and take shorter showers."
+        es: "El agua es muy importante en el desierto. Muchas familias del norte de México juntan lluvia en tanques grandes. La usan para regar sus plantas y limpiar sus casas. Ahorrar agua no es difícil. Puedes cerrar la llave mientras te lavas los dientes y bañarte más rápido."
+      - t: "Monarch butterflies travel thousands of kilometers every year. In autumn they fly from Canada and the United States to the forests of Michoacán. They spend the winter there, hanging from the trees in huge groups. Cutting down these forests puts the butterflies in danger."
+        es: "Las mariposas monarca viajan miles de kilómetros cada año. En otoño vuelan desde Canadá y Estados Unidos hasta los bosques de Michoacán. Pasan el invierno ahí, colgadas de los árboles en grupos enormes. Talar estos bosques pone en peligro a las mariposas."
+      Largo:
+      - t: "Some bats in Mexico drink nectar from agave flowers at night. While they eat, pollen sticks to their faces, and they carry it to the next flower. This is how many agave plants make seeds. Without bats, the plants would have fewer seeds and the desert would lose part of its life. Sadly, these bats are in danger because people destroy the caves where they sleep. Protecting the caves and planting agaves are two simple ways to help them."
+        es: "Algunos murciélagos de México toman néctar de las flores del agave en la noche. Mientras comen, el polen se les pega en la cara y lo llevan a la siguiente flor. Así es como muchas plantas de agave producen semillas. Sin murciélagos, las plantas tendrían menos semillas y el desierto perdería parte de su vida. Por desgracia, estos murciélagos están en peligro porque la gente destruye las cuevas donde duermen. Proteger las cuevas y plantar agaves son dos formas sencillas de ayudarlos."
+      - t: "Plastic is useful, but it causes big problems when we throw it away. A plastic bottle can take hundreds of years to break down. Many bottles end up in rivers and oceans, where animals confuse them with food. Turtles, for example, often eat plastic bags because they look like jellyfish. We can help by using a reusable bottle, saying no to straws and carrying a cloth bag to the market. Small changes, repeated by millions of people, make a real difference."
+        es: "El plástico es útil, pero causa grandes problemas cuando lo tiramos. Una botella de plástico puede tardar cientos de años en degradarse. Muchas botellas terminan en ríos y océanos, donde los animales las confunden con comida. Las tortugas, por ejemplo, suelen comerse bolsas de plástico porque parecen medusas. Podemos ayudar usando una botella reutilizable, diciendo que no a los popotes y llevando una bolsa de tela al mercado. Cambios pequeños, repetidos por millones de personas, hacen una diferencia real."
+    Ciencia:
+      Chico:
+      - t: "Water boils at one hundred degrees Celsius. When it boils, the liquid turns into a gas called water vapor."
+        es: "El agua hierve a cien grados Celsius. Cuando hierve, el líquido se convierte en un gas llamado vapor de agua."
+      - t: "Plants make their own food with sunlight, water and carbon dioxide. This process is called photosynthesis."
+        es: "Las plantas hacen su propio alimento con luz del sol, agua y dióxido de carbono. Este proceso se llama fotosíntesis."
+      Mediano:
+      - t: "Everything around us is made of atoms. Atoms are so small that we cannot see them, even with a normal microscope. When atoms join together, they form molecules. A water molecule, for example, has two hydrogen atoms and one oxygen atom."
+        es: "Todo lo que nos rodea está hecho de átomos. Los átomos son tan pequeños que no podemos verlos, ni siquiera con un microscopio normal. Cuando los átomos se unen, forman moléculas. Una molécula de agua, por ejemplo, tiene dos átomos de hidrógeno y uno de oxígeno."
+      - t: "In the lab, safety comes first. Always wear goggles and a lab coat, and never taste or smell chemicals directly. Read the instructions before you start the experiment. If something spills or breaks, tell your teacher immediately and do not try to clean it alone."
+        es: "En el laboratorio, la seguridad es lo primero. Usa siempre lentes de seguridad y bata, y nunca pruebes ni huelas los químicos directamente. Lee las instrucciones antes de empezar el experimento. Si algo se derrama o se rompe, avísale a tu maestro de inmediato y no intentes limpiarlo solo."
+      Largo:
+      - t: "Scientists follow a series of steps to answer questions about the world. First, they observe something and ask a question. Then they propose a hypothesis, which is a possible answer that can be tested. After that, they design an experiment and collect data carefully. When the experiment is finished, they analyze the results and decide if the hypothesis was correct. Even when the hypothesis is wrong, the experiment is useful, because it teaches us something new."
+        es: "Los científicos siguen una serie de pasos para responder preguntas sobre el mundo. Primero, observan algo y hacen una pregunta. Luego proponen una hipótesis, que es una posible respuesta que se puede poner a prueba. Después, diseñan un experimento y recolectan datos con cuidado. Cuando el experimento termina, analizan los resultados y deciden si la hipótesis era correcta. Aun cuando la hipótesis está equivocada, el experimento es útil, porque nos enseña algo nuevo."
+      - t: "The human body is full of tiny living things called bacteria. Most of them live in our intestines and help us digest food. Some bacteria can make us sick, but many others protect us from dangerous germs. That is why doctors say we should not take antibiotics unless we really need them. Antibiotics kill bad bacteria, but they also kill the good ones. Eating fruit, vegetables and yogurt helps keep our good bacteria healthy."
+        es: "El cuerpo humano está lleno de seres vivos diminutos llamados bacterias. La mayoría vive en nuestros intestinos y nos ayuda a digerir la comida. Algunas bacterias nos pueden enfermar, pero muchas otras nos protegen de gérmenes peligrosos. Por eso los médicos dicen que no debemos tomar antibióticos a menos que de verdad los necesitemos. Los antibióticos matan a las bacterias malas, pero también a las buenas. Comer fruta, verduras y yogur ayuda a mantener sanas a nuestras bacterias buenas."
+    Comida y salud:
+      Chico:
+      - t: "I drink eight glasses of water every day. I also try to eat fruit for breakfast and vegetables at lunch."
+        es: "Tomo ocho vasos de agua todos los días. También intento comer fruta en el desayuno y verduras en la comida."
+      - t: "My favorite food is enchiladas. My grandfather makes them with green sauce, cheese and a lot of onion."
+        es: "Mi comida favorita son las enchiladas. Mi abuelo las hace con salsa verde, queso y mucha cebolla."
+      Mediano:
+      - t: "Sleep is as important as food and exercise. Teenagers need between eight and ten hours of sleep every night. If you use your phone in bed, your brain stays awake for a long time. Try to put your phone away thirty minutes before you go to sleep."
+        es: "Dormir es tan importante como comer y hacer ejercicio. Los adolescentes necesitan entre ocho y diez horas de sueño cada noche. Si usas el celular en la cama, tu cerebro se queda despierto mucho tiempo. Intenta guardar el celular treinta minutos antes de dormir."
+      - t: "To make guacamole, you need two ripe avocados, half an onion, one tomato, a little cilantro and some lemon juice. Mash the avocados with a fork. Chop the other vegetables and mix everything together. Add salt and serve it with tortilla chips."
+        es: "Para hacer guacamole necesitas dos aguacates maduros, media cebolla, un jitomate, un poco de cilantro y jugo de limón. Machaca los aguacates con un tenedor. Pica las otras verduras y mezcla todo. Agrega sal y sírvelo con totopos."
+      Largo:
+      - t: "Many soft drinks have a lot of sugar. A single can may contain more than seven spoons of it. When we drink too much sugar, our body stores it as fat, and over time we can develop diseases like diabetes. Mexico is one of the countries where people drink the most soda. A simple change is to drink water or fresh fruit water without sugar. At first it may taste strange, but after a few weeks your body gets used to it."
+        es: "Muchos refrescos tienen mucha azúcar. Una sola lata puede contener más de siete cucharadas. Cuando tomamos demasiada azúcar, nuestro cuerpo la guarda como grasa y con el tiempo podemos desarrollar enfermedades como la diabetes. México es uno de los países donde la gente toma más refresco. Un cambio sencillo es tomar agua natural o agua de fruta fresca sin azúcar. Al principio puede saber raro, pero después de unas semanas tu cuerpo se acostumbra."
+      - t: "Exercise does not have to be boring. You do not need a gym or expensive clothes to stay active. You can walk to school, ride a bike with your friends or dance to your favorite songs at home. Doctors recommend at least one hour of physical activity every day for young people. Moving your body makes your heart and bones stronger, and it also improves your mood. After exercise, people usually feel happier and more relaxed."
+        es: "Hacer ejercicio no tiene que ser aburrido. No necesitas un gimnasio ni ropa cara para mantenerte activo. Puedes caminar a la escuela, andar en bici con tus amigos o bailar tus canciones favoritas en casa. Los médicos recomiendan al menos una hora de actividad física al día para los jóvenes. Mover el cuerpo hace más fuertes el corazón y los huesos, y también mejora el ánimo. Después de hacer ejercicio, la gente suele sentirse más contenta y relajada."
+    Viajes y ciudad:
+      Chico:
+      - t: "Excuse me, where is the bus station? Go straight for two blocks and turn left. It is next to the bank."
+        es: "Disculpe, ¿dónde está la central de autobuses? Siga derecho dos cuadras y dé vuelta a la izquierda. Está junto al banco."
+      - t: "Zacatecas is a beautiful city with old buildings made of pink stone. You can take a cable car over the city."
+        es: "Zacatecas es una ciudad hermosa con edificios antiguos de cantera rosa. Puedes subir a un teleférico sobre la ciudad."
+      Mediano:
+      - t: "Last summer my family traveled to the beach in Mazatlán. The trip took almost ten hours by car. We stayed in a small hotel near the sea. Every morning we swam in the ocean, and in the evening we walked along the boardwalk to watch the sunset."
+        es: "El verano pasado mi familia viajó a la playa en Mazatlán. El viaje duró casi diez horas en carro. Nos quedamos en un hotel pequeño cerca del mar. Todas las mañanas nadábamos en el mar, y en la tarde caminábamos por el malecón para ver la puesta de sol."
+      - t: "If you visit a new city, plan your day before you go out. Find out which museums are open and how much the tickets cost. Carry some cash, a bottle of water and a charged phone. Ask local people for recommendations, because they know the best places to eat."
+        es: "Si visitas una ciudad nueva, planea tu día antes de salir. Averigua qué museos están abiertos y cuánto cuestan los boletos. Lleva algo de efectivo, una botella de agua y el celular cargado. Pide recomendaciones a la gente del lugar, porque conoce los mejores lugares para comer."
+      Largo:
+      - t: "Big cities have many advantages, but they also have problems. There are more schools, hospitals and jobs, and you can find almost anything you need. However, traffic is heavy and the air is often polluted. Some people spend more than two hours a day on buses or in their cars. Many cities are building bike lanes and better public transport to solve these problems. If more people used them, the streets would be quieter and the air would be cleaner."
+        es: "Las ciudades grandes tienen muchas ventajas, pero también tienen problemas. Hay más escuelas, hospitales y trabajos, y puedes encontrar casi cualquier cosa que necesites. Sin embargo, el tráfico es pesado y el aire suele estar contaminado. Algunas personas pasan más de dos horas al día en camiones o en sus carros. Muchas ciudades están construyendo ciclovías y mejor transporte público para resolver estos problemas. Si más personas los usaran, las calles serían más tranquilas y el aire más limpio."
+      - t: "When I was twelve, I traveled alone by bus for the first time. I was going to visit my aunt in Aguascalientes. My mother gave me a sandwich, some money and a piece of paper with my aunt's phone number. I sat next to an old man who told me stories about his life as a farmer. The trip passed very quickly. When I arrived, my aunt was waiting for me with a big smile. I felt proud and a little more grown up."
+        es: "Cuando tenía doce años, viajé solo en camión por primera vez. Iba a visitar a mi tía en Aguascalientes. Mi mamá me dio un sándwich, algo de dinero y un papel con el teléfono de mi tía. Me senté junto a un señor mayor que me contó historias de su vida como campesino. El viaje pasó muy rápido. Cuando llegué, mi tía me estaba esperando con una gran sonrisa. Me sentí orgulloso y un poco más grande."
+  palabras:
+  # [inglés, español]. Los verbos van en forma base.
+    Vida diaria:
+      palabras: [[breakfast, desayuno], [bedroom, recámara], [kitchen, cocina], [brother, hermano], [neighbor, vecino], [towel, toalla], [clothes, ropa], [weekend, fin de semana], [morning, mañana], [dinner, cena], [shower, regadera], [window, ventana]]
+      verbos: [[wake up, despertarse], [brush, cepillar], [wash, lavar], [cook, cocinar], [sleep, dormir], [clean, limpiar], [watch, ver], [listen, escuchar], [buy, comprar], [help, ayudar], [visit, visitar], [get dressed, vestirse]]
+    La escuela:
+      palabras: [[notebook, cuaderno], [pencil, lápiz], [eraser, goma], [classroom, salón], [teacher, maestro], [homework, tarea], [library, biblioteca], [schedule, horario], [subject, materia], [exam, examen], [backpack, mochila], [blackboard, pizarrón]]
+      verbos: [[study, estudiar], [learn, aprender], [write, escribir], [read, leer], [answer, contestar], [explain, explicar], [understand, entender], [teach, enseñar], [spell, deletrear], [repeat, repetir], [draw, dibujar], [borrow, pedir prestado]]
+    Naturaleza y medio ambiente:
+      palabras: [[forest, bosque], [river, río], [desert, desierto], [mountain, montaña], [garbage, basura], [pollution, contaminación], [butterfly, mariposa], [rain, lluvia], [soil, suelo], [seed, semilla], [species, especie], [energy, energía]]
+      verbos: [[recycle, reciclar], [reduce, reducir], [reuse, reutilizar], [protect, proteger], [plant, plantar], [grow, crecer], [save, ahorrar], [pollute, contaminar], [throw away, tirar], [destroy, destruir], [migrate, migrar], [disappear, desaparecer]]
+    Ciencia:
+      palabras: [[atom, átomo], [molecule, molécula], [cell, célula], [experiment, experimento], [hypothesis, hipótesis], [results, resultados], [microscope, microscopio], [element, elemento], [oxygen, oxígeno], [temperature, temperatura], [liquid, líquido], [weight, peso]]
+      verbos: [[measure, medir], [observe, observar], [heat, calentar], [mix, mezclar], [boil, hervir], [freeze, congelar], [melt, derretir], [weigh, pesar], [record, registrar], [compare, comparar], [predict, predecir], [dissolve, disolver]]
+    Comida y salud:
+      palabras: [[vegetables, verduras], [fruit, fruta], [bread, pan], [cheese, queso], [chicken, pollo], [beans, frijoles], [sugar, azúcar], [salt, sal], [heart, corazón], [doctor, doctor], [medicine, medicina], [headache, dolor de cabeza]]
+      verbos: [[eat, comer], [drink, beber], [chop, picar], [fry, freír], [bake, hornear], [taste, probar], [exercise, hacer ejercicio], [rest, descansar], [breathe, respirar], [hurt, doler], [feel, sentir], [stay, quedarse]]
+    Viajes y ciudad:
+      palabras: [[airport, aeropuerto], [ticket, boleto], [suitcase, maleta], [street, calle], [bridge, puente], [museum, museo], [hotel, hotel], [map, mapa], [traffic, tráfico], [beach, playa], [square, plaza], [passport, pasaporte]]
+      verbos: [[travel, viajar], [arrive, llegar], [leave, salir], [drive, manejar], [walk, caminar], [turn, dar vuelta], [cross, cruzar], [stay, hospedarse], [pack, empacar], [fly, volar], [take, tomar], [get lost, perderse]]
+
 vof:
 # Verdadero o falso relámpago: [afirmación, true (verdadera) o false (falsa), explicación corta].
   Desarrollo Sustentable:
