@@ -23,18 +23,6 @@
         .catch(function (er) { acceso(/popup-closed|cancelled/.test(er && er.code || "") ? "" : /unauthorized-domain/.test(er && er.code || "") ? "Falta agregar este sitio en Firebase: Authentication → Configuración → Dominios autorizados." : "No se pudo entrar con Google. Inténtalo otra vez."); });
     };
     caja.appendChild(g);
-    caja.appendChild(el("p", "nota-reco", "o con correo y contraseña:"));
-    var f = el("form", "acceso-docente");
-    var c = el("input"); c.type = "email"; c.placeholder = "Correo"; c.autocomplete = "username";
-    var k = el("input"); k.type = "password"; k.placeholder = "Contraseña"; k.autocomplete = "current-password";
-    var b = el("button", "boton", "Entrar"); b.type = "submit";
-    f.appendChild(c); f.appendChild(k); f.appendChild(b); caja.appendChild(f);
-    f.onsubmit = function (e) {
-      e.preventDefault(); if (!c.value || !k.value) return;
-      b.disabled = true; b.textContent = "Entrando…";
-      N.docente.entrar(c.value.trim(), k.value).then(function (u) { yo = u; ruta(); })
-        .catch(function (er) { acceso(/network/.test(er && er.code || "") ? "No se pudo conectar. Revisa tu internet." : "Correo o contraseña incorrectos."); });
-    };
   }
   function barraDocente() {
     var bar = el("p", "nota-reco docente-barra", "Sesión de " + yo.correo + (yo.uid ? " (UID " + yo.uid + ")" : "") + " · ");
@@ -71,6 +59,9 @@
         li.appendChild(a); ul.appendChild(li);
       });
       caja.appendChild(ul);
+      caja.appendChild(botonBorrar("🗑 Borrar todas las sesiones anteriores", function (b) {
+        Promise.all(mis.map(function (m) { return N.clase.borrar(m.c).catch(function () {}); })).then(function () { guarda("mis-clases", []); inicio(); });
+      }));
     }
   }
 
@@ -95,6 +86,11 @@
       var csv = el("button", "boton", "⬇ Descargar Excel (CSV)"); csv.disabled = !res.length;
       csv.onclick = function () { descarga(c, s, res); };
       fila.appendChild(csv); cab.appendChild(fila);
+      cab.appendChild(botonBorrar("🗑 Borrar esta sesión y sus resultados", function (b) {
+        N.clase.borrar(c).then(function () { quitarDeLista(c); location.hash = ""; })
+          .catch(function () { b.disabled = false; b.textContent = "No se pudo borrar. Inténtalo otra vez."; });
+      }));
+      if (res.length) cab.appendChild(el("p", "nota-reco", "Descarga el Excel antes de borrar: lo borrado no se recupera."));
 
       var alumnos = {};
       res.forEach(function (r) { var k = r.n.toLowerCase().trim(); alumnos[k] = alumnos[k] || { n: r.n, c: 0 }; alumnos[k].c++; });
@@ -121,6 +117,17 @@
       var envoltura = el("div", "tabla-envoltura"); envoltura.appendChild(tabla); cuerpo.appendChild(envoltura);
     });
   }
+
+  // Botón que pide confirmar con un segundo toque (sin ventanas emergentes).
+  function botonBorrar(texto, alConfirmar) {
+    var b = el("button", "boton-claro borrar", texto), armado = false;
+    b.onclick = function () {
+      if (!armado) { armado = true; b.textContent = "¿Seguro? Toca otra vez para borrar"; b.classList.add("armado"); setTimeout(function () { if (b.isConnected && armado) { armado = false; b.textContent = texto; b.classList.remove("armado"); } }, 4000); return; }
+      b.disabled = true; b.textContent = "Borrando…"; alConfirmar(b);
+    };
+    return b;
+  }
+  function quitarDeLista(c) { guarda("mis-clases", lee("mis-clases", []).filter(function (m) { return m.c !== c; })); }
 
   function descarga(c, s, res) {
     var q = function (x) { x = x == null ? "" : String(x); return '"' + x.replace(/"/g, '""') + '"'; };
