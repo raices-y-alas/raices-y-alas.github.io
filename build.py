@@ -2,18 +2,24 @@
 """Genera el sitio Raíces y Alas en docs/ a partir de contenido/.
 
 Uso: python3 build.py
-Requiere: pip install markdown pyyaml
+Requiere: pip install markdown pyyaml pillow (y, para minificar, npm install en herramientas/minificar)
 """
 import html
 import json
 import re
 import hashlib
 import shutil
+import subprocess
 import unicodedata
 from pathlib import Path
 
 import markdown
 import yaml
+
+try:  # Pillow optimiza las fotos (más ligeras y en WebP). Sin él, se copian tal cual.
+    from PIL import Image, ImageOps
+except ImportError:
+    Image = None
 
 def version(nombre):
     """Huella corta del archivo estático para que el navegador no use una copia vieja."""
@@ -58,6 +64,110 @@ TIPOS = {
 
 FOTOS = RAIZ / "contenido" / "fotos"
 
+# Versiones WebP de cada imagen ya optimizada: ruta en docs → [(ruta_webp, ancho), ...]
+VARIANTES = {}
+
+
+def _jpg_ligero(im, destino, original, calidad):
+    """Guarda im como JPEG progresivo; si queda más pesado que el original, deja el original."""
+    tmp = destino.with_suffix(".tmp.jpg")
+    im.save(tmp, "JPEG", quality=calidad, optimize=True, progressive=True)
+    if tmp.stat().st_size < original:
+        tmp.replace(destino)
+    else:
+        tmp.unlink()
+
+
+def _webps(im, destino, anchos, calidad, limite):
+    """Genera destino-<ancho>.webp para cada ancho (sin agrandar) y los registra en VARIANTES."""
+    lista = []
+    for w in sorted({min(a, im.width) for a in anchos}):
+        copia = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+        ruta = destino.with_name(f"{destino.stem}-{w}.webp")
+        copia.save(ruta, "WEBP", quality=calidad, method=6)
+        if ruta.stat().st_size >= limite:  # no conviene: más pesado que la imagen normal
+            ruta.unlink()
+            continue
+        lista.append((ruta.relative_to(SALIDA).as_posix(), w))
+    if lista:
+        VARIANTES[destino.relative_to(SALIDA).as_posix()] = lista
+
+
+def _abre(f):
+    im = ImageOps.exif_transpose(Image.open(f))
+    return im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") and f.suffix.lower() == ".png" else "RGB")
+
+
+def optimizar_imagenes():
+    """Achica y comprime las fotos de docs/ (los originales de contenido/ no se tocan) y crea versiones WebP."""
+    if Image is None:
+        print("Aviso: sin Pillow (pip install pillow) las imágenes no se optimizan.")
+        return
+    for f in sorted((SALIDA / "fotos").glob("*.jpg")):
+        peso = f.stat().st_size
+        im = _abre(f)
+        if f.name.startswith("banner-"):
+            # La cabecera se ve como franja (proporción 3:1 o más ancha): se recorta al centro a 12:5, que la contiene.
+            alto = round(im.width * 5 / 12)
+            if im.height > alto:
+                arriba = (im.height - alto) // 2
+                im = im.crop((0, arriba, im.width, arriba + alto))
+            anchos, calidad = (640, 1280), 64
+        else:
+            anchos, calidad = (400, 800), 70
+        if im.width > anchos[-1]:
+            im = im.resize((anchos[-1], round(im.height * anchos[-1] / im.width)), Image.LANCZOS)
+        _jpg_ligero(im, f, peso if im.size == Image.open(f).size else 10**9, 78)
+        _webps(im, f, anchos, calidad, f.stat().st_size)
+    for carpeta in (SALIDA / "trabajos" / "medios", SALIDA / "recomendados"):
+        if not carpeta.exists():
+            continue
+        for f in sorted(carpeta.iterdir()):
+            if f.suffix.lower() in (".jpg", ".jpeg", ".png"):
+                im = _abre(f)
+                # El original se queda (para verlo completo); las miniaturas van en WebP.
+                _webps(im, f, (480, 960), 80, f.stat().st_size)
+    fotos_juegos = SALIDA / "juegos-fotos"
+    if fotos_juegos.exists():
+        for f in sorted(fotos_juegos.glob("*.jpg")):
+            peso = f.stat().st_size
+            im = _abre(f)
+            if im.width > 500:
+                im = im.resize((500, round(im.height * 500 / im.width)), Image.LANCZOS)
+                peso = 10**9
+            _jpg_ligero(im, f, peso, 74)
+
+
+def minificar():
+    """Minifica los JS y el CSS de docs/ con esbuild (herramientas/minificar: npm install una vez).
+    Los nombres globales no cambian (son scripts normales, no módulos). Sin esbuild, se dejan tal cual."""
+    esb = RAIZ / "herramientas" / "minificar" / "node_modules" / ".bin" / "esbuild"
+    if not esb.exists():
+        print("Aviso: sin esbuild (cd herramientas/minificar && npm install) el JS y el CSS no se minifican.")
+        return
+    js = [f.name for f in sorted(SALIDA.glob("*.js")) if f.name not in ("firebase.js", "sw.js")]
+    css = [f.name for f in sorted(SALIDA.glob("*.css"))]
+    for archivos, objetivo in ((js, "es2017"), (css, "chrome80,safari13,firefox78")):
+        if archivos:
+            subprocess.run([str(esb), *archivos, "--minify", "--outdir=.", "--allow-overwrite",
+                            "--log-level=warning", f"--target={objetivo}", "--charset=utf8"], cwd=SALIDA, check=True)
+
+
+def img_html(ruta, prefijo, attrs, sizes):
+    """<img> de una imagen de docs/; si tiene versiones WebP, la envuelve en <picture>.
+    ruta: relativa a docs (fotos/x.jpg); prefijo: lo que va antes en esta página (../ o "")."""
+    img = f'<img src="{prefijo}{esc(ruta)}" {attrs}>'
+    v = VARIANTES.get(ruta)
+    if not v:
+        return img
+    srcset = ", ".join(f"{prefijo}{esc(r)} {w}w" for r, w in v)
+    return f'<picture><source type="image/webp" srcset="{srcset}" sizes="{sizes}">{img}</picture>'
+
+
+def img_trabajo(t, base, attrs, sizes="(max-width: 700px) 100vw, 600px"):
+    ruta = "trabajos/" + str(t["imagen"]).lstrip("./")
+    return img_html(ruta, base, attrs, sizes)
+
 
 def foto(nombre):
     """Datos de una foto libre de contenido/fotos/ (con créditos), o None si falta."""
@@ -80,7 +190,7 @@ def cabecera_foto(nombre):
     c = foto(nombre)
     if not c:
         return ""
-    return f"""<figure class="foto-cabecera"><img src="fotos/{esc(c['archivo'])}" alt="" width="1280" height="400"><figcaption>{credito_foto(c)}</figcaption></figure>"""
+    return f"""<figure class="foto-cabecera">{img_html("fotos/" + c['archivo'], "", 'alt="" width="1280" height="400" fetchpriority="high"', "(max-width: 1200px) 100vw, 1200px")}<figcaption>{credito_foto(c)}</figcaption></figure>"""
 
 
 NATURALEZA = [
@@ -97,7 +207,7 @@ def naturaleza_inicio():
         c = foto(nombre)
         if not c:
             continue
-        tarjetas += f"""<figure class="nat-tarjeta"><img src="fotos/{esc(c['archivo'])}" alt="{esc(comun)} ({esc(cientifico)})" loading="lazy">
+        tarjetas += f"""<figure class="nat-tarjeta">{img_html("fotos/" + c['archivo'], "", f'alt="{esc(comun)} ({esc(cientifico)})" loading="lazy" decoding="async"', "(max-width: 600px) 100vw, 400px")}
   <figcaption><strong>{esc(comun)}</strong> <em>{esc(cientifico)}</em><p>{esc(dato)}</p><small>{credito_foto(c)}</small></figcaption></figure>"""
     if not tarjetas:
         return ""
@@ -112,7 +222,7 @@ def areas_orientacion(areas):
     tarjetas = ""
     for a in areas:
         c = foto("area-" + a["id"])
-        img = f'<img src="fotos/{esc(c["archivo"])}" alt="" loading="lazy">' if c else f'<span class="ov-area-ico">{a["emoji"]}</span>'
+        img = img_html("fotos/" + c["archivo"], "", 'alt="" loading="lazy" decoding="async"', "(max-width: 600px) 50vw, 260px") if c else f'<span class="ov-area-ico">{a["emoji"]}</span>'
         pie = f'<small>{credito_foto(c)}</small>' if c else ""
         tarjetas += f"""<figure class="ov-area-foto"><button type="button" data-area="{esc(a['id'])}">{img}<span>{a['emoji']} {esc(a['nombre'])}</span></button>{pie}</figure>"""
     return f'<div class="ov-areas" id="ov-areas">{tarjetas}</div>'
@@ -242,7 +352,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <script src="{base}accesibilidad.js?v={version('accesibilidad.js')}" defer></script>
 <script src="{base}animaciones.js?v={version('animaciones.js')}" defer></script>
 <script src="{base}instalar.js?v={version('instalar.js')}" defer></script>
-<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("{base}sw.js").catch(function(){{}});</script>
+<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){{navigator.serviceWorker.register("{base}sw.js").catch(function(){{}})}});</script>
 </body>
 </html>
 """
@@ -266,7 +376,7 @@ def autores_html(t, base):
 def tarjeta(t, base):
     portada = ""
     if t.get("imagen"):
-        portada = f'<img class="portada" src="{base}trabajos/{esc(t["imagen"])}" alt="" loading="lazy">'
+        portada = img_trabajo(t, base, 'class="portada" alt="" loading="lazy" decoding="async"')
     datos = {
         "tipo": t["tipo"],
         "nivel": t["nivel"],
@@ -347,7 +457,7 @@ def publicacion(t, base):
     enlace = f"{base}trabajos/{t['slug']}.html"
     imagen = ""
     if t.get("imagen"):
-        imagen = f'<a href="{enlace}"><img class="post-imagen" src="{base}trabajos/{esc(t["imagen"])}" alt="" loading="lazy"></a>'
+        imagen = f'<a href="{enlace}">' + img_trabajo(t, base, 'class="post-imagen" alt="" loading="lazy" decoding="async"') + '</a>'
     pdf = f'<a class="accion" href="{base}trabajos/pdf/{t["slug"]}.pdf" download>⬇ PDF</a>' if t.get("tiene_pdf") else ""
     url = f"{SITIO['url']}/trabajos/{t['slug']}.html"
     return f"""<article class="tarjeta post borde-{t['tipo']}" {attrs}>
@@ -379,7 +489,7 @@ def destacados_html(trabajos, base):
                 marcas = [marcas]
             if clave in [str(m).lower() for m in marcas]:
                 if t.get("imagen"):
-                    img = f'<img src="{base}trabajos/{esc(t["imagen"])}" alt="" loading="lazy">'
+                    img = img_trabajo(t, base, 'alt="" loading="lazy" decoding="async"')
                 else:
                     img = f'<span class="destacado-resumen">{esc(t["resumen"])}</span>'
                 tarjetas.append(f"""<a class="destacado borde-{t['tipo']}" href="{base}trabajos/{t['slug']}.html">
@@ -410,7 +520,7 @@ def recomendados_html():
         tipo = r.get("tipo", "sitio")
         if r.get("imagen"):
             # Imagen propia en contenido/recomendados/ (opcional)
-            portada = f'<img src="recomendados/{esc(r["imagen"])}" alt="" loading="lazy">'
+            portada = img_html("recomendados/" + str(r["imagen"]), "", 'alt="" loading="lazy" decoding="async"', "(max-width: 600px) 100vw, 300px")
         else:
             portada = (
                 f'<span class="reco-icono">{ICONOS_RECOMENDADO.get(tipo, "🌎")}</span>'
@@ -573,7 +683,7 @@ document.querySelectorAll("[data-chip]").forEach(function (b) {{
 def tarjeta_noticia(t, base):
     enlace = f"{base}trabajos/{t['slug']}.html"
     if t.get("imagen"):
-        portada = f'<img src="{base}trabajos/{esc(t["imagen"])}" alt="" loading="lazy">'
+        portada = img_trabajo(t, base, 'alt="" loading="lazy" decoding="async"')
     else:
         portada = (
             f'<span class="noticia-sin-imagen fondo-{t["tipo"]}"><span class="ns-icono">📄</span>'
@@ -858,11 +968,11 @@ def construir_juegos(datos):
   {juego_dia_html("")}
   <div class="juegos-menu">{menu}</div>
 </section>
-<script>window.AUDIOS = {json.dumps(audios_ingles(), ensure_ascii=False)};</script><script src="voz.js?v={version('voz.js')}"></script>
+<script>window.AUDIOS = {json.dumps(audios_ingles(), ensure_ascii=False, separators=(",", ":"))};</script><script src="voz.js?v={version('voz.js')}"></script>
 <link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
 <link rel="stylesheet" href="juegos-arcade.css?v={version('juegos-arcade.css')}"><script src="juegos-arcade.js?v={version('juegos-arcade.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
-<script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
+<script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False, separators=(",", ":"))};</script>
 {SCRIPT_JUEGO_DIA}
 <p class="creditos-juegos"><a href="clase.html">Panel del docente: registro de clase</a></p>
 <p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.{' Pronunciaciones y fotos: <a href="creditos.html">Wikimedia Commons y Lingua Libre</a> (ver autores y licencias).' if AUDIOS or FOTOS_VOCAB else ''}</p>
@@ -1209,7 +1319,7 @@ def construir_buscar(trabajos, material, noticias, convs):
 <ul class="resultados" id="resultados"></ul>
 <script>
 (function () {{
-  var I = {json.dumps(idx, ensure_ascii=False)};
+  var I = {json.dumps(idx, ensure_ascii=False, separators=(",", ":"))};
   var n = function (t) {{ return (t || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, ""); }};
   I.forEach(function (r) {{ r.b = n(r.t + " " + r.c + " " + r.d + " " + r.x); r.tn = n(r.t); }});
   var q = document.getElementById("q"), ul = document.getElementById("resultados"), info = document.getElementById("q-info");
@@ -1326,11 +1436,11 @@ def construir_trabajo(t):
     if t.get("imagen") and t["tipo"] == "cartel":
         imagen = (
             f'<a class="cartel" href="{esc(t["imagen"])}" target="_blank" rel="noopener">'
-            f'<img src="{esc(t["imagen"])}" alt="Cartel: {esc(t["titulo"])}"></a>'
-            '<p class="nota">Toca la imagen para verla completa.</p>'
+            + img_trabajo(t, "../", f'alt="Cartel: {esc(t["titulo"])}"', "(max-width: 800px) 100vw, 800px") + '</a>'
+            + '<p class="nota">Toca la imagen para verla completa.</p>'
         )
     elif t.get("imagen") and t["imagen"] not in t["cuerpo"]:
-        imagen = f'<img class="imagen-principal" src="{esc(t["imagen"])}" alt="">'
+        imagen = img_trabajo(t, "../", 'class="imagen-principal" alt=""', "(max-width: 800px) 100vw, 800px")
     boton_pdf = ""
     if t["tiene_pdf"]:
         boton_pdf = (
@@ -1463,18 +1573,24 @@ def construir_app():
 
 
 def construir_sw():
-    """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet."""
-    precarga = ["./", "index.html", "juegos.html", "glosario.html", "sin-conexion.html", "favicon.svg", "manifest.webmanifest"]
-    precarga += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
+    """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet.
+    Los JS y CSS se guardan con la misma dirección que piden las páginas (?v=huella) para no bajarlos dos veces.
+    No se guardan de antemano firebase.js (solo para salas y cuentas, que necesitan internet) ni clase.js (panel del docente)."""
+    paginas = ["./", "index.html", "juegos.html", "glosario.html", "sin-conexion.html"]
+    archivos = ["favicon.svg", "manifest.webmanifest"]
+    archivos += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
     for f in sorted(SALIDA.iterdir()):
-        if f.is_file() and f.suffix in (".css", ".js") and f.name not in ("sw.js", "sw-plantilla.js"):
-            precarga.append(f.name)
+        if f.is_file() and f.suffix in (".css", ".js") and f.name not in ("sw.js", "sw-plantilla.js", "firebase.js", "clase.js"):
+            archivos.append(f"{f.name}?v={version(f.name)}")
     img = SALIDA / "juegos-img"
     if img.exists():
-        precarga += [f"juegos-img/{f.name}" for f in sorted(img.iterdir()) if f.suffix == ".svg"]
-    huella = hashlib.md5("".join(precarga).encode() + b"".join((SALIDA / p).read_bytes() for p in precarga if (SALIDA / p).is_file())).hexdigest()[:10]
+        archivos += [f"juegos-img/{f.name}" for f in sorted(img.iterdir()) if f.suffix == ".svg"]
+    huellas = {u: hashlib.md5((SALIDA / u.split("?")[0]).read_bytes()).hexdigest()[:10] for u in archivos}
+    huella = hashlib.md5(json.dumps(huellas, sort_keys=True).encode() + b"".join(
+        (SALIDA / (p if p != "./" else "index.html")).read_bytes() for p in paginas)).hexdigest()[:10]
     texto = (ESTATICOS / "sw-plantilla.js").read_text(encoding="utf-8")
-    texto = texto.replace("__VERSION__", huella).replace("__PRECARGA__", json.dumps(precarga))
+    texto = (texto.replace("__VERSION__", huella).replace("__PAGINAS__", json.dumps(paginas))
+             .replace("__ARCHIVOS__", json.dumps(huellas, separators=(",", ":"))))
     (SALIDA / "sw.js").write_text(texto, encoding="utf-8")
 
 
@@ -1533,6 +1649,8 @@ def main():
     if pdfs.exists():
         shutil.copytree(pdfs, SALIDA / "trabajos" / "pdf")
     (SALIDA / ".nojekyll").write_text("")
+    optimizar_imagenes()
+    minificar()
     trabajos = cargar_trabajos()
     construir_inicio(trabajos)
     construir_muro(trabajos)

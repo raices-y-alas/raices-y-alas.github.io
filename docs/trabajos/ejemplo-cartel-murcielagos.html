@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "headline": "Murciélagos magueyeros: los polinizadores de la noche", "name": "Murciélagos magueyeros: los polinizadores de la noche", "description": "Cartel sobre los murciélagos que polinizan agaves y cactos. Cuenta cómo una de sus especies pasó de menos de mil individuos en 1988 a cerca de 200,000 en 2018.", "author": [{"@type": "Person", "name": "TRABAJO DE EJEMPLO"}], "inLanguage": "es-MX", "url": "https://raices-y-alas.github.io/trabajos/ejemplo-cartel-murcielagos.html", "isPartOf": {"@type": "WebSite", "name": "Raíces y Alas", "url": "https://raices-y-alas.github.io/"}, "educationalLevel": "Preparatoria", "about": "Biología", "keywords": "murciélagos, polinización, agave, conservación", "datePublished": "2026-12-04", "image": "https://raices-y-alas.github.io/trabajos/medios/ejemplo-cartel-murcielagos.jpg"}</script>
-<link rel="stylesheet" href="../estilos.css?v=66b149d7">
+<link rel="stylesheet" href="../estilos.css?v=5b350f21">
 </head>
 <body>
 <header class="barra">
@@ -54,7 +54,7 @@
   <p class="resumen-grande">Cartel sobre los murciélagos que polinizan agaves y cactos. Cuenta cómo una de sus especies pasó de menos de mil individuos en 1988 a cerca de 200,000 en 2018.</p>
   <p class="clave"><strong>Palabras clave:</strong> murciélagos, polinización, agave, conservación</p>
   <a class="boton-pdf" href="pdf/ejemplo-cartel-murcielagos.pdf" download>Descargar PDF</a>
-  <a class="cartel" href="medios/ejemplo-cartel-murcielagos.jpg" target="_blank" rel="noopener"><img src="medios/ejemplo-cartel-murcielagos.jpg" alt="Cartel: Murciélagos magueyeros: los polinizadores de la noche"></a><p class="nota">Toca la imagen para verla completa.</p>
+  <a class="cartel" href="medios/ejemplo-cartel-murcielagos.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../trabajos/medios/ejemplo-cartel-murcielagos-480.webp 480w, ../trabajos/medios/ejemplo-cartel-murcielagos-960.webp 960w" sizes="(max-width: 800px) 100vw, 800px"><img src="../trabajos/medios/ejemplo-cartel-murcielagos.jpg" alt="Cartel: Murciélagos magueyeros: los polinizadores de la noche"></picture></a><p class="nota">Toca la imagen para verla completa.</p>
   <div class="texto"><p>El cartel presenta a los murciélagos magueyeros, que se alimentan de néctar y polinizan agaves silvestres, saguaros, órganos y ceibas. Explica su migración siguiendo las flores, la &ldquo;ruta del néctar&rdquo;, y la historia de recuperación de <em>Leptonycteris yerbabuenae</em>: México la quitó de su lista de especies en peligro en 2015 y Estados Unidos en 2018. Cierra con dos acciones sencillas para ayudarlos.</p>
 <h2>Fuentes</h2>
 <ol>
@@ -74,6 +74,6 @@
 <script src="../accesibilidad.js?v=4c2442f5" defer></script>
 <script src="../animaciones.js?v=61d6f41f" defer></script>
 <script src="../instalar.js?v=bf8d3de8" defer></script>
-<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("../sw.js").catch(function(){});</script>
+<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})});</script>
 </body>
 </html>

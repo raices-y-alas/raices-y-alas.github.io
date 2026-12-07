@@ -4,3 +4,4 @@ __pycache__/
 *.out
 *.fls
 *.fdb_latexmk
+node_modules/

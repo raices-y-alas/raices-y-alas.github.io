@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Raíces y Alas">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
-<link rel="stylesheet" href="../estilos.css?v=66b149d7">
+<link rel="stylesheet" href="../estilos.css?v=5b350f21">
 </head>
 <body>
 <header class="barra">
@@ -61,7 +61,7 @@
   </div>
 </article>
 <article class="tarjeta borde-cartel" data-tipo="cartel" data-nivel="Preparatoria" data-materia="Biología" data-generacion="2027">
-  <img class="portada" src="../trabajos/medios/ejemplo-cartel-murcielagos.jpg" alt="" loading="lazy">
+  <picture><source type="image/webp" srcset="../trabajos/medios/ejemplo-cartel-murcielagos-480.webp 480w, ../trabajos/medios/ejemplo-cartel-murcielagos-960.webp 960w" sizes="(max-width: 700px) 100vw, 600px"><img src="../trabajos/medios/ejemplo-cartel-murcielagos.jpg" class="portada" alt="" loading="lazy" decoding="async"></picture>
   <div class="tarjeta-cuerpo">
     <div class="etiquetas"><span class="etq tipo-cartel">Cartel</span><span class="etq">Preparatoria</span><span class="etq">Biología</span><span class="etq">Gen. 2027</span></div>
     <h3><a href="../trabajos/ejemplo-cartel-murcielagos.html">Murciélagos magueyeros: los polinizadores de la noche</a></h3>
@@ -71,7 +71,7 @@
   </div>
 </article>
 <article class="tarjeta borde-proyecto" data-tipo="proyecto" data-nivel="Universidad" data-materia="Química" data-generacion="2027">
-  <img class="portada" src="../trabajos/medios/ejemplo-proyecto-dureza-grafica.png" alt="" loading="lazy">
+  <picture><source type="image/webp" srcset="../trabajos/medios/ejemplo-proyecto-dureza-grafica-480.webp 480w, ../trabajos/medios/ejemplo-proyecto-dureza-grafica-786.webp 786w" sizes="(max-width: 700px) 100vw, 600px"><img src="../trabajos/medios/ejemplo-proyecto-dureza-grafica.png" class="portada" alt="" loading="lazy" decoding="async"></picture>
   <div class="tarjeta-cuerpo">
     <div class="etiquetas"><span class="etq tipo-proyecto">Proyecto</span><span class="etq">Universidad</span><span class="etq">Química</span><span class="etq">Gen. 2027</span></div>
     <h3><a href="../trabajos/ejemplo-proyecto-dureza.html">¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua</a></h3>
@@ -88,6 +88,6 @@
 <script src="../accesibilidad.js?v=4c2442f5" defer></script>
 <script src="../animaciones.js?v=61d6f41f" defer></script>
 <script src="../instalar.js?v=bf8d3de8" defer></script>
-<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("../sw.js").catch(function(){});</script>
+<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})});</script>
 </body>
 </html>
