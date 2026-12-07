@@ -62,6 +62,16 @@
     if (ruta === aqui) a.setAttribute("aria-current", "page");
   });
 
+  // «Instalar la app» dentro del menú (instalar.js carga después; se agrega al terminar de cargar)
+  document.addEventListener("DOMContentLoaded", function () {
+    var grupos = menuPanel && menuPanel.querySelectorAll(".menu-grupo");
+    if (!grupos || !grupos.length || !window.RAInstalar || h.classList.contains("en-app")) return;
+    var b = document.createElement("a"); b.href = "#"; b.className = "menu-instalar";
+    b.innerHTML = '<span class="menu-ico" aria-hidden="true">📲</span><span><strong>Instalar la app</strong><small>Ícono en tu celular y sin internet</small></span>';
+    b.onclick = function (e) { e.preventDefault(); window.RAInstalar.instalar(); };
+    grupos[grupos.length - 1].appendChild(b);
+  });
+
   // ---------- Leer en voz alta ----------
   var leyendo = false;
   function textoParaLeer() {

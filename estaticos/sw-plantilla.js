@@ -1,5 +1,7 @@
 // Service worker de Raíces y Alas (lo genera build.py a partir de estaticos/sw-plantilla.js).
-// Guarda el sitio en el teléfono para que los juegos funcionen sin internet. Las salas en línea sí necesitan internet.
+// Guarda el sitio en el teléfono para que los juegos (y lo ya visitado) funcionen sin internet. Las salas en línea sí necesitan internet.
+// Con la app instalada: cada vez que se publica, build.py cambia VERSION, el navegador baja este archivo nuevo,
+// se activa solo (skipWaiting) y borra la copia vieja. instalar.js ofrece recargar si la página estaba abierta.
 var VERSION = "ra-__VERSION__";
 var PRECARGA = __PRECARGA__;
 self.addEventListener("install", function (e) {
@@ -17,7 +19,7 @@ self.addEventListener("fetch", function (e) {
     // Páginas: primero internet (para ver lo nuevo); si no hay señal, la copia guardada.
     e.respondWith(fetch(r).then(function (resp) {
       var copia = resp.clone(); caches.open(VERSION).then(function (c) { c.put(r, copia); }); return resp;
-    }).catch(function () { return caches.match(r, { ignoreSearch: true }).then(function (m) { return m || caches.match("juegos.html"); }); }));
+    }).catch(function () { return caches.match(r, { ignoreSearch: true }).then(function (m) { return m || caches.match("sin-conexion.html"); }); }));
     return;
   }
   // Archivos (CSS, JS, imágenes, diccionarios): la copia guardada de ESA versión (?v=...); si no está, se descarga y se guarda.
