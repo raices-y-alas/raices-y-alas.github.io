@@ -148,6 +148,35 @@ def recortar(texto, n=158):
     return t[:n].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
 
 
+MENU = [
+    ("Descubre", [
+        ("index.html", "🏠", "Inicio", "La portada y lo más nuevo"),
+        ("trabajos.html", "📰", "Trabajos", "Escritos, carteles y proyectos"),
+        ("autores/index.html", "✍️", "Autores", "Quiénes escriben aquí"),
+    ]),
+    ("Aprende", [
+        ("juegos.html", "🎮", "Juegos", "Repasa jugando desde el celular"),
+        ("material.html", "📚", "Material", "Libros, apuntes y guías"),
+        ("glosario.html", "🔤", "Glosario", "Palabras de ciencia explicadas"),
+    ]),
+    ("Tu futuro", [
+        ("convocatorias.html", "🏆", "Convocatorias", "Concursos, ferias y becas"),
+        ("orientacion.html", "🧭", "Orientación", "Test y carreras para ti"),
+    ]),
+    ("El proyecto", [
+        ("acerca.html", "🌱", "Acerca", "Qué es Raíces y Alas"),
+        ("noticias.html", "🗞️", "Noticias", "La noticia de la semana"),
+        ("buscar.html", "🔍", "Buscar", "Encuentra cualquier tema"),
+    ]),
+]
+MENU_GRUPOS = "\n".join(
+    f'    <div class="menu-grupo"><p class="menu-titulo">{g}</p>'
+    + "".join(f'<a href="{{{{base}}}}{h}"><span class="menu-ico" aria-hidden="true">{i}</span><span><strong>{t}</strong><small>{d}</small></span></a>' for h, i, t, d in links)
+    + "</div>"
+    for g, links in MENU
+)
+
+
 def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=None, indexar=True, imagen=""):
     desc = esc(recortar(descripcion or SITIO["descripcion"]))
     titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
@@ -177,24 +206,25 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7b4bd6">
 <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
-<script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}}catch(e){{}}</script>
+<script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}}catch(e){{}}</script>
 {extra}<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
 </head>
 <body>
 <header class="barra">
   <a class="marca" href="{base}index.html"><span class="marca-nombre">{SITIO['nombre']}</span><span class="marca-lema">{SITIO['lema']}</span></a>
-  <nav>
-    <a href="{base}index.html">Inicio</a>
-    <a href="{base}trabajos.html">Trabajos</a>
-    <a href="{base}material.html">Material</a>
-    <a href="{base}glosario.html">Glosario</a>
-    <a href="{base}juegos.html">Juegos</a>
-    <a href="{base}convocatorias.html">Convocatorias</a>
-    <a href="{base}orientacion.html">Orientación</a>
-    <a href="{base}autores/index.html">Autores</a>
-    <a href="{base}acerca.html">Acerca</a>
-    <a href="{base}buscar.html" aria-label="Buscar">🔍</a>
+  <nav class="menu" aria-label="Menú principal">
+    <a class="menu-top" href="{base}index.html">Inicio</a>
+    <a class="menu-top" href="{base}trabajos.html">Trabajos</a>
+    <a class="menu-top" href="{base}juegos.html">Juegos</a>
+    <a class="menu-top" href="{base}material.html">Material</a>
+    <button type="button" class="menu-boton" id="boton-menu" aria-expanded="false" aria-controls="menu-panel"><span aria-hidden="true">☰</span> <span class="solo-pc">Más</span><span class="solo-cel">Menú</span></button>
+    <a class="menu-icono" href="{base}buscar.html" aria-label="Buscar" title="Buscar">🔍</a>
+    <button type="button" class="menu-icono" id="boton-acc" aria-expanded="false" aria-controls="panel-acc" aria-label="Accesibilidad: letra, colores y sonido" title="Accesibilidad">Aa</button>
   </nav>
+  <div id="menu-panel" class="menu-panel" hidden>
+{MENU_GRUPOS.replace("{{base}}", base)}
+  </div>
+  <div id="panel-acc" class="panel-acc" role="dialog" aria-label="Accesibilidad" hidden></div>
 </header>
 <main>
 {contenido}
@@ -203,6 +233,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
   <p>{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}.</p>
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
+<script src="{base}accesibilidad.js?v={version('accesibilidad.js')}" defer></script>
 <script src="{base}animaciones.js?v={version('animaciones.js')}" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("{base}sw.js").catch(function(){{}});</script>
 </body>

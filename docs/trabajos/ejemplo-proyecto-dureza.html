@@ -16,25 +16,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7b4bd6">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
+<script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "headline": "¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua", "name": "¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua", "description": "Proyecto de laboratorio que mide la dureza del agua de la llave, de garrafón y de lluvia con una titulación con EDTA, y compara los resultados con el límite de la NOM-127-SSA1-2021.", "author": [{"@type": "Person", "name": "TRABAJO DE EJEMPLO"}], "inLanguage": "es-MX", "url": "https://raices-y-alas.github.io/trabajos/ejemplo-proyecto-dureza.html", "isPartOf": {"@type": "WebSite", "name": "Raíces y Alas", "url": "https://raices-y-alas.github.io/"}, "educationalLevel": "Universidad", "about": "Química", "keywords": "dureza del agua, titulación, EDTA, calidad del agua", "datePublished": "2026-12-03", "image": "https://raices-y-alas.github.io/trabajos/medios/ejemplo-proyecto-dureza-grafica.png"}</script>
-<link rel="stylesheet" href="../estilos.css?v=7472bba1">
+<link rel="stylesheet" href="../estilos.css?v=92bf4b0b">
 </head>
 <body>
 <header class="barra">
   <a class="marca" href="../index.html"><span class="marca-nombre">Raíces y Alas</span><span class="marca-lema">de las aulas al mundo</span></a>
-  <nav>
-    <a href="../index.html">Inicio</a>
-    <a href="../trabajos.html">Trabajos</a>
-    <a href="../material.html">Material</a>
-    <a href="../glosario.html">Glosario</a>
-    <a href="../juegos.html">Juegos</a>
-    <a href="../convocatorias.html">Convocatorias</a>
-    <a href="../orientacion.html">Orientación</a>
-    <a href="../autores/index.html">Autores</a>
-    <a href="../acerca.html">Acerca</a>
-    <a href="../buscar.html" aria-label="Buscar">🔍</a>
+  <nav class="menu" aria-label="Menú principal">
+    <a class="menu-top" href="../index.html">Inicio</a>
+    <a class="menu-top" href="../trabajos.html">Trabajos</a>
+    <a class="menu-top" href="../juegos.html">Juegos</a>
+    <a class="menu-top" href="../material.html">Material</a>
+    <button type="button" class="menu-boton" id="boton-menu" aria-expanded="false" aria-controls="menu-panel"><span aria-hidden="true">☰</span> <span class="solo-pc">Más</span><span class="solo-cel">Menú</span></button>
+    <a class="menu-icono" href="../buscar.html" aria-label="Buscar" title="Buscar">🔍</a>
+    <button type="button" class="menu-icono" id="boton-acc" aria-expanded="false" aria-controls="panel-acc" aria-label="Accesibilidad: letra, colores y sonido" title="Accesibilidad">Aa</button>
   </nav>
+  <div id="menu-panel" class="menu-panel" hidden>
+    <div class="menu-grupo"><p class="menu-titulo">Descubre</p><a href="../index.html"><span class="menu-ico" aria-hidden="true">🏠</span><span><strong>Inicio</strong><small>La portada y lo más nuevo</small></span></a><a href="../trabajos.html"><span class="menu-ico" aria-hidden="true">📰</span><span><strong>Trabajos</strong><small>Escritos, carteles y proyectos</small></span></a><a href="../autores/index.html"><span class="menu-ico" aria-hidden="true">✍️</span><span><strong>Autores</strong><small>Quiénes escriben aquí</small></span></a></div>
+    <div class="menu-grupo"><p class="menu-titulo">Aprende</p><a href="../juegos.html"><span class="menu-ico" aria-hidden="true">🎮</span><span><strong>Juegos</strong><small>Repasa jugando desde el celular</small></span></a><a href="../material.html"><span class="menu-ico" aria-hidden="true">📚</span><span><strong>Material</strong><small>Libros, apuntes y guías</small></span></a><a href="../glosario.html"><span class="menu-ico" aria-hidden="true">🔤</span><span><strong>Glosario</strong><small>Palabras de ciencia explicadas</small></span></a></div>
+    <div class="menu-grupo"><p class="menu-titulo">Tu futuro</p><a href="../convocatorias.html"><span class="menu-ico" aria-hidden="true">🏆</span><span><strong>Convocatorias</strong><small>Concursos, ferias y becas</small></span></a><a href="../orientacion.html"><span class="menu-ico" aria-hidden="true">🧭</span><span><strong>Orientación</strong><small>Test y carreras para ti</small></span></a></div>
+    <div class="menu-grupo"><p class="menu-titulo">El proyecto</p><a href="../acerca.html"><span class="menu-ico" aria-hidden="true">🌱</span><span><strong>Acerca</strong><small>Qué es Raíces y Alas</small></span></a><a href="../noticias.html"><span class="menu-ico" aria-hidden="true">🗞️</span><span><strong>Noticias</strong><small>La noticia de la semana</small></span></a><a href="../buscar.html"><span class="menu-ico" aria-hidden="true">🔍</span><span><strong>Buscar</strong><small>Encuentra cualquier tema</small></span></a></div>
+  </div>
+  <div id="panel-acc" class="panel-acc" role="dialog" aria-label="Accesibilidad" hidden></div>
 </header>
 <main>
 <article class="trabajo borde-proyecto">
@@ -134,6 +138,7 @@
   <p>Raíces y Alas: de las aulas al mundo. Proyecto de Luis Enrique Báez Padilla.</p>
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
+<script src="../accesibilidad.js?v=6db7f701" defer></script>
 <script src="../animaciones.js?v=61d6f41f" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("../sw.js").catch(function(){});</script>
 </body>
