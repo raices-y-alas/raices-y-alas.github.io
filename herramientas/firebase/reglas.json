@@ -19,6 +19,16 @@
         "actividad": {
           ".read": "auth != null"
         },
+        "equipos": {
+          ".read": "auth != null"
+        },
+        "alumnos": {
+          "$a": {
+            ".read": "auth != null && auth.uid === $a",
+            ".write": "auth != null && auth.uid === $a && root.child('clases').child($c).child('abierta').val() === true",
+            ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 40 && (newData.child('e').val() === data.child('e').val() || auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3')"
+          }
+        },
         "resultados": {
           "$r": {
             ".write": "auth != null && !data.exists() && root.child('clases').child($c).child('abierta').val() === true",

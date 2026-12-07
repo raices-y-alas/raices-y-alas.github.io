@@ -159,16 +159,17 @@
       var visto = false, tick = function () { if (hora.isConnected) visto = true; else if (visto) return clearInterval(id); var d = new Date(); hora.textContent = "Hora actual: " + dosD(d.getHours()) + ":" + dosD(d.getMinutes()) + ":" + dosD(d.getSeconds()); };
       var id = setInterval(tick, 1000); tick();
       caja.appendChild(el("p", "constancia-codigo", "Código: " + window.RANube.codigo(n, juego, resultado, t)));
-      if (!registrado) { registrado = true; registraJuego(juego, materiaN, resultado, window.RANube.codigo(n, juego, resultado, t), n, t); }
+      if (!registrado) { registrado = true; maratonMarca(); registraJuego(juego, materiaN, resultado, window.RANube.codigo(n, juego, resultado, t), n, t); }
       var c = claseActiva(), est = el("p", "constancia-dato");
       caja.appendChild(est);
       if (c && !enviado) {
         enviado = true; est.textContent = "Enviando a la clase " + c.c + "…";
-        window.RANube.clase.enviar(c.c, { n: n, j: juego, m: materiaN || "", r: resultado, p: puntos == null ? null : puntos, t: t, k: window.RANube.codigo(n, juego, resultado, t) })
+        window.RANube.clase.enviar(c.c, Object.assign({ n: n, j: juego, m: materiaN || "", r: resultado, p: puntos == null ? null : puntos, t: t, k: window.RANube.codigo(n, juego, resultado, t) }, equipo.e != null ? { e: equipo.e } : {}))
           .then(function () { est.textContent = "✓ Registrado en la clase " + c.c; est.className = "constancia-dato ok"; logro("clase"); })
           .catch(function () { est.textContent = "No se pudo enviar a la clase. Enséñale esta pantalla a tu maestro."; est.className = "constancia-dato mal"; });
       } else if (c) { est.textContent = "✓ Registrado en la clase " + c.c; est.className = "constancia-dato ok"; }
       else est.textContent = "Enséñale esta pantalla a tu maestro.";
+      maratonBoton(caja);
     }
     pinta();
   }
@@ -181,7 +182,9 @@
       cont.appendChild(el("span", null, "🏫 En clase " + c.c + " · " + c.n));
       var s = el("button", "boton-claro chico", "Salir"); s.onclick = function () { guarda("clase", null); barraClase(); };
       cont.appendChild(s);
+      var eq = el("div", "clase-equipo"); eq.id = "clase-equipo"; eq.hidden = true; cont.appendChild(eq);
       var act = el("div", "clase-act"); act.id = "clase-act"; act.hidden = true; cont.appendChild(act);
+      if (window.RANube.clase.unirme) window.RANube.clase.unirme(c.c, c.n).catch(function () {});
       escuchaActividad(c); return;
     }
     escuchaActividad(null);
@@ -238,16 +241,109 @@
     cont.appendChild(chipsMaterias(m, function (n) { guarda("tema-hoy", n === m ? null : { m: n, d: hoyClave() }); aplicaTemaHoy(); barraTema(); }));
     cont.appendChild(el("p", "nota-reco", m ? "Los juegos abren en " + m + " hasta mañana. Tócala otra vez para quitarla." : "Elígela y los juegos abrirán en esa materia todo el día."));
   }
-  var quitarAct = null, actClase = null;
+  var quitarAct = null, actClase = null, quitarEq = null, equipo = { cfg: null, e: null };
+  // ---------- Torneo por equipos ----------
+  var EQUIPOS = [["🔴", "Rojo", "#e03131"], ["🔵", "Azul", "#1971c2"], ["🟢", "Verde", "#2f9e44"], ["🟡", "Amarillo", "#f08c00"], ["🟣", "Morado", "#7048e8"], ["🟠", "Naranja", "#e8590c"]];
+  function pintaEquipo() {
+    var box = $("#clase-equipo"); if (!box) return;
+    var q = equipo.e != null && EQUIPOS[equipo.e];
+    box.hidden = !equipo.cfg;
+    box.textContent = !equipo.cfg ? "" : q ? q[0] + " Tu equipo: " + q[1] + ". Cada juego que termines le suma un punto." : "👥 Hay torneo por equipos. Espera a que tu maestro te asigne equipo.";
+    if (q) box.style.setProperty("--eq", q[2]); else box.style.removeProperty("--eq");
+  }
+  // ---------- Maratón: varios juegos elegidos por el docente, con tiempo límite ----------
+  function maraton() { return actClase && actClase.tipo === "maraton" ? actClase : null; }
+  function maratonEstado() {
+    var a = maraton(); if (!a) return null;
+    var st = lee("maraton", null);
+    if (!st || st.t !== a.t) { st = { t: a.t, hechos: [], ini: null, fin: null, enviado: false }; guarda("maraton", st); }
+    return st;
+  }
+  function maratonSig() { var a = maraton(), st = maratonEstado(); return a && st ? a.juegos.filter(function (j) { return st.hechos.indexOf(j) < 0; })[0] : null; }
+  function maratonResta() { var st = maratonEstado(); return st && st.fin ? st.fin - Date.now() : null; }
+  function maratonVa(j) {
+    var a = maraton(); if (!a) return;
+    if (a.materia && fijaMateria[j]) fijaMateria[j](a.materia);
+    if (a.nivel && fijaNivel[j]) fijaNivel[j](a.nivel);
+    if (location.hash.slice(1).split("/")[0] === j) ruta(); else location.hash = j;
+  }
+  function maratonMarca() {
+    var a = maraton(), st = maratonEstado(); if (!a || !st || !st.ini || st.enviado) return;
+    var k = location.hash.slice(1).split("/")[0], r = maratonResta();
+    if (r != null && r <= 0) return;
+    if (a.juegos.indexOf(k) >= 0 && st.hechos.indexOf(k) < 0) { st.hechos.push(k); guarda("maraton", st); barraMaraton(); }
+  }
+  function maratonBoton(caja) {
+    var a = maraton(), st = maratonEstado(); if (!a || !st || !st.ini || st.enviado) return;
+    if (location.hash.slice(1).split("/")[0] === "maraton") return;
+    var sig = maratonSig(), b;
+    if (sig && maratonResta() > 0) { b = el("button", "boton maraton-sig", "🏃 Siguiente juego del maratón: " + nombreJuego(sig) + " →"); b.onclick = function () { maratonVa(sig); }; }
+    else { b = el("button", "boton maraton-sig", "🏁 Ver mi resultado del maratón"); b.onclick = function () { location.hash = "maraton"; }; }
+    caja.appendChild(b);
+  }
+  var relojMaraton = null;
+  function barraMaraton() {
+    var bar = $("#maraton-barra"), a = maraton(), st = maratonEstado();
+    document.body.classList.toggle("con-maraton", !!(a && st && st.ini && !st.enviado));
+    if (!a || !st || !st.ini || st.enviado) { if (bar) bar.remove(); if (relojMaraton) { clearInterval(relojMaraton); relojMaraton = null; } return; }
+    if (!bar) { bar = el("div", "maraton-barra"); bar.id = "maraton-barra"; document.body.appendChild(bar); }
+    function pinta() {
+      var r = maratonResta(), sig = maratonSig();
+      bar.innerHTML = "";
+      bar.appendChild(el("span", null, "🏃 " + st.hechos.length + "/" + a.juegos.length));
+      bar.appendChild(el("span", "maraton-tiempo" + (r < 60000 ? " urgente" : ""), "⏱ " + mmss(Math.max(0, r))));
+      var b = el("button", "boton-claro chico", sig && r > 0 ? "Siguiente: " + nombreJuego(sig) : "🏁 Resultado");
+      b.onclick = function () { if (sig && r > 0) maratonVa(sig); else location.hash = "maraton"; };
+      bar.appendChild(b);
+      if (r <= 0 && location.hash !== "#maraton") { clearInterval(relojMaraton); relojMaraton = null; aviso("⏱ ¡Se acabó el tiempo del maratón!"); location.hash = "maraton"; }
+    }
+    pintaBarra = pinta; pinta();
+    if (!relojMaraton) relojMaraton = setInterval(function () { if (!$("#maraton-barra")) { clearInterval(relojMaraton); relojMaraton = null; return; } pintaBarra(); }, 1000);
+  }
+  var pintaBarra = function () {};
+  function maratonPagina() {
+    var a = maraton();
+    cabecera("Maratón de juegos", a ? a.juegos.length + " juegos · " + a.min + " minutos" + (a.materia ? " · " + a.materia : "") : "");
+    var caja = el("div", "quiz maraton"); panel.appendChild(caja);
+    if (!a) { caja.appendChild(el("p", null, "Ahora no hay maratón. Tu maestro lo abre desde su panel.")); return; }
+    var st = maratonEstado(), r = maratonResta(), sig = maratonSig();
+    var ul = el("ol", "maraton-lista");
+    a.juegos.forEach(function (j) { var hecho = st.hechos.indexOf(j) >= 0; ul.appendChild(el("li", hecho ? "hecho" : "", (hecho ? "✅ " : "⬜ ") + nombreJuego(j))); });
+    if (!st.ini) {
+      caja.appendChild(el("p", null, "Juega estos juegos en orden. Tienes " + a.min + " minutos en total desde que toques «Empezar». Cada juego terminado cuenta."));
+      caja.appendChild(ul);
+      var b = el("button", "boton", "🏃 ¡Empezar!");
+      b.onclick = function () { st.ini = Date.now(); st.fin = st.ini + a.min * 60000; guarda("maraton", st); barraMaraton(); maratonVa(a.juegos[0]); };
+      caja.appendChild(b); return;
+    }
+    caja.appendChild(ul);
+    if (sig && r > 0 && !st.enviado) {
+      caja.appendChild(el("p", "maraton-tiempo-grande", "⏱ Te quedan " + mmss(r)));
+      var s = el("button", "boton", "Seguir con " + nombreJuego(sig) + " →"); s.onclick = function () { maratonVa(sig); }; caja.appendChild(s);
+      return;
+    }
+    var todos = st.hechos.length === a.juegos.length, uso = Math.min(Date.now(), st.fin) - st.ini;
+    if (st.fin_real == null) { st.fin_real = Date.now(); guarda("maraton", st); }
+    caja.appendChild(el("p", "quiz-puntos", st.hechos.length + " / " + a.juegos.length));
+    caja.appendChild(el("p", null, todos ? "¡Terminaste el maratón en " + mmss(Math.min(st.fin_real, st.fin) - st.ini) + "!" : "Se acabó el tiempo. Terminaste " + st.hechos.length + " de " + a.juegos.length + " juegos."));
+    if (todos) fiesta();
+    var res = todos ? "Completó los " + a.juegos.length + " juegos en " + mmss(Math.min(st.fin_real, st.fin) - st.ini) : "Terminó " + st.hechos.length + " de " + a.juegos.length + " juegos (se acabó el tiempo)";
+    var enviado = st.enviado;
+    st.enviado = true; guarda("maraton", st); barraMaraton();
+    constancia(caja, "Maratón de " + a.juegos.length + " juegos", a.materia || "", res, st.hechos.length, { enviado: enviado, t: st.fin_real });
+  }
+
   function nombreNivel(n) { for (var i = 0; i < NIVELES.length; i++) if (NIVELES[i][0] === n) return NIVELES[i][1]; return ""; }
   function nombreJuego(j) { var t = document.querySelector(".juego-" + j + " strong"); return t ? t.textContent : j; }
   function escuchaActividad(c) {
     if (quitarAct) { quitarAct(); quitarAct = null; }
-    actClase = null;
+    if (quitarEq) { quitarEq(); quitarEq = null; }
+    actClase = null; equipo = { cfg: null, e: null }; barraMaraton();
     if (!c || !window.RANube || !window.RANube.clase.escucharActividad) return;
+    if (window.RANube.clase.escucharEquipo) quitarEq = window.RANube.clase.escucharEquipo(c.c, function (cfg, e) { equipo = { cfg: cfg, e: cfg && e != null ? e : null }; pintaEquipo(); });
     quitarAct = window.RANube.clase.escucharActividad(c.c, function (a) {
       actClase = a && a.juego && juegos[a.juego] ? a : null;
-      pintaActividad();
+      pintaActividad(); barraMaraton();
       if (!actClase) return;
       var vistas = lee("clase-act", {});
       if (vistas[c.c] === actClase.t) return;
@@ -259,15 +355,18 @@
     var box = $("#clase-act"); if (!box) return;
     box.innerHTML = ""; box.hidden = !actClase;
     if (!actClase) return;
-    box.appendChild(el("span", null, "📌 Tu maestro eligió: " + nombreJuego(actClase.juego) + (actClase.materia ? " · " + actClase.materia : "") + (actClase.nivel ? " · " + nombreNivel(actClase.nivel) : "")));
+    if (actClase.tipo === "maraton") box.appendChild(el("span", null, "🏃 Maratón: " + actClase.juegos.length + " juegos en " + actClase.min + " minutos"));
+    else box.appendChild(el("span", null, "📌 Tu maestro eligió: " + nombreJuego(actClase.juego) + (actClase.materia ? " · " + actClase.materia : "") + (actClase.nivel ? " · " + nombreNivel(actClase.nivel) : "")));
     var ir = el("button", "boton chico", "Ir al juego"); ir.onclick = function () { abreActividad(false); };
     box.appendChild(ir);
   }
   function abreActividad(nueva) {
     var a = actClase; if (!a) return;
-    if (a.materia && fijaMateria[a.juego]) fijaMateria[a.juego](a.materia);
-    if (a.nivel && fijaNivel[a.juego]) fijaNivel[a.juego](a.nivel);
-    if (nueva) aviso("📌 Tu maestro eligió " + nombreJuego(a.juego) + (a.materia ? " de " + a.materia : ""));
+    (a.tipo === "maraton" ? a.juegos : [a.juego]).forEach(function (j) {
+      if (a.materia && fijaMateria[j]) fijaMateria[j](a.materia);
+      if (a.nivel && fijaNivel[j]) fijaNivel[j](a.nivel);
+    });
+    if (nueva) aviso(a.tipo === "maraton" ? "🏃 ¡Empieza el maratón!" : "📌 Tu maestro eligió " + nombreJuego(a.juego) + (a.materia ? " de " + a.materia : ""));
     if (location.hash.slice(1).split("/")[0] === a.juego) ruta(); else location.hash = a.juego;
   }
 
@@ -1038,7 +1137,7 @@
     turnoNuevo();
   }
 
-  var juegos = { progreso: progresoPagina, reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
+  var juegos = { progreso: progresoPagina, maraton: maratonPagina, reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
     cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas(api(), arg); } };
   function api() {
     return { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, explosion: explosion,

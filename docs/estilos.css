@@ -746,3 +746,29 @@ body.modo-grande .juego-panel { max-width: none; background: none; box-shadow: n
 .est-juego ul { margin: .2rem 0 .6rem; padding-left: 1.2rem; font-size: .92rem; }
 .grande-cab > div { flex: 1 1 22rem; }
 .grande-codigo { font-size: clamp(3rem, 8vw, 7rem); }
+/* Maratón y torneo por equipos */
+.maraton-barra { position: fixed; left: 50%; bottom: max(.8rem, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: .7rem; padding: .5rem .6rem .5rem 1rem; border-radius: 999px; background: #212529; color: #fff; font-weight: 800; box-shadow: 0 6px 20px rgba(0,0,0,.3); max-width: calc(100% - 1.6rem); }
+.maraton-barra .boton-claro { background: #fff; color: #212529; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 11rem; }
+.maraton-tiempo.urgente { color: #ff8787; animation: latido 1s infinite; }
+@keyframes latido { 50% { opacity: .5; } }
+.maraton-sig { display: block; width: 100%; margin-top: .7rem; }
+.maraton-lista { padding-left: 0; list-style: none; font-weight: 700; }
+.maraton-lista li { padding: .35rem 0; }
+.maraton-lista li.hecho { opacity: .65; text-decoration: line-through; }
+.maraton-tiempo-grande { font-size: 1.4rem; font-weight: 800; }
+.clase-equipo { flex: 1 1 100%; padding: .45rem .7rem; border-radius: 10px; background: var(--eq, #868e96); color: #fff; font-weight: 800; }
+.clase-equipo[hidden] { display: none; }
+body.juego-abierto { padding-bottom: 4rem; }
+.profe-equipos .eq-col { border-left: 6px solid var(--eq); padding: .3rem .6rem; margin: .4rem 0; background: var(--tarjeta); border-radius: 8px; }
+.profe-equipos .eq-col strong { display: block; }
+.profe-check { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .6rem; margin: .3rem 0 .6rem; font-size: .95rem; }
+.profe-check label { display: flex; gap: .4rem; align-items: center; }
+.grande-equipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1vw; margin-bottom: 1.5vh; }
+.grande-equipo { border-radius: 18px; padding: .8rem 1rem; background: var(--eq); color: #fff; text-align: center; }
+.grande-equipo strong { display: block; font-size: clamp(1.1rem, 2.2vw, 2rem); }
+.grande-equipo span { font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 900; line-height: 1; }
+.grande-equipo.lider { outline: 5px solid #ffd43b; }
+.grande-maraton { font-size: clamp(1.2rem, 2.6vw, 2.4rem); font-weight: 800; text-align: center; margin: 0 0 1.5vh; }
+.maraton-barra > span { white-space: nowrap; }
+body.con-maraton { padding-bottom: 5rem; }
+body.con-maraton .aviso-insignia { bottom: 5.2rem; }

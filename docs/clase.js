@@ -73,12 +73,13 @@
     var v = el("a", "volver", "← Mis sesiones"); v.href = "#"; raiz.appendChild(v);
     var cab = el("div", "papa-config"); raiz.appendChild(cab);
     var act = cajaActividad(c); raiz.appendChild(act.caja);
+    var eqs = cajaEquipos(c); raiz.appendChild(eqs.caja);
     var cuerpo = el("div"); raiz.appendChild(cuerpo);
     cab.appendChild(el("p", null, "Cargando…"));
     quitar = N.clase.escuchar(c, function (s) {
       if (!s) { cab.innerHTML = ""; cab.appendChild(el("p", "quiz-explica mal", "No encontré la sesión " + c + " o no es de tu cuenta.")); return; }
       cab.innerHTML = ""; cuerpo.innerHTML = "";
-      act.muestra(s.actividad);
+      act.muestra(s.actividad); eqs.muestra(s);
       cab.appendChild(el("p", "papa-etiqueta", s.titulo || "Sesión"));
       cab.appendChild(el("p", "cartas-codigo", c));
       cab.appendChild(el("p", "nota-reco", s.abierta ? "Los alumnos entran a Juegos, tocan «🏫 ¿Estás en clase?» y escriben este código con su nombre. Cada juego que terminen aparece aquí." : "La sesión está cerrada: ya no se reciben resultados."));
@@ -137,6 +138,17 @@
     caja.appendChild(el("p", "papa-etiqueta", "🎮 Actividad para todos"));
     var actual = el("p", "actual"); caja.appendChild(actual);
     caja.appendChild(el("p", "nota-reco", "Elige un juego y se abrirá solo en el celular de cada alumno que entró con el código."));
+    var modo = el("div", "chips"), esMaraton = false;
+    var bUno = el("button", "chip activo", "📌 Un juego"), bMar = el("button", "chip", "🏃 Maratón");
+    modo.appendChild(bUno); modo.appendChild(bMar); caja.appendChild(modo);
+    var mar = el("div"); mar.hidden = true;
+    mar.appendChild(el("p", "nota-reco", "Elige los juegos (se juegan en este orden) y el tiempo total."));
+    var checks = el("div", "profe-check");
+    JUEGOS.forEach(function (j) { var l = el("label"), i = el("input"); i.type = "checkbox"; i.value = j[0]; l.appendChild(i); l.appendChild(el("span", null, j[1])); checks.appendChild(l); });
+    mar.appendChild(checks);
+    var smin = el("select"); smin.setAttribute("aria-label", "Minutos");
+    [5, 10, 15, 20, 30, 45, 60].forEach(function (m) { var o = el("option", null, m + " minutos"); o.value = m; if (m === 15) o.selected = true; smin.appendChild(o); });
+    mar.appendChild(smin);
     var sj = el("select"); sj.setAttribute("aria-label", "Juego");
     JUEGOS.forEach(function (j) { var o = el("option", null, j[1]); o.value = j[0]; sj.appendChild(o); });
     var sm = el("select"); sm.setAttribute("aria-label", "Materia");
@@ -144,17 +156,26 @@
     var lm = el("label", "nota-reco", "Materia"); 
     var sn = el("select"); sn.setAttribute("aria-label", "Nivel");
     [["", "Que cada quien elija"], ["facil", "🟢 Fácil"], ["medio", "🟡 Medio"], ["dificil", "🔴 Difícil"]].forEach(function (x) { var o = el("option", null, x[1]); o.value = x[0]; sn.appendChild(o); });
-    caja.appendChild(sj); caja.appendChild(lm); caja.appendChild(sm);
+    caja.appendChild(mar); caja.appendChild(sj); caja.appendChild(lm); caja.appendChild(sm);
     caja.appendChild(el("label", "nota-reco", "Nivel")); caja.appendChild(sn);
     var conMateria = function () { var j = JUEGOS.filter(function (x) { return x[0] === sj.value; })[0]; return !!(j && j[2]); };
-    sj.onchange = function () { sm.hidden = lm.hidden = !conMateria(); };
+    sj.onchange = function () { sm.hidden = lm.hidden = !esMaraton && !conMateria(); };
     sj.onchange();
+    var ponModo = function (m) { esMaraton = m; bMar.classList.toggle("activo", m); bUno.classList.toggle("activo", !m); mar.hidden = !m; sj.hidden = m; sj.onchange(); env.textContent = m ? "🏃 Empezar maratón" : "📌 Enviar a todos"; };
+    bUno.onclick = function () { ponModo(false); }; bMar.onclick = function () { ponModo(true); };
     var fila = el("div", "fila-botones");
     var env = el("button", "boton", "📌 Enviar a todos"), lib = el("button", "boton-claro", "Dejar libre");
     var msg = el("p", "quiz-explica");
     env.onclick = function () {
+      var datos = { juego: sj.value, materia: conMateria() ? sm.value : "", nivel: sn.value, t: Date.now() };
+      if (esMaraton) {
+        var js = Array.prototype.filter.call(checks.querySelectorAll("input"), function (i) { return i.checked; }).map(function (i) { return i.value; });
+        if (js.length < 2) { msg.textContent = "Elige al menos 2 juegos para el maratón."; msg.className = "quiz-explica mal"; return; }
+        var conM = js.some(function (k) { var x = JUEGOS.filter(function (y) { return y[0] === k; })[0]; return x && x[2]; });
+        datos = { tipo: "maraton", juego: "maraton", juegos: js, min: +smin.value, materia: conM ? sm.value : "", nivel: sn.value, t: Date.now() };
+      }
       env.disabled = true;
-      N.clase.actividad(c, { juego: sj.value, materia: conMateria() ? sm.value : "", nivel: sn.value, t: Date.now() })
+      N.clase.actividad(c, datos)
         .then(function () { env.disabled = false; msg.textContent = "Listo. Ya les aparece a tus alumnos."; msg.className = "quiz-explica ok"; })
         .catch(function () { env.disabled = false; msg.textContent = "No se pudo enviar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
     };
@@ -163,9 +184,68 @@
     return {
       caja: caja,
       muestra: function (a) {
+        if (a && a.tipo === "maraton") { actual.textContent = "Ahora: 🏃 Maratón de " + a.juegos.length + " juegos, " + a.min + " minutos (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
         var j = a && JUEGOS.filter(function (x) { return x[0] === a.juego; })[0];
         actual.textContent = j ? "Ahora juegan: " + j[1] + (a.materia ? " · " + a.materia : "") + (a.nivel ? " · " + { facil: "Fácil", medio: "Medio", dificil: "Difícil" }[a.nivel] : "") + " (desde las " + hora(a.t) + ")" : "Ahora: juego libre.";
         lib.hidden = !j;
+      }
+    };
+  }
+
+  // Torneo por equipos: el docente reparte al azar a los alumnos que entraron con el código.
+  var EQUIPOS = [["🔴", "Rojo", "#e03131"], ["🔵", "Azul", "#1971c2"], ["🟢", "Verde", "#2f9e44"], ["🟡", "Amarillo", "#f08c00"], ["🟣", "Morado", "#7048e8"], ["🟠", "Naranja", "#e8590c"]];
+  function puntosEquipos(s) {
+    var p = []; for (var i = 0; i < ((s.equipos && s.equipos.n) || 0); i++) p.push(0);
+    Object.keys(s.resultados || {}).forEach(function (k) { var e = s.resultados[k].e; if (e != null && e < p.length) p[e]++; });
+    return p;
+  }
+  function cajaEquipos(c) {
+    var caja = el("div", "profe-act profe-equipos");
+    caja.appendChild(el("p", "papa-etiqueta", "👥 Torneo por equipos"));
+    var info = el("p", "nota-reco"); caja.appendChild(info);
+    var sel = el("select"); sel.setAttribute("aria-label", "Número de equipos");
+    [2, 3, 4, 5, 6].forEach(function (n) { var o = el("option", null, n + " equipos"); o.value = n; sel.appendChild(o); });
+    caja.appendChild(sel);
+    var fila = el("div", "fila-botones"); caja.appendChild(fila);
+    var bForma = el("button", "boton", "🎲 Formar equipos al azar"), bFalta = el("button", "boton-claro", "Repartir a los nuevos"), bQuita = el("button", "boton-claro", "Quitar equipos");
+    fila.appendChild(bForma); fila.appendChild(bFalta); fila.appendChild(bQuita);
+    var lista = el("div"); caja.appendChild(lista);
+    var ultimo = null;
+    function reparte(todos) {
+      var s = ultimo || {}, al = s.alumnos || {}, n = todos ? +sel.value : (s.equipos && s.equipos.n) || +sel.value;
+      var ids = Object.keys(al).filter(function (k) { return todos || al[k].e == null; });
+      var cuenta = []; for (var i = 0; i < n; i++) cuenta.push(0);
+      if (!todos) Object.keys(al).forEach(function (k) { if (al[k].e != null && al[k].e < n) cuenta[al[k].e]++; });
+      ids.sort(function () { return Math.random() - .5; });
+      var cambios = { equipos: { n: n, t: Date.now() } };
+      ids.forEach(function (k) { var m = cuenta.indexOf(Math.min.apply(null, cuenta)); cuenta[m]++; cambios["alumnos/" + k + "/e"] = m; });
+      return N.clase.equipos(c, cambios);
+    }
+    bForma.onclick = function () { if (!ultimo || !Object.keys(ultimo.alumnos || {}).length) { info.textContent = "Todavía no entra ningún alumno con el código."; return; } reparte(true); };
+    bFalta.onclick = function () { reparte(false); };
+    bQuita.onclick = function () {
+      var cambios = { equipos: null }; Object.keys((ultimo && ultimo.alumnos) || {}).forEach(function (k) { cambios["alumnos/" + k + "/e"] = null; });
+      N.clase.equipos(c, cambios);
+    };
+    return {
+      caja: caja,
+      muestra: function (s) {
+        ultimo = s;
+        var al = s.alumnos || {}, ids = Object.keys(al), hay = !!s.equipos;
+        lista.innerHTML = "";
+        bFalta.hidden = bQuita.hidden = !hay;
+        var sin = ids.filter(function (k) { return al[k].e == null; }).length;
+        info.textContent = !hay ? ids.length + (ids.length === 1 ? " alumno conectado." : " alumnos conectados.") + " Elige cuántos equipos y fórmalos al azar. Cada juego terminado suma un punto a su equipo (terminar un maratón suma uno más)." : "Cada juego terminado suma un punto a su equipo (terminar un maratón suma uno más)." + (sin ? " Hay " + sin + " sin equipo: toca «Repartir a los nuevos»." : "");
+        if (!hay) return;
+        sel.value = s.equipos.n;
+        var pts = puntosEquipos(s);
+        for (var i = 0; i < s.equipos.n; i++) {
+          var q = EQUIPOS[i], col = el("div", "eq-col"); col.style.setProperty("--eq", q[2]);
+          var nombres = ids.filter(function (k) { return al[k].e === i; }).map(function (k) { return al[k].n; }).sort();
+          col.appendChild(el("strong", null, q[0] + " " + q[1] + " · " + pts[i] + (pts[i] === 1 ? " punto" : " puntos")));
+          col.appendChild(el("span", null, nombres.join(", ") || "Sin integrantes"));
+          lista.appendChild(col);
+        }
       }
     };
   }
@@ -215,6 +295,12 @@
       cab.appendChild(el("p", "grande-codigo", c));
       var j = s.actividad && JUEGOS.filter(function (x) { return x[0] === s.actividad.juego; })[0];
       if (j) cuerpo.appendChild(el("p", "grande-act", "Ahora jugamos: " + j[1] + (s.actividad.materia ? " · " + s.actividad.materia : "")));
+      if (s.actividad && s.actividad.tipo === "maraton") cuerpo.appendChild(el("p", "grande-act", "🏃 Maratón: " + s.actividad.juegos.map(function (k) { var x = JUEGOS.filter(function (y) { return y[0] === k; })[0]; return x ? x[1] : k; }).join(" → ") + " · " + s.actividad.min + " min"));
+      if (s.equipos) {
+        var pts = puntosEquipos(s), max = Math.max.apply(null, pts), eqd = el("div", "grande-equipos");
+        pts.forEach(function (p, i) { var q = EQUIPOS[i], d = el("div", "grande-equipo" + (p === max && p > 0 ? " lider" : "")); d.style.setProperty("--eq", q[2]); d.appendChild(el("strong", null, q[0] + " " + q[1])); d.appendChild(el("span", null, String(p))); eqd.appendChild(d); });
+        cuerpo.appendChild(eqd);
+      }
       var res = Object.keys(s.resultados || {}).map(function (k) { return s.resultados[k]; }).sort(function (a, b) { return b.t - a.t; });
       var alumnos = {};
       res.forEach(function (r) { var k = sinAcento(r.n); var a = alumnos[k] = alumnos[k] || { n: r.n, c: 0, u: 0 }; a.c++; a.u = Math.max(a.u, r.t); });
