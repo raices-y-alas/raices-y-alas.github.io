@@ -331,7 +331,7 @@ def recomendados_html():
   // Cada semana (de lunes a domingo) se muestran 4 recomendados distintos del banco.
   var items = document.querySelectorAll("#reco-lista .reco"), n = items.length, k = Math.min(4, n);
   if (!n) return;
-  var semana = Math.floor((Date.now() / 86400000 + 3) / 7);
+  var semana = Math.floor(((Date.now() - 216e5) / 864e5 + 3) / 7); // la semana cambia el lunes a las 00:00 hora del centro de México (UTC-6)
   var inicio = (semana * k) % n;
   items.forEach(function (el) {{ el.hidden = true; }});
   for (var j = 0; j < k; j++) items[(inicio + j) % n].hidden = false;
@@ -773,7 +773,7 @@ def construir_inicio(trabajos):
 {convocatorias_inicio(cargar_yaml('convocatorias.yaml', []))}
 {material_inicio(cargar_material(), base)}
 {SCRIPT_CONVOCATORIAS}
-<script>window.JUEGOS = {json.dumps({'retos': [{'titulo': r['titulo'], 'materia': r['materia']} for r in cargar_yaml('juegos.yaml', {}).get('retos', [])]}, ensure_ascii=False)};(function(){{var R=window.JUEGOS.retos;if(!R.length)return;var s=Math.floor((Date.now()/86400000+3)/7);var r=R[((s%R.length)+R.length)%R.length];document.getElementById('reto-titulo').textContent=r.titulo+' · '+r.materia;}})();</script>"""
+<script>window.JUEGOS = {json.dumps({'retos': [{'titulo': r['titulo'], 'materia': r['materia']} for r in cargar_yaml('juegos.yaml', {}).get('retos', [])]}, ensure_ascii=False)};(function(){{var R=window.JUEGOS.retos;if(!R.length)return;var s=Math.floor(((Date.now()-216e5)/864e5+3)/7);var r=R[((s%R.length)+R.length)%R.length];document.getElementById('reto-titulo').textContent=r.titulo+' · '+r.materia;}})();</script>"""
     datos = [{
         "@context": "https://schema.org",
         "@type": "WebSite",
