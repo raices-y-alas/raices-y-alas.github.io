@@ -856,3 +856,34 @@ body.con-maraton .aviso-insignia { bottom: 5.2rem; }
 @media (min-width: 760px) {
   .ov-carreras, .ov-unis { grid-template-columns: repeat(2, 1fr); align-items: start; }
 }
+
+/* Glosario científico */
+.glo-buscador { padding: .4rem 0 .2rem; }
+.glo-arriba { position: fixed; right: 1rem; bottom: 1rem; z-index: 6; border: 0; border-radius: 999px; padding: .7rem 1rem; font: inherit; font-weight: 800; background: var(--acento); color: #fff; box-shadow: 0 4px 14px #0003; text-decoration: none; }
+.glo-buscador .chips { margin: .5rem 0 .3rem; }
+.glo-buscador .nota-reco { margin: .2rem 0 0; }
+.glo-abc { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; padding: .2rem 0; }
+.glo-abc::-webkit-scrollbar { display: none; }
+.glo-abc a { flex: 0 0 auto; min-width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 8px; background: var(--tinte); color: var(--acento); font-weight: 800; text-decoration: none; }
+.glo-letra { scroll-margin-top: 7.5rem; }
+.glo-letra h2 { margin: 1.2rem 0 .5rem; font-size: 1.6rem; color: var(--acento); border-bottom: 2px solid var(--linea); }
+.glo-lista { display: grid; gap: .7rem; }
+@media (min-width: 760px) { .glo-lista { grid-template-columns: 1fr 1fr; } }
+.glo-termino { scroll-margin-top: 7.5rem; background: var(--tarjeta); border: 1px solid var(--linea); border-left: 5px solid var(--acento); border-radius: 12px; padding: .8rem 1rem; }
+.glo-termino:target { box-shadow: 0 0 0 3px var(--acento); }
+.glo-quimica { border-left-color: var(--escrito); }
+.glo-biologia { border-left-color: var(--proyecto); }
+.glo-sustentable { border-left-color: var(--cartel); }
+.glo-termino h3 { margin: 0; font-size: 1.15rem; }
+.glo-materia { display: inline-block; margin: .2rem 0 .3rem; font-size: .78rem; font-weight: 700; color: var(--suave); }
+.glo-def { margin: .2rem 0; line-height: 1.55; }
+.glo-ej { margin: .4rem 0; padding: .45rem .6rem; border-radius: 8px; background: var(--tinte); font-size: .92rem; }
+.glo-ver { margin: .4rem 0 0; font-size: .88rem; display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: center; }
+.glo-ver span { color: var(--suave); }
+.glo-ver a { font-weight: 600; }
+.glo-copiar { margin-top: .5rem; font: inherit; font-size: .8rem; border: 0; background: none; color: var(--suave); cursor: pointer; padding: .2rem 0; }
+.glo-dia { margin: .8rem 0; padding: .8rem 1rem; border-radius: var(--radio); background: var(--fondo-calido); display: grid; gap: .2rem; }
+.glo-dia strong { font-size: 1.2rem; }
+.glo-dia p { margin: 0; }
+.glo-mini { display: flex; gap: .4rem; margin-top: .5rem; }
+.glo-mini input { flex: 1; min-width: 0; font: inherit; padding: .55rem .8rem; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); }
