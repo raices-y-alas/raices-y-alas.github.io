@@ -799,3 +799,59 @@ body.con-maraton .aviso-insignia { bottom: 5.2rem; }
 .elige-equipo { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
 .elige-equipo .boton { width: auto; color: #fff; border: none; }
 .clase-equipo p { margin: 0; }
+
+/* Orientación vocacional */
+.ov-saltos .chip { text-decoration: none; }
+.ov-caja { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem; margin: 1rem 0 1.5rem; }
+.ov-caja h2 { margin-top: 0; }
+.ov-emoji { font-size: 2rem; line-height: 1; flex: 0 0 auto; }
+.ov-pregunta { padding: .7rem 0; border-bottom: 1px solid var(--linea); }
+.ov-pregunta p { margin: 0 0 .5rem; font-weight: 600; display: flex; gap: .5rem; }
+.ov-num { flex: 0 0 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--tinte); color: var(--acento); font-size: .8rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.ov-ops { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.ov-op { font: inherit; font-size: .85rem; font-weight: 700; padding: .55rem .3rem; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); cursor: pointer; }
+.ov-op.activo { background: var(--acento); border-color: var(--acento); color: #fff; }
+#ov-ver { font: inherit; font-weight: 800; border: 0; cursor: pointer; }
+#ov-ver:disabled { opacity: .45; cursor: not-allowed; }
+.ov-resultado { margin-top: 1rem; padding: 1rem; border-radius: 12px; background: var(--tinte); }
+.ov-resultado h3 { margin-top: 0; }
+.ov-area-res { display: flex; gap: .8rem; padding: .6rem 0; }
+.ov-area-res p { margin: .2rem 0 .4rem; color: var(--suave); font-size: .92rem; }
+.ov-carreras { display: grid; gap: .6rem; margin-bottom: 1.5rem; }
+.ov-carrera { background: var(--tarjeta); border: 1px solid var(--linea); border-left: 5px solid var(--acento); border-radius: 12px; }
+.ov-carrera[data-area="salud"] { border-left-color: #d6336c; }
+.ov-carrera[data-area="ingenieria"] { border-left-color: var(--escrito); }
+.ov-carrera[data-area="naturales"] { border-left-color: var(--proyecto); }
+.ov-carrera[data-area="negocios"] { border-left-color: var(--cartel); }
+.ov-carrera[data-area="diseno"] { border-left-color: #2fb5a6; }
+.ov-carrera summary { display: flex; align-items: center; gap: .7rem; padding: .8rem; cursor: pointer; list-style: none; }
+.ov-carrera summary::-webkit-details-marker { display: none; }
+.ov-carrera summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; font-weight: 800; color: var(--acento); }
+.ov-carrera[open] summary::after { content: "−"; }
+.ov-carrera summary > span:nth-child(2) { display: flex; flex-direction: column; }
+.ov-area { font-size: .8rem; color: var(--suave); }
+.ov-carrera dl { margin: 0; padding: 0 .9rem .9rem; }
+.ov-carrera dt { font-weight: 800; font-size: .85rem; color: var(--acento); margin-top: .5rem; }
+.ov-carrera dd { margin: .1rem 0 0; }
+.ov-unis { display: grid; gap: .8rem; margin-bottom: 1.5rem; }
+.ov-uni { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 14px; padding: .9rem; scroll-margin-top: 1rem; }
+.ov-uni:target { outline: 3px solid var(--acento); }
+.ov-uni h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.ov-uni p { margin: .4rem 0; }
+.ov-admision { background: var(--fondo-calido); border-radius: 10px; padding: .5rem .7rem; font-size: .92rem; }
+.ov-pasos { counter-reset: paso; list-style: none; padding: 0; margin: 0; }
+.ov-pasos li { counter-increment: paso; position: relative; padding: 0 0 1rem 2.6rem; display: flex; flex-direction: column; }
+.ov-pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--acento); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.ov-pasos li span { color: var(--suave); }
+.ov-pronto, .ov-inicio { display: flex; gap: .9rem; align-items: center; background: var(--fondo-verde); border-radius: var(--radio); padding: 1rem; margin-bottom: 1.5rem; }
+.ov-pronto p { margin: .2rem 0 0; }
+.ov-inicio { flex-wrap: wrap; margin: 1.5rem 0; }
+.ov-inicio > div { flex: 1 1 16rem; }
+.ov-inicio h2 { margin: .1rem 0; font-size: 1.2rem; }
+.ov-inicio p { margin: .2rem 0; }
+.ov-testimonios { display: grid; gap: .8rem; }
+.ov-testimonio { margin: 0; background: var(--tarjeta); border-left: 5px solid var(--proyecto); border-radius: 12px; padding: .9rem; }
+.ov-testimonio footer { font-size: .85rem; color: var(--suave); font-weight: 700; }
+@media (min-width: 760px) {
+  .ov-carreras, .ov-unis { grid-template-columns: repeat(2, 1fr); align-items: start; }
+}

@@ -1,0 +1,230 @@
+# Orientación vocacional (orientacion.html).
+# areas: las 6 áreas del test. Cada carrera lleva su área.
+# test: 12 frases; cada una suma puntos al área que indica (Me encanta = 2, Más o menos = 1, No mucho = 0).
+# carreras: ficha breve. "donde" usa los id de universidades.
+# universidades: enlace oficial y cuándo suele abrir su admisión. Revisar cada año en la fuente oficial (campo revisado).
+# testimonios: de exalumnos (nombre de pila o anónimo, sin fotos de rostros). Si está vacío sale "Muy pronto".
+
+areas:
+  - id: salud
+    nombre: Ciencias de la salud
+    emoji: "🩺"
+    descripcion: Te interesa cómo funciona el cuerpo y te gustaría cuidar a otras personas.
+  - id: ingenieria
+    nombre: Ingeniería y tecnología
+    emoji: "⚙️"
+    descripcion: Te gusta saber cómo funcionan las máquinas y los programas, y armar o arreglar cosas.
+  - id: naturales
+    nombre: Ciencias naturales y del campo
+    emoji: "🌱"
+    descripcion: Te llaman la atención la química, las plantas, los animales, las rocas y el medio ambiente.
+  - id: sociales
+    nombre: Ciencias sociales y educación
+    emoji: "🤝"
+    descripcion: Te importan las personas, la justicia y enseñar. Disfrutas platicar, escuchar y convencer.
+  - id: negocios
+    nombre: Economía y negocios
+    emoji: "📊"
+    descripcion: Se te dan los números, organizar y vender. Te imaginas con tu propio negocio.
+  - id: diseno
+    nombre: Diseño y espacios
+    emoji: "📐"
+    descripcion: Dibujas, imaginas lugares y te fijas en cómo se ven y se usan las cosas.
+
+test:
+  - texto: Me gustaría saber qué hacer si alguien se desmaya o se lastima.
+    area: salud
+  - texto: Me interesa cómo funcionan los órganos y por qué nos enfermamos.
+    area: salud
+  - texto: Me gusta desarmar aparatos para ver qué tienen dentro.
+    area: ingenieria
+  - texto: Me gustaría programar una app o un videojuego.
+    area: ingenieria
+  - texto: Disfruto los experimentos del laboratorio de química o de biología.
+    area: naturales
+  - texto: Me preocupa el agua, el suelo y los animales de mi región.
+    area: naturales
+  - texto: Mis amigos me buscan para contarme sus problemas.
+    area: sociales
+  - texto: Me gustaría explicarle un tema a un grupo de niños o jóvenes.
+    area: sociales
+  - texto: Llevo bien la cuenta de mi dinero y me gusta ahorrar.
+    area: negocios
+  - texto: Me imagino vendiendo algo o teniendo mi propio negocio.
+    area: negocios
+  - texto: Hago dibujos, maquetas o diseños en mis ratos libres.
+    area: diseno
+  - texto: Me fijo en cómo están hechas las casas, las calles y los edificios.
+    area: diseno
+
+carreras:
+  - nombre: Medicina
+    area: salud
+    emoji: "🩺"
+    que: Anatomía, fisiología, farmacología y años de práctica en hospitales. Es una de las carreras más largas, con internado y servicio social.
+    materias: Biología, Química y Física
+    trabajo: Clínicas, hospitales y centros de salud. Después puedes estudiar una especialidad, como pediatría o cirugía.
+    donde: [uaz]
+  - nombre: Enfermería
+    area: salud
+    emoji: "💉"
+    que: Cuidado de pacientes, procedimientos clínicos, salud comunitaria y primeros auxilios, con muchas prácticas en hospitales.
+    materias: Biología y Química
+    trabajo: Hospitales, clínicas, escuelas, empresas y atención en casa. Hay mucha demanda en todo el país.
+    donde: [uaz]
+  - nombre: Psicología
+    area: salud
+    emoji: "🧠"
+    que: Cómo pensamos, sentimos y aprendemos. Llevas estadística, desarrollo humano, evaluación y técnicas para acompañar a las personas.
+    materias: Biología, Ética y Matemáticas (para la estadística)
+    trabajo: Consultorio, escuelas, empresas (recursos humanos) y programas de salud.
+    donde: [uaz]
+  - nombre: Nutrición
+    area: salud
+    emoji: "🥗"
+    que: Química de los alimentos, cómo los usa el cuerpo y cómo diseñar dietas para cada persona o comunidad.
+    materias: Química y Biología
+    trabajo: Consulta, hospitales, deporte, escuelas y la industria de alimentos.
+    donde: [uaz]
+  - nombre: Químico Farmacéutico Biólogo
+    area: naturales
+    emoji: "🧪"
+    que: Química, microbiología y análisis clínicos. Aprendes a hacer estudios de laboratorio y a revisar medicamentos y alimentos.
+    materias: Química, Biología y Matemáticas
+    trabajo: Laboratorios clínicos, farmacias, la industria y control de calidad.
+    donde: [uaz]
+  - nombre: Ingeniería Agronómica
+    area: naturales
+    emoji: "🌽"
+    que: Suelos, riego, cultivos, plagas y producción de alimentos. En Zacatecas hay mucho campo de frijol, chile y otros cultivos.
+    materias: Biología, Química y Geografía
+    trabajo: Ranchos y empresas agrícolas, asesoría a productores, gobierno o tu propio proyecto de cultivo.
+    donde: [uaz, utzac]
+  - nombre: Ingeniería de Minas y Minería
+    area: naturales
+    emoji: "⛏️"
+    que: Geología, explosivos, topografía, seguridad y cómo sacar minerales cuidando el ambiente.
+    materias: Matemáticas, Física y Química
+    trabajo: Empresas mineras de la región. Zacatecas es el estado que más plata produce en México.
+    donde: [uaz, utzac]
+  - nombre: Ingeniería Ambiental
+    area: naturales
+    emoji: "🌎"
+    que: Tratamiento de agua, manejo de residuos, contaminación del aire y del suelo, y energías limpias.
+    materias: Química, Biología y Matemáticas
+    trabajo: Plantas de tratamiento, empresas que deben cumplir normas ambientales, gobierno y consultorías.
+    donde: [ipn]
+  - nombre: Ingeniería Industrial
+    area: ingenieria
+    emoji: "🏭"
+    que: Cómo hacer que una fábrica o una empresa produzca mejor, más rápido y con menos desperdicio. Llevas estadística, calidad y logística.
+    materias: Matemáticas y Física
+    trabajo: Fábricas, empresas de servicios, logística y calidad. Es de las ingenierías con más campo de trabajo.
+    donde: [tecnm, upz]
+  - nombre: Ingeniería en Sistemas Computacionales
+    area: ingenieria
+    emoji: "💻"
+    que: Programación, bases de datos, redes y desarrollo de aplicaciones y páginas web.
+    materias: Matemáticas, Informática e Inglés
+    trabajo: Empresas de software, bancos, gobierno o como trabajador independiente desde casa.
+    donde: [tecnm, ipn, upz]
+  - nombre: Ingeniería Mecatrónica
+    area: ingenieria
+    emoji: "🤖"
+    que: Mecánica, electrónica y programación juntas. Diseñas robots, máquinas automáticas y sensores.
+    materias: Matemáticas y Física
+    trabajo: Fábricas automatizadas, industria automotriz, mantenimiento y diseño de equipos.
+    donde: [ipn, upz, utzac]
+  - nombre: Arquitectura
+    area: diseno
+    emoji: "🏛️"
+    que: Dibujo, diseño de espacios, estructuras, materiales y cómo cuidar edificios históricos, como los del centro de Zacatecas.
+    materias: Dibujo, Matemáticas y Física
+    trabajo: Despachos de arquitectura, constructoras, gobierno o proyectos propios.
+    donde: [tecnm]
+  - nombre: Derecho
+    area: sociales
+    emoji: "⚖️"
+    que: Leyes, cómo se defienden los derechos de las personas y cómo funcionan los juicios. Se lee y se escribe mucho.
+    materias: Historia, Ética y Lectura y redacción
+    trabajo: Despachos, juzgados, notarías, empresas y gobierno.
+    donde: [uaz]
+  - nombre: Docencia (Licenciatura en Educación)
+    area: sociales
+    emoji: "🍎"
+    que: Cómo aprenden los niños y jóvenes, cómo planear una clase y cómo enseñar una materia. Haces prácticas en escuelas desde los primeros semestres.
+    materias: Lectura y redacción y la materia que te gustaría enseñar
+    trabajo: Escuelas públicas y privadas de preescolar, primaria o secundaria.
+    donde: [normales]
+  - nombre: Contaduría
+    area: negocios
+    emoji: "🧾"
+    que: Impuestos, finanzas, auditoría y cómo llevar las cuentas de una empresa sin errores.
+    materias: Matemáticas
+    trabajo: Despachos contables, empresas, bancos, gobierno o tu propio despacho.
+    donde: [uaz]
+  - nombre: Administración
+    area: negocios
+    emoji: "📈"
+    que: Cómo organizar una empresa, manejar personal, hacer mercadotecnia y planear las finanzas.
+    materias: Matemáticas y Lectura y redacción
+    trabajo: Cualquier empresa, comercio o institución. También te prepara para emprender tu negocio.
+    donde: [uaz, tecnm, upz, utzac]
+
+universidades:
+  - id: uaz
+    nombre: Universidad Autónoma de Zacatecas (UAZ)
+    donde: Zacatecas capital y unidades en otros municipios
+    ofrece: Es la universidad más grande del estado, con carreras de salud, ingenierías, ciencias sociales, ciencias químicas, agronomía, artes y más.
+    admision: El registro suele abrir entre febrero y abril, y el examen es el EXANI-II del Ceneval, por lo general en junio. En 2026 fue el 13 de junio.
+    enlace: https://www.uaz.edu.mx/
+    revisado: 2026-12-07
+  - id: tecnm
+    nombre: Tecnológicos del TecNM
+    donde: Zacatecas capital y otros municipios, como Fresnillo, Jerez, Loreto, Río Grande y Sombrerete
+    ofrece: Ingenierías (industrial, sistemas, electromecánica, materiales, gestión empresarial y más), además de Arquitectura y Administración. Cada tecnológico tiene su propia lista de carreras.
+    admision: La entrega de fichas suele ser en la primavera y el examen entre mayo y junio. Cada tecnológico publica su convocatoria.
+    enlace: https://www.tecnm.mx/
+    revisado: 2026-12-07
+  - id: ipn
+    nombre: Instituto Politécnico Nacional, campus Zacatecas (UPIIZ)
+    donde: Zacatecas
+    ofrece: Ingeniería Ambiental, Mecatrónica, Metalúrgica, en Sistemas Computacionales y otras.
+    admision: El IPN publica una convocatoria nacional de nuevo ingreso, por lo general a principios de año, con examen en primavera.
+    enlace: https://www.zacatecas.ipn.mx/
+    revisado: 2026-12-07
+  - id: upz
+    nombre: Universidad Politécnica de Zacatecas (UPZ)
+    donde: Fresnillo
+    ofrece: Ingeniería Industrial, Mecatrónica, Sistemas Computacionales, Biotecnología, Energía y Sistema Automotor, y las licenciaturas en Negocios Internacionales y en Administración.
+    admision: Abre su convocatoria en la primavera. Revisa las fechas en su página.
+    enlace: https://upz.edu.mx/
+    revisado: 2026-12-07
+  - id: utzac
+    nombre: Universidad Tecnológica del Estado de Zacatecas (UTZAC)
+    donde: Guadalupe
+    ofrece: Carreras cortas de Técnico Superior Universitario (unos dos años) que luego puedes continuar a ingeniería o licenciatura. Hay Minería, Mecatrónica, Agricultura Sustentable, Terapia Física, Energías Renovables y más.
+    admision: Suele recibir aspirantes en la primavera y el verano. Revisa las fechas en su página.
+    enlace: https://www.utzac.edu.mx/
+    revisado: 2026-12-07
+  - id: normales
+    nombre: Escuelas Normales públicas
+    donde: Zacatecas capital y otros municipios
+    ofrece: Licenciaturas para ser maestro de preescolar, primaria, secundaria o educación física.
+    admision: La Secretaría de Educación del estado publica una convocatoria única, por lo general en la primavera. Pregunta por ella en tu escuela.
+
+pasos:
+  - titulo: Explora (5.º semestre)
+    texto: Haz el test de esta página, lee las carreras que te salieron y platica con alguien que ya las estudie.
+  - titulo: Elige 2 o 3 opciones (inicio de 6.º semestre)
+    texto: Ten una carrera favorita y otras dos de respaldo, de preferencia en escuelas distintas.
+  - titulo: Revisa las convocatorias (enero a marzo)
+    texto: Entra al sitio oficial de cada escuela y anota la fecha de registro, el costo de la ficha y los papeles que piden.
+  - titulo: Junta tus papeles
+    texto: CURP, acta de nacimiento, constancia de estudios o certificado de prepa, fotos y comprobante de pago de la ficha.
+  - titulo: Prepárate para el examen
+    texto: Muchas escuelas usan el EXANI-II del Ceneval, que evalúa pensamiento matemático, comprensión lectora y redacción. Practica con la guía oficial y con exámenes de práctica.
+  - titulo: Presenta el examen y revisa los resultados
+    texto: Llega temprano, con tu identificación y tu pase de ingreso. Después revisa los resultados en la página de la escuela y no dejes pasar las fechas de inscripción.
+
+testimonios: []
