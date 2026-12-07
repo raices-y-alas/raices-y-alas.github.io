@@ -473,6 +473,8 @@
     var a = ajustes(), h = document.documentElement;
     var oscuro = a.tema === "oscuro" || (a.tema === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
     h.classList.toggle("oscuro", !!oscuro); h.classList.toggle("letra-grande", !!a.letra);
+    var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    h.classList.toggle("sin-anim", a.anim === false); h.classList.toggle("anima", a.anim !== false && !quieto);
   }
   function barraAjustes() {
     var cont = $("#juegos-ajustes"); if (!cont) return;
@@ -485,8 +487,10 @@
     b2.onclick = function () { a.tema = sigT[a.tema] || "oscuro"; guarda("ajustes", a); aplicaAjustes(); barraAjustes(); };
     var b3 = el("button", "ajuste" + (a.letra ? " activo" : ""), a.letra ? "🔠 Letra grande" : "🔡 Letra normal");
     b3.onclick = function () { a.letra = !a.letra; guarda("ajustes", a); aplicaAjustes(); barraAjustes(); };
+    var b5 = el("button", "ajuste" + (a.anim === false ? " apagado" : ""), a.anim === false ? "🧘 Sin animaciones" : "✨ Animaciones");
+    b5.onclick = function () { a.anim = a.anim === false; guarda("ajustes", a); aplicaAjustes(); barraAjustes(); };
     var b4 = el("a", "ajuste", "🏅 Mis insignias"); b4.href = "#progreso";
-    [b1, b2, b3, b4].forEach(function (b) { cont.appendChild(b); });
+    [b1, b2, b3, b5, b4].forEach(function (b) { cont.appendChild(b); });
   }
 
   // ---------- Sonidos y animaciones al acertar o fallar ----------

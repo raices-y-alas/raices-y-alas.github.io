@@ -106,5 +106,41 @@
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Leptonycteris_yerbabuenae_5502051.jpg",
     "uso": "Portada: Naturaleza de México"
+  },
+  "area-ingenieria": {
+    "archivo": "area-ingenieria.jpg",
+    "titulo": "File:HighwayWindTurbinesLaVentosa.jpg",
+    "autor": "Thelmadatter",
+    "licencia": "CC BY-SA 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:HighwayWindTurbinesLaVentosa.jpg",
+    "uso": "Orientación: Ingeniería y tecnología"
+  },
+  "area-negocios": {
+    "archivo": "area-negocios.jpg",
+    "titulo": "File:Paseo de la Reforma Skyline Mexico City.jpg",
+    "autor": "photos_clinker (Flickr)",
+    "licencia": "CC BY-SA 2.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Paseo_de_la_Reforma_Skyline_Mexico_City.jpg",
+    "uso": "Orientación: Economía y negocios"
+  },
+  "banner-noticias": {
+    "archivo": "banner-noticias.jpg",
+    "titulo": "File:Newspaper stand in Lutsk.jpg",
+    "autor": "Андрей Романенко",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Newspaper_stand_in_Lutsk.jpg",
+    "uso": "Cabecera de Noticias"
+  },
+  "nat-maguey": {
+    "archivo": "nat-maguey.jpg",
+    "titulo": "File:Último Maguey pulquero. - panoramio.jpg",
+    "autor": "ArCaRa",
+    "licencia": "CC BY 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:%C3%9Altimo_Maguey_pulquero._-_panoramio.jpg",
+    "uso": "Portada: Naturaleza de México"
   }
 }

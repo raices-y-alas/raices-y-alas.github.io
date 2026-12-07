@@ -16,10 +16,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7b4bd6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande")}catch(e){}</script>
+<script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Raíces y Alas", "alternateName": "Raíces y Alas: de las aulas al mundo", "url": "https://raices-y-alas.github.io/", "inLanguage": "es-MX", "description": "Raíces y Alas: escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad en México, con material didáctico, juegos y convocatorias.", "potentialAction": {"@type": "SearchAction", "target": "https://raices-y-alas.github.io/buscar.html?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
-<link rel="stylesheet" href="estilos.css?v=da9deec6">
+<link rel="stylesheet" href="estilos.css?v=6d844be6">
 </head>
 <body>
 <header class="barra">
@@ -65,7 +65,8 @@
   <div class="nat-rejilla"><figure class="nat-tarjeta"><img src="fotos/nat-ajolote.jpg" alt="Ajolote (Ambystoma mexicanum)" loading="lazy">
   <figcaption><strong>Ajolote</strong> <em>Ambystoma mexicanum</em><p>Solo vive libre en los canales de Xochimilco. Puede regenerar patas, cola y hasta partes del corazón.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_1.jpg" target="_blank" rel="noopener">Stan Shebs</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, vía Wikimedia Commons</small></figcaption></figure><figure class="nat-tarjeta"><img src="fotos/nat-monarca.jpg" alt="Mariposa monarca (Danaus plexippus)" loading="lazy">
   <figcaption><strong>Mariposa monarca</strong> <em>Danaus plexippus</em><p>Vuela unos 4 000 km desde Canadá para pasar el invierno en los bosques de oyamel de Michoacán y el Estado de México.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Mariposa_Monarca,_El_Rosario,_Michoac%C3%A1n.jpg" target="_blank" rel="noopener">Maricint</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figcaption></figure><figure class="nat-tarjeta"><img src="fotos/nat-murcielago.jpg" alt="Murciélago magueyero (Leptonycteris yerbabuenae)" loading="lazy">
-  <figcaption><strong>Murciélago magueyero</strong> <em>Leptonycteris yerbabuenae</em><p>Come néctar y, de flor en flor, poliniza magueyes y cactus. Sin él habría menos agaves.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Leptonycteris_yerbabuenae_5502051.jpg" target="_blank" rel="noopener">Juan Cruzado Cortés</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figcaption></figure></div>
+  <figcaption><strong>Murciélago magueyero</strong> <em>Leptonycteris yerbabuenae</em><p>Come néctar y, de flor en flor, poliniza magueyes y cactus. Sin él habría menos agaves.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Leptonycteris_yerbabuenae_5502051.jpg" target="_blank" rel="noopener">Juan Cruzado Cortés</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figcaption></figure><figure class="nat-tarjeta"><img src="fotos/nat-maguey.jpg" alt="Maguey pulquero (Agave salmiana)" loading="lazy">
+  <figcaption><strong>Maguey pulquero</strong> <em>Agave salmiana</em><p>Crece en el altiplano, Zacatecas incluido. De él salen el aguamiel y el pulque.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:%C3%9Altimo_Maguey_pulquero._-_panoramio.jpg" target="_blank" rel="noopener">ArCaRa</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>, vía Wikimedia Commons</small></figcaption></figure></div>
 </section>
 <section class="seccion-noticia" aria-label="Noticia de la semana">
   <article class="noticia-semana grande">
@@ -235,6 +236,7 @@
   <p>Raíces y Alas: de las aulas al mundo. Proyecto de Luis Enrique Báez Padilla.</p>
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
+<script src="animaciones.js?v=61d6f41f" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 </body>
 </html>

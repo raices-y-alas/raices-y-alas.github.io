@@ -177,7 +177,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7b4bd6">
 <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
-<script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande")}}catch(e){{}}</script>
+<script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}}catch(e){{}}</script>
 {extra}<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
 </head>
 <body>
@@ -203,6 +203,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
   <p>{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}.</p>
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
+<script src="{base}animaciones.js?v={version('animaciones.js')}" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("{base}sw.js").catch(function(){{}});</script>
 </body>
 </html>

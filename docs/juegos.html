@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7b4bd6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande")}catch(e){}</script>
+<script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
-<link rel="stylesheet" href="estilos.css?v=da9deec6">
+<link rel="stylesheet" href="estilos.css?v=6d844be6">
 </head>
 <body>
 <header class="barra">
@@ -63,12 +63,13 @@
 <script src="nube.js?v=24d5c328"></script>
 <script src="cartas.js?v=2df027d3"></script>
 <script src="papa-sala.js?v=68516e03"></script>
-<script src="juegos.js?v=de6accec"></script>
+<script src="juegos.js?v=6276512a"></script>
 </main>
 <footer class="pie">
   <p>Raíces y Alas: de las aulas al mundo. Proyecto de Luis Enrique Báez Padilla.</p>
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
+<script src="animaciones.js?v=61d6f41f" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 </body>
 </html>
