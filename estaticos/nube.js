@@ -73,6 +73,7 @@ window.RANube = (function () {
     abrir: function (c, si) { var v = lLee(c); v.abierta = si; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
     // Torneo por equipos: el alumno se anota en clases/<C>/alumnos/<id> y el docente le pone equipo (e).
     unirme: function (c, n) { var id = sessionStorage.getItem("ra-id-local") || ("L" + Math.random().toString(36).slice(2, 8)); sessionStorage.setItem("ra-id-local", id); var v = lLee(c); if (!v) return Promise.reject(new Error("no existe")); v.alumnos = v.alumnos || {}; v.alumnos[id] = Object.assign({}, v.alumnos[id], { n: n, t: Date.now() }); lGuarda(c, v); return Promise.resolve(id); },
+    eligeEquipo: function (c, e) { var id = sessionStorage.getItem("ra-id-local"), v = lLee(c); if (!v || !id || !v.alumnos || !v.alumnos[id]) return Promise.reject(new Error("no")); v.alumnos[id].e = e; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
     equipos: function (c, cambios) { var v = lLee(c); Object.keys(cambios).forEach(function (k) { var p = k.split("/"); if (p[0] === "alumnos") { v.alumnos[p[1]] = v.alumnos[p[1]] || {}; if (cambios[k] == null) delete v.alumnos[p[1]].e; else v.alumnos[p[1]].e = cambios[k]; } else v[p[0]] = cambios[k]; }); lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
     escucharEquipo: function (c, cb) { var id = sessionStorage.getItem("ra-id-local"); var f = function (e) { if (e.data === c) { var v = lLee(c) || {}; cb(v.equipos || null, id && v.alumnos && v.alumnos[id] ? v.alumnos[id].e : null); } }; if (canal) canal.addEventListener("message", f); setTimeout(function () { f({ data: c }); }); return function () { if (canal) canal.removeEventListener("message", f); }; },
     todas: function () { var o = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("ra-clase-local-") === 0) o[k.slice(15)] = lLee(k.slice(15)); } return Promise.resolve(o); },
@@ -95,6 +96,7 @@ window.RANube = (function () {
     borrar: function (c) { return conectar().then(function (N) { return N.F.remove(N.F.ref(N.db, "clases/" + c)); }); },
     abrir: function (c, si) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/abierta"), si); }); },
     unirme: function (c, n) { return conectar().then(function (N) { return N.F.update(N.F.ref(N.db, "clases/" + c + "/alumnos/" + N.uid), { n: n, t: Date.now() }).then(function () { return N.uid; }); }); },
+    eligeEquipo: function (c, e) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/alumnos/" + N.uid + "/e"), e); }); },
     equipos: function (c, cambios) { return conectar().then(function (N) { return N.F.update(N.F.ref(N.db, "clases/" + c), cambios); }); },
     escucharEquipo: function (c, cb) {
       var q1 = null, q2 = null, vivo = true, cfg = null, mio = null;

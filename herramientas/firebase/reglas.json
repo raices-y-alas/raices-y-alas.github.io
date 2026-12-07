@@ -26,7 +26,7 @@
           "$a": {
             ".read": "auth != null && auth.uid === $a",
             ".write": "auth != null && auth.uid === $a && root.child('clases').child($c).child('abierta').val() === true",
-            ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 40 && (newData.child('e').val() === data.child('e').val() || auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3')"
+            ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 40 && (newData.child('e').val() === data.child('e').val() || auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3' || (!data.child('e').exists() && root.child('clases').child($c).child('equipos').child('modo').val() === 'elige' && newData.child('e').isNumber() && newData.child('e').val() >= 0 && newData.child('e').val() < root.child('clases').child($c).child('equipos').child('n').val()))"
           }
         },
         "resultados": {

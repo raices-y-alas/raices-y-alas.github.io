@@ -217,7 +217,6 @@
 
   // ---------- Modo profe: el docente elige desde su panel el juego (y la materia) para toda la clase ----------
   var fijaMateria = {
-    repaso: function (m) { repEstado.materia = m; },
     memorama: function (m) { memoEstado.materia = m; memoEstado.set = 0; },
     sopa: function (m) { sopaEstado.materia = m; },
     palabra: function (m) { palEstado.materia = m; },
@@ -250,6 +249,17 @@
     var q = equipo.e != null && EQUIPOS[equipo.e];
     box.hidden = !equipo.cfg;
     if (equipo.cfg && equipo.cfg.modo === "individual") { box.textContent = "🏆 Torneo individual: cada juego que termines te suma un punto. ¡Mira el ranking en la pantalla!"; box.style.setProperty("--eq", "#e67700"); return; }
+    if (equipo.cfg && equipo.cfg.modo === "elige" && !q) {
+      box.innerHTML = ""; box.style.removeProperty("--eq");
+      box.appendChild(el("p", null, "👥 Escoge tu equipo:"));
+      var fila = el("div", "elige-equipo");
+      for (var i = 0; i < (equipo.cfg.n || 0); i++) (function (i) {
+        var x = EQUIPOS[i], b = el("button", "boton chico", x[0] + " " + x[1]); b.style.background = x[2];
+        b.onclick = function () { var c = claseActiva(); if (!c) return; fila.querySelectorAll("button").forEach(function (y) { y.disabled = true; }); window.RANube.clase.eligeEquipo(c.c, i).catch(function () { aviso("No se pudo elegir equipo. Inténtalo otra vez."); pintaEquipo(); }); };
+        fila.appendChild(b);
+      })(i);
+      box.appendChild(fila); return;
+    }
     box.textContent = !equipo.cfg ? "" : q ? q[0] + " Tu equipo: " + q[1] + ". Cada juego que termines le suma un punto." : "👥 Hay torneo por equipos. Espera a que tu maestro te asigne equipo.";
     if (q) box.style.setProperty("--eq", q[2]); else box.style.removeProperty("--eq");
   }
@@ -1139,77 +1149,229 @@
     turnoNuevo();
   }
 
-  // ---------- Modo repaso: mezcla preguntas de varios juegos de una materia ----------
-  var repEstado = { materia: MATERIAS[0].n, cuantas: 15 };
-  var MATERIA_RETO = { "Biología": "Ecología y medio ambiente", "Ciencias": "Ecología y medio ambiente" };
-  function bancoRepaso(mat) {
-    var fuentes = [], ingles = mat === "Inglés";
-    var retos = [];
-    (D.retos || []).forEach(function (r) { if ((MATERIA_RETO[r.materia] || r.materia) === mat) r.preguntas.forEach(function (q) { retos.push({ f: r.titulo, p: q.p, ops: q.opciones, r: q.r, ex: q.explica }); }); });
-    fuentes.push(retos);
-    fuentes.push(((D.vof || {})[mat] || []).map(function (v) { return { f: "Verdadero o falso", p: v[0], ops: ["Verdadero", "Falso"], r: v[1] ? 0 : 1, ex: v[2] || "" }; }));
-    var terminos = [].concat((D.ahorcado || {})[mat] || [], (D.palabra || {})[mat] || []), vistos = {};
-    terminos = terminos.filter(function (t) { var k = norm(t[0]); if (vistos[k]) return false; vistos[k] = 1; return true; });
-    fuentes.push(terminos.map(function (t) {
-      var otros = mezcla(terminos.filter(function (x) { return x !== t; })).slice(0, 3).map(function (x) { return x[0]; });
-      var ops = mezcla([t[0]].concat(otros));
-      return { f: "Vocabulario", p: ingles ? "¿Cómo se dice en inglés: «" + t[1] + "»?" : "¿Qué término es? " + t[1], ops: ops, r: ops.indexOf(t[0]), ex: t[0] + (ingles ? " = " : ": ") + t[1] };
-    }).filter(function (q) { return q.ops.length >= 2; }));
-    var clas = [];
-    (D.clasifica || []).forEach(function (c) { if (c.materia === mat) c.tarjetas.forEach(function (t) { clas.push({ f: c.titulo, p: (ingles ? "Is «" + t[0] + "» " : "¿«" + t[0] + "» es ") + c.lados[0].toLowerCase() + (ingles ? " or " : " o ") + c.lados[1].toLowerCase() + "?", ops: c.lados, r: t[1], ex: c.regla || (t[0] + " → " + c.lados[t[1]]) }); }); });
-    fuentes.push(clas);
-    // Reparte por turnos entre las fuentes para que haya de todo.
-    fuentes = fuentes.map(function (f) { return mezcla(f); }).filter(function (f) { return f.length; });
-    var out = [], i = 0;
-    while (fuentes.some(function (f) { return f.length; })) { var f = fuentes[i % fuentes.length]; if (f.length) out.push(f.shift()); i++; }
-    return out;
+  // ---------- Modo repaso de inglés: examen por nivel (MCER) y verbos ----------
+  var RI = D.repaso_ingles || { niveles: {}, verbos: { irregulares: [], regulares: [] } };
+  var repEstado = { vista: "", nivel: "A1", pron: true, verbos: "mezclados", cuantas: 15 };
+  // Normaliza respuestas en inglés: minúsculas, sin signos y con las contracciones escritas completas.
+  function normIng(t) {
+    t = String(t || "").toLowerCase().replace(/[’`´]/g, "'").trim();
+    t = t.replace(/\bwon't\b/g, "will not").replace(/\bcan't\b/g, "cannot").replace(/\bcannot\b/g, "can not").replace(/n't\b/g, " not")
+      .replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/'d\b/g, " would")
+      .replace(/\b(it|he|she|that|there|what|who|where)'s\b/g, "$1 is");
+    return t.replace(/[.,!?¿¡";:]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function aceptada(resp, opciones) { var r = normIng(resp); return String(opciones).split("|").some(function (o) { return normIng(o) === r; }); }
+  var vozIng = null;
+  function buscaVozIng() { if (!window.speechSynthesis) return; var vs = speechSynthesis.getVoices().filter(function (v) { return /^en[-_]/i.test(v.lang); }); vozIng = vs.filter(function (v) { return /en[-_]US/i.test(v.lang); })[0] || vs[0] || null; }
+  if (window.speechSynthesis) { buscaVozIng(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", buscaVozIng); }
+  function dice(texto, rate) { if (!window.speechSynthesis) return false; var u = new SpeechSynthesisUtterance(texto); u.lang = "en-US"; if (vozIng) u.voice = vozIng; u.rate = rate || 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); return true; }
+  var VEL = { A1: 0.75, A2: 0.8, B1: 0.88, B2: 0.95, C1: 1, C2: 1 };
+  // Felicitación con la constancia: se muestra cuando el alumno aprueba.
+  function felicita(caja, titulo, texto) {
+    var f = el("div", "felicita");
+    f.appendChild(el("p", "felicita-titulo", titulo));
+    f.appendChild(el("p", null, texto));
+    f.appendChild(el("p", "felicita-captura", "📸 Toma captura de pantalla de esta constancia y enséñasela a tu maestro en clase."));
+    caja.appendChild(f); fiesta();
   }
   function repaso() {
-    var st = repEstado, m = materia(st.materia);
-    cabecera("Modo repaso", "Preguntas de varios juegos mezcladas para repasar antes del examen. Después de cada una ves la explicación.");
-    panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; repaso(); }));
-    var fila = el("div", "chips");
-    [10, 15, 20].forEach(function (k) { var c = el("button", "chip" + (st.cuantas === k ? " activo" : ""), k + " preguntas"); c.onclick = function () { st.cuantas = k; repaso(); }; fila.appendChild(c); });
-    panel.appendChild(fila);
-    var lista = bancoRepaso(st.materia).slice(0, st.cuantas), n = 0, bien = 0, fallos = [];
+    var st = repEstado;
+    if (st.vista === "nivel") return examenNivel();
+    if (st.vista === "verbos") return repasoVerbos();
+    cabecera("Modo repaso de inglés", "Elige qué quieres repasar. Al final, si apruebas, te llevas una constancia.");
+    var ops = el("div", "repaso-modos");
+    var a = el("button", "repaso-modo");
+    a.appendChild(el("strong", null, "📝 Examen de nivel"));
+    a.appendChild(el("span", null, "Del A1 al C2. Escribir, escuchar y, si quieres, pronunciar."));
+    a.onclick = function () { st.vista = "nivel"; examenNivel(); };
+    var b = el("button", "repaso-modo");
+    b.appendChild(el("strong", null, "🔁 Verbos regulares e irregulares"));
+    b.appendChild(el("span", null, "Pasado, participio y si el verbo es regular o irregular."));
+    b.onclick = function () { st.vista = "verbos"; repasoVerbos(); };
+    ops.appendChild(a); ops.appendChild(b); panel.appendChild(ops);
+  }
+  function volverRepaso() { var v = el("button", "boton-claro chico", "← Otro repaso"); v.onclick = function () { repEstado.vista = ""; repaso(); }; return v; }
+
+  function examenNivel() {
+    var st = repEstado, m = materia("Inglés");
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    cabecera("Examen de nivel de inglés", "Escribe, escucha y pronuncia. Necesitas 70 % para aprobar el nivel.");
+    panel.appendChild(volverRepaso());
+    var niv = el("div", "chips");
+    Object.keys(RI.niveles).forEach(function (k) { var c = el("button", "chip" + (st.nivel === k ? " activo" : ""), k); c.onclick = function () { st.nivel = k; examenNivel(); }; niv.appendChild(c); });
+    panel.appendChild(niv);
+    var pr = el("button", "ajuste" + (st.pron && SR ? " activo" : " apagado"), st.pron && SR ? "🎤 Pronunciación: sí" : "🔇 Pronunciación: no");
+    pr.onclick = function () { st.pron = !st.pron; examenNivel(); };
+    panel.appendChild(pr);
+    if (!SR) panel.appendChild(el("p", "nota-reco", "Tu navegador no deja usar el micrófono, así que el examen va sin pronunciación. Para incluirla, ábrelo en Google Chrome."));
+    else panel.appendChild(el("p", "nota-reco", "Si estás en un lugar con mucho ruido, apaga la pronunciación."));
+    var N = RI.niveles[st.nivel]; if (!N) return;
+    var preg = [];
+    mezcla(N.writing).slice(0, 5).forEach(function (x) { preg.push({ t: "w", x: x }); });
+    mezcla(N.listening).slice(0, 4).forEach(function (x) { preg.push({ t: "l", x: x }); });
+    if (st.pron && SR) mezcla(N.pronuncia).slice(0, 3).forEach(function (x) { preg.push({ t: "p", x: x }); });
+    var n = 0, bien = 0, sec = { w: [0, 0], l: [0, 0], p: [0, 0] }, fallos = [];
     var caja = el("div", "quiz"); tema(caja, m); panel.appendChild(caja);
-    if (!lista.length) { caja.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
+    var NOMBRE = { w: "✍️ Writing", l: "🎧 Listening", p: "🎤 Pronunciación" };
+    function siguiente(caja, ok, fb, repaso) {
+      sec[preg[n].t][1]++; if (ok) { bien++; sec[preg[n].t][0]++; } else if (repaso) fallos.push(repaso);
+      var s = el("button", "boton", n + 1 < preg.length ? "Siguiente →" : "Ver resultado");
+      s.onclick = function () { n++; n < preg.length ? pregunta() : final(); };
+      caja.appendChild(s); s.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
     function pregunta() {
-      var q = lista[n];
-      caja.innerHTML = "";
-      caja.appendChild(el("p", "quiz-avance", "Pregunta " + (n + 1) + " de " + lista.length + " · " + q.f));
-      caja.appendChild(el("p", "quiz-pregunta", q.p));
-      var ops = el("div", "quiz-opciones"); caja.appendChild(ops);
+      var q = preg[n]; caja.innerHTML = "";
+      caja.appendChild(el("p", "quiz-avance", "Pregunta " + (n + 1) + " de " + preg.length + " · " + NOMBRE[q.t] + " · " + st.nivel));
       var fb = el("p", "quiz-explica");
-      q.ops.forEach(function (o, i) {
-        var b = el("button", "opcion", o);
-        b.onclick = function () {
-          ops.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === q.r) x.classList.add("correcta"); });
-          if (i === q.r) { bien++; fb.textContent = "¡Correcto! " + q.ex; }
-          else { b.classList.add("incorrecta"); fallos.push(q); fb.textContent = "La respuesta es «" + q.ops[q.r] + "». " + q.ex; }
-          caja.appendChild(fb);
-          var sig = el("button", "boton", n + 1 < lista.length ? "Siguiente →" : "Ver resultado");
-          sig.onclick = function () { n++; n < lista.length ? pregunta() : final(); };
-          caja.appendChild(sig);
-          sig.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (q.t === "w") {
+        caja.appendChild(el("p", "quiz-pregunta", q.x[0]));
+        var f = el("form", "escribe"), inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "none"); inp.setAttribute("autocorrect", "off"); inp.spellcheck = false; inp.placeholder = "Escribe en inglés";
+        var b = el("button", "boton", "Revisar"); b.type = "submit"; f.appendChild(inp); f.appendChild(b); caja.appendChild(f); caja.appendChild(fb);
+        var hecho = false;
+        f.onsubmit = function (e) {
+          e.preventDefault(); if (hecho || !inp.value.trim()) return; hecho = true; inp.disabled = b.disabled = true;
+          var ok = aceptada(inp.value, q.x[1]), resp = q.x[1].split("|")[0];
+          fb.textContent = (ok ? "¡Correcto! " : "La respuesta es: " + resp + ". ") + q.x[2]; fb.className = "quiz-explica " + (ok ? "ok" : "mal");
+          siguiente(caja, ok, fb, ok ? null : q.x[0].replace("___", "«" + resp + "»") + " " + q.x[2]);
         };
-        ops.appendChild(b);
-      });
+        inp.focus();
+      } else if (q.t === "l") {
+        var veces = 0;
+        var oye = el("button", "boton escuchar", "🔊 Escuchar");
+        oye.onclick = function () { if (veces >= 3) return; veces++; dice(q.x[0], VEL[st.nivel]); oye.textContent = veces >= 3 ? "🔇 Ya lo escuchaste 3 veces" : "🔊 Escuchar otra vez (" + (3 - veces) + ")"; oye.disabled = veces >= 3; };
+        caja.appendChild(oye);
+        if (!window.speechSynthesis) caja.appendChild(el("p", "aviso", "Tu navegador no puede leer en voz alta. Ábrelo en Google Chrome."));
+        caja.appendChild(el("p", "quiz-pregunta", q.x[1]));
+        var ops = el("div", "quiz-opciones"); caja.appendChild(ops);
+        q.x[2].forEach(function (o, i) {
+          var bt = el("button", "opcion", o);
+          bt.onclick = function () {
+            ops.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === q.x[3]) x.classList.add("correcta"); });
+            var ok = i === q.x[3]; if (!ok) bt.classList.add("incorrecta");
+            fb.textContent = (ok ? "¡Correcto! " : "Casi. ") + "Decía: «" + q.x[0] + "»"; fb.className = "quiz-explica " + (ok ? "ok" : "mal");
+            caja.appendChild(fb); oye.disabled = true;
+            siguiente(caja, ok, fb, ok ? null : "Escuchaste: «" + q.x[0] + "». Respuesta: " + q.x[2][q.x[3]] + ".");
+          };
+          ops.appendChild(bt);
+        });
+      } else {
+        caja.appendChild(el("p", null, "Lee en voz alta esta frase:"));
+        caja.appendChild(el("p", "quiz-pregunta centro", q.x));
+        var mod = el("button", "boton-claro chico", "🔊 Oír cómo se dice"); mod.onclick = function () { dice(q.x, VEL[st.nivel]); }; caja.appendChild(mod);
+        var mic = el("button", "boton", "🎤 Toca y habla"), salta = el("button", "boton-claro", "Saltar");
+        var intentos = 0, listo = false;
+        caja.appendChild(mic); caja.appendChild(salta); caja.appendChild(fb);
+        var meta = normIng(q.x).split(" ");
+        mic.onclick = function () {
+          if (listo) return;
+          var rec = new SR(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 3;
+          mic.disabled = true; mic.textContent = "🎙️ Te escucho…";
+          rec.onresult = function (ev) {
+            var mejor = 0, oido = "";
+            for (var a = 0; a < ev.results[0].length; a++) {
+              var dicho = normIng(ev.results[0][a].transcript).split(" "), hit = meta.filter(function (w) { return dicho.indexOf(w) >= 0; }).length / meta.length;
+              if (hit > mejor) { mejor = hit; oido = ev.results[0][a].transcript; }
+            }
+            intentos++;
+            var pct = Math.round(mejor * 100);
+            if (mejor >= 0.7) { listo = true; fb.textContent = "¡Muy bien! Te entendí el " + pct + " %: «" + oido + "»"; fb.className = "quiz-explica ok"; mic.hidden = salta.hidden = true; siguiente(caja, true, fb); }
+            else if (intentos >= 3) { listo = true; fb.textContent = "Te entendí: «" + oido + "» (" + pct + " %). Practica esta frase con el botón de oír."; fb.className = "quiz-explica mal"; mic.hidden = salta.hidden = true; siguiente(caja, false, fb, "Pronuncia: «" + q.x + "»"); }
+            else { fb.textContent = "Te entendí: «" + oido + "» (" + pct + " %). Inténtalo otra vez, más despacio y claro. Te quedan " + (3 - intentos) + "."; fb.className = "quiz-explica"; }
+          };
+          rec.onerror = function () { fb.textContent = "No te escuché. Revisa que el navegador tenga permiso de usar el micrófono."; fb.className = "quiz-explica"; };
+          rec.onend = function () { mic.disabled = false; mic.textContent = "🎤 Toca y habla"; };
+          try { rec.start(); } catch (e) { mic.disabled = false; }
+        };
+        salta.onclick = function () { if (listo) return; listo = true; mic.hidden = salta.hidden = true; fb.textContent = "Saltaste esta frase."; fb.className = "quiz-explica"; siguiente(caja, false, fb, "Pronuncia: «" + q.x + "»"); };
+      }
     }
     function final() {
       caja.innerHTML = "";
-      caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length));
-      var pct = Math.round(bien * 100 / lista.length);
-      caja.appendChild(el("p", null, pct >= 90 ? "¡Listo para el examen!" : pct >= 70 ? "Vas bien. Repasa las que fallaste." : "Todavía te falta. Lee las explicaciones y vuelve a intentarlo."));
-      if (pct >= 90) fiesta();
+      var pct = Math.round(bien * 100 / preg.length), paso = pct >= 70;
+      caja.appendChild(el("p", "quiz-puntos", bien + " / " + preg.length));
+      var det = el("ul", "repaso-secciones");
+      ["w", "l", "p"].forEach(function (k) { if (sec[k][1]) det.appendChild(el("li", null, NOMBRE[k] + ": " + sec[k][0] + " de " + sec[k][1])); });
+      caja.appendChild(det);
+      if (paso) felicita(caja, "🎉 ¡Felicidades! Tienes nivel " + st.nivel + " de inglés", "Aprobaste el examen con " + pct + " %. Tu esfuerzo y tu dedicación se notan. ¡Sigue así!" + (st.nivel !== "C2" ? " Cuando quieras, intenta el siguiente nivel." : ""));
+      else caja.appendChild(el("p", null, "Sacaste " + pct + " %. Todavía no alcanzas el " + st.nivel + ", pero ya vas en camino. Repasa lo que fallaste y vuelve a intentarlo."));
       if (fallos.length) {
         caja.appendChild(el("p", "papa-etiqueta", "Para repasar"));
-        var ul = el("ul", "clas-errores");
-        fallos.forEach(function (q) { var li = el("li"); li.appendChild(el("strong", null, q.p + " ")); li.appendChild(document.createTextNode("→ " + q.ops[q.r] + ". " + q.ex)); ul.appendChild(li); });
-        caja.appendChild(ul);
+        var ul = el("ul", "clas-errores"); fallos.forEach(function (t) { ul.appendChild(el("li", null, t)); }); caja.appendChild(ul);
       }
-      constancia(caja, "Modo repaso (" + lista.length + " preguntas)", st.materia, bien + " de " + lista.length + " correctas (" + pct + " %)", bien);
-      var o = el("button", "boton", "Otro repaso"); o.onclick = repaso; caja.appendChild(o);
+      constancia(caja, "Examen de nivel " + st.nivel + (sec.p[1] ? "" : " (sin pronunciación)"), "Inglés", (paso ? "Aprobó el nivel " + st.nivel : "No aprobó el nivel " + st.nivel) + ": " + bien + " de " + preg.length + " (" + pct + " %)", bien);
+      var o = el("button", "boton", "Hacer otro examen"); o.onclick = examenNivel; caja.appendChild(o);
+    }
+    pregunta();
+  }
+
+  function repasoVerbos() {
+    var st = repEstado, m = materia("Inglés");
+    cabecera("Verbos regulares e irregulares", "Escribe el pasado o el participio, o di si el verbo es regular o irregular.");
+    panel.appendChild(volverRepaso());
+    var tipos = el("div", "chips");
+    [["regulares", "Regulares"], ["irregulares", "Irregulares"], ["mezclados", "Mezclados"]].forEach(function (t) { var c = el("button", "chip" + (st.verbos === t[0] ? " activo" : ""), t[1]); c.onclick = function () { st.verbos = t[0]; repasoVerbos(); }; tipos.appendChild(c); });
+    panel.appendChild(tipos);
+    var cu = el("div", "chips");
+    [10, 15, 20].forEach(function (k) { var c = el("button", "chip" + (st.cuantas === k ? " activo" : ""), k + " preguntas"); c.onclick = function () { st.cuantas = k; repasoVerbos(); }; cu.appendChild(c); });
+    panel.appendChild(cu);
+    var V = RI.verbos, banco = [];
+    if (st.verbos !== "irregulares") V.regulares.forEach(function (v) { banco.push({ v: v, reg: true }); });
+    if (st.verbos !== "regulares") V.irregulares.forEach(function (v) { banco.push({ v: v, reg: false }); });
+    var lista = mezcla(banco).slice(0, st.cuantas).map(function (o, i) { var tipos = st.verbos === "mezclados" ? ["pasado", "participio", "tipo"] : ["pasado", "participio"]; o.q = tipos[i % tipos.length]; return o; });
+    lista = mezcla(lista);
+    var n = 0, bien = 0, fallos = [];
+    var caja = el("div", "quiz"); tema(caja, m); panel.appendChild(caja);
+    function regla(o) { var v = o.v; return v[0] + " → " + v[1].replace("|", " / ") + " → " + v[2].replace("|", " / ") + " (" + v[3] + ") · " + (o.reg ? "regular: se agrega -ed" : "irregular: hay que aprenderlo"); }
+    function sigue(ok, o) {
+      if (ok) bien++; else fallos.push(regla(o));
+      var s = el("button", "boton", n + 1 < lista.length ? "Siguiente →" : "Ver resultado");
+      s.onclick = function () { n++; n < lista.length ? pregunta() : final(); };
+      caja.appendChild(s); s.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    function pregunta() {
+      var o = lista[n], v = o.v; caja.innerHTML = "";
+      caja.appendChild(el("p", "quiz-avance", "Pregunta " + (n + 1) + " de " + lista.length));
+      var fb = el("p", "quiz-explica");
+      if (o.q === "tipo") {
+        caja.appendChild(el("p", "quiz-pregunta", "«" + v[0] + "» (" + v[3] + ") es un verbo…"));
+        var ops = el("div", "quiz-opciones"); caja.appendChild(ops);
+        ["Regular", "Irregular"].forEach(function (t, i) {
+          var b = el("button", "opcion", t);
+          b.onclick = function () {
+            var r = o.reg ? 0 : 1, ok = i === r;
+            ops.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === r) x.classList.add("correcta"); });
+            if (!ok) b.classList.add("incorrecta");
+            fb.textContent = (ok ? "¡Correcto! " : "") + regla(o); fb.className = "quiz-explica " + (ok ? "ok" : "mal"); caja.appendChild(fb); sigue(ok, o);
+          };
+          ops.appendChild(b);
+        });
+        return;
+      }
+      var pide = o.q === "pasado" ? "el pasado simple" : "el participio";
+      caja.appendChild(el("p", "quiz-pregunta", "Escribe " + pide + " de «" + v[0] + "» (" + v[3] + ")."));
+      var oir = el("button", "boton-claro chico", "🔊 Oír el verbo"); oir.onclick = function () { dice(v[0], 0.85); }; caja.appendChild(oir);
+      var f = el("form", "escribe"), inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "none"); inp.setAttribute("autocorrect", "off"); inp.spellcheck = false; inp.placeholder = pide.replace("el ", "");
+      var b = el("button", "boton", "Revisar"); b.type = "submit"; f.appendChild(inp); f.appendChild(b); caja.appendChild(f); caja.appendChild(fb);
+      var hecho = false;
+      f.onsubmit = function (e) {
+        e.preventDefault(); if (hecho || !inp.value.trim()) return; hecho = true; inp.disabled = b.disabled = true;
+        var ok = aceptada(inp.value, o.q === "pasado" ? v[1] : v[2]);
+        fb.textContent = (ok ? "¡Correcto! " : "") + regla(o); fb.className = "quiz-explica " + (ok ? "ok" : "mal"); sigue(ok, o);
+      };
+      inp.focus();
+    }
+    function final() {
+      caja.innerHTML = "";
+      var pct = Math.round(bien * 100 / lista.length), nombre = { regulares: "los verbos regulares", irregulares: "los verbos irregulares", mezclados: "los verbos regulares e irregulares" }[st.verbos];
+      caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length));
+      if (pct >= 80) felicita(caja, "🎉 ¡Felicidades! Ya dominas " + nombre, "Acertaste el " + pct + " %. Se nota tu esfuerzo y tu dedicación. ¡Sigue así!");
+      else caja.appendChild(el("p", null, "Acertaste el " + pct + " %. Para la constancia de que ya dominas el tema necesitas 80 %. Repasa la lista y vuelve a intentarlo."));
+      if (fallos.length) {
+        caja.appendChild(el("p", "papa-etiqueta", "Para repasar"));
+        var ul = el("ul", "clas-errores"); fallos.forEach(function (t) { ul.appendChild(el("li", null, t)); }); caja.appendChild(ul);
+      }
+      constancia(caja, "Repaso de verbos (" + st.verbos + ")", "Inglés", (pct >= 80 ? "Domina " : "Practicó ") + nombre + ": " + bien + " de " + lista.length + " (" + pct + " %)", bien);
+      var o = el("button", "boton", "Otro repaso de verbos"); o.onclick = repasoVerbos; caja.appendChild(o);
     }
     pregunta();
   }

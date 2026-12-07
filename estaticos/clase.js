@@ -129,7 +129,7 @@
   // Modo profe: el docente elige un juego (y una materia) y se abre solo en el celular de los alumnos de la clase.
   var JUEGOS = [
     ["reto", "🎯 Reto de la semana"], ["memorama", "🧠 Memorama", 1], ["palabra", "🔐 Palabra secreta", 1], ["sopa", "🔤 Sopa de letras", 1],
-    ["repaso", "📚 Modo repaso", 1], ["ahorcado", "🌱 Ahorcado científico", 1], ["vof", "⚡ Verdadero o falso relámpago", 1], ["papa", "💣 Papa caliente", 1], ["clasifica", "👆 Clasifica rápido"], ["ecuacion", "⚖️ Balancea la ecuación"],
+    ["repaso", "📚 Repaso de inglés"], ["ahorcado", "🌱 Ahorcado científico", 1], ["vof", "⚡ Verdadero o falso relámpago", 1], ["papa", "💣 Papa caliente", 1], ["clasifica", "👆 Clasifica rápido"], ["ecuacion", "⚖️ Balancea la ecuación"],
     ["ordena", "🧩 Ordena la oración"], ["escribe", "✍️ Escribe en inglés"], ["dictado", "🎧 Dictado en inglés"], ["pronuncia", "🎤 Pronuncia"], ["habla", "🗣️ Habla y gana"]
   ];
   var MATERIAS = ["Desarrollo Sustentable", "Química", "Ecología y medio ambiente", "Inglés"];
@@ -212,9 +212,9 @@
   function cajaEquipos(c) {
     var caja = el("div", "profe-act profe-equipos");
     caja.appendChild(el("p", "papa-etiqueta", "🏆 Torneo"));
-    var modoT = el("div", "chips"), individual = false;
-    var bInd = el("button", "chip", "👤 Individual"), bEq = el("button", "chip activo", "👥 Por equipos");
-    modoT.appendChild(bInd); modoT.appendChild(bEq); caja.appendChild(modoT);
+    var modoT = el("div", "chips"), individual = false, elige = false;
+    var bInd = el("button", "chip", "👤 Individual"), bEq = el("button", "chip activo", "🎲 Equipos al azar"), bEli = el("button", "chip", "🙋 Que elijan su equipo");
+    modoT.appendChild(bInd); modoT.appendChild(bEq); modoT.appendChild(bEli); caja.appendChild(modoT);
     var info = el("p", "nota-reco"); caja.appendChild(info);
     var filaInd = el("div", "fila-botones"); filaInd.hidden = true; caja.appendChild(filaInd);
     var bEmpI = el("button", "boton", "🏁 Empezar torneo individual"), bFinI = el("button", "boton-claro", "Terminar torneo");
@@ -225,14 +225,21 @@
       N.clase.equipos(c, cambios);
     };
     bFinI.onclick = function () { N.clase.equipos(c, { equipos: null }); };
-    function ponModoT(m) { individual = m; bInd.classList.toggle("activo", m); bEq.classList.toggle("activo", !m); if (ultimo) caja.muestra(ultimo); }
-    bInd.onclick = function () { ponModoT(true); }; bEq.onclick = function () { ponModoT(false); };
+    function pintaChips() { bInd.classList.toggle("activo", individual); bEq.classList.toggle("activo", !individual && !elige); bEli.classList.toggle("activo", elige); }
+    function ponModoT(m) { individual = m === "ind"; elige = m === "elige"; pintaChips(); if (ultimo) caja.muestra(ultimo); }
+    bInd.onclick = function () { ponModoT("ind"); }; bEq.onclick = function () { ponModoT("azar"); }; bEli.onclick = function () { ponModoT("elige"); };
     var sel = el("select"); sel.setAttribute("aria-label", "Número de equipos");
     [2, 3, 4, 5, 6].forEach(function (n) { var o = el("option", null, n + " equipos"); o.value = n; sel.appendChild(o); });
     caja.appendChild(sel);
     var fila = el("div", "fila-botones"); caja.appendChild(fila);
     var bForma = el("button", "boton", "🎲 Formar equipos al azar"), bFalta = el("button", "boton-claro", "Repartir a los nuevos"), bQuita = el("button", "boton-claro", "Quitar equipos");
-    fila.appendChild(bForma); fila.appendChild(bFalta); fila.appendChild(bQuita);
+    var bAbre = el("button", "boton", "🙋 Abrir equipos para que elijan");
+    fila.appendChild(bForma); fila.appendChild(bAbre); fila.appendChild(bFalta); fila.appendChild(bQuita);
+    bAbre.onclick = function () {
+      var cambios = { equipos: { modo: "elige", n: +sel.value, t: Date.now() } };
+      Object.keys((ultimo && ultimo.alumnos) || {}).forEach(function (k) { if (ultimo.alumnos[k].e != null) cambios["alumnos/" + k + "/e"] = null; });
+      N.clase.equipos(c, cambios);
+    };
     var lista = el("div"); caja.appendChild(lista);
     var ultimo = null;
     var filaEq = fila;
@@ -255,7 +262,7 @@
     caja.muestra = function (s) {
         ultimo = s;
         var al = s.alumnos || {}, ids = Object.keys(al);
-        if (s.equipos) { individual = s.equipos.modo === "individual"; bInd.classList.toggle("activo", individual); bEq.classList.toggle("activo", !individual); }
+        if (s.equipos) { individual = s.equipos.modo === "individual"; elige = s.equipos.modo === "elige"; pintaChips(); }
         lista.innerHTML = "";
         sel.hidden = filaEq.hidden = individual; filaInd.hidden = !individual;
         if (individual) {
@@ -272,8 +279,11 @@
         if (s.equipos && s.equipos.modo === "individual") { info.textContent = "Hay un torneo individual en curso. Termínalo antes de formar equipos."; filaEq.hidden = true; sel.hidden = true; return; }
         var hay = !!s.equipos;
         bFalta.hidden = bQuita.hidden = !hay;
+        bForma.hidden = elige; bAbre.hidden = !elige || hay;
+        if (elige) bFalta.hidden = true;
         var sin = ids.filter(function (k) { return al[k].e == null; }).length;
-        info.textContent = !hay ? ids.length + (ids.length === 1 ? " alumno conectado." : " alumnos conectados.") + " Elige cuántos equipos y fórmalos al azar. Cada juego terminado suma un punto a su equipo (terminar un maratón suma uno más)." : "Cada juego terminado suma un punto a su equipo (terminar un maratón suma uno más)." + (sin ? " Hay " + sin + " sin equipo: toca «Repartir a los nuevos»." : "");
+        if (elige) info.textContent = !hay ? "Cada alumno escoge su equipo en su celular. Elige cuántos equipos habrá y ábrelos. Cada juego terminado suma un punto a su equipo." : "Los alumnos escogen su equipo en su celular." + (sin ? " " + sin + (sin === 1 ? " todavía no elige." : " todavía no eligen.") : " Ya eligieron todos.");
+        else info.textContent = !hay ? ids.length + (ids.length === 1 ? " alumno conectado." : " alumnos conectados.") + " Elige cuántos equipos y fórmalos al azar. Cada juego terminado suma un punto a su equipo (terminar un maratón suma uno más)." : "Cada juego terminado suma un punto a su equipo (terminar un maratón suma uno más)." + (sin ? " Hay " + sin + " sin equipo: toca «Repartir a los nuevos»." : "");
         if (!hay) return;
         sel.value = s.equipos.n;
         var pts = puntosEquipos(s);

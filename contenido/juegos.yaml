@@ -877,3 +877,215 @@ papa:
   Química: [ACIDO, ATOMO, ANION, ALCOHOL, BASE, BORO, BALANZA, CARBONO, CATION, CALOR, COMPUESTO, CLORO, DENSIDAD, DISOLUCION, ELECTRON, ELEMENTO, ENLACE, ESTADO, FORMULA, FUSION, FLUOR, GAS, GRUPO, HIDROGENO, HELIO, HIERRO, ION, ISOTOPO, LIQUIDO, LITIO, MASA, MOLECULA, MEZCLA, METAL, MOL, NEUTRON, NUCLEO, NITROGENO, OXIDO, OXIGENO, ORBITAL, PROTON, PERIODO, PH, PLATA, REACCION, SODIO, SOLIDO, SOLUTO, TABLA, TEMPERATURA, URANIO, VALENCIA, VAPOR, ZINC]
   Ecología y medio ambiente: [ABEJA, ARRECIFE, ACUIFERO, ALGA, BIOMA, BOSQUE, BIOSFERA, CADENA, CORAL, CONSUMIDOR, DESIERTO, DEPREDADOR, DESCOMPONEDOR, ECOSISTEMA, ESPECIE, EROSION, FAUNA, FLORA, FOTOSINTESIS, GUSANO, HABITAT, HONGO, HUMEDAL, INSECTO, LIQUEN, LOBO, MANGLAR, MUSGO, MURCIELAGO, NICHO, NUTRIENTE, OCEANO, PRESA, POBLACION, POLINIZAR, PASTIZAL, PRODUCTOR, RIO, RAIZ, SELVA, SEMILLA, SUELO, TUNDRA, TORTUGA, VENADO, VEGETACION, ZOOPLANCTON]
   Inglés: [ANIMAL, APPLE, BOOK, BIRD, BLUE, CAT, CLOUD, CHAIR, DOG, DOOR, EARTH, EGG, FAMILY, FRIEND, FOREST, GREEN, GARDEN, HOUSE, HAPPY, HORSE, ISLAND, JUICE, KITCHEN, LEARN, LIGHT, MONDAY, MOTHER, NIGHT, NURSE, ORANGE, PLANET, PENCIL, QUEEN, RIVER, RED, SCHOOL, SUN, TEACHER, TREE, UMBRELLA, UNCLE, VOICE, WATER, WINDOW, YELLOW, YEAR, ZOO]
+# Modo repaso de inglés: examen por nivel (MCER) y verbos.
+# writing: [indicación, respuestas aceptadas separadas por |, explicación]
+# listening: [audio en inglés, pregunta, [opciones], índice correcto]
+# pronuncia: frases para decir en voz alta.
+repaso_ingles:
+  niveles:
+    A1:
+      writing:
+      - ["Completa con el verbo to be: She ___ my sister.", "is", "Con he, she e it se usa is."]
+      - ["Completa: I ___ (have) two brothers.", "have", "Con I se usa have, sin -s."]
+      - ["Escribe en inglés el número 15.", "fifteen", "15 se escribe fifteen."]
+      - ["Completa con a o an: I have ___ orange.", "an", "Se usa an antes de un sonido de vocal: an orange."]
+      - ["Escribe en inglés la pregunta: ¿Cómo te llamas?", "what is your name|what's your name", "Se pregunta: What's your name?"]
+      - ["Completa: They ___ (play) soccer every Sunday.", "play", "Con they, el verbo en presente no lleva -s."]
+      - ["Escribe en inglés el color rojo.", "red", "Rojo se dice red."]
+      listening:
+      - ["My name is Laura and I am twelve years old.", "¿Cuántos años tiene Laura?", ["10", "11", "12", "20"], 2]
+      - ["The cat is under the table.", "¿Dónde está el gato?", ["Sobre la mesa", "Debajo de la mesa", "Junto a la puerta", "En la cama"], 1]
+      - ["I get up at seven o'clock every day.", "¿A qué hora se levanta?", ["6:00", "7:00", "8:00", "11:00"], 1]
+      - ["My favorite color is blue.", "¿Cuál es su color favorito?", ["Rojo", "Azul", "Verde", "Negro"], 1]
+      - ["There are three apples in the kitchen.", "¿Cuántas manzanas hay?", ["2", "3", "4", "13"], 1]
+      pronuncia:
+      - "Hello, how are you?"
+      - "My name is Ana."
+      - "I like pizza and ice cream."
+      - "This is my school."
+    A2:
+      writing:
+      - ["Completa en pasado: Yesterday I ___ (go) to the park.", "went", "Go es irregular: go → went."]
+      - ["Completa en negativo: She ___ (not / like) coffee.", "doesn't like|does not like", "Con she se usa doesn't + verbo sin -s."]
+      - ["Completa con el comparativo: My brother is ___ (tall) than me.", "taller", "Adjetivos cortos: se agrega -er (tall → taller)."]
+      - ["Completa con is o are: There ___ some milk in the fridge.", "is", "Milk es incontable, así que va con there is."]
+      - ["Completa en presente continuo: Look! It ___ (rain).", "is raining", "Presente continuo: is + verbo con -ing."]
+      - ["Completa la pregunta en pasado: ___ you watch TV last night?", "did", "En pasado, las preguntas empiezan con did."]
+      - ["Completa con la preposición: I was born ___ 2010.", "in", "Con años se usa in: in 2010."]
+      listening:
+      - ["Last weekend I visited my grandparents in a small town.", "¿A quién visitó el fin de semana?", ["A sus primos", "A sus abuelos", "A su maestra", "A sus amigos"], 1]
+      - ["The bus leaves at half past eight.", "¿A qué hora sale el autobús?", ["8:00", "8:15", "8:30", "9:30"], 2]
+      - ["I'm going to buy a new phone because mine is broken.", "¿Por qué va a comprar otro teléfono?", ["Lo perdió", "Está roto", "Es muy viejo", "Quiere otro color"], 1]
+      - ["Can I have a glass of water, please?", "¿Qué pide?", ["Un vaso de leche", "Un vaso de agua", "Un café", "La cuenta"], 1]
+      - ["She usually walks to school, but today she is taking the bus.", "¿Cómo va hoy a la escuela?", ["Caminando", "En autobús", "En bicicleta", "En coche"], 1]
+      pronuncia:
+      - "I went to the market yesterday."
+      - "Can you help me, please?"
+      - "She is taller than her brother."
+      - "We are going to the beach next week."
+    B1:
+      writing:
+      - ["Completa en presente perfecto: I ___ (never / be) to Canada.", "have never been", "Presente perfecto: have + never + participio (been)."]
+      - ["Completa: If it rains tomorrow, we ___ (stay) at home.", "will stay", "Primer condicional: if + presente, will + verbo."]
+      - ["Completa en pasado continuo: I ___ (study) when you called me.", "was studying", "Pasado continuo: was/were + verbo con -ing."]
+      - ["Completa con el pronombre relativo: The woman ___ lives next door is a doctor.", "who|that", "Para personas se usa who (o that)."]
+      - ["Completa con used to: When I was a child, I ___ (live) in a small town.", "used to live", "Used to + verbo habla de costumbres del pasado."]
+      - ["Escribe el superlativo: This is the ___ (good) movie I have ever seen.", "best", "Good es irregular: good → better → the best."]
+      - ["Completa con for o since: I have lived here ___ 2018.", "since", "Since va con un punto en el tiempo; for, con un periodo."]
+      listening:
+      - ["I've been learning English for three years, and I'd like to travel to London next summer.", "¿Cuánto tiempo lleva aprendiendo inglés?", ["Un año", "Dos años", "Tres años", "Desde el verano"], 2]
+      - ["The museum is closed on Mondays, so we'll go on Tuesday instead.", "¿Qué día van a ir al museo?", ["Lunes", "Martes", "Miércoles", "Domingo"], 1]
+      - ["If I had more free time, I would learn to play the guitar.", "¿Qué le gustaría aprender?", ["Piano", "Guitarra", "A cantar", "A bailar"], 1]
+      - ["My flight was delayed, so I missed the meeting.", "¿Qué pasó?", ["Llegó temprano", "Perdió la reunión", "Canceló el viaje", "Perdió su maleta"], 1]
+      - ["She's been working at the hospital since she finished university.", "¿Dónde trabaja?", ["En una escuela", "En un hospital", "En la universidad", "En un banco"], 1]
+      pronuncia:
+      - "I have never been to another country."
+      - "If I study hard, I will pass the exam."
+      - "When I was a child, I used to play outside every day."
+      - "What were you doing at eight o'clock last night?"
+    B2:
+      writing:
+      - ["Completa en voz pasiva: The bridge ___ (build) in 1990.", "was built", "Pasiva en pasado: was/were + participio."]
+      - ["Completa el tercer condicional: If I had known, I ___ (tell) you.", "would have told", "Tercer condicional: would have + participio."]
+      - ["Completa en estilo indirecto: She said, «I am tired». → She said that she ___ tired.", "was", "En estilo indirecto el presente pasa a pasado: am → was."]
+      - ["Completa: I wish I ___ (have) more time.", "had", "Wish + pasado simple para deseos del presente."]
+      - ["Completa: I'm looking forward to ___ (see) you.", "seeing", "Después de look forward to va el verbo con -ing."]
+      - ["Completa en futuro perfecto: By next year, I ___ (finish) my degree.", "will have finished", "Futuro perfecto: will have + participio."]
+      - ["Escribe el sustantivo del verbo decide.", "decision", "Decide → decision."]
+      listening:
+      - ["Although the weather forecast predicted rain, it turned out to be a sunny afternoon.", "¿Qué tiempo hizo al final?", ["Lluvioso", "Soleado", "Nevado", "Con mucho viento"], 1]
+      - ["The company has decided to postpone the launch until further notice.", "¿Qué decidió la empresa?", ["Cancelar el lanzamiento", "Posponer el lanzamiento", "Adelantar el lanzamiento", "Celebrar el lanzamiento"], 1]
+      - ["Had I left earlier, I wouldn't have been stuck in traffic.", "¿Qué le pasó?", ["Llegó temprano", "Se quedó atorado en el tráfico", "Perdió el coche", "Se quedó dormido"], 1]
+      - ["Most of the students were in favor of the new schedule, but a few raised concerns about the early start.", "¿Qué les preocupaba a algunos alumnos?", ["El costo", "La hora de entrada temprano", "Los maestros", "Las vacaciones"], 1]
+      - ["She's not only fluent in French but also has a basic knowledge of German.", "¿Qué idioma habla con fluidez?", ["Alemán", "Francés", "Italiano", "Inglés"], 1]
+      pronuncia:
+      - "The results were better than we had expected."
+      - "I would have called you if I had known."
+      - "It is said that the city was founded centuries ago."
+      - "Despite the noise, she managed to concentrate."
+    C1:
+      writing:
+      - ["Completa con inversión: Not only ___ she win the race, but she also broke the record.", "did", "Con not only al inicio se invierte: Not only did she..."]
+      - ["Completa: It's high time we ___ (leave).", "left", "It's high time + pasado simple."]
+      - ["Completa con la preposición: She objected ___ being treated unfairly.", "to", "Object to + verbo con -ing."]
+      - ["Completa: Hardly ___ I arrived when the phone rang.", "had", "Hardly had + sujeto + participio... when."]
+      - ["Escribe el adjetivo que termina en -able y viene de rely.", "reliable", "Rely → reliable (confiable)."]
+      - ["Completa: I'd rather you ___ (not / tell) anyone.", "didn't tell|did not tell", "I'd rather you + pasado simple."]
+      - ["Completa con un modal: She ___ have forgotten; she has an excellent memory.", "can't|cannot|couldn't|could not", "Can't have + participio expresa que algo es imposible."]
+      listening:
+      - ["Had it not been for her timely intervention, the project would have collapsed.", "¿Qué hizo ella?", ["Salvó el proyecto", "Canceló el proyecto", "Retrasó el proyecto", "Criticó el proyecto"], 0]
+      - ["The findings, while preliminary, suggest a strong correlation between sleep and memory.", "¿Cómo son los resultados?", ["Definitivos", "Preliminares", "Falsos", "Antiguos"], 1]
+      - ["He's been toying with the idea of moving abroad, though nothing has been decided yet.", "¿Ya decidió irse al extranjero?", ["Sí, ya se mudó", "Todavía no lo decide", "Nunca se irá", "Se fue y regresó"], 1]
+      - ["Under no circumstances should the samples be left at room temperature.", "¿Qué no se debe hacer?", ["Etiquetar las muestras", "Dejar las muestras a temperatura ambiente", "Congelar las muestras", "Tirar las muestras"], 1]
+      - ["The speaker made a compelling case for investing in renewable energy.", "¿Qué defendió el orador?", ["Invertir en energías renovables", "Usar más petróleo", "Bajar los impuestos", "Construir más carreteras"], 0]
+      pronuncia:
+      - "Had I known about the meeting, I would have attended."
+      - "The evidence strongly suggests that the hypothesis is correct."
+      - "Not only did she pass, but she also got the highest grade."
+      - "It is essential that every student submit the report on time."
+    C2:
+      writing:
+      - ["Completa el refrán: It's no use crying over spilt ___.", "milk", "It's no use crying over spilt milk = de nada sirve llorar sobre la leche derramada."]
+      - ["Completa con el subjuntivo: The committee recommended that he ___ (be) dismissed.", "be", "Después de recommend that se usa el verbo en forma base: be."]
+      - ["Escribe el sustantivo de criticize: The policy was met with widespread ___.", "criticism", "Criticize → criticism."]
+      - ["Completa con inversión: Little ___ they know what was about to happen.", "did", "Little did + sujeto + verbo."]
+      - ["Completa el phrasal verb: We need to come ___ with a better solution.", "up", "Come up with = idear, proponer."]
+      - ["Completa: ___ I you, I would accept the offer.", "were", "Inversión formal del condicional: Were I you = If I were you."]
+      - ["Completa: No sooner ___ he left than it started to rain.", "had", "No sooner had + sujeto + participio... than."]
+      listening:
+      - ["Her argument, albeit compelling, overlooks several crucial counterexamples.", "¿Qué le falta a su argumento?", ["Es aburrido", "Ignora contraejemplos importantes", "Es demasiado largo", "No tiene fuentes"], 1]
+      - ["The negotiations reached a stalemate, with neither party willing to make concessions.", "¿Cómo quedaron las negociaciones?", ["Hubo acuerdo", "En un punto muerto", "Una parte cedió", "Se cancelaron por el clima"], 1]
+      - ["The novel's ambiguous ending has sparked heated debate among critics.", "¿Qué provocó el final de la novela?", ["Un debate intenso", "Una película", "Que la prohibieran", "Muchas ventas"], 0]
+      - ["He was let off with a warning, much to everyone's surprise.", "¿Qué le pasó?", ["Lo arrestaron", "Solo recibió una advertencia", "Lo despidieron", "Ganó un premio"], 1]
+      - ["The scheme proved to be a white elephant, costly to maintain and of little use.", "¿Cómo resultó el proyecto?", ["Barato y útil", "Caro y poco útil", "Muy popular", "Rápido de construir"], 1]
+      pronuncia:
+      - "The ramifications of this decision will be felt for decades."
+      - "Notwithstanding the difficulties, the team persevered."
+      - "Were it not for your support, I would never have succeeded."
+      - "The phenomenon remains largely unexplained by contemporary science."
+  # [forma base, pasado, participio, significado]; varias formas aceptadas con |
+  verbos:
+    irregulares:
+    - [be, "was|were", been, "ser, estar"]
+    - [become, became, become, "llegar a ser"]
+    - [begin, began, begun, "empezar"]
+    - [break, broke, broken, "romper"]
+    - [bring, brought, brought, "traer"]
+    - [build, built, built, "construir"]
+    - [buy, bought, bought, "comprar"]
+    - [catch, caught, caught, "atrapar"]
+    - [choose, chose, chosen, "elegir"]
+    - [come, came, come, "venir"]
+    - [cut, cut, cut, "cortar"]
+    - [do, did, done, "hacer"]
+    - [drink, drank, drunk, "beber"]
+    - [drive, drove, driven, "manejar"]
+    - [eat, ate, eaten, "comer"]
+    - [fall, fell, fallen, "caer"]
+    - [feel, felt, felt, "sentir"]
+    - [find, found, found, "encontrar"]
+    - [fly, flew, flown, "volar"]
+    - [forget, forgot, forgotten, "olvidar"]
+    - [get, got, "got|gotten", "obtener, conseguir"]
+    - [give, gave, given, "dar"]
+    - [go, went, gone, "ir"]
+    - [have, had, had, "tener"]
+    - [hear, heard, heard, "oír"]
+    - [know, knew, known, "saber, conocer"]
+    - [leave, left, left, "irse, dejar"]
+    - [lose, lost, lost, "perder"]
+    - [make, made, made, "hacer, fabricar"]
+    - [meet, met, met, "conocer, reunirse"]
+    - [pay, paid, paid, "pagar"]
+    - [put, put, put, "poner"]
+    - [read, read, read, "leer"]
+    - [run, ran, run, "correr"]
+    - [say, said, said, "decir"]
+    - [see, saw, seen, "ver"]
+    - [sell, sold, sold, "vender"]
+    - [send, sent, sent, "enviar"]
+    - [sing, sang, sung, "cantar"]
+    - [sit, sat, sat, "sentarse"]
+    - [sleep, slept, slept, "dormir"]
+    - [speak, spoke, spoken, "hablar"]
+    - [spend, spent, spent, "gastar, pasar (tiempo)"]
+    - [swim, swam, swum, "nadar"]
+    - [take, took, taken, "tomar, llevar"]
+    - [teach, taught, taught, "enseñar"]
+    - [tell, told, told, "contar, decir"]
+    - [think, thought, thought, "pensar"]
+    - [understand, understood, understood, "entender"]
+    - [wear, wore, worn, "usar (ropa)"]
+    - [win, won, won, "ganar"]
+    - [write, wrote, written, "escribir"]
+    regulares:
+    - [play, played, played, "jugar, tocar"]
+    - [work, worked, worked, "trabajar"]
+    - [study, studied, studied, "estudiar"]
+    - [watch, watched, watched, "mirar"]
+    - [listen, listened, listened, "escuchar"]
+    - [walk, walked, walked, "caminar"]
+    - [talk, talked, talked, "platicar"]
+    - [cook, cooked, cooked, "cocinar"]
+    - [clean, cleaned, cleaned, "limpiar"]
+    - [dance, danced, danced, "bailar"]
+    - [live, lived, lived, "vivir"]
+    - [like, liked, liked, "gustar"]
+    - [want, wanted, wanted, "querer"]
+    - [need, needed, needed, "necesitar"]
+    - [visit, visited, visited, "visitar"]
+    - [start, started, started, "empezar"]
+    - [finish, finished, finished, "terminar"]
+    - [help, helped, helped, "ayudar"]
+    - [open, opened, opened, "abrir"]
+    - [close, closed, closed, "cerrar"]
+    - [travel, "traveled|travelled", "traveled|travelled", "viajar"]
+    - [stop, stopped, stopped, "detener"]
+    - [plan, planned, planned, "planear"]
+    - [try, tried, tried, "intentar"]
+    - [carry, carried, carried, "cargar"]
+    - [arrive, arrived, arrived, "llegar"]
+    - [use, used, used, "usar"]
+    - [ask, asked, asked, "preguntar"]
+    - [answer, answered, answered, "responder"]
+    - [learn, "learned|learnt", "learned|learnt", "aprender"]
