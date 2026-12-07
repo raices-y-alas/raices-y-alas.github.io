@@ -513,7 +513,8 @@
         var a = cl[c], ra = RP.racha((D.dias || {})[c]), rev = RP.revisa((D.cupones || {})[c], D.parcial);
         var cons = (D.constancias || {})[c] || {}, ks = Object.keys(cons), ult = 0;
         ks.forEach(function (k) { ult = Math.max(ult, cons[k].t || 0); });
-        return { c: c, n: a.n, g: a.g || "", pin: !!a.p, ra: ra, rev: rev, juegos: ks.length, ult: ult, cons: cons };
+        var err = (D.errores || {})[c] || {};
+        return { c: c, n: a.n, g: a.g || "", pin: !!a.p, ra: ra, rev: rev, juegos: ks.length, ult: ult, cons: cons, caps: RP.capitulos(cons), nivel: RP.nivel(cons), err: err };
       }).sort(function (a, b) { return a.n.localeCompare(b.n, "es"); });
     }
     function pinta() {
@@ -584,9 +585,19 @@
         l.forEach(function (a) {
           var d = el("details", "est-alumno"), sm = el("summary");
           sm.appendChild(el("strong", null, a.n));
-          sm.appendChild(el("span", null, a.c + " · 🔥 " + a.ra.actual + " días (" + a.ra.puntos + " pts) · 🎟 " + a.rev.suma + "/" + RP.REGLAS.tope + " pts" + (a.pin ? "" : " · sin entrar aún")));
+          sm.appendChild(el("span", null, a.c + " · 🔥 " + a.ra.actual + (a.ra.actual === 1 ? " día (" : " días (") + a.ra.puntos + " pts) · 🎟 " + a.rev.suma + "/" + RP.REGLAS.tope + " pts" + (a.pin ? "" : " · sin entrar aún")));
           d.appendChild(sm);
-          d.appendChild(el("p", "nota-reco", "Grupo: " + (a.g || "—") + ". Mejor racha: " + a.ra.mejor + " días. Días cumplidos: " + a.ra.total + ". Juegos terminados con su cuenta: " + a.juegos + (a.ult ? " (último: " + fecha(a.ult) + " " + hora(a.ult) + ")" : "") + "."));
+          d.appendChild(el("p", "nota-reco", "Grupo: " + (a.g || "—") + ". Mejor racha: " + a.ra.mejor + (a.ra.mejor === 1 ? " día." : " días.") + " Días cumplidos: " + a.ra.total + ". Juegos terminados con su cuenta: " + a.juegos + (a.ult ? " (último: " + fecha(a.ult) + " " + hora(a.ult) + ")" : "") + "."));
+          var nv = a.nivel, dom = Object.keys(a.caps).filter(function (n) { return a.caps[n].domina; }).map(Number).sort(function (x, y) { return x - y; });
+          d.appendChild(el("p", "nota-reco", "🇬🇧 Nivel de inglés: " + (nv.alto ? nv.alto.n + " (" + fecha(nv.alto.t) + ")" + (nv.primero && nv.primero !== nv.alto ? ", empezó con " + nv.primero.n + " el " + fecha(nv.primero.t) : "") : "sin examen aprobado") + (nv.examenes.length ? " · " + nv.examenes.length + (nv.examenes.length === 1 ? " examen" : " exámenes") : "") + "."));
+          d.appendChild(el("p", "nota-reco", "📖 Capítulos dominados: " + (dom.length ? dom.join(", ") : "ninguno") + ". Jugados: " + (Object.keys(a.caps).sort(function (x, y) { return x - y; }).map(function (n) { return n + " (" + a.caps[n].juegos + ")"; }).join(", ") || "ninguno") + "."));
+          var eks = Object.keys(a.err).sort(function (x, y) { return (a.err[y].n || 0) - (a.err[x].n || 0); });
+          if (eks.length) {
+            d.appendChild(el("p", "papa-etiqueta", "📒 Cuaderno de errores (" + eks.length + "): lo que más falla"));
+            var ue = el("ul", "clas-errores");
+            eks.slice(0, 6).forEach(function (k) { var x = a.err[k]; ue.appendChild(el("li", null, x.q + (x.a ? " → " + x.a : "") + " (" + x.n + "×)")); });
+            d.appendChild(ue);
+          }
           var cal = el("div", "cuenta-cal"), hoyK = RP.dia(), dias = (D.dias || {})[a.c] || {};
           for (var i = 27; i >= 0; i--) { var k = RP.diaAntes(hoyK, i); var dd = el("span", "cuenta-dia" + (RP.cumplido(dias, k) ? " ok" : "") + (k === hoyK ? " hoy" : ""), String(+k.slice(8))); dd.title = k + (dias[k] ? " · " + dias[k].j + " juegos" : ""); cal.appendChild(dd); }
           d.appendChild(cal);
@@ -603,11 +614,25 @@
           cont.appendChild(d);
         });
       }
-      fg.onchange = function () { grupoSel = fg.value; guarda("puntos-grupo", grupoSel); tabla(); };
+      var resumenLibro = el("div"); cuerpo.appendChild(resumenLibro);
+      function libro() {
+        resumenLibro.innerHTML = "";
+        var CAPS = window.LIBRO_CAPS || [], l = visibles(); if (!CAPS.length || !l.length) return;
+        var dd = el("details", "papa-config"); dd.appendChild(el("summary", "papa-etiqueta", "📖 Libro de inglés por capítulo" + (grupoSel ? " · " + grupoSel : "")));
+        var t = el("table", "tabla-clase"), th = el("tr");
+        ["Capítulo", "Lo dominan", "Lo han jugado"].forEach(function (x) { th.appendChild(el("th", null, x)); }); t.appendChild(th);
+        CAPS.forEach(function (x) {
+          var dom = l.filter(function (a) { return a.caps[x[0]] && a.caps[x[0]].domina; }), jug = l.filter(function (a) { return a.caps[x[0]]; });
+          var tr = el("tr"); tr.appendChild(el("td", null, x[0] + ". " + x[1])); tr.appendChild(el("td", null, dom.length + " de " + l.length)); tr.appendChild(el("td", null, String(jug.length)));
+          tr.title = dom.map(function (a) { return a.n; }).join(", "); t.appendChild(tr);
+        });
+        dd.appendChild(t); resumenLibro.appendChild(dd);
+      }
+      fg.onchange = function () { grupoSel = fg.value; guarda("puntos-grupo", grupoSel); tabla(); libro(); };
       csv.onclick = function () {
         var q = function (x) { x = x == null ? "" : String(x); return '"' + x.replace(/"/g, '""') + '"'; };
-        var filas = [["Alumno", "Grupo", "Clave", "Ya entró", "Racha actual", "Mejor racha", "Puntos de racha", "Puntos de cupones (parcial)", "Cupones canjeados", "Juegos terminados", "Última vez"]];
-        visibles().forEach(function (a) { filas.push([a.n, a.g, a.c, a.pin ? "Sí" : "No", a.ra.actual, a.ra.mejor, a.ra.puntos, a.rev.suma, a.rev.lista.filter(function (x) { return x.c; }).length, a.juegos, a.ult ? fecha(a.ult) : ""]); });
+        var filas = [["Alumno", "Grupo", "Clave", "Ya entró", "Racha actual", "Mejor racha", "Puntos de racha", "Puntos de cupones (parcial)", "Cupones canjeados", "Juegos terminados", "Última vez", "Nivel de inglés", "Capítulos dominados", "Errores en su cuaderno"]];
+        visibles().forEach(function (a) { filas.push([a.n, a.g, a.c, a.pin ? "Sí" : "No", a.ra.actual, a.ra.mejor, a.ra.puntos, a.rev.suma, a.rev.lista.filter(function (x) { return x.c; }).length, a.juegos, a.ult ? fecha(a.ult) : "", a.nivel.alto ? a.nivel.alto.n : "", Object.keys(a.caps).filter(function (n) { return a.caps[n].domina; }).length, Object.keys(a.err).length]); });
         var b = document.createElement("a");
         b.href = URL.createObjectURL(new Blob(["﻿" + filas.map(function (f) { return f.map(q).join(","); }).join("\r\n")], { type: "text/csv;charset=utf-8" }));
         b.download = "puntos-" + (grupoSel || "todos").replace(/\s+/g, "-") + ".csv"; document.body.appendChild(b); b.click(); b.remove();
@@ -619,7 +644,7 @@
         w.document.write("<!DOCTYPE html><meta charset='utf-8'><title>Claves</title><style>body{font-family:sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10mm}.t{border:1px dashed #555;padding:8px;display:flex;flex-direction:column;gap:2px;break-inside:avoid}big{font-size:22px;letter-spacing:3px;font-family:monospace}small{color:#444}</style>" + filas + "<script>print()<\/script>");
         w.document.close();
       };
-      tabla();
+      tabla(); libro();
     }
     function tarjetaCupon(a, x, grande) {
       var c = el("div", "cupon-doc" + (x.c ? " canjeado" : x.cuenta ? " valido" : " no-cuenta"));

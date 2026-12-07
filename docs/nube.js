@@ -173,12 +173,16 @@ window.RANube = (function () {
     misDias: function (c) { return BD.get("dias/" + c); },
     cupon: function (c, k, d) { d.t = ahora(); return BD.get("cupones/" + c + "/" + k).then(function (ya) { if (ya) throw new Error("repetido"); return uno("cupones/" + c + "/" + k, d); }).then(function () { return d; }); },
     misCupones: function (c) { return BD.get("cupones/" + c); },
+    misConstancias: function (c) { return BD.get("constancias/" + c); },
+    // Cuaderno de errores: puntos/errores/<CLAVE>/<id> = { q, a, e, m, n, t }
+    misErrores: function (c) { return BD.get("errores/" + c); },
+    anotaErrores: function (c, cambios) { var o = {}; Object.keys(cambios).forEach(function (k) { o["errores/" + c + "/" + k] = cambios[k]; }); return BD.upd(o); },
     constancia: function (c, d) { return BD.push("constancias/" + c, d); },
     // Docente
     todo: function () { return BD.get(""); },
     alta: function (lista) { var o = {}; lista.forEach(function (a) { o["claves/" + a.c] = { n: a.n, g: a.g, p: false }; }); return BD.upd(o); },
     restablece: function (c) { var o = {}; o["pins/" + c] = null; o["sesiones/" + c] = null; o["claves/" + c + "/p"] = false; return BD.upd(o); },
-    borra: function (c) { var o = {}; ["claves", "pins", "sesiones", "dias", "cupones", "constancias"].forEach(function (k) { o[k + "/" + c] = null; }); return BD.upd(o); },
+    borra: function (c) { var o = {}; ["claves", "pins", "sesiones", "dias", "cupones", "constancias", "errores"].forEach(function (k) { o[k + "/" + c] = null; }); return BD.upd(o); },
     canjea: function (c, k, si) { return uno("cupones/" + c + "/" + k + "/c", si ? ahora() : null); }
   };
   // Salas de juego multijugador (salas/<CÓDIGO>): cartas y papa caliente.

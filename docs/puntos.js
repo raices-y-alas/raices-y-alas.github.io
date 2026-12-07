@@ -4,24 +4,25 @@
 (function () {
   var REGLAS = { mision: 3, cada: 10, tope: 10, porDia: 3 };
   // Juegos que dan cupón: [nombre, puntos base, qué hay que lograr en difícil, bono de +1]
+  // Puntos según lo difícil que es ganar cada juego en difícil (el bono nunca pasa de 3).
   var TABLA = {
-    memorama: ["Memorama", 1, "Completarlo en difícil", "+1 si tardas menos de 2 min"],
+    memorama: ["Memorama", 1, "Completarlo en difícil (10 parejas)", "+1 si tardas menos de 2 min"],
     sopa: ["Sopa de letras", 1, "Completarla en difícil", "+1 si tardas menos de 5 min"],
-    palabra: ["Palabra secreta", 1, "Adivinarla en difícil", "+1 en 3 intentos o menos"],
-    ahorcado: ["Ahorcado científico", 1, "Adivinarlo en difícil", "+1 con un error o ninguno"],
     ordena: ["Ordena la oración", 1, "80 % o más en difícil", "+1 si todas bien"],
-    escribe: ["Escribe en inglés", 1, "80 % o más en difícil", "+1 si todas bien"],
-    vof: ["Verdadero o falso relámpago", 1, "10 correctas o más (80 %) en difícil", "+1 con racha de 10"],
-    defensa: ["Defensa de la Tierra", 1, "Aguantar 5 oleadas en difícil", "+1 con 8 oleadas"],
-    pesca: ["Pesca de conceptos", 1, "10 peces correctos y 2 errores o menos en difícil", "+1 con 15 peces"],
     verbos: ["Repaso de verbos", 1, "80 % o más en el repaso de 20 verbos", "+1 con 100 %"],
-    ecuacion: ["Balancea la ecuación", 2, "80 % sin ayuda en difícil", "+1 si todas sin ayuda"],
-    gallina: ["Gallina al otro lado", 2, "Llegar a la granja en difícil", "+1 sin errores"],
-    escuadron: ["Escuadrón del saber", 2, "Misión cumplida en difícil", "+1 con 5 naves o más"],
-    carrera: ["Carrera de autos", 2, "1.er lugar contra la computadora en difícil", ""],
-    ruleta: ["Ruleta del saber", 2, "Juntar todas las semillas en difícil (1 jugador)", "+1 sin errores"],
-    dictado: ["Dictado en inglés", 2, "85 % o más en un texto largo", "+1 con 95 %"],
-    repaso: ["Examen de nivel de inglés", 1, "Aprobar B1 (1 punto), B2 (2) o C1 y C2 (3)", ""]
+    palabra: ["Palabra secreta", 2, "Adivinarla en difícil (sin pista)", "+1 en 3 intentos o menos"],
+    ahorcado: ["Ahorcado científico", 2, "Adivinarlo en difícil (sin pista)", "+1 con un error o ninguno"],
+    escribe: ["Escribe en inglés", 2, "80 % o más en difícil (un intento)", "+1 si todas bien"],
+    vof: ["Verdadero o falso relámpago", 2, "10 correctas o más (80 %) en 40 s", "+1 con racha de 10"],
+    pesca: ["Pesca de conceptos", 2, "10 peces correctos y 2 errores o menos en difícil", "+1 con 15 peces"],
+    defensa: ["Defensa de la Tierra", 2, "Aguantar 5 oleadas en difícil", "+1 con 8 oleadas"],
+    carrera: ["Carrera de autos", 2, "1.er lugar contra la computadora en difícil", "+1 sin errores"],
+    ecuacion: ["Balancea la ecuación", 3, "80 % sin ayuda en difícil", ""],
+    gallina: ["Gallina al otro lado", 3, "Llegar a la granja en difícil (si fallas retrocedes)", ""],
+    escuadron: ["Escuadrón del saber", 3, "Misión cumplida en difícil", ""],
+    ruleta: ["Ruleta del saber", 3, "Juntar todas las semillas en difícil (1 jugador)", ""],
+    dictado: ["Dictado en inglés", 3, "85 % o más en un texto largo", ""],
+    repaso: ["Examen de nivel de inglés", 2, "Aprobar B1 (2 puntos) o B2, C1 y C2 (3)", ""]
   };
   var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function nube() { return window.RANube && window.RANube.puntos; }
@@ -65,8 +66,36 @@
     return { lista: lista, suma: suma, porDia: porDia };
   }
 
+  // Libro de inglés: un capítulo se domina al ganar 3 juegos distintos con ese capítulo elegido.
+  var DOMINA = 3;
+  function capitulos(cons) {
+    var caps = {};
+    Object.keys(cons || {}).forEach(function (k) {
+      var x = cons[k]; if (!x || x.cap == null) return;
+      var c = caps[x.cap] = caps[x.cap] || { juegos: 0, ganados: {}, ult: 0 };
+      c.juegos++; c.ult = Math.max(c.ult, x.t || 0);
+      if (x.ok) c.ganados[String(x.j).replace(/\s*\(.*$/, "")] = 1;
+    });
+    Object.keys(caps).forEach(function (n) { var c = caps[n]; c.distintos = Object.keys(c.ganados).length; c.domina = c.distintos >= DOMINA; });
+    return caps;
+  }
+  // Nivel de inglés: exámenes de nivel aprobados (primero y más alto).
+  var NIVELES = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  function nivel(cons) {
+    var ex = [];
+    Object.keys(cons || {}).forEach(function (k) {
+      var x = cons[k], m = x && /^Examen de nivel (A1|A2|B1|B2|C1|C2)/.exec(x.j || "");
+      if (m) ex.push({ n: m[1], ok: /^Aprobó/.test(x.r || ""), t: x.t || 0, r: x.r });
+    });
+    ex.sort(function (a, b) { return a.t - b.t; });
+    var ok = ex.filter(function (e) { return e.ok; }), alto = null;
+    ok.forEach(function (e) { if (!alto || NIVELES.indexOf(e.n) > NIVELES.indexOf(alto.n)) alto = e; });
+    return { examenes: ex, primero: ok[0] || null, alto: alto };
+  }
+  function idError(q) { var h = 2166136261; q = String(q); for (var i = 0; i < q.length; i++) { h ^= q.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return "e" + h.toString(36); }
+
   var base = {
-    REGLAS: REGLAS, TABLA: TABLA, dia: dia, diaAntes: diaAntes, racha: racha, revisa: revisa, valor: valor, cumplido: cumplido,
+    REGLAS: REGLAS, DOMINA: DOMINA, capitulos: capitulos, nivel: nivel, idError: idError, TABLA: TABLA, dia: dia, diaAntes: diaAntes, racha: racha, revisa: revisa, valor: valor, cumplido: cumplido,
     // Clave corta de alumno: hasta 4 letras del nombre + 2 números (por ejemplo ANA27). No se repite entre grupos.
     clave: function (nombre, usadas) {
       var limpia = String(nombre || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z ]/g, "");
@@ -92,7 +121,7 @@
           return nube().dia(c.c, k, j).then(function () {
             dias = dias || {}; dias[k] = { j: j, t: ahora() };
             guarda("cuenta-hoy", { d: k, j: j, r: racha(dias, k).actual });
-            if (j === REGLAS.mision) H.aviso("🔥 ¡Misión de hoy cumplida! Racha: " + racha(dias, k).actual + " días");
+            if (j === REGLAS.mision) var ra = racha(dias, k).actual; H.aviso("🔥 ¡Misión de hoy cumplida! Racha: " + ra + (ra === 1 ? " día" : " días"));
             barra();
           });
         }).then(function () { return nube().constancia(c.c, d); });
@@ -236,7 +265,7 @@
       panel.appendChild(cab);
       var cuerpo = el("div"); panel.appendChild(cuerpo);
       cuerpo.appendChild(el("p", "nota-reco", "Cargando tus puntos…"));
-      Promise.all([nube().misDias(c.c), nube().misCupones(c.c), nube().parcial()]).then(function (r) {
+      Promise.all([nube().misDias(c.c), nube().misCupones(c.c), nube().parcial(), nube().misConstancias(c.c)]).then(function (r) {
         cuerpo.innerHTML = "";
         var dias = r[0] || {}, ra = racha(dias), rev = revisa(r[1], r[2]);
         guarda("cuenta-hoy", { d: dia(), j: ra.hoy, r: ra.actual }); barra();
@@ -261,6 +290,32 @@
         }
         cuerpo.appendChild(el("h3", null, "Mis últimos 28 días"));
         cuerpo.appendChild(cal);
+        // Nivel de inglés guardado
+        var nv = nivel(r[3]);
+        var cn = el("div", "cuenta-caja");
+        cn.appendChild(el("h3", null, "🇬🇧 Mi nivel de inglés"));
+        if (nv.alto) cn.appendChild(el("p", "cuenta-nivel", nv.alto.n));
+        cn.appendChild(el("p", null, nv.alto ? "Aprobaste el examen de nivel " + nv.alto.n + " el " + new Date(nv.alto.t).toLocaleDateString("es-MX") + "." + (nv.primero && nv.primero !== nv.alto ? " Empezaste con " + nv.primero.n + " el " + new Date(nv.primero.t).toLocaleDateString("es-MX") + "." : "") : "Todavía no apruebas un examen de nivel con tu cuenta."));
+        var ex = el("a", "boton-claro chico", "Hacer el examen de nivel"); ex.href = "#repaso"; cn.appendChild(ex);
+        cuerpo.appendChild(cn);
+        // Avance en el libro de inglés
+        if (H.libro && H.libro.length) {
+          var caps = capitulos(r[3]), dom = Object.keys(caps).filter(function (n) { return caps[n].domina; }).length;
+          cuerpo.appendChild(el("h3", null, "📖 Libro de inglés · " + dom + " de " + H.libro.length + " capítulos dominados"));
+          cuerpo.appendChild(el("p", "nota-reco", "Elige un capítulo en Juegos y gana " + DOMINA + " juegos distintos con él para dominarlo."));
+          var gl = el("div", "cuenta-caps");
+          H.libro.forEach(function (x) {
+            var cc = caps[x[0]], d = cc ? Math.min(cc.distintos, DOMINA) : 0;
+            var b = el("div", "cuenta-cap" + (cc && cc.domina ? " domina" : cc ? " empezado" : ""));
+            b.style.setProperty("--p", (100 * d / DOMINA) + "%");
+            b.appendChild(el("strong", null, String(x[0])));
+            b.appendChild(el("span", null, cc && cc.domina ? "✓" : d + "/" + DOMINA));
+            b.title = "Capítulo " + x[0] + " · " + x[1] + (cc ? " · " + cc.juegos + " juegos" : "");
+            gl.appendChild(b);
+          });
+          cuerpo.appendChild(gl);
+        }
+        var lc = el("a", "boton-claro", "📒 Mi cuaderno de errores"); lc.href = "#cuaderno"; cuerpo.appendChild(lc);
         // Cupones
         cuerpo.appendChild(el("h3", null, "🎟 Mis cupones" + (r[2] && r[2].n ? " · " + r[2].n : "")));
         var lista = rev.lista.filter(function (x) { return x.motivo !== "De un parcial anterior"; }).reverse();
@@ -281,10 +336,68 @@
       d.appendChild(el("p", null, "Gana el juego en 🔴 difícil y la constancia te da un cupón con código. Máximo " + REGLAS.porDia + " cupones al día, uno por juego, y " + REGLAS.tope + " puntos de cupones por parcial. Enséñale tus cupones a tu maestro."));
       var t = el("table", "tabla-clase"), th = el("tr");
       ["Juego", "Lo que tienes que lograr", "Puntos"].forEach(function (x) { th.appendChild(el("th", null, x)); }); t.appendChild(th);
-      Object.keys(TABLA).forEach(function (k) { var x = TABLA[k], tr = el("tr"); tr.appendChild(el("td", null, x[0])); tr.appendChild(el("td", null, x[2])); tr.appendChild(el("td", null, k === "repaso" ? "1 a 3" : x[1] + (x[3] ? " (" + x[3] + ")" : ""))); t.appendChild(tr); });
+      Object.keys(TABLA).forEach(function (k) { var x = TABLA[k], tr = el("tr"); tr.appendChild(el("td", null, x[0])); tr.appendChild(el("td", null, x[2])); tr.appendChild(el("td", null, k === "repaso" ? "2 o 3" : x[1] + (x[3] ? " (" + x[3] + ")" : ""))); t.appendChild(tr); });
       d.appendChild(t); cont.appendChild(d);
     }
-    return { cuenta: cuenta, registra: registra, cupon: cupon, barra: barra, pagina: pagina };
+    // ---------- Cuaderno de errores: en el teléfono siempre y, con cuenta, también en la nube ----------
+    function anota(items) {
+      if (!items || !items.length) return;
+      var loc = lee("cuaderno", {}), cambios = {}, t = ahora();
+      items.forEach(function (x) {
+        if (!x || !x.q) return;
+        var q = String(x.q).slice(0, 200), id = idError(q), prev = loc[id];
+        var v = { q: q, a: String(x.a || "").slice(0, 200), e: String(x.e || "").slice(0, 200), m: String(x.m || "").slice(0, 40), n: (prev ? prev.n : 0) + 1, t: t };
+        loc[id] = v; cambios[id] = v;
+      });
+      // Se guardan los 200 más recientes.
+      var ks = Object.keys(loc).sort(function (x, y) { return loc[y].t - loc[x].t; });
+      ks.slice(200).forEach(function (k) { delete loc[k]; });
+      guarda("cuaderno", loc);
+      var c = cuenta();
+      if (c && nube()) cola = cola.then(function () {
+        return nube().misErrores(c.c).then(function (rem) {
+          Object.keys(cambios).forEach(function (k) { if (rem && rem[k]) cambios[k].n = Math.max(cambios[k].n, (rem[k].n || 0) + 1); });
+          return nube().anotaErrores(c.c, cambios);
+        });
+      }).catch(function () {});
+    }
+    function cuadernoPagina() {
+      H.cabecera("📒 Mi cuaderno de errores", "Lo que has fallado en los juegos, para estudiarlo antes del examen. Cuando ya lo sepas, márcalo y desaparece.");
+      var panel = H.panel, c = cuenta(), cont = el("div"); panel.appendChild(cont);
+      cont.appendChild(el("p", "nota-reco", "Cargando…"));
+      var trae = c && nube() ? nube().misErrores(c.c).then(function (rem) { var loc = lee("cuaderno", {}); Object.keys(rem || {}).forEach(function (k) { if (!loc[k] || loc[k].t < rem[k].t) loc[k] = rem[k]; }); return loc; }) : Promise.resolve(lee("cuaderno", {}));
+      trae.catch(function () { return lee("cuaderno", {}); }).then(function (todo) {
+        var filtro = "";
+        function pinta() {
+          cont.innerHTML = "";
+          var ks = Object.keys(todo).filter(function (k) { return !filtro || todo[k].m === filtro; }).sort(function (x, y) { return (todo[y].n - todo[x].n) || (todo[y].t - todo[x].t); });
+          var mats = {}; Object.keys(todo).forEach(function (k) { if (todo[k].m) mats[todo[k].m] = (mats[todo[k].m] || 0) + 1; });
+          var ch = el("div", "chips");
+          [""].concat(Object.keys(mats).sort()).forEach(function (mm) { var b = el("button", "chip" + (mm === filtro ? " activo" : ""), (mm || "Todas") + (mm ? " · " + mats[mm] : " · " + Object.keys(todo).length)); b.onclick = function () { filtro = mm; pinta(); }; ch.appendChild(b); });
+          cont.appendChild(ch);
+          if (!ks.length) { cont.appendChild(el("p", "nota-reco", "Tu cuaderno está vacío. ¡Bien! Lo que falles en los juegos aparecerá aquí.")); return; }
+          if (!c) cont.appendChild(el("p", "nota-reco", "Se guarda en este celular. Con tu clave de alumno también se guarda en tu cuenta."));
+          var ul = el("ul", "cuaderno");
+          ks.forEach(function (k) {
+            var x = todo[k], li = el("li");
+            li.appendChild(el("strong", null, x.q));
+            if (x.a) li.appendChild(el("span", "cuaderno-r", "✓ " + x.a));
+            if (x.e) li.appendChild(el("span", "constancia-dato", x.e));
+            li.appendChild(el("span", "constancia-dato", (x.m ? x.m + " · " : "") + "Fallado " + x.n + (x.n === 1 ? " vez" : " veces")));
+            var b = el("button", "boton-claro chico", "✓ Ya lo sé");
+            b.onclick = function () {
+              delete todo[k]; var loc = lee("cuaderno", {}); delete loc[k]; guarda("cuaderno", loc);
+              if (c && nube()) { var o = {}; o[k] = null; nube().anotaErrores(c.c, o).catch(function () {}); }
+              pinta();
+            };
+            li.appendChild(b); ul.appendChild(li);
+          });
+          cont.appendChild(ul);
+        }
+        pinta();
+      });
+    }
+    return { cuenta: cuenta, registra: registra, cupon: cupon, barra: barra, pagina: pagina, anota: anota, cuaderno: cuadernoPagina };
   };
   Object.keys(base).forEach(function (k) { window.RAPuntos[k] = base[k]; });
 })();
