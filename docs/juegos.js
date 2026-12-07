@@ -249,6 +249,7 @@
     var box = $("#clase-equipo"); if (!box) return;
     var q = equipo.e != null && EQUIPOS[equipo.e];
     box.hidden = !equipo.cfg;
+    if (equipo.cfg && equipo.cfg.modo === "individual") { box.textContent = "🏆 Torneo individual: cada juego que termines te suma un punto. ¡Mira el ranking en la pantalla!"; box.style.setProperty("--eq", "#e67700"); return; }
     box.textContent = !equipo.cfg ? "" : q ? q[0] + " Tu equipo: " + q[1] + ". Cada juego que termines le suma un punto." : "👥 Hay torneo por equipos. Espera a que tu maestro te asigne equipo.";
     if (q) box.style.setProperty("--eq", q[2]); else box.style.removeProperty("--eq");
   }

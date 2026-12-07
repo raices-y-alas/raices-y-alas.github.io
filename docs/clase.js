@@ -195,14 +195,38 @@
   // Torneo por equipos: el docente reparte al azar a los alumnos que entraron con el código.
   var EQUIPOS = [["🔴", "Rojo", "#e03131"], ["🔵", "Azul", "#1971c2"], ["🟢", "Verde", "#2f9e44"], ["🟡", "Amarillo", "#f08c00"], ["🟣", "Morado", "#7048e8"], ["🟠", "Naranja", "#e8590c"]];
   function puntosEquipos(s) {
-    var p = []; for (var i = 0; i < ((s.equipos && s.equipos.n) || 0); i++) p.push(0);
+    var p = []; if (s.equipos && s.equipos.modo === "individual") return p;
+    for (var i = 0; i < ((s.equipos && s.equipos.n) || 0); i++) p.push(0);
     Object.keys(s.resultados || {}).forEach(function (k) { var e = s.resultados[k].e; if (e != null && e < p.length) p[e]++; });
     return p;
   }
+  // Torneo individual: cada alumno suma un punto por juego terminado desde que empieza el torneo.
+  function rankingIndividual(s) {
+    var desde = (s.equipos && s.equipos.t) || 0, al = {};
+    Object.keys(s.resultados || {}).forEach(function (k) {
+      var r = s.resultados[k]; if (r.t < desde) return;
+      var key = sinAcento(r.n), a = al[key] = al[key] || { n: r.n, c: 0, u: 0 }; a.c++; a.u = Math.max(a.u, r.t);
+    });
+    return Object.keys(al).map(function (k) { return al[k]; }).sort(function (a, b) { return b.c - a.c || a.u - b.u; });
+  }
   function cajaEquipos(c) {
     var caja = el("div", "profe-act profe-equipos");
-    caja.appendChild(el("p", "papa-etiqueta", "👥 Torneo por equipos"));
+    caja.appendChild(el("p", "papa-etiqueta", "🏆 Torneo"));
+    var modoT = el("div", "chips"), individual = false;
+    var bInd = el("button", "chip", "👤 Individual"), bEq = el("button", "chip activo", "👥 Por equipos");
+    modoT.appendChild(bInd); modoT.appendChild(bEq); caja.appendChild(modoT);
     var info = el("p", "nota-reco"); caja.appendChild(info);
+    var filaInd = el("div", "fila-botones"); filaInd.hidden = true; caja.appendChild(filaInd);
+    var bEmpI = el("button", "boton", "🏁 Empezar torneo individual"), bFinI = el("button", "boton-claro", "Terminar torneo");
+    filaInd.appendChild(bEmpI); filaInd.appendChild(bFinI);
+    bEmpI.onclick = function () {
+      var cambios = { equipos: { modo: "individual", n: 0, t: Date.now() } };
+      Object.keys((ultimo && ultimo.alumnos) || {}).forEach(function (k) { if (ultimo.alumnos[k].e != null) cambios["alumnos/" + k + "/e"] = null; });
+      N.clase.equipos(c, cambios);
+    };
+    bFinI.onclick = function () { N.clase.equipos(c, { equipos: null }); };
+    function ponModoT(m) { individual = m; bInd.classList.toggle("activo", m); bEq.classList.toggle("activo", !m); if (ultimo) caja.muestra(ultimo); }
+    bInd.onclick = function () { ponModoT(true); }; bEq.onclick = function () { ponModoT(false); };
     var sel = el("select"); sel.setAttribute("aria-label", "Número de equipos");
     [2, 3, 4, 5, 6].forEach(function (n) { var o = el("option", null, n + " equipos"); o.value = n; sel.appendChild(o); });
     caja.appendChild(sel);
@@ -211,6 +235,7 @@
     fila.appendChild(bForma); fila.appendChild(bFalta); fila.appendChild(bQuita);
     var lista = el("div"); caja.appendChild(lista);
     var ultimo = null;
+    var filaEq = fila;
     function reparte(todos) {
       var s = ultimo || {}, al = s.alumnos || {}, n = todos ? +sel.value : (s.equipos && s.equipos.n) || +sel.value;
       var ids = Object.keys(al).filter(function (k) { return todos || al[k].e == null; });
@@ -227,12 +252,25 @@
       var cambios = { equipos: null }; Object.keys((ultimo && ultimo.alumnos) || {}).forEach(function (k) { cambios["alumnos/" + k + "/e"] = null; });
       N.clase.equipos(c, cambios);
     };
-    return {
-      caja: caja,
-      muestra: function (s) {
+    caja.muestra = function (s) {
         ultimo = s;
-        var al = s.alumnos || {}, ids = Object.keys(al), hay = !!s.equipos;
+        var al = s.alumnos || {}, ids = Object.keys(al);
+        if (s.equipos) { individual = s.equipos.modo === "individual"; bInd.classList.toggle("activo", individual); bEq.classList.toggle("activo", !individual); }
         lista.innerHTML = "";
+        sel.hidden = filaEq.hidden = individual; filaInd.hidden = !individual;
+        if (individual) {
+          var activo = s.equipos && s.equipos.modo === "individual";
+          bEmpI.hidden = activo; bFinI.hidden = !activo;
+          if (!activo) { info.textContent = "Cada alumno compite por su cuenta: cada juego que termine desde que empieces el torneo le suma un punto. El ranking sale en la pantalla grande."; return; }
+          var rk = rankingIndividual(s);
+          info.textContent = "Torneo individual desde las " + hora(s.equipos.t) + ". Cada juego terminado suma un punto.";
+          if (!rk.length) { lista.appendChild(el("p", "nota-reco", "Todavía nadie termina un juego.")); return; }
+          var ol = el("ol");
+          rk.forEach(function (a) { ol.appendChild(el("li", null, a.n + " · " + a.c + (a.c === 1 ? " punto" : " puntos"))); });
+          lista.appendChild(ol); return;
+        }
+        if (s.equipos && s.equipos.modo === "individual") { info.textContent = "Hay un torneo individual en curso. Termínalo antes de formar equipos."; filaEq.hidden = true; sel.hidden = true; return; }
+        var hay = !!s.equipos;
         bFalta.hidden = bQuita.hidden = !hay;
         var sin = ids.filter(function (k) { return al[k].e == null; }).length;
         info.textContent = !hay ? ids.length + (ids.length === 1 ? " alumno conectado." : " alumnos conectados.") + " Elige cuántos equipos y fórmalos al azar. Cada juego terminado suma un punto a su equipo (terminar un maratón suma uno más)." : "Cada juego terminado suma un punto a su equipo (terminar un maratón suma uno más)." + (sin ? " Hay " + sin + " sin equipo: toca «Repartir a los nuevos»." : "");
@@ -246,8 +284,8 @@
           col.appendChild(el("span", null, nombres.join(", ") || "Sin integrantes"));
           lista.appendChild(col);
         }
-      }
     };
+    return { caja: caja, muestra: caja.muestra };
   }
 
   function botonBorrar(texto, alConfirmar) {
@@ -296,7 +334,8 @@
       var j = s.actividad && JUEGOS.filter(function (x) { return x[0] === s.actividad.juego; })[0];
       if (j) cuerpo.appendChild(el("p", "grande-act", "Ahora jugamos: " + j[1] + (s.actividad.materia ? " · " + s.actividad.materia : "")));
       if (s.actividad && s.actividad.tipo === "maraton") cuerpo.appendChild(el("p", "grande-act", "🏃 Maratón: " + s.actividad.juegos.map(function (k) { var x = JUEGOS.filter(function (y) { return y[0] === k; })[0]; return x ? x[1] : k; }).join(" → ") + " · " + s.actividad.min + " min"));
-      if (s.equipos) {
+      var indiv = s.equipos && s.equipos.modo === "individual";
+      if (s.equipos && !indiv) {
         var pts = puntosEquipos(s), max = Math.max.apply(null, pts), eqd = el("div", "grande-equipos");
         pts.forEach(function (p, i) { var q = EQUIPOS[i], d = el("div", "grande-equipo" + (p === max && p > 0 ? " lider" : "")); d.style.setProperty("--eq", q[2]); d.appendChild(el("strong", null, q[0] + " " + q[1])); d.appendChild(el("span", null, String(p))); eqd.appendChild(d); });
         cuerpo.appendChild(eqd);
@@ -305,12 +344,13 @@
       var alumnos = {};
       res.forEach(function (r) { var k = sinAcento(r.n); var a = alumnos[k] = alumnos[k] || { n: r.n, c: 0, u: 0 }; a.c++; a.u = Math.max(a.u, r.t); });
       var lista = Object.keys(alumnos).map(function (k) { return alumnos[k]; }).sort(function (a, b) { return b.c - a.c || a.u - b.u; });
+      if (indiv) lista = rankingIndividual(s);
       var cols = el("div", "grande-cols");
       var rk = el("div", "grande-caja");
-      rk.appendChild(el("h2", null, "🏆 Juegos terminados"));
+      rk.appendChild(el("h2", null, indiv ? "🏆 Torneo individual" : "🏆 Juegos terminados"));
       if (!lista.length) rk.appendChild(el("p", "grande-vacio", "Esperando al primero…"));
       var ol = el("ol", "grande-ranking");
-      lista.slice(0, 10).forEach(function (a, i) {
+      lista.slice(0, indiv ? 15 : 10).forEach(function (a, i) {
         var li = el("li", i < 3 ? "podio p" + i : "");
         li.appendChild(el("span", "pos", ["🥇", "🥈", "🥉"][i] || String(i + 1)));
         li.appendChild(el("span", "nom", a.n));
