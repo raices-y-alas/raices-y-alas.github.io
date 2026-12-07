@@ -836,7 +836,7 @@ JUEGO_DIA = [
     ("defensa", "🌎", "Defensa de la Tierra", "Destruye el meteorito con la respuesta correcta."),
     ("pesca", "🎣", "Pesca de conceptos", "Pesca el pez que trae la respuesta correcta."),
     ("carrera", "🏎️", "Carrera de autos", "Responde bien para avanzar; tres seguidas dan turbo."),
-    ("liebre", "🐇", "Corre, liebre", "Carrera sin fin: pasa por el arco con la respuesta correcta."),
+    ("liebre", "🐇", "Corre, liebre", "Carrera libre: responde para que tus poderes duren el doble."),
 ]
 SCRIPT_JUEGO_DIA = "<script>(function(){var J=" + json.dumps([list(x) for x in JUEGO_DIA], ensure_ascii=False) + ";var d=Math.floor((Date.now()-216e5)/864e5),j=J[((d%J.length)+J.length)%J.length];var c=document.getElementById('juego-dia');if(c){c.querySelector('.jd-ico').textContent=j[1];c.querySelector('.jd-nombre').textContent=j[2];c.querySelector('.jd-desc').textContent=j[3];c.querySelector('a').href=c.dataset.base+'#'+j[0];c.hidden=false;}var t=document.querySelector('.juego-tile.juego-'+j[0]);if(t){t.classList.add('es-dia');var b=document.createElement('span');b.className='badge-dia';b.textContent='Juego del día';t.appendChild(b);}})();</script>"
 
@@ -938,7 +938,7 @@ def construir_juegos(datos):
         ("escuadron", "🚀", "Escuadrón del saber", "Lleva tu flota de naves hacia la respuesta correcta y esquiva asteroides."),
         ("defensa", "🌎", "Defensa de la Tierra", "Caen meteoritos con respuestas: destruye el correcto antes de que choque."),
         ("pesca", "🎣", "Pesca de conceptos", "Baja el anzuelo y pesca el pez que trae la respuesta correcta."),
-        ("liebre", "🐇", "Corre, liebre", "Carrera sin fin por la sierra: esquiva nopales, junta semillas y pasa por el arco con la respuesta correcta."),
+        ("liebre", "🐇", "Corre, liebre", "Carrera libre por la sierra: esquiva nopales, junta semillas y responde preguntas para que tus poderes duren el doble."),
         ("carrera", "🏎️", "Carrera de autos", "Cada acierto avanza tu auto y tres seguidos dan turbo. En vivo con tu grupo o contra la computadora."),
         ("duelo", "⚔️", "Duelo 1 contra 1", "Reta a un compañero: las mismas 10 preguntas, cada quien en su celular. Gana quien acierte más."),
         ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),

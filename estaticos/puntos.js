@@ -16,7 +16,7 @@
     vof: ["Verdadero o falso relámpago", 2, "10 correctas o más (80 %) en 40 s", "+1 con racha de 10"],
     pesca: ["Pesca de conceptos", 2, "10 peces correctos y 2 errores o menos en difícil", "+1 con 15 peces"],
     defensa: ["Defensa de la Tierra", 2, "Aguantar 5 oleadas en difícil", "+1 con 8 oleadas"],
-    liebre: ["Corre, liebre", 2, "12 arcos correctos en una carrera en difícil", "+1 con 20 arcos"],
+    liebre: ["Corre, liebre", 2, "8 preguntas correctas en una carrera en difícil", "+1 con 12"],
     carrera: ["Carrera de autos", 2, "1.er lugar contra la computadora en difícil", "+1 sin errores"],
     ecuacion: ["Balancea la ecuación", 3, "80 % sin ayuda en difícil", ""],
     gallina: ["Gallina al otro lado", 3, "Llegar a la granja en difícil (si fallas retrocedes)", ""],
