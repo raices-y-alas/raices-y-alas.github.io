@@ -128,9 +128,10 @@
 
 
   // ---------- Registro en clase y constancia ----------
+  var P = null; // cuenta de alumno, cupones y racha (puntos.js); se conecta abajo
   var HORAS_CLASE = 8;
   function claseActiva() { var c = lee("clase", null); return c && Date.now() - c.t < HORAS_CLASE * 36e5 ? c : null; }
-  function miNombre() { var c = claseActiva(); return (c && c.n) || lee("cartas-nombre", ""); }
+  function miNombre() { var cu = lee("cuenta", null); if (cu && cu.n) return cu.n; var c = claseActiva(); return (c && c.n) || lee("cartas-nombre", ""); }
   function dosD(n) { return ("0" + n).slice(-2); }
   function fechaHora(t) { var d = new Date(t); return dosD(d.getDate()) + "/" + dosD(d.getMonth() + 1) + "/" + d.getFullYear() + " " + dosD(d.getHours()) + ":" + dosD(d.getMinutes()); }
   // Agrega al final de un juego la constancia (nombre, juego, resultado, hora y código) y, si hay clase, la envía.
@@ -138,7 +139,7 @@
     op = op || {};
     var t = op.t || Date.now(), caja = el("div", "constancia");
     cont.appendChild(caja);
-    var enviado = !!op.enviado, registrado = !!op.enviado;
+    var enviado = !!op.enviado, registrado = !!op.enviado, cuponHecho = false, nodoCupon = null;
     function pinta() {
       caja.innerHTML = "";
       var n = op.nombre || miNombre();
@@ -161,6 +162,9 @@
       var id = setInterval(tick, 1000); tick();
       caja.appendChild(el("p", "constancia-codigo", "Código: " + window.RANube.codigo(n, juego, resultado, t)));
       if (!registrado) { registrado = true; maratonMarca(); registraJuego(juego, materiaN, resultado, window.RANube.codigo(n, juego, resultado, t), n, t); }
+      // Cupón de puntos (solo una vez por constancia) si el juego se ganó en difícil. Ver puntos.js.
+      if (!cuponHecho && P) { cuponHecho = true; nodoCupon = P.cupon(op.cupon, juego); }
+      if (nodoCupon) caja.appendChild(nodoCupon);
       var c = claseActiva(), est = el("p", "constancia-dato");
       caja.appendChild(est);
       if (c && !enviado) {
@@ -490,7 +494,8 @@
     var b5 = el("button", "ajuste" + (a.anim === false ? " apagado" : ""), a.anim === false ? "🧘 Sin animaciones" : "✨ Animaciones");
     b5.onclick = function () { a.anim = a.anim === false; guarda("ajustes", a); aplicaAjustes(); barraAjustes(); };
     var b4 = el("a", "ajuste", "🏅 Mis insignias"); b4.href = "#progreso";
-    [b1, b2, b3, b5, b4].forEach(function (b) { cont.appendChild(b); });
+    var b6 = el("a", "ajuste", "🎟 Mis puntos"); b6.href = "#puntos";
+    [b1, b2, b3, b5, b4, b6].forEach(function (b) { cont.appendChild(b); });
   }
 
   // ---------- Sonidos y animaciones al acertar o fallar ----------
@@ -571,6 +576,7 @@
     if (materiaN) p.materias[materiaN] = (p.materias[materiaN] || 0) + 1;
     p.historial.unshift({ j: juego, m: materiaN || "", r: resultado, k: codigo, n: nombre, t: t });
     p.historial = p.historial.slice(0, 30);
+    if (P) { var ch = capHoy(), d = { j: String(juego).slice(0, 100), m: materiaN || "", r: String(resultado).slice(0, 200), k: codigo, t: t }; if (ch) d.cap = ch.n; P.registra(d); }
     var r = rachaDias(p);
     if (p.total >= 1) logro("primer", p);
     if (p.total >= 10) logro("diez", p);
@@ -668,7 +674,7 @@
               fin.appendChild(el("p", "quiz-puntos", "¡Lo lograste!"));
               fin.appendChild(el("p", null, movs + " movimientos en " + mmss(ms) + ". " + (record ? "¡Nuevo récord!" : "Tu mejor marca: " + mejor + " movimientos.")));
               if (estrellas === 3) logro("memo3");
-              constancia(fin, "Memorama (" + pares.length + " parejas)", m.n, "Completo en " + movs + " movimientos y " + mmss(ms), movs);
+              constancia(fin, "Memorama (" + pares.length + " parejas)", m.n, "Completo en " + movs + " movimientos y " + mmss(ms), movs, { cupon: { id: "memorama", gano: true, dif: st.nivel === "dificil", bono: ms < 120000 } });
               var otra = el("button", "boton", "Jugar otra vez"); otra.onclick = memorama; fin.appendChild(otra);
               panel.appendChild(fin); fin.scrollIntoView({ behavior: "smooth", block: "center" });
             }, 700);
@@ -759,7 +765,7 @@
             fin.appendChild(el("p", "quiz-puntos", "¡Todas!"));
             fin.appendChild(el("p", null, "Tiempo: " + mmss(ms) + ". " + (mejor == null || ms < mejor ? "¡Nuevo récord!" : "Tu mejor tiempo: " + mmss(mejor) + ".")));
             logro("sopa");
-            constancia(fin, "Sopa de letras" + (st.nivel === "dificil" ? " (difícil)" : st.nivel === "facil" ? " (fácil)" : ""), m.n, "Encontró las " + colocadas.length + " palabras en " + mmss(ms), colocadas.length);
+            constancia(fin, "Sopa de letras" + (st.nivel === "dificil" ? " (difícil)" : st.nivel === "facil" ? " (fácil)" : ""), m.n, "Encontró las " + colocadas.length + " palabras en " + mmss(ms), colocadas.length, { cupon: { id: "sopa", gano: true, dif: st.nivel === "dificil", bono: ms < 300000 } });
             var otra = el("button", "boton", "Otra sopa"); otra.onclick = sopa; fin.appendChild(otra);
             panel.appendChild(fin); fin.scrollIntoView({ behavior: "smooth", block: "center" });
           }, 300);
@@ -871,7 +877,7 @@
           caja.appendChild(el("p", null, (gano ? "La adivinaste en " + fila + (fila === 1 ? " intento. " : " intentos. ") : "") + (ingles ? meta + " significa: " : meta + ": ") + elegida[1]));
           caja.appendChild(el("p", "racha", "🔥 Racha: " + stats.racha + " · Ganadas: " + stats.ganadas));
           if (gano && fila <= 2) logro("palabra2");
-          constancia(caja, "Palabra secreta", m.n, gano ? "Adivinó " + meta + " en " + fila + " de " + INT + " intentos" : "No adivinó " + meta, gano ? INT + 1 - fila : 0);
+          constancia(caja, "Palabra secreta", m.n, gano ? "Adivinó " + meta + " en " + fila + " de " + INT + " intentos" : "No adivinó " + meta, gano ? INT + 1 - fila : 0, { cupon: { id: "palabra", gano: gano, dif: st.nivel === "dificil", bono: fila <= 3 } });
           var otra = el("button", "boton", "Otra palabra"); otra.onclick = palabra; caja.appendChild(otra);
           msg.textContent = ""; pistaB.hidden = true; teclado.hidden = true;
           panel.appendChild(caja); caja.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -905,7 +911,7 @@
     var caja = el("div", "quiz"); panel.appendChild(caja);
     function ronda() {
       caja.innerHTML = "";
-      if (n >= lista.length) { caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length)); constancia(caja, "Ordena la oración" + (st.nivel === "facil" ? " (fácil)" : st.nivel === "dificil" ? " (difícil)" : ""), "Inglés", bien + " de " + lista.length + " oraciones correctas", bien); var o = el("button", "boton", "Jugar otra vez"); o.onclick = ordena; caja.appendChild(o); return; }
+      if (n >= lista.length) { caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length)); constancia(caja, "Ordena la oración" + (st.nivel === "facil" ? " (fácil)" : st.nivel === "dificil" ? " (difícil)" : ""), "Inglés", bien + " de " + lista.length + " oraciones correctas", bien, { cupon: { id: "ordena", gano: bien >= lista.length * 0.8, dif: st.nivel === "dificil", bono: bien === lista.length } }); var o = el("button", "boton", "Jugar otra vez"); o.onclick = ordena; caja.appendChild(o); return; }
       caja.appendChild(el("p", "quiz-avance", "Oración " + (n + 1) + " de " + lista.length));
       var item = typeof lista[n] === "string" ? { o: lista[n] } : lista[n], meta = item.o, palabras = meta.split(" ");
       var linea = el("div", "linea"), banco = el("div", "banco");
@@ -945,7 +951,7 @@
     var caja = el("div", "quiz"); panel.appendChild(caja);
     function ronda() {
       caja.innerHTML = "";
-      if (n >= lista.length) { caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length)); constancia(caja, "Escribe en inglés", "Inglés", bien + " de " + lista.length + " palabras", bien); var o = el("button", "boton", "Jugar otra vez"); o.onclick = escribe; caja.appendChild(o); return; }
+      if (n >= lista.length) { caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length)); constancia(caja, "Escribe en inglés", "Inglés", bien + " de " + lista.length + " palabras", bien, { cupon: { id: "escribe", gano: bien >= lista.length * 0.8, dif: st.nivel === "dificil", bono: bien === lista.length } }); var o = el("button", "boton", "Jugar otra vez"); o.onclick = escribe; caja.appendChild(o); return; }
       var w = lista[n], intento = 0;
       caja.appendChild(el("p", "quiz-avance", "Palabra " + (n + 1) + " de " + lista.length));
       var fig = el("p", "emoji-grande"); fig.appendChild(imagen(w[0], "escribe-img")); caja.appendChild(fig);
@@ -1405,7 +1411,7 @@
         caja.appendChild(el("p", "papa-etiqueta", "Para repasar"));
         var ul = el("ul", "clas-errores"); fallos.forEach(function (t) { ul.appendChild(el("li", null, t)); }); caja.appendChild(ul);
       }
-      constancia(caja, "Examen de nivel " + st.nivel + (sec.p[1] ? "" : " (sin pronunciación)"), "Inglés", (paso ? "Aprobó el nivel " + st.nivel : "No aprobó el nivel " + st.nivel) + ": " + bien + " de " + preg.length + " (" + pct + " %)", bien);
+      constancia(caja, "Examen de nivel " + st.nivel + (sec.p[1] ? "" : " (sin pronunciación)"), "Inglés", (paso ? "Aprobó el nivel " + st.nivel : "No aprobó el nivel " + st.nivel) + ": " + bien + " de " + preg.length + " (" + pct + " %)", bien, { cupon: { id: "repaso", gano: paso, dif: ["B1", "B2", "C1", "C2"].indexOf(st.nivel) >= 0, base: { B1: 1, B2: 2, C1: 3, C2: 3 }[st.nivel] || 1 } });
       var o = el("button", "boton", "Hacer otro examen"); o.onclick = examenNivel; caja.appendChild(o);
     }
     pregunta();
@@ -1477,12 +1483,12 @@
         caja.appendChild(el("p", "papa-etiqueta", "Para repasar"));
         var ul = el("ul", "clas-errores"); fallos.forEach(function (t) { ul.appendChild(el("li", null, t)); }); caja.appendChild(ul);
       }
-      constancia(caja, "Repaso de verbos (" + st.verbos + ")", "Inglés", (pct >= 80 ? "Domina " : "Practicó ") + nombre + ": " + bien + " de " + lista.length + " (" + pct + " %)", bien);
+      constancia(caja, "Repaso de verbos (" + st.verbos + ")", "Inglés", (pct >= 80 ? "Domina " : "Practicó ") + nombre + ": " + bien + " de " + lista.length + " (" + pct + " %)", bien, { cupon: { id: "verbos", gano: pct >= 80, dif: lista.length >= 20, bono: pct === 100 } });
       var o = el("button", "boton", "Otro repaso de verbos"); o.onclick = repasoVerbos; caja.appendChild(o);
     }
     pregunta();
   }
-  var juegos = { progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
+  var juegos = { puntos: function () { if (P) P.pagina(); }, progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
     cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas(api(), arg); } };
   function api() {
     return { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, explosion: explosion,
@@ -1491,6 +1497,8 @@
   var cerrarCartas = null;
   // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
   var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, chipsNivel: chipsNivel };
+  // Cuenta opcional de alumno, cupones y racha diaria (estaticos/puntos.js).
+  P = window.RAPuntos ? window.RAPuntos({ el: el, lee: lee, guarda: guarda, aviso: aviso, cabecera: cabecera, panel: panel, efecto: efecto }) : null;
   if (window.RAJuegosExtra) window.RAJuegosExtra(herramientas);
   // Juegos de acción con preguntas (estaticos/juegos-arcade.js).
   if (window.RAJuegosArcade) window.RAJuegosArcade(herramientas);
@@ -1511,5 +1519,6 @@
   aplicaTemaHoy(); barraTema();
   aplicaLibro(); barraLibro();
   barraClase();
+  if (P) P.barra();
   ruta();
 })();

@@ -29,7 +29,11 @@ window.RANube = (function () {
     promesa = cargar().then(function (B) {
       var u = B.auth.currentUser;
       return (u ? Promise.resolve(u) : B.F.signInAnonymously(B.auth).then(function (c) { return c.user; }))
-        .then(function (user) { return { uid: user.uid, F: B.F, db: B.db }; });
+        .then(function (user) {
+          // Desfase entre el reloj del teléfono y el del servidor (los puntos usan la hora del servidor).
+          try { B.F.onValue(B.F.ref(B.db, ".info/serverTimeOffset"), function (x) { desfase = x.val() || 0; }); } catch (e) {}
+          return { uid: user.uid, F: B.F, db: B.db };
+        });
     });
     promesa.catch(function () { promesa = null; });
     return promesa;
@@ -117,6 +121,66 @@ window.RANube = (function () {
       return function () { vivo = false; if (quitar) quitar(); };
     }
   };
+
+  // Cuentas de alumno (opcionales, clave + PIN), cupones y racha diaria. Ver estaticos/puntos.js.
+  // puntos/parcial = { n, desde } · puntos/claves/<CLAVE> = { n, g, p (ya eligió PIN) } · puntos/pins/<CLAVE> = huella del PIN
+  // puntos/sesiones/<CLAVE>/<uid> = huella (cada celular donde entró) · puntos/dias/<CLAVE>/<AAAA-MM-DD> = { j, t }
+  // puntos/cupones/<CLAVE>/<CÓDIGO> = { id, j, p, t, par, c (canjeado) } · puntos/constancias/<CLAVE>/<id> = { j, m, r, k, t, cap }
+  var desfase = 0;
+  function ahora() { return Date.now() + desfase; }
+  function huella(clave, pin) {
+    var txt = "RyA|" + clave + "|" + pin;
+    if (window.crypto && crypto.subtle && window.TextEncoder) return crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); });
+    return Promise.reject(new Error("Este navegador no puede guardar el PIN de forma segura."));
+  }
+  function lpLee() { try { return JSON.parse(localStorage.getItem("ra-puntos-local")) || {}; } catch (e) { return {}; } }
+  function lpRuta(o, ruta, crea) { var p = ruta.split("/"); for (var i = 0; i < p.length - 1; i++) { if (o[p[i]] == null) { if (!crea) return [null, null]; o[p[i]] = {}; } o = o[p[i]]; } return [o, p[p.length - 1]]; }
+  function lpGet(ruta) { if (!ruta) return Promise.resolve(lpLee()); var r = lpRuta(lpLee(), ruta, false); return Promise.resolve(r[0] ? (r[0][r[1]] == null ? null : JSON.parse(JSON.stringify(r[0][r[1]]))) : null); }
+  function lpUpd(cambios) { var t = lpLee(); Object.keys(cambios).forEach(function (k) { var r = lpRuta(t, k, true); if (cambios[k] == null) delete r[0][r[1]]; else r[0][r[1]] = cambios[k]; }); localStorage.setItem("ra-puntos-local", JSON.stringify(t)); return Promise.resolve(); }
+  function lpUid() { var id = sessionStorage.getItem("ra-id-puntos-local") || ("L" + Math.random().toString(36).slice(2, 10)); sessionStorage.setItem("ra-id-puntos-local", id); return id; }
+  // Acceso a la base: en local (?local=1) todo vive en este navegador; si no, en Firebase.
+  var BD = local ? {
+    uid: function () { return Promise.resolve(lpUid()); },
+    get: lpGet,
+    upd: function (c) {
+      // Imita las reglas que importan para probar: el PIN debe coincidir y no se pisa un cupón.
+      return Promise.all(Object.keys(c).map(function (k) { var m = k.match(/^sesiones\/([^/]+)\/[^/]+$/); return m && c[k] ? lpGet("pins/" + m[1]).then(function (h) { if ((c["pins/" + m[1]] || h) !== c[k]) throw new Error("PERMISSION_DENIED"); }) : null; })).then(function () { return lpUpd(c); });
+    },
+    push: function (ruta, v) { var o = {}; o[ruta + "/r" + Date.now() + Math.random().toString(36).slice(2, 5)] = v; return lpUpd(o); }
+  } : {
+    uid: function () { return conectar().then(function (N) { return N.uid; }); },
+    get: function (ruta) { return conectar().then(function (N) { return N.F.get(N.F.ref(N.db, "puntos" + (ruta ? "/" + ruta : ""))).then(function (x) { return x.val(); }); }); },
+    upd: function (c) { return conectar().then(function (N) { var o = {}; Object.keys(c).forEach(function (k) { o[k] = c[k]; }); return N.F.update(N.F.ref(N.db, "puntos"), o); }); },
+    push: function (ruta, v) { return conectar().then(function (N) { return N.F.push(N.F.ref(N.db, "puntos/" + ruta), v); }); }
+  };
+  function uno(ruta, v) { var o = {}; o[ruta] = v; return BD.upd(o); }
+  var puntos = {
+    ahora: ahora,
+    parcial: function () { return BD.get("parcial"); },
+    ponParcial: function (v) { return uno("parcial", v); },
+    // Alumno
+    cuenta: function (c) { return BD.get("claves/" + c); },
+    entrar: function (c, pin, primera) {
+      return Promise.all([huella(c, pin), BD.uid()]).then(function (r) {
+        var o = {}; o["sesiones/" + c + "/" + r[1]] = r[0];
+        if (primera) { o["pins/" + c] = r[0]; o["claves/" + c + "/p"] = true; }
+        return BD.upd(o);
+      });
+    },
+    salir: function (c) { return BD.uid().then(function (u) { return uno("sesiones/" + c + "/" + u, null); }); },
+    sigoDentro: function (c) { return BD.uid().then(function (u) { return BD.get("sesiones/" + c + "/" + u); }).then(function (v) { return !!v; }); },
+    dia: function (c, k, j) { return uno("dias/" + c + "/" + k, { j: j, t: ahora() }); },
+    misDias: function (c) { return BD.get("dias/" + c); },
+    cupon: function (c, k, d) { d.t = ahora(); return BD.get("cupones/" + c + "/" + k).then(function (ya) { if (ya) throw new Error("repetido"); return uno("cupones/" + c + "/" + k, d); }).then(function () { return d; }); },
+    misCupones: function (c) { return BD.get("cupones/" + c); },
+    constancia: function (c, d) { return BD.push("constancias/" + c, d); },
+    // Docente
+    todo: function () { return BD.get(""); },
+    alta: function (lista) { var o = {}; lista.forEach(function (a) { o["claves/" + a.c] = { n: a.n, g: a.g, p: false }; }); return BD.upd(o); },
+    restablece: function (c) { var o = {}; o["pins/" + c] = null; o["sesiones/" + c] = null; o["claves/" + c + "/p"] = false; return BD.upd(o); },
+    borra: function (c) { var o = {}; ["claves", "pins", "sesiones", "dias", "cupones", "constancias"].forEach(function (k) { o[k + "/" + c] = null; }); return BD.upd(o); },
+    canjea: function (c, k, si) { return uno("cupones/" + c + "/" + k + "/c", si ? ahora() : null); }
+  };
   // Salas de juego multijugador (salas/<CÓDIGO>): cartas y papa caliente.
   function backendLocal() {
     var id = sessionStorage.getItem("ra-cartas-id") || ("l" + Math.random().toString(36).slice(2, 9));
@@ -167,5 +231,5 @@ window.RANube = (function () {
     return conexion;
   }
 
-  return { conectar: conectar, codigo: codigo, clase: clase, local: local, salas: salas, docente: docente };
+  return { conectar: conectar, codigo: codigo, clase: clase, local: local, salas: salas, docente: docente, puntos: puntos };
 })();
