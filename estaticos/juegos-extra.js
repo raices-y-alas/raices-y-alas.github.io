@@ -1267,6 +1267,8 @@ window.RAJuegosExtra = function (H) {
         if (!dibujo && ui.L) ui.L.pinta(s.t);
         var ac = (s.ac || {})["r" + s.r] || {};
         if (ac[yo] != null && !dibujo && !ui.yaDije) { ui.yaDije = true; if (ui.aviso) { ui.aviso.textContent = "¡Adivinaste! Es «" + desofusca(s.w) + "». Ya no la escribas en el chat."; ui.aviso.className = "dib-aviso ok fuerte"; } }
+        // Intentos que llegan de celulares con la versión anterior del juego: el anfitrión descubre sus letras.
+        if (esHost && s.g) { var pal = desofusca(s.w || ""); Object.keys(s.g).forEach(function (k) { if (gHechos[k]) return; gHechos[k] = 1; if (pal && s.g[k] && s.g[k].x) descubre(s, pal, s.g[k].x); }); }
         var faltan = ids.filter(function (id) { return id !== quien && ac[id] == null; });
         if (esHost && ids.length > 1 && !faltan.length) cierraTurno(s.r);
       }
@@ -1285,6 +1287,15 @@ window.RAJuegosExtra = function (H) {
       box.appendChild(el("p", "nota-reco", "Sin enlaces ni groserías. Máximo 60 letras."));
       ui.form.onsubmit = function (e) { e.preventDefault(); mensaje(ui.inp.value); };
     }
+    function letrasDe(palabra) { var hay = {}; palabra.split("").forEach(function (ch) { var bb = baseL(ch); if (/[a-zñ]/.test(bb)) hay[bb.toUpperCase()] = 1; }); return Object.keys(hay); }
+    // Como en el ahorcado. Para no regalar la palabra: cada intento descubre hasta 2 letras y nunca más de la mitad.
+    function descubre(s, palabra, t) {
+      var hay = letrasDe(palabra), le = s.le = s.le || {}, nuevas = 0;
+      var tope = Math.max(1, Math.floor(hay.length / 2)) - Object.keys(le).length;
+      String(t).split("").forEach(function (ch) { var L = baseL(ch).toUpperCase(); if (hay.indexOf(L) >= 0 && !le[L] && nuevas < 2 && nuevas < tope) { le[L] = true; nuevas++; sala.poner("le/" + L, true); } });
+      return nuevas;
+    }
+    var gHechos = {};
     function avisa(t, cls) { if (!ui.aviso) return; ui.aviso.textContent = t; ui.aviso.className = "dib-aviso" + (cls ? " " + cls : ""); }
     function mensaje(txt) {
       var s = sAct, t = String(txt || "").trim(); if (!s || !t) return;
@@ -1310,11 +1321,8 @@ window.RAJuegosExtra = function (H) {
         sonido(300, 0.06, "sine", 0.04);
         // Como en el ahorcado: las letras del intento que están en la palabra se quedan descubiertas para todos.
         if (t.length <= palabra.length + 2) {
-          // Para que no se regale la palabra: cada intento descubre hasta 2 letras y nunca más de la mitad.
-          var hay = {}, le = s.le || {}, nuevas = 0;
-          palabra.split("").forEach(function (ch) { var bb = baseL(ch); if (/[a-zñ]/.test(bb)) hay[bb.toUpperCase()] = 1; });
-          var tope = Math.max(1, Math.floor(Object.keys(hay).length / 2)) - Object.keys(le).length;
-          t.split("").forEach(function (ch) { var L = baseL(ch).toUpperCase(); if (hay[L] && !le[L] && nuevas < 2 && nuevas < tope) { le[L] = true; nuevas++; sala.poner("le/" + L, true); } });
+          var nuevas = descubre(s, palabra, t), tope = nuevas;
+          if (!nuevas) tope = Math.max(1, Math.floor(letrasDe(palabra).length / 2)) - Object.keys(s.le || {}).length;
           avisa(nuevas ? "No es, pero descubriste " + nuevas + (nuevas === 1 ? " letra." : " letras.") : tope <= 0 ? "No es. Ya no hay más pistas: ¡fíjate en el dibujo!" : "No es. Intenta otra vez.");
         } else avisa("No es. Escribe solo la palabra para descubrir letras.");
       }
