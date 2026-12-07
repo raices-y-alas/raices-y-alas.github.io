@@ -22,25 +22,29 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Raíces y Alas">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
+<script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
-<link rel="stylesheet" href="estilos.css?v=12ece467">
+<link rel="stylesheet" href="estilos.css?v=66b149d7">
 </head>
 <body>
 <header class="barra">
   <a class="marca" href="index.html"><span class="marca-nombre">Raíces y Alas</span><span class="marca-lema">de las aulas al mundo</span></a>
-  <nav>
-    <a href="index.html">Inicio</a>
-    <a href="trabajos.html">Trabajos</a>
-    <a href="material.html">Material</a>
-    <a href="glosario.html">Glosario</a>
-    <a href="juegos.html">Juegos</a>
-    <a href="convocatorias.html">Convocatorias</a>
-    <a href="orientacion.html">Orientación</a>
-    <a href="autores/index.html">Autores</a>
-    <a href="acerca.html">Acerca</a>
-    <a href="buscar.html" aria-label="Buscar">🔍</a>
+  <nav class="menu" aria-label="Menú principal">
+    <a class="menu-top" href="index.html">Inicio</a>
+    <a class="menu-top" href="trabajos.html">Trabajos</a>
+    <a class="menu-top" href="juegos.html">Juegos</a>
+    <a class="menu-top" href="material.html">Material</a>
+    <button type="button" class="menu-boton" id="boton-menu" aria-expanded="false" aria-controls="menu-panel"><span aria-hidden="true">☰</span> <span class="solo-pc">Más</span><span class="solo-cel">Menú</span></button>
+    <a class="menu-icono" href="buscar.html" aria-label="Buscar" title="Buscar">🔍</a>
+    <button type="button" class="menu-icono" id="boton-acc" aria-expanded="false" aria-controls="panel-acc" aria-label="Accesibilidad: letra, colores y sonido" title="Accesibilidad">Aa</button>
   </nav>
+  <div id="menu-panel" class="menu-panel" hidden>
+    <div class="menu-grupo"><p class="menu-titulo">Descubre</p><a href="index.html"><span class="menu-ico" aria-hidden="true">🏠</span><span><strong>Inicio</strong><small>La portada y lo más nuevo</small></span></a><a href="trabajos.html"><span class="menu-ico" aria-hidden="true">📰</span><span><strong>Trabajos</strong><small>Escritos, carteles y proyectos</small></span></a><a href="autores/index.html"><span class="menu-ico" aria-hidden="true">✍️</span><span><strong>Autores</strong><small>Quiénes escriben aquí</small></span></a></div>
+    <div class="menu-grupo"><p class="menu-titulo">Aprende</p><a href="juegos.html"><span class="menu-ico" aria-hidden="true">🎮</span><span><strong>Juegos</strong><small>Repasa jugando desde el celular</small></span></a><a href="material.html"><span class="menu-ico" aria-hidden="true">📚</span><span><strong>Material</strong><small>Libros, apuntes y guías</small></span></a><a href="glosario.html"><span class="menu-ico" aria-hidden="true">🔤</span><span><strong>Glosario</strong><small>Palabras de ciencia explicadas</small></span></a></div>
+    <div class="menu-grupo"><p class="menu-titulo">Tu futuro</p><a href="convocatorias.html"><span class="menu-ico" aria-hidden="true">🏆</span><span><strong>Convocatorias</strong><small>Concursos, ferias y becas</small></span></a><a href="orientacion.html"><span class="menu-ico" aria-hidden="true">🧭</span><span><strong>Orientación</strong><small>Test y carreras para ti</small></span></a></div>
+    <div class="menu-grupo"><p class="menu-titulo">El proyecto</p><a href="acerca.html"><span class="menu-ico" aria-hidden="true">🌱</span><span><strong>Acerca</strong><small>Qué es Raíces y Alas</small></span></a><a href="noticias.html"><span class="menu-ico" aria-hidden="true">🗞️</span><span><strong>Noticias</strong><small>La noticia de la semana</small></span></a><a href="buscar.html"><span class="menu-ico" aria-hidden="true">🔍</span><span><strong>Buscar</strong><small>Encuentra cualquier tema</small></span></a></div>
+  </div>
+  <div id="panel-acc" class="panel-acc" role="dialog" aria-label="Accesibilidad" hidden></div>
 </header>
 <main>
 <figure class="foto-cabecera"><img src="fotos/banner-convocatorias.jpg" alt="" width="1280" height="400"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Trail_left_by_BlueWalker_3_over_Observatorio_Astronomico_Nacional,_San_Pedro_Martir,_Mexico_(ann23034a).jpg" target="_blank" rel="noopener">I. Plauchu-Frayn</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>, vía Wikimedia Commons</figcaption></figure><section class="autor">
@@ -153,6 +157,7 @@
   <p>Raíces y Alas: de las aulas al mundo. Proyecto de Luis Enrique Báez Padilla.</p>
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
+<script src="accesibilidad.js?v=4c2442f5" defer></script>
 <script src="animaciones.js?v=61d6f41f" defer></script>
 <script src="instalar.js?v=bf8d3de8" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});</script>

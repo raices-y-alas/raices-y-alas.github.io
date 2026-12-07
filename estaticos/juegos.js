@@ -471,9 +471,10 @@
     if (location.hash.slice(1).split("/")[0] === a.juego) ruta(); else location.hash = a.juego;
   }
 
-  // ---------- Ajustes: sonido, modo oscuro y letra grande ----------
-  function ajustes() { return lee("ajustes", { sonido: true, tema: "claro", letra: false }); }
+  // ---------- Ajustes: ahora en el panel de accesibilidad del sitio (accesibilidad.js); aquí solo un acceso ----------
+  function ajustes() { var a = lee("ajustes", {}) || {}; if (a.sonido === undefined) a.sonido = true; if (!a.tema) a.tema = "claro"; return a; }
   function aplicaAjustes() {
+    if (window.RAAcc) return window.RAAcc.aplica();
     var a = ajustes(), h = document.documentElement;
     var oscuro = a.tema === "oscuro" || (a.tema === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
     h.classList.toggle("oscuro", !!oscuro); h.classList.toggle("letra-grande", !!a.letra);
@@ -484,19 +485,13 @@
     var cont = $("#juegos-ajustes"); if (!cont) return;
     cont.innerHTML = "";
     var a = ajustes();
-    var b1 = el("button", "ajuste" + (a.sonido ? "" : " apagado"), a.sonido ? "🔊 Sonido" : "🔇 Silencio");
-    b1.onclick = function () { a.sonido = !a.sonido; guarda("ajustes", a); barraAjustes(); if (a.sonido) efecto("bien"); };
-    var temas = { claro: "☀️ Claro", oscuro: "🌙 Oscuro", auto: "🌓 Automático" }, sigT = { claro: "oscuro", oscuro: "auto", auto: "claro" };
-    var b2 = el("button", "ajuste", temas[a.tema] || temas.claro);
-    b2.onclick = function () { a.tema = sigT[a.tema] || "oscuro"; guarda("ajustes", a); aplicaAjustes(); barraAjustes(); };
-    var b3 = el("button", "ajuste" + (a.letra ? " activo" : ""), a.letra ? "🔠 Letra grande" : "🔡 Letra normal");
-    b3.onclick = function () { a.letra = !a.letra; guarda("ajustes", a); aplicaAjustes(); barraAjustes(); };
-    var b5 = el("button", "ajuste" + (a.anim === false ? " apagado" : ""), a.anim === false ? "🧘 Sin animaciones" : "✨ Animaciones");
-    b5.onclick = function () { a.anim = a.anim === false; guarda("ajustes", a); aplicaAjustes(); barraAjustes(); };
+    var b1 = el("button", "ajuste", "Aa Letra, colores y sonido " + (a.sonido === false ? "🔇" : "🔊"));
+    b1.title = "Abre el panel de accesibilidad (también está en el botón Aa de arriba)";
+    b1.onclick = function () { if (window.RAAcc) window.RAAcc.abre(); };
     var b4 = el("a", "ajuste", "🏅 Mis insignias"); b4.href = "#progreso";
     var b6 = el("a", "ajuste", "🎟 Mis puntos"); b6.href = "#puntos";
     var b7 = el("a", "ajuste", "📒 Mis errores"); b7.href = "#cuaderno";
-    [b1, b2, b3, b5, b4, b6, b7].forEach(function (b) { cont.appendChild(b); });
+    [b1, b4, b6, b7].forEach(function (b) { cont.appendChild(b); });
   }
 
   // ---------- Sonidos y animaciones al acertar o fallar ----------
@@ -1519,7 +1514,7 @@
   var t = $("#reto-titulo"); if (t) t.textContent = r.titulo + " · " + r.materia;
   var hechos = lee("retos", {}); var est = $("#reto-estado");
   if (est && hechos[semana] != null) est.textContent = "✓ Ya lo hiciste: " + hechos[semana] + "/" + r.preguntas.length;
-  aplicaAjustes(); barraAjustes();
+  aplicaAjustes(); barraAjustes(); document.addEventListener("ra-ajustes", barraAjustes);
   aplicaTemaHoy(); barraTema();
   aplicaLibro(); barraLibro();
   barraClase();
