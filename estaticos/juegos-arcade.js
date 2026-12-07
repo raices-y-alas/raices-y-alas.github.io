@@ -1,6 +1,6 @@
 // Juegos de acción con preguntas: Gallina al otro lado, Escuadrón del saber,
 // Defensa de la Tierra, Pesca de conceptos, Carrera de autos (en vivo por sala)
-// y Ruleta del saber (solo o contra otra persona). Usan el banco de "retos" y de "vof" de cada materia.
+// Ruleta del saber (solo o contra otra persona) y Corre, liebre (carrera sin fin de 3 carriles). Usan el banco de "retos" y de "vof" de cada materia.
 // juegos.js llama a RAJuegosArcade con sus herramientas, igual que RAJuegosExtra.
 window.RAJuegosArcade = function (H) {
   var D = H.D, el = H.el, panel = H.panel, MATERIAS = H.MATERIAS;
@@ -1323,7 +1323,354 @@ window.RAJuegosArcade = function (H) {
       }
     }
   }
+
+  // ======================================================================
+  // Corre, liebre: carrera sin fin de 3 carriles por la sierra.
+  // Cada tanto llega un arco con tres letreros: hay que pasar por el
+  // carril de la respuesta correcta. Se esquivan nopales, piedras y ramas
+  // y se juntan semillas. Diseño propio (liebre del semidesierto).
+  // ======================================================================
+  var liebreEstado = { materia: MATERIAS[0].n, nivel: "medio" };
+  var LIE_NIV = {
+    facil: { v0: 8, vmax: 12, acel: 0.06, vidas: 4, obst: 0.55 },
+    medio: { v0: 10, vmax: 15, acel: 0.09, vidas: 3, obst: 0.75 },
+    dificil: { v0: 12, vmax: 18, acel: 0.12, vidas: 3, obst: 0.95 }
+  };
+  var LIE_GANA = 12, LIE_BONO = 20;
+  function liebre() {
+    var st = liebreEstado, m = materia(st.materia), N = LIE_NIV[st.nivel] || LIE_NIV.medio, recK = st.materia + "|" + st.nivel;
+    cabecera("Corre, liebre", "Carrera sin fin por la sierra. Cambia de carril, salta y agáchate para esquivar, y pasa por el arco que tiene la respuesta correcta.");
+    panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; liebre(); }));
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; liebre(); }, { facil: "4 vidas, más lento", medio: "3 vidas", dificil: "más rápido y más obstáculos" }));
+    var preguntas = banco(st.materia, { max: 40 });
+    var zona = el("div", "quiz esc-zona lie"); tema(zona, m); panel.appendChild(zona);
+    if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
+    inicio(zona, m, "🐇 ¡A correr!", "Desliza el dedo (o usa las flechas): ← → cambias de carril, ↑ saltas las piedras y ↓ te agachas bajo las ramas. A los nopales solo se les esquiva. Cuando llegue el arco, pasa por el letrero correcto. Tienes " + N.vidas + " vidas.", "lie-record", recK, jugar);
+
+    function jugar() {
+      zona.innerHTML = "";
+      var sig = cola(preguntas), q = null, num = 0, bien = 0, mal = 0, errores = [], pts = 0, semillas = 0, dist = 0, fin = false, pausa = false;
+      var vidas = N.vidas, v = N.v0, t = 0, inv = 0, racha = 0;
+      var P = panelPregunta(zona);
+      var carriles = el("div", "lie-ops"); zona.appendChild(carriles);
+      var campo = el("div", "esc-campo lie-campo"); zona.appendChild(campo);
+      var L = lienzo(campo, 1.25, 0.6), c = L.ctx;
+      var hud = el("div", "esc-hud lie-hud"); campo.appendChild(hud);
+      var hV = el("span"), hP = el("span"); hud.appendChild(hV); hud.appendChild(hP);
+      var bPausa = boton("⏸", "lie-pausa", function () { alterna(); }); campo.appendChild(bPausa);
+      var aviso = el("div", "esc-aviso"); campo.appendChild(aviso);
+      var velo = el("div", "lie-velo"); velo.hidden = true; campo.appendChild(velo);
+      var pie = el("div", "esc-pie lie-pie"); zona.appendChild(pie);
+      // Botones de control: responden al tocar (pointerdown) y también con teclado (Enter).
+      function control(txt, etiqueta, f) {
+        var b = boton(txt, "esc-flecha", function (e) { if (!e || e.detail === 0) f(); });
+        b.setAttribute("aria-label", etiqueta);
+        b.addEventListener("pointerdown", function (e) { e.preventDefault(); f(); });
+        pie.appendChild(b);
+      }
+      control("◀", "Carril de la izquierda", function () { carril(-1); }); control("⤒", "Saltar", function () { salta(); });
+      control("⤓", "Agacharse", function () { agacha(); }); control("▶", "Carril de la derecha", function () { carril(1); });
+      var fb = el("p", "quiz-explica"); zona.appendChild(fb);
+      try { zona.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+
+      // Mundo: z = distancia hacia adelante (en unidades), x = carril −1, 0, 1.
+      var LEJOS = 80, CAM = 6, objetos = [], deco = [], polvo = [], proxObst = 18, esperaArco = 0, arcoVivo = null;
+      var jug = { x: 0, meta: 0, y: 0, vy: 0, agacha: 0, golpe: 0 };
+      function avisa(txt, cls) { aviso.textContent = txt; aviso.className = "esc-aviso ver " + cls; clearTimeout(avisa.t); avisa.t = setTimeout(function () { aviso.className = "esc-aviso"; }, 1000); }
+      function carril(d) { if (fin || pausa) return; jug.meta = Math.max(-1, Math.min(1, jug.meta + d)); sonido(d < 0 ? 420 : 480, 0.05, "triangle", 0.04); }
+      function salta() { if (fin || pausa || jug.y > 0.01) return; jug.vy = 6.2; jug.agacha = 0; sonido(600, 0.1, "square", 0.04); }
+      function agacha() { if (fin || pausa) return; jug.agacha = 0.75; if (jug.y > 0) jug.vy = Math.min(jug.vy, -8); sonido(260, 0.08, "triangle", 0.04); }
+      function alterna() {
+        if (fin) return; pausa = !pausa; bPausa.textContent = pausa ? "▶" : "⏸"; velo.hidden = !pausa; velo.textContent = pausa ? "En pausa · toca ▶ para seguir" : "";
+        if (!pausa) { ultimo = performance.now(); requestAnimationFrame(cuadro); }
+      }
+      // Gestos en el lienzo
+      var ini = null;
+      L.cv.addEventListener("pointerdown", function (e) { e.preventDefault(); ini = { x: e.clientX, y: e.clientY, hecho: false }; try { L.cv.setPointerCapture(e.pointerId); } catch (er) {} });
+      L.cv.addEventListener("pointermove", function (e) {
+        if (!ini || ini.hecho) return; var dx = e.clientX - ini.x, dy = e.clientY - ini.y;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 28) return; ini.hecho = true;
+        if (Math.abs(dx) > Math.abs(dy)) carril(dx > 0 ? 1 : -1); else if (dy < 0) salta(); else agacha();
+      });
+      L.cv.addEventListener("pointerup", function (e) {
+        if (ini && !ini.hecho) { var r = L.cv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width; if (fx < 0.33) carril(-1); else if (fx > 0.67) carril(1); else salta(); }
+        ini = null;
+      });
+      function tecla(e) {
+        if (!zona.isConnected) return quita();
+        var k = e.key;
+        if (k === "ArrowLeft" || k === "a") carril(-1); else if (k === "ArrowRight" || k === "d") carril(1);
+        else if (k === "ArrowUp" || k === " " || k === "w") salta(); else if (k === "ArrowDown" || k === "s") agacha();
+        else if (k === "p" || k === "Escape") alterna(); else return;
+        e.preventDefault();
+      }
+      function oculta() { if (document.hidden && !pausa && !fin) alterna(); }
+      function quita() { document.removeEventListener("keydown", tecla); document.removeEventListener("visibilitychange", oculta); L.quita(); }
+      document.addEventListener("keydown", tecla); document.addEventListener("visibilitychange", oculta);
+
+      // Preguntas: siempre 3 respuestas, una por carril (en V/F, el carril de en medio va cerrado).
+      function nueva() {
+        num++;
+        var base = sig(), idx = base.o.map(function (_, i) { return i; });
+        if (!base.vf) {
+          var malas = mezcla(idx.filter(function (i) { return i !== base.r; })).slice(0, 2);
+          idx = mezcla([base.r].concat(malas));
+        }
+        var o = idx.map(function (i) { return base.o[i]; }), r = idx.indexOf(base.r);
+        if (base.vf) { o = [o[0], null, o[1]]; r = r === 0 ? 0 : 2; }
+        q = { p: base.p, o: o, r: r, e: base.e, orig: base };
+        P.num.textContent = "Arco " + num; P.preg.textContent = q.p;
+        carriles.innerHTML = "";
+        ["◀", "▲", "▶"].forEach(function (f, i) {
+          var d = el("div", "lie-op" + (o[i] == null ? " cerrado" : ""));
+          d.appendChild(el("span", "lie-flecha", f)); d.appendChild(el("span", null, o[i] == null ? "🌵 cerrado" : o[i]));
+          carriles.appendChild(d);
+        });
+        esperaArco = 4;
+      }
+      function marcaCarril() { var k = Math.round(jug.x) + 1; Array.prototype.forEach.call(carriles.children, function (d, i) { d.classList.toggle("aqui", i === k); }); }
+
+      function pega(txt) {
+        if (inv > 0) return;
+        vidas--; inv = 1.6; jug.golpe = 0.5; racha = 0; efecto("mal");
+        sonido(180, 0.25, "sawtooth", 0.06); avisa(txt, "mal");
+        if (navigator.vibrate) try { navigator.vibrate(120); } catch (e) {}
+        if (vidas <= 0) setTimeout(termina, 600);
+      }
+      function cruzaArco(a) {
+        var k = Math.round(jug.x) + 1, ok = k === a.q.r;
+        a.paso = true;
+        Array.prototype.forEach.call(carriles.children, function (d, i) { if (i === a.q.r) d.classList.add("correcta"); else if (i === k) d.classList.add("incorrecta"); });
+        if (ok) {
+          bien++; racha++; var g = 100 + Math.min(racha - 1, 5) * 20; pts += g;
+          avisa("¡Correcto! +" + g, "ok"); efecto("bien"); sonido(660, 0.08, "square", 0.05); setTimeout(function () { sonido(990, 0.12, "square", 0.05); }, 90);
+          fb.textContent = q.e ? "✓ " + q.e : "✓ ¡Bien!"; fb.className = "quiz-explica ok";
+          for (var i = 0; i < 18; i++) polvo.push({ x: jug.x, z: 0.5, y: 1 + Math.random(), vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3, vida: 1, col: ["#ffd43b", "#69db7c", "#74c0fc"][i % 3] });
+        } else {
+          mal++; errores.push({ p: q.p, o: q.o.filter(function (x) { return x != null; }), r: q.o.filter(function (x) { return x != null; }).indexOf(q.o[q.r]), e: q.e });
+          fb.textContent = (q.o[k] == null ? "Ese carril estaba cerrado. " : "Pasaste por «" + q.o[k] + "». ") + "La respuesta era: " + q.o[q.r] + (q.e ? ". " + q.e : ""); fb.className = "quiz-explica mal";
+          inv = 0; pega("✗ Arco equivocado");
+        }
+        if (vidas > 0) setTimeout(function () { if (!fin) nueva(); }, 700);
+      }
+
+      // Generación del camino
+      function hayArcoCerca(z) { return objetos.some(function (o) { return o.tipo === "arco" && Math.abs(o.z - z) < 9; }); }
+      function generaObst(z) {
+        if (hayArcoCerca(z)) return;
+        var libres = mezcla([-1, 0, 1]), n = Math.random() < N.obst * 0.45 ? 2 : 1;
+        for (var i = 0; i < n; i++) {
+          var r = Math.random(), tipo = r < 0.4 ? "piedra" : r < 0.7 ? "rama" : "nopal";
+          objetos.push({ tipo: tipo, x: libres[i], z: z });
+        }
+        // Semillas en el carril libre
+        var lx = libres[2];
+        if (Math.random() < 0.7) for (var s = 0; s < 5; s++) objetos.push({ tipo: "semilla", x: lx, z: z + 3 + s * 1.6, y: 0 });
+        if (vidas < N.vidas && Math.random() < 0.05) objetos.push({ tipo: "vida", x: libres[1] != null && n === 1 ? libres[1] : lx, z: z + 6 });
+      }
+      for (var i = 0; i < 30; i++) deco.push({ lado: i % 2 ? 1 : -1, z: Math.random() * LEJOS, tipo: Math.random() < 0.5 ? "maguey" : Math.random() < 0.6 ? "nopalito" : "roca", d: 2.4 + Math.random() * 2.5 });
+
+      // Proyección
+      function hz() { return L.H * 0.34; }
+      function piso() { return L.H * 0.93; }
+      function esc(z) { return CAM / (Math.max(z, -CAM * 0.9) + CAM); }
+      function sx(x, z) { return L.W / 2 + x * L.W * 0.3 * esc(z); }
+      function sy(z) { return hz() + (piso() - hz()) * esc(z); }
+
+      var ultimo = performance.now();
+      function cuadro(ahora) {
+        if (!campo.isConnected) return quita();
+        if (pausa) return;
+        var dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora; t += dt;
+        if (!fin) {
+          v = Math.min(N.vmax, v + N.acel * dt);
+          var dz = v * dt; dist += dz;
+          // Jugadora
+          jug.x += (jug.meta - jug.x) * Math.min(1, dt * 14);
+          if (jug.y > 0 || jug.vy > 0) { jug.vy -= 16 * dt; jug.y = Math.max(0, jug.y + jug.vy * dt); if (jug.y === 0) jug.vy = 0; }
+          jug.agacha = Math.max(0, jug.agacha - dt); jug.golpe = Math.max(0, jug.golpe - dt); inv = Math.max(0, inv - dt);
+          // Avanza el mundo
+          proxObst -= dz; if (proxObst <= 0) { generaObst(LEJOS); proxObst = 6 + (1 - N.obst) * 14 + Math.random() * 8; }
+          if (q && !arcoVivo && esperaArco > 0) { esperaArco -= dz; if (esperaArco <= 0) { arcoVivo = { tipo: "arco", z: LEJOS, q: q }; objetos.push(arcoVivo); objetos = objetos.filter(function (o) { return o === arcoVivo || o.tipo === "semilla" || Math.abs(o.z - LEJOS) > 8; }); } }
+          var carrilJ = Math.round(jug.x);
+          objetos.forEach(function (o) {
+            var antes = o.z; o.z -= dz;
+            if (o.toca || o.paso) return;
+            if (o.tipo === "arco") { if (antes > 0 && o.z <= 0) { cruzaArco(o); arcoVivo = null; } return; }
+            if (Math.abs(o.z) > 0.7 || o.x !== carrilJ || Math.abs(jug.x - carrilJ) > 0.35) return;
+            if (o.tipo === "semilla") { if (jug.y < 1.6) { o.toca = true; semillas++; pts += 10; sonido(1200 + (semillas % 5) * 80, 0.04, "sine", 0.03); } return; }
+            if (o.tipo === "vida") { o.toca = true; if (vidas < N.vidas) { vidas++; avisa("+1 vida", "ok"); sonido(880, 0.15, "sine", 0.05); } return; }
+            if (o.tipo === "piedra" && jug.y > 0.45) return;
+            if (o.tipo === "rama" && jug.agacha > 0) return;
+            o.toca = true; pega(o.tipo === "nopal" ? "¡Auch, un nopal!" : o.tipo === "piedra" ? "¡Tropezaste!" : "¡Una rama!");
+          });
+          objetos = objetos.filter(function (o) { return o.z > -CAM * 0.8 && !(o.toca && (o.tipo === "semilla" || o.tipo === "vida")); });
+          deco.forEach(function (d) { d.z -= dz; if (d.z < -2) { d.z += LEJOS + 2; d.d = 2.4 + Math.random() * 2.5; } });
+          if (Math.random() < dt * 14 && jug.y === 0) polvo.push({ x: jug.x + (Math.random() - 0.5) * 0.3, z: -0.2, y: 0.1, vx: (Math.random() - 0.5), vy: 0.6 + Math.random(), vida: 0.6, col: "#d9b38c" });
+        }
+        polvo = polvo.filter(function (p) { p.x += p.vx * dt * 0.3; p.y += p.vy * dt; p.vy -= 4 * dt; p.vida -= dt; return p.vida > 0; });
+        pinta();
+        marcaCarril();
+        hV.textContent = "❤️".repeat(Math.max(0, vidas)) + "🤍".repeat(Math.max(0, N.vidas - vidas));
+        hP.textContent = Math.floor(dist) + " m · 🌱 " + semillas + " · ✓ " + bien;
+        if (!fin) requestAnimationFrame(cuadro);
+      }
+
+      // Dibujo
+      function pinta() {
+        c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+        var W = L.W, Hh = L.H, h0 = hz();
+        var cielo = c.createLinearGradient(0, 0, 0, h0); cielo.addColorStop(0, "#4dabf7"); cielo.addColorStop(1, "#ffe8cc"); c.fillStyle = cielo; c.fillRect(0, 0, W, h0 + 1);
+        c.fillStyle = "#ffd43b"; c.beginPath(); c.arc(W * 0.8, h0 * 0.35, 18, 0, 7); c.fill();
+        // Nubes y sierra (se desplazan despacio)
+        c.fillStyle = "rgba(255,255,255,.85)";
+        [[0.15, 0.25], [0.5, 0.15], [0.9, 0.3]].forEach(function (n, i) { var x = ((n[0] * W - dist * 0.4 * (i + 1)) % (W + 120) + W + 120) % (W + 120) - 60; c.beginPath(); c.ellipse(x, n[1] * h0, 28, 9, 0, 0, 7); c.ellipse(x + 18, n[1] * h0 - 6, 18, 9, 0, 0, 7); c.fill(); });
+        function sierra(col, alto, fase, vel) {
+          c.fillStyle = col; c.beginPath(); c.moveTo(0, h0);
+          for (var x = 0; x <= W; x += 10) { var u = (x + dist * vel) / 60 + fase; c.lineTo(x, h0 - alto * (0.55 + 0.25 * Math.sin(u) + 0.2 * Math.sin(u * 2.3 + 1))); }
+          c.lineTo(W, h0); c.closePath(); c.fill();
+        }
+        sierra("#b197fc", Hh * 0.13, 0, 0.3); sierra("#9c6644", Hh * 0.08, 2, 0.8);
+        // Suelo
+        var suelo = c.createLinearGradient(0, h0, 0, Hh); suelo.addColorStop(0, "#e9c46a"); suelo.addColorStop(1, "#d4a373"); c.fillStyle = suelo; c.fillRect(0, h0, W, Hh - h0);
+        // Camino
+        var zf = LEJOS, zn = -CAM * 0.5;
+        c.fillStyle = "#c08552"; c.beginPath(); c.moveTo(sx(-1.6, zf), sy(zf)); c.lineTo(sx(1.6, zf), sy(zf)); c.lineTo(sx(1.6, zn), sy(zn)); c.lineTo(sx(-1.6, zn), sy(zn)); c.closePath(); c.fill();
+        // Franjas que se mueven
+        for (var k = 0; k < 22; k++) {
+          var z1 = k * 4 - (dist % 8), z2 = z1 + 2; if (z1 > zf) continue;
+          c.fillStyle = "rgba(0,0,0,.06)"; c.beginPath(); c.moveTo(sx(-1.6, z1), sy(z1)); c.lineTo(sx(1.6, z1), sy(z1)); c.lineTo(sx(1.6, z2), sy(z2)); c.lineTo(sx(-1.6, z2), sy(z2)); c.closePath(); if (k % 2 === 0) c.fill();
+        }
+        c.strokeStyle = "rgba(255,248,220,.75)"; c.lineWidth = 2; c.setLineDash([10, 14]); c.lineDashOffset = dist * 8;
+        [-0.5, 0.5].forEach(function (x) { c.beginPath(); c.moveTo(sx(x, zf), sy(zf)); c.lineTo(sx(x, zn), sy(zn)); c.stroke(); });
+        c.setLineDash([]);
+        // Todo lo que está en el camino, de lejos a cerca
+        var lista = objetos.concat(deco.map(function (d) { return { tipo: d.tipo, x: d.lado * d.d, z: d.z, deco: true }; }));
+        lista.sort(function (a, b) { return b.z - a.z; });
+        var jugDibujada = false;
+        lista.forEach(function (o) {
+          if (!jugDibujada && o.z < 0.2) { dibujaLiebre(); jugDibujada = true; }
+          if (o.z > LEJOS) return;
+          var s = esc(o.z), x = sx(o.x, o.z), y = sy(o.z), u = L.W * 0.3 * s;
+          c.globalAlpha = Math.min(1, (LEJOS - o.z) / 12);
+          dibuja(o, x, y, u, s);
+          c.globalAlpha = 1;
+        });
+        if (!jugDibujada) dibujaLiebre();
+        polvo.forEach(function (p) { var s = esc(p.z), x = sx(p.x, p.z), y = sy(p.z) - p.y * L.W * 0.3 * s * 0.5; c.globalAlpha = Math.max(0, p.vida); c.fillStyle = p.col; c.fillRect(x - 3, y - 3, 6, 6); });
+        c.globalAlpha = 1;
+      }
+      function dibuja(o, x, y, u, s) {
+        if (o.tipo === "maguey") {
+          c.fillStyle = "#5c940d";
+          for (var i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(x - u * 0.06, y); c.quadraticCurveTo(x + i * u * 0.1, y - u * 0.3, x + i * u * 0.16, y - u * (0.5 - Math.abs(i) * 0.08)); c.lineTo(x + u * 0.06, y); c.fill(); }
+        } else if (o.tipo === "nopalito" || o.tipo === "nopal") {
+          var g = o.tipo === "nopal" ? 0.55 : 0.4;
+          c.fillStyle = o.tipo === "nopal" ? "#2f9e44" : "#40c057";
+          c.beginPath(); c.ellipse(x, y - u * g * 0.45, u * g * 0.32, u * g * 0.48, 0, 0, 7); c.fill();
+          c.beginPath(); c.ellipse(x - u * g * 0.32, y - u * g * 0.95, u * g * 0.2, u * g * 0.3, -0.5, 0, 7); c.fill();
+          c.beginPath(); c.ellipse(x + u * g * 0.3, y - u * g * 1.05, u * g * 0.2, u * g * 0.32, 0.4, 0, 7); c.fill();
+          if (o.tipo === "nopal") { c.fillStyle = "#e64980"; c.beginPath(); c.arc(x + u * g * 0.3, y - u * g * 1.4, u * 0.04, 0, 7); c.fill(); c.fillStyle = "#fff9db"; for (var e = 0; e < 6; e++) c.fillRect(x + Math.cos(e * 2.1) * u * g * 0.2 - 1, y - u * g * (0.3 + (e % 3) * 0.2), 2, 2); }
+        } else if (o.tipo === "roca") {
+          c.fillStyle = "#adb5bd"; c.beginPath(); c.ellipse(x, y - u * 0.08, u * 0.18, u * 0.1, 0, Math.PI, 0); c.fill();
+        } else if (o.tipo === "piedra") {
+          c.fillStyle = "#868e96"; c.beginPath(); c.moveTo(x - u * 0.3, y); c.lineTo(x - u * 0.22, y - u * 0.18); c.lineTo(x - u * 0.02, y - u * 0.26); c.lineTo(x + u * 0.2, y - u * 0.2); c.lineTo(x + u * 0.3, y); c.closePath(); c.fill();
+          c.fillStyle = "#adb5bd"; c.beginPath(); c.moveTo(x - u * 0.2, y - u * 0.16); c.lineTo(x - u * 0.02, y - u * 0.24); c.lineTo(x + u * 0.05, y - u * 0.12); c.closePath(); c.fill();
+        } else if (o.tipo === "rama") {
+          var alto = u * 0.55;
+          c.strokeStyle = "#6f4518"; c.lineWidth = Math.max(2, u * 0.05); c.lineCap = "round";
+          c.beginPath(); c.moveTo(x - u * 0.42, y); c.lineTo(x - u * 0.4, y - alto); c.moveTo(x + u * 0.42, y); c.lineTo(x + u * 0.4, y - alto); c.stroke();
+          c.lineWidth = Math.max(3, u * 0.09); c.beginPath(); c.moveTo(x - u * 0.46, y - alto); c.quadraticCurveTo(x, y - alto - u * 0.08, x + u * 0.46, y - alto + u * 0.02); c.stroke();
+          c.fillStyle = "#74b816"; for (var h = -2; h <= 2; h++) { c.beginPath(); c.ellipse(x + h * u * 0.18, y - alto + u * 0.05, u * 0.06, u * 0.03, h, 0, 7); c.fill(); }
+        } else if (o.tipo === "semilla") {
+          var by = y - u * 0.15 - Math.sin(t * 6 + o.z) * u * 0.03;
+          c.fillStyle = "#8d5524"; c.beginPath(); c.ellipse(x, by, u * 0.05, u * 0.065, 0, 0, 7); c.fill();
+          c.fillStyle = "#51cf66"; c.beginPath(); c.ellipse(x - u * 0.035, by - u * 0.08, u * 0.04, u * 0.02, -0.6, 0, 7); c.ellipse(x + u * 0.035, by - u * 0.08, u * 0.04, u * 0.02, 0.6, 0, 7); c.fill();
+        } else if (o.tipo === "vida") {
+          var vy = y - u * 0.25 - Math.sin(t * 4) * u * 0.04, r = u * 0.07;
+          c.fillStyle = "#f03e3e"; c.beginPath(); c.moveTo(x, vy + r * 1.3); c.bezierCurveTo(x - r * 2, vy, x - r, vy - r * 1.3, x, vy - r * 0.4); c.bezierCurveTo(x + r, vy - r * 1.3, x + r * 2, vy, x, vy + r * 1.3); c.fill();
+        } else if (o.tipo === "arco") {
+          var a = o.q, top = y - u * 1.05;
+          c.fillStyle = "#7f5539"; c.fillRect(sx(-1.55, o.z) - u * 0.04, top, u * 0.08, y - top); c.fillRect(sx(1.55, o.z) - u * 0.04, top, u * 0.08, y - top);
+          c.fillRect(sx(-1.6, o.z), top - u * 0.05, sx(1.6, o.z) - sx(-1.6, o.z), u * 0.08);
+          [-1, 0, 1].forEach(function (cx, i) {
+            var px = sx(cx, o.z), w = u * 0.92, hh = u * 0.4, ty = top + u * 0.06, txt = a.o[i];
+            if (txt == null) { dibuja({ tipo: "nopal" }, px, y, u * 1.4, s); return; }
+            var col = o.paso ? (i === a.r ? "#d3f9d8" : "#ffe3e3") : "#fff9db";
+            c.fillStyle = "#5c3d1e"; c.fillRect(px - u * 0.015, ty, u * 0.03, hh * 0.3);
+            c.fillStyle = col; rRect(c, px - w / 2, ty + hh * 0.25, w, hh, Math.max(2, u * 0.04)); c.fill();
+            c.strokeStyle = o.paso && i === a.r ? "#2b8a3e" : "#7f5539"; c.lineWidth = Math.max(1, u * 0.02); c.stroke();
+            if (u > 22) {
+              var fs = Math.max(7, Math.min(18, u * 0.1)); c.font = "800 " + fs + "px system-ui, sans-serif";
+              var lin = lineas(c, txt, w - 6); if (lin.length > 3) { lin = lin.slice(0, 3); lin[2] += "…"; }
+              while (lin.length * fs * 1.1 > hh - 4 && fs > 7) { fs--; c.font = "800 " + fs + "px system-ui, sans-serif"; lin = lineas(c, txt, w - 6).slice(0, 3); }
+              c.fillStyle = "#212529"; c.textAlign = "center"; c.textBaseline = "middle";
+              lin.forEach(function (l, j) { c.fillText(l, px, ty + hh * 0.25 + hh / 2 + (j - (lin.length - 1) / 2) * fs * 1.1, w - 4); });
+            }
+            c.fillStyle = "#7f5539"; c.font = "900 " + Math.max(8, u * 0.09) + "px system-ui, sans-serif"; c.textAlign = "center";
+            c.fillText(["◀", "▲", "▶"][i], px, ty + hh * 0.25 + hh + u * 0.09);
+          });
+        }
+      }
+      // La liebre, vista desde atrás: orejas largas de puntas negras, cola blanca.
+      function dibujaLiebre() {
+        if (inv > 0 && Math.floor(t * 12) % 2 === 0 && !fin) return;
+        var u = L.W * 0.3, x = sx(jug.x, 0), y0 = sy(0), salto = jug.y * u * 0.28;
+        var paso = Math.sin(t * 18), bajo = jug.agacha > 0, tam = u * 0.42;
+        // Sombra
+        c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(x, y0, tam * 0.45 * (1 - jug.y * 0.08), tam * 0.1, 0, 0, 7); c.fill();
+        c.save(); c.translate(x, y0 - salto - (jug.y === 0 ? Math.abs(paso) * tam * 0.04 : 0));
+        var inclina = (jug.meta - jug.x) * 0.5; c.rotate(inclina * 0.4);
+        if (jug.golpe > 0) c.rotate(Math.sin(t * 40) * 0.15);
+        var aplasta = bajo ? 0.6 : 1; c.scale(1, aplasta);
+        // Patas traseras
+        c.fillStyle = "#8d6e53";
+        c.beginPath(); c.ellipse(-tam * 0.2, -tam * 0.06 + (jug.y === 0 ? paso * tam * 0.04 : 0), tam * 0.12, tam * 0.07, 0, 0, 7); c.fill();
+        c.beginPath(); c.ellipse(tam * 0.2, -tam * 0.06 - (jug.y === 0 ? paso * tam * 0.04 : 0), tam * 0.12, tam * 0.07, 0, 0, 7); c.fill();
+        // Cuerpo
+        c.fillStyle = "#b08968"; c.beginPath(); c.ellipse(0, -tam * 0.38, tam * 0.3, tam * 0.33, 0, 0, 7); c.fill();
+        c.fillStyle = "#c9a27e"; c.beginPath(); c.ellipse(0, -tam * 0.45, tam * 0.2, tam * 0.2, 0, 0, 7); c.fill();
+        // Cola
+        c.fillStyle = "#fff"; c.beginPath(); c.arc(0, -tam * 0.2, tam * 0.1, 0, 7); c.fill();
+        // Cabeza
+        c.fillStyle = "#a47551"; c.beginPath(); c.ellipse(0, -tam * 0.78, tam * 0.19, tam * 0.17, 0, 0, 7); c.fill();
+        // Orejas
+        var oreja = bajo ? 0.9 : 0.15 + Math.sin(t * 9) * 0.05;
+        [-1, 1].forEach(function (lado) {
+          c.save(); c.translate(lado * tam * 0.09, -tam * 0.9); c.rotate(lado * oreja);
+          c.fillStyle = "#a47551"; c.beginPath(); c.ellipse(0, -tam * 0.28, tam * 0.075, tam * 0.3, 0, 0, 7); c.fill();
+          c.fillStyle = "#e8a598"; c.beginPath(); c.ellipse(0, -tam * 0.26, tam * 0.035, tam * 0.22, 0, 0, 7); c.fill();
+          c.fillStyle = "#343a40"; c.beginPath(); c.ellipse(0, -tam * 0.53, tam * 0.06, tam * 0.07, 0, Math.PI, 0); c.fill();
+          c.restore();
+        });
+        c.restore();
+      }
+
+      function termina() {
+        if (fin) return; fin = true; quita();
+        zona.innerHTML = "";
+        var cj = el("div", "fin-juego"); tema(cj, m); zona.appendChild(cj);
+        var metros = Math.floor(dist); pts += metros;
+        cj.appendChild(el("p", "trivia-grande", "🐇 Corriste " + metros + " metros"));
+        cj.appendChild(el("p", "quiz-puntos", pts + " puntos"));
+        cj.appendChild(el("p", null, bien + (bien === 1 ? " arco correcto" : " arcos correctos") + " de " + (bien + mal) + " · 🌱 " + semillas + " semillas"));
+        var gano = bien >= LIE_GANA;
+        if (!gano) cj.appendChild(el("p", "constancia-dato", "Meta: " + LIE_GANA + " arcos correctos en una carrera."));
+        if (record("lie-record", recK, pts, cj)) fiesta();
+        if (bien >= 10) logro("liebre");
+        listaRepaso(cj, errores, m.n);
+        constancia(cj, "Corre, liebre", m.n, metros + " m y " + bien + " arcos correctos de " + (bien + mal), pts, { cupon: { id: "liebre", gano: gano, dif: st.nivel === "dificil", bono: bien >= LIE_BONO } });
+        cj.appendChild(boton("Correr otra vez", "boton", jugar));
+      }
+      nueva();
+      requestAnimationFrame(function (a) { ultimo = a; cuadro(a); });
+    }
+  }
+
   window.addEventListener("hashchange", salirDuelo);
+  H.juegos.liebre = liebre;
+  if (H.fijaMateria) H.fijaMateria.liebre = function (n) { liebreEstado.materia = n; };
+  if (H.fijaNivel) H.fijaNivel.liebre = function (n) { liebreEstado.nivel = n; };
   H.juegos.duelo = duelo;
   H.juegos.ruleta = ruleta;
   if (H.fijaMateria) H.fijaMateria.ruleta = function (n) { rulEstado.tema = n; };

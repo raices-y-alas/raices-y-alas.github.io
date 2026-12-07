@@ -7,7 +7,7 @@
 # verbos:    [forma base, pasado, participio, español]. Memorama de verbos y dictado de verbos.
 # oraciones: [oración en inglés sin punto final, explicación]. Ordena la oración, pronuncia y dictado.
 # preguntas: [pregunta, [4 opciones], número de la correcta contando desde 0, explicación].
-#            Reto, trivia, ruleta, carrera, gallina, escuadrón, defensa, pesca y reacción en cadena.
+#            Reto, trivia, ruleta, carrera, gallina, escuadrón, defensa, pesca, corre liebre y reacción en cadena.
 # vof:       [afirmación, true o false, explicación]. Verdadero o falso y juegos de acción.
 # clasifica: opcional, para Clasifica rápido (lados y tarjetas [texto, 0 = izquierda, 1 = derecha]).
 capitulos:
