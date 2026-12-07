@@ -1333,9 +1333,9 @@ window.RAJuegosArcade = function (H) {
   // ======================================================================
   var liebreEstado = { materia: MATERIAS[0].n, nivel: "medio" };
   var LIE_NIV = {
-    facil: { v0: 5.5, vmax: 10, acel: 0.035, vidas: 4, obst: 0.45 },
-    medio: { v0: 6.5, vmax: 12, acel: 0.05, vidas: 3, obst: 0.6 },
-    dificil: { v0: 8, vmax: 14, acel: 0.065, vidas: 3, obst: 0.8 }
+    facil: { v0: 6, vmax: 15, acel: 0.15, vidas: 4, obst: 0.45 },
+    medio: { v0: 7, vmax: 19, acel: 0.22, vidas: 3, obst: 0.6 },
+    dificil: { v0: 8.5, vmax: 23, acel: 0.3, vidas: 3, obst: 0.8 }
   };
   var LIE_GANA = 8, LIE_BONO = 12, LIE_DURA = 10;
   var PODERES = {
@@ -1512,7 +1512,9 @@ window.RAJuegosArcade = function (H) {
         if (!campo.isConnected) return quita();
         if (pausa || preguntando || fin) return;
         var dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora; t += dt;
+        var antes = Math.floor(v / 3);
         v = Math.min(N.vmax, v + N.acel * dt);
+        if (Math.floor(v / 3) > antes) { avisa(v >= N.vmax ? "🔥 ¡Velocidad máxima!" : "⚡ ¡Más rápido!", "ok"); sonido(520, 0.08, "square", 0.04); setTimeout(function () { sonido(780, 0.1, "square", 0.04); }, 90); }
         var dz = v * dt; dist += dz; suma(dz);
         jug.x += (jug.meta - jug.x) * Math.min(1, dt * 14);
         if (jug.y > 0 || jug.vy > 0) { jug.vy -= 16 * dt; jug.y = Math.max(0, jug.y + jug.vy * dt); if (jug.y === 0) jug.vy = 0; }
@@ -1542,7 +1544,7 @@ window.RAJuegosArcade = function (H) {
         polvo = polvo.filter(function (p) { p.x += p.vx * dt * 0.3; p.y += p.vy * dt; p.vy -= 4 * dt; p.vida -= dt; return p.vida > 0; });
         pinta();
         hV.textContent = "❤️".repeat(Math.max(0, vidas)) + "🤍".repeat(Math.max(0, N.vidas - vidas));
-        hP.textContent = Math.floor(dist) + " m · 🌱 " + semillas + " · ★ " + Math.floor(pts);
+        hP.textContent = Math.round(v * 3.6) + " km/h · " + Math.floor(dist) + " m · 🌱 " + semillas + " · ★ " + Math.floor(pts);
         pinta_activos();
         if (toca) { poder(toca); return; }
         if (!fin) requestAnimationFrame(cuadro);
@@ -1552,22 +1554,27 @@ window.RAJuegosArcade = function (H) {
       function pinta() {
         c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
         var W = L.W, Hh = L.H, h0 = hz();
-        var cielo = c.createLinearGradient(0, 0, 0, h0); cielo.addColorStop(0, "#4dabf7"); cielo.addColorStop(1, "#ffe8cc"); c.fillStyle = cielo; c.fillRect(0, 0, W, h0 + 1);
-        c.fillStyle = "#ffd43b"; c.beginPath(); c.arc(W * 0.8, h0 * 0.35, 18, 0, 7); c.fill();
+        // Con el sitio en modo oscuro la carrera es de noche.
+        var noche = document.documentElement.classList.contains("oscuro");
+        var cielo = c.createLinearGradient(0, 0, 0, h0); cielo.addColorStop(0, noche ? "#141a3a" : "#4dabf7"); cielo.addColorStop(1, noche ? "#3b2f6b" : "#ffe8cc"); c.fillStyle = cielo; c.fillRect(0, 0, W, h0 + 1);
+        if (noche) {
+          c.fillStyle = "rgba(255,255,255,.8)"; for (var e = 0; e < 26; e++) c.fillRect((e * 0.6180339 % 1) * W, (e * 0.7548777 % 1) * h0 * 0.8, 1.6, 1.6);
+          c.fillStyle = "#f1f3f5"; c.beginPath(); c.arc(W * 0.8, h0 * 0.35, 16, 0, 7); c.fill(); c.fillStyle = "#141a3a"; c.beginPath(); c.arc(W * 0.8 + 7, h0 * 0.35 - 4, 14, 0, 7); c.fill();
+        } else { c.fillStyle = "#ffd43b"; c.beginPath(); c.arc(W * 0.8, h0 * 0.35, 18, 0, 7); c.fill(); }
         // Nubes y sierra (se desplazan despacio)
-        c.fillStyle = "rgba(255,255,255,.85)";
+        c.fillStyle = noche ? "rgba(180,190,230,.25)" : "rgba(255,255,255,.85)";
         [[0.15, 0.25], [0.5, 0.15], [0.9, 0.3]].forEach(function (n, i) { var x = ((n[0] * W - dist * 0.4 * (i + 1)) % (W + 120) + W + 120) % (W + 120) - 60; c.beginPath(); c.ellipse(x, n[1] * h0, 28, 9, 0, 0, 7); c.ellipse(x + 18, n[1] * h0 - 6, 18, 9, 0, 0, 7); c.fill(); });
         function sierra(col, alto, fase, vel) {
           c.fillStyle = col; c.beginPath(); c.moveTo(0, h0);
           for (var x = 0; x <= W; x += 10) { var u = (x + dist * vel) / 60 + fase; c.lineTo(x, h0 - alto * (0.55 + 0.25 * Math.sin(u) + 0.2 * Math.sin(u * 2.3 + 1))); }
           c.lineTo(W, h0); c.closePath(); c.fill();
         }
-        sierra("#b197fc", Hh * 0.13, 0, 0.3); sierra("#9c6644", Hh * 0.08, 2, 0.8);
+        sierra(noche ? "#2b2552" : "#b197fc", Hh * 0.13, 0, 0.3); sierra(noche ? "#3d2a22" : "#9c6644", Hh * 0.08, 2, 0.8);
         // Suelo
-        var suelo = c.createLinearGradient(0, h0, 0, Hh); suelo.addColorStop(0, "#e9c46a"); suelo.addColorStop(1, "#d4a373"); c.fillStyle = suelo; c.fillRect(0, h0, W, Hh - h0);
+        var suelo = c.createLinearGradient(0, h0, 0, Hh); suelo.addColorStop(0, noche ? "#5c4a2e" : "#e9c46a"); suelo.addColorStop(1, noche ? "#7a5a3a" : "#d4a373"); c.fillStyle = suelo; c.fillRect(0, h0, W, Hh - h0);
         // Camino
         var zf = LEJOS, zn = -CAM * 0.5;
-        c.fillStyle = "#c08552"; c.beginPath(); c.moveTo(sx(-1.6, zf), sy(zf)); c.lineTo(sx(1.6, zf), sy(zf)); c.lineTo(sx(1.6, zn), sy(zn)); c.lineTo(sx(-1.6, zn), sy(zn)); c.closePath(); c.fill();
+        c.fillStyle = noche ? "#8a6240" : "#c08552"; c.beginPath(); c.moveTo(sx(-1.6, zf), sy(zf)); c.lineTo(sx(1.6, zf), sy(zf)); c.lineTo(sx(1.6, zn), sy(zn)); c.lineTo(sx(-1.6, zn), sy(zn)); c.closePath(); c.fill();
         // Franjas que se mueven
         for (var k = 0; k < 22; k++) {
           var z1 = k * 4 - (dist % 8), z2 = z1 + 2; if (z1 > zf) continue;
