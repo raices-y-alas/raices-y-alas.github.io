@@ -889,19 +889,25 @@ window.RAJuegosExtra = function (H) {
     var alts = respuestas.split("|").map(limpiaEn);
     return oidos.some(function (o) { var t = limpiaEn(o); return alts.some(function (a) { return t.indexOf(a) >= 0; }); });
   }
+  var PIDE_HABLA = {
+    "Palabras": "¿Qué es? Dilo en inglés. Ejemplo: dog.",
+    "Colores": "Di el color y lo que es. Ejemplo: a red apple.",
+    "Acciones": "¿Qué está haciendo? Dilo con -ing. Ejemplo: swimming."
+  };
   function hablaGana() {
     var niveles = Object.keys(D.habla || {}), st = hablaEstado, m = materia("Inglés");
     if (niveles.indexOf(st.nivel) < 0) st.nivel = niveles[0];
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     var lista = mezcla((D.habla || {})[st.nivel] || []).slice(0, 8), n = 0, estrellas = 0;
     function ronda() {
-      cabecera("Habla y gana", "Mira la imagen y dila en inglés. Tienes 3 intentos; si aciertas al primero ganas 3 estrellas.");
+      cabecera("Habla y gana", "Mira la imagen y dila en inglés con el micrófono. Tienes 3 intentos; si aciertas al primero ganas 3 estrellas.");
       panel.appendChild(chips(niveles, st.nivel, function (x) { st.nivel = x; hablaGana(); }));
       var caja = el("div", "quiz habla"); tema(caja, m); panel.appendChild(caja);
       if (n >= lista.length) return final(caja);
       var w = lista[n], resp = w[1], principal = resp.split("|")[0], intento = 0, ayuda = false, listo = false;
       caja.appendChild(el("p", "quiz-avance", "Imagen " + (n + 1) + " de " + lista.length + " · ⭐ " + estrellas));
       var fig = el("div", "habla-fig"); fig.appendChild(H.imagen ? H.imagen(w[0], "habla-img") : el("span", "habla-img", w[0].alt)); caja.appendChild(fig);
+      caja.appendChild(el("p", "habla-pide", (PIDE_HABLA[st.nivel] || "¿Qué ves? Dilo en inglés.")));
       var vidas = el("p", "habla-vidas"); caja.appendChild(vidas);
       var estado = el("p", "habla-estado", SR ? "Toca el micrófono y habla." : "Tu navegador no reconoce la voz (usa Chrome). Por ahora, escribe la respuesta."); caja.appendChild(estado);
       var oido = el("p", "habla-oido"); caja.appendChild(oido);
@@ -943,15 +949,16 @@ window.RAJuegosExtra = function (H) {
         if (listo) return;
         oido.textContent = "Escuché: «" + alts[0] + "»";
         if (hablaOk(alts, resp)) return termina(true);
+        if (w[3] && hablaOk(alts, w[3])) return termina(true, true);
         intento++; pintaVidas();
         sonido(200, 0.15, "triangle", 0.05);
         if (intento >= 3) return termina(false);
         estado.textContent = "Casi. Te quedan " + (3 - intento) + (3 - intento === 1 ? " intento." : " intentos.");
       }
-      function termina(ok) {
+      function termina(ok, aMedias) {
         listo = true; if (mic) mic.disabled = true; if (form) form.hidden = true; acciones.innerHTML = "";
-        var e = ok ? Math.max(1, 3 - intento - (ayuda ? 1 : 0)) : 0; estrellas += e;
-        estado.textContent = ok ? "¡Muy bien! " + "⭐".repeat(e) : "Se dice: " + principal;
+        var e = ok ? Math.max(1, 3 - intento - (ayuda ? 1 : 0) - (aMedias ? 1 : 0)) : 0; estrellas += e;
+        estado.textContent = ok ? (aMedias ? "¡Bien! Para ganar todas, di también " + (st.nivel === "Colores" ? "el color" : "la acción") + ". " : "¡Muy bien! ") + "⭐".repeat(e) : "Se dice: " + principal;
         estado.className = "habla-estado " + (ok ? "ok" : "mal");
         if (ok) { sonido(880, 0.18, "sine", 0.08); if (intento === 0 && !ayuda) fiesta(); }
         if (ok && principal) caja.insertBefore(el("p", "nota-reco", "Respuesta: " + principal.replace(/\|.*/, "") + " (" + w[2] + ")"), acciones);

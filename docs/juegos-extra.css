@@ -179,3 +179,4 @@
 .dib-feed p.ok { background: #ebfbee; color: #2b8a3e; font-weight: 700; }
 .dib-feed p.fuerte { font-size: 1.05rem; }
 .juego-panel .opcion.dib-palabra { text-align: center; font-weight: 800; font-size: 1.15rem; }
+.habla-pide { font-weight: 800; font-size: 1.05rem; color: var(--c); margin: .2rem 0; }
