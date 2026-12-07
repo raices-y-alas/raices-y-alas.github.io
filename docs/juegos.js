@@ -1492,7 +1492,7 @@
     }
     pregunta();
   }
-  var juegos = { puntos: function () { if (P) P.pagina(); }, cuaderno: function () { if (P) P.cuaderno(); }, repasa: function () { if (P) P.repasa(); }, perfil: function () { if (P) P.perfil(); }, progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
+  var juegos = { puntos: function () { if (P) P.pagina(); }, cuaderno: function () { if (P) P.cuaderno(); }, repasa: function () { if (P) P.repasa(); }, perfil: function () { if (P) P.perfil(); }, entregar: function () { if (P) P.entregar(); }, progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
     cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas(api(), arg); } };
   function api() {
     return { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, explosion: explosion,

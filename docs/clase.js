@@ -618,6 +618,49 @@
       cmi.appendChild(el("p", "nota-reco", "Nueva misión: el alumno ve su avance en «Mis puntos» y, al cumplirla, reclama un cupón (cuenta para el tope de 10)."));
       cmi.appendChild(fm);
       cuerpo.appendChild(cmi);
+      // Entregas de trabajos de los alumnos
+      var ESTADOS_E = [["", "⏳ Sin revisar"], ["ok", "✅ Aprobado"], ["cambia", "✏️ Hacerle cambios"], ["no", "❌ No aprobado"], ["pub", "🌐 Publicado en el sitio"]];
+      var TIPOS_E = { escrito: "📝 Escrito", cartel: "🖼 Cartel", proyecto: "🔬 Proyecto" };
+      var ents = [], porClave = {}; lista.forEach(function (a) { porClave[a.c] = a; });
+      Object.keys(D.entregas || {}).forEach(function (c) { Object.keys(D.entregas[c] || {}).forEach(function (id) { var x = D.entregas[c][id]; if (x && typeof x === "object") ents.push({ c: c, id: id, x: x, a: porClave[c] || { n: c, g: "" } }); }); });
+      if (grupoSel && grupoSel !== BAJA) ents = ents.filter(function (e) { return e.a.g === grupoSel; });
+      ents.sort(function (p, q) { return (p.x.e ? 1 : 0) - (q.x.e ? 1 : 0) || (q.x.t || 0) - (p.x.t || 0); });
+      var sinRev = ents.filter(function (e) { return !e.x.e; }).length;
+      var cen = el("details", "papa-config");
+      cen.appendChild(el("summary", "papa-etiqueta", "📥 Entregas de trabajos" + (grupoSel && grupoSel !== BAJA ? " · " + grupoSel : "") + " (" + sinRev + " sin revisar de " + ents.length + ")"));
+      cen.appendChild(el("p", "nota-reco", "Los alumnos con cuenta mandan su trabajo desde «Mis puntos» → «Entregar un trabajo». Revísalo, déjale una nota y, si lo quieres en el sitio, descárgalo y pásamelo para publicarlo."));
+      if (!ents.length) cen.appendChild(el("p", "nota-reco", "Todavía no hay entregas."));
+      ents.forEach(function (e) {
+        var x = e.x, it = el("details", "entrega-doc" + (x.e ? "" : " nueva"));
+        it.appendChild(el("summary", null, (x.e ? "" : "🆕 ") + x.ti + " · " + e.a.n + (e.a.g ? " (" + e.a.g + ")" : "") + " · " + fecha(x.t)));
+        it.appendChild(el("p", "constancia-dato", (TIPOS_E[x.tp] || x.tp || "") + " · Clave " + e.c));
+        if (x.d) { var tx = el("p", "entrega-texto", x.d); it.appendChild(tx); }
+        if (x.l) { var li = el("a", null, "🔗 " + x.l); li.href = x.l; li.target = "_blank"; li.rel = "noopener noreferrer"; it.appendChild(el("p")).appendChild(li); }
+        var zi = el("div", "entrega-vista"); it.appendChild(zi);
+        var imgDat = null;
+        if (x.im) {
+          var bi = el("button", "boton-claro chico", "🖼 Ver imagen");
+          bi.onclick = function () { bi.disabled = true; P.imagenEntrega(e.c, e.id).then(function (d) { bi.remove(); if (!d) { zi.appendChild(el("p", "nota-reco", "La imagen ya no está.")); return; } imgDat = d; var im = el("img"); im.src = d; im.alt = x.ti; zi.appendChild(im); }).catch(function () { bi.disabled = false; }); };
+          zi.appendChild(bi);
+        }
+        var fr = el("div", "mision-form"), se = el("select"), no = el("input"), bg = el("button", "boton", "Guardar");
+        ESTADOS_E.forEach(function (s) { var o = el("option", null, s[1]); o.value = s[0]; if ((x.e || "") === s[0]) o.selected = true; se.appendChild(o); });
+        no.maxLength = 200; no.placeholder = "Nota para el alumno (opcional)"; no.value = x.no || "";
+        bg.onclick = function () { bg.disabled = true; P.revisaEntrega(e.c, e.id, se.value, no.value.trim()).then(carga).catch(function () { bg.disabled = false; bg.textContent = "No se pudo. Revisa las reglas de Firebase"; }); };
+        [se, no, bg].forEach(function (n) { fr.appendChild(n); }); it.appendChild(fr);
+        var bd = el("button", "boton-claro chico", "⬇️ Descargar para publicar");
+        bd.onclick = function () {
+          (x.im && !imgDat ? P.imagenEntrega(e.c, e.id) : Promise.resolve(imgDat)).then(function (d) {
+            var o = { titulo: x.ti, tipo: x.tp, autor: e.a.n, grupo: e.a.g, fecha: new Date(x.t).toISOString().slice(0, 10), texto: x.d || "", enlace: x.l || "", imagen: d || "" };
+            var a = el("a"); a.download = "entrega-" + e.c + "-" + e.id + ".json";
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" })); document.body.appendChild(a); a.click(); a.remove();
+          });
+        };
+        it.appendChild(bd);
+        it.appendChild(botonBorrar("🗑 Borrar entrega", function () { P.quitaEntrega(e.c, e.id).then(carga); }));
+        cen.appendChild(it);
+      });
+      cuerpo.appendChild(cen);
       // Alta de alumnos
       var ca = el("details", "papa-config"); ca.appendChild(el("summary", "papa-etiqueta", "➕ Dar de alta alumnos (claves)"));
       ca.appendChild(el("p", "nota-reco", "Escribe el grupo y pega la lista (un alumno por renglón). Cada uno recibe una clave corta, como ANA27. La primera vez que entra, él elige su PIN de 4 números."));

@@ -1074,3 +1074,20 @@ a.cuenta-aviso:hover { text-decoration: underline; }
 .tienda-item:not(.tiene) { opacity: .8; }
 .tienda-item.puesto { border-color: #2b8a3e; }
 .tienda-muestra { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; font-size: 1.5rem; background: var(--fondo-calido); }
+
+/* Duelo 1 contra 1 */
+.duelo-marcador { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1rem; }
+.duelo-jug { background: var(--tinte); border-radius: 12px; padding: .6rem .8rem; display: flex; flex-direction: column; gap: .2rem; }
+.duelo-jug.fin { outline: 2px solid #2b8a3e; }
+.duelo-jug strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Entrega de trabajos */
+.entrega-form { display: flex; flex-direction: column; gap: .7rem; max-width: 560px; }
+.entrega-campo { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; }
+.entrega-campo input, .entrega-campo select, .entrega-campo textarea { font: inherit; font-weight: 400; padding: .5rem; border-radius: 8px; border: 1px solid #bbb; background: var(--tarjeta); color: inherit; }
+.entrega-vista img { max-width: 100%; max-height: 360px; border-radius: 10px; display: block; margin: .4rem 0; }
+.entrega-item, .entrega-doc { background: var(--tarjeta); border: 1px solid rgba(0,0,0,.08); border-radius: 12px; padding: .7rem .9rem; margin: .5rem 0; }
+.entrega-doc.nueva { border-color: #2b8a3e; }
+.entrega-doc summary { cursor: pointer; font-weight: 600; }
+.entrega-texto { white-space: pre-wrap; background: var(--tinte); padding: .6rem; border-radius: 8px; max-height: 300px; overflow: auto; }
+.entrega-nota { font-style: italic; }

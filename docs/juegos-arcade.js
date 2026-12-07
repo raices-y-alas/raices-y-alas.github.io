@@ -1209,6 +1209,122 @@ window.RAJuegosArcade = function (H) {
     girar();
   }
 
+  // ---------- Duelo 1 contra 1: los dos responden las mismas 10 preguntas, cada quien en su celular ----------
+  // Sala en salas/<CÓDIGO> con tipo "duelo": { m, q: [preguntas], cr, t, j: { uid: { n, i, ok, ms, f } } }
+  var dueEstado = { materia: MATERIAS[0].n }, dueQuita = null;
+  function salirDuelo() { if (dueQuita) { dueQuita(); dueQuita = null; } }
+  function miNombreDuelo() { var c = lee("cuenta", null); return (c && c.n) || lee("cartas-nombre", ""); }
+  function duelo(arg) {
+    salirDuelo();
+    var st = dueEstado, m = materia(st.materia);
+    cabecera("⚔️ Duelo 1 contra 1", "Reta a un compañero: los dos responden las mismas 10 preguntas, cada quien en su celular. Gana quien acierte más; si empatan, el más rápido.");
+    var caja = el("div", "quiz duelo"); tema(caja, m); panel.appendChild(caja);
+    var cod = arg ? String(arg).toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4) : "";
+    if (!H.conectar || !H.hayNube()) { caja.appendChild(el("p", null, "Muy pronto: falta conectar la base de datos de las salas.")); return; }
+    if (cod.length === 4) {
+      caja.appendChild(el("p", null, "Conectando con el duelo " + cod + "…"));
+      H.conectar().then(function (N) { return N.sala(cod).leer().then(function (s) { if (s && s.tipo === "duelo" && s.j && s.j[N.uid]) enSala(N, cod); else menu(); }); }).catch(menu);
+    } else menu();
+    function menu() {
+      if (!caja.isConnected) return;
+      caja.innerHTML = "";
+      var inN = el("input"); inN.maxLength = 20; inN.placeholder = "Tu nombre"; inN.value = miNombreDuelo(); inN.autocomplete = "off";
+      caja.appendChild(inN);
+      caja.appendChild(el("p", "papa-etiqueta", "Crear un duelo"));
+      caja.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; duelo(); }));
+      caja.appendChild(boton("⚔️ Crear duelo y pasarle el código", "boton", function () {
+        var n = inN.value.trim(); if (!n) return inN.focus(); guarda("cartas-nombre", n);
+        var lista = banco(st.materia, { max: 60 }); if (lista.length < 10) lista = lista.concat(banco(st.materia));
+        var q = mezcla(lista).slice(0, 10).map(function (x) { var p = prepara(x, "medio"); return { p: p.p, o: p.o, r: p.r, e: p.e || "" }; });
+        var A = "ABCDEFGHJKLMNPQRSTUVWXYZ", c = ""; for (var i = 0; i < 4; i++) c += A[Math.floor(Math.random() * A.length)];
+        H.conectar().then(function (N) {
+          var j = {}; j[N.uid] = { n: n, i: 0, ok: 0, ms: 0 };
+          return N.sala(c).crear({ tipo: "duelo", m: st.materia, q: q, cr: N.uid, t: Date.now(), j: j });
+        }).then(function () { location.hash = "duelo/" + c; }).catch(function () { H.aviso && H.aviso("No se pudo crear el duelo. Revisa tu internet."); });
+      }));
+      caja.appendChild(el("p", "papa-etiqueta", "Entrar al duelo de un compañero"));
+      var f = el("form", "trivia-entrar"), inC = el("input"), b = el("button", "boton", "Entrar"); b.type = "submit";
+      inC.maxLength = 4; inC.placeholder = "Código"; inC.className = "trivia-cod"; inC.autocomplete = "off"; inC.setAttribute("autocapitalize", "characters");
+      f.appendChild(inC); f.appendChild(b); caja.appendChild(f);
+      var msg = el("p", "quiz-explica"); caja.appendChild(msg);
+      f.onsubmit = function (e) {
+        e.preventDefault();
+        var n = inN.value.trim(), c = inC.value.toUpperCase().replace(/[^A-Z]/g, "");
+        if (!n) return inN.focus(); if (c.length !== 4) return inC.focus();
+        b.disabled = true; guarda("cartas-nombre", n); msg.textContent = "Buscando el duelo…"; msg.className = "quiz-explica";
+        H.conectar().then(function (N) {
+          var sala = N.sala(c);
+          return sala.leer().then(function (s) {
+            if (!s || s.tipo !== "duelo") throw new Error("No encontré un duelo con el código " + c + ".");
+            var ids = Object.keys(s.j || {});
+            if (!s.j[N.uid] && ids.length >= 2) throw new Error("Ese duelo ya tiene a sus dos jugadores.");
+            return (s.j[N.uid] ? Promise.resolve() : sala.poner("j/" + N.uid, { n: n, i: 0, ok: 0, ms: 0 })).then(function () { location.hash = "duelo/" + c; });
+          });
+        }).catch(function (err) { b.disabled = false; msg.textContent = err && /duelo/.test(err.message || "") ? err.message : "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+      };
+    }
+    function enSala(N, c) {
+      var sala = N.sala(c), s = null, yo = N.uid, preg = -1, t0 = 0, tq = 0, constHecha = false, errores = [], respondiendo = false;
+      var marcador = el("div", "duelo-marcador"), zona = el("div");
+      caja.innerHTML = ""; caja.appendChild(marcador); caja.appendChild(zona);
+      dueQuita = sala.escuchar(function (v) { if (!caja.isConnected) return salirDuelo(); s = v; if (s) pinta(); });
+      function rival() { var k = Object.keys(s.j || {}).filter(function (x) { return x !== yo; })[0]; return k ? s.j[k] : null; }
+      function pinta() {
+        var me = s.j[yo], r = rival();
+        marcador.innerHTML = "";
+        [[me, "Tú"], [r, "Rival"]].forEach(function (x) {
+          var d = el("div", "duelo-jug" + (x[0] && x[0].f ? " fin" : ""));
+          d.appendChild(el("strong", null, x[0] ? x[0].n : "Esperando…"));
+          d.appendChild(el("span", null, x[0] ? (x[0].ok || 0) + " ✓ · " + (x[0].i || 0) + "/10" : x[1]));
+          var br = el("div", "cuenta-barra"), ll = el("span"); ll.style.width = (x[0] ? 10 * (x[0].i || 0) : 0) + "%"; br.appendChild(ll); d.appendChild(br);
+          marcador.appendChild(d);
+        });
+        if (!r) {
+          if (zona.dataset.v !== "espera") { zona.dataset.v = "espera"; zona.innerHTML = ""; zona.appendChild(el("p", "trivia-grande", c)); zona.appendChild(el("p", null, "Pásale este código a tu compañero. Empieza cuando entre.")); }
+          return;
+        }
+        if (me.f && r.f) return final(me, r);
+        if (me.f) { if (zona.dataset.v !== "espera2") { zona.dataset.v = "espera2"; zona.innerHTML = ""; zona.appendChild(el("p", "trivia-grande", "⏳")); zona.appendChild(el("p", null, "Terminaste. Esperando a " + r.n + "…")); } return; }
+        if (preg !== (me.i || 0) && !respondiendo) pregunta(me.i || 0);
+      }
+      function pregunta(i) {
+        preg = i; zona.dataset.v = "q" + i; zona.innerHTML = "";
+        if (!t0) t0 = Date.now(); tq = Date.now();
+        var q = s.q[i];
+        zona.appendChild(el("p", "papa-etiqueta", "Pregunta " + (i + 1) + " de " + s.q.length));
+        zona.appendChild(el("p", "quiz-pregunta", q.p));
+        var ops = el("div", "quiz-opciones"); zona.appendChild(ops);
+        var fb = el("p", "quiz-explica"); zona.appendChild(fb);
+        q.o.forEach(function (o, k) {
+          var bt = el("button", "opcion", o);
+          bt.onclick = function () {
+            if (respondiendo) return; respondiendo = true;
+            var ok = k === q.r; bt.classList.add(ok ? "correcta" : "incorrecta");
+            if (!ok) { ops.children[q.r].classList.add("correcta"); errores.push({ p: q.p, o: q.o, r: q.r, e: q.e }); }
+            fb.textContent = ok ? "¡Bien!" : (q.e || "La correcta era: " + q.o[q.r]); fb.className = "quiz-explica " + (ok ? "ok" : "mal");
+            var me = s.j[yo], nuevo = { n: me.n, i: i + 1, ok: (me.ok || 0) + (ok ? 1 : 0), ms: Date.now() - t0 };
+            if (i + 1 >= s.q.length) nuevo.f = Date.now();
+            setTimeout(function () { respondiendo = false; sala.poner("j/" + yo, nuevo); }, ok ? 500 : 1400);
+          };
+          ops.appendChild(bt);
+        });
+      }
+      function final(me, r) {
+        if (zona.dataset.v === "fin") return; zona.dataset.v = "fin"; zona.innerHTML = "";
+        salirDuelo();
+        var gano = me.ok > r.ok || (me.ok === r.ok && me.ms < r.ms), empate = me.ok === r.ok && me.ms === r.ms;
+        var c2 = el("div", "fin-juego"); tema(c2, materia(s.m)); zona.appendChild(c2);
+        c2.appendChild(el("p", "trivia-grande", empate ? "🤝 ¡Empate!" : gano ? "🏆 ¡Ganaste el duelo!" : "⚔️ Ganó " + r.n));
+        c2.appendChild(el("p", null, "Tú: " + me.ok + " de 10 en " + mmss(me.ms / 1000) + " · " + r.n + ": " + r.ok + " de 10 en " + mmss(r.ms / 1000)));
+        if (gano) fiesta();
+        listaRepaso(c2, errores, s.m);
+        if (!constHecha) { constHecha = true; constancia(c2, "Duelo 1 contra 1 vs. " + r.n, s.m, (gano ? "Ganó" : empate ? "Empató" : "Perdió") + " " + me.ok + " a " + r.ok, me.ok); }
+        c2.appendChild(boton("⚔️ Otro duelo", "boton", function () { location.hash = "duelo"; }));
+      }
+    }
+  }
+  window.addEventListener("hashchange", salirDuelo);
+  H.juegos.duelo = duelo;
   H.juegos.ruleta = ruleta;
   if (H.fijaMateria) H.fijaMateria.ruleta = function (n) { rulEstado.tema = n; };
   if (H.fijaNivel) H.fijaNivel.ruleta = function (n) { rulEstado.nivel = n; };

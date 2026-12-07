@@ -790,6 +790,7 @@ def construir_juegos(datos):
         ("defensa", "🌎", "Defensa de la Tierra", "Caen meteoritos con respuestas: destruye el correcto antes de que choque."),
         ("pesca", "🎣", "Pesca de conceptos", "Baja el anzuelo y pesca el pez que trae la respuesta correcta."),
         ("carrera", "🏎️", "Carrera de autos", "Cada acierto avanza tu auto y tres seguidos dan turbo. En vivo con tu grupo o contra la computadora."),
+        ("duelo", "⚔️", "Duelo 1 contra 1", "Reta a un compañero: las mismas 10 preguntas, cada quien en su celular. Gana quien acierte más."),
         ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),
         ("palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos. Las letras te dan pistas."),
         ("sopa", "🔤", "Sopa de letras", "Encuentra 8 palabras escondidas de cada materia."),
