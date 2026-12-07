@@ -1008,9 +1008,30 @@ window.RAJuegosExtra = function (H) {
     puntosDib(s).slice(0, k).forEach(function (j) { var li = el("li"); li.appendChild(el("span", null, j.n)); li.appendChild(el("strong", null, j.pts + " pts")); ol.appendChild(li); });
     return ol;
   }
-  function patron(w, mostrarInicial) {
-    return w.split(" ").map(function (p) { return p.split("").map(function (c, i) { return mostrarInicial && i === 0 ? c.toUpperCase() : "_"; }).join(" "); }).join("   ");
+  // Letra base (sin acento; la ñ se queda) para descubrir letras como en el ahorcado.
+  function baseL(c) { c = String(c).toLowerCase(); return c === "ñ" ? "ñ" : c.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function patron(w, le, mostrarInicial) {
+    le = le || {};
+    return w.split(" ").map(function (p) { return p.split("").map(function (c, i) { var b = baseL(c); return le[b.toUpperCase()] || (mostrarInicial && i === 0) || !/[a-zñ]/.test(b) ? c.toUpperCase() : "_"; }).join(" "); }).join("   ");
   }
+  // Chat de sala: corto, sin enlaces y sin groserías.
+  var GROSERIA = /^(pendej|chingad|chingu|chinga|verga|cabron|culer|mamon|pinche|estupid|imbecil|mierd|ojete|fuck|shit|bitch|asshol|cunt|motherf)/;
+  var GROSERIA_EXACTA = { puto: 1, puta: 1, putos: 1, putas: 1, joto: 1, jotos: 1, culo: 1, culos: 1, perra: 1, perras: 1, zorra: 1, zorras: 1, idiota: 1, idiotas: 1, marica: 1, maricon: 1, dick: 1 };
+  function limpiaChat(t) {
+    t = String(t || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    t = t.replace(/(https?:\/\/|www\.)\S*/gi, "[enlace]").replace(/\b[\w-]+\.(com|net|org|mx|io|gg|ly|me|tv|app|xyz|co|info|link)\b\S*/gi, "[enlace]");
+    return t.split(" ").map(function (w) {
+      var b = w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "").replace(/(.)\1+/g, "$1");
+      var b2 = w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+      return b && (GROSERIA.test(b) || GROSERIA.test(b2) || GROSERIA_EXACTA[b] || GROSERIA_EXACTA[b2]) ? "***" : w;
+    }).join(" ");
+  }
+  function distancia(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return 2;
+    var d = []; for (var i = 0; i <= a.length; i++) { d[i] = [i]; for (var j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; }
+    return d[a.length][b.length];
+  }
+  function dice(t, w) { var a = normEs(t), b = normEs(w); return !!b && (a === b || (" " + a + " ").indexOf(" " + b + " ") >= 0); }
   function lienzo() {
     var c = el("canvas", "dib-lienzo"); c.width = c.height = 800;
     var ctx = c.getContext("2d");
@@ -1101,7 +1122,7 @@ window.RAJuegosExtra = function (H) {
 
   function salaDib(N, c) {
     salirTrivia();
-    var sala = N.sala(c), yo = N.uid, vista = null, reloj = null, ui = {}, cierreAuto = null, constanciaHecha = false;
+    var sala = N.sala(c), yo = N.uid, vista = null, reloj = null, ui = {}, cierreAuto = null, constanciaHecha = false, sAct = null, ultimoMsg = 0, firmaChat = "";
     cabecera("Pictionary · Sala " + c, null);
     var caja = el("div", "quiz trivia dib"); panel.appendChild(caja);
     var quitar = sala.escuchar(function (s) {
@@ -1114,19 +1135,24 @@ window.RAJuegosExtra = function (H) {
       cambia(function (s) {
         if (s.r !== s0.r) return;
         if (s.r + 1 >= s.total) { s.fase = "fin"; return; }
-        s.r++; s.fase = "elige"; s.t = null; s.g = null; s.w = null; s.len = null;
+        s.r++; s.fase = "elige"; s.t = null; s.g = null; s.w = null; s.len = null; s.le = null;
+        // El chat guarda solo los últimos 40 mensajes.
+        var ks = Object.keys(s.chat || {}).sort(); if (ks.length > 40) ks.slice(0, ks.length - 40).forEach(function (k) { delete s.chat[k]; });
       });
     }
     function cierraTurno(r) { cambia(function (s) { if (s.r === r && (s.fase === "dibuja" || s.fase === "elige")) s.fase = "revela"; }); }
     function pinta(s) {
+      sAct = s;
       var esHost = s.host === yo, quien = dibujante(s), dibujo = quien === yo, js = s.j || {};
       if (!js[yo]) { caja.innerHTML = ""; caja.appendChild(el("p", "quiz-explica mal", "Ya no estás en esta sala.")); return; }
       var clave = s.fase + ":" + s.r;
       if (clave !== vista) {
-        vista = clave; caja.innerHTML = ""; ui = {}; if (reloj) { clearInterval(reloj); reloj = null; } if (cierreAuto) { clearTimeout(cierreAuto); cierreAuto = null; }
+        vista = clave; caja.innerHTML = ""; ui = {}; firmaChat = ""; if (reloj) { clearInterval(reloj); reloj = null; } if (cierreAuto) { clearTimeout(cierreAuto); cierreAuto = null; }
         construye(s, esHost, quien, dibujo);
+        if (s.fase !== "fin") chat(esHost);
       }
       actualiza(s, esHost, quien, dibujo);
+      if (s.fase !== "fin") pintaChat(s, esHost, quien, dibujo);
     }
     function nombre(s, id) { return ((s.j || {})[id] || {}).n || "Alguien"; }
     function construye(s, esHost, quien, dibujo) {
@@ -1166,7 +1192,7 @@ window.RAJuegosExtra = function (H) {
               ops.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
               cambia(function (x) {
                 if (x.fase !== "elige" || x.r !== s.r) return;
-                x.w = ofusca(w); x.len = w.length; x.fase = "dibuja"; x.inicio = Date.now(); x.t = null; x.g = null;
+                x.w = ofusca(w); x.len = w.length; x.fase = "dibuja"; x.inicio = Date.now(); x.t = null; x.g = null; x.le = null;
                 x.usadas = (x.usadas || []).concat([w]);
               });
             };
@@ -1185,37 +1211,18 @@ window.RAJuegosExtra = function (H) {
         ui.reloj = el("span", "dib-reloj"); ui.cab.appendChild(ui.reloj);
         ui.quien = el("span", null, dibujo ? "Dibuja: " : "✏️ " + nombre(s, quien)); ui.cab.appendChild(ui.quien);
         if (dibujo) ui.quien.appendChild(el("strong", "dib-secreta", palabra));
-        ui.patron = el("p", "dib-patron"); if (!dibujo) caja.appendChild(ui.patron);
+        ui.patron = el("p", "dib-patron"); caja.appendChild(ui.patron);
+        if (dibujo) ui.patron.title = "Así ven la palabra los demás";
         var L = lienzo(); ui.L = L; caja.appendChild(L.c);
-        if (dibujo) herramientas(s, L); 
-        else {
-          ui.form = el("form", "dib-adivina");
-          ui.inp = el("input"); ui.inp.placeholder = "¿Qué es?"; ui.inp.autocomplete = "off"; ui.inp.setAttribute("autocapitalize", "none"); ui.inp.spellcheck = false;
-          var b = el("button", "boton", "Enviar"); b.type = "submit"; ui.form.appendChild(ui.inp); ui.form.appendChild(b);
-          caja.appendChild(ui.form);
-          ui.form.onsubmit = function (e) {
-            e.preventDefault();
-            var g = ui.inp.value.trim(); if (!g || ui.acerte) return;
-            ui.inp.value = "";
-            if (normEs(g) === normEs(palabra)) {
-              ui.acerte = true; ui.form.hidden = true;
-              sonido(880, 0.2, "sine", 0.08);
-              sala.poner("ac/r" + s.r + "/" + yo, Math.min(Date.now() - ui.t0, s.dur * 1000));
-            } else {
-              sonido(300, 0.06, "sine", 0.04);
-              sala.poner("g/" + Date.now().toString(36) + yo.slice(0, 4), { n: nombre(s, yo), x: g.slice(0, 30) });
-            }
-          };
-        }
-        ui.feed = el("div", "dib-feed"); caja.appendChild(ui.feed);
+        if (dibujo) herramientas(s, L);
         ui.t0 = Date.now();
         var fin = ui.t0 + s.dur * 1000, r = s.r;
         var tick = function () {
           var resta = fin - Date.now(), seg = Math.max(0, Math.ceil(resta / 1000));
           ui.reloj.textContent = "⏱ " + seg;
           ui.reloj.classList.toggle("urgente", seg <= 10);
-          if (!dibujo) ui.patron.textContent = patron(palabra, resta < s.dur * 500);
-          if (resta <= 0) { clearInterval(reloj); reloj = null; if (ui.form) ui.form.hidden = true; if (esHost) cierraTurno(r); }
+          ui.patron.textContent = patron(palabra, (sAct || s).le, resta < s.dur * 500);
+          if (resta <= 0) { clearInterval(reloj); reloj = null; ui.finTurno = true; if (esHost) cierraTurno(r); }
         };
         reloj = setInterval(tick, 250); tick();
         if (esHost) caja.appendChild(boton("Terminar turno", "boton-claro", function () { cierraTurno(r); }));
@@ -1259,16 +1266,88 @@ window.RAJuegosExtra = function (H) {
       if (s.fase === "dibuja") {
         if (!dibujo && ui.L) ui.L.pinta(s.t);
         var ac = (s.ac || {})["r" + s.r] || {};
-        // Mensajes: intentos fallidos y quién ya adivinó.
-        var g = s.g || {}, items = Object.keys(g).map(function (k) { return { k: k, n: g[k].n, x: g[k].x }; });
-        Object.keys(ac).forEach(function (id) { items.push({ k: "zz" + ac[id], n: nombre(s, id), ok: true }); });
-        items.sort(function (a, b) { return a.k < b.k ? -1 : 1; });
-        ui.feed.innerHTML = "";
-        items.slice(-6).forEach(function (it) { ui.feed.appendChild(el("p", it.ok ? "ok" : null, it.ok ? "✓ " + it.n + " adivinó" : it.n + ": " + it.x)); });
-        if (ac[yo] != null && !dibujo) { ui.acerte = true; if (ui.form) ui.form.hidden = true; if (!ui.yaDije) { ui.yaDije = true; ui.feed.insertBefore(el("p", "ok fuerte", "¡Adivinaste! Es «" + desofusca(s.w) + "»"), ui.feed.firstChild); } }
+        if (ac[yo] != null && !dibujo && !ui.yaDije) { ui.yaDije = true; if (ui.aviso) { ui.aviso.textContent = "¡Adivinaste! Es «" + desofusca(s.w) + "». Ya no la escribas en el chat."; ui.aviso.className = "dib-aviso ok fuerte"; } }
         var faltan = ids.filter(function (id) { return id !== quien && ac[id] == null; });
         if (esHost && ids.length > 1 && !faltan.length) cierraTurno(s.r);
       }
+    }
+    function chat(esHost) {
+      var box = el("div", "dib-chat"); caja.appendChild(box);
+      var cab = el("div", "dib-chat-cab"); box.appendChild(cab);
+      cab.appendChild(el("span", "papa-etiqueta", "💬 Chat de la sala"));
+      if (esHost) { ui.mute = boton("🔇 Silenciar", "dib-accion dib-mute", function () { cambia(function (x) { x.silencio = !x.silencio; }); }); cab.appendChild(ui.mute); }
+      ui.lista = el("div", "dib-feed dib-lista"); box.appendChild(ui.lista);
+      ui.form = el("form", "dib-adivina");
+      ui.inp = el("input"); ui.inp.maxLength = 60; ui.inp.autocomplete = "off"; ui.inp.setAttribute("autocapitalize", "none"); ui.inp.spellcheck = false; ui.inp.setAttribute("enterkeyhint", "send");
+      var b = el("button", "boton", "Enviar"); b.type = "submit"; ui.form.appendChild(ui.inp); ui.form.appendChild(b);
+      box.appendChild(ui.form);
+      ui.aviso = el("p", "dib-aviso"); box.appendChild(ui.aviso);
+      box.appendChild(el("p", "nota-reco", "Sin enlaces ni groserías. Máximo 60 letras."));
+      ui.form.onsubmit = function (e) { e.preventDefault(); mensaje(ui.inp.value); };
+    }
+    function avisa(t, cls) { if (!ui.aviso) return; ui.aviso.textContent = t; ui.aviso.className = "dib-aviso" + (cls ? " " + cls : ""); }
+    function mensaje(txt) {
+      var s = sAct, t = String(txt || "").trim(); if (!s || !t) return;
+      var esHost = s.host === yo, dibujo = dibujante(s) === yo;
+      var palabra = s.fase === "dibuja" && !ui.finTurno ? desofusca(s.w || "") : "";
+      var acerte = ((s.ac || {})["r" + s.r] || {})[yo] != null;
+      var adivina = !!palabra && !dibujo && !acerte;
+      if (adivina && dice(t, palabra)) {
+        ui.inp.value = ""; ui.yaDije = true;
+        sonido(880, 0.2, "sine", 0.08);
+        avisa("¡Adivinaste! Es «" + palabra + "». Ya no la escribas en el chat.", "ok fuerte");
+        sala.poner("ac/r" + s.r + "/" + yo, Math.min(Date.now() - ui.t0, s.dur * 1000));
+        return;
+      }
+      if (palabra && !adivina && dice(t, palabra)) { avisa("No escribas la palabra: los demás todavía están adivinando.", "mal"); return; }
+      if (Date.now() - ultimoMsg < 2000) { avisa("Espera un segundo antes de mandar otro mensaje."); return; }
+      if (adivina && normEs(palabra).length >= 4 && distancia(normEs(t), normEs(palabra)) === 1) {
+        ui.inp.value = ""; ultimoMsg = Date.now(); sonido(600, 0.1, "sine", 0.05);
+        avisa("¡Casi! Revisa cómo se escribe.", "ok"); return;
+      }
+      ui.inp.value = ""; ultimoMsg = Date.now();
+      if (adivina) {
+        sonido(300, 0.06, "sine", 0.04);
+        // Como en el ahorcado: las letras del intento que están en la palabra se quedan descubiertas para todos.
+        if (t.length <= palabra.length + 2) {
+          // Para que no se regale la palabra: cada intento descubre hasta 2 letras y nunca más de la mitad.
+          var hay = {}, le = s.le || {}, nuevas = 0;
+          palabra.split("").forEach(function (ch) { var bb = baseL(ch); if (/[a-zñ]/.test(bb)) hay[bb.toUpperCase()] = 1; });
+          var tope = Math.max(1, Math.floor(Object.keys(hay).length / 2)) - Object.keys(le).length;
+          t.split("").forEach(function (ch) { var L = baseL(ch).toUpperCase(); if (hay[L] && !le[L] && nuevas < 2 && nuevas < tope) { le[L] = true; nuevas++; sala.poner("le/" + L, true); } });
+          avisa(nuevas ? "No es, pero descubriste " + nuevas + (nuevas === 1 ? " letra." : " letras.") : tope <= 0 ? "No es. Ya no hay más pistas: ¡fíjate en el dibujo!" : "No es. Intenta otra vez.");
+        } else avisa("No es. Escribe solo la palabra para descubrir letras.");
+      }
+      if (s.silencio && !esHost) { if (!adivina) avisa("El anfitrión silenció el chat."); return; }
+      if (!adivina) avisa("");
+      sala.poner("chat/" + Date.now().toString(36) + yo.slice(0, 4), { n: nombre(s, yo), x: limpiaChat(t) });
+    }
+    function pintaChat(s, esHost, quien, dibujo) {
+      if (!ui.lista) return;
+      var ch = s.chat || {}, items = Object.keys(ch).map(function (k) { return { k: k, n: ch[k].n, x: ch[k].x, mio: k.slice(-4) === yo.slice(0, 4) }; });
+      if ((s.fase === "dibuja" || s.fase === "revela") && s.inicio) {
+        var ac = (s.ac || {})["r" + s.r] || {};
+        Object.keys(ac).forEach(function (id) { items.push({ k: (s.inicio + ac[id]).toString(36) + "~", n: nombre(s, id), ok: true }); });
+      }
+      items.sort(function (a, b) { return a.k < b.k ? -1 : 1; });
+      items = items.slice(-30);
+      var firma = items.map(function (i) { return i.k; }).join() + (s.silencio ? "!" : "");
+      if (firma !== firmaChat) {
+        firmaChat = firma;
+        var abajo = ui.lista.scrollHeight - ui.lista.scrollTop - ui.lista.clientHeight < 40;
+        ui.lista.innerHTML = "";
+        if (!items.length) ui.lista.appendChild(el("p", "vacio", "Aún no hay mensajes."));
+        items.forEach(function (it) {
+          if (it.ok) { ui.lista.appendChild(el("p", "ok", "✓ " + it.n + " adivinó")); return; }
+          var pp = el("p", it.mio ? "mio" : null); pp.appendChild(el("strong", null, it.n + ": ")); pp.appendChild(document.createTextNode(limpiaChat(it.x))); ui.lista.appendChild(pp);
+        });
+        if (s.silencio) ui.lista.appendChild(el("p", "vacio", "🔇 El anfitrión silenció el chat."));
+        if (abajo || !ui.bajado) { ui.lista.scrollTop = ui.lista.scrollHeight; ui.bajado = true; }
+      }
+      if (ui.mute) ui.mute.textContent = s.silencio ? "🔊 Activar chat" : "🔇 Silenciar";
+      var adivina = s.fase === "dibuja" && !dibujo && !ui.finTurno && ((s.ac || {})["r" + s.r] || {})[yo] == null;
+      ui.inp.placeholder = adivina ? "¿Qué es? Escribe tu respuesta" : (s.silencio && !esHost ? "Chat en silencio" : "Escribe un mensaje");
+      ui.inp.disabled = !adivina && !!s.silencio && !esHost;
     }
     function herramientas(s, L) {
       var trazos = {}, n = 0, color = COLORES[0], grosor = GROSOR[0], actual = null, ultimoEnvio = 0, pend = null;
