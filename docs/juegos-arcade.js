@@ -1,5 +1,6 @@
 // Juegos de acción con preguntas: Gallina al otro lado, Escuadrón del saber,
-// Defensa de la Tierra, Pesca de conceptos y Carrera de autos (en vivo por sala). Usan el banco de "retos" y de "vof" de cada materia.
+// Defensa de la Tierra, Pesca de conceptos, Carrera de autos (en vivo por sala)
+// y Ruleta del saber (solo o contra otra persona). Usan el banco de "retos" y de "vof" de cada materia.
 // juegos.js llama a RAJuegosArcade con sus herramientas, igual que RAJuegosExtra.
 window.RAJuegosArcade = function (H) {
   var D = H.D, el = H.el, panel = H.panel, MATERIAS = H.MATERIAS;
@@ -1004,6 +1005,211 @@ window.RAJuegosArcade = function (H) {
     }
   }
 
+  // ======================================================================
+  // Ruleta del saber: eliges la temática, giras la ruleta y respondes.
+  // Dos aciertos en una categoría dan su semilla; gana quien junte todas.
+  // Solo (con 3 corazones) o contra otra persona pasando el celular.
+  // ======================================================================
+  var rulEstado = { tema: "Todas", nivel: "medio", modo: "solo", nombres: ["", ""] };
+  var RUL_NIV = { facil: 25, medio: 18, dificil: 12 };
+  var RUL_ICO = { "Desarrollo Sustentable": "🌎", "Química": "⚗️", "Ecología y medio ambiente": "🍃", "Inglés": "💬" };
+  var RUL_COL = ["#2b8a3e", "#5f3dc4", "#0b7285", "#d9480f", "#c2255c", "#e67700", "#1971c2"];
+  var POR_SEMILLA = 2;
+  // Categorías de la ruleta según la temática elegida.
+  function categorias(tema) {
+    var out = [];
+    if (tema === "Todas") {
+      MATERIAS.forEach(function (m) { var b = banco(m.n); if (b.length) out.push({ n: m.corto, ico: RUL_ICO[m.n] || "⭐", c: m.c, b: b, mat: m.n }); });
+    } else {
+      (D.retos || []).forEach(function (r) {
+        if ((ALIAS[r.materia] || r.materia) !== tema) return;
+        out.push({ n: r.titulo, ico: "📘", b: r.preguntas.map(function (q) { return { p: q.p, o: q.opciones.map(String), r: q.r, e: q.explica || "" }; }), mat: tema });
+      });
+      var vf = banco(tema).filter(function (q) { return q.vf; });
+      if (vf.length) out.push({ n: "Verdadero o falso", ico: "⚖️", b: vf, mat: tema });
+      out.forEach(function (c, i) { c.c = RUL_COL[i % RUL_COL.length]; });
+    }
+    return out;
+  }
+  function ruletaSVG(cats) {
+    var n = cats.length + 1, a = 360 / n, R = 100, s = '<svg viewBox="-110 -110 220 220" aria-hidden="true"><g class="rul-giro">';
+    var todos = cats.concat([{ n: "Comodín", ico: "🎲", c: "#f59f00" }]);
+    todos.forEach(function (c, i) {
+      var a0 = (i * a - 90) * Math.PI / 180, a1 = ((i + 1) * a - 90) * Math.PI / 180, am = ((i + 0.5) * a - 90) * Math.PI / 180;
+      s += '<path d="M0 0 L' + (R * Math.cos(a0)).toFixed(2) + ' ' + (R * Math.sin(a0)).toFixed(2) + ' A' + R + ' ' + R + ' 0 ' + (a > 180 ? 1 : 0) + ' 1 ' + (R * Math.cos(a1)).toFixed(2) + ' ' + (R * Math.sin(a1)).toFixed(2) + 'Z" fill="' + c.c + '" stroke="#fff" stroke-width="2"/>';
+      s += '<text x="' + (66 * Math.cos(am)).toFixed(2) + '" y="' + (66 * Math.sin(am)).toFixed(2) + '" font-size="22" text-anchor="middle" dominant-baseline="central">' + c.ico + '</text>';
+    });
+    s += '</g><circle r="20" fill="#fff" stroke="#dee2e6" stroke-width="3"/><text y="1" font-size="18" text-anchor="middle" dominant-baseline="central">🌱</text></svg>';
+    return s;
+  }
+  function ruleta() {
+    var st = rulEstado;
+    cabecera("Ruleta del saber", "Elige la temática y gira la ruleta. Con " + POR_SEMILLA + " aciertos en una categoría ganas su semilla 🌱. Gana quien junte todas.");
+    var caja = el("div", "quiz rul"); panel.appendChild(caja);
+    caja.appendChild(el("p", "papa-etiqueta", "Temática"));
+    var fila = el("div", "chips");
+    ["Todas"].concat(MATERIAS.map(function (m) { return m.n; })).forEach(function (t) {
+      var b = el("button", "chip" + (st.tema === t ? " activo" : ""), t === "Todas" ? "🎡 Todas las materias" : (RUL_ICO[t] || "") + " " + materia(t).corto);
+      b.onclick = function () { st.tema = t; ruleta(); }; fila.appendChild(b);
+    });
+    caja.appendChild(fila);
+    var cats = categorias(st.tema);
+    caja.appendChild(el("p", "nota-reco", "Categorías: " + cats.map(function (c) { return c.ico + " " + c.n; }).join(" · ") + " · 🎲 Comodín (tú eliges)"));
+    caja.appendChild(el("p", "papa-etiqueta", "Nivel"));
+    caja.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; ruleta(); }, { facil: RUL_NIV.facil + " s", medio: RUL_NIV.medio + " s", dificil: RUL_NIV.dificil + " s" }));
+    caja.appendChild(el("p", "papa-etiqueta", "¿Contra quién?"));
+    var modos = el("div", "chips");
+    [["solo", "🙋 Contra mí mismo"], ["duo", "🤝 Contra otra persona"]].forEach(function (x) {
+      var b = el("button", "chip" + (st.modo === x[0] ? " activo" : ""), x[1]); b.onclick = function () { st.modo = x[0]; ruleta(); }; modos.appendChild(b);
+    });
+    caja.appendChild(modos);
+    var ins = [];
+    if (st.modo === "duo") {
+      caja.appendChild(el("p", "nota-reco", "Se juega en un solo celular: cuando alguien falla, le pasa el celular al otro."));
+      var f = el("div", "rul-nombres");
+      [0, 1].forEach(function (i) { var inp = el("input"); inp.maxLength = 16; inp.placeholder = "Jugador " + (i + 1); inp.value = st.nombres[i] || (i === 0 ? lee("cartas-nombre", "") : ""); inp.autocomplete = "off"; ins.push(inp); f.appendChild(inp); });
+      caja.appendChild(f);
+    } else {
+      var rec = lee("rul-record", {})[st.tema + "|" + st.nivel];
+      caja.appendChild(el("p", "nota-reco", "Tienes 3 corazones: cada error te quita uno." + (rec ? " 🏆 Tu récord: " + rec + " puntos." : "")));
+    }
+    if (cats.length < 2) { caja.appendChild(el("p", "aviso", "Todavía no hay suficientes preguntas de esta temática.")); return; }
+    caja.appendChild(boton("🎡 ¡A jugar!", "boton vof-empezar", function () {
+      if (st.modo === "duo") st.nombres = ins.map(function (x, i) { return x.value.trim() || "Jugador " + (i + 1); });
+      ruletaJuego(cats);
+    }));
+  }
+  function ruletaJuego(cats) {
+    var st = rulEstado, seg = RUL_NIV[st.nivel] || 18, duo = st.modo === "duo", t0 = Date.now();
+    var colas = cats.map(function (c) { return cola(c.b); });
+    var js = (duo ? st.nombres : [lee("cartas-nombre", "") || "Tú"]).map(function (n) { return { n: n, sem: cats.map(function () { return 0; }), bien: 0, mal: 0 }; });
+    var turno = 0, vidas = 3, giro = 0, errores = [], fin = false;
+    var temaM = st.tema === "Todas" ? null : materia(st.tema);
+    cabecera("Ruleta del saber", st.tema === "Todas" ? "Todas las materias" : st.tema);
+    var caja = el("div", "quiz rul"); if (temaM) tema(caja, temaM); panel.appendChild(caja);
+    var marcador = el("div", "rul-marcador"); caja.appendChild(marcador);
+    var zona = el("div", "rul-zona"); caja.appendChild(zona);
+    function semillas(j) { return j.sem.filter(function (x) { return x >= POR_SEMILLA; }).length; }
+    function pintaMarcador() {
+      marcador.innerHTML = "";
+      js.forEach(function (j, k) {
+        var d = el("div", "rul-jugador" + (k === turno ? " turno" : ""));
+        d.appendChild(el("strong", null, (duo && k === turno ? "▶ " : "") + j.n));
+        var fila = el("div", "rul-semillas");
+        cats.forEach(function (c, i) {
+          var s = el("span", "rul-semilla" + (j.sem[i] >= POR_SEMILLA ? " ganada" : j.sem[i] ? " media" : ""), c.ico);
+          s.title = c.n; s.style.setProperty("--sc", c.c); fila.appendChild(s);
+        });
+        d.appendChild(fila);
+        d.appendChild(el("span", "rul-dato", semillas(j) + "/" + cats.length + " 🌱" + (duo ? "" : " · " + "❤️".repeat(vidas) + "🤍".repeat(3 - vidas))));
+        marcador.appendChild(d);
+      });
+    }
+    function girar() {
+      zona.innerHTML = ""; pintaMarcador();
+      var j = js[turno];
+      if (duo) zona.appendChild(el("p", "trivia-grande", "Turno de " + j.n));
+      var rueda = el("div", "rul-rueda"); rueda.innerHTML = ruletaSVG(cats) + '<span class="rul-flecha">▼</span>'; zona.appendChild(rueda);
+      var g = rueda.querySelector(".rul-giro"); g.style.transform = "rotate(" + giro + "deg)";
+      var bG = boton("🎡 Girar", "boton vof-empezar", function () {
+        bG.disabled = true;
+        var n = cats.length + 1, a = 360 / n, i = Math.floor(Math.random() * n);
+        var objetivo = 360 - (i * a + a / 2 + (Math.random() - 0.5) * a * 0.7);
+        giro = giro - (giro % 360) + 360 * 5 + objetivo;
+        void g.getBoundingClientRect(); g.style.transform = "rotate(" + giro + "deg)";
+        var tics = 0, id = setInterval(function () { sonido(700 + (tics++ % 2) * 200, 0.03, "square", 0.03); if (tics > 22) clearInterval(id); }, 120);
+        setTimeout(function () { if (!caja.isConnected) return; if (i === cats.length) comodin(); else pregunta(i); }, 3300);
+      });
+      zona.appendChild(bG);
+    }
+    function comodin() {
+      zona.innerHTML = "";
+      zona.appendChild(el("p", "trivia-grande", "🎲 ¡Comodín! Elige la categoría"));
+      var ops = el("div", "quiz-opciones"); zona.appendChild(ops);
+      cats.forEach(function (c, i) {
+        var hecho = js[turno].sem[i] >= POR_SEMILLA;
+        var b = boton(c.ico + " " + c.n + (hecho ? " ✓" : ""), "opcion", function () { pregunta(i); }); b.disabled = hecho; ops.appendChild(b);
+      });
+    }
+    function pregunta(i) {
+      var c = cats[i], j = js[turno];
+      // Si ya tiene esa semilla, la pregunta cuenta para otra que le falte.
+      zona.innerHTML = ""; tema(zona, materia(c.mat));
+      var etiqueta = el("p", "rul-cat", c.ico + " " + c.n); etiqueta.style.setProperty("--sc", c.c); zona.appendChild(etiqueta);
+      if (j.sem[i] >= POR_SEMILLA) zona.appendChild(el("p", "nota-reco", "Ya tienes esta semilla: si aciertas, cuenta para la que te falte."));
+      var q = prepara(colas[i](), st.nivel), resp = false;
+      var tiempo = el("div", "vof-tiempo"); var rel = el("i"); tiempo.appendChild(rel); zona.appendChild(tiempo);
+      zona.appendChild(el("p", "quiz-pregunta", q.p));
+      var ops = el("div", "quiz-opciones" + (q.vf ? " dos" : "")); zona.appendChild(ops);
+      var fb = el("p", "quiz-explica"); zona.appendChild(fb);
+      q.o.forEach(function (o, k) { ops.appendChild(boton(o, "opcion", function () { contesta(k, this); })); });
+      var limite = Date.now() + seg * 1000;
+      var id = setInterval(function () {
+        if (!zona.isConnected || resp) return clearInterval(id);
+        var r = limite - Date.now(); rel.style.width = Math.max(0, r / (seg * 1000) * 100) + "%"; tiempo.classList.toggle("urgente", r < 4000);
+        if (r <= 0) { clearInterval(id); contesta(-1, null); }
+      }, 100);
+      function contesta(k, b) {
+        if (resp) return; resp = true;
+        ops.querySelectorAll("button").forEach(function (x, n) { x.disabled = true; if (n === q.r) x.classList.add("correcta"); });
+        var sigB;
+        if (k === q.r) {
+          j.bien++;
+          var dest = j.sem[i] < POR_SEMILLA ? i : j.sem.findIndex(function (x) { return x < POR_SEMILLA; });
+          j.sem[dest]++;
+          var gano = j.sem[dest] === POR_SEMILLA;
+          fb.textContent = (gano ? "🌱 ¡Ganaste la semilla de " + cats[dest].n + "! " : "¡Correcto! ") + q.e; fb.className = "quiz-explica ok";
+          if (gano) fiesta();
+          pintaMarcador();
+          if (semillas(j) >= cats.length) { setTimeout(function () { final(j); }, 1500); return; }
+          sigB = boton("🎡 Girar otra vez", "boton", girar);
+        } else {
+          if (b) b.classList.add("incorrecta");
+          j.mal++; errores.push(q);
+          fb.textContent = (k < 0 ? "Se acabó el tiempo. " : "Casi. ") + "Era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal";
+          if (!duo) {
+            vidas--; pintaMarcador();
+            if (vidas <= 0) { setTimeout(function () { final(null); }, 1800); return; }
+            sigB = boton("🎡 Girar otra vez", "boton", girar);
+          } else {
+            var otro = js[1 - turno];
+            sigB = boton("📱 Pasa el celular a " + otro.n, "boton", function () { turno = 1 - turno; girar(); });
+          }
+        }
+        zona.appendChild(sigB); sigB.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+    function final(ganador) {
+      if (fin) return; fin = true;
+      zona.innerHTML = ""; pintaMarcador();
+      var c = el("div", "fin-juego"); if (temaM) tema(c, temaM); zona.appendChild(c);
+      var mat = temaM ? temaM.n : "Varias materias", tiempoTxt = mmss((Date.now() - t0) / 1000) + " min";
+      if (duo) {
+        c.appendChild(el("p", "trivia-grande", "🏆 ¡Ganó " + ganador.n + "!"));
+        js.forEach(function (j) { c.appendChild(el("p", null, j.n + ": " + semillas(j) + "/" + cats.length + " semillas · " + j.bien + " correctas")); });
+        c.appendChild(el("p", null, "⏱ " + tiempoTxt));
+        fiesta(); logro("ruleta");
+        listaRepaso(c, errores);
+        constancia(c, "Ruleta del saber (2 jugadores)", mat, "Ganó " + ganador.n + " a " + js[ganador === js[0] ? 1 : 0].n + " (" + semillas(js[0]) + " a " + semillas(js[1]) + " semillas)", ganador.bien);
+      } else {
+        var j = js[0], pts = j.bien * 100 + (ganador ? vidas * 150 + 300 : 0);
+        c.appendChild(el("p", "trivia-grande", ganador ? "🌳 ¡Juntaste todas las semillas!" : "💔 Te quedaste sin corazones"));
+        c.appendChild(el("p", "quiz-puntos", pts + " puntos"));
+        c.appendChild(el("p", null, semillas(j) + "/" + cats.length + " semillas · " + j.bien + " correctas · " + j.mal + " errores · " + tiempoTxt));
+        if (record("rul-record", st.tema + "|" + st.nivel, pts, c) || ganador) fiesta();
+        if (ganador) logro("ruleta");
+        listaRepaso(c, errores);
+        constancia(c, "Ruleta del saber", mat, semillas(j) + " de " + cats.length + " semillas (" + j.bien + " correctas, " + j.mal + " errores)", pts);
+      }
+      c.appendChild(boton("Jugar otra vez", "boton", function () { ruletaJuego(cats); }));
+      c.appendChild(boton("Cambiar temática", "boton-claro", ruleta));
+    }
+    girar();
+  }
+
+  H.juegos.ruleta = ruleta;
+  if (H.fijaMateria) H.fijaMateria.ruleta = function (n) { rulEstado.tema = n; };
+  if (H.fijaNivel) H.fijaNivel.ruleta = function (n) { rulEstado.nivel = n; };
   H.juegos.gallina = gallina;
   H.juegos.escuadron = escuadron;
   H.juegos.defensa = defensa;

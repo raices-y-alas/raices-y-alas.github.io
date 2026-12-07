@@ -618,6 +618,7 @@ JUEGO_DIA = [
     ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 o repaso de verbos, con constancia."),
     ("dictado", "🎧", "Dictado en inglés", "Escucha y escribe lo que oyes."),
     ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
+    ("ruleta", "🎡", "Ruleta del saber", "Gira la ruleta y junta las semillas de cada categoría."),
     ("gallina", "🐔", "Gallina al otro lado", "Responde bien para que la gallina cruce hasta la granja."),
     ("escuadron", "🚀", "Escuadrón del saber", "Lleva tu flota hacia la respuesta correcta."),
     ("defensa", "🌎", "Defensa de la Tierra", "Destruye el meteorito con la respuesta correcta."),
@@ -673,6 +674,7 @@ def construir_juegos(datos):
     tiles = [
         ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
         ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 y repaso de verbos regulares e irregulares. Con constancia."),
+        ("ruleta", "🎡", "Ruleta del saber", "Elige la temática, gira la ruleta y junta todas las semillas. Solo o contra otra persona."),
         ("gallina", "🐔", "Gallina al otro lado", "Responde bien y la gallina cruza una calle más hasta llegar a la granja."),
         ("escuadron", "🚀", "Escuadrón del saber", "Lleva tu flota de naves hacia la respuesta correcta y esquiva asteroides."),
         ("defensa", "🌎", "Defensa de la Tierra", "Caen meteoritos con respuestas: destruye el correcto antes de que choque."),
