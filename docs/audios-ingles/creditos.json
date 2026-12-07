@@ -2566,5 +2566,4645 @@
   "licencia": "CC BY-SA 4.0",
   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "fuente": "https://commons.wikimedia.org/wiki/File:En-au-take_off.ogg"
+ },
+ "hello": {
+  "archivo": "hello.mp3",
+  "titulo": "File:En-us-hello-2.ogg",
+  "autor": "EncycloPetey",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hello-2.ogg"
+ },
+ "red": {
+  "archivo": "red.mp3",
+  "titulo": "File:En-us-red.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-red.ogg"
+ },
+ "blue": {
+  "archivo": "blue.mp3",
+  "titulo": "File:En-us-blue.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-blue.ogg"
+ },
+ "yellow": {
+  "archivo": "yellow.mp3",
+  "titulo": "File:En-us-yellow.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-yellow.ogg"
+ },
+ "purple": {
+  "archivo": "purple.mp3",
+  "titulo": "File:En-us-purple.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-purple.ogg"
+ },
+ "brown": {
+  "archivo": "brown.mp3",
+  "titulo": "File:En-us-brown.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-brown.ogg"
+ },
+ "black": {
+  "archivo": "black.mp3",
+  "titulo": "File:En-Black.ogg",
+  "autor": "Atcovi",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-Black.ogg"
+ },
+ "white": {
+  "archivo": "white.mp3",
+  "titulo": "File:En-us-white.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-white.ogg"
+ },
+ "book": {
+  "archivo": "book.mp3",
+  "titulo": "File:En-us-book.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-book.ogg"
+ },
+ "pencil": {
+  "archivo": "pencil.mp3",
+  "titulo": "File:En-us-pencil.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-pencil.ogg"
+ },
+ "scissors": {
+  "archivo": "scissors.mp3",
+  "titulo": "File:En-us-scissors.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-scissors.ogg"
+ },
+ "calculator": {
+  "archivo": "calculator.mp3",
+  "titulo": "File:En-us-calculator.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-calculator.ogg"
+ },
+ "door": {
+  "archivo": "door.mp3",
+  "titulo": "File:En-us-door.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-door.ogg"
+ },
+ "window": {
+  "archivo": "window.mp3",
+  "titulo": "File:En-us-window.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-window.ogg"
+ },
+ "chair": {
+  "archivo": "chair.mp3",
+  "titulo": "File:En-us-chair.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-chair.ogg"
+ },
+ "board": {
+  "archivo": "board.mp3",
+  "titulo": "File:En-us-board.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-board.ogg"
+ },
+ "twelve": {
+  "archivo": "twelve.mp3",
+  "titulo": "File:En-us-twelve.ogg",
+  "autor": "No machine-readable author provided. TheDaveRoss assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-twelve.ogg"
+ },
+ "forty": {
+  "archivo": "forty.mp3",
+  "titulo": "File:En-us-forty.ogg",
+  "autor": "No machine-readable author provided. TheDaveRoss assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-forty.ogg"
+ },
+ "eighteen": {
+  "archivo": "eighteen.mp3",
+  "titulo": "File:En-us-eighteen.ogg",
+  "autor": "No machine-readable author provided. TheDaveRoss assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-eighteen.ogg"
+ },
+ "teacher": {
+  "archivo": "teacher.mp3",
+  "titulo": "File:En-us-teacher.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-teacher.ogg"
+ },
+ "doctor": {
+  "archivo": "doctor.mp3",
+  "titulo": "File:En-us-doctor.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-doctor.ogg"
+ },
+ "nurse": {
+  "archivo": "nurse.mp3",
+  "titulo": "File:En-us-nurse.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-nurse.ogg"
+ },
+ "lawyer": {
+  "archivo": "lawyer.mp3",
+  "titulo": "File:En-us-lawyer.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lawyer.ogg"
+ },
+ "farmer": {
+  "archivo": "farmer.mp3",
+  "titulo": "File:En-us-farmer.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-farmer.ogg"
+ },
+ "cook": {
+  "archivo": "cook.mp3",
+  "titulo": "File:En-us-cook.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cook.ogg"
+ },
+ "student": {
+  "archivo": "student.mp3",
+  "titulo": "File:En-us-student.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-student.ogg"
+ },
+ "dentist": {
+  "archivo": "dentist.mp3",
+  "titulo": "File:En-us-dentist.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dentist.ogg"
+ },
+ "mechanic": {
+  "archivo": "mechanic.mp3",
+  "titulo": "File:En-us-mechanic.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mechanic.ogg"
+ },
+ "waiter": {
+  "archivo": "waiter.mp3",
+  "titulo": "File:En-us-waiter.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-waiter.ogg"
+ },
+ "swimming": {
+  "archivo": "swimming.mp3",
+  "titulo": "File:En-us-swimming.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-swimming.ogg"
+ },
+ "cycling": {
+  "archivo": "cycling.mp3",
+  "titulo": "File:En-us-cycling.ogg",
+  "autor": "DroEsperanto",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cycling.ogg"
+ },
+ "math": {
+  "archivo": "math.mp3",
+  "titulo": "File:En-us-math.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-math.ogg"
+ },
+ "biology": {
+  "archivo": "biology.mp3",
+  "titulo": "File:En-us-biology.ogg",
+  "autor": "Whomping Walrus",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-biology.ogg"
+ },
+ "chemistry": {
+  "archivo": "chemistry.mp3",
+  "titulo": "File:En-us-chemistry.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-chemistry.ogg"
+ },
+ "history": {
+  "archivo": "history.mp3",
+  "titulo": "File:En-us-history.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-history.ogg"
+ },
+ "Japanese": {
+  "archivo": "japanese.mp3",
+  "titulo": "File:En-us-Japanese.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Japanese.ogg"
+ },
+ "mother": {
+  "archivo": "mother.mp3",
+  "titulo": "File:En-us-mother.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mother.ogg"
+ },
+ "brother": {
+  "archivo": "brother.mp3",
+  "titulo": "File:En-us-brother.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-brother.ogg"
+ },
+ "sister": {
+  "archivo": "sister.mp3",
+  "titulo": "File:En-us-sister.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sister.ogg"
+ },
+ "grandfather": {
+  "archivo": "grandfather.mp3",
+  "titulo": "File:En-us-grandfather.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-grandfather.ogg"
+ },
+ "grandmother": {
+  "archivo": "grandmother.mp3",
+  "titulo": "File:En-us-grandmother.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-grandmother.ogg"
+ },
+ "uncle": {
+  "archivo": "uncle.mp3",
+  "titulo": "File:En-us-uncle.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-uncle.ogg"
+ },
+ "aunt": {
+  "archivo": "aunt.mp3",
+  "titulo": "File:En-us-aunt-2.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-aunt-2.ogg"
+ },
+ "baby": {
+  "archivo": "baby.mp3",
+  "titulo": "File:En-us-baby.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-baby.ogg"
+ },
+ "dog": {
+  "archivo": "dog.mp3",
+  "titulo": "File:En-us-dog.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dog.ogg"
+ },
+ "rabbit": {
+  "archivo": "rabbit.mp3",
+  "titulo": "File:En-us-rabbit.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-rabbit.ogg"
+ },
+ "turtle": {
+  "archivo": "turtle.mp3",
+  "titulo": "File:En-us-turtle.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-turtle.ogg"
+ },
+ "horse": {
+  "archivo": "horse.mp3",
+  "titulo": "File:En-us-horse.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-horse.ogg"
+ },
+ "head": {
+  "archivo": "head.mp3",
+  "titulo": "File:En-us-head.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-head.ogg"
+ },
+ "nose": {
+  "archivo": "nose.mp3",
+  "titulo": "File:En-us-nose.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-nose.ogg"
+ },
+ "mouth": {
+  "archivo": "mouth.mp3",
+  "titulo": "File:En-us-mouth.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mouth.ogg"
+ },
+ "hand": {
+  "archivo": "hand.mp3",
+  "titulo": "File:En-us-hand.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hand.ogg"
+ },
+ "foot": {
+  "archivo": "foot.mp3",
+  "titulo": "File:En-us-foot.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-foot.ogg"
+ },
+ "leg": {
+  "archivo": "leg.mp3",
+  "titulo": "File:En-us-leg.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-leg.ogg"
+ },
+ "umbrella": {
+  "archivo": "umbrella.mp3",
+  "titulo": "File:En-us-umbrella.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-umbrella.ogg"
+ },
+ "happy": {
+  "archivo": "happy.mp3",
+  "titulo": "File:En-us-happy.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-happy.ogg"
+ },
+ "sad": {
+  "archivo": "sad.mp3",
+  "titulo": "File:En-us-sad.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sad.ogg"
+ },
+ "angry": {
+  "archivo": "angry.mp3",
+  "titulo": "File:En-us-angry.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-angry.ogg"
+ },
+ "tired": {
+  "archivo": "tired.mp3",
+  "titulo": "File:En-us-tired.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tired.ogg"
+ },
+ "like": {
+  "archivo": "like.mp3",
+  "titulo": "File:En-us-like.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-like.ogg"
+ },
+ "liked": {
+  "archivo": "liked.mp3",
+  "titulo": "File:En-us-liked.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-liked.ogg"
+ },
+ "lived": {
+  "archivo": "lived.mp3",
+  "titulo": "File:En-us-lived.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lived.ogg"
+ },
+ "wear": {
+  "archivo": "wear.mp3",
+  "titulo": "File:En-us-wear.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wear.ogg"
+ },
+ "wore": {
+  "archivo": "wore.mp3",
+  "titulo": "File:En-us-wore.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wore.ogg"
+ },
+ "feel": {
+  "archivo": "feel.mp3",
+  "titulo": "File:En-us-feel.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-feel.ogg"
+ },
+ "felt": {
+  "archivo": "felt.mp3",
+  "titulo": "File:En-us-felt.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-felt.ogg"
+ },
+ "have": {
+  "archivo": "have.mp3",
+  "titulo": "File:En-us-have.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-have.ogg"
+ },
+ "had": {
+  "archivo": "had.mp3",
+  "titulo": "File:En-us-had.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-had.ogg"
+ },
+ "bedroom": {
+  "archivo": "bedroom.mp3",
+  "titulo": "File:En-us-bedroom.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bedroom.ogg"
+ },
+ "bathroom": {
+  "archivo": "bathroom.mp3",
+  "titulo": "File:En-us-bathroom.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bathroom.ogg"
+ },
+ "garage": {
+  "archivo": "garage.mp3",
+  "titulo": "File:En-us-garage.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-garage.ogg"
+ },
+ "pillow": {
+  "archivo": "pillow.mp3",
+  "titulo": "File:En-us-pillow.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-pillow.ogg"
+ },
+ "sofa": {
+  "archivo": "sofa.mp3",
+  "titulo": "File:En-us-sofa.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sofa.ogg"
+ },
+ "shower": {
+  "archivo": "shower.mp3",
+  "titulo": "File:En-au-shower.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-shower.ogg"
+ },
+ "toilet": {
+  "archivo": "toilet.mp3",
+  "titulo": "File:En-us-toilet.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-toilet.ogg"
+ },
+ "towel": {
+  "archivo": "towel.mp3",
+  "titulo": "File:En-us-towel.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-towel.ogg"
+ },
+ "stove": {
+  "archivo": "stove.mp3",
+  "titulo": "File:En-us-stove.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-stove.ogg"
+ },
+ "curtains": {
+  "archivo": "curtains.mp3",
+  "titulo": "File:En-us-curtains.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-curtains.ogg"
+ },
+ "key": {
+  "archivo": "key.mp3",
+  "titulo": "File:En-us-key.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-key.ogg"
+ },
+ "behind": {
+  "archivo": "behind.mp3",
+  "titulo": "File:En-us-behind.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-behind.ogg"
+ },
+ "between": {
+  "archivo": "between.mp3",
+  "titulo": "File:En-us-between.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-between.ogg"
+ },
+ "clean": {
+  "archivo": "clean.mp3",
+  "titulo": "File:En-us-clean.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-clean.ogg"
+ },
+ "dirty": {
+  "archivo": "dirty.mp3",
+  "titulo": "File:En-us-dirty.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dirty.ogg"
+ },
+ "noisy": {
+  "archivo": "noisy.mp3",
+  "titulo": "File:En-us-noisy.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-noisy.ogg"
+ },
+ "rice": {
+  "archivo": "rice.mp3",
+  "titulo": "File:En-us-rice.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-rice.ogg"
+ },
+ "cheese": {
+  "archivo": "cheese.mp3",
+  "titulo": "File:En-us-cheese.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cheese.ogg"
+ },
+ "chicken": {
+  "archivo": "chicken.mp3",
+  "titulo": "File:En-us-chicken.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-chicken.ogg"
+ },
+ "banana": {
+  "archivo": "banana.mp3",
+  "titulo": "File:En-us-banana.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-banana.ogg"
+ },
+ "tomato": {
+  "archivo": "tomato.mp3",
+  "titulo": "File:En-us-tomato.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tomato.ogg"
+ },
+ "potato": {
+  "archivo": "potato.mp3",
+  "titulo": "File:En-us-potato.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-potato.ogg"
+ },
+ "onion": {
+  "archivo": "onion.mp3",
+  "titulo": "File:En-us-onion.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-onion.ogg"
+ },
+ "carrot": {
+  "archivo": "carrot.mp3",
+  "titulo": "File:En-us-carrot.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-carrot.ogg"
+ },
+ "lettuce": {
+  "archivo": "lettuce.mp3",
+  "titulo": "File:En-us-lettuce.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lettuce.ogg"
+ },
+ "milk": {
+  "archivo": "milk.mp3",
+  "titulo": "File:En-us-milk.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-milk.ogg"
+ },
+ "juice": {
+  "archivo": "juice.mp3",
+  "titulo": "File:En-us-juice.ogg",
+  "autor": "No machine-readable author provided. Dominic assumed (based on copyright claims).",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-juice.ogg"
+ },
+ "plate": {
+  "archivo": "plate.mp3",
+  "titulo": "File:En-us-plate.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-plate.ogg"
+ },
+ "soap": {
+  "archivo": "soap.mp3",
+  "titulo": "File:En-us-soap.ogg",
+  "autor": "user:Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-soap.ogg"
+ },
+ "toothbrush": {
+  "archivo": "toothbrush.mp3",
+  "titulo": "File:En-us-toothbrush.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-toothbrush.ogg"
+ },
+ "breakfast": {
+  "archivo": "breakfast.mp3",
+  "titulo": "File:En-us-breakfast.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-breakfast.ogg"
+ },
+ "dinner": {
+  "archivo": "dinner.mp3",
+  "titulo": "File:En-us-dinner.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dinner.ogg"
+ },
+ "sweet": {
+  "archivo": "sweet.mp3",
+  "titulo": "File:En-us-sweet.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sweet.ogg"
+ },
+ "mix": {
+  "archivo": "mix.mp3",
+  "titulo": "File:En-us-mix.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mix.ogg"
+ },
+ "mixed": {
+  "archivo": "mixed.mp3",
+  "titulo": "File:En-us-mixed.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mixed.ogg"
+ },
+ "add": {
+  "archivo": "add.mp3",
+  "titulo": "File:En-us-add.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-add.ogg"
+ },
+ "added": {
+  "archivo": "added.mp3",
+  "titulo": "File:En-us-added.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-added.ogg"
+ },
+ "fry": {
+  "archivo": "fry.mp3",
+  "titulo": "File:En-us-fry.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fry.ogg"
+ },
+ "fried": {
+  "archivo": "fried.mp3",
+  "titulo": "File:En-us-fried.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fried.ogg"
+ },
+ "bake": {
+  "archivo": "bake.mp3",
+  "titulo": "File:En-us-bake.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bake.ogg"
+ },
+ "ate": {
+  "archivo": "ate.mp3",
+  "titulo": "File:En-us-ate.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ate.ogg"
+ },
+ "eaten": {
+  "archivo": "eaten.mp3",
+  "titulo": "File:En-us-eaten.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-eaten.ogg"
+ },
+ "drank": {
+  "archivo": "drank.mp3",
+  "titulo": "File:En-us-drank.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-drank.ogg"
+ },
+ "drunk": {
+  "archivo": "drunk.mp3",
+  "titulo": "File:En-us-drunk.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-drunk.ogg"
+ },
+ "first": {
+  "archivo": "first.mp3",
+  "titulo": "File:En-us-first.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-first.ogg"
+ },
+ "second": {
+  "archivo": "second.mp3",
+  "titulo": "File:En-us-second.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-second.ogg"
+ },
+ "third": {
+  "archivo": "third.mp3",
+  "titulo": "File:En-us-third.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-third.ogg"
+ },
+ "fifth": {
+  "archivo": "fifth.mp3",
+  "titulo": "File:En-us-fifth.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fifth.ogg"
+ },
+ "eighth": {
+  "archivo": "eighth.mp3",
+  "titulo": "File:En-us-eighth.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-eighth.ogg"
+ },
+ "ninth": {
+  "archivo": "ninth.mp3",
+  "titulo": "File:En-us-ninth.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ninth.ogg"
+ },
+ "twelfth": {
+  "archivo": "twelfth.mp3",
+  "titulo": "File:En-us-twelfth.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-twelfth.ogg"
+ },
+ "floor": {
+  "archivo": "floor.mp3",
+  "titulo": "File:En-us-floor.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-floor.ogg"
+ },
+ "guitar": {
+  "archivo": "guitar.mp3",
+  "titulo": "File:En-us-guitar.ogg",
+  "autor": "No machine-readable author provided. TheDaveRoss assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-guitar.ogg"
+ },
+ "walk": {
+  "archivo": "walk.mp3",
+  "titulo": "File:En-us-walk.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-walk.ogg"
+ },
+ "study": {
+  "archivo": "study.mp3",
+  "titulo": "File:En-us-study.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-study.ogg"
+ },
+ "watch": {
+  "archivo": "watch.mp3",
+  "titulo": "File:En-us-watch.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-watch.ogg"
+ },
+ "listen": {
+  "archivo": "listen.mp3",
+  "titulo": "File:En-us-listen.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-listen.ogg"
+ },
+ "know": {
+  "archivo": "know.mp3",
+  "titulo": "File:En-us-know.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-know.ogg"
+ },
+ "understand": {
+  "archivo": "understand.mp3",
+  "titulo": "File:En-us-understand.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-understand.ogg"
+ },
+ "leave": {
+  "archivo": "leave.mp3",
+  "titulo": "File:En-us-leave.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-leave.ogg"
+ },
+ "finish": {
+  "archivo": "finish.mp3",
+  "titulo": "File:En-us-finish.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-finish.ogg"
+ },
+ "whose": {
+  "archivo": "whose.mp3",
+  "titulo": "File:En-us-whose.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-whose.ogg"
+ },
+ "which": {
+  "archivo": "which.mp3",
+  "titulo": "File:En-us-which.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-which.ogg"
+ },
+ "me": {
+  "archivo": "me.mp3",
+  "titulo": "File:En-us-me.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-me.ogg"
+ },
+ "took": {
+  "archivo": "took.mp3",
+  "titulo": "File:En-us-took.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-took.ogg"
+ },
+ "taken": {
+  "archivo": "taken.mp3",
+  "titulo": "File:En-us-taken.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-taken.ogg"
+ },
+ "begin": {
+  "archivo": "begin.mp3",
+  "titulo": "File:En-us-begin.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-begin.ogg"
+ },
+ "began": {
+  "archivo": "began.mp3",
+  "titulo": "File:En-us-began.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-began.ogg"
+ },
+ "begun": {
+  "archivo": "begun.mp3",
+  "titulo": "File:En-us-begun.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-begun.ogg"
+ },
+ "knew": {
+  "archivo": "knew.mp3",
+  "titulo": "File:En-us-knew.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-knew.ogg"
+ },
+ "understood": {
+  "archivo": "understood.mp3",
+  "titulo": "File:En-us-understood.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-understood.ogg"
+ },
+ "studied": {
+  "archivo": "studied.mp3",
+  "titulo": "File:En-us-studied.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-studied.ogg"
+ },
+ "arrived": {
+  "archivo": "arrived.mp3",
+  "titulo": "File:En-us-arrived.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-arrived.ogg"
+ },
+ "museum": {
+  "archivo": "museum.mp3",
+  "titulo": "File:En-us-museum.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-museum.ogg"
+ },
+ "bank": {
+  "archivo": "bank.mp3",
+  "titulo": "File:En-us-bank.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bank.ogg"
+ },
+ "church": {
+  "archivo": "church.mp3",
+  "titulo": "File:En-us-church.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-church.ogg"
+ },
+ "hospital": {
+  "archivo": "hospital.mp3",
+  "titulo": "File:En-us-hospital.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hospital.ogg"
+ },
+ "library": {
+  "archivo": "library.mp3",
+  "titulo": "File:En-us-library.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-library.ogg"
+ },
+ "park": {
+  "archivo": "park.mp3",
+  "titulo": "File:En-us-park.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-park.ogg"
+ },
+ "supermarket": {
+  "archivo": "supermarket.mp3",
+  "titulo": "File:En-uk-supermarket.ogg",
+  "autor": "TaxRebate",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-supermarket.ogg"
+ },
+ "bakery": {
+  "archivo": "bakery.mp3",
+  "titulo": "File:En-us-bakery.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bakery.ogg"
+ },
+ "corner": {
+  "archivo": "corner.mp3",
+  "titulo": "File:En-us-corner.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-corner.ogg"
+ },
+ "block": {
+  "archivo": "block.mp3",
+  "titulo": "File:En-us-block.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-block.ogg"
+ },
+ "straight": {
+  "archivo": "straight.mp3",
+  "titulo": "File:En-us-straight.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-straight.ogg"
+ },
+ "right": {
+  "archivo": "right.mp3",
+  "titulo": "File:En-us-right.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-right.ogg"
+ },
+ "Monday": {
+  "archivo": "monday.mp3",
+  "titulo": "File:En-us-Monday.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Monday.ogg"
+ },
+ "Wednesday": {
+  "archivo": "wednesday.mp3",
+  "titulo": "File:En-us-Wednesday.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Wednesday.ogg"
+ },
+ "February": {
+  "archivo": "february.mp3",
+  "titulo": "File:En-us-February.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-February.ogg"
+ },
+ "summer": {
+  "archivo": "summer.mp3",
+  "titulo": "File:En-us-summer.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-summer.ogg"
+ },
+ "noon": {
+  "archivo": "noon.mp3",
+  "titulo": "File:En-us-noon.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-noon.ogg"
+ },
+ "midnight": {
+  "archivo": "midnight.mp3",
+  "titulo": "File:En-us-midnight.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-midnight.ogg"
+ },
+ "turned": {
+  "archivo": "turned.mp3",
+  "titulo": "File:En-us-turned.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-turned.ogg"
+ },
+ "crossed": {
+  "archivo": "crossed.mp3",
+  "titulo": "File:En-us-crossed.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-crossed.ogg"
+ },
+ "go": {
+  "archivo": "go.mp3",
+  "titulo": "File:En-us-go.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-go.ogg"
+ },
+ "went": {
+  "archivo": "went.mp3",
+  "titulo": "File:En-us-went.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-went.ogg"
+ },
+ "gone": {
+  "archivo": "gone.mp3",
+  "titulo": "File:En-us-gone.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-gone.ogg"
+ },
+ "open": {
+  "archivo": "open.mp3",
+  "titulo": "File:En-us-open.ogg",
+  "autor": "No machine-readable author provided. TheDaveRoss assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-open.ogg"
+ },
+ "opened": {
+  "archivo": "opened.mp3",
+  "titulo": "File:En-us-opened.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-opened.ogg"
+ },
+ "close": {
+  "archivo": "close.mp3",
+  "titulo": "File:En-uk-close.ogg",
+  "autor": "Association Shtooka, Judith Franck",
+  "licencia": "CC BY 3.0 us",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-uk-close.ogg"
+ },
+ "saw": {
+  "archivo": "saw.mp3",
+  "titulo": "File:En-us-saw.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-saw.ogg"
+ },
+ "seen": {
+  "archivo": "seen.mp3",
+  "titulo": "File:En-us-seen.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-seen.ogg"
+ },
+ "looked": {
+  "archivo": "looked.mp3",
+  "titulo": "File:En-us-looked.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-looked.ogg"
+ },
+ "violin": {
+  "archivo": "violin.mp3",
+  "titulo": "File:En-us-violin.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-violin.ogg"
+ },
+ "beach": {
+  "archivo": "beach.mp3",
+  "titulo": "File:En-us-beach.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-beach.ogg"
+ },
+ "paint": {
+  "archivo": "paint.mp3",
+  "titulo": "File:En-us-paint.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-paint.ogg"
+ },
+ "bike": {
+  "archivo": "bike.mp3",
+  "titulo": "File:En-us-bike.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bike.ogg"
+ },
+ "yoga": {
+  "archivo": "yoga.mp3",
+  "titulo": "File:En-us-yoga.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-yoga.ogg"
+ },
+ "trash": {
+  "archivo": "trash.mp3",
+  "titulo": "File:En-us-trash.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-trash.ogg"
+ },
+ "laundry": {
+  "archivo": "laundry.mp3",
+  "titulo": "File:En-us-laundry.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-laundry.ogg"
+ },
+ "plants": {
+  "archivo": "plants.mp3",
+  "titulo": "File:En-us-plants.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-plants.ogg"
+ },
+ "sweep": {
+  "archivo": "sweep.mp3",
+  "titulo": "File:En-us-sweep.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sweep.ogg"
+ },
+ "boss": {
+  "archivo": "boss.mp3",
+  "titulo": "File:En-us-boss.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-boss.ogg"
+ },
+ "boring": {
+  "archivo": "boring.mp3",
+  "titulo": "File:En-us-boring.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-boring.ogg"
+ },
+ "fun": {
+  "archivo": "fun.mp3",
+  "titulo": "File:En-us-fun.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fun.ogg"
+ },
+ "swim": {
+  "archivo": "swim.mp3",
+  "titulo": "File:En-us-swim.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-swim.ogg"
+ },
+ "swam": {
+  "archivo": "swam.mp3",
+  "titulo": "File:En-us-swam.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-swam.ogg"
+ },
+ "rode": {
+  "archivo": "rode.mp3",
+  "titulo": "File:En-us-rode.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-rode.ogg"
+ },
+ "drew": {
+  "archivo": "drew.mp3",
+  "titulo": "File:En-us-drew.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-drew.ogg"
+ },
+ "drawn": {
+  "archivo": "drawn.mp3",
+  "titulo": "File:En-us-drawn.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-drawn.ogg"
+ },
+ "read": {
+  "archivo": "read.mp3",
+  "titulo": "File:En-us-read.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-read.ogg"
+ },
+ "make": {
+  "archivo": "make.mp3",
+  "titulo": "File:En-us-make.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-make.ogg"
+ },
+ "made": {
+  "archivo": "made.mp3",
+  "titulo": "File:En-us-made.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-made.ogg"
+ },
+ "play": {
+  "archivo": "play.mp3",
+  "titulo": "File:En-us-play.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-play.ogg"
+ },
+ "played": {
+  "archivo": "played.mp3",
+  "titulo": "File:En-us-played.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-played.ogg"
+ },
+ "enjoy": {
+  "archivo": "enjoy.mp3",
+  "titulo": "File:En-us-enjoy.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-enjoy.ogg"
+ },
+ "enjoyed": {
+  "archivo": "enjoyed.mp3",
+  "titulo": "File:En-us-enjoyed.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-enjoyed.ogg"
+ },
+ "sunny": {
+  "archivo": "sunny.mp3",
+  "titulo": "File:En-us-sunny.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sunny.ogg"
+ },
+ "cloudy": {
+  "archivo": "cloudy.mp3",
+  "titulo": "File:En-us-cloudy.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cloudy.ogg"
+ },
+ "snowy": {
+  "archivo": "snowy.mp3",
+  "titulo": "File:En-us-snowy.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-snowy.ogg"
+ },
+ "hot": {
+  "archivo": "hot.mp3",
+  "titulo": "File:En-us-hot.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hot.ogg"
+ },
+ "humid": {
+  "archivo": "humid.mp3",
+  "titulo": "File:En-us-humid.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-humid.ogg"
+ },
+ "dry": {
+  "archivo": "dry.mp3",
+  "titulo": "File:En-us-dry.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dry.ogg"
+ },
+ "fireworks": {
+  "archivo": "fireworks.mp3",
+  "titulo": "File:En-au-fireworks.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-fireworks.ogg"
+ },
+ "costume": {
+  "archivo": "costume.mp3",
+  "titulo": "File:En-us-costume.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-costume.ogg"
+ },
+ "skull": {
+  "archivo": "skull.mp3",
+  "titulo": "File:En-us-skull.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-skull.ogg"
+ },
+ "parade": {
+  "archivo": "parade.mp3",
+  "titulo": "File:En-us-parade.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-parade.ogg"
+ },
+ "Easter egg": {
+  "archivo": "easter-egg.mp3",
+  "titulo": "File:En-au-Easter egg.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-Easter_egg.ogg"
+ },
+ "rain": {
+  "archivo": "rain.mp3",
+  "titulo": "File:En-us-rain.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-rain.ogg"
+ },
+ "rained": {
+  "archivo": "rained.mp3",
+  "titulo": "File:En-us-rained.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-rained.ogg"
+ },
+ "visit": {
+  "archivo": "visit.mp3",
+  "titulo": "File:En-us-visit.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-visit.ogg"
+ },
+ "visited": {
+  "archivo": "visited.mp3",
+  "titulo": "File:En-us-visited.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-visited.ogg"
+ },
+ "celebrate": {
+  "archivo": "celebrate.mp3",
+  "titulo": "File:En-us-celebrate.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-celebrate.ogg"
+ },
+ "celebrated": {
+  "archivo": "celebrated.mp3",
+  "titulo": "File:En-us-celebrated.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-celebrated.ogg"
+ },
+ "blow": {
+  "archivo": "blow.mp3",
+  "titulo": "File:En-us-blow.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-blow.ogg"
+ },
+ "blew": {
+  "archivo": "blew.mp3",
+  "titulo": "File:En-us-blew.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-blew.ogg"
+ },
+ "blown": {
+  "archivo": "blown.mp3",
+  "titulo": "File:En-us-blown.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-blown.ogg"
+ },
+ "college": {
+  "archivo": "college.mp3",
+  "titulo": "File:En-us-college.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-college.ogg"
+ },
+ "job": {
+  "archivo": "job.mp3",
+  "titulo": "File:En-us-job.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-job.ogg"
+ },
+ "drive": {
+  "archivo": "drive.mp3",
+  "titulo": "File:En-us-drive.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-drive.ogg"
+ },
+ "abroad": {
+  "archivo": "abroad.mp3",
+  "titulo": "File:En-us-abroad.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-abroad.ogg"
+ },
+ "business": {
+  "archivo": "business.mp3",
+  "titulo": "File:En-us-business.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-business.ogg"
+ },
+ "money": {
+  "archivo": "money.mp3",
+  "titulo": "File:En-us-money.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-money.ogg"
+ },
+ "tonight": {
+  "archivo": "tonight.mp3",
+  "titulo": "File:En-us-tonight.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tonight.ogg"
+ },
+ "tomorrow": {
+  "archivo": "tomorrow.mp3",
+  "titulo": "File:En-us-tomorrow.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tomorrow.ogg"
+ },
+ "bigger": {
+  "archivo": "bigger.mp3",
+  "titulo": "File:En-us-bigger.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bigger.ogg"
+ },
+ "better": {
+  "archivo": "better.mp3",
+  "titulo": "File:En-us-better.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-better.ogg"
+ },
+ "worse": {
+  "archivo": "worse.mp3",
+  "titulo": "File:En-us-worse.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-worse.ogg"
+ },
+ "farther": {
+  "archivo": "farther.mp3",
+  "titulo": "File:En-us-farther.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-farther.ogg"
+ },
+ "ocean": {
+  "archivo": "ocean.mp3",
+  "titulo": "File:En-us-ocean.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ocean.ogg"
+ },
+ "rocket": {
+  "archivo": "rocket.mp3",
+  "titulo": "File:En-us-rocket.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-rocket.ogg"
+ },
+ "clouds": {
+  "archivo": "clouds.mp3",
+  "titulo": "File:En-us-clouds.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-clouds.ogg"
+ },
+ "got": {
+  "archivo": "got.mp3",
+  "titulo": "File:En-us-got.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-got.ogg"
+ },
+ "gotten": {
+  "archivo": "gotten.mp3",
+  "titulo": "File:En-us-gotten.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-gotten.ogg"
+ },
+ "save": {
+  "archivo": "save.mp3",
+  "titulo": "File:En-us-save.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-save.ogg"
+ },
+ "saved": {
+  "archivo": "saved.mp3",
+  "titulo": "File:En-us-saved.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-saved.ogg"
+ },
+ "move": {
+  "archivo": "move.mp3",
+  "titulo": "File:En-us-move.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-move.ogg"
+ },
+ "moved": {
+  "archivo": "moved.mp3",
+  "titulo": "File:En-us-moved.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-moved.ogg"
+ },
+ "travel": {
+  "archivo": "travel.mp3",
+  "titulo": "File:En-us-travel.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-travel.ogg"
+ },
+ "learn": {
+  "archivo": "learn.mp3",
+  "titulo": "File:En-us-learn.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-learn.ogg"
+ },
+ "learned": {
+  "archivo": "learned.mp3",
+  "titulo": "File:En-us-learned.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-learned.ogg"
+ },
+ "started": {
+  "archivo": "started.mp3",
+  "titulo": "File:En-us-started.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-started.ogg"
+ },
+ "sunglasses": {
+  "archivo": "sunglasses.mp3",
+  "titulo": "File:En-us-sunglasses.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sunglasses.ogg"
+ },
+ "weekend": {
+  "archivo": "weekend.mp3",
+  "titulo": "File:En-us-weekend.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-weekend.ogg"
+ },
+ "weather": {
+  "archivo": "weather.mp3",
+  "titulo": "File:En-us-weather.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-weather.ogg"
+ },
+ "likewise": {
+  "archivo": "likewise.mp3",
+  "titulo": "File:En-us-likewise.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-likewise.ogg"
+ },
+ "partner": {
+  "archivo": "partner.mp3",
+  "titulo": "File:En-us-partner.ogg",
+  "autor": "TreeMama",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-partner.ogg"
+ },
+ "zoo": {
+  "archivo": "zoo.mp3",
+  "titulo": "File:En-us-zoo.ogg",
+  "autor": "No machine-readable author provided. Neoglitch assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-zoo.ogg"
+ },
+ "aquarium": {
+  "archivo": "aquarium.mp3",
+  "titulo": "File:En-us-aquarium.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-aquarium.ogg"
+ },
+ "stadium": {
+  "archivo": "stadium.mp3",
+  "titulo": "File:En-us-stadium.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-stadium.ogg"
+ },
+ "tiger": {
+  "archivo": "tiger.mp3",
+  "titulo": "File:En-us-tiger.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tiger.ogg"
+ },
+ "bear": {
+  "archivo": "bear.mp3",
+  "titulo": "File:En-us-bear.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bear.ogg"
+ },
+ "zebra": {
+  "archivo": "zebra.mp3",
+  "titulo": "File:En-us-zebra.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-zebra.ogg"
+ },
+ "deer": {
+  "archivo": "deer.mp3",
+  "titulo": "File:En-us-deer.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-deer.ogg"
+ },
+ "whale": {
+  "archivo": "whale.mp3",
+  "titulo": "File:En-us-whale.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-whale.ogg"
+ },
+ "dolphin": {
+  "archivo": "dolphin.mp3",
+  "titulo": "File:En-us-dolphin.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dolphin.ogg"
+ },
+ "octopus": {
+  "archivo": "octopus.mp3",
+  "titulo": "File:En-us-octopus.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-octopus.ogg"
+ },
+ "eagle": {
+  "archivo": "eagle.mp3",
+  "titulo": "File:En-us-eagle.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-eagle.ogg"
+ },
+ "bat": {
+  "archivo": "bat.mp3",
+  "titulo": "File:En-us-bat.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bat.ogg"
+ },
+ "bee": {
+  "archivo": "bee.mp3",
+  "titulo": "File:En-us-bee.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bee.ogg"
+ },
+ "butterfly": {
+  "archivo": "butterfly.mp3",
+  "titulo": "File:En-ca-butterfly.ogg",
+  "autor": "No machine-readable author provided. Tawker assumed (based on copyright claims).",
+  "licencia": "CC BY 2.5",
+  "licencia_url": "https://creativecommons.org/licenses/by/2.5",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-ca-butterfly.ogg"
+ },
+ "exciting": {
+  "archivo": "exciting.mp3",
+  "titulo": "File:En-us-exciting.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-exciting.ogg"
+ },
+ "surprised": {
+  "archivo": "surprised.mp3",
+  "titulo": "File:En-us-surprised.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-surprised.ogg"
+ },
+ "confused": {
+  "archivo": "confused.mp3",
+  "titulo": "File:En-us-confused.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-confused.ogg"
+ },
+ "quickly": {
+  "archivo": "quickly.mp3",
+  "titulo": "File:En-us-quickly.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-quickly.ogg"
+ },
+ "were": {
+  "archivo": "were.mp3",
+  "titulo": "File:En-us-were.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-were.ogg"
+ },
+ "been": {
+  "archivo": "been.mp3",
+  "titulo": "File:En-us-been.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-been.ogg"
+ },
+ "come": {
+  "archivo": "come.mp3",
+  "titulo": "File:En-us-come.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-come.ogg"
+ },
+ "came": {
+  "archivo": "came.mp3",
+  "titulo": "File:En-us-came.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-came.ogg"
+ },
+ "said": {
+  "archivo": "said.mp3",
+  "titulo": "File:En-us-said.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-said.ogg"
+ },
+ "tell": {
+  "archivo": "tell.mp3",
+  "titulo": "File:En-us-tell.ogg",
+  "autor": "recorded by Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tell.ogg"
+ },
+ "give": {
+  "archivo": "give.mp3",
+  "titulo": "File:En-us-give.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-give.ogg"
+ },
+ "gave": {
+  "archivo": "gave.mp3",
+  "titulo": "File:En-us-gave.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-gave.ogg"
+ },
+ "sing": {
+  "archivo": "sing.mp3",
+  "titulo": "File:En-us-sing.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sing.ogg"
+ },
+ "sung": {
+  "archivo": "sung.mp3",
+  "titulo": "File:En-us-sung.ogg",
+  "autor": "Mx. Granger",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sung.ogg"
+ },
+ "write": {
+  "archivo": "write.mp3",
+  "titulo": "File:En-us-write.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-write.ogg"
+ },
+ "wrote": {
+  "archivo": "wrote.mp3",
+  "titulo": "File:En-us-wrote.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wrote.ogg"
+ },
+ "written": {
+  "archivo": "written.mp3",
+  "titulo": "File:En-us-written.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-written.ogg"
+ },
+ "buy": {
+  "archivo": "buy.mp3",
+  "titulo": "File:En-us-buy.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-buy.ogg"
+ },
+ "bought": {
+  "archivo": "bought.mp3",
+  "titulo": "File:En-us-bought.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bought.ogg"
+ },
+ "think": {
+  "archivo": "think.mp3",
+  "titulo": "File:En-us-think.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-think.ogg"
+ },
+ "thought": {
+  "archivo": "thought.mp3",
+  "titulo": "File:En-us-thought.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-thought.ogg"
+ },
+ "find": {
+  "archivo": "find.mp3",
+  "titulo": "File:En-us-find.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-find.ogg"
+ },
+ "found": {
+  "archivo": "found.mp3",
+  "titulo": "File:En-us-found.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-found.ogg"
+ },
+ "meet": {
+  "archivo": "meet.mp3",
+  "titulo": "File:En-us-meet.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-meet.ogg"
+ },
+ "met": {
+  "archivo": "met.mp3",
+  "titulo": "File:En-us-met.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-met.ogg"
+ },
+ "become": {
+  "archivo": "become.mp3",
+  "titulo": "File:En-us-become.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-become.ogg"
+ },
+ "became": {
+  "archivo": "became.mp3",
+  "titulo": "File:En-us-became.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-became.ogg"
+ },
+ "slept": {
+  "archivo": "slept.mp3",
+  "titulo": "File:En-us-slept.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-slept.ogg"
+ },
+ "run": {
+  "archivo": "run.mp3",
+  "titulo": "File:En-us-run.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-run.ogg"
+ },
+ "ran": {
+  "archivo": "ran.mp3",
+  "titulo": "File:En-us-ran.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ran.ogg"
+ },
+ "put": {
+  "archivo": "put.mp3",
+  "titulo": "File:En-us-put.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-put.ogg"
+ },
+ "work": {
+  "archivo": "work.mp3",
+  "titulo": "File:En-us-work.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-work.ogg"
+ },
+ "worked": {
+  "archivo": "worked.mp3",
+  "titulo": "File:En-us-worked.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-worked.ogg"
+ },
+ "stop": {
+  "archivo": "stop.mp3",
+  "titulo": "File:En-us-stop.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-stop.ogg"
+ },
+ "stopped": {
+  "archivo": "stopped.mp3",
+  "titulo": "File:En-us-stopped.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-stopped.ogg"
+ },
+ "want": {
+  "archivo": "want.mp3",
+  "titulo": "File:En-us-want.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-want.ogg"
+ },
+ "wanted": {
+  "archivo": "wanted.mp3",
+  "titulo": "File:En-us-wanted.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wanted.ogg"
+ },
+ "volcano": {
+  "archivo": "volcano.mp3",
+  "titulo": "File:En-us-volcano.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-volcano.ogg"
+ },
+ "river": {
+  "archivo": "river.mp3",
+  "titulo": "File:En-us-river.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-river.ogg"
+ },
+ "lake": {
+  "archivo": "lake.mp3",
+  "titulo": "File:En-us-lake.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lake.ogg"
+ },
+ "waterfall": {
+  "archivo": "waterfall.mp3",
+  "titulo": "File:En-us-waterfall.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-waterfall.ogg"
+ },
+ "cave": {
+  "archivo": "cave.mp3",
+  "titulo": "File:En-us-cave.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cave.ogg"
+ },
+ "team": {
+  "archivo": "team.mp3",
+  "titulo": "File:En-us-team.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-team.ogg"
+ },
+ "coach": {
+  "archivo": "coach.mp3",
+  "titulo": "File:En-us-coach.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-coach.ogg"
+ },
+ "referee": {
+  "archivo": "referee.mp3",
+  "titulo": "File:En-us-referee.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-referee.ogg"
+ },
+ "score": {
+  "archivo": "score.mp3",
+  "titulo": "File:En-us-score.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-score.ogg"
+ },
+ "raffle": {
+  "archivo": "raffle.mp3",
+  "titulo": "File:En-us-raffle.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-raffle.ogg"
+ },
+ "win": {
+  "archivo": "win.mp3",
+  "titulo": "File:En-us-win.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-win.ogg"
+ },
+ "lose": {
+  "archivo": "lose.mp3",
+  "titulo": "File:En-us-lose.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lose.ogg"
+ },
+ "sell": {
+  "archivo": "sell.mp3",
+  "titulo": "File:En-us-sell.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sell.ogg"
+ },
+ "sold": {
+  "archivo": "sold.mp3",
+  "titulo": "File:En-us-sold.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sold.ogg"
+ },
+ "raise": {
+  "archivo": "raise.mp3",
+  "titulo": "File:En-us-raise.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-raise.ogg"
+ },
+ "raised": {
+  "archivo": "raised.mp3",
+  "titulo": "File:En-us-raised.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-raised.ogg"
+ },
+ "donate": {
+  "archivo": "donate.mp3",
+  "titulo": "File:En-us-donate.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-donate.ogg"
+ },
+ "child": {
+  "archivo": "child.mp3",
+  "titulo": "File:En-us-child.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-child.ogg"
+ },
+ "teenager": {
+  "archivo": "teenager.mp3",
+  "titulo": "File:En-us-teenager.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-teenager.ogg"
+ },
+ "elderly": {
+  "archivo": "elderly.mp3",
+  "titulo": "File:En-us-elderly.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-elderly.ogg"
+ },
+ "architect": {
+  "archivo": "architect.mp3",
+  "titulo": "File:En-us-architect.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-architect.ogg"
+ },
+ "train": {
+  "archivo": "train.mp3",
+  "titulo": "File:En-us-train.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-train.ogg"
+ },
+ "subway": {
+  "archivo": "subway.mp3",
+  "titulo": "File:En-us-subway.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-subway.ogg"
+ },
+ "boat": {
+  "archivo": "boat.mp3",
+  "titulo": "File:En-us-boat.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-boat.ogg"
+ },
+ "tent": {
+  "archivo": "tent.mp3",
+  "titulo": "File:En-us-tent.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tent.ogg"
+ },
+ "drove": {
+  "archivo": "drove.mp3",
+  "titulo": "File:En-us-drove.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-drove.ogg"
+ },
+ "driven": {
+  "archivo": "driven.mp3",
+  "titulo": "File:En-us-driven.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-driven.ogg"
+ },
+ "fly": {
+  "archivo": "fly.mp3",
+  "titulo": "File:En-us-fly.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fly.ogg"
+ },
+ "flew": {
+  "archivo": "flew.mp3",
+  "titulo": "File:En-us-flew.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-flew.ogg"
+ },
+ "flown": {
+  "archivo": "flown.mp3",
+  "titulo": "File:En-us-flown.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-flown.ogg"
+ },
+ "fell": {
+  "archivo": "fell.mp3",
+  "titulo": "File:En-us-fell.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fell.ogg"
+ },
+ "fallen": {
+  "archivo": "fallen.mp3",
+  "titulo": "File:En-us-fallen.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fallen.ogg"
+ },
+ "grow": {
+  "archivo": "grow.mp3",
+  "titulo": "File:En-us-grow.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-grow.ogg"
+ },
+ "grew": {
+  "archivo": "grew.mp3",
+  "titulo": "File:En-us-grew.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-grew.ogg"
+ },
+ "threw": {
+  "archivo": "threw.mp3",
+  "titulo": "File:En-us-threw.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-threw.ogg"
+ },
+ "thrown": {
+  "archivo": "thrown.mp3",
+  "titulo": "File:En-us-thrown.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-thrown.ogg"
+ },
+ "build": {
+  "archivo": "build.mp3",
+  "titulo": "File:En-us-build.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-build.ogg"
+ },
+ "bring": {
+  "archivo": "bring.mp3",
+  "titulo": "File:En-us-bring.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bring.ogg"
+ },
+ "brought": {
+  "archivo": "brought.mp3",
+  "titulo": "File:En-us-brought.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-brought.ogg"
+ },
+ "catch": {
+  "archivo": "catch.mp3",
+  "titulo": "File:En-us-catch.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-catch.ogg"
+ },
+ "caught": {
+  "archivo": "caught.mp3",
+  "titulo": "File:En-us-caught.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-caught.ogg"
+ },
+ "teach": {
+  "archivo": "teach.mp3",
+  "titulo": "File:En-us-teach.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-teach.ogg"
+ },
+ "taught": {
+  "archivo": "taught.mp3",
+  "titulo": "File:En-us-taught.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-taught.ogg"
+ },
+ "spend": {
+  "archivo": "spend.mp3",
+  "titulo": "File:En-us-spend.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-spend.ogg"
+ },
+ "spent": {
+  "archivo": "spent.mp3",
+  "titulo": "File:En-us-spent.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-spent.ogg"
+ },
+ "send": {
+  "archivo": "send.mp3",
+  "titulo": "File:En-us-send.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-send.ogg"
+ },
+ "sent": {
+  "archivo": "sent.mp3",
+  "titulo": "File:En-us-sent.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sent.ogg"
+ },
+ "break": {
+  "archivo": "break.mp3",
+  "titulo": "File:En-us-break.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-break.ogg"
+ },
+ "broke": {
+  "archivo": "broke.mp3",
+  "titulo": "File:En-us-broke.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-broke.ogg"
+ },
+ "broken": {
+  "archivo": "broken.mp3",
+  "titulo": "File:En-us-broken.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-broken.ogg"
+ },
+ "choose": {
+  "archivo": "choose.mp3",
+  "titulo": "File:En-us-choose.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-choose.ogg"
+ },
+ "forget": {
+  "archivo": "forget.mp3",
+  "titulo": "File:En-us-forget.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-forget.ogg"
+ },
+ "forgot": {
+  "archivo": "forgot.mp3",
+  "titulo": "File:En-us-forgot.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-forgot.ogg"
+ },
+ "forgotten": {
+  "archivo": "forgotten.mp3",
+  "titulo": "File:En-us-forgotten.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-forgotten.ogg"
+ },
+ "hear": {
+  "archivo": "hear.mp3",
+  "titulo": "File:En-us-hear.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hear.ogg"
+ },
+ "heard": {
+  "archivo": "heard.mp3",
+  "titulo": "File:En-us-heard.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-heard.ogg"
+ },
+ "promise": {
+  "archivo": "promise.mp3",
+  "titulo": "File:En-us-promise.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-promise.ogg"
+ },
+ "unless": {
+  "archivo": "unless.mp3",
+  "titulo": "File:En-us-unless.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-unless.ogg"
+ },
+ "as soon as": {
+  "archivo": "as-soon-as.mp3",
+  "titulo": "File:En-us-as soon as.ogg",
+  "autor": "G. Allen Morris III",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-as_soon_as.ogg"
+ },
+ "where": {
+  "archivo": "where.mp3",
+  "titulo": "File:En-us-where.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-where.ogg"
+ },
+ "too": {
+  "archivo": "too.mp3",
+  "titulo": "File:En-us-too.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-too.ogg"
+ },
+ "decide": {
+  "archivo": "decide.mp3",
+  "titulo": "File:En-us-decide.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-decide.ogg"
+ },
+ "avoid": {
+  "archivo": "avoid.mp3",
+  "titulo": "File:En-us-avoid.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-avoid.ogg"
+ },
+ "remember": {
+  "archivo": "remember.mp3",
+  "titulo": "File:En-us-remember.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-remember.ogg"
+ },
+ "heat": {
+  "archivo": "heat.mp3",
+  "titulo": "File:En-us-heat.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-heat.ogg"
+ },
+ "pass": {
+  "archivo": "pass.mp3",
+  "titulo": "File:En-us-pass.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-pass.ogg"
+ },
+ "sandwich": {
+  "archivo": "sandwich.mp3",
+  "titulo": "File:En-us-sandwich.ogg",
+  "autor": "No machine-readable author provided. Rappo assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-sandwich.ogg"
+ },
+ "decided": {
+  "archivo": "decided.mp3",
+  "titulo": "File:En-us-decided.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-decided.ogg"
+ },
+ "promised": {
+  "archivo": "promised.mp3",
+  "titulo": "File:En-us-promised.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-promised.ogg"
+ },
+ "avoided": {
+  "archivo": "avoided.mp3",
+  "titulo": "File:En-us-avoided.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-avoided.ogg"
+ },
+ "remembered": {
+  "archivo": "remembered.mp3",
+  "titulo": "File:En-us-remembered.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-remembered.ogg"
+ },
+ "suitcase": {
+  "archivo": "suitcase.mp3",
+  "titulo": "File:En-us-suitcase.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-suitcase.ogg"
+ },
+ "form": {
+  "archivo": "form.mp3",
+  "titulo": "File:En-us-form.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-form.ogg"
+ },
+ "memories": {
+  "archivo": "memories.mp3",
+  "titulo": "File:En-us-memories.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-memories.ogg"
+ },
+ "then": {
+  "archivo": "then.mp3",
+  "titulo": "File:En-us-then.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-then.ogg"
+ },
+ "suddenly": {
+  "archivo": "suddenly.mp3",
+  "titulo": "File:En-us-suddenly.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-suddenly.ogg"
+ },
+ "eventually": {
+  "archivo": "eventually.mp3",
+  "titulo": "File:En-us-eventually.ogg",
+  "autor": "Steve Shives",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-eventually.ogg"
+ },
+ "at last": {
+  "archivo": "at-last.mp3",
+  "titulo": "File:En-au-at last.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-at_last.ogg"
+ },
+ "while": {
+  "archivo": "while.mp3",
+  "titulo": "File:En-us-while.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-while.ogg"
+ },
+ "salt": {
+  "archivo": "salt.mp3",
+  "titulo": "File:En-us-salt.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-salt.ogg"
+ },
+ "file": {
+  "archivo": "file.mp3",
+  "titulo": "File:En-us-file.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-file.ogg"
+ },
+ "notes": {
+  "archivo": "notes.mp3",
+  "titulo": "File:En-us-notes.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-notes.ogg"
+ },
+ "taxi": {
+  "archivo": "taxi.mp3",
+  "titulo": "File:En-us-taxi.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-taxi.ogg"
+ },
+ "wondering": {
+  "archivo": "wondering.mp3",
+  "titulo": "File:En-us-wondering.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wondering.ogg"
+ },
+ "land": {
+  "archivo": "land.mp3",
+  "titulo": "File:En-us-land.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-land.ogg"
+ },
+ "landed": {
+  "archivo": "landed.mp3",
+  "titulo": "File:En-us-landed.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-landed.ogg"
+ },
+ "fill in": {
+  "archivo": "fill-in.mp3",
+  "titulo": "File:En-au-fill in.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-fill_in.ogg"
+ },
+ "dairy": {
+  "archivo": "dairy.mp3",
+  "titulo": "File:En-us-dairy.ogg",
+  "autor": "I created this file.",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dairy.ogg"
+ },
+ "butter": {
+  "archivo": "butter.mp3",
+  "titulo": "File:En-us-butter.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-butter.ogg"
+ },
+ "oats": {
+  "archivo": "oats.mp3",
+  "titulo": "File:En-us-oats.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-oats.ogg"
+ },
+ "nuts": {
+  "archivo": "nuts.mp3",
+  "titulo": "File:En-us-nuts.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-nuts.ogg"
+ },
+ "shrimp": {
+  "archivo": "shrimp.mp3",
+  "titulo": "File:En-us-shrimp.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-shrimp.ogg"
+ },
+ "crab": {
+  "archivo": "crab.mp3",
+  "titulo": "File:En-us-crab.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-crab.ogg"
+ },
+ "lobster": {
+  "archivo": "lobster.mp3",
+  "titulo": "File:En-us-lobster.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lobster.ogg"
+ },
+ "broccoli": {
+  "archivo": "broccoli.mp3",
+  "titulo": "File:En-us-broccoli.ogg",
+  "autor": "DroEsperanto",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-broccoli.ogg"
+ },
+ "honey": {
+  "archivo": "honey.mp3",
+  "titulo": "File:En-us-honey.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-honey.ogg"
+ },
+ "bottle": {
+  "archivo": "bottle.mp3",
+  "titulo": "File:En-us-bottle.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bottle.ogg"
+ },
+ "can": {
+  "archivo": "can.mp3",
+  "titulo": "File:En-us-can.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-can.ogg"
+ },
+ "jar": {
+  "archivo": "jar.mp3",
+  "titulo": "File:En-us-jar.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-jar.ogg"
+ },
+ "slice": {
+  "archivo": "slice.mp3",
+  "titulo": "File:En-us-slice.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-slice.ogg"
+ },
+ "bunch": {
+  "archivo": "bunch.mp3",
+  "titulo": "File:En-us-bunch.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bunch.ogg"
+ },
+ "receipt": {
+  "archivo": "receipt.mp3",
+  "titulo": "File:En-us-receipt.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-receipt.ogg"
+ },
+ "size": {
+  "archivo": "size.mp3",
+  "titulo": "File:En-us-size.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-size.ogg"
+ },
+ "pound": {
+  "archivo": "pound.mp3",
+  "titulo": "File:En-us-pound.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-pound.ogg"
+ },
+ "gallon": {
+  "archivo": "gallon.mp3",
+  "titulo": "File:En-us-gallon.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-gallon.ogg"
+ },
+ "return": {
+  "archivo": "return.mp3",
+  "titulo": "File:En-us-return.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-return.ogg"
+ },
+ "returned": {
+  "archivo": "returned.mp3",
+  "titulo": "File:En-us-returned.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-returned.ogg"
+ },
+ "skip": {
+  "archivo": "skip.mp3",
+  "titulo": "File:En-au-skip.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-skip.ogg"
+ },
+ "weigh": {
+  "archivo": "weigh.mp3",
+  "titulo": "File:En-us-weigh.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-weigh.ogg"
+ },
+ "chin": {
+  "archivo": "chin.mp3",
+  "titulo": "File:En-us-chin.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-chin.ogg"
+ },
+ "eyebrow": {
+  "archivo": "eyebrow.mp3",
+  "titulo": "File:En-us-eyebrow.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-eyebrow.ogg"
+ },
+ "elbow": {
+  "archivo": "elbow.mp3",
+  "titulo": "File:En-us-elbow.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-elbow.ogg"
+ },
+ "thumb": {
+  "archivo": "thumb.mp3",
+  "titulo": "File:En-us-thumb.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-thumb.ogg"
+ },
+ "bruise": {
+  "archivo": "bruise.mp3",
+  "titulo": "File:En-us-bruise.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bruise.ogg"
+ },
+ "scar": {
+  "archivo": "scar.mp3",
+  "titulo": "File:En-ca-scar.ogg",
+  "autor": "Internoob",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-ca-scar.ogg"
+ },
+ "robbery": {
+  "archivo": "robbery.mp3",
+  "titulo": "File:En-us-robbery.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-robbery.ogg"
+ },
+ "witness": {
+  "archivo": "witness.mp3",
+  "titulo": "File:En-us-witness.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-witness.ogg"
+ },
+ "alibi": {
+  "archivo": "alibi.mp3",
+  "titulo": "File:En-us-alibi.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-alibi.ogg"
+ },
+ "fingerprint": {
+  "archivo": "fingerprint.mp3",
+  "titulo": "File:En-us-fingerprint.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fingerprint.ogg"
+ },
+ "fine": {
+  "archivo": "fine.mp3",
+  "titulo": "File:En-us-fine.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-fine.ogg"
+ },
+ "haunted": {
+  "archivo": "haunted.mp3",
+  "titulo": "File:En-us-haunted.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-haunted.ogg"
+ },
+ "mystery": {
+  "archivo": "mystery.mp3",
+  "titulo": "File:En-us-mystery.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mystery.ogg"
+ },
+ "police": {
+  "archivo": "police.mp3",
+  "titulo": "File:En-us-police.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-police.ogg"
+ },
+ "stole": {
+  "archivo": "stole.mp3",
+  "titulo": "File:En-us-stole.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-stole.ogg"
+ },
+ "stolen": {
+  "archivo": "stolen.mp3",
+  "titulo": "File:En-us-stolen.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-stolen.ogg"
+ },
+ "rob": {
+  "archivo": "rob.mp3",
+  "titulo": "File:En-us-rob.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-rob.ogg"
+ },
+ "robbed": {
+  "archivo": "robbed.mp3",
+  "titulo": "File:En-us-robbed.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-robbed.ogg"
+ },
+ "break into": {
+  "archivo": "break-into.mp3",
+  "titulo": "File:En-au-break into.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-break_into.ogg"
+ },
+ "arrested": {
+  "archivo": "arrested.mp3",
+  "titulo": "File:En-us-arrested.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-arrested.ogg"
+ },
+ "hurt": {
+  "archivo": "hurt.mp3",
+  "titulo": "File:En-us-hurt.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hurt.ogg"
+ },
+ "ring": {
+  "archivo": "ring.mp3",
+  "titulo": "File:En-us-ring.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ring.ogg"
+ },
+ "rang": {
+  "archivo": "rang.mp3",
+  "titulo": "File:En-us-rang.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-rang.ogg"
+ },
+ "rung": {
+  "archivo": "rung.mp3",
+  "titulo": "File:En-us-rung.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-rung.ogg"
+ },
+ "playground": {
+  "archivo": "playground.mp3",
+  "titulo": "File:En-us-playground.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-playground.ogg"
+ },
+ "scholarship": {
+  "archivo": "scholarship.mp3",
+  "titulo": "File:En-au-scholarship.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-scholarship.ogg"
+ },
+ "degree": {
+  "archivo": "degree.mp3",
+  "titulo": "File:En-us-degree.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-degree.ogg"
+ },
+ "major": {
+  "archivo": "major.mp3",
+  "titulo": "File:En-us-major.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-major.ogg"
+ },
+ "career": {
+  "archivo": "career.mp3",
+  "titulo": "File:En-us-career.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-career.ogg"
+ },
+ "grill": {
+  "archivo": "grill.mp3",
+  "titulo": "File:En-us-grill.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-grill.ogg"
+ },
+ "roast": {
+  "archivo": "roast.mp3",
+  "titulo": "File:En-us-roast.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-roast.ogg"
+ },
+ "peel": {
+  "archivo": "peel.mp3",
+  "titulo": "File:En-au-peel.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-peel.ogg"
+ },
+ "stir": {
+  "archivo": "stir.mp3",
+  "titulo": "File:En-us-stir.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-stir.ogg"
+ },
+ "try": {
+  "archivo": "try.mp3",
+  "titulo": "File:En-us-try.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-try.ogg"
+ },
+ "tried": {
+  "archivo": "tried.mp3",
+  "titulo": "File:En-us-tried.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tried.ogg"
+ },
+ "hired": {
+  "archivo": "hired.mp3",
+  "titulo": "File:En-us-hired.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hired.ogg"
+ },
+ "apply": {
+  "archivo": "apply.mp3",
+  "titulo": "File:En-us-apply.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-apply.ogg"
+ },
+ "applied": {
+  "archivo": "applied.mp3",
+  "titulo": "File:En-us-applied.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-applied.ogg"
+ },
+ "exhausted": {
+  "archivo": "exhausted.mp3",
+  "titulo": "File:En-us-exhausted.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-exhausted.ogg"
+ },
+ "station": {
+  "archivo": "station.mp3",
+  "titulo": "File:En-us-station.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-station.ogg"
+ },
+ "bridge": {
+  "archivo": "bridge.mp3",
+  "titulo": "File:En-us-bridge.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-bridge.ogg"
+ },
+ "painting": {
+  "archivo": "painting.mp3",
+  "titulo": "File:En-us-painting.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-painting.ogg"
+ },
+ "results": {
+  "archivo": "results.mp3",
+  "titulo": "File:En-us-results.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-results.ogg"
+ },
+ "meeting": {
+  "archivo": "meeting.mp3",
+  "titulo": "File:En-us-meeting.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-meeting.ogg"
+ },
+ "tickets": {
+  "archivo": "tickets.mp3",
+  "titulo": "File:En-us-tickets.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tickets.ogg"
+ },
+ "haircut": {
+  "archivo": "haircut.mp3",
+  "titulo": "File:En-us-haircut.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-haircut.ogg"
+ },
+ "already": {
+  "archivo": "already.mp3",
+  "titulo": "File:En-us-already.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-already.ogg"
+ },
+ "announce": {
+  "archivo": "announce.mp3",
+  "titulo": "File:En-us-announce.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-announce.ogg"
+ },
+ "announced": {
+  "archivo": "announced.mp3",
+  "titulo": "File:En-us-announced.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-announced.ogg"
+ },
+ "lottery": {
+  "archivo": "lottery.mp3",
+  "titulo": "File:En-us-lottery.oga",
+  "autor": "Paul2520",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-lottery.oga"
+ },
+ "regret": {
+  "archivo": "regret.mp3",
+  "titulo": "File:En-us-regret.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-regret.ogg"
+ },
+ "wish": {
+  "archivo": "wish.mp3",
+  "titulo": "File:En-us-wish.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wish.ogg"
+ },
+ "if only": {
+  "archivo": "if-only.mp3",
+  "titulo": "File:En-au-if only.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-if_only.ogg"
+ },
+ "advice": {
+  "archivo": "advice.mp3",
+  "titulo": "File:En-us-advice.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-advice.ogg"
+ },
+ "complain": {
+  "archivo": "complain.mp3",
+  "titulo": "File:En-us-complain.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-complain.ogg"
+ },
+ "deny": {
+  "archivo": "deny.mp3",
+  "titulo": "File:En-us-deny.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-deny.ogg"
+ },
+ "admit": {
+  "archivo": "admit.mp3",
+  "titulo": "File:En-us-admit.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-admit.ogg"
+ },
+ "refuse": {
+  "archivo": "refuse.mp3",
+  "titulo": "File:En-us-refuse.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-refuse.ogg"
+ },
+ "explain": {
+  "archivo": "explain.mp3",
+  "titulo": "File:En-us-explain.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-explain.ogg"
+ },
+ "ask": {
+  "archivo": "ask.mp3",
+  "titulo": "File:En-us-ask.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ask.ogg"
+ },
+ "asked": {
+  "archivo": "asked.mp3",
+  "titulo": "File:En-us-asked.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-asked.ogg"
+ },
+ "denied": {
+  "archivo": "denied.mp3",
+  "titulo": "File:En-us-denied.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-denied.ogg"
+ },
+ "admitted": {
+  "archivo": "admitted.mp3",
+  "titulo": "File:En-us-admitted.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-admitted.ogg"
+ },
+ "refused": {
+  "archivo": "refused.mp3",
+  "titulo": "File:En-us-refused.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-refused.ogg"
+ },
+ "warned": {
+  "archivo": "warned.mp3",
+  "titulo": "File:En-us-warned.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-warned.ogg"
+ },
+ "Spaniard": {
+  "archivo": "spaniard.mp3",
+  "titulo": "File:En-us-Spaniard.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Spaniard.ogg"
+ },
+ "Dutch": {
+  "archivo": "dutch.mp3",
+  "titulo": "File:En-us-Dutch.ogg",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Dutch.ogg"
+ },
+ "Norwegian": {
+  "archivo": "norwegian.mp3",
+  "titulo": "File:En-us-Norwegian.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-Norwegian.ogg"
+ },
+ "Filipino": {
+  "archivo": "filipino.mp3",
+  "titulo": "File:En-ca-Filipino.oga",
+  "autor": "K6ka",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-ca-Filipino.oga"
+ },
+ "British": {
+  "archivo": "british.mp3",
+  "titulo": "File:En-us-British.oga",
+  "autor": "Autor desconocido",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-British.oga"
+ },
+ "hall": {
+  "archivo": "hall.mp3",
+  "titulo": "File:En-us-hall.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hall.ogg"
+ },
+ "opposite": {
+  "archivo": "opposite.mp3",
+  "titulo": "File:En-us-opposite.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-opposite.ogg"
+ },
+ "alongside": {
+  "archivo": "alongside.mp3",
+  "titulo": "File:En-us-alongside.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-alongside.ogg"
+ },
+ "beneath": {
+  "archivo": "beneath.mp3",
+  "titulo": "File:En-us-beneath.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-beneath.ogg"
+ },
+ "within": {
+  "archivo": "within.mp3",
+  "titulo": "File:En-us-within.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-within.ogg"
+ },
+ "throughout": {
+  "archivo": "throughout.mp3",
+  "titulo": "File:En-us-throughout.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-throughout.ogg"
+ },
+ "whether": {
+  "archivo": "whether.mp3",
+  "titulo": "File:En-us-whether.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-whether.ogg"
+ },
+ "manage": {
+  "archivo": "manage.mp3",
+  "titulo": "File:En-us-manage.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-manage.ogg"
+ },
+ "managed": {
+  "archivo": "managed.mp3",
+  "titulo": "File:En-us-managed.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-managed.ogg"
+ },
+ "seem": {
+  "archivo": "seem.mp3",
+  "titulo": "File:En-us-seem.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-seem.ogg"
+ },
+ "seemed": {
+  "archivo": "seemed.mp3",
+  "titulo": "File:En-us-seemed.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-seemed.ogg"
+ },
+ "appear": {
+  "archivo": "appear.mp3",
+  "titulo": "File:En-us-appear.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-appear.ogg"
+ },
+ "appeared": {
+  "archivo": "appeared.mp3",
+  "titulo": "File:En-us-appeared.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-appeared.ogg"
+ },
+ "belt": {
+  "archivo": "belt.mp3",
+  "titulo": "File:En-us-belt.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-belt.ogg"
+ },
+ "tie": {
+  "archivo": "tie.mp3",
+  "titulo": "File:En-us-tie.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-tie.ogg"
+ },
+ "cushion": {
+  "archivo": "cushion.mp3",
+  "titulo": "File:En-us-cushion.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cushion.ogg"
+ },
+ "blanket": {
+  "archivo": "blanket.mp3",
+  "titulo": "File:En-us-blanket.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-blanket.ogg"
+ },
+ "vase": {
+  "archivo": "vase.mp3",
+  "titulo": "File:En-us-vase.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-vase.ogg"
+ },
+ "kettle": {
+  "archivo": "kettle.mp3",
+  "titulo": "File:En-us-kettle.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-kettle.ogg"
+ },
+ "drawer": {
+  "archivo": "drawer.mp3",
+  "titulo": "File:En-us-drawer.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-drawer.ogg"
+ },
+ "wooden": {
+  "archivo": "wooden.mp3",
+  "titulo": "File:En-us-wooden.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wooden.ogg"
+ },
+ "leather": {
+  "archivo": "leather.mp3",
+  "titulo": "File:En-us-leather.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-leather.ogg"
+ },
+ "cotton": {
+  "archivo": "cotton.mp3",
+  "titulo": "File:En-us-cotton.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-cotton.ogg"
+ },
+ "wool": {
+  "archivo": "wool.mp3",
+  "titulo": "File:En-us-wool.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-wool.ogg"
+ },
+ "silk": {
+  "archivo": "silk.mp3",
+  "titulo": "File:En-us-silk.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-silk.ogg"
+ },
+ "mine": {
+  "archivo": "mine.mp3",
+  "titulo": "File:En-us-mine.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-mine.ogg"
+ },
+ "hers": {
+  "archivo": "hers.mp3",
+  "titulo": "File:En-us-hers.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-hers.ogg"
+ },
+ "theirs": {
+  "archivo": "theirs.mp3",
+  "titulo": "File:En-us-theirs.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-theirs.ogg"
+ },
+ "borrow": {
+  "archivo": "borrow.mp3",
+  "titulo": "File:En-us-borrow.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-borrow.ogg"
+ },
+ "borrowed": {
+  "archivo": "borrowed.mp3",
+  "titulo": "File:En-us-borrowed.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-borrowed.ogg"
+ },
+ "belong": {
+  "archivo": "belong.mp3",
+  "titulo": "File:En-us-belong.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-belong.ogg"
+ },
+ "belonged": {
+  "archivo": "belonged.mp3",
+  "titulo": "File:En-us-belonged.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-belonged.ogg"
+ },
+ "universe": {
+  "archivo": "universe.mp3",
+  "titulo": "File:En-us-universe.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-universe.ogg"
+ },
+ "galaxy": {
+  "archivo": "galaxy.mp3",
+  "titulo": "File:En-us-galaxy.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-galaxy.ogg"
+ },
+ "star": {
+  "archivo": "star.mp3",
+  "titulo": "File:En-us-star.ogg",
+  "autor": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-star.ogg"
+ },
+ "orbit": {
+  "archivo": "orbit.mp3",
+  "titulo": "File:En-us-orbit.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-orbit.ogg"
+ },
+ "comet": {
+  "archivo": "comet.mp3",
+  "titulo": "File:En-us-comet.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-comet.ogg"
+ },
+ "asteroid": {
+  "archivo": "asteroid.mp3",
+  "titulo": "File:En-us-asteroid.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-asteroid.ogg"
+ },
+ "telescope": {
+  "archivo": "telescope.mp3",
+  "titulo": "File:En-us-telescope.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-telescope.ogg"
+ },
+ "launch": {
+  "archivo": "launch.mp3",
+  "titulo": "File:En-us-launch.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-launch.ogg"
+ },
+ "landing": {
+  "archivo": "landing.mp3",
+  "titulo": "File:En-us-landing.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-landing.ogg"
+ },
+ "invitation": {
+  "archivo": "invitation.mp3",
+  "titulo": "File:En-us-invitation.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-invitation.ogg"
+ },
+ "launched": {
+  "archivo": "launched.mp3",
+  "titulo": "File:En-us-launched.ogg",
+  "autor": "Persent101",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-launched.ogg"
+ },
+ "download": {
+  "archivo": "download.mp3",
+  "titulo": "File:En-us-download.ogg",
+  "autor": "EncycloPetey",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-download.ogg"
+ },
+ "attachment": {
+  "archivo": "attachment.mp3",
+  "titulo": "File:En-us-attachment.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-attachment.ogg"
+ },
+ "back up": {
+  "archivo": "back-up.mp3",
+  "titulo": "File:En-au-back up.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-back_up.ogg"
+ },
+ "landslide": {
+  "archivo": "landslide.mp3",
+  "titulo": "File:En-us-landslide.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-landslide.ogg"
+ },
+ "across": {
+  "archivo": "across.mp3",
+  "titulo": "File:En-us-across.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-across.ogg"
+ },
+ "through": {
+  "archivo": "through.mp3",
+  "titulo": "File:En-us-through.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-through.ogg"
+ },
+ "along": {
+  "archivo": "along.mp3",
+  "titulo": "File:En-us-along.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-along.ogg"
+ },
+ "over": {
+  "archivo": "over.mp3",
+  "titulo": "File:En-us-over.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-over.ogg"
+ },
+ "around": {
+  "archivo": "around.mp3",
+  "titulo": "File:En-us-around.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-around.ogg"
+ },
+ "hold on": {
+  "archivo": "hold-on.mp3",
+  "titulo": "File:En-au-hold on.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-hold_on.ogg"
+ },
+ "hang up": {
+  "archivo": "hang-up.mp3",
+  "titulo": "File:En-au-hang up.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-hang_up.ogg"
+ },
+ "freeze": {
+  "archivo": "freeze.mp3",
+  "titulo": "File:En-us-freeze.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-freeze.ogg"
+ },
+ "frozen": {
+  "archivo": "frozen.mp3",
+  "titulo": "File:En-us-frozen.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-frozen.ogg"
+ },
+ "crash": {
+  "archivo": "crash.mp3",
+  "titulo": "File:En-us-crash.ogg",
+  "autor": "TreeMama",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-crash.ogg"
+ },
+ "supposing": {
+  "archivo": "supposing.mp3",
+  "titulo": "File:En-us-supposing.ogg",
+  "autor": "Neskaya",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-supposing.ogg"
+ },
+ "otherwise": {
+  "archivo": "otherwise.mp3",
+  "titulo": "File:En-us-otherwise.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-otherwise.ogg"
+ },
+ "furthermore": {
+  "archivo": "furthermore.mp3",
+  "titulo": "File:En-us-furthermore.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-furthermore.ogg"
+ },
+ "moreover": {
+  "archivo": "moreover.mp3",
+  "titulo": "File:En-us-moreover.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-moreover.ogg"
+ },
+ "however": {
+  "archivo": "however.mp3",
+  "titulo": "File:En-us-however.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-however.ogg"
+ },
+ "nevertheless": {
+  "archivo": "nevertheless.mp3",
+  "titulo": "File:En-us-nevertheless.ogg",
+  "autor": "Steve Shives",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-nevertheless.ogg"
+ },
+ "whereas": {
+  "archivo": "whereas.mp3",
+  "titulo": "File:En-us-whereas.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-whereas.ogg"
+ },
+ "despite": {
+  "archivo": "despite.mp3",
+  "titulo": "File:En-us-despite.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-despite.ogg"
+ },
+ "therefore": {
+  "archivo": "therefore.mp3",
+  "titulo": "File:En-us-therefore.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-therefore.ogg"
+ },
+ "consequently": {
+  "archivo": "consequently.mp3",
+  "titulo": "File:En-us-consequently.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-consequently.ogg"
+ },
+ "admittedly": {
+  "archivo": "admittedly.mp3",
+  "titulo": "File:En-us-admittedly.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-admittedly.ogg"
+ },
+ "thesis": {
+  "archivo": "thesis.mp3",
+  "titulo": "File:En-us-thesis.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-thesis.ogg"
+ },
+ "claim": {
+  "archivo": "claim.mp3",
+  "titulo": "File:En-us-claim.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-claim.ogg"
+ },
+ "claimed": {
+  "archivo": "claimed.mp3",
+  "titulo": "File:En-us-claimed.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-claimed.ogg"
+ },
+ "expect": {
+  "archivo": "expect.mp3",
+  "titulo": "File:En-us-expect.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-expect.ogg"
+ },
+ "expected": {
+  "archivo": "expected.mp3",
+  "titulo": "File:En-us-expected.ogg",
+  "autor": "recorded by Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-expected.ogg"
+ },
+ "demand": {
+  "archivo": "demand.mp3",
+  "titulo": "File:En-us-demand.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-demand.ogg"
+ },
+ "essential": {
+  "archivo": "essential.mp3",
+  "titulo": "File:En-us-essential.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-essential.ogg"
+ },
+ "high time": {
+  "archivo": "high-time.mp3",
+  "titulo": "File:En-au-high time.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-high_time.ogg"
+ },
+ "utterly": {
+  "archivo": "utterly.mp3",
+  "titulo": "File:En-us-utterly.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-utterly.ogg"
+ },
+ "by far": {
+  "archivo": "by-far.mp3",
+  "titulo": "File:En-au-by far.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-by_far.ogg"
+ },
+ "whatsoever": {
+  "archivo": "whatsoever.mp3",
+  "titulo": "File:En-us-whatsoever.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-whatsoever.ogg"
+ },
+ "growth": {
+  "archivo": "growth.mp3",
+  "titulo": "File:En-us-growth.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-growth.ogg"
+ },
+ "decision": {
+  "archivo": "decision.mp3",
+  "titulo": "File:En-us-decision.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-decision.ogg"
+ },
+ "analysis": {
+  "archivo": "analysis.mp3",
+  "titulo": "File:En-us-analysis.ogg",
+  "autor": "Sylvanmoon",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-analysis.ogg"
+ },
+ "concern": {
+  "archivo": "concern.mp3",
+  "titulo": "File:En-us-concern.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-concern.ogg"
+ },
+ "insisted": {
+  "archivo": "insisted.mp3",
+  "titulo": "File:En-us-insisted.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-insisted.ogg"
+ },
+ "demanded": {
+  "archivo": "demanded.mp3",
+  "titulo": "File:En-us-demanded.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-demanded.ogg"
+ },
+ "recommend": {
+  "archivo": "recommend.mp3",
+  "titulo": "File:En-us-recommend.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-recommend.ogg"
+ },
+ "recommended": {
+  "archivo": "recommended.mp3",
+  "titulo": "File:En-us-recommended.ogg",
+  "autor": "TreeMama",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-recommended.ogg"
+ },
+ "suggested": {
+  "archivo": "suggested.mp3",
+  "titulo": "File:En-us-suggested.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-suggested.ogg"
+ },
+ "require": {
+  "archivo": "require.mp3",
+  "titulo": "File:En-us-require.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-require.ogg"
+ },
+ "required": {
+  "archivo": "required.mp3",
+  "titulo": "File:En-us-required.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-required.ogg"
+ },
+ "dared": {
+  "archivo": "dared.mp3",
+  "titulo": "File:En-us-dared.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-dared.ogg"
+ },
+ "request": {
+  "archivo": "request.mp3",
+  "titulo": "File:En-us-request.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-request.ogg"
+ },
+ "acquire": {
+  "archivo": "acquire.mp3",
+  "titulo": "File:En-us-acquire.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-acquire.ogg"
+ },
+ "assist": {
+  "archivo": "assist.mp3",
+  "titulo": "File:En-us-assist.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-assist.ogg"
+ },
+ "ascertain": {
+  "archivo": "ascertain.mp3",
+  "titulo": "File:En-us-ascertain.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-ascertain.ogg"
+ },
+ "rectify": {
+  "archivo": "rectify.mp3",
+  "titulo": "File:En-GB-rectify.ogg",
+  "autor": "ArtyUK",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-GB-rectify.ogg"
+ },
+ "under the weather": {
+  "archivo": "under-the-weather.mp3",
+  "titulo": "File:En-au-under the weather.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-under_the_weather.ogg"
+ },
+ "once in a blue moon": {
+  "archivo": "once-in-a-blue-moon.mp3",
+  "titulo": "File:En-au-once in a blue moon.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-once_in_a_blue_moon.ogg"
+ },
+ "blessing in disguise": {
+  "archivo": "blessing-in-disguise.mp3",
+  "titulo": "File:En-au-blessing in disguise.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-blessing_in_disguise.ogg"
+ },
+ "cut corners": {
+  "archivo": "cut-corners.mp3",
+  "titulo": "File:En-au-cut corners.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-cut_corners.ogg"
+ },
+ "stingy": {
+  "archivo": "stingy.mp3",
+  "titulo": "File:En-us-stingy.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-stingy.ogg"
+ },
+ "nosy": {
+  "archivo": "nosy.mp3",
+  "titulo": "File:En-us-nosy.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-nosy.ogg"
+ },
+ "stubborn": {
+  "archivo": "stubborn.mp3",
+  "titulo": "File:En-us-stubborn.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-stubborn.ogg"
+ },
+ "skinny": {
+  "archivo": "skinny.mp3",
+  "titulo": "File:En-us-skinny.ogg",
+  "autor": "Dvortygirl",
+  "licencia": "CC BY-SA 3.0",
+  "licencia_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-us-skinny.ogg"
+ },
+ "come across": {
+  "archivo": "come-across.mp3",
+  "titulo": "File:En-au-come across.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-come_across.ogg"
+ },
+ "carry out": {
+  "archivo": "carry-out.mp3",
+  "titulo": "File:En-au-carry out.ogg",
+  "autor": "Commander Keane",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:En-au-carry_out.ogg"
  }
 }
