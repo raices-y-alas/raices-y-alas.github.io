@@ -1,5 +1,6 @@
 (function () {
   var D = window.JUEGOS;
+  var RS = D.retos; // El reto de la semana usa siempre el banco original (no cambia con el capítulo del libro).
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   var mezcla = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
@@ -18,7 +19,7 @@
 
   // ---------- Reto de la semana (cuestionario) ----------
   function reto(indice, practica) {
-    var r = D.retos[indice];
+    var r = RS[indice];
     cabecera((practica ? "Práctica: " : "Reto de la semana: ") + r.titulo, r.materia + " · " + r.preguntas.length + " preguntas");
     var caja = el("div", "quiz"); panel.appendChild(caja);
     var n = 0, bien = 0;
@@ -59,7 +60,7 @@
       if (bien === total) logro("reto5");
       constancia(caja, (practica ? "Práctica: " : "Reto de la semana: ") + r.titulo, r.materia, bien + " de " + total + " correctas", bien);
       var otra = el("button", "boton", "Practicar con otro tema");
-      otra.onclick = function () { var k; do { k = Math.floor(Math.random() * D.retos.length); } while (k === indice && D.retos.length > 1); reto(k, true); };
+      otra.onclick = function () { var k; do { k = Math.floor(Math.random() * RS.length); } while (k === indice && RS.length > 1); reto(k, true); };
       caja.appendChild(otra);
       var comp = el("button", "boton-claro", "Compartir mi resultado");
       comp.onclick = function () {
@@ -241,6 +242,85 @@
     cont.appendChild(chipsMaterias(m, function (n) { guarda("tema-hoy", n === m ? null : { m: n, d: hoyClave() }); aplicaTemaHoy(); barraTema(); }));
     cont.appendChild(el("p", "nota-reco", m ? "Los juegos abren en " + m + " hasta mañana. Tócala otra vez para quitarla." : "Elígela y los juegos abrirán en esa materia todo el día."));
   }
+  // ---------- Libro de inglés: el capítulo elegido es la base de todos los juegos de Inglés ----------
+  // Datos en contenido/libro-ingles.yaml (D.libro). Se guarda en ra-capitulo {n, d} y vale solo ese día.
+  // El modo profe lo manda en clases/<CÓDIGO>/actividad.cap y se aplica igual en el celular de cada alumno.
+  var LIBRO = D.libro || [];
+  var ORIG = { retos: D.retos, memorama: D.memorama, escribe: D.escribe, ordena: D.ordena, pronuncia: D.pronuncia, habla: D.habla, clasifica: D.clasifica,
+    dictado: D.dictado, vof: D.vof, ahorcado: D.ahorcado, sopa: D.sopa, palabra: D.palabra, papa: D.papa, dibuja: D.dibuja };
+  var LIBRO_ICONO = { img: "juegos-img/1f4d6.svg", alt: "📖" };
+  function capitulo(n) { for (var i = 0; i < LIBRO.length; i++) if (LIBRO[i].n === n) return LIBRO[i]; return null; }
+  function capHoy() { var c = lee("capitulo", null); return c && c.d === hoyClave() ? capitulo(c.n) : null; }
+  function nombreCap(c) { return "Capítulo " + c.n + " · " + c.titulo; }
+  function conMateria(obj, valor) { var o = {}; Object.keys(obj || {}).forEach(function (k) { o[k] = obj[k]; }); o["Inglés"] = valor; return o; }
+  function palabraSola(w) { return /^[A-Za-z]+$/.test(w) ? w.toUpperCase() : null; }
+  function unicas(a) { var v = {}; return a.filter(function (x) { if (!x || v[x]) return false; v[x] = 1; return true; }); }
+  function aplicaLibro() {
+    Object.keys(ORIG).forEach(function (k) { D[k] = ORIG[k]; });
+    var c = capHoy(); if (!c) return;
+    var V = c.vocab || [], img = V.filter(function (v) { return v[2] && v[2].img; }), verbos = c.verbos || [], ora = c.oraciones || [];
+    var et = "Cap. " + c.n + " · " + c.titulo;
+    // Preguntas: dos retos de 5 (sirven como categorías de la ruleta, trivia, juegos de acción y cartas).
+    var qs = (c.preguntas || []).map(function (q) { return { p: q[0], opciones: q[1], r: q[2], explica: q[3] }; });
+    var retosCap = [];
+    for (var i = 0; i < qs.length; i += 5) retosCap.push({ titulo: et + (qs.length > 5 ? " (" + (i / 5 + 1) + ")" : ""), materia: "Inglés", preguntas: qs.slice(i, i + 5) });
+    D.retos = ORIG.retos.filter(function (r) { return r.materia !== "Inglés"; }).concat(retosCap);
+    D.vof = conMateria(ORIG.vof, c.vof || []);
+    D.ahorcado = conMateria(ORIG.ahorcado, V.filter(function (v) { return v[0].length >= 3; }).map(function (v) { return [v[0], "En español: " + v[1]]; }));
+    var sueltas = unicas(V.map(function (v) { return palabraSola(v[0]); }).concat(verbos.map(function (v) { return palabraSola(v[0]); })));
+    var sopa = sueltas.filter(function (w) { return w.length >= 3 && w.length <= 10; });
+    if (sopa.length < 8) sopa = unicas(sopa.concat(ORIG.sopa["Inglés"] || []));
+    D.sopa = conMateria(ORIG.sopa, sopa);
+    var pal = V.filter(function (v) { var w = palabraSola(v[0]); return w && w.length >= 4 && w.length <= 7; }).map(function (v) { return [v[0].toUpperCase(), "En inglés. En español: " + v[1]]; });
+    if (pal.length < 3) pal = pal.concat(ORIG.palabra["Inglés"] || []);
+    D.palabra = conMateria(ORIG.palabra, pal);
+    D.papa = conMateria(ORIG.papa, unicas(sueltas.concat(ORIG.papa["Inglés"] || [])));
+    var memo = ORIG.memorama.filter(function (m) { return m.materia !== "Inglés"; });
+    if (img.length >= 6) memo.push({ materia: "Inglés", titulo: "Cap. " + c.n + " · Imágenes", imagenes: "si", pares: img.map(function (v) { return [v[2], v[0]]; }) });
+    memo.push({ materia: "Inglés", titulo: "Cap. " + c.n + " · Inglés y español", pares: V.map(function (v) { return [v[0], v[1]]; }) });
+    var vp = verbos.filter(function (v) { return v[1] && v[1] !== v[0]; });
+    if (vp.length >= 6) memo.push({ materia: "Inglés", titulo: "Cap. " + c.n + " · Verbos en pasado", pares: vp.map(function (v) { return [v[0], v[1]]; }) });
+    D.memorama = memo;
+    D.escribe = (img.length >= 6 ? img : V).map(function (v) { return [v[2] && v[2].img ? v[2] : LIBRO_ICONO, v[1], v[0]]; });
+    if (ora.length) { D.ordena = ora.map(function (o) { return { o: o[0], e: o[1] }; }); D.pronuncia = ora.map(function (o) { return o[0]; }); }
+    if (img.length >= 4) { var h = {}; h["📖 " + et] = img.map(function (v) { return [v[2], v[0], v[1]]; }); Object.keys(ORIG.habla || {}).forEach(function (k) { h[k] = ORIG.habla[k]; }); D.habla = h; }
+    if (c.clasifica) D.clasifica = [{ titulo: c.clasifica.titulo + " (" + et + ")", regla: c.clasifica.regla, materia: "Inglés", lados: c.clasifica.lados, tarjetas: c.clasifica.tarjetas }].concat(ORIG.clasifica || []);
+    if (img.length >= 6) D.dibuja = conMateria(ORIG.dibuja, img.map(function (v) { return v[0]; }));
+    // Dictado: textos armados con las oraciones del capítulo y sus palabras y verbos.
+    var dd = ORIG.dictado || {}, tx = {}, pw = {}, tema = "📖 " + et;
+    var junta = function (a) { return { t: a.map(function (o) { return o[0] + "."; }).join(" "), es: "" }; };
+    tx[tema] = { Chico: [], Mediano: [], Largo: [] };
+    for (var j = 0; j + 1 < ora.length; j += 2) tx[tema].Chico.push(junta(ora.slice(j, j + 2)));
+    for (j = 0; j + 3 < ora.length; j += 4) tx[tema].Mediano.push(junta(ora.slice(j, j + 4)));
+    if (ora.length) tx[tema].Largo.push(junta(ora));
+    pw[tema] = { palabras: V.map(function (v) { return [v[0], v[1]]; }), verbos: verbos.map(function (v) { return [v[0], v[3] || v[1]]; }) };
+    Object.keys(dd.textos || {}).forEach(function (k) { tx[k] = dd.textos[k]; });
+    Object.keys(dd.palabras || {}).forEach(function (k) { pw[k] = dd.palabras[k]; });
+    D.dictado = { textos: tx, palabras: pw };
+  }
+  // Fija el capítulo para hoy (null lo quita). Con capítulo, los juegos abren en Inglés.
+  function fijaCapitulo(n, profe) {
+    var c = n ? capitulo(+n) : null;
+    guarda("capitulo", c ? { n: c.n, d: hoyClave(), profe: !!profe } : null);
+    if (c) { guarda("tema-hoy", { m: "Inglés", d: hoyClave() }); aplicaTemaHoy(); }
+    aplicaLibro(); barraLibro(); barraTema();
+  }
+  function barraLibro() {
+    var cont = $("#juegos-libro"); if (!cont || !LIBRO.length) return;
+    cont.innerHTML = "";
+    var c = capHoy(), info = lee("capitulo", null);
+    cont.appendChild(el("p", "papa-etiqueta", c ? "📖 Libro de inglés: " + nombreCap(c) : "📖 ¿Qué capítulo del libro de inglés vemos?"));
+    var s = el("select"); s.setAttribute("aria-label", "Capítulo del libro de inglés");
+    var o0 = el("option", null, "Sin capítulo (banco general de Inglés)"); o0.value = ""; s.appendChild(o0);
+    var grupo = null, g = null;
+    LIBRO.forEach(function (x) {
+      if (x.curso !== grupo) { grupo = x.curso; g = el("optgroup"); g.label = x.curso + " · " + x.nivel; s.appendChild(g); }
+      var o = el("option", null, x.n + ". " + x.titulo); o.value = x.n; if (c && c.n === x.n) o.selected = true; g.appendChild(o);
+    });
+    s.onchange = function () { fijaCapitulo(s.value || null); };
+    cont.appendChild(s);
+    cont.appendChild(el("p", "nota-reco", c ? c.tema + ". Todos los juegos de Inglés usan el vocabulario, los verbos, las oraciones y las preguntas de este capítulo hasta mañana" + (info && info.profe ? " (lo eligió tu maestro)." : ".") : "Elige el capítulo que vimos en clase y los juegos de Inglés usarán solo su vocabulario, verbos, oraciones y preguntas."));
+  }
   var quitarAct = null, actClase = null, quitarEq = null, equipo = { cfg: null, e: null };
   // ---------- Torneo por equipos ----------
   var EQUIPOS = [["🔴", "Rojo", "#e03131"], ["🔵", "Azul", "#1971c2"], ["🟢", "Verde", "#2f9e44"], ["🟡", "Amarillo", "#f08c00"], ["🟣", "Morado", "#7048e8"], ["🟠", "Naranja", "#e8590c"]];
@@ -354,6 +434,9 @@
     if (!c || !window.RANube || !window.RANube.clase.escucharActividad) return;
     if (window.RANube.clase.escucharEquipo) quitarEq = window.RANube.clase.escucharEquipo(c.c, function (cfg, e) { equipo = { cfg: cfg, e: cfg && e != null ? e : null }; pintaEquipo(); });
     quitarAct = window.RANube.clase.escucharActividad(c.c, function (a) {
+      // Capítulo del libro elegido por el docente: se aplica aunque no haya juego (tipo "capitulo").
+      if (a && a.cap && capitulo(+a.cap)) { var ya = lee("capitulo", null); if (!ya || ya.n !== +a.cap || ya.d !== hoyClave() || !ya.profe) { fijaCapitulo(+a.cap, true); if (a.tipo === "capitulo") aviso("📖 Tu maestro eligió el " + nombreCap(capitulo(+a.cap)) + " del libro de inglés"); if (location.hash.length > 1 && a.tipo === "capitulo") ruta(); } }
+      capClase = a && a.tipo === "capitulo" && capitulo(+a.cap) ? capitulo(+a.cap) : null;
       actClase = a && a.juego && juegos[a.juego] ? a : null;
       pintaActividad(); barraMaraton();
       if (!actClase) return;
@@ -363,10 +446,12 @@
       abreActividad(true);
     });
   }
+  var capClase = null;
   function pintaActividad() {
     var box = $("#clase-act"); if (!box) return;
-    box.innerHTML = ""; box.hidden = !actClase;
-    if (!actClase) return;
+    box.innerHTML = ""; box.hidden = !actClase && !capClase;
+    if (!actClase) { if (capClase) box.appendChild(el("span", null, "📖 Tu maestro eligió el " + nombreCap(capClase) + " del libro de inglés. Juega lo que quieras: los juegos de Inglés usan ese capítulo.")); return; }
+    if (actClase.cap && capitulo(+actClase.cap)) box.appendChild(el("span", null, "📖 " + nombreCap(capitulo(+actClase.cap)) + " · "));
     if (actClase.tipo === "maraton") box.appendChild(el("span", null, "🏃 Maratón: " + actClase.juegos.length + " juegos en " + actClase.min + " minutos"));
     else box.appendChild(el("span", null, "📌 Tu maestro eligió: " + nombreJuego(actClase.juego) + (actClase.materia ? " · " + actClase.materia : "") + (actClase.nivel ? " · " + nombreNivel(actClase.nivel) : "")));
     var ir = el("button", "boton chico", "Ir al juego"); ir.onclick = function () { abreActividad(false); };
@@ -1389,7 +1474,7 @@
     }
     pregunta();
   }
-  var juegos = { progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
+  var juegos = { progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
     cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas(api(), arg); } };
   function api() {
     return { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, explosion: explosion,
@@ -1410,12 +1495,13 @@
   }
   window.addEventListener("hashchange", ruta);
   document.addEventListener("click", function (e) { if (e.target.classList && e.target.classList.contains("volver")) { e.preventDefault(); location.hash = ""; } });
-  var r = D.retos[((semana % D.retos.length) + D.retos.length) % D.retos.length];
+  var r = RS[((semana % RS.length) + RS.length) % RS.length];
   var t = $("#reto-titulo"); if (t) t.textContent = r.titulo + " · " + r.materia;
   var hechos = lee("retos", {}); var est = $("#reto-estado");
   if (est && hechos[semana] != null) est.textContent = "✓ Ya lo hiciste: " + hechos[semana] + "/" + r.preguntas.length;
   aplicaAjustes(); barraAjustes();
   aplicaTemaHoy(); barraTema();
+  aplicaLibro(); barraLibro();
   barraClase();
   ruta();
 })();
