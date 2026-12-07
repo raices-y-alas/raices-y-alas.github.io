@@ -27,7 +27,9 @@ window.RAJuegosExtra = function (H) {
   // ======================================================================
   // Ahorcado científico: una planta pierde una hoja por cada error.
   // ======================================================================
-  var ahoEstado = { materia: MATERIAS[0].n };
+  var ahoEstado = { materia: MATERIAS[0].n, nivel: "medio" };
+  // Selector de nivel compartido (juegos.js); si no existe, no se muestra.
+  function chipsNivel(actual, alElegir, detalle) { return H.chipsNivel ? H.chipsNivel(actual, alElegir, detalle) : el("span"); }
   var PLANTA = '<svg viewBox="0 0 120 150" aria-hidden="true">' +
     '<g class="flor"><circle cx="60" cy="14" r="7"/><circle cx="71" cy="22" r="7"/><circle cx="67" cy="35" r="7"/><circle cx="53" cy="35" r="7"/><circle cx="49" cy="22" r="7"/><circle class="centro" cx="60" cy="25" r="6"/></g>' +
     '<path class="tallo" d="M60 118 C57 95 63 72 59 30"/>' +
@@ -40,6 +42,7 @@ window.RAJuegosExtra = function (H) {
     var st = ahoEstado, m = materia(st.materia), ingles = st.materia === "Inglés";
     cabecera("Ahorcado científico", "Adivina el término letra por letra. Cada error le quita una hoja a la planta: tienes 6.");
     panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; ahorcado(); }));
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; ahorcado(); }, { facil: "con pista", medio: "pista tras 3 errores", dificil: "sin pista" }));
     var banco = (D.ahorcado || {})[st.materia] || [];
     if (!banco.length) { panel.appendChild(el("p", "aviso", "Todavía no hay palabras de esta materia.")); return; }
     var vistas = lee("aho-vistas-" + st.materia, []);
@@ -68,7 +71,7 @@ window.RAJuegosExtra = function (H) {
       });
       pal.appendChild(g);
     });
-    zona.appendChild(el("p", "pal-pista", (ingles ? "En español: " : "Pista: ") + elegida[1]));
+    var pistaA = el("p", "pal-pista", (ingles ? "En español: " : "Pista: ") + elegida[1]); pistaA.hidden = st.nivel !== "facil"; zona.appendChild(pistaA);
     var msg = el("p", "pal-msg"); zona.appendChild(msg);
     var MAX = 6, errores = 0, usadas = {}, terminado = false, teclas = {};
     function pintaVidas() { vidas.textContent = "🍃".repeat(MAX - errores) + "🍂".repeat(errores); }
@@ -100,6 +103,7 @@ window.RAJuegosExtra = function (H) {
         var hoja = planta.querySelector(".h" + (MAX - 1 - errores)); if (hoja) hoja.classList.add("cae");
         errores++; pintaVidas();
         msg.textContent = errores < MAX ? "No está la " + L + "." : "";
+        if (errores === 3 && st.nivel === "medio" && pistaA.hidden && errores < MAX) { pistaA.hidden = false; msg.textContent += " Te regalo la pista."; }
         if (errores >= MAX) fin(false);
       }
     }
@@ -143,6 +147,8 @@ window.RAJuegosExtra = function (H) {
   }
   function mcd(a, b) { return b ? mcd(b, a % b) : a; }
   var ecuEstado = { nivel: "Fácil" };
+  if (H.fijaNivel) H.fijaNivel.ecuacion = function (n) { ecuEstado.nivel = { facil: "Fácil", medio: "Medio", dificil: "Difícil" }[n] || "Fácil"; };
+  if (H.fijaNivel) H.fijaNivel.ahorcado = function (n) { ahoEstado.nivel = n; };
   function ecuacion() {
     var st = ecuEstado, m = materia("Química"), NIVELES = ["Fácil", "Medio", "Difícil"];
     var todas = D.ecuaciones || [];
@@ -799,19 +805,22 @@ window.RAJuegosExtra = function (H) {
   // ======================================================================
   // Verdadero o falso relámpago: 60 segundos, las rachas suman más.
   // ======================================================================
-  var vofEstado = { materia: MATERIAS[0].n };
+  var vofEstado = { materia: MATERIAS[0].n, nivel: "medio" };
   var VOF_SEG = 60;
   function vof() {
     var st = vofEstado, m = materia(st.materia);
+    VOF_SEG = { facil: 90, medio: 60, dificil: 40 }[st.nivel] || 60;
+    var recK = st.materia + (st.nivel === "medio" ? "" : "|" + st.nivel);
     cabecera("Verdadero o falso relámpago", "Tienes " + VOF_SEG + " segundos. Cada 3 aciertos seguidos, cada respuesta vale un punto más.");
     panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; vof(); }));
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; vof(); }, { facil: "90 s", medio: "60 s", dificil: "40 s" }));
     var banco = (D.vof || {})[st.materia] || [];
     var zona = el("div", "quiz vof"); tema(zona, m); panel.appendChild(zona);
     if (!banco.length) { zona.appendChild(el("p", "aviso", "Todavía no hay afirmaciones de esta materia.")); return; }
     var rec = lee("vof-record", {});
     zona.appendChild(el("p", "trivia-grande", "¿Listo?"));
     zona.appendChild(el("p", null, "Lee cada afirmación y toca Verdadero o Falso lo más rápido que puedas."));
-    if (rec[st.materia]) zona.appendChild(el("p", "racha", "🏆 Récord en " + m.corto + ": " + rec[st.materia] + " puntos"));
+    if (rec[recK]) zona.appendChild(el("p", "racha", "🏆 Récord en " + m.corto + ": " + rec[recK] + " puntos"));
     zona.appendChild(boton("⚡ ¡Empezar!", "boton vof-empezar", jugar));
     function jugar() {
       zona.innerHTML = "";
@@ -865,8 +874,8 @@ window.RAJuegosExtra = function (H) {
         var c = el("div", "fin-juego"); tema(c, m); zona.appendChild(c);
         c.appendChild(el("p", "quiz-puntos", pts + " puntos"));
         c.appendChild(el("p", null, bien + " de " + total + " correctas · Mejor racha: " + mejorRacha));
-        var r = lee("vof-record", {}), antes = r[st.materia] || 0;
-        if (pts > antes) { r[st.materia] = pts; guarda("vof-record", r); c.appendChild(el("p", "racha", "🏆 ¡Nuevo récord!")); if (antes) fiesta(); }
+        var r = lee("vof-record", {}), antes = r[recK] || 0;
+        if (pts > antes) { r[recK] = pts; guarda("vof-record", r); c.appendChild(el("p", "racha", "🏆 ¡Nuevo récord!")); if (antes) fiesta(); }
         else c.appendChild(el("p", "racha", "🏆 Récord: " + antes + " puntos"));
         if (errores.length) {
           c.appendChild(el("p", "papa-etiqueta", "Para repasar"));
@@ -1395,6 +1404,7 @@ window.RAJuegosExtra = function (H) {
   H.juegos.clasifica = clasifica;
   H.juegos.dictado = dictado;
   H.juegos.trivia = trivia;
+  if (H.fijaNivel) H.fijaNivel.vof = function (n) { vofEstado.nivel = n; };
   if (H.fijaMateria) H.fijaMateria.vof = function (m) { vofEstado.materia = m; };
   H.juegos.vof = vof;
   H.juegos.habla = hablaGana;

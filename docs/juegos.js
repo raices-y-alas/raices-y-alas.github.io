@@ -96,6 +96,17 @@
     });
     return fila;
   }
+  // Niveles de dificultad compartidos por los juegos (fácil, medio y difícil).
+  var NIVELES = [["facil", "🟢 Fácil"], ["medio", "🟡 Medio"], ["dificil", "🔴 Difícil"]];
+  function chipsNivel(actual, alElegir, detalle) {
+    var fila = el("div", "chips niveles");
+    NIVELES.forEach(function (nv) {
+      var c = el("button", "chip nivel-" + nv[0] + (nv[0] === actual ? " activo" : ""), nv[1] + (detalle && detalle[nv[0]] ? " · " + detalle[nv[0]] : ""));
+      c.onclick = function () { alElegir(nv[0]); };
+      fila.appendChild(c);
+    });
+    return fila;
+  }
   function fiesta() {
     efecto("gana");
     var capa = el("div", "fiesta"); document.body.appendChild(capa);
@@ -208,7 +219,27 @@
     palabra: function (m) { palEstado.materia = m; },
     papa: function (m) { papaEstado.materia = m; }
   };
+  var fijaNivel = {
+    memorama: function (n) { memoEstado.nivel = n; },
+    sopa: function (n) { sopaEstado.nivel = n; },
+    palabra: function (n) { palEstado.nivel = n; },
+    escribe: function (n) { escEstado.nivel = n; },
+    ordena: function (n) { ordEstado.nivel = n; },
+    papa: function (n) { papaEstado.segundos = { facil: 15, medio: 10, dificil: 5 }[n] || 10; }
+  };
+  // Materia de hoy: el alumno (o el docente en el proyector) elige la materia y todos los juegos abren en ella durante el día.
+  function temaHoy() { var t = lee("tema-hoy", null); return t && t.d === hoyClave() ? t.m : null; }
+  function aplicaTemaHoy() { var m = temaHoy(); if (m) Object.keys(fijaMateria).forEach(function (k) { fijaMateria[k](m); }); }
+  function barraTema() {
+    var cont = $("#juegos-tema"); if (!cont) return;
+    cont.innerHTML = "";
+    var m = temaHoy();
+    cont.appendChild(el("p", "papa-etiqueta", m ? "📚 Materia de hoy: " + m : "📚 ¿Qué materia ves hoy?"));
+    cont.appendChild(chipsMaterias(m, function (n) { guarda("tema-hoy", n === m ? null : { m: n, d: hoyClave() }); aplicaTemaHoy(); barraTema(); }));
+    cont.appendChild(el("p", "nota-reco", m ? "Los juegos abren en " + m + " hasta mañana. Tócala otra vez para quitarla." : "Elígela y los juegos abrirán en esa materia todo el día."));
+  }
   var quitarAct = null, actClase = null;
+  function nombreNivel(n) { for (var i = 0; i < NIVELES.length; i++) if (NIVELES[i][0] === n) return NIVELES[i][1]; return ""; }
   function nombreJuego(j) { var t = document.querySelector(".juego-" + j + " strong"); return t ? t.textContent : j; }
   function escuchaActividad(c) {
     if (quitarAct) { quitarAct(); quitarAct = null; }
@@ -228,13 +259,14 @@
     var box = $("#clase-act"); if (!box) return;
     box.innerHTML = ""; box.hidden = !actClase;
     if (!actClase) return;
-    box.appendChild(el("span", null, "📌 Tu maestro eligió: " + nombreJuego(actClase.juego) + (actClase.materia ? " · " + actClase.materia : "")));
+    box.appendChild(el("span", null, "📌 Tu maestro eligió: " + nombreJuego(actClase.juego) + (actClase.materia ? " · " + actClase.materia : "") + (actClase.nivel ? " · " + nombreNivel(actClase.nivel) : "")));
     var ir = el("button", "boton chico", "Ir al juego"); ir.onclick = function () { abreActividad(false); };
     box.appendChild(ir);
   }
   function abreActividad(nueva) {
     var a = actClase; if (!a) return;
     if (a.materia && fijaMateria[a.juego]) fijaMateria[a.juego](a.materia);
+    if (a.nivel && fijaNivel[a.juego]) fijaNivel[a.juego](a.nivel);
     if (nueva) aviso("📌 Tu maestro eligió " + nombreJuego(a.juego) + (a.materia ? " de " + a.materia : ""));
     if (location.hash.slice(1).split("/")[0] === a.juego) ruta(); else location.hash = a.juego;
   }
@@ -370,7 +402,7 @@
   }
 
   // ---------- Memorama ----------
-  var memoEstado = { materia: MATERIAS[0].n, set: 0, pares: 6 };
+  var memoEstado = { materia: MATERIAS[0].n, set: 0, nivel: "facil" };
   function memorama() {
     var st = memoEstado, m = materia(st.materia);
     var sets = D.memorama.filter(function (x) { return x.materia === st.materia; });
@@ -385,12 +417,10 @@
       c.onclick = function () { st.set = i; memorama(); };
       opciones.appendChild(c);
     });
-    [6, 8].forEach(function (n) {
-      var c = el("button", "chip" + (n === st.pares ? " activo" : ""), n === 6 ? "Fácil · 6" : "Difícil · 8");
-      c.onclick = function () { st.pares = n; memorama(); };
-      opciones.appendChild(c);
-    });
     panel.appendChild(opciones);
+    var PARES = { facil: 6, medio: 8, dificil: 10 };
+    st.pares = PARES[st.nivel] || 6;
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; memorama(); }, { facil: "6 parejas", medio: "8", dificil: "10" }));
     var barra = el("div", "barra-juego"); tema(barra, m);
     var movsN = el("span", null, "Movimientos: 0"), tiempo = el("span", null, "⏱ 0:00"), paresN = el("span");
     barra.appendChild(movsN); barra.appendChild(paresN); barra.appendChild(tiempo); panel.appendChild(barra);
@@ -447,26 +477,22 @@
   }
 
   // ---------- Sopa de letras ----------
-  var sopaEstado = { materia: MATERIAS[0].n, dificil: false };
+  var sopaEstado = { materia: MATERIAS[0].n, nivel: "medio" };
   function sopa() {
     var st = sopaEstado, m = materia(st.materia);
     cabecera("Sopa de letras", "Desliza el dedo sobre la palabra, o toca la primera y la última letra.");
     panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; sopa(); }));
-    var opc = el("div", "chips");
-    [false, true].forEach(function (d) {
-      var c = el("button", "chip" + (d === st.dificil ? " activo" : ""), d ? "Difícil (también al revés)" : "Fácil");
-      c.onclick = function () { st.dificil = d; sopa(); };
-      opc.appendChild(c);
-    });
-    panel.appendChild(opc);
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; sopa(); }, { facil: "6 palabras", medio: "8 y en diagonal", dificil: "10 y al revés" }));
+    st.dificil = st.nivel === "dificil";
+    var CUANTAS = { facil: 6, medio: 8, dificil: 10 }[st.nivel] || 8;
     var N = 10, ingles = st.materia === "Inglés";
-    var dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+    var dirs = st.nivel === "facil" ? [[0, 1], [1, 0]] : [[0, 1], [1, 0], [1, 1], [-1, 1]];
     if (st.dificil) dirs = dirs.concat([[0, -1], [-1, 0], [-1, -1], [1, -1]]);
     var celdas = [], colocadas = [];
     for (var i = 0; i < N * N; i++) celdas.push("");
     var banco = mezcla((D.sopa[st.materia] || []).filter(function (w) { return w.length <= N; }));
-    banco.slice(0, 12).sort(function (a, b) { return b.length - a.length; }).forEach(function (w) {
-      if (colocadas.length >= 8) return;
+    banco.slice(0, CUANTAS + 4).sort(function (a, b) { return b.length - a.length; }).forEach(function (w) {
+      if (colocadas.length >= CUANTAS) return;
       for (var intento = 0; intento < 300; intento++) {
         var d = dirs[Math.floor(Math.random() * dirs.length)];
         var f = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N);
@@ -518,7 +544,7 @@
         hallada.li.classList.add("tachada"); hallada.li.style.background = color;
         cuenta.textContent = "Encontradas: " + encontradas + "/" + colocadas.length;
         if (encontradas === colocadas.length) {
-          var ms = crono.para(), clave = "sopa-" + st.materia + (st.dificil ? "-d" : ""), mejor = lee(clave, null);
+          var ms = crono.para(), clave = "sopa-" + st.materia + (st.nivel === "dificil" ? "-d" : st.nivel === "facil" ? "-f" : ""), mejor = lee(clave, null);
           if (mejor == null || ms < mejor) guarda(clave, ms);
           setTimeout(function () {
             fiesta();
@@ -526,7 +552,7 @@
             fin.appendChild(el("p", "quiz-puntos", "¡Todas!"));
             fin.appendChild(el("p", null, "Tiempo: " + mmss(ms) + ". " + (mejor == null || ms < mejor ? "¡Nuevo récord!" : "Tu mejor tiempo: " + mmss(mejor) + ".")));
             logro("sopa");
-            constancia(fin, "Sopa de letras" + (st.dificil ? " (difícil)" : ""), m.n, "Encontró las " + colocadas.length + " palabras en " + mmss(ms), colocadas.length);
+            constancia(fin, "Sopa de letras" + (st.nivel === "dificil" ? " (difícil)" : st.nivel === "facil" ? " (fácil)" : ""), m.n, "Encontró las " + colocadas.length + " palabras en " + mmss(ms), colocadas.length);
             var otra = el("button", "boton", "Otra sopa"); otra.onclick = sopa; fin.appendChild(otra);
             panel.appendChild(fin); fin.scrollIntoView({ behavior: "smooth", block: "center" });
           }, 300);
@@ -560,11 +586,12 @@
   }
 
   // ---------- Palabra secreta ----------
-  var palEstado = { materia: MATERIAS[0].n };
+  var palEstado = { materia: MATERIAS[0].n, nivel: "medio" };
   function palabra() {
     var st = palEstado, m = materia(st.materia), ingles = st.materia === "Inglés";
     cabecera("Palabra secreta", "Adivina la palabra en 6 intentos. Después de cada intento, las letras te dicen qué tan cerca estás.");
     panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; palabra(); }));
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; palabra(); }, { facil: "pista desde el inicio", medio: "pista al 3.er intento", dificil: "sin pista" }));
     var ley = el("div", "leyenda");
     [["bien", "En su lugar"], ["cerca", "Está, en otro lugar"], ["no", "No está"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "hex mini " + x[0])); s.appendChild(document.createTextNode(x[1])); ley.appendChild(s); });
     panel.appendChild(ley);
@@ -589,6 +616,8 @@
     var pistaP = el("p", "pal-pista"); pistaP.hidden = true; panel.appendChild(pistaP);
     function verPista() { pistaP.hidden = false; pistaP.textContent = (ingles ? "En español: " : "Pista: ") + elegida[1]; pistaB.hidden = true; }
     pistaB.onclick = verPista;
+    if (st.nivel === "facil") verPista();
+    if (st.nivel === "dificil") pistaB.hidden = true;
     var teclado = el("div", "pal-teclado"), teclas = {};
     var filasT = ingles ? ["QWERTYUIOP", "ASDFGHJKL", "<ZXCVBNM>"] : ["QWERTYUIOP", "ASDFGHJKLÑ", "<ZXCVBNM>"];
     filasT.forEach(function (f) {
@@ -641,7 +670,7 @@
           panel.appendChild(caja); caja.scrollIntoView({ behavior: "smooth", block: "center" });
         } else {
           msg.textContent = "Te quedan " + (INT - fila) + " intentos.";
-          if (fila === 3 && pistaP.hidden) { verPista(); msg.textContent += " Te regalo la pista."; }
+          if (fila === 3 && pistaP.hidden && st.nivel !== "dificil") { verPista(); msg.textContent += " Te regalo la pista."; }
         }
       }, L * 140 + 250);
     }
@@ -657,19 +686,27 @@
   }
 
   // ---------- Ordena la oración ----------
+  var ordEstado = { nivel: "medio" };
+  var SOBRAN = ["the", "is", "does", "a", "are", "to", "did", "do", "at", "in"];
   function ordena() {
+    var st = ordEstado;
     cabecera("Ordena la oración", "Toca las palabras en orden para armar la oración en inglés.");
-    var lista = mezcla(D.ordena).slice(0, 8), n = 0, bien = 0;
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; ordena(); }, { facil: "oraciones cortas", medio: "todas", dificil: "sobra una palabra" }));
+    var base = D.ordena.map(function (x) { return typeof x === "string" ? { o: x } : x; });
+    if (st.nivel === "facil") base = base.filter(function (x) { return x.o.split(" ").length <= 6; });
+    var lista = mezcla(base).slice(0, st.nivel === "facil" ? 6 : 8), n = 0, bien = 0;
     var caja = el("div", "quiz"); panel.appendChild(caja);
     function ronda() {
       caja.innerHTML = "";
-      if (n >= lista.length) { caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length)); constancia(caja, "Ordena la oración", "Inglés", bien + " de " + lista.length + " oraciones correctas", bien); var o = el("button", "boton", "Jugar otra vez"); o.onclick = ordena; caja.appendChild(o); return; }
+      if (n >= lista.length) { caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length)); constancia(caja, "Ordena la oración" + (st.nivel === "facil" ? " (fácil)" : st.nivel === "dificil" ? " (difícil)" : ""), "Inglés", bien + " de " + lista.length + " oraciones correctas", bien); var o = el("button", "boton", "Jugar otra vez"); o.onclick = ordena; caja.appendChild(o); return; }
       caja.appendChild(el("p", "quiz-avance", "Oración " + (n + 1) + " de " + lista.length));
       var item = typeof lista[n] === "string" ? { o: lista[n] } : lista[n], meta = item.o, palabras = meta.split(" ");
       var linea = el("div", "linea"), banco = el("div", "banco");
       caja.appendChild(linea); caja.appendChild(banco);
       var fb = el("p", "quiz-explica");
-      mezcla(palabras.map(function (w, i) { return { w: w, i: i }; })).forEach(function (o) {
+      var fichas = palabras.map(function (w, i) { return { w: w, i: i }; });
+      if (st.nivel === "dificil") { var sob = mezcla(SOBRAN.filter(function (x) { return palabras.indexOf(x) < 0; }))[0]; fichas.push({ w: sob, i: -1 }); }
+      mezcla(fichas).forEach(function (o) {
         var b = el("button", "ficha", o.w);
         b.onclick = function () { (b.parentNode === banco ? linea : banco).appendChild(b); };
         banco.appendChild(b);
@@ -680,7 +717,7 @@
         if (norm(armada) === norm(meta)) {
           bien++; fb.textContent = "¡Correcto!" + (item.e ? " " + item.e : ""); fb.className = "quiz-explica ok";
           ok.textContent = "Siguiente →"; ok.onclick = function () { n++; ronda(); };
-        } else if (linea.children.length < palabras.length) {
+        } else if (linea.children.length < palabras.length && st.nivel !== "dificil") {
           fb.textContent = "Te faltan palabras."; fb.className = "quiz-explica";
         } else {
           fb.textContent = "No es el orden. La respuesta es: " + meta + "." + (item.e ? " ¿Por qué? " + item.e : ""); fb.className = "quiz-explica mal";
@@ -692,8 +729,11 @@
   }
 
   // ---------- Escribe en inglés ----------
+  var escEstado = { nivel: "medio" };
   function escribe() {
+    var st = escEstado;
     cabecera("Escribe en inglés", "Mira la imagen y escribe la palabra en inglés. Cuida la ortografía.");
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; escribe(); }, { facil: "con primera letra", medio: "2 intentos", dificil: "1 intento" }));
     var lista = mezcla(D.escribe).slice(0, 10), n = 0, bien = 0;
     var caja = el("div", "quiz"); panel.appendChild(caja);
     function ronda() {
@@ -703,7 +743,7 @@
       caja.appendChild(el("p", "quiz-avance", "Palabra " + (n + 1) + " de " + lista.length));
       var fig = el("p", "emoji-grande"); fig.appendChild(imagen(w[0], "escribe-img")); caja.appendChild(fig);
       caja.appendChild(el("p", "quiz-pregunta centro", w[1]));
-      var pista = el("p", "pista", w[2].replace(/./g, "_ ").trim()); caja.appendChild(pista);
+      var pista = el("p", "pista", st.nivel === "facil" ? w[2][0] + " " + w[2].slice(1).replace(/./g, "_ ").trim() : w[2].replace(/./g, "_ ").trim()); caja.appendChild(pista);
       var f = el("form", "escribe");
       var inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "none"); inp.setAttribute("autocorrect", "off"); inp.spellcheck = false; inp.placeholder = "Escribe aquí";
       var b = el("button", "boton", "Revisar"); b.type = "submit";
@@ -713,7 +753,7 @@
         e.preventDefault();
         if (b.textContent.indexOf("Siguiente") === 0) { n++; return ronda(); }
         if (norm(inp.value) === norm(w[2])) { bien += intento === 0 ? 1 : 0.5; fb.textContent = "¡Bien escrito!"; fb.className = "quiz-explica ok"; b.textContent = "Siguiente →"; }
-        else if (intento === 0) { intento++; pista.textContent = w[2][0] + " " + w[2].slice(1).replace(/./g, "_ ").trim(); fb.textContent = "Casi. Te doy la primera letra."; fb.className = "quiz-explica"; }
+        else if (intento === 0 && st.nivel !== "dificil") { intento++; pista.textContent = w[2][0] + " " + w[2].slice(1).replace(/./g, "_ ").trim(); fb.textContent = "Casi. Te doy la primera letra."; fb.className = "quiz-explica"; }
         else { fb.textContent = "Se escribe: " + w[2] + (norm(inp.value) ? ". Tú escribiste: " + inp.value.trim() + ". Compara letra por letra." : "."); fb.className = "quiz-explica mal"; b.textContent = "Siguiente →"; }
       };
       inp.focus();
@@ -1006,7 +1046,7 @@
   }
   var cerrarCartas = null;
   // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
-  if (window.RAJuegosExtra) window.RAJuegosExtra({ D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria });
+  if (window.RAJuegosExtra) window.RAJuegosExtra({ D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, chipsNivel: chipsNivel });
   function ruta() {
     var partes = location.hash.slice(1).split("/"), h = partes[0];
     var menu = $("#menu-juegos");
@@ -1021,6 +1061,7 @@
   var hechos = lee("retos", {}); var est = $("#reto-estado");
   if (est && hechos[semana] != null) est.textContent = "✓ Ya lo hiciste: " + hechos[semana] + "/" + r.preguntas.length;
   aplicaAjustes(); barraAjustes();
+  aplicaTemaHoy(); barraTema();
   barraClase();
   ruta();
 })();

@@ -662,6 +662,7 @@ def construir_juegos(datos):
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
   <div id="juegos-ajustes" class="juegos-ajustes"></div>
   <div id="clase-barra" class="clase-barra"></div>
+  <div id="juegos-tema" class="juegos-tema"></div>
   <div class="juegos-menu">{menu}</div>
 </section>
 <link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
