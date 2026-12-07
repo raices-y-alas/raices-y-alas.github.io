@@ -1,0 +1,636 @@
+# Glosario científico (glosario.html).
+# Cada término lleva: termino, materia (id de "materias"), definicion,
+# ejemplo (opcional) y ver (opcional: otros términos del glosario, escritos igual que en "termino").
+# Para agregar uno, súmalo a la lista; la página lo ordena sola por abecedario.
+
+materias:
+  - id: quimica
+    nombre: Química
+    emoji: "⚗️"
+  - id: biologia
+    nombre: Biología
+    emoji: "🧬"
+  - id: sustentable
+    nombre: Desarrollo Sustentable
+    emoji: "🌱"
+
+terminos:
+  # ---------------- QUÍMICA ----------------
+  - termino: Átomo
+    materia: quimica
+    definicion: La unidad más pequeña de un elemento que conserva sus propiedades. Tiene un núcleo con protones y neutrones, y a su alrededor se mueven los electrones.
+    ejemplo: Un átomo de oxígeno tiene 8 protones en su núcleo.
+    ver: [Protón, Electrón, Neutrón, Elemento químico]
+  - termino: Protón
+    materia: quimica
+    definicion: Partícula con carga positiva que está en el núcleo del átomo. El número de protones define de qué elemento se trata.
+    ver: [Número atómico, Átomo]
+  - termino: Neutrón
+    materia: quimica
+    definicion: Partícula sin carga que está en el núcleo del átomo, junto a los protones. Aporta masa, pero no cambia el elemento.
+    ver: [Isótopo, Átomo]
+  - termino: Electrón
+    materia: quimica
+    definicion: Partícula muy ligera con carga negativa que se mueve alrededor del núcleo. Los electrones de la capa más externa son los que forman los enlaces.
+    ver: [Electrones de valencia, Enlace químico]
+  - termino: Número atómico
+    materia: quimica
+    definicion: Cantidad de protones que tiene el núcleo de un átomo. Se escribe con la letra Z y es lo que ordena la tabla periódica.
+    ejemplo: El carbono tiene Z = 6.
+    ver: [Protón, Tabla periódica]
+  - termino: Masa atómica
+    materia: quimica
+    definicion: Masa promedio de los átomos de un elemento, tomando en cuenta sus isótopos. Se mide en unidades de masa atómica (u).
+    ejemplo: La masa atómica del cloro es 35.45 u.
+    ver: [Isótopo, Mol]
+  - termino: Isótopo
+    materia: quimica
+    definicion: Átomos del mismo elemento con distinto número de neutrones. Tienen el mismo número atómico, pero diferente masa.
+    ejemplo: El carbono-12 y el carbono-14 son isótopos del carbono.
+    ver: [Neutrón, Masa atómica]
+  - termino: Ion
+    materia: quimica
+    definicion: Átomo o grupo de átomos que ganó o perdió electrones y por eso tiene carga eléctrica. Si pierde electrones queda positivo (catión); si gana, queda negativo (anión).
+    ejemplo: "Na⁺ es un catión y Cl⁻ es un anión."
+    ver: [Enlace iónico, Electrón]
+  - termino: Elemento químico
+    materia: quimica
+    definicion: Sustancia formada por un solo tipo de átomo, que no se puede separar en sustancias más simples por métodos químicos.
+    ejemplo: El oro, el hierro y el oxígeno son elementos.
+    ver: [Compuesto, Tabla periódica]
+  - termino: Compuesto
+    materia: quimica
+    definicion: Sustancia formada por dos o más elementos unidos químicamente en una proporción fija. Sus propiedades son distintas a las de los elementos que lo forman.
+    ejemplo: El agua (H₂O) y la sal de mesa (NaCl).
+    ver: [Elemento químico, Molécula, Mezcla]
+  - termino: Molécula
+    materia: quimica
+    definicion: Grupo de dos o más átomos unidos por enlaces covalentes. Es la unidad más pequeña de una sustancia que conserva sus propiedades.
+    ejemplo: Una molécula de oxígeno (O₂) tiene dos átomos.
+    ver: [Enlace covalente, Compuesto]
+  - termino: Mezcla
+    materia: quimica
+    definicion: Unión de dos o más sustancias que no reaccionan entre sí y se pueden separar por métodos físicos. Puede ser homogénea (se ve de una sola fase) o heterogénea (se distinguen sus partes).
+    ejemplo: El agua de mar es homogénea; el agua con arena, heterogénea.
+    ver: [Disolución, Compuesto]
+  - termino: Disolución
+    materia: quimica
+    definicion: Mezcla homogénea de un soluto (lo que se disuelve) en un disolvente (lo que disuelve, casi siempre en mayor cantidad).
+    ejemplo: Azúcar (soluto) en agua (disolvente).
+    ver: [Concentración, Mezcla]
+  - termino: Concentración
+    materia: quimica
+    definicion: Cantidad de soluto que hay en cierta cantidad de disolución. Se expresa en porcentaje, en gramos por litro o en molaridad, entre otras formas.
+    ver: [Molaridad, Disolución]
+  - termino: Molaridad
+    materia: quimica
+    definicion: "Forma de medir la concentración: moles de soluto por cada litro de disolución. Su unidad es mol/L, también escrita M."
+    ejemplo: 1 mol de NaCl en 1 L de disolución da 1 M.
+    ver: [Mol, Concentración]
+  - termino: Mol
+    materia: quimica
+    definicion: Unidad para contar partículas muy pequeñas. Un mol tiene 6.022 × 10²³ partículas (el número de Avogadro).
+    ejemplo: 18 g de agua equivalen a 1 mol de moléculas de agua.
+    ver: [Masa atómica, Molaridad]
+  - termino: Tabla periódica
+    materia: quimica
+    definicion: Acomodo de los elementos químicos por su número atómico. Las filas se llaman periodos y las columnas, grupos; los elementos de un mismo grupo se parecen en sus propiedades.
+    ver: [Número atómico, Elemento químico, Electrones de valencia]
+  - termino: Electrones de valencia
+    materia: quimica
+    definicion: Electrones de la última capa de un átomo. Deciden cuántos enlaces puede formar y cómo reacciona.
+    ejemplo: El oxígeno tiene 6 electrones de valencia.
+    ver: [Regla del octeto, Enlace químico]
+  - termino: Regla del octeto
+    materia: quimica
+    definicion: Tendencia de muchos átomos a ganar, perder o compartir electrones hasta tener 8 en su última capa, como los gases nobles.
+    ver: [Electrones de valencia, Enlace químico]
+  - termino: Enlace químico
+    materia: quimica
+    definicion: Fuerza que mantiene unidos a los átomos en una sustancia. Los principales tipos son iónico, covalente y metálico.
+    ver: [Enlace iónico, Enlace covalente, Electronegatividad]
+  - termino: Enlace iónico
+    materia: quimica
+    definicion: Unión entre iones de carga opuesta. Se forma cuando un átomo (casi siempre un metal) le cede electrones a otro (casi siempre un no metal).
+    ejemplo: La sal de mesa, NaCl.
+    ver: [Ion, Enlace químico]
+  - termino: Enlace covalente
+    materia: quimica
+    definicion: Unión en la que dos átomos comparten uno o más pares de electrones. Es común entre no metales.
+    ejemplo: Los enlaces entre el hidrógeno y el oxígeno en el agua.
+    ver: [Molécula, Electronegatividad]
+  - termino: Electronegatividad
+    materia: quimica
+    definicion: Qué tanto atrae un átomo a los electrones de un enlace. En la tabla periódica aumenta hacia la derecha y hacia arriba; el flúor es el más electronegativo.
+    ver: [Enlace covalente, Enlace iónico]
+  - termino: Reacción química
+    materia: quimica
+    definicion: Proceso en el que unas sustancias (reactivos) se transforman en otras distintas (productos). Se nota por cambios de color, gas, calor, luz o un sólido que aparece.
+    ejemplo: El hierro que se oxida al aire.
+    ver: [Ecuación química, Reactivo, Producto]
+  - termino: Reactivo
+    materia: quimica
+    definicion: Sustancia que está al inicio de una reacción química y se transforma. En la ecuación se escribe a la izquierda de la flecha.
+    ver: [Producto, Reacción química]
+  - termino: Producto
+    materia: quimica
+    definicion: Sustancia que se forma en una reacción química. En la ecuación se escribe a la derecha de la flecha.
+    ver: [Reactivo, Reacción química]
+  - termino: Ecuación química
+    materia: quimica
+    definicion: Forma de escribir una reacción con fórmulas y números. A la izquierda van los reactivos, a la derecha los productos, y una flecha los separa.
+    ejemplo: "2H₂ + O₂ → 2H₂O"
+    ver: [Balanceo de ecuaciones, Coeficiente estequiométrico]
+  - termino: Balanceo de ecuaciones
+    materia: quimica
+    definicion: Ajustar los coeficientes de una ecuación química para que haya el mismo número de átomos de cada elemento de los dos lados. Así se cumple la ley de conservación de la masa.
+    ver: [Ley de conservación de la masa, Coeficiente estequiométrico]
+  - termino: Coeficiente estequiométrico
+    materia: quimica
+    definicion: Número que va antes de una fórmula en una ecuación química e indica cuántas moléculas o moles participan.
+    ejemplo: "En 2H₂O, el coeficiente es 2."
+    ver: [Balanceo de ecuaciones, Estequiometría]
+  - termino: Estequiometría
+    materia: quimica
+    definicion: Cálculo de las cantidades de reactivos y productos en una reacción química, usando la ecuación balanceada.
+    ver: [Mol, Coeficiente estequiométrico]
+  - termino: Ley de conservación de la masa
+    materia: quimica
+    definicion: En una reacción química la masa no se crea ni se destruye. La masa de los reactivos es igual a la de los productos. La enunció Antoine Lavoisier.
+    ver: [Balanceo de ecuaciones]
+  - termino: Ácido
+    materia: quimica
+    definicion: Sustancia que en agua libera iones hidrógeno (H⁺). Tiene pH menor a 7, sabor agrio y puede ser corrosiva.
+    ejemplo: El jugo de limón y el ácido clorhídrico.
+    ver: [Base, pH, Neutralización]
+  - termino: Base
+    materia: quimica
+    definicion: Sustancia que en agua libera iones hidróxido (OH⁻) o acepta H⁺. Tiene pH mayor a 7 y se siente jabonosa. También se le llama álcali.
+    ejemplo: El bicarbonato y la sosa cáustica.
+    ver: [Ácido, pH, Neutralización]
+  - termino: pH
+    materia: quimica
+    definicion: Escala del 0 al 14 que mide qué tan ácida o básica es una disolución. 7 es neutro, menos de 7 es ácido y más de 7 es básico.
+    ejemplo: El agua pura tiene pH 7; el vinagre, cerca de 3.
+    ver: [Ácido, Base, Indicador]
+  - termino: Indicador
+    materia: quimica
+    definicion: Sustancia que cambia de color según el pH. Sirve para saber si algo es ácido o básico.
+    ejemplo: El extracto de col morada se pone rojo con ácidos y verde con bases.
+    ver: [pH]
+  - termino: Neutralización
+    materia: quimica
+    definicion: Reacción entre un ácido y una base que produce sal y agua.
+    ejemplo: "HCl + NaOH → NaCl + H₂O"
+    ver: [Ácido, Base]
+  - termino: Oxidación
+    materia: quimica
+    definicion: Pérdida de electrones de un átomo o ion. Siempre ocurre junto con una reducción.
+    ejemplo: El hierro que se convierte en óxido (herrumbre).
+    ver: [Reducción, Reacción redox]
+  - termino: Reducción
+    materia: quimica
+    definicion: Ganancia de electrones de un átomo o ion. Siempre ocurre junto con una oxidación.
+    ver: [Oxidación, Reacción redox]
+  - termino: Reacción redox
+    materia: quimica
+    definicion: Reacción en la que una sustancia se oxida (pierde electrones) y otra se reduce (los gana). Ocurre en las pilas, en la respiración y en la corrosión.
+    ver: [Oxidación, Reducción]
+  - termino: Catalizador
+    materia: quimica
+    definicion: Sustancia que acelera una reacción química sin gastarse en ella. En los seres vivos, las enzimas hacen este trabajo.
+    ver: [Enzima, Energía de activación]
+  - termino: Energía de activación
+    materia: quimica
+    definicion: Energía mínima que necesitan los reactivos para que una reacción empiece.
+    ejemplo: El cerillo necesita el roce para encenderse.
+    ver: [Catalizador]
+  - termino: Reacción exotérmica
+    materia: quimica
+    definicion: Reacción que libera energía, casi siempre en forma de calor.
+    ejemplo: La combustión de la madera.
+    ver: [Reacción endotérmica, Combustión]
+  - termino: Reacción endotérmica
+    materia: quimica
+    definicion: Reacción que absorbe energía del entorno, por eso se siente fría.
+    ejemplo: Las compresas frías instantáneas.
+    ver: [Reacción exotérmica]
+  - termino: Combustión
+    materia: quimica
+    definicion: Reacción rápida de una sustancia con el oxígeno que libera calor y luz. Si es completa, produce dióxido de carbono y agua.
+    ver: [Reacción exotérmica, Gases de efecto invernadero]
+  - termino: Estados de la materia
+    materia: quimica
+    definicion: Formas en que se presenta la materia según qué tan juntas y libres están sus partículas. Los más comunes son sólido, líquido y gaseoso; también existe el plasma.
+    ver: [Cambio físico]
+  - termino: Cambio físico
+    materia: quimica
+    definicion: Cambio en el que la sustancia sigue siendo la misma, aunque cambie su forma o estado.
+    ejemplo: El hielo que se derrite.
+    ver: [Cambio químico, Estados de la materia]
+  - termino: Cambio químico
+    materia: quimica
+    definicion: Cambio en el que se forman sustancias nuevas con propiedades distintas.
+    ejemplo: Quemar papel o cocinar un huevo.
+    ver: [Cambio físico, Reacción química]
+  - termino: Dureza del agua
+    materia: quimica
+    definicion: Cantidad de sales de calcio y magnesio disueltas en el agua. El agua dura deja sarro y hace que el jabón casi no haga espuma.
+    ver: [Concentración, Acuífero]
+  - termino: Química orgánica
+    materia: quimica
+    definicion: Rama de la química que estudia los compuestos del carbono, como los de los seres vivos, los plásticos y los combustibles.
+    ver: [Hidrocarburo, Biomolécula]
+  - termino: Hidrocarburo
+    materia: quimica
+    definicion: Compuesto formado solo por carbono e hidrógeno. Es la base del petróleo, el gas natural y la gasolina.
+    ejemplo: El metano (CH₄) y el propano.
+    ver: [Química orgánica, Combustibles fósiles]
+
+  # ---------------- BIOLOGÍA ----------------
+  - termino: Célula
+    materia: biologia
+    definicion: La unidad más pequeña de los seres vivos que puede realizar todas las funciones de la vida. Todo ser vivo está formado por una o más células.
+    ver: [Célula procariota, Célula eucariota, Teoría celular]
+  - termino: Teoría celular
+    materia: biologia
+    definicion: Idea central de la biología con tres partes. Todos los seres vivos están formados por células; la célula es la unidad básica de la vida; y toda célula viene de otra célula.
+    ver: [Célula]
+  - termino: Célula procariota
+    materia: biologia
+    definicion: "Célula sin núcleo: su material genético está suelto en el citoplasma. Es más pequeña y sencilla."
+    ejemplo: Las bacterias.
+    ver: [Célula eucariota, Bacteria]
+  - termino: Célula eucariota
+    materia: biologia
+    definicion: Célula con núcleo y con organelos rodeados de membrana. Así son las células de animales, plantas, hongos y protistas.
+    ver: [Célula procariota, Núcleo, Organelo]
+  - termino: Organelo
+    materia: biologia
+    definicion: Estructura dentro de la célula que cumple una función específica, como un órgano en pequeño.
+    ejemplo: Mitocondria, cloroplasto, ribosoma.
+    ver: [Mitocondria, Cloroplasto, Ribosoma]
+  - termino: Núcleo
+    materia: biologia
+    definicion: Organelo que guarda el ADN de la célula eucariota y controla sus actividades.
+    ver: [ADN, Célula eucariota]
+  - termino: Membrana celular
+    materia: biologia
+    definicion: Capa delgada de lípidos y proteínas que rodea a la célula y decide qué entra y qué sale.
+    ver: [Ósmosis, Célula]
+  - termino: Mitocondria
+    materia: biologia
+    definicion: Organelo donde ocurre la respiración celular. Ahí se obtiene casi toda la energía (ATP) que usa la célula.
+    ver: [Respiración celular, ATP]
+  - termino: Cloroplasto
+    materia: biologia
+    definicion: Organelo de las plantas y algas que tiene clorofila y hace la fotosíntesis.
+    ver: [Fotosíntesis, Clorofila]
+  - termino: Ribosoma
+    materia: biologia
+    definicion: Estructura pequeña que fabrica proteínas siguiendo las instrucciones del ARN mensajero.
+    ver: [Proteína, ARN]
+  - termino: ADN
+    materia: biologia
+    definicion: Ácido desoxirribonucleico. Molécula en forma de doble hélice que guarda la información hereditaria de casi todos los seres vivos.
+    ver: [Gen, ARN, Cromosoma]
+  - termino: ARN
+    materia: biologia
+    definicion: Ácido ribonucleico. Molécula de una sola cadena que copia la información del ADN y ayuda a fabricar proteínas.
+    ver: [ADN, Ribosoma]
+  - termino: Gen
+    materia: biologia
+    definicion: Fragmento de ADN con las instrucciones para una característica o para fabricar una proteína.
+    ver: [ADN, Alelo, Cromosoma]
+  - termino: Cromosoma
+    materia: biologia
+    definicion: Estructura formada por ADN muy enrollado, que se ve durante la división celular. Los humanos tenemos 46, en 23 pares.
+    ver: [Gen, Mitosis]
+  - termino: Alelo
+    materia: biologia
+    definicion: Cada una de las versiones de un mismo gen. Recibimos un alelo de la madre y otro del padre.
+    ver: [Gen, Dominante, Genotipo]
+  - termino: Dominante
+    materia: biologia
+    definicion: Alelo que se nota aunque solo haya una copia. Se escribe con mayúscula (A). El que queda oculto se llama recesivo (a).
+    ver: [Alelo, Genotipo]
+  - termino: Genotipo
+    materia: biologia
+    definicion: Combinación de alelos que tiene un organismo para un rasgo.
+    ejemplo: AA, Aa o aa.
+    ver: [Fenotipo, Alelo]
+  - termino: Fenotipo
+    materia: biologia
+    definicion: Lo que se observa de un organismo (color, forma, tamaño) y que resulta de su genotipo y del ambiente.
+    ver: [Genotipo]
+  - termino: Mutación
+    materia: biologia
+    definicion: Cambio en la secuencia del ADN. Puede no tener efecto, ser dañina o, a veces, dar una ventaja.
+    ver: [ADN, Evolución]
+  - termino: Mitosis
+    materia: biologia
+    definicion: División celular que produce dos células hijas iguales a la madre. Sirve para crecer y reparar tejidos.
+    ver: [Meiosis, Cromosoma]
+  - termino: Meiosis
+    materia: biologia
+    definicion: División celular que produce cuatro células con la mitad de cromosomas. Así se forman los óvulos y los espermatozoides.
+    ver: [Mitosis, Gameto]
+  - termino: Gameto
+    materia: biologia
+    definicion: Célula sexual con la mitad de los cromosomas. Al unirse dos gametos en la fecundación se forma un cigoto.
+    ejemplo: Óvulo, espermatozoide, polen.
+    ver: [Meiosis]
+  - termino: Fotosíntesis
+    materia: biologia
+    definicion: Proceso en el que plantas, algas y algunas bacterias usan la luz del sol, agua y dióxido de carbono para fabricar glucosa y liberar oxígeno.
+    ejemplo: "6CO₂ + 6H₂O + luz → C₆H₁₂O₆ + 6O₂"
+    ver: [Cloroplasto, Clorofila, Productor]
+  - termino: Clorofila
+    materia: biologia
+    definicion: Pigmento verde de los cloroplastos que capta la luz para la fotosíntesis.
+    ver: [Fotosíntesis, Cloroplasto]
+  - termino: Respiración celular
+    materia: biologia
+    definicion: Proceso en el que la célula rompe la glucosa con oxígeno para obtener energía en forma de ATP. Libera dióxido de carbono y agua.
+    ver: [Mitocondria, ATP, Fotosíntesis]
+  - termino: ATP
+    materia: biologia
+    definicion: Adenosín trifosfato. Molécula que guarda y entrega energía para casi todo lo que hace la célula.
+    ver: [Respiración celular]
+  - termino: Enzima
+    materia: biologia
+    definicion: Proteína que acelera una reacción química dentro del organismo sin gastarse.
+    ejemplo: La amilasa de la saliva empieza a digerir el almidón.
+    ver: [Catalizador, Proteína]
+  - termino: Biomolécula
+    materia: biologia
+    definicion: Molécula que forma parte de los seres vivos. Las cuatro grandes familias son carbohidratos, lípidos, proteínas y ácidos nucleicos.
+    ver: [Carbohidrato, Lípido, Proteína, ADN]
+  - termino: Carbohidrato
+    materia: biologia
+    definicion: Biomolécula formada por carbono, hidrógeno y oxígeno que da energía rápida y, en las plantas, también forma estructuras.
+    ejemplo: Glucosa, almidón, celulosa.
+    ver: [Biomolécula]
+  - termino: Lípido
+    materia: biologia
+    definicion: Biomolécula que no se disuelve en agua. Guarda energía a largo plazo y forma las membranas celulares.
+    ejemplo: Grasas, aceites, colesterol.
+    ver: [Biomolécula, Membrana celular]
+  - termino: Proteína
+    materia: biologia
+    definicion: Biomolécula formada por cadenas de aminoácidos. Construye tejidos, transporta sustancias, defiende al cuerpo y acelera reacciones.
+    ver: [Enzima, Ribosoma, Biomolécula]
+  - termino: Ósmosis
+    materia: biologia
+    definicion: Paso del agua a través de una membrana, desde donde hay menos solutos hacia donde hay más.
+    ejemplo: Una pasa que se hincha al dejarla en agua.
+    ver: [Membrana celular, Difusión]
+  - termino: Difusión
+    materia: biologia
+    definicion: Movimiento de partículas desde donde hay más concentración hacia donde hay menos, sin gastar energía.
+    ejemplo: El olor de un perfume que llena el cuarto.
+    ver: [Ósmosis]
+  - termino: Homeostasis
+    materia: biologia
+    definicion: Capacidad de un organismo para mantener estables sus condiciones internas, como la temperatura o el agua, aunque cambie el exterior.
+    ejemplo: Sudar cuando hace calor.
+  - termino: Tejido
+    materia: biologia
+    definicion: Grupo de células parecidas que trabajan juntas en una misma función. Varios tejidos forman un órgano.
+    ejemplo: Tejido muscular, tejido nervioso.
+    ver: [Célula]
+  - termino: Evolución
+    materia: biologia
+    definicion: Cambio de las características de las poblaciones a lo largo de muchas generaciones. Explica la diversidad de la vida.
+    ver: [Selección natural, Mutación, Especie]
+  - termino: Selección natural
+    materia: biologia
+    definicion: Proceso propuesto por Darwin y Wallace. Los individuos con rasgos que les ayudan a sobrevivir en su ambiente dejan más descendientes, y esos rasgos se vuelven más comunes.
+    ver: [Evolución, Adaptación]
+  - termino: Adaptación
+    materia: biologia
+    definicion: Rasgo heredado que ayuda a un organismo a sobrevivir y reproducirse en su ambiente.
+    ejemplo: Las espinas del nopal reducen la pérdida de agua y lo protegen.
+    ver: [Selección natural]
+  - termino: Especie
+    materia: biologia
+    definicion: Grupo de organismos parecidos que pueden reproducirse entre sí y tener crías fértiles.
+    ver: [Taxonomía, Nombre científico]
+  - termino: Taxonomía
+    materia: biologia
+    definicion: "Ciencia que clasifica y nombra a los seres vivos en grupos: dominio, reino, filo, clase, orden, familia, género y especie."
+    ver: [Especie, Nombre científico]
+  - termino: Nombre científico
+    materia: biologia
+    definicion: Nombre en latín de una especie, con dos palabras (género y especie), en cursiva. Es igual en todo el mundo.
+    ejemplo: Homo sapiens; Leptonycteris nivalis, un murciélago magueyero.
+    ver: [Taxonomía]
+  - termino: Bacteria
+    materia: biologia
+    definicion: Organismo de una sola célula procariota. Hay bacterias dañinas, pero la mayoría son útiles, como las de la digestión o las del yogur.
+    ver: [Célula procariota, Descomponedor]
+  - termino: Virus
+    materia: biologia
+    definicion: Partícula formada por material genético y una cubierta de proteínas. No es una célula y solo se reproduce dentro de células vivas.
+    ejemplo: El virus de la influenza.
+  - termino: Hongo
+    materia: biologia
+    definicion: Ser vivo eucariota que se alimenta absorbiendo materia orgánica. No hace fotosíntesis.
+    ejemplo: Champiñones, levaduras, mohos.
+    ver: [Descomponedor]
+  - termino: Briofita
+    materia: biologia
+    definicion: Planta pequeña sin vasos conductores (no vascular), como los musgos, las hepáticas y los antocerotes. Necesita agua para reproducirse.
+    ver: [Planta vascular]
+  - termino: Planta vascular
+    materia: biologia
+    definicion: Planta con tejidos que transportan agua (xilema) y nutrientes (floema). Por eso puede crecer más alta.
+    ejemplo: Helechos, pinos, magueyes.
+    ver: [Briofita]
+  - termino: Polinización
+    materia: biologia
+    definicion: Paso del polen de una flor a la parte femenina de otra (o de la misma). Lo hacen el viento, el agua o animales como abejas, colibríes y murciélagos.
+    ver: [Gameto, Servicios ecosistémicos]
+
+  # ---------------- DESARROLLO SUSTENTABLE ----------------
+  - termino: Desarrollo sustentable
+    materia: sustentable
+    definicion: Desarrollo que cubre las necesidades de hoy sin quitarles a las generaciones futuras la posibilidad de cubrir las suyas. Busca equilibrio entre lo ambiental, lo social y lo económico.
+    ver: [Objetivos de Desarrollo Sostenible, Dimensiones de la sustentabilidad]
+  - termino: Dimensiones de la sustentabilidad
+    materia: sustentable
+    definicion: Los tres aspectos que hay que cuidar al mismo tiempo. Ambiental (la naturaleza), social (las personas) y económica (los recursos y el trabajo).
+    ver: [Desarrollo sustentable]
+  - termino: Objetivos de Desarrollo Sostenible
+    materia: sustentable
+    definicion: Las 17 metas que acordaron los países de la ONU en 2015 para cumplir en 2030. Incluyen fin de la pobreza, agua limpia, energía limpia y acción por el clima. Se conocen como ODS.
+    ver: [Agenda 2030, Desarrollo sustentable]
+  - termino: Agenda 2030
+    materia: sustentable
+    definicion: Plan de la ONU, firmado en 2015, que reúne los 17 Objetivos de Desarrollo Sostenible y sus 169 metas.
+    ver: [Objetivos de Desarrollo Sostenible]
+  - termino: Ecosistema
+    materia: sustentable
+    definicion: Conjunto de seres vivos de un lugar y el ambiente físico (agua, suelo, clima) con el que se relacionan.
+    ejemplo: Un matorral, un bosque, un lago.
+    ver: [Biodiversidad, Factores bióticos y abióticos]
+  - termino: Factores bióticos y abióticos
+    materia: sustentable
+    definicion: Los bióticos son los seres vivos de un ecosistema. Los abióticos son lo que no tiene vida, como la luz, el agua, la temperatura o el suelo.
+    ver: [Ecosistema]
+  - termino: Biodiversidad
+    materia: sustentable
+    definicion: "Variedad de la vida: de genes, de especies y de ecosistemas. México es uno de los países con más biodiversidad del mundo."
+    ver: [Especie endémica, Ecosistema]
+  - termino: Especie endémica
+    materia: sustentable
+    definicion: Especie que solo vive de forma natural en una región y en ningún otro lugar del mundo.
+    ver: [Biodiversidad, Especie en peligro de extinción]
+  - termino: Especie en peligro de extinción
+    materia: sustentable
+    definicion: Especie con tan pocos individuos que podría desaparecer si no se protege. En México se enlistan en la norma NOM-059-SEMARNAT.
+    ver: [Biodiversidad, Área natural protegida]
+  - termino: Especie exótica invasora
+    materia: sustentable
+    definicion: Especie que llega de otro lugar, casi siempre por las personas, y se extiende tanto que daña a las especies nativas.
+    ver: [Biodiversidad]
+  - termino: Área natural protegida
+    materia: sustentable
+    definicion: Zona que la ley protege para conservar sus ecosistemas y especies. En México las administra la CONANP.
+    ver: [Biodiversidad]
+  - termino: Cadena alimenticia
+    materia: sustentable
+    definicion: Secuencia que muestra quién se come a quién y cómo pasa la energía de un ser vivo a otro. Varias cadenas unidas forman una red trófica.
+    ejemplo: Pasto → conejo → coyote.
+    ver: [Productor, Consumidor, Descomponedor]
+  - termino: Productor
+    materia: sustentable
+    definicion: Ser vivo que fabrica su propio alimento, casi siempre con la fotosíntesis. Es el primer eslabón de la cadena alimenticia.
+    ejemplo: Plantas y algas.
+    ver: [Fotosíntesis, Cadena alimenticia]
+  - termino: Consumidor
+    materia: sustentable
+    definicion: Ser vivo que se alimenta de otros. Puede ser herbívoro, carnívoro u omnívoro.
+    ver: [Cadena alimenticia]
+  - termino: Descomponedor
+    materia: sustentable
+    definicion: Ser vivo que deshace la materia muerta y regresa sus nutrientes al suelo.
+    ejemplo: Hongos, bacterias, lombrices.
+    ver: [Cadena alimenticia, Composta]
+  - termino: Ciclo del agua
+    materia: sustentable
+    definicion: Recorrido continuo del agua por el planeta. Se evapora, se condensa en nubes, cae como lluvia, escurre o se infiltra en el suelo, y vuelve a empezar.
+    ver: [Acuífero, Recurso renovable]
+  - termino: Ciclo del carbono
+    materia: sustentable
+    definicion: Recorrido del carbono entre la atmósfera, los seres vivos, el océano y el suelo. La fotosíntesis lo captura; la respiración y la combustión lo regresan al aire.
+    ver: [Fotosíntesis, Combustión, Gases de efecto invernadero]
+  - termino: Acuífero
+    materia: sustentable
+    definicion: Capa de roca o arena bajo el suelo que guarda agua y de la que se saca agua con pozos. Si se extrae más de lo que se recarga, se sobreexplota.
+    ver: [Ciclo del agua, Huella hídrica]
+  - termino: Huella hídrica
+    materia: sustentable
+    definicion: Toda el agua que se usa para producir algo o que gasta una persona, contando el agua que no se ve.
+    ejemplo: Producir un kilo de carne de res requiere miles de litros de agua.
+    ver: [Huella ecológica, Acuífero]
+  - termino: Huella ecológica
+    materia: sustentable
+    definicion: Superficie de tierra y agua que se necesita para producir lo que consume una persona o un país y absorber sus desechos.
+    ver: [Huella de carbono, Huella hídrica]
+  - termino: Huella de carbono
+    materia: sustentable
+    definicion: Total de gases de efecto invernadero que genera una persona, empresa o producto. Se mide en toneladas de CO₂ equivalente.
+    ver: [Gases de efecto invernadero, Huella ecológica]
+  - termino: Gases de efecto invernadero
+    materia: sustentable
+    definicion: Gases que atrapan el calor en la atmósfera, como el dióxido de carbono (CO₂), el metano (CH₄) y el óxido nitroso. En exceso calientan el planeta.
+    ver: [Efecto invernadero, Cambio climático]
+  - termino: Efecto invernadero
+    materia: sustentable
+    definicion: Fenómeno natural en el que algunos gases retienen parte del calor del sol y mantienen la Tierra templada. El problema es que las actividades humanas lo están aumentando.
+    ver: [Gases de efecto invernadero, Calentamiento global]
+  - termino: Calentamiento global
+    materia: sustentable
+    definicion: Aumento de la temperatura promedio de la Tierra causado sobre todo por los gases que emiten las actividades humanas.
+    ver: [Cambio climático, Efecto invernadero]
+  - termino: Cambio climático
+    materia: sustentable
+    definicion: "Cambio duradero en el clima del planeta: más calor, sequías, lluvias más fuertes, deshielo. Hoy lo causan sobre todo las actividades humanas."
+    ver: [Calentamiento global, Mitigación, Adaptación al cambio climático]
+  - termino: Mitigación
+    materia: sustentable
+    definicion: Acciones para reducir las emisiones de gases de efecto invernadero o para capturarlos.
+    ejemplo: Usar energía solar o reforestar.
+    ver: [Cambio climático, Adaptación al cambio climático]
+  - termino: Adaptación al cambio climático
+    materia: sustentable
+    definicion: Acciones para prepararse ante los efectos del cambio climático que ya no se pueden evitar.
+    ejemplo: Captar agua de lluvia en zonas con sequía.
+    ver: [Mitigación, Cambio climático]
+  - termino: Recurso renovable
+    materia: sustentable
+    definicion: Recurso natural que se repone en poco tiempo si se usa con cuidado.
+    ejemplo: Agua, bosques, energía del sol y del viento.
+    ver: [Recurso no renovable, Energía renovable]
+  - termino: Recurso no renovable
+    materia: sustentable
+    definicion: Recurso que tarda miles o millones de años en formarse, así que se puede acabar.
+    ejemplo: Petróleo, gas natural, minerales.
+    ver: [Recurso renovable, Combustibles fósiles]
+  - termino: Combustibles fósiles
+    materia: sustentable
+    definicion: Carbón, petróleo y gas natural. Se formaron con restos de seres vivos de hace millones de años y al quemarse liberan CO₂.
+    ver: [Hidrocarburo, Recurso no renovable, Gases de efecto invernadero]
+  - termino: Energía renovable
+    materia: sustentable
+    definicion: Energía que viene de fuentes que no se agotan, como el sol (solar), el viento (eólica), el agua (hidráulica) o el calor de la Tierra (geotérmica).
+    ver: [Recurso renovable, Mitigación]
+  - termino: Contaminación
+    materia: sustentable
+    definicion: Presencia de sustancias o energía (como ruido o luz) en el ambiente en cantidades que dañan a los seres vivos.
+    ver: [Residuos sólidos urbanos, Microplásticos]
+  - termino: Residuos sólidos urbanos
+    materia: sustentable
+    definicion: La basura de casas, escuelas y comercios. Se separa en orgánica, reciclable y no reciclable para manejarla mejor.
+    ver: [Las 3R, Composta]
+  - termino: Las 3R
+    materia: sustentable
+    definicion: Reducir, reutilizar y reciclar, en ese orden de importancia. Lo mejor es generar menos residuos desde el principio.
+    ver: [Economía circular, Residuos sólidos urbanos]
+  - termino: Economía circular
+    materia: sustentable
+    definicion: Forma de producir y consumir en la que los materiales se reparan, se reutilizan y se reciclan para que duren lo más posible, en lugar de usar y tirar.
+    ver: [Las 3R]
+  - termino: Composta
+    materia: sustentable
+    definicion: Abono que se obtiene al dejar que los residuos orgánicos (cáscaras, hojas) se descompongan con ayuda de microorganismos.
+    ver: [Descomponedor, Residuos sólidos urbanos]
+  - termino: Microplásticos
+    materia: sustentable
+    definicion: Pedazos de plástico de menos de 5 milímetros. Llegan al agua, al suelo y a los seres vivos.
+    ver: [Contaminación]
+  - termino: Erosión
+    materia: sustentable
+    definicion: Desgaste y pérdida del suelo por el agua o el viento. Aumenta cuando se quita la vegetación.
+    ver: [Desertificación, Deforestación]
+  - termino: Deforestación
+    materia: sustentable
+    definicion: Pérdida de bosques y selvas, casi siempre para usar la tierra en agricultura, ganadería o construcción.
+    ver: [Erosión, Biodiversidad]
+  - termino: Desertificación
+    materia: sustentable
+    definicion: Degradación de las tierras en zonas secas, que van perdiendo su capacidad de producir. La causan la sequía y el mal uso del suelo.
+    ver: [Erosión]
+  - termino: Servicios ecosistémicos
+    materia: sustentable
+    definicion: Beneficios que los ecosistemas nos dan gratis, como agua limpia, aire, alimento, polinización y regulación del clima.
+    ver: [Ecosistema, Polinización]
+  - termino: Impacto ambiental
+    materia: sustentable
+    definicion: Cambio, bueno o malo, que una obra o actividad humana provoca en el ambiente. En México, los proyectos grandes deben presentar una evaluación de impacto ambiental ante la SEMARNAT.
+    ver: [Contaminación]
+  - termino: Responsabilidad social
+    materia: sustentable
+    definicion: Compromiso de personas, empresas o instituciones de actuar pensando en el bienestar de la comunidad y del ambiente, no solo en su beneficio.
+    ver: [Dimensiones de la sustentabilidad]
