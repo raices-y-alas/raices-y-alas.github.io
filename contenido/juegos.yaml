@@ -582,7 +582,7 @@ dibuja:
   Desarrollo Sustentable: [panel solar, molino de viento, bicicleta, composta, reciclaje, botella, bote de basura, foco, llave de agua, bolsa de tela, presa, fábrica, tren, huerto, planeta, gota de agua, termómetro, árbol, maceta, autobús]
   Inglés: [apple, house, dog, cat, sun, moon, book, car, tree, fish, bird, chair, pencil, star, flower, shoe, clock, cake, bridge, umbrella]
 habla:
-# Habla y gana: [emoji, respuestas aceptadas separadas por |, ayuda en español]. Se dice en inglés con el micrófono.
+# Habla y gana: [emoji, respuestas aceptadas separadas por |, ayuda en español, respuestas a medias (opcional, valen una estrella menos)]. Se dice en inglés con el micrófono.
   Palabras:
   - [🍎, apple, manzana]
   - [🐶, dog|puppy, perro]
@@ -601,30 +601,32 @@ habla:
   - [🐝, bee, abeja]
   - [🍌, banana, plátano]
   Colores:
-  - [🍎, red apple, una manzana roja]
-  - [🐸, green frog, una rana verde]
-  - [🍌, yellow banana, un plátano amarillo]
-  - [🚒, red truck|fire truck|red fire truck, un camión rojo]
-  - [🐘, gray elephant|grey elephant|big elephant, un elefante gris]
-  - [🍊, orange|orange fruit, una naranja]
-  - [🐻, brown bear, un oso café]
-  - [💙, blue heart, un corazón azul]
-  - [🐧, penguin|black and white, un pingüino]
-  - [⭐, yellow star|star, una estrella amarilla]
-  - [🌻, sunflower|yellow flower, un girasol]
-  - [🍇, purple grapes|grapes, uvas moradas]
+  # Aquí se dice el color y lo que es (red apple). Si solo dice lo que es (apple), también vale, con una estrella menos.
+  - [🍎, red apple, una manzana roja, apple]
+  - [🐸, green frog, una rana verde, frog]
+  - [🍌, yellow banana, un plátano amarillo, banana]
+  - [🚒, red truck|red fire truck|red fire engine, un camión de bomberos rojo, truck|fire truck|fire engine]
+  - [🐘, gray elephant|grey elephant, un elefante gris, elephant]
+  - [🍊, orange, una naranja (fruta y color se dicen igual)]
+  - [🐻, brown bear, un oso café, bear]
+  - [💙, blue heart, un corazón azul, heart]
+  - [🐧, black and white penguin|black penguin, un pingüino blanco y negro, penguin]
+  - [⭐, yellow star, una estrella amarilla, star]
+  - [🌻, yellow sunflower|yellow flower, un girasol amarillo, sunflower|flower]
+  - [🍇, purple grapes, uvas moradas, grapes|grape]
   Acciones:
+  # Aquí se dice lo que hace la persona (swimming). Si dice el objeto (book), también vale, con una estrella menos.
   - [🏃, running|run, correr]
   - [🏊, swimming|swim, nadar]
-  - [😴, sleeping|sleep, dormir]
-  - [🍳, cooking|cook|frying, cocinar]
-  - [📖, reading|read, leer]
-  - [🚴, riding a bike|cycling|riding|bike, andar en bici]
-  - [💃, dancing|dance, bailar]
-  - [✍️, writing|write, escribir]
-  - [🎤, singing|sing, cantar]
-  - [⚽, playing soccer|playing football|soccer|football, jugar futbol]
-  - [😭, crying|cry, llorar]
+  - [😴, sleeping|sleep, dormir, bed|tired]
+  - [🧑‍🍳, cooking|cook, cocinar, chef]
+  - [📖, reading|read, leer, book]
+  - [🚴, riding a bike|riding a bicycle|cycling|biking, andar en bici, bike|bicycle]
+  - [💃, dancing|dance, bailar, dancer]
+  - [✍️, writing|write, escribir, pen|hand]
+  - [🧑‍🎤, singing|sing, cantar, singer|microphone]
+  - [⛹️, playing basketball|basketball, jugar básquetbol, ball]
+  - [😭, crying|cry, llorar, sad]
   - [🧗, climbing|climb, escalar]
 memorama:
 # Cada juego tiene materia y título. Con imagenes: si, el primer elemento de cada pareja es un emoji
