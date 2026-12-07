@@ -115,6 +115,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7b4bd6">
 <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
+<script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande")}}catch(e){{}}</script>
 {extra}<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
 </head>
 <body>
@@ -138,6 +139,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
   <p>{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}.</p>
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
+<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("{base}sw.js").catch(function(){{}});</script>
 </body>
 </html>
 """
@@ -658,6 +660,7 @@ def construir_juegos(datos):
     contenido = f"""<section id="menu-juegos">
   <section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tu racha y tus récords se guardan en tu teléfono.</p>
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
+  <div id="juegos-ajustes" class="juegos-ajustes"></div>
   <div id="clase-barra" class="clase-barra"></div>
   <div class="juegos-menu">{menu}</div>
 </section>
@@ -918,6 +921,21 @@ def construir_paginas():
         )
 
 
+def construir_sw():
+    """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet."""
+    precarga = ["./", "index.html", "juegos.html", "favicon.svg"]
+    for f in sorted(SALIDA.iterdir()):
+        if f.is_file() and f.suffix in (".css", ".js") and f.name not in ("sw.js", "sw-plantilla.js"):
+            precarga.append(f.name)
+    img = SALIDA / "juegos-img"
+    if img.exists():
+        precarga += [f"juegos-img/{f.name}" for f in sorted(img.iterdir()) if f.suffix == ".svg"]
+    huella = hashlib.md5("".join(precarga).encode() + b"".join((SALIDA / p).read_bytes() for p in precarga if (SALIDA / p).is_file())).hexdigest()[:10]
+    texto = (ESTATICOS / "sw-plantilla.js").read_text(encoding="utf-8")
+    texto = texto.replace("__VERSION__", huella).replace("__PRECARGA__", json.dumps(precarga))
+    (SALIDA / "sw.js").write_text(texto, encoding="utf-8")
+
+
 def finalizar_seo():
     """Pone la dirección canónica de cada página y genera sitemap.xml y robots.txt."""
     urls = []
@@ -952,6 +970,8 @@ def main():
         shutil.rmtree(SALIDA)
     (SALIDA / "trabajos").mkdir(parents=True)
     for f in ESTATICOS.iterdir():
+        if f.name == "sw-plantilla.js":
+            continue
         if f.is_dir():
             shutil.copytree(f, SALIDA / f.name)
         else:
@@ -984,6 +1004,7 @@ def main():
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
     finalizar_seo()
+    construir_sw()
     print(f"Listo: {len(trabajos)} trabajos en {SALIDA}")
 
 

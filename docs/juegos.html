@@ -16,8 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7b4bd6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande")}catch(e){}</script>
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
-<link rel="stylesheet" href="estilos.css?v=c58fcf02">
+<link rel="stylesheet" href="estilos.css?v=c75e01ed">
 </head>
 <body>
 <header class="barra">
@@ -37,6 +38,7 @@
 <section id="menu-juegos">
   <section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tu racha y tus récords se guardan en tu teléfono.</p>
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
+  <div id="juegos-ajustes" class="juegos-ajustes"></div>
   <div id="clase-barra" class="clase-barra"></div>
   <div class="juegos-menu"><a class="juego-tile juego-reto" href="#reto"><span class="juego-ico">🎯</span><span><strong>Reto de la semana</strong><span>5 preguntas nuevas cada lunes. Mantén tu racha.</span></span><span id="reto-estado" class="reto-estado"></span></a><a class="juego-tile juego-memorama" href="#memorama"><span class="juego-ico">🧠</span><span><strong>Memorama</strong><span>Voltea cartas con imágenes y encuentra las parejas.</span></span></a><a class="juego-tile juego-palabra" href="#palabra"><span class="juego-ico">🔐</span><span><strong>Palabra secreta</strong><span>Descubre la palabra en 6 intentos. Las letras te dan pistas.</span></span></a><a class="juego-tile juego-sopa" href="#sopa"><span class="juego-ico">🔤</span><span><strong>Sopa de letras</strong><span>Encuentra 8 palabras escondidas de cada materia.</span></span></a><a class="juego-tile juego-ordena" href="#ordena"><span class="juego-ico">🧩</span><span><strong>Ordena la oración</strong><span>Arma oraciones en inglés tocando las palabras.</span></span></a><a class="juego-tile juego-escribe" href="#escribe"><span class="juego-ico">✍️</span><span><strong>Escribe en inglés</strong><span>Mira la imagen y escribe la palabra sin errores.</span></span></a><a class="juego-tile juego-pronuncia" href="#pronuncia"><span class="juego-ico">🎤</span><span><strong>Pronuncia</strong><span>Di frases en inglés y el celular te dice qué tan bien.</span></span></a><a class="juego-tile juego-cartas" href="#cartas"><span class="juego-ico">🃏</span><span><strong>Reacción en cadena</strong><span>Juego de cartas de 2 a 8 jugadores, cada quien en su celular.</span></span></a><a class="juego-tile juego-papa" href="#papa"><span class="juego-ico">💣</span><span><strong>Papa caliente</strong><span>Escribe una palabra con la letra antes de que explote la bomba. Solo, pasando el celular o cada quien en el suyo.</span></span></a><a class="juego-tile juego-trivia" href="#trivia"><span class="juego-ico">📡</span><span><strong>Trivia en vivo</strong><span>El maestro abre una sala y todos responden a la vez desde su celular. Con ranking.</span></span></a><a class="juego-tile juego-ahorcado" href="#ahorcado"><span class="juego-ico">🌱</span><span><strong>Ahorcado científico</strong><span>Adivina el término letra por letra antes de que la planta pierda sus hojas.</span></span></a><a class="juego-tile juego-ecuacion" href="#ecuacion"><span class="juego-ico">⚖️</span><span><strong>Balancea la ecuación</strong><span>Ajusta los coeficientes hasta que los átomos cuadren en los dos lados.</span></span></a><a class="juego-tile juego-clasifica" href="#clasifica"><span class="juego-ico">👆</span><span><strong>Clasifica rápido</strong><span>Desliza cada tarjeta a su lado: renovable o no, metal o no metal y más.</span></span></a><a class="juego-tile juego-dictado" href="#dictado"><span class="juego-ico">🎧</span><span><strong>Dictado en inglés</strong><span>Escucha la frase y escríbela. El celular te dice qué palabras fallaste.</span></span></a><a class="juego-tile juego-dibuja" href="#dibuja"><span class="juego-ico">🎨</span><span><strong>Pictionary científico</strong><span>Uno dibuja un concepto en su celular y los demás adivinan desde el suyo. En sala.</span></span></a><a class="juego-tile juego-vof" href="#vof"><span class="juego-ico">⚡</span><span><strong>Verdadero o falso relámpago</strong><span>60 segundos para responder todas las que puedas. Las rachas valen doble.</span></span></a><a class="juego-tile juego-habla" href="#habla"><span class="juego-ico">🗣️</span><span><strong>Habla y gana</strong><span>Mira la imagen y dila en inglés con el micrófono.</span></span></a></div>
 </section>
@@ -47,13 +49,14 @@
 <p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.</p>
 <script>window.RA_FIREBASE = {"apiKey": "AIzaSyBXmFHxnswJ1-23P6wzNTFrMQnt9q9Ft-Y", "authDomain": "raices-y-alas-juegos.firebaseapp.com", "databaseURL": "https://raices-y-alas-juegos-default-rtdb.firebaseio.com", "projectId": "raices-y-alas-juegos", "appId": "1:155239362640:web:2d2d30bb156969be8e2155"}; window.RA_APPCHECK = "6LfPKEEuAAAAAJGj5tDZD2Aadlefw2X51JgwI84t";</script>
 <script src="nube.js?v=4ee75efb"></script>
-<script src="cartas.js?v=63293070"></script>
+<script src="cartas.js?v=2df027d3"></script>
 <script src="papa-sala.js?v=68516e03"></script>
-<script src="juegos.js?v=a9de5fd2"></script>
+<script src="juegos.js?v=db735b87"></script>
 </main>
 <footer class="pie">
   <p>Raíces y Alas: de las aulas al mundo. Proyecto de Luis Enrique Báez Padilla.</p>
   <p>Cada trabajo pertenece a sus autores.</p>
 </footer>
+<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 </body>
 </html>
