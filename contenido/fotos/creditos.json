@@ -1,0 +1,110 @@
+{
+  "banner-trabajos": {
+    "archivo": "banner-trabajos.jpg",
+    "titulo": "File:Scanning electron microscope - UFCH JH (2020) 01.jpg",
+    "autor": "Tadeáš Bednarz",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Scanning_electron_microscope_-_UFCH_JH_(2020)_01.jpg",
+    "uso": "Cabecera de Trabajos"
+  },
+  "banner-material": {
+    "archivo": "banner-material.jpg",
+    "titulo": "File:A Baroque library, Prague - 7555.jpg",
+    "autor": "Jorge Royan",
+    "licencia": "CC BY-SA 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:A_Baroque_library,_Prague_-_7555.jpg",
+    "uso": "Cabecera de Material didáctico"
+  },
+  "banner-convocatorias": {
+    "archivo": "banner-convocatorias.jpg",
+    "titulo": "File:Trail left by BlueWalker 3 over Observatorio Astronomico Nacional, San Pedro Martir, Mexico (ann23034a).jpg",
+    "autor": "I. Plauchu-Frayn",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Trail_left_by_BlueWalker_3_over_Observatorio_Astronomico_Nacional,_San_Pedro_Martir,_Mexico_(ann23034a).jpg",
+    "uso": "Cabecera de Convocatorias"
+  },
+  "banner-orientacion": {
+    "archivo": "banner-orientacion.jpg",
+    "titulo": "File:Biblioteca Central CU.jpg",
+    "autor": "Carlos Valenzuela",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Biblioteca_Central_CU.jpg",
+    "uso": "Cabecera de Orientación"
+  },
+  "banner-juegos": {
+    "archivo": "banner-juegos.jpg",
+    "titulo": "File:Still a favourite board game (explore) - Flickr - Maria Eklind.jpg",
+    "autor": "Maria Eklind",
+    "licencia": "CC BY-SA 2.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Still_a_favourite_board_game_(explore)_-_Flickr_-_Maria_Eklind.jpg",
+    "uso": "Cabecera de Juegos"
+  },
+  "area-salud": {
+    "archivo": "area-salud.jpg",
+    "titulo": "File:2023 Stetoskop.jpg",
+    "autor": "Jacek Halicki",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg",
+    "uso": "Orientación: Ciencias de la salud"
+  },
+  "area-naturales": {
+    "archivo": "area-naturales.jpg",
+    "titulo": "File:Corn field in Mexico.jpg",
+    "autor": "Tomascastelazo",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Corn_field_in_Mexico.jpg",
+    "uso": "Orientación: Ciencias naturales y del campo"
+  },
+  "area-sociales": {
+    "archivo": "area-sociales.jpg",
+    "titulo": "File:Biblioteca Vasconcelos, Ciudad de México, México, 2015-07-20, DD 16-18 HDR.JPG",
+    "autor": "Diego Delso",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Biblioteca_Vasconcelos,_Ciudad_de_M%C3%A9xico,_M%C3%A9xico,_2015-07-20,_DD_16-18_HDR.JPG",
+    "uso": "Orientación: Ciencias sociales y educación"
+  },
+  "area-diseno": {
+    "archivo": "area-diseno.jpg",
+    "titulo": "File:Torres de Satélite - 3.jpg",
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Torres_de_Sat%C3%A9lite_-_3.jpg",
+    "uso": "Orientación: Diseño y espacios"
+  },
+  "nat-ajolote": {
+    "archivo": "nat-ajolote.jpg",
+    "titulo": "File:Ambystoma mexicanum 1.jpg",
+    "autor": "Stan Shebs",
+    "licencia": "CC BY-SA 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_1.jpg",
+    "uso": "Portada: Naturaleza de México"
+  },
+  "nat-monarca": {
+    "archivo": "nat-monarca.jpg",
+    "titulo": "File:Mariposa Monarca, El Rosario, Michoacán.jpg",
+    "autor": "Maricint",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mariposa_Monarca,_El_Rosario,_Michoac%C3%A1n.jpg",
+    "uso": "Portada: Naturaleza de México"
+  },
+  "nat-murcielago": {
+    "archivo": "nat-murcielago.jpg",
+    "titulo": "File:Leptonycteris yerbabuenae 5502051.jpg",
+    "autor": "Juan Cruzado Cortés",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Leptonycteris_yerbabuenae_5502051.jpg",
+    "uso": "Portada: Naturaleza de México"
+  }
+}

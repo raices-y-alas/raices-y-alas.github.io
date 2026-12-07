@@ -56,6 +56,68 @@ TIPOS = {
 }
 
 
+FOTOS = RAIZ / "contenido" / "fotos"
+
+
+def foto(nombre):
+    """Datos de una foto libre de contenido/fotos/ (con créditos), o None si falta."""
+    try:
+        creditos = json.loads((FOTOS / "creditos.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    c = creditos.get(nombre)
+    if not c or not (FOTOS / c["archivo"]).exists():
+        return None
+    return c
+
+
+def credito_foto(c):
+    lic = f'<a href="{esc(c["licencia_url"])}" target="_blank" rel="noopener">{esc(c["licencia"])}</a>' if c.get("licencia_url") else esc(c["licencia"])
+    return f'Foto: <a href="{esc(c["fuente"])}" target="_blank" rel="noopener">{esc(c["autor"])}</a>, {lic}, vía Wikimedia Commons'
+
+
+def cabecera_foto(nombre):
+    c = foto(nombre)
+    if not c:
+        return ""
+    return f"""<figure class="foto-cabecera"><img src="fotos/{esc(c['archivo'])}" alt="" width="1280" height="400"><figcaption>{credito_foto(c)}</figcaption></figure>"""
+
+
+NATURALEZA = [
+    ("nat-ajolote", "Ajolote", "Ambystoma mexicanum", "Solo vive libre en los canales de Xochimilco. Puede regenerar patas, cola y hasta partes del corazón."),
+    ("nat-monarca", "Mariposa monarca", "Danaus plexippus", "Vuela unos 4 000 km desde Canadá para pasar el invierno en los bosques de oyamel de Michoacán y el Estado de México."),
+    ("nat-murcielago", "Murciélago magueyero", "Leptonycteris yerbabuenae", "Come néctar y, de flor en flor, poliniza magueyes y cactus. Sin él habría menos agaves."),
+    ("nat-maguey", "Maguey pulquero", "Agave salmiana", "Crece en el altiplano, Zacatecas incluido. De él salen el aguamiel y el pulque."),
+]
+
+
+def naturaleza_inicio():
+    tarjetas = ""
+    for nombre, comun, cientifico, dato in NATURALEZA:
+        c = foto(nombre)
+        if not c:
+            continue
+        tarjetas += f"""<figure class="nat-tarjeta"><img src="fotos/{esc(c['archivo'])}" alt="{esc(comun)} ({esc(cientifico)})" loading="lazy">
+  <figcaption><strong>{esc(comun)}</strong> <em>{esc(cientifico)}</em><p>{esc(dato)}</p><small>{credito_foto(c)}</small></figcaption></figure>"""
+    if not tarjetas:
+        return ""
+    return f"""<section class="naturaleza">
+  <h2 class="titulo-centro">Naturaleza de México</h2>
+  <p class="centro nota-reco">Especies que vale la pena conocer (y cuidar).</p>
+  <div class="nat-rejilla">{tarjetas}</div>
+</section>"""
+
+
+def areas_orientacion(areas):
+    tarjetas = ""
+    for a in areas:
+        c = foto("area-" + a["id"])
+        img = f'<img src="fotos/{esc(c["archivo"])}" alt="" loading="lazy">' if c else f'<span class="ov-area-ico">{a["emoji"]}</span>'
+        pie = f'<small>{credito_foto(c)}</small>' if c else ""
+        tarjetas += f"""<figure class="ov-area-foto"><button type="button" data-area="{esc(a['id'])}">{img}<span>{a['emoji']} {esc(a['nombre'])}</span></button>{pie}</figure>"""
+    return f'<div class="ov-areas" id="ov-areas">{tarjetas}</div>'
+
+
 def slug(texto):
     t = unicodedata.normalize("NFKD", str(texto)).encode("ascii", "ignore").decode()
     t = re.sub(r"[^a-zA-Z0-9]+", "-", t).strip("-").lower()
@@ -438,7 +500,7 @@ def construir_material(material):
               if any(c.get("tipo") == k for c in material["clases"])]
     chips = '<button class="chip activo" data-chip="">Todo</button>' + "".join(
         f'<button class="chip" data-chip="{k}">{TIPOS_MATERIAL[k][0]}</button>' for k in usados)
-    contenido = f"""<section class="autor">
+    contenido = f"""{cabecera_foto("banner-material")}<section class="autor">
   <h1>Material didáctico</h1>
   <p>Libros, apuntes de clase, guías de estudio y formatos. Todo se puede descargar gratis para estudiar.</p>
   <nav class="mat-indice"><a href="#libros">Libros y artículos</a><a href="#clases">Material de clase</a><a href="#formatos">Formatos</a></nav>
@@ -521,7 +583,7 @@ def noticia_inicio(noticias):
 
 def construir_noticias(noticias):
     lista = "".join(noticia_html(n, grande=False) for n in noticias) or "<p>Todavía no hay noticias.</p>"
-    contenido = f"""<section class="autor"><h1>Noticias</h1>
+    contenido = f"""{cabecera_foto("banner-noticias")}<section class="autor"><h1>Noticias</h1>
   <p>Cada semana, una noticia del mundo académico y escolar que vale la pena conocer.</p></section>
 <div class="lista-noticias">{lista}</div>"""
     (SALIDA / "noticias.html").write_text(pagina("Noticias", contenido, "", "Noticias de educación, becas y logros de estudiantes en México, explicadas en corto para alumnos de preparatoria y universidad."), encoding="utf-8")
@@ -579,7 +641,7 @@ SCRIPT_CONVOCATORIAS = """<script>
 def construir_convocatorias(convs):
     con = sorted([c for c in convs if c.get("cierre")], key=lambda c: c["cierre"])
     sin = [c for c in convs if not c.get("cierre")]
-    contenido = f"""<section class="autor">
+    contenido = f"""{cabecera_foto("banner-convocatorias")}<section class="autor">
   <h1>Convocatorias</h1>
   <p>Concursos, ferias de ciencia, olimpiadas, becas y apoyos para estudiantes de todo México. Revisa la fecha de cierre y entra a la convocatoria oficial antes de registrarte.</p>
 </section>
@@ -672,7 +734,7 @@ def creditos_medios(carpeta):
 
 
 AUDIOS = creditos_medios("audios-ingles")
-FOTOS = creditos_medios("juegos-fotos")
+FOTOS_VOCAB = creditos_medios("juegos-fotos")
 
 
 def audios_ingles():
@@ -684,7 +746,7 @@ def imagen_vocab(v):
     """Imagen de una palabra del vocabulario: el emoji de Twemoji o, si no tiene, la foto descargada."""
     if len(v) > 2 and v[2]:
         return {"img": emoji_img(v[2]), "alt": v[2]}
-    foto = FOTOS.get(str(v[0]).strip().lower())
+    foto = FOTOS_VOCAB.get(str(v[0]).strip().lower())
     if foto:
         return {"img": f"juegos-fotos/{foto['archivo']}", "alt": v[0], "foto": 1}
     return None
@@ -746,7 +808,7 @@ def construir_juegos(datos):
     ]
     menu = "".join(f"""<a class="juego-tile juego-{k}" href="#{k}"><span class="juego-ico">{i}</span><span><strong>{t}</strong><span>{d}</span></span>{'<span id="reto-estado" class="reto-estado"></span>' if k == 'reto' else ''}</a>""" for k, i, t, d in tiles)
     contenido = f"""<section id="menu-juegos">
-  <section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tu racha y tus récords se guardan en tu teléfono.</p>
+  {cabecera_foto("banner-juegos")}<section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tu racha y tus récords se guardan en tu teléfono.</p>
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
   <div id="juegos-ajustes" class="juegos-ajustes"></div>
   <div id="clase-barra" class="clase-barra"></div>
@@ -762,7 +824,7 @@ def construir_juegos(datos):
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
 {SCRIPT_JUEGO_DIA}
 <p class="creditos-juegos"><a href="clase.html">Panel del docente: registro de clase</a></p>
-<p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.{' Pronunciaciones y fotos: <a href="creditos.html">Wikimedia Commons y Lingua Libre</a> (ver autores y licencias).' if AUDIOS or FOTOS else ''}</p>
+<p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.{' Pronunciaciones y fotos: <a href="creditos.html">Wikimedia Commons y Lingua Libre</a> (ver autores y licencias).' if AUDIOS or FOTOS_VOCAB else ''}</p>
 {script_nube()}
 <script src="cartas.js?v={version('cartas.js')}"></script>
 <script src="papa-sala.js?v={version('papa-sala.js')}"></script>
@@ -774,7 +836,7 @@ def construir_juegos(datos):
 
 def construir_creditos():
     """creditos.html: autor, licencia y fuente de cada audio y foto de Wikimedia usados en los juegos."""
-    if not (AUDIOS or FOTOS):
+    if not (AUDIOS or FOTOS_VOCAB):
         return
     def lista(titulo, datos, nota):
         filas = "".join(
@@ -786,7 +848,7 @@ def construir_creditos():
     contenido = f"""<section class="autor"><h1>Créditos de audios y fotos</h1>
 <p>Los juegos de inglés usan pronunciaciones grabadas por personas reales y fotos con licencia libre de <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> y <a href="https://lingualibre.org/">Lingua Libre</a>. Gracias a cada autor. Si una palabra no tiene grabación, el juego usa la voz del navegador.</p></section>
 {lista("Pronunciaciones en inglés", AUDIOS, "Audios convertidos a MP3 por Wikimedia Commons. Se usan sin otros cambios.")}
-{lista("Fotos del vocabulario", FOTOS, "Fotos reducidas de tamaño para los juegos.")}
+{lista("Fotos del vocabulario", FOTOS_VOCAB, "Fotos reducidas de tamaño para los juegos.")}
 <p class="creditos-juegos">Ilustraciones de los juegos: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0.</p>"""
     (SALIDA / "creditos.html").write_text(
         pagina("Créditos de audios y fotos", contenido, "", "Autores y licencias de las pronunciaciones y fotos libres que usan los juegos de inglés de Raíces y Alas.", indexar=False),
@@ -841,6 +903,8 @@ SCRIPT_ORIENTACION = """<script>
     document.querySelectorAll(".ov-carrera").forEach(function (c) { c.hidden = area !== "todas" && c.dataset.area !== area; });
   }
   chips.forEach(function (c) { c.addEventListener("click", function () { filtra(c.dataset.f); }); });
+  var cajaAreas = document.getElementById("ov-areas");
+  if (cajaAreas) cajaAreas.addEventListener("click", function (e) { var b = e.target.closest("button[data-area]"); if (!b) return; filtra(b.dataset.area); cajaAreas.querySelectorAll("button").forEach(function (x) { x.classList.toggle("activo", x === b); }); document.getElementById("ov-filtro").scrollIntoView({ behavior: "smooth", block: "start" }); });
 })();
 </script>"""
 
@@ -886,7 +950,7 @@ def construir_orientacion(datos):
             for t in testimonios) + "</div>"
     else:
         tes = '<div class="ov-pronto"><span class="ov-emoji">🎓</span><div><strong>Muy pronto</strong><p>Aquí vas a leer a exalumnos que ya están en la universidad: qué estudian, qué les costó trabajo y qué consejo te darían. ¿Eres exalumno y quieres participar? Cuéntale a tu docente.</p></div></div>'
-    contenido = f"""<section class="autor">
+    contenido = f"""{cabecera_foto("banner-orientacion")}<section class="autor">
   <h1>Orientación vocacional</h1>
   <p>¿No sabes qué estudiar después de la prepa? Haz el test, conoce las carreras y revisa dónde puedes estudiarlas en Zacatecas y cuándo abren sus convocatorias.</p>
   <div class="chips ov-saltos"><a class="chip" href="#test">🧭 Test</a><a class="chip" href="#carreras">📚 Carreras</a><a class="chip" href="#universidades">🏫 Universidades</a><a class="chip" href="#pasos">🗓️ Pasos de admisión</a><a class="chip" href="#testimonios">🎓 Testimonios</a></div>
@@ -901,7 +965,8 @@ def construir_orientacion(datos):
 </section>
 <section id="carreras">
   <h2>📚 Carreras explicadas</h2>
-  <p class="nota-reco">Toca una carrera para ver qué se estudia, qué materias de prepa ayudan y dónde se trabaja.</p>
+  <p class="nota-reco">Elige un área para ver sus carreras y toca una carrera para ver qué se estudia, qué materias de prepa ayudan y dónde se trabaja.</p>
+  {areas_orientacion(areas)}
   <div class="chips" id="ov-filtro">{chips}</div>
   <div class="ov-carreras">{''.join(tarjetas)}</div>
 </section>
@@ -1150,6 +1215,7 @@ def construir_inicio(trabajos):
     <a class="boton" href="acerca.html">Saber más</a>
   </div>
 </section>
+{naturaleza_inicio()}
 {noticia_inicio(cargar_noticias())}
 {juegos_inicio()}
 {destacados_html(trabajos, base)}
@@ -1192,7 +1258,7 @@ def construir_muro(trabajos):
         + opciones("generacion", valores("generacion"), "Generación")
     )
     posts = "\n".join(publicacion(t, base) for t in trabajos)
-    contenido = f"""<h1 class="titulo-muro">Trabajos</h1>
+    contenido = f"""{cabecera_foto("banner-trabajos")}<h1 class="titulo-muro">Trabajos</h1>
 <p class="nota-reco">Escritos, carteles y proyectos de alumnos. Lee, descarga y comparte.</p>
 <div class="inicio">
   <section class="muro" aria-label="Publicaciones">
@@ -1369,6 +1435,8 @@ def main():
     mat = CONTENIDO / "material"
     if mat.exists():
         shutil.copytree(mat, SALIDA / "material")
+    if FOTOS.exists():
+        shutil.copytree(FOTOS, SALIDA / "fotos", ignore=shutil.ignore_patterns("*.json"))
     reco_img = CONTENIDO / "recomendados"
     if reco_img.exists():
         shutil.copytree(reco_img, SALIDA / "recomendados")

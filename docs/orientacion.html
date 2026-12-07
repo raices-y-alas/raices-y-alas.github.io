@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande")}catch(e){}</script>
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
-<link rel="stylesheet" href="estilos.css?v=fb1e1986">
+<link rel="stylesheet" href="estilos.css?v=da9deec6">
 </head>
 <body>
 <header class="barra">
@@ -37,7 +37,7 @@
   </nav>
 </header>
 <main>
-<section class="autor">
+<figure class="foto-cabecera"><img src="fotos/banner-orientacion.jpg" alt="" width="1280" height="400"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Biblioteca_Central_CU.jpg" target="_blank" rel="noopener">Carlos Valenzuela</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</figcaption></figure><section class="autor">
   <h1>Orientación vocacional</h1>
   <p>¿No sabes qué estudiar después de la prepa? Haz el test, conoce las carreras y revisa dónde puedes estudiarlas en Zacatecas y cuándo abren sus convocatorias.</p>
   <div class="chips ov-saltos"><a class="chip" href="#test">🧭 Test</a><a class="chip" href="#carreras">📚 Carreras</a><a class="chip" href="#universidades">🏫 Universidades</a><a class="chip" href="#pasos">🗓️ Pasos de admisión</a><a class="chip" href="#testimonios">🎓 Testimonios</a></div>
@@ -52,7 +52,8 @@
 </section>
 <section id="carreras">
   <h2>📚 Carreras explicadas</h2>
-  <p class="nota-reco">Toca una carrera para ver qué se estudia, qué materias de prepa ayudan y dónde se trabaja.</p>
+  <p class="nota-reco">Elige un área para ver sus carreras y toca una carrera para ver qué se estudia, qué materias de prepa ayudan y dónde se trabaja.</p>
+  <div class="ov-areas" id="ov-areas"><figure class="ov-area-foto"><button type="button" data-area="salud"><img src="fotos/area-salud.jpg" alt="" loading="lazy"><span>🩺 Ciencias de la salud</span></button><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg" target="_blank" rel="noopener">Jacek Halicki</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figure><figure class="ov-area-foto"><button type="button" data-area="ingenieria"><span class="ov-area-ico">⚙️</span><span>⚙️ Ingeniería y tecnología</span></button></figure><figure class="ov-area-foto"><button type="button" data-area="naturales"><img src="fotos/area-naturales.jpg" alt="" loading="lazy"><span>🌱 Ciencias naturales y del campo</span></button><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Corn_field_in_Mexico.jpg" target="_blank" rel="noopener">Tomascastelazo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figure><figure class="ov-area-foto"><button type="button" data-area="sociales"><img src="fotos/area-sociales.jpg" alt="" loading="lazy"><span>🤝 Ciencias sociales y educación</span></button><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Biblioteca_Vasconcelos,_Ciudad_de_M%C3%A9xico,_M%C3%A9xico,_2015-07-20,_DD_16-18_HDR.JPG" target="_blank" rel="noopener">Diego Delso</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figure><figure class="ov-area-foto"><button type="button" data-area="negocios"><span class="ov-area-ico">📊</span><span>📊 Economía y negocios</span></button></figure><figure class="ov-area-foto"><button type="button" data-area="diseno"><img src="fotos/area-diseno.jpg" alt="" loading="lazy"><span>📐 Diseño y espacios</span></button><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Torres_de_Sat%C3%A9lite_-_3.jpg" target="_blank" rel="noopener">ProtoplasmaKid</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figure></div>
   <div class="chips" id="ov-filtro"><button type="button" class="chip activo" data-f="todas">Todas</button><button type="button" class="chip" data-f="salud">🩺 Ciencias de la salud</button><button type="button" class="chip" data-f="ingenieria">⚙️ Ingeniería y tecnología</button><button type="button" class="chip" data-f="naturales">🌱 Ciencias naturales y del campo</button><button type="button" class="chip" data-f="sociales">🤝 Ciencias sociales y educación</button><button type="button" class="chip" data-f="negocios">📊 Economía y negocios</button><button type="button" class="chip" data-f="diseno">📐 Diseño y espacios</button></div>
   <div class="ov-carreras"><details class="ov-carrera" data-area="salud">
   <summary><span class="ov-emoji">🩺</span><span><strong>Medicina</strong><span class="ov-area">Ciencias de la salud</span></span></summary>
@@ -266,6 +267,8 @@
     document.querySelectorAll(".ov-carrera").forEach(function (c) { c.hidden = area !== "todas" && c.dataset.area !== area; });
   }
   chips.forEach(function (c) { c.addEventListener("click", function () { filtra(c.dataset.f); }); });
+  var cajaAreas = document.getElementById("ov-areas");
+  if (cajaAreas) cajaAreas.addEventListener("click", function (e) { var b = e.target.closest("button[data-area]"); if (!b) return; filtra(b.dataset.area); cajaAreas.querySelectorAll("button").forEach(function (x) { x.classList.toggle("activo", x === b); }); document.getElementById("ov-filtro").scrollIntoView({ behavior: "smooth", block: "start" }); });
 })();
 </script>
 </main>
