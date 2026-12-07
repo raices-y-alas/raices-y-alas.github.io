@@ -614,7 +614,7 @@ JUEGO_DIA = [
     ("sopa", "🔤", "Sopa de letras", "Encuentra las palabras escondidas de cada materia."),
     ("ecuacion", "⚖️", "Balancea la ecuación", "Ajusta los coeficientes hasta que cuadren los átomos."),
     ("habla", "🗣️", "Habla y gana", "Mira la imagen y dila en inglés con el micrófono."),
-    ("repaso", "📚", "Modo repaso", "Preguntas de varios juegos de una materia, con explicación."),
+    ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 o repaso de verbos, con constancia."),
     ("dictado", "🎧", "Dictado en inglés", "Escucha y escribe lo que oyes."),
     ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
 ]
@@ -666,7 +666,7 @@ def construir_juegos(datos):
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
     tiles = [
         ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
-        ("repaso", "📚", "Modo repaso", "Antes del examen: preguntas de varios juegos de una materia, con explicación."),
+        ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 y repaso de verbos regulares e irregulares. Con constancia."),
         ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),
         ("palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos. Las letras te dan pistas."),
         ("sopa", "🔤", "Sopa de letras", "Encuentra 8 palabras escondidas de cada materia."),
