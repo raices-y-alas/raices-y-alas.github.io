@@ -577,7 +577,7 @@
     if (materiaN) p.materias[materiaN] = (p.materias[materiaN] || 0) + 1;
     p.historial.unshift({ j: juego, m: materiaN || "", r: resultado, k: codigo, n: nombre, t: t });
     p.historial = p.historial.slice(0, 30);
-    if (P) { var ch = capHoy(), d = { j: String(juego).slice(0, 100), m: materiaN || "", r: String(resultado).slice(0, 200), k: codigo, t: t }; if (ch) d.cap = ch.n; if (cup) d.ok = !!cup.gano; P.registra(d); }
+    if (P) { var ch = capHoy(), d = { j: String(juego).slice(0, 100), m: materiaN || "", r: String(resultado).slice(0, 200), k: codigo, t: t }; if (ch) d.cap = ch.n; if (cup) { d.ok = !!cup.gano; d.dif = !!cup.dif; } P.registra(d); }
     var r = rachaDias(p);
     if (p.total >= 1) logro("primer", p);
     if (p.total >= 10) logro("diez", p);
@@ -1492,7 +1492,7 @@
     }
     pregunta();
   }
-  var juegos = { puntos: function () { if (P) P.pagina(); }, cuaderno: function () { if (P) P.cuaderno(); }, progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
+  var juegos = { puntos: function () { if (P) P.pagina(); }, cuaderno: function () { if (P) P.cuaderno(); }, repasa: function () { if (P) P.repasa(); }, progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
     cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas(api(), arg); } };
   function api() {
     return { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, explosion: explosion,
