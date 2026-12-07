@@ -644,6 +644,7 @@
         if (bloqueo || b.classList.contains("abierta")) return;
         if (!crono) crono = reloj(tiempo);
         b.classList.add("abierta"); abiertas.push({ b: b, c: c });
+        if (m.n === "Inglés" && typeof c.v === "string" && window.RAVoz && RAVoz.tiene(c.v)) dice(c.v);
         if (abiertas.length < 2) return;
         movs++; movsN.textContent = "Movimientos: " + movs;
         var x = abiertas[0], z = abiertas[1]; abiertas = [];
@@ -951,9 +952,11 @@
       var b = el("button", "boton", "Revisar"); b.type = "submit";
       f.appendChild(inp); f.appendChild(b); caja.appendChild(f);
       var fb = el("p", "quiz-explica"); caja.appendChild(fb);
+      var oye = el("button", "boton-claro", "🔊 Escúchala"); oye.type = "button"; oye.hidden = true; oye.onclick = function () { dice(w[2], 0.85); }; caja.appendChild(oye);
       f.onsubmit = function (e) {
         e.preventDefault();
         if (b.textContent.indexOf("Siguiente") === 0) { n++; return ronda(); }
+        setTimeout(function () { if (b.textContent.indexOf("Siguiente") === 0) oye.hidden = false; }, 0);
         if (norm(inp.value) === norm(w[2])) { bien += intento === 0 ? 1 : 0.5; fb.textContent = "¡Bien escrito!"; fb.className = "quiz-explica ok"; b.textContent = "Siguiente →"; }
         else if (intento === 0 && st.nivel !== "dificil") { intento++; pista.textContent = w[2][0] + " " + w[2].slice(1).replace(/./g, "_ ").trim(); fb.textContent = "Casi. Te doy la primera letra."; fb.className = "quiz-explica"; }
         else { fb.textContent = "Se escribe: " + w[2] + (norm(inp.value) ? ". Tú escribiste: " + inp.value.trim() + ". Compara letra por letra." : "."); fb.className = "quiz-explica mal"; b.textContent = "Siguiente →"; }
@@ -1255,7 +1258,8 @@
   var vozIng = null;
   function buscaVozIng() { if (!window.speechSynthesis) return; var vs = speechSynthesis.getVoices().filter(function (v) { return /^en[-_]/i.test(v.lang); }); vozIng = vs.filter(function (v) { return /en[-_]US/i.test(v.lang); })[0] || vs[0] || null; }
   if (window.speechSynthesis) { buscaVozIng(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", buscaVozIng); }
-  function dice(texto, rate) { if (!window.speechSynthesis) return false; var u = new SpeechSynthesisUtterance(texto); u.lang = "en-US"; if (vozIng) u.voice = vozIng; u.rate = rate || 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); return true; }
+  function dice(texto, rate) { if (window.RAVoz && RAVoz.di(texto, rate, function () { diceTTS(texto, rate); })) return true; return diceTTS(texto, rate); }
+  function diceTTS(texto, rate) { if (!window.speechSynthesis) return false; var u = new SpeechSynthesisUtterance(texto); u.lang = "en-US"; if (vozIng) u.voice = vozIng; u.rate = rate || 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); return true; }
   var VEL = { A1: 0.75, A2: 0.8, B1: 0.88, B2: 0.95, C1: 1, C2: 1 };
   // Felicitación con la constancia: se muestra cuando el alumno aprueba.
   function felicita(caja, titulo, texto) {

@@ -341,6 +341,10 @@ window.RAJuegosExtra = function (H) {
   }
   if (window.speechSynthesis) { buscaVoz(); speechSynthesis.onvoiceschanged = buscaVoz; }
   function habla(texto, rate) {
+    if (window.RAVoz && RAVoz.di(texto, rate, function () { hablaTTS(texto, rate); })) return;
+    hablaTTS(texto, rate);
+  }
+  function hablaTTS(texto, rate) {
     if (!window.speechSynthesis) return;
     var u = new SpeechSynthesisUtterance(texto); u.lang = "en-US"; u.rate = rate || 0.9;
     if (vozIngles || buscaVoz()) u.voice = vozIngles;
@@ -389,7 +393,7 @@ window.RAJuegosExtra = function (H) {
     var fila = el("div", "dic-oir"); caja.appendChild(fila);
     fila.appendChild(boton("🔊 Escuchar todo", "boton dic-grande", function () { habla(tx.t, 0.85); }));
     fila.appendChild(boton("🐢 Lento", "boton-claro dic-grande", function () { habla(tx.t, 0.55); }));
-    fila.appendChild(boton("⏹ Parar", "boton-claro dic-grande", function () { speechSynthesis.cancel(); }));
+    fila.appendChild(boton("⏹ Parar", "boton-claro dic-grande", function () { if (window.RAVoz) RAVoz.para(); else speechSynthesis.cancel(); }));
     if (frases.length > 1) {
       caja.appendChild(el("p", "nota-reco", "Repite una frase:"));
       var fr = el("div", "dic-frases"); caja.appendChild(fr);

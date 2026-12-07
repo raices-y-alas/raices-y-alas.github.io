@@ -887,3 +887,7 @@ body.con-maraton .aviso-insignia { bottom: 5.2rem; }
 .glo-dia p { margin: 0; }
 .glo-mini { display: flex; gap: .4rem; margin-top: .5rem; }
 .glo-mini input { flex: 1; min-width: 0; font: inherit; padding: .55rem .8rem; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); }
+/* Fotos de Wikimedia en los juegos (vocabulario sin emoji): recorte cuadrado y esquinas redondas. */
+img[src*="juegos-fotos/"] { object-fit: cover; aspect-ratio: 1; border-radius: 12px; }
+.creditos-lista { font-size: .85rem; line-height: 1.5; padding-left: 1.2rem; }
+.creditos-lista li { margin-bottom: .35rem; overflow-wrap: anywhere; }

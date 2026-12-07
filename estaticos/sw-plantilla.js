@@ -11,6 +11,8 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   var r = e.request, url = new URL(r.url);
   if (r.method !== "GET" || url.origin !== location.origin) return;
+  // Audios: el navegador los pide por partes (Range); se dejan pasar directo a internet.
+  if (/\.(mp3|ogg|oga|wav)$/i.test(url.pathname)) return;
   if (r.mode === "navigate" || /\.html$|\/$/.test(url.pathname)) {
     // Páginas: primero internet (para ver lo nuevo); si no hay señal, la copia guardada.
     e.respondWith(fetch(r).then(function (resp) {
