@@ -534,8 +534,39 @@
       fp.onsubmit = function (e) {
         e.preventDefault(); var n = ip.value.trim(); if (!n) return ip.focus();
         if (!bp.dataset.ok) { bp.dataset.ok = "1"; bp.textContent = "¿Seguro? Toca otra vez para empezar «" + n + "»"; return; }
-        bp.disabled = true; P.ponParcial({ n: n, desde: P.ahora() }).then(carga);
+        bp.disabled = true;
+        // El parcial anterior se guarda en el historial (se puede borrar abajo).
+        var t = P.ahora(), o = { parcial: { n: n, desde: t } };
+        if (D.parcial) o["parciales/p" + D.parcial.desde] = { n: D.parcial.n, desde: D.parcial.desde, hasta: t };
+        P.cambia(o).then(carga);
       };
+      // Corregir o quitar el parcial actual
+      var diaInput = function (t) { return RP.dia(t); };
+      var desdeDia = function (v) { return Date.parse(v + "T00:00:00Z") + 216e5; };
+      if (D.parcial) {
+        var ed = el("details"); ed.appendChild(el("summary", "nota-reco", "✏️ Corregir o quitar el parcial actual"));
+        var fe = el("form", "escribe"), en = el("input"), ef = el("input"), eb = el("button", "boton-claro chico", "Guardar cambios");
+        en.maxLength = 30; en.value = D.parcial.n; ef.type = "date"; ef.value = diaInput(D.parcial.desde); eb.type = "submit";
+        fe.appendChild(en); fe.appendChild(ef); fe.appendChild(eb); ed.appendChild(fe);
+        fe.onsubmit = function (e) { e.preventDefault(); var n = en.value.trim(); if (!n || !ef.value) return; eb.disabled = true; P.ponParcial({ n: n, desde: desdeDia(ef.value) }).then(carga); };
+        ed.appendChild(botonBorrar("🗑 Quitar el parcial actual (vuelven a contar todos los cupones)", function () { P.ponParcial(null).then(carga); }));
+        cp.appendChild(ed);
+      }
+      // Parciales anteriores
+      var hist = D.parciales || {}, hk = Object.keys(hist).sort().reverse();
+      if (hk.length) {
+        var hd = el("details"); hd.appendChild(el("summary", "nota-reco", "🗂 Parciales anteriores (" + hk.length + ")"));
+        hk.forEach(function (k) {
+          var x = hist[k], row = el("div", "cupon-doc");
+          row.appendChild(el("span", null, x.n + " · del " + fecha(x.desde) + " al " + fecha(x.hasta)));
+          var vu = el("button", "boton-claro chico", "↩ Volver a usarlo");
+          vu.onclick = function () { var o = { parcial: { n: x.n, desde: x.desde } }; o["parciales/" + k] = null; if (D.parcial) o["parciales/p" + D.parcial.desde] = { n: D.parcial.n, desde: D.parcial.desde, hasta: P.ahora() }; vu.disabled = true; P.cambia(o).then(carga); };
+          row.appendChild(vu);
+          row.appendChild(botonBorrar("🗑 Borrar", function () { var o = {}; o["parciales/" + k] = null; P.cambia(o).then(carga); }));
+          hd.appendChild(row);
+        });
+        cp.appendChild(hd);
+      }
       cuerpo.appendChild(cp);
       // Verificar cupón
       var cv = el("div", "papa-config");
