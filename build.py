@@ -35,7 +35,7 @@ SITIO = {
     # Firebase para el juego de cartas multijugador (Reacción en cadena). Pegar aquí el firebaseConfig
     # de la consola (apiKey, authDomain, databaseURL, projectId, appId...). No es secreto.
     # Clave del sitio de reCAPTCHA v3 para Firebase App Check (pública). Vacía = sin App Check.
-    "appcheck": "",
+    "appcheck": "6LfPKEEuAAAAAJGj5tDZD2Aadlefw2X51JgwI84t",
     "firebase": {
         "apiKey": "AIzaSyBXmFHxnswJ1-23P6wzNTFrMQnt9q9Ft-Y",
         "authDomain": "raices-y-alas-juegos.firebaseapp.com",
