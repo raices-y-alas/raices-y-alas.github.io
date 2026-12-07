@@ -71,6 +71,7 @@ window.RANube = (function () {
     escuchar: function (c, cb) { var f = function (e) { if (e.data === c) cb(lLee(c)); }; if (canal) canal.addEventListener("message", f); setTimeout(function () { cb(lLee(c)); }); return function () { if (canal) canal.removeEventListener("message", f); }; },
     borrar: function (c) { localStorage.removeItem("ra-clase-local-" + c); if (canal) canal.postMessage(c); return Promise.resolve(); },
     abrir: function (c, si) { var v = lLee(c); v.abierta = si; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
+    todas: function () { var o = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("ra-clase-local-") === 0) o[k.slice(15)] = lLee(k.slice(15)); } return Promise.resolve(o); },
     actividad: function (c, a) { var v = lLee(c); if (!v) return Promise.reject(new Error("no existe")); v.actividad = a; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
     escucharActividad: function (c, cb) { var f = function (e) { if (e.data === c) { var v = lLee(c); cb(v && v.actividad || null); } }; if (canal) canal.addEventListener("message", f); setTimeout(function () { var v = lLee(c); cb(v && v.actividad || null); }); return function () { if (canal) canal.removeEventListener("message", f); }; }
   } : {
@@ -89,6 +90,8 @@ window.RANube = (function () {
     },
     borrar: function (c) { return conectar().then(function (N) { return N.F.remove(N.F.ref(N.db, "clases/" + c)); }); },
     abrir: function (c, si) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/abierta"), si); }); },
+    // Todas las sesiones del docente (para las estadísticas por alumno).
+    todas: function () { return conectar().then(function (N) { return N.F.get(N.F.ref(N.db, "clases")).then(function (x) { return x.val() || {}; }); }); },
     // Modo profe: clases/<CÓDIGO>/actividad = { juego, materia, t }. Lo escribe el docente y lo leen los alumnos de la clase.
     actividad: function (c, a) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/actividad"), a); }); },
     escucharActividad: function (c, cb) {
