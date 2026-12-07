@@ -52,6 +52,8 @@
     };
     var est = el("a", "boton-claro", "📊 Estadísticas por alumno"); est.href = "#estadisticas";
     caja.appendChild(est);
+    var pun = el("a", "boton-claro", "🎟 Alumnos, cupones y rachas"); pun.href = "#puntos";
+    caja.appendChild(pun);
     var mis = lee("mis-clases", []);
     if (mis.length) {
       caja.appendChild(el("p", "papa-etiqueta", "Sesiones anteriores (en este celular)"));
@@ -490,6 +492,149 @@
     }).catch(function () { caja.innerHTML = ""; caja.appendChild(el("p", "quiz-explica mal", "No se pudieron leer tus sesiones. Revisa tu internet o vuelve a pegar las reglas de Firebase.")); });
   }
 
+  // ---------- Alumnos con clave, cupones y rachas (puntos/...). Lógica compartida en puntos.js ----------
+  function puntosDocente() {
+    var RP = window.RAPuntos;
+    raiz.innerHTML = "";
+    barraDocente();
+    var v = el("a", "volver", "← Mis sesiones"); v.href = "#"; raiz.appendChild(v);
+    raiz.appendChild(el("h2", null, "🎟 Alumnos, cupones y rachas"));
+    raiz.appendChild(el("p", "nota-reco", "Cupón: 1 a 3 puntos al ganar en difícil, máximo " + RP.REGLAS.porDia + " al día (uno por juego) y " + RP.REGLAS.tope + " puntos por parcial. Racha: el día cuenta si terminan " + RP.REGLAS.mision + " juegos; cada " + RP.REGLAS.cada + " días seguidos = 1 punto. La cuenta es opcional para el alumno."));
+    var cuerpo = el("div"); raiz.appendChild(cuerpo);
+    var P = N.puntos, D = {}, grupoSel = lee("puntos-grupo", "");
+    function carga() {
+      cuerpo.innerHTML = ""; cuerpo.appendChild(el("p", "nota-reco", "Cargando…"));
+      P.todo().then(function (d) { D = d || {}; pinta(); })
+        .catch(function () { cuerpo.innerHTML = ""; cuerpo.appendChild(el("p", "quiz-explica mal", "No se pudieron leer los puntos. Revisa tu internet o vuelve a pegar las reglas de Firebase.")); });
+    }
+    function alumnos() {
+      var cl = D.claves || {};
+      return Object.keys(cl).map(function (c) {
+        var a = cl[c], ra = RP.racha((D.dias || {})[c]), rev = RP.revisa((D.cupones || {})[c], D.parcial);
+        var cons = (D.constancias || {})[c] || {}, ks = Object.keys(cons), ult = 0;
+        ks.forEach(function (k) { ult = Math.max(ult, cons[k].t || 0); });
+        return { c: c, n: a.n, g: a.g || "", pin: !!a.p, ra: ra, rev: rev, juegos: ks.length, ult: ult, cons: cons };
+      }).sort(function (a, b) { return a.n.localeCompare(b.n, "es"); });
+    }
+    function pinta() {
+      cuerpo.innerHTML = "";
+      var lista = alumnos();
+      // Parcial
+      var cp = el("div", "papa-config");
+      cp.appendChild(el("p", "papa-etiqueta", "Parcial actual"));
+      cp.appendChild(el("p", null, D.parcial ? D.parcial.n + " (desde el " + fecha(D.parcial.desde) + "). Los cupones de antes ya no suman." : "Todavía no marcas el inicio de un parcial: cuentan todos los cupones."));
+      var fp = el("form", "escribe"), ip = el("input"); ip.maxLength = 30; ip.placeholder = "Nombre (ej. Parcial 2)";
+      var bp = el("button", "boton-claro", "Empezar parcial nuevo hoy"); bp.type = "submit";
+      fp.appendChild(ip); fp.appendChild(bp); cp.appendChild(fp);
+      fp.onsubmit = function (e) {
+        e.preventDefault(); var n = ip.value.trim(); if (!n) return ip.focus();
+        if (!bp.dataset.ok) { bp.dataset.ok = "1"; bp.textContent = "¿Seguro? Toca otra vez para empezar «" + n + "»"; return; }
+        bp.disabled = true; P.ponParcial({ n: n, desde: P.ahora() }).then(carga);
+      };
+      cuerpo.appendChild(cp);
+      // Verificar cupón
+      var cv = el("div", "papa-config");
+      cv.appendChild(el("p", "papa-etiqueta", "Verificar un cupón"));
+      var fv = el("form", "escribe"), iv = el("input"); iv.maxLength = 6; iv.placeholder = "Código del cupón"; iv.setAttribute("autocapitalize", "characters"); iv.autocomplete = "off";
+      var bv = el("button", "boton", "Verificar"); bv.type = "submit";
+      fv.appendChild(iv); fv.appendChild(bv); cv.appendChild(fv);
+      var rv = el("div", "verif-res"); cv.appendChild(rv);
+      fv.onsubmit = function (e) {
+        e.preventDefault(); rv.innerHTML = "";
+        var k = iv.value.toUpperCase().replace(/[^A-Z0-9]/g, ""), hall = null;
+        lista.forEach(function (a) { a.rev.lista.forEach(function (x) { if (x.k === k) hall = { a: a, x: x }; }); });
+        if (!hall) { rv.appendChild(el("p", "quiz-explica mal", "✗ No existe el cupón " + k + ". Puede ser falso o estar mal escrito.")); return; }
+        rv.appendChild(tarjetaCupon(hall.a, hall.x, true));
+      };
+      cuerpo.appendChild(cv);
+      // Alta de alumnos
+      var ca = el("details", "papa-config"); ca.appendChild(el("summary", "papa-etiqueta", "➕ Dar de alta alumnos (claves)"));
+      ca.appendChild(el("p", "nota-reco", "Escribe el grupo y pega la lista (un alumno por renglón). Cada uno recibe una clave corta, como ANA27. La primera vez que entra, él elige su PIN de 4 números."));
+      var ig = el("input"); ig.maxLength = 30; ig.placeholder = "Grupo (ej. Inglés III A)"; ig.value = grupoSel; ca.appendChild(ig);
+      var ta = el("textarea", "cuenta-lista"); ta.rows = 8; ta.placeholder = "Ana López Pérez\nLuis Martínez\n…"; ca.appendChild(ta);
+      var ba = el("button", "boton", "Crear claves"); ca.appendChild(ba);
+      var ma = el("p", "quiz-explica"); ca.appendChild(ma);
+      ba.onclick = function () {
+        var g = ig.value.trim(), ns = ta.value.split(/\n/).map(function (x) { return x.replace(/\s+/g, " ").trim().slice(0, 40); }).filter(Boolean);
+        if (!g) return ig.focus(); if (!ns.length) return ta.focus();
+        var usadas = {}; Object.keys(D.claves || {}).forEach(function (c) { usadas[c] = 1; });
+        var ya = {}; lista.forEach(function (a) { if (a.g === g) ya[sinAcento(a.n)] = 1; });
+        var nuevos = ns.filter(function (n) { return !ya[sinAcento(n)]; }).map(function (n) { var c = RP.clave(n, usadas); usadas[c] = 1; return { c: c, n: n, g: g }; });
+        if (!nuevos.length) { ma.className = "quiz-explica mal"; ma.textContent = "Esos alumnos ya tienen clave en " + g + "."; return; }
+        ba.disabled = true;
+        P.alta(nuevos).then(function () { grupoSel = g; guarda("puntos-grupo", g); carga(); })
+          .catch(function () { ba.disabled = false; ma.className = "quiz-explica mal"; ma.textContent = "No se pudieron guardar. Revisa tu internet o las reglas de Firebase."; });
+      };
+      cuerpo.appendChild(ca);
+      // Lista por grupo
+      var grupos = {}; lista.forEach(function (a) { grupos[a.g] = 1; });
+      var gs = Object.keys(grupos).sort();
+      if (!lista.length) { cuerpo.appendChild(el("p", "nota-reco", "Todavía no das de alta alumnos.")); return; }
+      if (grupoSel && !grupos[grupoSel]) grupoSel = "";
+      var bar = el("div", "est-filtros"), fg = el("select"); fg.setAttribute("aria-label", "Grupo");
+      [""].concat(gs).forEach(function (g) { var o = el("option", null, g || "Todos los grupos"); o.value = g; if (g === grupoSel) o.selected = true; fg.appendChild(o); });
+      var csv = el("button", "boton-claro", "⬇ Excel"), imp = el("button", "boton-claro", "🖨 Imprimir claves");
+      bar.appendChild(fg); bar.appendChild(csv); bar.appendChild(imp); cuerpo.appendChild(bar);
+      var cont = el("div"); cuerpo.appendChild(cont);
+      function visibles() { return lista.filter(function (a) { return !grupoSel || a.g === grupoSel; }); }
+      function tabla() {
+        cont.innerHTML = "";
+        var l = visibles();
+        cont.appendChild(el("p", "nota-reco", l.length + (l.length === 1 ? " alumno" : " alumnos") + ". Toca un nombre para ver sus cupones, su racha y restablecer su PIN."));
+        l.forEach(function (a) {
+          var d = el("details", "est-alumno"), sm = el("summary");
+          sm.appendChild(el("strong", null, a.n));
+          sm.appendChild(el("span", null, a.c + " · 🔥 " + a.ra.actual + " días (" + a.ra.puntos + " pts) · 🎟 " + a.rev.suma + "/" + RP.REGLAS.tope + " pts" + (a.pin ? "" : " · sin entrar aún")));
+          d.appendChild(sm);
+          d.appendChild(el("p", "nota-reco", "Grupo: " + (a.g || "—") + ". Mejor racha: " + a.ra.mejor + " días. Días cumplidos: " + a.ra.total + ". Juegos terminados con su cuenta: " + a.juegos + (a.ult ? " (último: " + fecha(a.ult) + " " + hora(a.ult) + ")" : "") + "."));
+          var cal = el("div", "cuenta-cal"), hoyK = RP.dia(), dias = (D.dias || {})[a.c] || {};
+          for (var i = 27; i >= 0; i--) { var k = RP.diaAntes(hoyK, i); var dd = el("span", "cuenta-dia" + (RP.cumplido(dias, k) ? " ok" : "") + (k === hoyK ? " hoy" : ""), String(+k.slice(8))); dd.title = k + (dias[k] ? " · " + dias[k].j + " juegos" : ""); cal.appendChild(dd); }
+          d.appendChild(cal);
+          var cups = a.rev.lista.slice().reverse();
+          d.appendChild(el("p", "papa-etiqueta", "Cupones (" + cups.length + ")"));
+          cups.forEach(function (x) { d.appendChild(tarjetaCupon(a, x, false)); });
+          var acc = el("div", "est-filtros");
+          var rp = el("button", "boton-claro chico", a.pin ? "🔑 Restablecer PIN" : "🔑 PIN pendiente");
+          rp.disabled = !a.pin;
+          rp.onclick = function () { if (!rp.dataset.ok) { rp.dataset.ok = "1"; rp.textContent = "¿Seguro? Se cerrará su sesión en sus celulares"; return; } rp.disabled = true; P.restablece(a.c).then(carga); };
+          var bo = el("button", "boton-claro chico", "🗑 Borrar alumno");
+          bo.onclick = function () { if (!bo.dataset.ok) { bo.dataset.ok = "1"; bo.textContent = "¿Seguro? Se borran su racha y sus cupones"; return; } bo.disabled = true; P.borra(a.c).then(carga); };
+          acc.appendChild(rp); acc.appendChild(bo); d.appendChild(acc);
+          cont.appendChild(d);
+        });
+      }
+      fg.onchange = function () { grupoSel = fg.value; guarda("puntos-grupo", grupoSel); tabla(); };
+      csv.onclick = function () {
+        var q = function (x) { x = x == null ? "" : String(x); return '"' + x.replace(/"/g, '""') + '"'; };
+        var filas = [["Alumno", "Grupo", "Clave", "Ya entró", "Racha actual", "Mejor racha", "Puntos de racha", "Puntos de cupones (parcial)", "Cupones canjeados", "Juegos terminados", "Última vez"]];
+        visibles().forEach(function (a) { filas.push([a.n, a.g, a.c, a.pin ? "Sí" : "No", a.ra.actual, a.ra.mejor, a.ra.puntos, a.rev.suma, a.rev.lista.filter(function (x) { return x.c; }).length, a.juegos, a.ult ? fecha(a.ult) : ""]); });
+        var b = document.createElement("a");
+        b.href = URL.createObjectURL(new Blob(["﻿" + filas.map(function (f) { return f.map(q).join(","); }).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+        b.download = "puntos-" + (grupoSel || "todos").replace(/\s+/g, "-") + ".csv"; document.body.appendChild(b); b.click(); b.remove();
+      };
+      imp.onclick = function () {
+        var w = window.open("", "_blank"); if (!w) return;
+        var e = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+        var filas = visibles().map(function (a) { return "<div class='t'><b>" + e(a.n) + "</b><span>" + e(a.g) + "</span><big>" + e(a.c) + "</big><small>Entra en Juegos → Mis puntos. La primera vez eliges un PIN de 4 números.</small></div>"; }).join("");
+        w.document.write("<!DOCTYPE html><meta charset='utf-8'><title>Claves</title><style>body{font-family:sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10mm}.t{border:1px dashed #555;padding:8px;display:flex;flex-direction:column;gap:2px;break-inside:avoid}big{font-size:22px;letter-spacing:3px;font-family:monospace}small{color:#444}</style>" + filas + "<script>print()<\/script>");
+        w.document.close();
+      };
+      tabla();
+    }
+    function tarjetaCupon(a, x, grande) {
+      var c = el("div", "cupon-doc" + (x.c ? " canjeado" : x.cuenta ? " valido" : " no-cuenta"));
+      c.appendChild(el(grande ? "p" : "span", "cupon-doc-cod", (x.c ? "✓ " : x.cuenta ? "✓ " : "⚠ ") + x.k + " · " + x.p + (x.p === 1 ? " punto" : " puntos")));
+      if (grande) c.appendChild(el("p", null, a.n + " · " + (a.g || "") + " · clave " + a.c));
+      c.appendChild(el("span", null, " " + x.j + " · " + fecha(x.t) + " " + hora(x.t) + (x.par ? " · " + x.par : "")));
+      c.appendChild(el("span", "constancia-dato", " " + (x.c ? "Canjeado el " + fecha(x.c) : x.cuenta ? "Válido: cuenta " + x.cuenta : "No cuenta") + (x.motivo ? " · " + x.motivo : "")));
+      var b = el("button", "boton-claro chico", x.c ? "Quitar canje" : "Marcar canjeado");
+      b.onclick = function () { b.disabled = true; P.canjea(a.c, x.k, !x.c).then(function () { x.c = x.c ? null : P.ahora(); var n = tarjetaCupon(a, x, grande); c.replaceWith(n); }).catch(function () { b.disabled = false; b.textContent = "No se pudo. Reintenta"; }); };
+      c.appendChild(b);
+      return c;
+    }
+    carga();
+  }
+
   function ruta() {
     if (quitar) { quitar(); quitar = null; }
     document.body.classList.remove("modo-grande");
@@ -497,6 +642,7 @@
     var h = location.hash.slice(1).toUpperCase();
     if (/^GRANDE\/[A-Z0-9]{5}$/.test(h)) grande(h.slice(7));
     else if (h === "ESTADISTICAS") estadisticas();
+    else if (h === "PUNTOS") puntosDocente();
     else if (/^[A-Z0-9]{5}$/.test(h)) sesion(h); else inicio();
   }
   window.addEventListener("hashchange", ruta);

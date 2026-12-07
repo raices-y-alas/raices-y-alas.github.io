@@ -809,9 +809,10 @@ def construir_juegos(datos):
     ]
     menu = "".join(f"""<a class="juego-tile juego-{k}" href="#{k}"><span class="juego-ico">{i}</span><span><strong>{t}</strong><span>{d}</span></span>{'<span id="reto-estado" class="reto-estado"></span>' if k == 'reto' else ''}</a>""" for k, i, t, d in tiles)
     contenido = f"""<section id="menu-juegos">
-  {cabecera_foto("banner-juegos")}<section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tu racha y tus récords se guardan en tu teléfono.</p>
+  {cabecera_foto("banner-juegos")}<section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tus récords se guardan en tu teléfono. Si tu maestro te dio una clave, entra para ganar cupones de puntos y llevar tu racha.</p>
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
   <div id="juegos-ajustes" class="juegos-ajustes"></div>
+  <div id="juegos-cuenta" class="juegos-cuenta"></div>
   <div id="clase-barra" class="clase-barra"></div>
   <div id="juegos-tema" class="juegos-tema"></div>
   <div id="juegos-libro" class="juegos-tema juegos-libro"></div>
@@ -829,6 +830,7 @@ def construir_juegos(datos):
 {script_nube()}
 <script src="cartas.js?v={version('cartas.js')}"></script>
 <script src="papa-sala.js?v={version('papa-sala.js')}"></script>
+<script src="puntos.js?v={version('puntos.js')}"></script>
 <script src="juegos.js?v={version('juegos.js')}"></script>"""
     (SALIDA / "juegos.html").write_text(
         pagina("Juegos", contenido, "", "Reto de la semana y juegos para repasar química, sustentabilidad, biología e inglés desde el celular."),
@@ -867,6 +869,7 @@ def construir_clase():
 <section id="panel-clase" class="juego-panel"></section>
 <script>window.LIBRO_CAPS = {json.dumps([[c["n"], c["titulo"], c["nivel"], c["curso"]] for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])], ensure_ascii=False)};</script>
 {script_nube()}
+<script src="puntos.js?v={version('puntos.js')}"></script>
 <script src="clase.js?v={version('clase.js')}"></script>"""
     (SALIDA / "clase.html").write_text(pagina("Registro de clase", contenido, "", "Panel del docente para registrar los juegos de la clase.", indexar=False), encoding="utf-8")
 

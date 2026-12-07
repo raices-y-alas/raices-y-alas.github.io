@@ -8,7 +8,7 @@ window.RAJuegosExtra = function (H) {
   var mmss = function (ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
   function materia(n) { for (var i = 0; i < MATERIAS.length; i++) if (MATERIAS[i].n === n) return MATERIAS[i]; return { n: n, corto: n, c: "#7b4bd6", c2: "#b197fc" }; }
   // Constancia al terminar (la agrega el registro de clase cuando existe).
-  function constancia(cont, juego, mat, resultado, puntos) { if (typeof H.constancia === "function") H.constancia(cont, juego, mat, resultado, puntos); }
+  function constancia(cont, juego, mat, resultado, puntos, op) { if (typeof H.constancia === "function") H.constancia(cont, juego, mat, resultado, puntos, op); }
   function chips(lista, actual, alElegir, cls) {
     var f = el("div", "chips " + (cls || ""));
     lista.forEach(function (x) {
@@ -116,7 +116,7 @@ window.RAJuegosExtra = function (H) {
       caja.appendChild(el("p", "quiz-puntos", gano ? (errores === 0 ? "¡Perfecto!" : "¡Lo salvaste!") : "Era: " + meta));
       caja.appendChild(el("p", null, (gano ? "Adivinaste con " + errores + (errores === 1 ? " error. " : " errores. ") : "") + meta + (ingles ? " = " : ": ") + elegida[1]));
       caja.appendChild(el("p", "racha", "🔥 Racha: " + stats.racha + " · Ganadas: " + stats.ganadas));
-      constancia(caja, "Ahorcado científico", m.n, gano ? "Adivinó «" + meta + "» con " + errores + " errores" : "No adivinó «" + meta + "»", gano ? MAX - errores : 0);
+      constancia(caja, "Ahorcado científico", m.n, gano ? "Adivinó «" + meta + "» con " + errores + " errores" : "No adivinó «" + meta + "»", gano ? MAX - errores : 0, { cupon: { id: "ahorcado", gano: gano, dif: st.nivel === "dificil", bono: errores <= 1 } });
       caja.appendChild(boton("Otra palabra", "boton", ahorcado));
       zona.appendChild(caja);
       if (gano) { fiesta(); sonido(880, 0.25, "sine", 0.08); }
@@ -228,7 +228,7 @@ window.RAJuegosExtra = function (H) {
       caja.appendChild(el("p", null, sinAyuda === lista.length ? "¡Todas sin ayuda! Ya dominas el nivel " + st.nivel + "." : "Balanceaste " + sinAyuda + " sin ver la solución."));
       var r = lee("ecu-record", {}); if (sinAyuda > (r[st.nivel] || 0)) { r[st.nivel] = sinAyuda; guarda("ecu-record", r); }
       if (sinAyuda === lista.length) fiesta();
-      constancia(caja, "Balancea la ecuación (" + st.nivel + ")", "Química", sinAyuda + " de " + lista.length + " sin ayuda", sinAyuda);
+      constancia(caja, "Balancea la ecuación (" + st.nivel + ")", "Química", sinAyuda + " de " + lista.length + " sin ayuda", sinAyuda, { cupon: { id: "ecuacion", gano: sinAyuda >= lista.length * 0.8, dif: st.nivel === "Difícil", bono: sinAyuda === lista.length } });
       caja.appendChild(boton("Otra ronda", "boton", ecuacion));
       if (st.nivel !== "Difícil") caja.appendChild(boton("Subir de nivel", "boton-claro", function () { st.nivel = NIVELES[NIVELES.indexOf(st.nivel) + 1]; ecuacion(); }));
     }
@@ -421,7 +421,7 @@ window.RAJuegosExtra = function (H) {
       var rk = "texto " + st.nivel, r = lee("dic-record", {});
       if (pct > (r[rk] || 0)) { r[rk] = pct; guarda("dic-record", r); res.appendChild(el("p", "racha", "🏆 ¡Nuevo récord en textos de tamaño " + st.nivel.toLowerCase() + "!")); }
       if (pct >= 90) fiesta(); else sonido(pct >= 70 ? 660 : 220, 0.12, "sine", 0.06);
-      constancia(res, "Dictado en inglés (texto " + st.nivel.toLowerCase() + ")", "Inglés", st.tema + ": " + pct + " % (" + c.ok + " de " + c.total + " palabras)", pct);
+      constancia(res, "Dictado en inglés (texto " + st.nivel.toLowerCase() + ")", "Inglés", st.tema + ": " + pct + " % (" + c.ok + " de " + c.total + " palabras)", pct, { cupon: { id: "dictado", gano: pct >= 85, dif: st.nivel === "Largo", bono: pct >= 95 } });
       res.appendChild(boton("Otro texto", "boton", dictado));
     };
     setTimeout(function () { habla(tx.t, 0.85); }, 400);
@@ -941,7 +941,7 @@ window.RAJuegosExtra = function (H) {
           errores.forEach(function (a) { ul.appendChild(el("li", null, a[0] + " " + (a[1] ? "Verdadera" : "Falsa") + ": " + a[2])); });
           c.appendChild(ul);
         }
-        constancia(c, "Verdadero o falso relámpago", m.n, pts + " puntos (" + bien + " de " + total + " correctas, racha de " + mejorRacha + ")", pts);
+        constancia(c, "Verdadero o falso relámpago", m.n, pts + " puntos (" + bien + " de " + total + " correctas, racha de " + mejorRacha + ")", pts, { cupon: { id: "vof", gano: bien >= 10 && bien >= total * 0.8, dif: st.nivel === "dificil", bono: mejorRacha >= 10 } });
         c.appendChild(boton("Jugar otra vez", "boton", jugar));
       }
     }

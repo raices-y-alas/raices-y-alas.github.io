@@ -997,3 +997,38 @@ img[src*="juegos-fotos/"] { object-fit: cover; aspect-ratio: 1; border-radius: 1
 @keyframes vt-sale { to { opacity: 0; } }
 @keyframes vt-entra { from { opacity: 0; transform: translateY(10px); } }
 @media print { .revela { opacity: 1 !important; animation: none !important; } .flotante, .chispa { display: none; } }
+
+/* Cuenta de alumno, cupones y racha (puntos.js) */
+.juegos-cuenta { margin: .2rem 0 .8rem; }
+.juegos-cuenta[hidden] { display: none; }
+.juegos-cuenta.activa { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; padding: .6rem .9rem; border-radius: 12px; background: var(--tinte); font-weight: 700; }
+.juegos-cuenta.activa .boton-claro { margin-left: auto; }
+.cuenta-caja { margin: .8rem 0; padding: .9rem 1rem; border-radius: 14px; background: var(--tarjeta); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.cuenta-caja h3 { margin: 0 0 .3rem; }
+.cuenta-nombre { font-size: 1.25rem; font-weight: 900; margin: 0; }
+.cuenta-form input { letter-spacing: .1em; }
+.cuenta-barra { height: .8rem; border-radius: 99px; background: var(--fondo-calido); overflow: hidden; }
+.cuenta-barra span { display: block; height: 100%; background: linear-gradient(90deg, #f59f00, #e8590c); border-radius: 99px; transition: width .4s; }
+.cuenta-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; max-width: 20rem; margin: .4rem 0 1rem; }
+.cuenta-dia { aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px; background: var(--fondo-calido); font-size: .8rem; color: var(--suave); }
+.cuenta-dia.ok { background: #f76707; color: #fff; font-weight: 800; }
+.cuenta-dia.hoy { outline: 2px solid var(--tinta); }
+.cuenta-reglas { margin: 1rem 0; }
+.cuenta-reglas summary { cursor: pointer; font-weight: 700; }
+.cuenta-lista { width: 100%; margin: .4rem 0; font: inherit; padding: .5rem; border-radius: 10px; border: 1px solid #ccc; background: var(--tarjeta); color: var(--tinta); box-sizing: border-box; }
+.cupon { margin: .7rem auto 0; padding: .7rem .8rem; border-radius: 12px; font-size: .95rem; }
+.cupon p { margin: .15rem 0; }
+.cupon.ok { background: linear-gradient(135deg, #fff3bf, #ffe8cc); border: 2px solid #f08c00; color: #5c3b00; }
+.cupon.pista, .cupon.cargando { background: var(--tinte); }
+.cupon.mal { background: #fff5f5; color: #c92a2a; }
+.cupon-titulo { font-weight: 900; font-size: 1.1rem; }
+.cupon-codigo { font-family: ui-monospace, monospace; font-size: 1.8rem; font-weight: 900; letter-spacing: .25em; }
+.cupon-doc { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: .35rem 0; padding: .5rem .7rem; border-radius: 10px; border-left: 5px solid #adb5bd; background: var(--tarjeta); }
+.cupon-doc.valido { border-left-color: #2b8a3e; }
+.cupon-doc.canjeado { border-left-color: #1971c2; opacity: .85; }
+.cupon-doc.no-cuenta { border-left-color: #e03131; }
+.cupon-doc-cod { font-family: ui-monospace, monospace; font-weight: 800; letter-spacing: .08em; width: 100%; }
+.cupon-doc .boton-claro { margin-left: auto; }
+html.oscuro .cupon.ok { background: #4a3500; color: #ffe8cc; }
+html.oscuro .cupon.mal { background: #3b1219; color: #ffa8a8; }
+.juegos-cuenta .boton-claro { white-space: normal; max-width: 100%; }
