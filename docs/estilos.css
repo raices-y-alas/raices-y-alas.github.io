@@ -772,3 +772,17 @@ body.juego-abierto { padding-bottom: 4rem; }
 .maraton-barra > span { white-space: nowrap; }
 body.con-maraton { padding-bottom: 5rem; }
 body.con-maraton .aviso-insignia { bottom: 5.2rem; }
+/* Juego del día */
+.juego-dia { display: flex; align-items: center; gap: .9rem; padding: .9rem 1rem; margin: 0 0 1rem; border-radius: 18px; background: linear-gradient(135deg, #5f3dc4, #0b7285); color: #fff; box-shadow: 0 6px 18px rgba(95,61,196,.25); }
+.juego-dia[hidden] { display: none; }
+.juego-dia .jd-ico { font-size: 2.6rem; line-height: 1; }
+.juego-dia > div { flex: 1; }
+.juego-dia p { margin: 0; }
+.juego-dia .conv-tema { color: #ffe066; }
+.juego-dia .jd-nombre { font-size: 1.2rem; font-weight: 800; }
+.juego-dia .jd-desc { font-size: .92rem; opacity: .9; }
+.juego-dia .boton { background: #fff; color: #5f3dc4; white-space: nowrap; }
+.juego-tile { position: relative; }
+.juego-tile.es-dia { outline: 3px solid #f59f00; }
+.badge-dia { position: absolute; top: -.6rem; right: .8rem; background: #f59f00; color: #212529; font-size: .75rem; font-weight: 800; padding: .15rem .55rem; border-radius: 999px; }
+.juegos-inicio .juego-dia { background: rgba(255,255,255,.16); box-shadow: none; }

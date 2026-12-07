@@ -217,6 +217,7 @@
 
   // ---------- Modo profe: el docente elige desde su panel el juego (y la materia) para toda la clase ----------
   var fijaMateria = {
+    repaso: function (m) { repEstado.materia = m; },
     memorama: function (m) { memoEstado.materia = m; memoEstado.set = 0; },
     sopa: function (m) { sopaEstado.materia = m; },
     palabra: function (m) { palEstado.materia = m; },
@@ -1137,7 +1138,81 @@
     turnoNuevo();
   }
 
-  var juegos = { progreso: progresoPagina, maraton: maratonPagina, reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
+  // ---------- Modo repaso: mezcla preguntas de varios juegos de una materia ----------
+  var repEstado = { materia: MATERIAS[0].n, cuantas: 15 };
+  var MATERIA_RETO = { "Biología": "Ecología y medio ambiente", "Ciencias": "Ecología y medio ambiente" };
+  function bancoRepaso(mat) {
+    var fuentes = [], ingles = mat === "Inglés";
+    var retos = [];
+    (D.retos || []).forEach(function (r) { if ((MATERIA_RETO[r.materia] || r.materia) === mat) r.preguntas.forEach(function (q) { retos.push({ f: r.titulo, p: q.p, ops: q.opciones, r: q.r, ex: q.explica }); }); });
+    fuentes.push(retos);
+    fuentes.push(((D.vof || {})[mat] || []).map(function (v) { return { f: "Verdadero o falso", p: v[0], ops: ["Verdadero", "Falso"], r: v[1] ? 0 : 1, ex: v[2] || "" }; }));
+    var terminos = [].concat((D.ahorcado || {})[mat] || [], (D.palabra || {})[mat] || []), vistos = {};
+    terminos = terminos.filter(function (t) { var k = norm(t[0]); if (vistos[k]) return false; vistos[k] = 1; return true; });
+    fuentes.push(terminos.map(function (t) {
+      var otros = mezcla(terminos.filter(function (x) { return x !== t; })).slice(0, 3).map(function (x) { return x[0]; });
+      var ops = mezcla([t[0]].concat(otros));
+      return { f: "Vocabulario", p: ingles ? "¿Cómo se dice en inglés: «" + t[1] + "»?" : "¿Qué término es? " + t[1], ops: ops, r: ops.indexOf(t[0]), ex: t[0] + (ingles ? " = " : ": ") + t[1] };
+    }).filter(function (q) { return q.ops.length >= 2; }));
+    var clas = [];
+    (D.clasifica || []).forEach(function (c) { if (c.materia === mat) c.tarjetas.forEach(function (t) { clas.push({ f: c.titulo, p: (ingles ? "Is «" + t[0] + "» " : "¿«" + t[0] + "» es ") + c.lados[0].toLowerCase() + (ingles ? " or " : " o ") + c.lados[1].toLowerCase() + "?", ops: c.lados, r: t[1], ex: c.regla || (t[0] + " → " + c.lados[t[1]]) }); }); });
+    fuentes.push(clas);
+    // Reparte por turnos entre las fuentes para que haya de todo.
+    fuentes = fuentes.map(function (f) { return mezcla(f); }).filter(function (f) { return f.length; });
+    var out = [], i = 0;
+    while (fuentes.some(function (f) { return f.length; })) { var f = fuentes[i % fuentes.length]; if (f.length) out.push(f.shift()); i++; }
+    return out;
+  }
+  function repaso() {
+    var st = repEstado, m = materia(st.materia);
+    cabecera("Modo repaso", "Preguntas de varios juegos mezcladas para repasar antes del examen. Después de cada una ves la explicación.");
+    panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; repaso(); }));
+    var fila = el("div", "chips");
+    [10, 15, 20].forEach(function (k) { var c = el("button", "chip" + (st.cuantas === k ? " activo" : ""), k + " preguntas"); c.onclick = function () { st.cuantas = k; repaso(); }; fila.appendChild(c); });
+    panel.appendChild(fila);
+    var lista = bancoRepaso(st.materia).slice(0, st.cuantas), n = 0, bien = 0, fallos = [];
+    var caja = el("div", "quiz"); tema(caja, m); panel.appendChild(caja);
+    if (!lista.length) { caja.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
+    function pregunta() {
+      var q = lista[n];
+      caja.innerHTML = "";
+      caja.appendChild(el("p", "quiz-avance", "Pregunta " + (n + 1) + " de " + lista.length + " · " + q.f));
+      caja.appendChild(el("p", "quiz-pregunta", q.p));
+      var ops = el("div", "quiz-opciones"); caja.appendChild(ops);
+      var fb = el("p", "quiz-explica");
+      q.ops.forEach(function (o, i) {
+        var b = el("button", "opcion", o);
+        b.onclick = function () {
+          ops.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === q.r) x.classList.add("correcta"); });
+          if (i === q.r) { bien++; fb.textContent = "¡Correcto! " + q.ex; }
+          else { b.classList.add("incorrecta"); fallos.push(q); fb.textContent = "La respuesta es «" + q.ops[q.r] + "». " + q.ex; }
+          caja.appendChild(fb);
+          var sig = el("button", "boton", n + 1 < lista.length ? "Siguiente →" : "Ver resultado");
+          sig.onclick = function () { n++; n < lista.length ? pregunta() : final(); };
+          caja.appendChild(sig);
+          sig.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+        ops.appendChild(b);
+      });
+    }
+    function final() {
+      caja.innerHTML = "";
+      caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length));
+      var pct = Math.round(bien * 100 / lista.length);
+      caja.appendChild(el("p", null, pct >= 90 ? "¡Listo para el examen!" : pct >= 70 ? "Vas bien. Repasa las que fallaste." : "Todavía te falta. Lee las explicaciones y vuelve a intentarlo."));
+      if (pct >= 90) fiesta();
+      if (fallos.length) {
+        caja.appendChild(el("p", "papa-etiqueta", "Para repasar"));
+        var ul = el("ul", "clas-errores");
+        fallos.forEach(function (q) { var li = el("li"); li.appendChild(el("strong", null, q.p + " ")); li.appendChild(document.createTextNode("→ " + q.ops[q.r] + ". " + q.ex)); ul.appendChild(li); });
+        caja.appendChild(ul);
+      }
+      constancia(caja, "Modo repaso (" + lista.length + " preguntas)", st.materia, bien + " de " + lista.length + " correctas (" + pct + " %)", bien);
+      var o = el("button", "boton", "Otro repaso"); o.onclick = repaso; caja.appendChild(o);
+    }
+    pregunta();
+  }
+  var juegos = { progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % D.retos.length) + D.retos.length) % D.retos.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
     cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas(api(), arg); } };
   function api() {
     return { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, explosion: explosion,

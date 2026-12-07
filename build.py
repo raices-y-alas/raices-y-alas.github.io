@@ -603,8 +603,35 @@ def convocatorias_inicio(convs):
 </section>"""
 
 
+# Juego del día: rota solo cada día (hora del centro de México) en la portada y en Juegos.
+JUEGO_DIA = [
+    ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),
+    ("vof", "⚡", "Verdadero o falso relámpago", "60 segundos para responder todas las que puedas."),
+    ("palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos."),
+    ("clasifica", "👆", "Clasifica rápido", "Desliza cada tarjeta a su lado lo más rápido que puedas."),
+    ("ahorcado", "🌱", "Ahorcado científico", "Adivina el término antes de que la planta pierda sus hojas."),
+    ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
+    ("sopa", "🔤", "Sopa de letras", "Encuentra las palabras escondidas de cada materia."),
+    ("ecuacion", "⚖️", "Balancea la ecuación", "Ajusta los coeficientes hasta que cuadren los átomos."),
+    ("habla", "🗣️", "Habla y gana", "Mira la imagen y dila en inglés con el micrófono."),
+    ("repaso", "📚", "Modo repaso", "Preguntas de varios juegos de una materia, con explicación."),
+    ("dictado", "🎧", "Dictado en inglés", "Escucha y escribe lo que oyes."),
+    ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
+]
+SCRIPT_JUEGO_DIA = "<script>(function(){var J=" + json.dumps([list(x) for x in JUEGO_DIA], ensure_ascii=False) + ";var d=Math.floor((Date.now()-216e5)/864e5),j=J[((d%J.length)+J.length)%J.length];var c=document.getElementById('juego-dia');if(c){c.querySelector('.jd-ico').textContent=j[1];c.querySelector('.jd-nombre').textContent=j[2];c.querySelector('.jd-desc').textContent=j[3];c.querySelector('a').href=c.dataset.base+'#'+j[0];c.hidden=false;}var t=document.querySelector('.juego-tile.juego-'+j[0]);if(t){t.classList.add('es-dia');var b=document.createElement('span');b.className='badge-dia';b.textContent='Juego del día';t.appendChild(b);}})();</script>"
+
+
+def juego_dia_html(base):
+    return f"""<div id="juego-dia" class="juego-dia" data-base="{base}" hidden>
+  <span class="jd-ico"></span>
+  <div><p class="conv-tema">🎮 Juego del día</p><p class="jd-nombre"></p><p class="jd-desc"></p></div>
+  <a class="boton" href="{base}">Jugar</a>
+</div>"""
+
+
 def juegos_inicio():
     return """<section class="juegos-inicio">
+  """ + juego_dia_html("juegos.html") + """
   <div class="juegos-texto">
     <p class="conv-tema">🎯 Reto de la semana</p>
     <h2 id="reto-titulo">Pon a prueba lo que sabes</h2>
@@ -639,6 +666,7 @@ def construir_juegos(datos):
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
     tiles = [
         ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
+        ("repaso", "📚", "Modo repaso", "Antes del examen: preguntas de varios juegos de una materia, con explicación."),
         ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),
         ("palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos. Las letras te dan pistas."),
         ("sopa", "🔤", "Sopa de letras", "Encuentra 8 palabras escondidas de cada materia."),
@@ -663,11 +691,13 @@ def construir_juegos(datos):
   <div id="juegos-ajustes" class="juegos-ajustes"></div>
   <div id="clase-barra" class="clase-barra"></div>
   <div id="juegos-tema" class="juegos-tema"></div>
+  {juego_dia_html("")}
   <div class="juegos-menu">{menu}</div>
 </section>
 <link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
+{SCRIPT_JUEGO_DIA}
 <p class="creditos-juegos"><a href="clase.html">Panel del docente: registro de clase</a></p>
 <p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.</p>
 {script_nube()}
@@ -778,6 +808,7 @@ def construir_inicio(trabajos):
 {convocatorias_inicio(cargar_yaml('convocatorias.yaml', []))}
 {material_inicio(cargar_material(), base)}
 {SCRIPT_CONVOCATORIAS}
+{SCRIPT_JUEGO_DIA}
 <script>window.JUEGOS = {json.dumps({'retos': [{'titulo': r['titulo'], 'materia': r['materia']} for r in cargar_yaml('juegos.yaml', {}).get('retos', [])]}, ensure_ascii=False)};(function(){{var R=window.JUEGOS.retos;if(!R.length)return;var s=Math.floor(((Date.now()-216e5)/864e5+3)/7);var r=R[((s%R.length)+R.length)%R.length];document.getElementById('reto-titulo').textContent=r.titulo+' · '+r.materia;}})();</script>"""
     datos = [{
         "@context": "https://schema.org",
