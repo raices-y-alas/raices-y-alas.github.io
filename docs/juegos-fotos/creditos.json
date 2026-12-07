@@ -331,5 +331,149 @@
   "fuente": "https://commons.wikimedia.org/wiki/File:London,_Greenwich,_Royal_Greenwich_Observatory_--_2016_--_4745-6-8.jpg",
   "archivo": "midnight.jpg",
   "descartadas": []
+ },
+ "desk": {
+  "titulo": "File:Tveten skole Porsgrunn Norway Gammel liten skolepult Pult Skolebenk Tre Benk Stol Skrivepult Old small wooden school room bench writing desk 2020-01-20 DSC02000.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Wolfmann",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tveten_skole_Porsgrunn_Norway_Gammel_liten_skolepult_Pult_Skolebenk_Tre_Benk_Stol_Skrivepult_Old_small_wooden_school_room_bench_writing_desk_2020-01-20_DSC02000.jpg",
+  "archivo": "desk.jpg",
+  "descartadas": []
+ },
+ "kitchen": {
+  "titulo": "File:Modern kitchen gnangarra.JPG",
+  "licencia": "CC BY 2.5 au",
+  "autor": "User:Gnangarra",
+  "licencia_url": "https://creativecommons.org/licenses/by/2.5/au/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Modern_kitchen_gnangarra.JPG",
+  "archivo": "kitchen.jpg",
+  "descartadas": []
+ },
+ "bathroom": {
+  "titulo": "File:Bathtub of Khan Pool Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Basile Morin",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bathtub_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+  "archivo": "bathroom.jpg",
+  "descartadas": []
+ },
+ "living room": {
+  "titulo": "File:Couch-furniture-living-room-sofa (24300293356).jpg",
+  "licencia": "CC0",
+  "autor": "www.Pixel.la Free Stock Photos",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Couch-furniture-living-room-sofa_(24300293356).jpg",
+  "archivo": "living-room.jpg",
+  "descartadas": []
+ },
+ "pillow": {
+  "titulo": "File:44 Made bed with richly decorated pillows and ornate bedspread.jpg",
+  "licencia": "CC BY 3.0",
+  "autor": "Marek Ślusarczyk (Tupungato) Photo portfolio",
+  "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:44_Made_bed_with_richly_decorated_pillows_and_ornate_bedspread.jpg",
+  "archivo": "pillow.jpg",
+  "descartadas": []
+ },
+ "towel": {
+  "titulo": "File:Towels on shelves 03.jpg",
+  "licencia": "CC0",
+  "autor": "Ата",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Towels_on_shelves_03.jpg",
+  "archivo": "towel.jpg",
+  "descartadas": []
+ },
+ "stove": {
+  "titulo": "File:Gas stove burner flame.jpg",
+  "licencia": "CC0",
+  "autor": "Lisafern",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Gas_stove_burner_flame.jpg",
+  "archivo": "stove.jpg",
+  "descartadas": []
+ },
+ "dinner": {
+  "titulo": "File:A brunch at Capel Manor College Gardens Enfield London England.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Acabashi",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:A_brunch_at_Capel_Manor_College_Gardens_Enfield_London_England.jpg",
+  "archivo": "dinner.jpg",
+  "descartadas": []
+ },
+ "corner": {
+  "titulo": "File:Juist, Bahnhofstraße -- 2014 -- 3684-8.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Dietmar Rabich",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Juist,_Bahnhofstra%C3%9Fe_--_2014_--_3684-8.jpg",
+  "archivo": "corner.jpg",
+  "descartadas": []
+ },
+ "water bottle": {
+  "titulo": "File:Botella plástica con agua.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Rjcastillo",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Botella_pl%C3%A1stica_con_agua.jpg",
+  "archivo": "water-bottle.jpg",
+  "descartadas": []
+ },
+ "lunch box": {
+  "titulo": "File:Heart shaped sandwich lunch box with cumcumbers and hummus (8459976360).jpg",
+  "licencia": "CC BY 2.0",
+  "autor": "Melissa",
+  "licencia_url": "https://creativecommons.org/licenses/by/2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Heart_shaped_sandwich_lunch_box_with_cumcumbers_and_hummus_(8459976360).jpg",
+  "archivo": "lunch-box.jpg",
+  "descartadas": []
+ },
+ "water park": {
+  "titulo": "File:Water slide, Ada East (P1090930).jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Matti Blume",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Water_slide,_Ada_East_(P1090930).jpg",
+  "archivo": "water-park.jpg",
+  "descartadas": []
+ },
+ "zoo": {
+  "titulo": "File:Giraffe in San Diego Zoo.jpg",
+  "licencia": "CC BY-SA 3.0",
+  "autor": "Bgag",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Giraffe_in_San_Diego_Zoo.jpg",
+  "archivo": "zoo.jpg",
+  "descartadas": []
+ },
+ "cave": {
+  "titulo": "File:2015 Jaskinia Niedźwiedzia w Kletnie, szata naciekowa 26.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Jacek Halicki",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:2015_Jaskinia_Nied%C5%BAwiedzia_w_Kletnie,_szata_naciekowa_26.jpg",
+  "archivo": "cave.jpg",
+  "descartadas": []
+ },
+ "yogurt": {
+  "titulo": "File:Cup of Frozen Yogurt (15840156083).jpg",
+  "licencia": "CC BY-SA 2.0",
+  "autor": "Willis Lam",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cup_of_Frozen_Yogurt_(15840156083).jpg",
+  "archivo": "yogurt.jpg",
+  "descartadas": []
+ },
+ "carton": {
+  "titulo": "File:Hood milk package (26110911).jpg",
+  "licencia": "CC BY-SA 3.0",
+  "autor": "Will Szal",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Hood_milk_package_(26110911).jpg",
+  "archivo": "carton.jpg",
+  "descartadas": []
  }
 }
