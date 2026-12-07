@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
-<link rel="stylesheet" href="estilos.css?v=66b149d7">
+<link rel="stylesheet" href="estilos.css?v=5b350f21">
 </head>
 <body>
 <header class="barra">
@@ -47,7 +47,7 @@
   <div id="panel-acc" class="panel-acc" role="dialog" aria-label="Accesibilidad" hidden></div>
 </header>
 <main>
-<figure class="foto-cabecera"><img src="fotos/banner-trabajos.jpg" alt="" width="1280" height="400"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Scanning_electron_microscope_-_UFCH_JH_(2020)_01.jpg" target="_blank" rel="noopener">Tadeáš Bednarz</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</figcaption></figure><h1 class="titulo-muro">Trabajos</h1>
+<figure class="foto-cabecera"><picture><source type="image/webp" srcset="fotos/banner-trabajos-640.webp 640w, fotos/banner-trabajos-1280.webp 1280w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="fotos/banner-trabajos.jpg" alt="" width="1280" height="400" fetchpriority="high"></picture><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Scanning_electron_microscope_-_UFCH_JH_(2020)_01.jpg" target="_blank" rel="noopener">Tadeáš Bednarz</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</figcaption></figure><h1 class="titulo-muro">Trabajos</h1>
 <p class="nota-reco">Escritos, carteles y proyectos de alumnos. Lee, descarga y comparte.</p>
 <div class="inicio">
   <section class="muro" aria-label="Publicaciones">
@@ -83,7 +83,7 @@
   </header>
   <h3><a href="trabajos/ejemplo-cartel-murcielagos.html">Murciélagos magueyeros: los polinizadores de la noche</a></h3>
   <p class="resumen">Cartel sobre los murciélagos que polinizan agaves y cactos. Cuenta cómo una de sus especies pasó de menos de mil individuos en 1988 a cerca de 200,000 en 2018.</p>
-  <a href="trabajos/ejemplo-cartel-murcielagos.html"><img class="post-imagen" src="trabajos/medios/ejemplo-cartel-murcielagos.jpg" alt="" loading="lazy"></a>
+  <a href="trabajos/ejemplo-cartel-murcielagos.html"><picture><source type="image/webp" srcset="trabajos/medios/ejemplo-cartel-murcielagos-480.webp 480w, trabajos/medios/ejemplo-cartel-murcielagos-960.webp 960w" sizes="(max-width: 700px) 100vw, 600px"><img src="trabajos/medios/ejemplo-cartel-murcielagos.jpg" class="post-imagen" alt="" loading="lazy" decoding="async"></picture></a>
   <footer class="post-acciones">
     <a class="accion" href="trabajos/ejemplo-cartel-murcielagos.html">Leer completo</a>
     <a class="accion" href="trabajos/pdf/ejemplo-cartel-murcielagos.pdf" download>⬇ PDF</a>
@@ -101,7 +101,7 @@
   </header>
   <h3><a href="trabajos/ejemplo-proyecto-dureza.html">¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua</a></h3>
   <p class="resumen">Proyecto de laboratorio que mide la dureza del agua de la llave, de garrafón y de lluvia con una titulación con EDTA, y compara los resultados con el límite de la NOM-127-SSA1-2021.</p>
-  <a href="trabajos/ejemplo-proyecto-dureza.html"><img class="post-imagen" src="trabajos/medios/ejemplo-proyecto-dureza-grafica.png" alt="" loading="lazy"></a>
+  <a href="trabajos/ejemplo-proyecto-dureza.html"><picture><source type="image/webp" srcset="trabajos/medios/ejemplo-proyecto-dureza-grafica-480.webp 480w, trabajos/medios/ejemplo-proyecto-dureza-grafica-786.webp 786w" sizes="(max-width: 700px) 100vw, 600px"><img src="trabajos/medios/ejemplo-proyecto-dureza-grafica.png" class="post-imagen" alt="" loading="lazy" decoding="async"></picture></a>
   <footer class="post-acciones">
     <a class="accion" href="trabajos/ejemplo-proyecto-dureza.html">Leer completo</a>
     <a class="accion" href="trabajos/pdf/ejemplo-proyecto-dureza.pdf" download>⬇ PDF</a>
@@ -196,6 +196,6 @@
 <script src="accesibilidad.js?v=4c2442f5" defer></script>
 <script src="animaciones.js?v=61d6f41f" defer></script>
 <script src="instalar.js?v=bf8d3de8" defer></script>
-<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body>
 </html>

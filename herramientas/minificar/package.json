@@ -1,0 +1,8 @@
+{
+  "name": "raices-minificar",
+  "private": true,
+  "description": "esbuild para que build.py minifique JS y CSS del sitio (npm install aquí una vez).",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

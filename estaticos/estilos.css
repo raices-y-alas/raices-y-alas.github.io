@@ -169,6 +169,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .resumen-grande { font-size: 1.1rem; color: var(--suave); border-left: 4px solid var(--linea); padding-left: .8rem; }
 .clave { font-size: .9rem; }
 .texto { font-size: 1.05rem; }
+picture { display: contents; } /* <picture> (WebP con respaldo JPG) no cambia el acomodo: la imagen se porta como antes */
 .texto img, .imagen-principal { max-width: 100%; border-radius: 10px; }
 .texto h2 { margin-top: 1.8rem; }
 .cartel img { width: 100%; border-radius: 10px; border: 1px solid var(--linea); }
