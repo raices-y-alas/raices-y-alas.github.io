@@ -909,3 +909,87 @@ body.con-maraton .aviso-insignia { bottom: 5.2rem; }
 .glo-dia p { margin: 0; }
 .glo-mini { display: flex; gap: .4rem; margin-top: .5rem; }
 .glo-mini input { flex: 1; min-width: 0; font: inherit; padding: .55rem .8rem; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); }
+
+/* ---------- Animaciones (estaticos/animaciones.js) ----------
+   Solo con html.anima: la pone el script del <head> si el teléfono no pide "reducir movimiento"
+   y el alumno no las apagó en Juegos → Ajustes. Todo es transform u opacity para ir fluido en celulares sencillos.
+   html.modesto (celulares con poca memoria) quita lo que se repite sin parar. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .barra { view-transition-name: barra; }
+  ::view-transition-old(root) { animation: .18s ease-in both vt-sale; }
+  ::view-transition-new(root) { animation: .28s ease-out both vt-entra; }
+  html.sin-anim::view-transition-old(root), html.sin-anim::view-transition-new(root) { animation: none; }
+
+  /* Aparecer al bajar la página */
+  html.anima .revela { opacity: 0; }
+  html.anima .revela.visto { animation: aparece .6s cubic-bezier(.2, .8, .3, 1.15) var(--retraso, 0ms) both; }
+
+  /* Portada: entrada, manchas que flotan y semillas */
+  html.anima .heroe-texto > * { animation: aparece .7s cubic-bezier(.2, .8, .3, 1.15) both; }
+  html.anima .heroe-texto > :nth-child(2) { animation-delay: .12s; }
+  html.anima .heroe-texto > :nth-child(3) { animation-delay: .24s; }
+  html.anima .heroe-imagen { animation: entra-mancha .9s cubic-bezier(.2, .8, .3, 1.2) .1s both, flota 7s ease-in-out 1s infinite; }
+  html.anima .sobre-imagen { animation: flota 8s ease-in-out -3s infinite; }
+  html.anima .heroe { position: relative; overflow: hidden; }
+  html.anima .heroe > div { position: relative; z-index: 1; }
+  .flotante { position: absolute; bottom: -2.5rem; font-size: 1.5rem; opacity: 0; pointer-events: none; z-index: 0; animation: sube-semilla 13s linear infinite; }
+  html.anima .franja-aviso .boton-claro { animation: llama 2.4s ease-in-out 1.5s 3; }
+
+  /* Botones y enlaces: se levantan y se aplastan al tocarlos */
+  html.anima .boton, html.anima .boton-claro, html.anima .boton-acerca, html.anima .chip, html.anima .accion, html.anima .ajuste {
+    transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), filter .15s, background-color .15s;
+  }
+  html.anima .boton:hover, html.anima .boton-claro:hover, html.anima .boton-acerca:hover, html.anima .chip:hover { transform: translateY(-2px); }
+  html.anima .boton:active, html.anima .boton-claro:active, html.anima .boton-acerca:active, html.anima .chip:active, html.anima .accion:active, html.anima .ajuste:active { transform: scale(.93); }
+  html.anima .barra nav a { position: relative; }
+  html.anima .barra nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: var(--acento); transform: scaleX(0); transition: transform .2s ease-out; }
+  html.anima .barra nav a:hover::after { transform: scaleX(1); }
+  html.anima .marca:hover .marca-nombre { display: inline-block; animation: rebota-marca .5s ease; }
+
+  /* Tarjetas: se levantan, la imagen se acerca y se inclinan un poco con el ratón */
+  html.anima .tarjeta, html.anima .noticia, html.anima .libro-tarjeta, html.anima .juego-tile, html.anima .nat-tarjeta, html.anima .reco, html.anima .convocatoria {
+    transition: transform .25s cubic-bezier(.2, .8, .3, 1.2), box-shadow .25s;
+  }
+  html.anima .noticia:hover, html.anima .libro-tarjeta:hover, html.anima .juego-tile:hover, html.anima .nat-tarjeta:hover, html.anima .reco:hover, html.anima .convocatoria:hover { transform: translateY(-4px); box-shadow: 0 10px 24px #1f24301f; }
+  html.anima .tarjeta.inclina, html.anima .noticia.inclina, html.anima .libro-tarjeta.inclina, html.anima .juego-tile.inclina, html.anima .nat-tarjeta.inclina {
+    transform: perspective(800px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(-4px); transition-duration: .1s;
+  }
+  html.anima .tarjeta .portada, html.anima .noticia-portada img, html.anima .nat-tarjeta img, html.anima .post-imagen img { transition: transform .5s ease; }
+  html.anima .tarjeta:hover .portada, html.anima .noticia:hover .noticia-portada img, html.anima .nat-tarjeta:hover img, html.anima .post-imagen:hover img { transform: scale(1.05); }
+  html.anima .juego-tile:active, html.anima .reco:active { transform: scale(.96); }
+  html.anima .juego-tile:hover .juego-ico, html.anima .ov-caja:hover .ov-emoji, html.anima .noticia:hover .ns-icono { animation: menea .6s ease; }
+  html.anima .juego-tile.es-dia .juego-ico { animation: late-dia 1.6s ease-in-out infinite; }
+
+  /* Brillo que cruza las franjas de color de la portada */
+  html.anima .juegos-inicio, html.anima .noticia-sin-imagen { position: relative; overflow: hidden; }
+  html.anima .juegos-inicio::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, #ffffff30, transparent); transform: translateX(-120%) skewX(-15deg); animation: brillo 5s ease-in-out 1s infinite; }
+  html.anima .noticia-sin-imagen::after { animation: burbuja 6s ease-in-out infinite; }
+
+  /* Chispas al tocar un botón */
+  .chispa { position: fixed; z-index: 99; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; pointer-events: none; animation: chispa .6s cubic-bezier(.1, .7, .3, 1) forwards; }
+
+  /* Barra de lectura en los trabajos (sin JS, en navegadores que la entienden) */
+  @supports (animation-timeline: scroll()) {
+    html.anima body:has(main > .trabajo) .barra::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: linear-gradient(90deg, var(--escrito), var(--acento), var(--cartel)); transform-origin: 0 50%; animation: progreso-lectura linear both; animation-timeline: scroll(root); }
+  }
+
+  html.modesto .heroe-imagen { animation: entra-mancha .9s cubic-bezier(.2, .8, .3, 1.2) .1s both; }
+  html.modesto .sobre-imagen, html.modesto .juegos-inicio::before, html.modesto .noticia-sin-imagen::after, html.modesto .juego-tile.es-dia .juego-ico { animation: none; }
+}
+@keyframes aparece { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes entra-mancha { from { opacity: 0; transform: scale(.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes flota { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(2deg); } }
+@keyframes sube-semilla { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .55; } 85% { opacity: .55; } 100% { transform: translateY(-460px) rotate(200deg); opacity: 0; } }
+@keyframes llama { 0%, 100% { transform: none; } 15% { transform: scale(1.08) rotate(-3deg); } 30% { transform: scale(1.08) rotate(3deg); } 45% { transform: none; } }
+@keyframes rebota-marca { 30% { transform: translateY(-4px) scale(1.04); } 60% { transform: translateY(1px); } }
+@keyframes menea { 20% { transform: rotate(-12deg) scale(1.1); } 45% { transform: rotate(10deg) scale(1.1); } 70% { transform: rotate(-5deg); } }
+@keyframes late-dia { 50% { transform: scale(1.12); } }
+@keyframes brillo { 0% { transform: translateX(-120%) skewX(-15deg); } 40%, 100% { transform: translateX(300%) skewX(-15deg); } }
+@keyframes burbuja { 50% { transform: translate(-14px, -10px) scale(1.15); } }
+@keyframes chispa { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+@keyframes progreso-lectura { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes vt-sale { to { opacity: 0; } }
+@keyframes vt-entra { from { opacity: 0; transform: translateY(10px); } }
+@media print { .revela { opacity: 1 !important; animation: none !important; } .flotante, .chispa { display: none; } }
