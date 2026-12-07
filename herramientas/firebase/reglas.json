@@ -9,10 +9,12 @@
     },
     "clases": {
       "$c": {
-        ".read": "auth != null && data.child('docente').val() === auth.uid",
-        ".write": "auth != null && ((!data.exists() && newData.child('docente').val() === auth.uid) || data.child('docente').val() === auth.uid)",
+        ".read": "auth != null && auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3'",
+        ".write": "auth != null && auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3'",
         ".validate": "$c.matches(/^[A-Z0-9]{5}$/)",
-        "abierta": { ".read": "auth != null" },
+        "abierta": {
+          ".read": "auth != null"
+        },
         "resultados": {
           "$r": {
             ".write": "auth != null && !data.exists() && root.child('clases').child($c).child('abierta').val() === true",
