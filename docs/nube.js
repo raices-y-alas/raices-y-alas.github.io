@@ -174,6 +174,11 @@ window.RANube = (function () {
     cupon: function (c, k, d) { d.t = ahora(); return BD.get("cupones/" + c + "/" + k).then(function (ya) { if (ya) throw new Error("repetido"); return uno("cupones/" + c + "/" + k, d); }).then(function () { return d; }); },
     misCupones: function (c) { return BD.get("cupones/" + c); },
     misConstancias: function (c) { return BD.get("constancias/" + c); },
+    // Perfil (avatar, color y título) y compras de la tienda cosmética: puntos/perfil/<C>, puntos/tienda/<C>/<artículo> = { c, t }
+    miPerfil: function (c) { return BD.get("perfil/" + c); },
+    ponPerfil: function (c, v) { return uno("perfil/" + c, v); },
+    miTienda: function (c) { return BD.get("tienda/" + c); },
+    compra: function (c, id, costo) { return uno("tienda/" + c + "/" + id, { c: costo, t: ahora() }); },
     // Misiones semanales: puntos/misiones/<id> = { g (grupo o ""), tipo, v, n, p, txt, desde, hasta }
     misiones: function () { return BD.get("misiones"); },
     ponMision: function (id, v) { return uno("misiones/" + id, v); },
@@ -187,7 +192,7 @@ window.RANube = (function () {
     // Cambios del docente en las claves (grupo, ciclo, baja, historial). cambios = { "claves/ANA27/g": "Inglés IV A", ... }
     cambia: function (cambios) { return BD.upd(cambios); },
     restablece: function (c) { var o = {}; o["pins/" + c] = null; o["sesiones/" + c] = null; o["claves/" + c + "/p"] = false; return BD.upd(o); },
-    borra: function (c) { var o = {}; ["claves", "pins", "sesiones", "dias", "cupones", "constancias", "errores"].forEach(function (k) { o[k + "/" + c] = null; }); return BD.upd(o); },
+    borra: function (c) { var o = {}; ["claves", "pins", "sesiones", "dias", "cupones", "constancias", "errores", "perfil", "tienda"].forEach(function (k) { o[k + "/" + c] = null; }); return BD.upd(o); },
     canjea: function (c, k, si) { return uno("cupones/" + c + "/" + k + "/c", si ? ahora() : null); }
   };
   // Salas de juego multijugador (salas/<CÓDIGO>): cartas y papa caliente.

@@ -108,6 +108,22 @@
         "$m": {
           ".validate": "newData.child('n').isNumber() && newData.child('p').isNumber() && newData.child('p').val() >= 1 && newData.child('p').val() <= 3 && newData.child('desde').isNumber() && newData.child('hasta').isNumber()"
         }
+      },
+      "perfil": {
+        "$c": {
+          ".read": "auth != null && root.child('puntos').child('sesiones').child($c).child(auth.uid).exists()",
+          ".write": "auth != null && root.child('puntos').child('sesiones').child($c).child(auth.uid).exists()",
+          ".validate": "!newData.exists() || ((!newData.child('av').exists() || (newData.child('av').isString() && newData.child('av').val().length <= 20)) && (!newData.child('co').exists() || (newData.child('co').isString() && newData.child('co').val().length <= 20)) && (!newData.child('ti').exists() || (newData.child('ti').isString() && newData.child('ti').val().length <= 20)))"
+        }
+      },
+      "tienda": {
+        "$c": {
+          ".read": "auth != null && root.child('puntos').child('sesiones').child($c).child(auth.uid).exists()",
+          "$i": {
+            ".write": "!data.exists() && auth != null && root.child('puntos').child('sesiones').child($c).child(auth.uid).exists()",
+            ".validate": "$i.matches(/^[a-z]{2}-[a-z]{2,15}$/) && newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('c').val() <= 1000"
+          }
+        }
       }
     }
   }

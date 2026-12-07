@@ -119,10 +119,63 @@
   var CAJAS = [1, 3, 7, 14, 30];
   function pendientes(cuad, hoyK) { hoyK = hoyK || dia(); return Object.keys(cuad || {}).filter(function (k) { return (cuad[k].p || "0") <= hoyK; }); }
 
+  // Tienda cosmética: se paga con semillas 🌱 que salen de jugar (no tocan la calificación).
+  // [id, tipo (av avatar | co color | ti título), valor, nombre, costo]
+  var TIENDA = [
+    ["av-semilla", "av", "🌱", "Semilla", 0], ["av-libro", "av", "📘", "Libro", 0], ["av-estrella", "av", "⭐", "Estrella", 0],
+    ["av-zorro", "av", "🦊", "Zorro", 30], ["av-buho", "av", "🦉", "Búho", 30], ["av-tortuga", "av", "🐢", "Tortuga", 30],
+    ["av-pulpo", "av", "🐙", "Pulpo", 50], ["av-dino", "av", "🦖", "Dinosaurio", 50], ["av-hongo", "av", "🍄", "Hongo", 50],
+    ["av-nopal", "av", "🌵", "Nopal", 60], ["av-mariposa", "av", "🦋", "Mariposa monarca", 70], ["av-cohete", "av", "🚀", "Cohete", 80],
+    ["av-matraz", "av", "🧪", "Matraz", 80], ["av-adn", "av", "🧬", "ADN", 100], ["av-planeta", "av", "🪐", "Planeta", 120], ["av-corona", "av", "👑", "Corona", 200],
+    ["co-verde", "co", "#2b8a3e", "Verde bosque", 0], ["co-morado", "co", "#7048e8", "Morado", 20], ["co-azul", "co", "#1971c2", "Azul", 20],
+    ["co-naranja", "co", "#e8590c", "Naranja", 20], ["co-rosa", "co", "#d6336c", "Rosa", 40], ["co-turquesa", "co", "#0c8599", "Turquesa", 40],
+    ["co-noche", "co", "linear-gradient(135deg,#364fc7,#862e9c)", "Noche estrellada", 100], ["co-oro", "co", "linear-gradient(135deg,#e67700,#fcc419)", "Dorado", 150],
+    ["ti-aprendiz", "ti", "Aprendiz", "Aprendiz", 0], ["ti-curioso", "ti", "Mente curiosa", "Mente curiosa", 25], ["ti-explorador", "ti", "Explorador del saber", "Explorador del saber", 40],
+    ["ti-cientifico", "ti", "Pequeño gran científico", "Pequeño gran científico", 60], ["ti-poliglota", "ti", "Políglota en camino", "Políglota en camino", 80],
+    ["ti-imparable", "ti", "Imparable", "Imparable", 120], ["ti-leyenda", "ti", "Leyenda de Raíces y Alas", "Leyenda de Raíces y Alas", 250]
+  ];
+  function articulo(id) { for (var i = 0; i < TIENDA.length; i++) if (TIENDA[i][0] === id) return TIENDA[i]; return null; }
+  // Semillas: 1 por juego terminado con cuenta, +2 si se ganó en difícil, +5 por día con la misión cumplida. Menos lo gastado.
+  function semillas(cons, dias, tienda) {
+    var g = 0, gast = 0;
+    Object.keys(cons || {}).forEach(function (k) { var x = cons[k]; if (!x) return; g += 1; if (x.ok && x.dif) g += 2; });
+    Object.keys(dias || {}).forEach(function (k) { if (cumplido(dias, k)) g += 5; });
+    Object.keys(tienda || {}).forEach(function (k) { gast += (tienda[k] && tienda[k].c) || 0; });
+    return { ganadas: g, gastadas: gast, saldo: g - gast };
+  }
+  // Logros de la cuenta (se calculan con lo guardado en la nube).
+  var LOGROS = [
+    ["racha7", "🔥", "Una semana", "7 días seguidos con la misión cumplida", function (s) { return s.mejor >= 7; }],
+    ["racha30", "🌋", "Un mes imparable", "30 días seguidos", function (s) { return s.mejor >= 30; }],
+    ["racha100", "💯", "Cien días", "100 días seguidos", function (s) { return s.mejor >= 100; }],
+    ["juegos50", "🎮", "Jugador constante", "50 juegos terminados con tu cuenta", function (s) { return s.juegos >= 50; }],
+    ["juegos200", "🏆", "Maratonista", "200 juegos terminados", function (s) { return s.juegos >= 200; }],
+    ["dificil10", "🔴", "Sin miedo", "10 juegos ganados en difícil", function (s) { return s.dificil >= 10; }],
+    ["cap1", "📖", "Primer capítulo", "Dominar un capítulo del libro", function (s) { return s.caps >= 1; }],
+    ["cap7", "📚", "Lector de fondo", "Dominar 7 capítulos", function (s) { return s.caps >= 7; }],
+    ["cap28", "🎓", "Libro completo", "Dominar los 28 capítulos", function (s) { return s.caps >= 28; }],
+    ["b1", "🗣️", "Ya me defiendo", "Aprobar el examen B1", function (s) { return s.nivel >= 2; }],
+    ["b2", "🌍", "Inglés fluido", "Aprobar el examen B2", function (s) { return s.nivel >= 3; }],
+    ["cupones", "🎟", "Cazador de cupones", "Llegar al tope de cupones en un parcial", function (s) { return s.tope; }],
+    ["mision", "🗓", "Misión cumplida", "Reclamar el cupón de una misión semanal", function (s) { return s.misiones >= 1; }]
+  ];
+  function datosLogros(dias, cons, cups, parcial) {
+    var ra = racha(dias), nv = nivel(cons), caps = capitulos(cons), dif = 0, mis = 0;
+    Object.keys(cons || {}).forEach(function (k) { if (cons[k] && cons[k].ok && cons[k].dif) dif++; });
+    Object.keys(cups || {}).forEach(function (k) { if (cups[k] && cups[k].mi) mis++; });
+    return { mejor: ra.mejor, juegos: Object.keys(cons || {}).length, dificil: dif, caps: Object.keys(caps).filter(function (n) { return caps[n].domina; }).length,
+      nivel: nv.alto ? NIVELES.indexOf(nv.alto.n) : -1, tope: revisa(cups, parcial).suma >= REGLAS.tope, misiones: mis };
+  }
+  function logros(s) { return LOGROS.map(function (l) { return { id: l[0], ico: l[1], n: l[2], d: l[3], ok: !!l[4](s) }; }); }
+  function avatar(perfil) {
+    var av = articulo(perfil && perfil.av), co = articulo(perfil && perfil.co);
+    return { ico: av ? av[2] : "🌱", fondo: co ? co[2] : "#2b8a3e", titulo: perfil && articulo(perfil.ti) ? articulo(perfil.ti)[2] : "Aprendiz" };
+  }
+
   function idError(q) { var h = 2166136261; q = String(q); for (var i = 0; i < q.length; i++) { h ^= q.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return "e" + h.toString(36); }
 
   var base = {
-    REGLAS: REGLAS, DOMINA: DOMINA, TIPOS_MISION: TIPOS_MISION, textoMision: textoMision, avanceMision: avanceMision, misionesPara: misionesPara, capitulos: capitulos, nivel: nivel, idError: idError, TABLA: TABLA, dia: dia, diaAntes: diaAntes, racha: racha, revisa: revisa, valor: valor, cumplido: cumplido,
+    REGLAS: REGLAS, DOMINA: DOMINA, TIENDA: TIENDA, semillas: semillas, logros: logros, datosLogros: datosLogros, avatar: avatar, TIPOS_MISION: TIPOS_MISION, textoMision: textoMision, avanceMision: avanceMision, misionesPara: misionesPara, capitulos: capitulos, nivel: nivel, idError: idError, TABLA: TABLA, dia: dia, diaAntes: diaAntes, racha: racha, revisa: revisa, valor: valor, cumplido: cumplido,
     // Clave corta de alumno: hasta 4 letras del nombre + 2 números (por ejemplo ANA27). No se repite entre grupos.
     clave: function (nombre, usadas) {
       var limpia = String(nombre || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z ]/g, "");
@@ -148,7 +201,7 @@
           return nube().dia(c.c, k, j).then(function () {
             dias = dias || {}; dias[k] = { j: j, t: ahora() };
             guarda("cuenta-hoy", { d: k, j: j, r: racha(dias, k).actual });
-            if (j === REGLAS.mision) var ra = racha(dias, k).actual; H.aviso("🔥 ¡Misión de hoy cumplida! Racha: " + ra + (ra === 1 ? " día" : " días"));
+            if (j === REGLAS.mision) { var ra = racha(dias, k).actual; H.aviso("🔥 ¡Misión de hoy cumplida! Racha: " + ra + (ra === 1 ? " día" : " días")); }
             barra();
           });
         }).then(function () { return nube().constancia(c.c, d); });
@@ -251,7 +304,7 @@
         });
       };
     }
-    function salir() { var c = cuenta(); guarda("cuenta", null); guarda("cuenta-hoy", null); if (c && nube()) nube().salir(c.c).catch(function () {}); barra(); }
+    function salir() { var c = cuenta(); guarda("cuenta", null); guarda("cuenta-hoy", null); guarda("cuenta-perfil", null); guarda("cuenta-misiones", null); if (c && nube()) nube().salir(c.c).catch(function () {}); barra(); }
 
     function resumenMisiones(misiones, cons, cups) {
       var c = cuenta(); if (!c) return [];
@@ -277,12 +330,12 @@
       }
       cont.className = "juegos-cuenta activa";
       var h = lee("cuenta-hoy", null), hoyK = dia(), j = h && h.d === hoyK ? h.j : 0;
-      cont.appendChild(el("span", null, "👤 " + c.n));
+      var nm = el("span", "cuenta-yo"); nm.appendChild(nodoAvatar(lee("cuenta-perfil", null), "chico")); nm.appendChild(document.createTextNode(" " + c.n)); cont.appendChild(nm);
       var rr = h ? h.r : 0; cont.appendChild(el("span", null, "🔥 " + rr + (rr === 1 ? " día" : " días")));
       cont.appendChild(el("span", null, "🎯 Hoy " + Math.min(j, REGLAS.mision) + "/" + REGLAS.mision));
       var l = el("a", "boton-claro chico", "🎟 Mis puntos"); l.href = "#puntos"; cont.appendChild(l);
       // Avisos personales: lo más urgente primero.
-      var av = [], r0 = h && h.d === hoyK ? h.r : (h ? h.r : 0), mis = lee("cuenta-misiones", []);
+      var av = [], r0 = h && h.d === hoyK ? h.r : (h ? h.r : 0), mis = lee("cuenta-misiones", []) || [];
       if (j < REGLAS.mision) av.push(["🎯 Te " + (REGLAS.mision - j === 1 ? "falta 1 juego" : "faltan " + (REGLAS.mision - j) + " juegos") + " para cumplir la misión de hoy" + (r0 ? " y no perder tu racha de " + r0 + (r0 === 1 ? " día" : " días") : ""), ""]);
       if (pend) av.push(["🧠 Tienes " + pend + (pend === 1 ? " repaso" : " repasos") + " para hoy", "#repasa"]);
       mis.forEach(function (m) { if (m.a < m.n) av.push(["🗓 Misión de la semana: " + m.txt + " (" + m.a + "/" + m.n + ")", "#puntos"]); else if (!m.ya) av.push(["🎁 ¡Cumpliste una misión! Reclama tu cupón de " + m.p + (m.p === 1 ? " punto" : " puntos"), "#puntos"]); });
@@ -293,6 +346,7 @@
         // Si el docente restableció el PIN, este celular ya no tiene sesión.
         nube().sigoDentro(c.c).then(function (si) { if (!si) { guarda("cuenta", null); H.aviso("Tu sesión se cerró. Vuelve a entrar con tu clave."); barra(); return; }
           // Si el docente lo pasó de grupo (nuevo ciclo), se actualiza aquí.
+          nube().miPerfil(c.c).then(function (pf) { if (JSON.stringify(pf) !== JSON.stringify(lee("cuenta-perfil", null))) { guarda("cuenta-perfil", pf); barra(); } }).catch(function () {});
           nube().cuenta(c.c).then(function (x) { if (x && (x.g !== c.g || x.n !== c.n)) { c.g = x.g || ""; c.n = x.n; guarda("cuenta", c); barra(); } }).catch(function () {});
           return Promise.all([nube().misDias(c.c), nube().misiones(), nube().misConstancias(c.c), nube().misCupones(c.c)]).then(function (x) {
             var r = racha(x[0]); guarda("cuenta-hoy", { d: dia(), j: r.hoy, r: r.actual });
@@ -314,8 +368,9 @@
         reglas(panel); return;
       }
       var cab = el("div", "cuenta-caja");
-      cab.appendChild(el("p", "cuenta-nombre", "👤 " + c.n));
+      var cyo = el("div", "perfil-cab"); cyo.appendChild(nodoAvatar(lee("cuenta-perfil", null), "")); cyo.appendChild(el("p", "cuenta-nombre", c.n)); cab.appendChild(cyo);
       cab.appendChild(el("p", "constancia-dato", (c.g ? c.g + " · " : "") + "Clave " + c.c));
+      var pf = el("a", "boton-claro chico", "🎨 Mi perfil, logros y tienda"); pf.href = "#perfil"; cab.appendChild(pf);
       var s = el("button", "boton-claro chico", "Salir de mi cuenta"); s.onclick = function () { salir(); pagina(); }; cab.appendChild(s);
       panel.appendChild(cab);
       var cuerpo = el("div"); panel.appendChild(cuerpo);
@@ -519,7 +574,62 @@
         pinta();
       });
     }
-    return { cuenta: cuenta, registra: registra, cupon: cupon, barra: barra, pagina: pagina, anota: anota, cuaderno: cuadernoPagina, repasa: repasaPagina };
+    function nodoAvatar(perfil, cls) {
+      var a = avatar(perfil), n = el("span", "avatar " + (cls || ""), a.ico); n.style.background = a.fondo; return n;
+    }
+    // ---------- Perfil, logros y tienda cosmética (#perfil) ----------
+    function perfilPagina() {
+      var c = cuenta();
+      H.cabecera("🎨 Mi perfil", "Personaliza tu avatar con las semillas 🌱 que ganas jugando. No cambian tu calificación: son para presumir.");
+      var panel = H.panel;
+      if (!c) { var a0 = el("a", "boton", "Entrar con mi clave"); a0.href = "#puntos"; panel.appendChild(el("p", null, "El perfil es para quien entra con su clave de alumno.")); panel.appendChild(a0); return; }
+      var cont = el("div"); panel.appendChild(cont); cont.appendChild(el("p", "nota-reco", "Cargando…"));
+      Promise.all([nube().misDias(c.c), nube().misConstancias(c.c), nube().misCupones(c.c), nube().parcial(), nube().miPerfil(c.c), nube().miTienda(c.c)]).then(function (r) {
+        var dias = r[0], cons = r[1], cups = r[2], perfil = r[4] || {}, tienda = r[5] || {};
+        function pinta() {
+          cont.innerHTML = "";
+          var sm = semillas(cons, dias, tienda), av = avatar(perfil);
+          guarda("cuenta-perfil", perfil);
+          var cab = el("div", "perfil-cab");
+          cab.appendChild(nodoAvatar(perfil, "grande"));
+          var tx = el("div"); tx.appendChild(el("p", "cuenta-nombre", c.n)); tx.appendChild(el("p", "perfil-titulo", av.titulo)); tx.appendChild(el("p", "constancia-dato", (c.g || "") + " · 🌱 " + sm.saldo + " semillas"));
+          cab.appendChild(tx); cont.appendChild(cab);
+          cont.appendChild(el("p", "nota-reco", "Ganas 1 semilla por juego terminado, 2 más si lo ganas en difícil y 5 por cada día con la misión cumplida. Llevas " + sm.ganadas + " en total."));
+          // Logros
+          var lg = logros(datosLogros(dias, cons, cups, r[3])), hechos = lg.filter(function (x) { return x.ok; }).length;
+          cont.appendChild(el("h3", null, "🏅 Mis logros · " + hechos + " de " + lg.length));
+          var g = el("div", "insignias");
+          lg.forEach(function (x) { var d = el("div", "insignia" + (x.ok ? " lograda" : "")); d.appendChild(el("span", "insignia-ico", x.ico)); d.appendChild(el("strong", null, x.n)); d.appendChild(el("span", null, x.d)); g.appendChild(d); });
+          cont.appendChild(g);
+          // Tienda
+          [["av", "🙂 Avatares"], ["co", "🎨 Colores"], ["ti", "🏷 Títulos"]].forEach(function (sec) {
+            cont.appendChild(el("h3", null, sec[1]));
+            var gr = el("div", "tienda");
+            TIENDA.filter(function (x) { return x[1] === sec[0]; }).forEach(function (x) {
+              var tiene = x[4] === 0 || tienda[x[0]], puesto = perfil[sec[0]] === x[0] || (!perfil[sec[0]] && x[4] === 0 && TIENDA.filter(function (y) { return y[1] === sec[0] && y[4] === 0; })[0] === x);
+              var b = el("button", "tienda-item" + (puesto ? " puesto" : "") + (tiene ? " tiene" : ""));
+              var muestra = el("span", "tienda-muestra", sec[0] === "av" ? x[2] : sec[0] === "co" ? "" : "🏷"); if (sec[0] === "co") muestra.style.background = x[2];
+              b.appendChild(muestra); b.appendChild(el("strong", null, x[3]));
+              b.appendChild(el("span", null, puesto ? "✓ Puesto" : tiene ? "Ponérmelo" : "🌱 " + x[4]));
+              b.onclick = function () {
+                if (puesto) return;
+                if (tiene) { perfil[sec[0]] = x[0]; nube().ponPerfil(c.c, perfil).catch(function () {}); pinta(); barra(); return; }
+                if (sm.saldo < x[4]) { H.aviso("🌱 Te faltan " + (x[4] - sm.saldo) + " semillas. ¡A jugar!"); return; }
+                if (!b.dataset.ok) { b.dataset.ok = "1"; b.lastChild.textContent = "¿Comprar por " + x[4] + "? Toca otra vez"; return; }
+                b.disabled = true;
+                nube().compra(c.c, x[0], x[4]).then(function () { tienda[x[0]] = { c: x[4], t: ahora() }; perfil[sec[0]] = x[0]; return nube().ponPerfil(c.c, perfil); })
+                  .then(function () { H.efecto && H.efecto("gana"); H.aviso("🎉 ¡Nuevo " + (sec[0] === "av" ? "avatar" : sec[0] === "co" ? "color" : "título") + "!"); pinta(); barra(); })
+                  .catch(function () { b.disabled = false; H.aviso("No se pudo comprar. Revisa tu internet."); });
+              };
+              gr.appendChild(b);
+            });
+            cont.appendChild(gr);
+          });
+        }
+        pinta();
+      }).catch(function () { cont.innerHTML = ""; cont.appendChild(el("p", "quiz-explica mal", "No se pudo cargar tu perfil. Revisa tu internet.")); });
+    }
+    return { cuenta: cuenta, registra: registra, perfil: perfilPagina, cupon: cupon, barra: barra, pagina: pagina, anota: anota, cuaderno: cuadernoPagina, repasa: repasaPagina };
   };
   Object.keys(base).forEach(function (k) { window.RAPuntos[k] = base[k]; });
 })();
