@@ -1205,23 +1205,30 @@
     panel.appendChild(pr);
     if (!SR) panel.appendChild(el("p", "nota-reco", "Tu navegador no deja usar el micrófono, así que el examen va sin pronunciación. Para incluirla, ábrelo en Google Chrome."));
     else panel.appendChild(el("p", "nota-reco", "Si estás en un lugar con mucho ruido, apaga la pronunciación."));
-    var N = RI.niveles[st.nivel]; if (!N) return;
-    var preg = [];
-    mezcla(N.writing).slice(0, 5).forEach(function (x) { preg.push({ t: "w", x: x }); });
-    mezcla(N.listening).slice(0, 4).forEach(function (x) { preg.push({ t: "l", x: x }); });
-    if (st.pron && SR) mezcla(N.pronuncia).slice(0, 3).forEach(function (x) { preg.push({ t: "p", x: x }); });
+    if (!RI.niveles[st.nivel]) return;
+    // 10 preguntas por cada nivel hasta el elegido (A1 = 10, A2 = 20 ... C2 = 60), de lo más fácil a lo más difícil
+    var ORDEN = Object.keys(RI.niveles), hasta = ORDEN.indexOf(st.nivel), preg = [], conPron = st.pron && SR, porNivel = {};
+    ORDEN.slice(0, hasta + 1).forEach(function (k) {
+      var N = RI.niveles[k], cw = conPron ? 5 : 6, cl = conPron ? 3 : 4, grupo = [];
+      mezcla(N.writing).slice(0, cw).forEach(function (x) { grupo.push({ t: "w", x: x, k: k }); });
+      mezcla(N.listening).slice(0, cl).forEach(function (x) { grupo.push({ t: "l", x: x, k: k }); });
+      if (conPron) mezcla(N.pronuncia).slice(0, 2).forEach(function (x) { grupo.push({ t: "p", x: x, k: k }); });
+      porNivel[k] = [0, 0];
+      mezcla(grupo).forEach(function (q) { preg.push(q); });
+    });
+    panel.appendChild(el("p", "nota-reco", "Son " + preg.length + " preguntas: 10 por cada nivel desde A1 hasta " + st.nivel + "."));
     var n = 0, bien = 0, sec = { w: [0, 0], l: [0, 0], p: [0, 0] }, fallos = [];
     var caja = el("div", "quiz"); tema(caja, m); panel.appendChild(caja);
     var NOMBRE = { w: "✍️ Writing", l: "🎧 Listening", p: "🎤 Pronunciación" };
     function siguiente(caja, ok, fb, repaso) {
-      sec[preg[n].t][1]++; if (ok) { bien++; sec[preg[n].t][0]++; } else if (repaso) fallos.push(repaso);
+      sec[preg[n].t][1]++; porNivel[preg[n].k][1]++; if (ok) { bien++; sec[preg[n].t][0]++; porNivel[preg[n].k][0]++; } else if (repaso) fallos.push(repaso);
       var s = el("button", "boton", n + 1 < preg.length ? "Siguiente →" : "Ver resultado");
       s.onclick = function () { n++; n < preg.length ? pregunta() : final(); };
       caja.appendChild(s); s.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function pregunta() {
       var q = preg[n]; caja.innerHTML = "";
-      caja.appendChild(el("p", "quiz-avance", "Pregunta " + (n + 1) + " de " + preg.length + " · " + NOMBRE[q.t] + " · " + st.nivel));
+      caja.appendChild(el("p", "quiz-avance", "Pregunta " + (n + 1) + " de " + preg.length + " · " + NOMBRE[q.t] + " · " + q.k));
       var fb = el("p", "quiz-explica");
       if (q.t === "w") {
         caja.appendChild(el("p", "quiz-pregunta", q.x[0]));
@@ -1291,7 +1298,8 @@
       caja.appendChild(el("p", "quiz-puntos", bien + " / " + preg.length));
       var det = el("ul", "repaso-secciones");
       ["w", "l", "p"].forEach(function (k) { if (sec[k][1]) det.appendChild(el("li", null, NOMBRE[k] + ": " + sec[k][0] + " de " + sec[k][1])); });
-      caja.appendChild(det);
+      if (hasta > 0) { var pn = el("ul", "repaso-secciones"); Object.keys(porNivel).forEach(function (k) { pn.appendChild(el("li", null, k + ": " + porNivel[k][0] + " de " + porNivel[k][1])); }); caja.appendChild(det); caja.appendChild(pn); }
+      else caja.appendChild(det);
       if (paso) felicita(caja, "🎉 ¡Felicidades! Tienes nivel " + st.nivel + " de inglés", "Aprobaste el examen con " + pct + " %. Tu esfuerzo y tu dedicación se notan. ¡Sigue así!" + (st.nivel !== "C2" ? " Cuando quieras, intenta el siguiente nivel." : ""));
       else caja.appendChild(el("p", null, "Sacaste " + pct + " %. Todavía no alcanzas el " + st.nivel + ", pero ya vas en camino. Repasa lo que fallaste y vuelve a intentarlo."));
       if (fallos.length) {
