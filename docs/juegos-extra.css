@@ -176,7 +176,20 @@
 .dib-adivina .boton { margin: 0 !important; }
 .dib-feed { margin-top: .5rem; display: grid; gap: .15rem; font-size: .92rem; }
 .dib-feed p { margin: 0; padding: .25rem .6rem; border-radius: 8px; background: #f8f9fa; }
-.dib-feed p.ok { background: #ebfbee; color: #2b8a3e; font-weight: 700; }
+.dib-feed p.ok { background: rgba(43, 138, 62, .14); color: #2b8a3e; font-weight: 700; }
 .dib-feed p.fuerte { font-size: 1.05rem; }
+.dib-patron { font-size: 1.35rem; color: var(--acento); }
+.dib-chat { margin-top: .8rem; padding: .6rem; border-radius: 14px; border: 2px solid #e3def0; background: var(--tarjeta, #fff); }
+.dib-chat-cab { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.dib-chat-cab .papa-etiqueta { margin: 0; }
+.juego-panel button.dib-accion.dib-mute { width: auto; height: auto; border-radius: 999px; padding: .3rem .7rem; font-size: .85rem; font-weight: 700; }
+.dib-lista { max-height: 11rem; overflow-y: auto; align-content: start; overscroll-behavior: contain; }
+.dib-feed p { background: var(--tinte, #f8f9fa); overflow-wrap: anywhere; }
+.dib-feed p.mio { background: rgba(28, 126, 214, .14); }
+.dib-feed p.vacio { background: none; color: var(--suave); font-style: italic; }
+.dib-aviso { min-height: 1.2em; margin: .3rem 0 0; font-weight: 700; color: var(--suave); }
+.dib-aviso.ok { color: #2b8a3e; }
+.dib-aviso.mal { color: #e03131; }
+.dib-aviso.fuerte { font-size: 1.05rem; }
 .juego-panel .opcion.dib-palabra { text-align: center; font-weight: 800; font-size: 1.15rem; }
 .habla-pide { font-weight: 800; font-size: 1.05rem; color: var(--c); margin: .2rem 0; }
