@@ -413,7 +413,7 @@ window.RAJuegosExtra = function (H) {
       c.partes.forEach(function (x) { p.appendChild(el("span", "dic-" + x.t, x.w)); p.appendChild(document.createTextNode(" ")); });
       res.appendChild(p);
       if (pct < 100) { res.appendChild(el("p", "dic-leyenda", "Verde: bien · Tachado: sobra o está mal escrito · Subrayado: te faltó")); res.appendChild(el("p", "dic-correcta", tx.t)); }
-      res.appendChild(el("p", "quiz-explica", "En español: " + tx.es));
+      if (tx.es) res.appendChild(el("p", "quiz-explica", "En español: " + tx.es));
       var rk = "texto " + st.nivel, r = lee("dic-record", {});
       if (pct > (r[rk] || 0)) { r[rk] = pct; guarda("dic-record", r); res.appendChild(el("p", "racha", "🏆 ¡Nuevo récord en textos de tamaño " + st.nivel.toLowerCase() + "!")); }
       if (pct >= 90) fiesta(); else sonido(pct >= 70 ? 660 : 220, 0.12, "sine", 0.06);

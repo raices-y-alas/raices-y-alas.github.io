@@ -158,6 +158,20 @@
     [["", "Que cada quien elija"], ["facil", "🟢 Fácil"], ["medio", "🟡 Medio"], ["dificil", "🔴 Difícil"]].forEach(function (x) { var o = el("option", null, x[1]); o.value = x[0]; sn.appendChild(o); });
     caja.appendChild(mar); caja.appendChild(sj); caja.appendChild(lm); caja.appendChild(sm);
     caja.appendChild(el("label", "nota-reco", "Nivel")); caja.appendChild(sn);
+    // Capítulo del libro de inglés: los juegos de Inglés de toda la clase usan solo ese capítulo.
+    var CAPS = window.LIBRO_CAPS || [];
+    var sc = el("select"); sc.setAttribute("aria-label", "Capítulo del libro de inglés");
+    var oc = el("option", null, "Sin capítulo (banco general)"); oc.value = ""; sc.appendChild(oc);
+    var gr = null, og = null;
+    CAPS.forEach(function (x) {
+      if (x[3] !== gr) { gr = x[3]; og = el("optgroup"); og.label = x[3] + " · " + x[2]; sc.appendChild(og); }
+      var o = el("option", null, x[0] + ". " + x[1]); o.value = x[0]; og.appendChild(o);
+    });
+    var lc = el("label", "nota-reco", "📖 Capítulo del libro de inglés");
+    var capSolo = el("button", "boton-claro", "📖 Solo fijar el capítulo");
+    if (CAPS.length) { caja.appendChild(lc); caja.appendChild(sc); }
+    var capNum = function () { return sc.value ? +sc.value : 0; };
+    var nombreCap = function (n) { var x = CAPS.filter(function (y) { return y[0] === +n; })[0]; return x ? "Capítulo " + x[0] + " · " + x[1] : ""; };
     var conMateria = function () { var j = JUEGOS.filter(function (x) { return x[0] === sj.value; })[0]; return !!(j && j[2]); };
     sj.onchange = function () { sm.hidden = lm.hidden = !esMaraton && !conMateria(); };
     sj.onchange();
@@ -167,26 +181,37 @@
     var env = el("button", "boton", "📌 Enviar a todos"), lib = el("button", "boton-claro", "Dejar libre");
     var msg = el("p", "quiz-explica");
     env.onclick = function () {
-      var datos = { juego: sj.value, materia: conMateria() ? sm.value : "", nivel: sn.value, t: Date.now() };
+      var datos = { juego: sj.value, materia: conMateria() ? (capNum() ? "Inglés" : sm.value) : "", nivel: sn.value, t: Date.now() };
       if (esMaraton) {
         var js = Array.prototype.filter.call(checks.querySelectorAll("input"), function (i) { return i.checked; }).map(function (i) { return i.value; });
         if (js.length < 2) { msg.textContent = "Elige al menos 2 juegos para el maratón."; msg.className = "quiz-explica mal"; return; }
         var conM = js.some(function (k) { var x = JUEGOS.filter(function (y) { return y[0] === k; })[0]; return x && x[2]; });
-        datos = { tipo: "maraton", juego: "maraton", juegos: js, min: +smin.value, materia: conM ? sm.value : "", nivel: sn.value, t: Date.now() };
+        datos = { tipo: "maraton", juego: "maraton", juegos: js, min: +smin.value, materia: conM ? (capNum() ? "Inglés" : sm.value) : "", nivel: sn.value, t: Date.now() };
       }
+      if (capNum()) datos.cap = capNum();
       env.disabled = true;
       N.clase.actividad(c, datos)
         .then(function () { env.disabled = false; msg.textContent = "Listo. Ya les aparece a tus alumnos."; msg.className = "quiz-explica ok"; })
         .catch(function () { env.disabled = false; msg.textContent = "No se pudo enviar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
     };
     lib.onclick = function () { N.clase.actividad(c, null).then(function () { msg.textContent = "Cada quien puede elegir su juego."; msg.className = "quiz-explica"; }); };
-    fila.appendChild(env); fila.appendChild(lib); caja.appendChild(fila); caja.appendChild(msg);
+    capSolo.onclick = function () {
+      if (!capNum()) { msg.textContent = "Primero elige un capítulo del libro."; msg.className = "quiz-explica mal"; return; }
+      capSolo.disabled = true;
+      N.clase.actividad(c, { tipo: "capitulo", cap: capNum(), t: Date.now() })
+        .then(function () { capSolo.disabled = false; msg.textContent = "Listo. Cada alumno elige su juego y los de Inglés usan el " + nombreCap(capNum()) + "."; msg.className = "quiz-explica ok"; })
+        .catch(function () { capSolo.disabled = false; msg.textContent = "No se pudo enviar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+    };
+    fila.appendChild(env); if (CAPS.length) fila.appendChild(capSolo); fila.appendChild(lib); caja.appendChild(fila); caja.appendChild(msg);
     return {
       caja: caja,
       muestra: function (a) {
-        if (a && a.tipo === "maraton") { actual.textContent = "Ahora: 🏃 Maratón de " + a.juegos.length + " juegos, " + a.min + " minutos (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
+        var cap = a && a.cap ? " · 📖 " + nombreCap(a.cap) : "";
+        if (a && a.cap && !sc.value) sc.value = String(a.cap);
+        if (a && a.tipo === "capitulo") { actual.textContent = "Ahora: juego libre con el 📖 " + nombreCap(a.cap) + " (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
+        if (a && a.tipo === "maraton") { actual.textContent = "Ahora: 🏃 Maratón de " + a.juegos.length + " juegos, " + a.min + " minutos" + cap + " (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
         var j = a && JUEGOS.filter(function (x) { return x[0] === a.juego; })[0];
-        actual.textContent = j ? "Ahora juegan: " + j[1] + (a.materia ? " · " + a.materia : "") + (a.nivel ? " · " + { facil: "Fácil", medio: "Medio", dificil: "Difícil" }[a.nivel] : "") + " (desde las " + hora(a.t) + ")" : "Ahora: juego libre.";
+        actual.textContent = j ? "Ahora juegan: " + j[1] + (a.materia ? " · " + a.materia : "") + (a.nivel ? " · " + { facil: "Fácil", medio: "Medio", dificil: "Difícil" }[a.nivel] : "") + cap + " (desde las " + hora(a.t) + ")" : "Ahora: juego libre.";
         lib.hidden = !j;
       }
     };
@@ -343,6 +368,8 @@
       cab.appendChild(el("p", "grande-codigo", c));
       var j = s.actividad && JUEGOS.filter(function (x) { return x[0] === s.actividad.juego; })[0];
       if (j) cuerpo.appendChild(el("p", "grande-act", "Ahora jugamos: " + j[1] + (s.actividad.materia ? " · " + s.actividad.materia : "")));
+      var capG = s.actividad && s.actividad.cap && (window.LIBRO_CAPS || []).filter(function (x) { return x[0] === +s.actividad.cap; })[0];
+      if (capG) cuerpo.appendChild(el("p", "grande-act", "📖 Libro de inglés: capítulo " + capG[0] + " · " + capG[1]));
       if (s.actividad && s.actividad.tipo === "maraton") cuerpo.appendChild(el("p", "grande-act", "🏃 Maratón: " + s.actividad.juegos.map(function (k) { var x = JUEGOS.filter(function (y) { return y[0] === k; })[0]; return x ? x[1] : k; }).join(" → ") + " · " + s.actividad.min + " min"));
       var indiv = s.equipos && s.equipos.modo === "individual";
       if (s.equipos && !indiv) {

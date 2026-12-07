@@ -657,6 +657,19 @@ def emoji_img(e):
     return None
 
 
+def libro_ingles():
+    """Capítulos del libro de inglés (contenido/libro-ingles.yaml) listos para los juegos.
+
+    El emoji opcional del vocabulario se cambia por su imagen de Twemoji.
+    """
+    caps = []
+    for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", []):
+        c = dict(c)
+        c["vocab"] = [[v[0], v[1]] + ([{"img": emoji_img(v[2]), "alt": v[2]}] if len(v) > 2 and v[2] else []) for v in c.get("vocab", [])]
+        caps.append(c)
+    return caps
+
+
 def construir_juegos(datos):
     datos = dict(datos)
     memo = []
@@ -668,6 +681,7 @@ def construir_juegos(datos):
     datos["memorama"] = memo
     datos["escribe"] = [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in datos.get("escribe", [])]
     datos["habla"] = {k: [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in v] for k, v in datos.get("habla", {}).items()}
+    datos["libro"] = libro_ingles()
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
@@ -704,6 +718,7 @@ def construir_juegos(datos):
   <div id="juegos-ajustes" class="juegos-ajustes"></div>
   <div id="clase-barra" class="clase-barra"></div>
   <div id="juegos-tema" class="juegos-tema"></div>
+  <div id="juegos-libro" class="juegos-tema juegos-libro"></div>
   {juego_dia_html("")}
   <div class="juegos-menu">{menu}</div>
 </section>
@@ -732,6 +747,7 @@ def construir_clase():
     contenido = f"""<section class="autor"><h1>Registro de clase</h1>
 <p>Para el docente. Abre una sesión, comparte el código con el grupo y aquí verás en vivo quién terminó cada juego, con su resultado y su código de constancia. Al final puedes descargar la lista para Excel.</p></section>
 <section id="panel-clase" class="juego-panel"></section>
+<script>window.LIBRO_CAPS = {json.dumps([[c["n"], c["titulo"], c["nivel"], c["curso"]] for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])], ensure_ascii=False)};</script>
 {script_nube()}
 <script src="clase.js?v={version('clase.js')}"></script>"""
     (SALIDA / "clase.html").write_text(pagina("Registro de clase", contenido, "", "Panel del docente para registrar los juegos de la clase.", indexar=False), encoding="utf-8")
