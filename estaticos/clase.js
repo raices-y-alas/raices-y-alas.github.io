@@ -70,11 +70,13 @@
     barraDocente();
     var v = el("a", "volver", "← Mis sesiones"); v.href = "#"; raiz.appendChild(v);
     var cab = el("div", "papa-config"); raiz.appendChild(cab);
+    var act = cajaActividad(c); raiz.appendChild(act.caja);
     var cuerpo = el("div"); raiz.appendChild(cuerpo);
     cab.appendChild(el("p", null, "Cargando…"));
     quitar = N.clase.escuchar(c, function (s) {
       if (!s) { cab.innerHTML = ""; cab.appendChild(el("p", "quiz-explica mal", "No encontré la sesión " + c + " o no es de tu cuenta.")); return; }
       cab.innerHTML = ""; cuerpo.innerHTML = "";
+      act.muestra(s.actividad);
       cab.appendChild(el("p", "papa-etiqueta", s.titulo || "Sesión"));
       cab.appendChild(el("p", "cartas-codigo", c));
       cab.appendChild(el("p", "nota-reco", s.abierta ? "Los alumnos entran a Juegos, tocan «🏫 ¿Estás en clase?» y escriben este código con su nombre. Cada juego que terminen aparece aquí." : "La sesión está cerrada: ya no se reciben resultados."));
@@ -119,6 +121,48 @@
   }
 
   // Botón que pide confirmar con un segundo toque (sin ventanas emergentes).
+  // Modo profe: el docente elige un juego (y una materia) y se abre solo en el celular de los alumnos de la clase.
+  var JUEGOS = [
+    ["reto", "🎯 Reto de la semana"], ["memorama", "🧠 Memorama", 1], ["palabra", "🔐 Palabra secreta", 1], ["sopa", "🔤 Sopa de letras", 1],
+    ["ahorcado", "🌱 Ahorcado científico", 1], ["vof", "⚡ Verdadero o falso relámpago", 1], ["papa", "💣 Papa caliente", 1], ["clasifica", "👆 Clasifica rápido"], ["ecuacion", "⚖️ Balancea la ecuación"],
+    ["ordena", "🧩 Ordena la oración"], ["escribe", "✍️ Escribe en inglés"], ["dictado", "🎧 Dictado en inglés"], ["pronuncia", "🎤 Pronuncia"], ["habla", "🗣️ Habla y gana"]
+  ];
+  var MATERIAS = ["Desarrollo Sustentable", "Química", "Ecología y medio ambiente", "Inglés"];
+  function cajaActividad(c) {
+    var caja = el("div", "profe-act");
+    caja.appendChild(el("p", "papa-etiqueta", "🎮 Actividad para todos"));
+    var actual = el("p", "actual"); caja.appendChild(actual);
+    caja.appendChild(el("p", "nota-reco", "Elige un juego y se abrirá solo en el celular de cada alumno que entró con el código."));
+    var sj = el("select"); sj.setAttribute("aria-label", "Juego");
+    JUEGOS.forEach(function (j) { var o = el("option", null, j[1]); o.value = j[0]; sj.appendChild(o); });
+    var sm = el("select"); sm.setAttribute("aria-label", "Materia");
+    MATERIAS.forEach(function (m) { var o = el("option", null, m); o.value = m; sm.appendChild(o); });
+    var lm = el("label", "nota-reco", "Materia"); 
+    caja.appendChild(sj); caja.appendChild(lm); caja.appendChild(sm);
+    var conMateria = function () { var j = JUEGOS.filter(function (x) { return x[0] === sj.value; })[0]; return !!(j && j[2]); };
+    sj.onchange = function () { sm.hidden = lm.hidden = !conMateria(); };
+    sj.onchange();
+    var fila = el("div", "fila-botones");
+    var env = el("button", "boton", "📌 Enviar a todos"), lib = el("button", "boton-claro", "Dejar libre");
+    var msg = el("p", "quiz-explica");
+    env.onclick = function () {
+      env.disabled = true;
+      N.clase.actividad(c, { juego: sj.value, materia: conMateria() ? sm.value : "", t: Date.now() })
+        .then(function () { env.disabled = false; msg.textContent = "Listo. Ya les aparece a tus alumnos."; msg.className = "quiz-explica ok"; })
+        .catch(function () { env.disabled = false; msg.textContent = "No se pudo enviar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+    };
+    lib.onclick = function () { N.clase.actividad(c, null).then(function () { msg.textContent = "Cada quien puede elegir su juego."; msg.className = "quiz-explica"; }); };
+    fila.appendChild(env); fila.appendChild(lib); caja.appendChild(fila); caja.appendChild(msg);
+    return {
+      caja: caja,
+      muestra: function (a) {
+        var j = a && JUEGOS.filter(function (x) { return x[0] === a.juego; })[0];
+        actual.textContent = j ? "Ahora juegan: " + j[1] + (a.materia ? " · " + a.materia : "") + " (desde las " + hora(a.t) + ")" : "Ahora: juego libre.";
+        lib.hidden = !j;
+      }
+    };
+  }
+
   function botonBorrar(texto, alConfirmar) {
     var b = el("button", "boton-claro borrar", texto), armado = false;
     b.onclick = function () {

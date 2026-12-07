@@ -210,7 +210,7 @@ window.RAJuegosExtra = function (H) {
           acciones.appendChild(boton(n + 1 < lista.length ? "Siguiente →" : "Ver resultado", "boton", function () { n++; ronda(); }));
           return;
         }
-        fb.textContent = "Todavía no. No coinciden: " + mal.join(", ") + ". Fíjate en la tabla."; fb.className = "quiz-explica mal";
+        fb.textContent = "Todavía no. " + mal.map(function (k) { return k + ": hay " + x.L[k] + " a la izquierda y " + x.R[k] + " a la derecha"; }).join("; ") + ". Cambia solo los números grandes de adelante (coeficientes), nunca los pequeños de abajo."; fb.className = "quiz-explica mal";
         sonido(200, 0.12, "triangle", 0.05);
         if (revisiones >= 2) sol.hidden = false;
       }
@@ -313,6 +313,7 @@ window.RAJuegosExtra = function (H) {
         var ul = el("ul", "clas-errores");
         errores.forEach(function (c) { ul.appendChild(el("li", null, c[0] + " → " + mz.lados[c[1]])); });
         caja.appendChild(ul);
+        if (mz.regla) caja.appendChild(el("p", "quiz-explica", "Recuerda: " + mz.regla));
       } else fiesta();
       constancia(caja, "Clasifica rápido: " + mz.titulo, m.n, bien + " de " + cartas.length + " correctas en " + mmss(ms), bien);
       caja.appendChild(boton("Jugar otra vez", "boton", function () { clasifica(k); }));
@@ -792,6 +793,8 @@ window.RAJuegosExtra = function (H) {
       }
     }
   }
+
+  if (H.fijaMateria) H.fijaMateria.ahorcado = function (m) { ahoEstado.materia = m; };
 
   // ======================================================================
   // Verdadero o falso relámpago: 60 segundos, las rachas suman más.
@@ -1306,6 +1309,7 @@ window.RAJuegosExtra = function (H) {
   H.juegos.clasifica = clasifica;
   H.juegos.dictado = dictado;
   H.juegos.trivia = trivia;
+  if (H.fijaMateria) H.fijaMateria.vof = function (m) { vofEstado.materia = m; };
   H.juegos.vof = vof;
   H.juegos.habla = hablaGana;
   H.juegos.dibuja = dibuja;

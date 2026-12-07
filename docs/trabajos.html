@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add("letra-grande")}catch(e){}</script>
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
-<link rel="stylesheet" href="estilos.css?v=c75e01ed">
+<link rel="stylesheet" href="estilos.css?v=8521b7a5">
 </head>
 <body>
 <header class="barra">
@@ -168,7 +168,7 @@
   // Cada semana (de lunes a domingo) se muestran 4 recomendados distintos del banco.
   var items = document.querySelectorAll("#reco-lista .reco"), n = items.length, k = Math.min(4, n);
   if (!n) return;
-  var semana = Math.floor((Date.now() / 86400000 + 3) / 7);
+  var semana = Math.floor(((Date.now() - 216e5) / 864e5 + 3) / 7); // la semana cambia el lunes a las 00:00 hora del centro de México (UTC-6)
   var inicio = (semana * k) % n;
   items.forEach(function (el) { el.hidden = true; });
   for (var j = 0; j < k; j++) items[(inicio + j) % n].hidden = false;

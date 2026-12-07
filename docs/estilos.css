@@ -692,3 +692,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .historial { list-style: none; padding: 0; }
 .historial li { display: flex; flex-direction: column; padding: .55rem .2rem; border-bottom: 1px solid var(--linea); }
 .clase-barra > .boton-claro { white-space: normal; text-align: center; }
+/* Modo profe: actividad elegida por el docente */
+.clase-barra.activa { flex-wrap: wrap; }
+.clase-act { flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-top: .5rem; border-top: 1px dashed currentColor; font-weight: 700; }
+.clase-act[hidden] { display: none; }
+.clase-act .boton { width: auto; flex: 0 0 auto; padding: .4rem .8rem; }
+.profe-act { margin: 1rem 0; padding: .9rem 1rem; border-radius: 14px; background: var(--tinte); }
+.profe-act select { width: 100%; font: inherit; padding: .55rem .6rem; border-radius: 10px; border: 1px solid #ced4da; margin: .3rem 0 .6rem; background: var(--tarjeta); color: inherit; }
+.profe-act .actual { font-weight: 700; margin: .2rem 0 .6rem; }
