@@ -15,6 +15,9 @@
         "abierta": {
           ".read": "auth != null"
         },
+        "actividad": {
+          ".read": "auth != null"
+        },
         "resultados": {
           "$r": {
             ".write": "auth != null && !data.exists() && root.child('clases').child($c).child('abierta').val() === true",

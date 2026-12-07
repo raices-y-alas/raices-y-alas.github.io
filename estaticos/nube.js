@@ -70,7 +70,9 @@ window.RANube = (function () {
     crear: function (c, titulo) { if (lLee(c)) return Promise.reject(new Error("ocupada")); lGuarda(c, { docente: "local", titulo: titulo, creado: Date.now(), abierta: true }); return Promise.resolve(); },
     escuchar: function (c, cb) { var f = function (e) { if (e.data === c) cb(lLee(c)); }; if (canal) canal.addEventListener("message", f); setTimeout(function () { cb(lLee(c)); }); return function () { if (canal) canal.removeEventListener("message", f); }; },
     borrar: function (c) { localStorage.removeItem("ra-clase-local-" + c); if (canal) canal.postMessage(c); return Promise.resolve(); },
-    abrir: function (c, si) { var v = lLee(c); v.abierta = si; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); }
+    abrir: function (c, si) { var v = lLee(c); v.abierta = si; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
+    actividad: function (c, a) { var v = lLee(c); if (!v) return Promise.reject(new Error("no existe")); v.actividad = a; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
+    escucharActividad: function (c, cb) { var f = function (e) { if (e.data === c) { var v = lLee(c); cb(v && v.actividad || null); } }; if (canal) canal.addEventListener("message", f); setTimeout(function () { var v = lLee(c); cb(v && v.actividad || null); }); return function () { if (canal) canal.removeEventListener("message", f); }; }
   } : {
     abierta: function (c) { return conectar().then(function (N) { return N.F.get(N.F.ref(N.db, "clases/" + c + "/abierta")).then(function (x) { return x.val() === true; }); }); },
     enviar: function (c, d) { return conectar().then(function (N) { return N.F.push(N.F.ref(N.db, "clases/" + c + "/resultados"), d); }); },
@@ -86,7 +88,14 @@ window.RANube = (function () {
       return function () { vivo = false; if (quitar) quitar(); };
     },
     borrar: function (c) { return conectar().then(function (N) { return N.F.remove(N.F.ref(N.db, "clases/" + c)); }); },
-    abrir: function (c, si) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/abierta"), si); }); }
+    abrir: function (c, si) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/abierta"), si); }); },
+    // Modo profe: clases/<CÓDIGO>/actividad = { juego, materia, t }. Lo escribe el docente y lo leen los alumnos de la clase.
+    actividad: function (c, a) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/actividad"), a); }); },
+    escucharActividad: function (c, cb) {
+      var quitar = null, vivo = true;
+      conectar().then(function (N) { if (vivo) quitar = N.F.onValue(N.F.ref(N.db, "clases/" + c + "/actividad"), function (x) { cb(x.val()); }, function () { cb(null); }); }).catch(function () {});
+      return function () { vivo = false; if (quitar) quitar(); };
+    }
   };
   // Salas de juego multijugador (salas/<CÓDIGO>): cartas y papa caliente.
   function backendLocal() {

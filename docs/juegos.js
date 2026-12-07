@@ -169,8 +169,11 @@
       cont.className = "clase-barra activa";
       cont.appendChild(el("span", null, "🏫 En clase " + c.c + " · " + c.n));
       var s = el("button", "boton-claro chico", "Salir"); s.onclick = function () { guarda("clase", null); barraClase(); };
-      cont.appendChild(s); return;
+      cont.appendChild(s);
+      var act = el("div", "clase-act"); act.id = "clase-act"; act.hidden = true; cont.appendChild(act);
+      escuchaActividad(c); return;
     }
+    escuchaActividad(null);
     if (!window.RA_FIREBASE && !window.RANube.local) { cont.hidden = true; return; }
     cont.className = "clase-barra";
     var abre = el("button", "boton-claro", "🏫 ¿Estás en clase? Escribe el código de tu maestro");
@@ -198,6 +201,43 @@
     };
   }
 
+  // ---------- Modo profe: el docente elige desde su panel el juego (y la materia) para toda la clase ----------
+  var fijaMateria = {
+    memorama: function (m) { memoEstado.materia = m; memoEstado.set = 0; },
+    sopa: function (m) { sopaEstado.materia = m; },
+    palabra: function (m) { palEstado.materia = m; },
+    papa: function (m) { papaEstado.materia = m; }
+  };
+  var quitarAct = null, actClase = null;
+  function nombreJuego(j) { var t = document.querySelector(".juego-" + j + " strong"); return t ? t.textContent : j; }
+  function escuchaActividad(c) {
+    if (quitarAct) { quitarAct(); quitarAct = null; }
+    actClase = null;
+    if (!c || !window.RANube || !window.RANube.clase.escucharActividad) return;
+    quitarAct = window.RANube.clase.escucharActividad(c.c, function (a) {
+      actClase = a && a.juego && juegos[a.juego] ? a : null;
+      pintaActividad();
+      if (!actClase) return;
+      var vistas = lee("clase-act", {});
+      if (vistas[c.c] === actClase.t) return;
+      vistas = {}; vistas[c.c] = actClase.t; guarda("clase-act", vistas);
+      abreActividad(true);
+    });
+  }
+  function pintaActividad() {
+    var box = $("#clase-act"); if (!box) return;
+    box.innerHTML = ""; box.hidden = !actClase;
+    if (!actClase) return;
+    box.appendChild(el("span", null, "📌 Tu maestro eligió: " + nombreJuego(actClase.juego) + (actClase.materia ? " · " + actClase.materia : "")));
+    var ir = el("button", "boton chico", "Ir al juego"); ir.onclick = function () { abreActividad(false); };
+    box.appendChild(ir);
+  }
+  function abreActividad(nueva) {
+    var a = actClase; if (!a) return;
+    if (a.materia && fijaMateria[a.juego]) fijaMateria[a.juego](a.materia);
+    if (nueva) aviso("📌 Tu maestro eligió " + nombreJuego(a.juego) + (a.materia ? " de " + a.materia : ""));
+    if (location.hash.slice(1).split("/")[0] === a.juego) ruta(); else location.hash = a.juego;
+  }
 
   // ---------- Ajustes: sonido, modo oscuro y letra grande ----------
   function ajustes() { return lee("ajustes", { sonido: true, tema: "claro", letra: false }); }
@@ -625,7 +665,7 @@
       caja.innerHTML = "";
       if (n >= lista.length) { caja.appendChild(el("p", "quiz-puntos", bien + " / " + lista.length)); constancia(caja, "Ordena la oración", "Inglés", bien + " de " + lista.length + " oraciones correctas", bien); var o = el("button", "boton", "Jugar otra vez"); o.onclick = ordena; caja.appendChild(o); return; }
       caja.appendChild(el("p", "quiz-avance", "Oración " + (n + 1) + " de " + lista.length));
-      var meta = lista[n], palabras = meta.split(" ");
+      var item = typeof lista[n] === "string" ? { o: lista[n] } : lista[n], meta = item.o, palabras = meta.split(" ");
       var linea = el("div", "linea"), banco = el("div", "banco");
       caja.appendChild(linea); caja.appendChild(banco);
       var fb = el("p", "quiz-explica");
@@ -638,12 +678,12 @@
       ok.onclick = function () {
         var armada = Array.prototype.map.call(linea.children, function (b) { return b.textContent; }).join(" ");
         if (norm(armada) === norm(meta)) {
-          bien++; fb.textContent = "¡Correcto!"; fb.className = "quiz-explica ok";
+          bien++; fb.textContent = "¡Correcto!" + (item.e ? " " + item.e : ""); fb.className = "quiz-explica ok";
           ok.textContent = "Siguiente →"; ok.onclick = function () { n++; ronda(); };
         } else if (linea.children.length < palabras.length) {
           fb.textContent = "Te faltan palabras."; fb.className = "quiz-explica";
         } else {
-          fb.textContent = "No es el orden. La respuesta es: " + meta + "."; fb.className = "quiz-explica mal";
+          fb.textContent = "No es el orden. La respuesta es: " + meta + "." + (item.e ? " ¿Por qué? " + item.e : ""); fb.className = "quiz-explica mal";
           ok.textContent = "Siguiente →"; ok.onclick = function () { n++; ronda(); };
         }
       };
@@ -674,7 +714,7 @@
         if (b.textContent.indexOf("Siguiente") === 0) { n++; return ronda(); }
         if (norm(inp.value) === norm(w[2])) { bien += intento === 0 ? 1 : 0.5; fb.textContent = "¡Bien escrito!"; fb.className = "quiz-explica ok"; b.textContent = "Siguiente →"; }
         else if (intento === 0) { intento++; pista.textContent = w[2][0] + " " + w[2].slice(1).replace(/./g, "_ ").trim(); fb.textContent = "Casi. Te doy la primera letra."; fb.className = "quiz-explica"; }
-        else { fb.textContent = "Se escribe: " + w[2]; fb.className = "quiz-explica mal"; b.textContent = "Siguiente →"; }
+        else { fb.textContent = "Se escribe: " + w[2] + (norm(inp.value) ? ". Tú escribiste: " + inp.value.trim() + ". Compara letra por letra." : "."); fb.className = "quiz-explica mal"; b.textContent = "Siguiente →"; }
       };
       inp.focus();
     }
@@ -966,7 +1006,7 @@
   }
   var cerrarCartas = null;
   // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
-  if (window.RAJuegosExtra) window.RAJuegosExtra({ D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro });
+  if (window.RAJuegosExtra) window.RAJuegosExtra({ D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria });
   function ruta() {
     var partes = location.hash.slice(1).split("/"), h = partes[0];
     var menu = $("#menu-juegos");

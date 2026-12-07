@@ -291,6 +291,7 @@ ecuaciones:
 clasifica:
 # Clasifica rápido: lados son las dos categorías (izquierda y derecha). En tarjetas, 0 = izquierda y 1 = derecha.
 - titulo: Energía renovable o no renovable
+  regla: "Renovable es la que la naturaleza repone rápido (sol, viento, agua). No renovable es la que tardó millones de años en formarse y se acaba (petróleo, carbón, gas)."
   materia: Desarrollo Sustentable
   lados: [Renovable, No renovable]
   tarjetas:
@@ -308,6 +309,7 @@ clasifica:
   - [🐄 Biogás, 0]
   - [🚚 Diésel, 1]
 - titulo: Residuo orgánico o inorgánico
+  regla: "Orgánico es lo que viene de seres vivos y se pudre solo (comida, hojas). Inorgánico es lo fabricado que tarda mucho en degradarse (plástico, vidrio, metal)."
   materia: Desarrollo Sustentable
   lados: [Orgánico, Inorgánico]
   tarjetas:
@@ -325,6 +327,7 @@ clasifica:
   - [🥤 Popote de plástico, 1]
   - [🌿 Pasto cortado, 0]
 - titulo: Metal o no metal
+  regla: "Los metales brillan, conducen calor y electricidad y están a la izquierda y al centro de la tabla periódica. Los no metales están a la derecha (O, N, C, S, halógenos)."
   materia: Química
   lados: [Metal, No metal]
   tarjetas:
@@ -344,6 +347,7 @@ clasifica:
   - [Yodo (I), 1]
   - [Calcio (Ca), 0]
 - titulo: Ácido o base
+  regla: "Los ácidos tienen pH menor a 7 y saben agrios (limón, vinagre). Las bases tienen pH mayor a 7 y se sienten jabonosas (jabón, bicarbonato, cloro)."
   materia: Química
   lados: [Ácido, Base]
   tarjetas:
@@ -361,6 +365,7 @@ clasifica:
   - [💊 Antiácido, 1]
   - [Pasta de dientes, 1]
 - titulo: Mezcla o sustancia pura
+  regla: "Una sustancia pura tiene una sola composición fija (un elemento o un compuesto). Una mezcla junta dos o más sustancias que se pueden separar."
   materia: Química
   lados: [Mezcla, Sustancia pura]
   tarjetas:
@@ -379,6 +384,7 @@ clasifica:
   - [🔔 Bronce, 0]
   - [Concreto, 0]
 - titulo: Factor biótico o abiótico
+  regla: "Biótico es todo ser vivo (plantas, animales, hongos, bacterias). Abiótico es lo que no tiene vida pero influye en el ecosistema (agua, luz, suelo, temperatura)."
   materia: Ecología y medio ambiente
   lados: [Biótico, Abiótico]
   tarjetas:
@@ -397,6 +403,7 @@ clasifica:
   - [🦗 Chapulín, 0]
   - [🌿 Helecho, 0]
 - titulo: Productor o consumidor
+  regla: "Los productores hacen su propio alimento con la luz del sol (plantas, algas). Los consumidores comen a otros seres vivos."
   materia: Ecología y medio ambiente
   lados: [Productor, Consumidor]
   tarjetas:
@@ -415,6 +422,7 @@ clasifica:
   - [🦇 Murciélago, 1]
   - [Maguey, 0]
 - titulo: Verbo regular o irregular
+  regla: "Los regulares forman el pasado con -ed (play → played). Los irregulares cambian de otra forma y hay que aprenderlos (go → went)."
   materia: Inglés
   lados: [Regular, Irregular]
   tarjetas:
@@ -435,6 +443,7 @@ clasifica:
   - [visit, 0]
   - [think, 1]
 - titulo: Countable or uncountable
+  regla: "Countable: you can count it and it has a plural (one apple, two apples). Uncountable: you can't count it directly and it has no plural (water, rice, money)."
   materia: Inglés
   lados: [Countable, Uncountable]
   tarjetas:
@@ -586,18 +595,30 @@ palabra:
   - [HAPPY, "feliz"]
   - [CLOUD, "nube"]
 ordena:
-- I go to school by bus
-- She is my best friend
-- We played soccer yesterday
-- They are going to travel next summer
-- My brother doesn't like vegetables
-- Did you finish your homework
-- There are thirty students in my class
-- I will call you tomorrow
-- He has lived here for ten years
-- What time do you wake up
-- The library is next to the cafeteria
-- We should save water at home
+- o: I go to school by bus
+  e: "Orden básico en inglés: sujeto (I) + verbo (go) + complemento (to school) + cómo (by bus)."
+- o: She is my best friend
+  e: "Con el verbo to be: sujeto (She) + is + lo que es (my best friend). El adjetivo best va antes de friend."
+- o: We played soccer yesterday
+  e: "Pasado simple: sujeto + verbo en pasado (played) + complemento. La palabra de tiempo (yesterday) va al final."
+- o: They are going to travel next summer
+  e: "Futuro con going to: sujeto + are + going to + verbo (travel). Next summer va al final."
+- o: My brother doesn't like vegetables
+  e: "Negativo en presente: sujeto + doesn't + verbo sin -s (like) + complemento. Con he/she/it se usa doesn't."
+- o: Did you finish your homework
+  e: "Pregunta en pasado: Did va al inicio, luego el sujeto (you) y el verbo en forma base (finish)."
+- o: There are thirty students in my class
+  e: "There are significa «hay» para plural. Primero There are, luego cuántos (thirty students) y dónde."
+- o: I will call you tomorrow
+  e: "Futuro con will: sujeto + will + verbo (call) + a quién (you) + cuándo (tomorrow)."
+- o: He has lived here for ten years
+  e: "Presente perfecto: sujeto + has + participio (lived). For ten years dice cuánto tiempo."
+- o: What time do you wake up
+  e: "Pregunta con Wh-: palabra de pregunta (What time) + do + sujeto (you) + verbo (wake up)."
+- o: The library is next to the cafeteria
+  e: "Sujeto (The library) + is + lugar. Next to significa «junto a» y va antes de the cafeteria."
+- o: We should save water at home
+  e: "Should da un consejo: sujeto + should + verbo (save) + complemento + dónde (at home)."
 escribe:
 - [🍎, manzana, apple]
 - [📚, libro, book]
