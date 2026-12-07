@@ -543,6 +543,7 @@
     ["defensa", "🌎", "Guardián de la Tierra", "Destruiste 10 meteoritos correctos en una partida."],
     ["pesca", "🎣", "Buen pescador", "Pescaste 10 peces correctos en una partida."],
     ["carrera", "🏎️", "Primer lugar", "Ganaste una carrera de autos."],
+    ["liebre", "🐇", "Liebre incansable", "Pasaste 10 arcos correctos en Corre, liebre."],
     ["ruleta", "🎡", "Jardín completo", "Juntaste todas las semillas en la Ruleta del saber."],
     ["ingles", "💬", "Speaker", "Terminaste 10 juegos de Inglés."],
     ["clase", "🏫", "En clase", "Mandaste un resultado a la clase de tu maestro."]
