@@ -130,7 +130,7 @@
   // Botón que pide confirmar con un segundo toque (sin ventanas emergentes).
   // Modo profe: el docente elige un juego (y una materia) y se abre solo en el celular de los alumnos de la clase.
   var JUEGOS = [
-    ["reto", "🎯 Reto de la semana"], ["ruleta", "🎡 Ruleta del saber", 1], ["gallina", "🐔 Gallina al otro lado", 1], ["escuadron", "🚀 Escuadrón del saber", 1], ["defensa", "🌎 Defensa de la Tierra", 1], ["pesca", "🎣 Pesca de conceptos", 1], ["liebre", "🐇 Corre, liebre", 1], ["memorama", "🧠 Memorama", 1], ["palabra", "🔐 Palabra secreta", 1], ["sopa", "🔤 Sopa de letras", 1],
+    ["reto", "🎯 Reto de la semana"], ["ruleta", "🎡 Ruleta del saber", 1], ["gallina", "🐔 Gallina al otro lado", 1], ["escuadron", "🚀 Escuadrón del saber", 1], ["defensa", "🌎 Defensa de la Tierra", 1], ["pesca", "🎣 Pesca de conceptos", 1], ["liebre", "🐇 Corre, liebre", 1], ["tablero", "🎲 Raíces en Juego", 1], ["memorama", "🧠 Memorama", 1], ["palabra", "🔐 Palabra secreta", 1], ["sopa", "🔤 Sopa de letras", 1],
     ["repaso", "📚 Repaso de inglés"], ["ahorcado", "🌱 Ahorcado científico", 1], ["vof", "⚡ Verdadero o falso relámpago", 1], ["papa", "💣 Papa caliente", 1], ["clasifica", "👆 Clasifica rápido"], ["ecuacion", "⚖️ Balancea la ecuación"],
     ["ordena", "🧩 Ordena la oración"], ["escribe", "✍️ Escribe en inglés"], ["dictado", "🎧 Dictado en inglés"], ["pronuncia", "🎤 Pronuncia"], ["habla", "🗣️ Habla y gana"]
   ];
@@ -503,7 +503,7 @@
     barraDocente();
     var v = el("a", "volver", "← Mis sesiones"); v.href = "#"; raiz.appendChild(v);
     raiz.appendChild(el("h2", null, "🎟 Alumnos, cupones y rachas"));
-    raiz.appendChild(el("p", "nota-reco", "Cupón: 1 a 3 puntos al ganar en difícil, máximo " + RP.REGLAS.porDia + " al día (uno por juego) y " + RP.REGLAS.tope + " puntos por parcial. Racha: el día cuenta si terminan " + RP.REGLAS.mision + " juegos; cada " + RP.REGLAS.cada + " días seguidos = 1 punto. La cuenta es opcional para el alumno."));
+    raiz.appendChild(el("p", "nota-reco", "Cupón: 1 a 3 puntos al ganar en difícil (Raíces en Juego: 5), máximo " + RP.REGLAS.porDia + " al día (uno por juego) y " + RP.REGLAS.tope + " puntos por parcial. Racha: el día cuenta si terminan " + RP.REGLAS.mision + " juegos; cada " + RP.REGLAS.cada + " días seguidos = 1 punto. La cuenta es opcional para el alumno."));
     var cuerpo = el("div"); raiz.appendChild(cuerpo);
     var P = N.puntos, D = {}, grupoSel = lee("puntos-grupo", "");
     function carga() {

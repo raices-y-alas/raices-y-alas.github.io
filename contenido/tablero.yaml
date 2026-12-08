@@ -1,0 +1,238 @@
+# Raíces en Juego: juego de tablero de comprar casillas (diseño propio, hecho con el docente).
+# Tres tableros de 32 casillas. Cada uno tiene 6 grupos de 3 propiedades (de la más barata a la más cara).
+# Lógica en estaticos/juegos-tablero.js.
+#
+# grupos:     nombre, emoji, color y las 3 casillas [nombre, emoji opcional, dato corto].
+# preguntas:  preguntas extra para las casillas de Reto, además del banco de la materia.
+#             [pregunta, [opciones], número de la correcta contando desde 0, explicación]
+# En Inglés, cada grupo lleva sus preguntas en `preguntas` y los retos de escuchar y pronunciar
+# salen de las oraciones del libro de inglés (contenido/libro-ingles.yaml).
+tableros:
+- id: eco
+  nombre: Ecología
+  materia: Ecología y medio ambiente
+  construye: [refugio, reserva]
+  iconos: ["🛖", "🏞️"]
+  grupos:
+  - nombre: Desierto
+    emoji: 🌵
+    color: "#e8a33d"
+    casillas:
+    - [Semidesierto zacatecano, 🌵, "Matorral de nopales, mezquites y biznagas, adaptado a poca lluvia."]
+    - [Sierra de Órganos, 🪨, "Formaciones de roca en Sombrerete, Zacatecas, con encinos y pinos piñoneros."]
+    - [Reserva de Mapimí, 🦎, "Reserva de la biosfera del Desierto Chihuahuense, casa de la tortuga del Bolsón."]
+  - nombre: Bosque
+    emoji: 🌲
+    color: "#2f9e44"
+    casillas:
+    - [Sierra de Cardos, 🌲, "Bosque de pino y encino en el sur de Zacatecas."]
+    - [Sierra Fría, 🦌, "Área protegida de Aguascalientes con bosque de encino y venado cola blanca."]
+    - [Santuario de la Mariposa Monarca, 🦋, "Bosques de oyamel de Michoacán y Estado de México donde pasa el invierno la monarca."]
+  - nombre: Humedales
+    emoji: 🦆
+    color: "#1098ad"
+    casillas:
+    - [Lago de Chapala, 🦆, "El lago natural más grande de México, entre Jalisco y Michoacán."]
+    - [Xochimilco, 🛶, "Canales y chinampas de la Ciudad de México; hogar del ajolote."]
+    - [Cuatro Ciénegas, 🐢, "Pozas en medio del desierto de Coahuila con especies que no existen en otro lugar."]
+  - nombre: Selva
+    emoji: 🐆
+    color: "#5c940d"
+    casillas:
+    - [Los Tuxtlas, 🦜, "Selva húmeda de Veracruz, la más al norte del continente."]
+    - [Calakmul, 🐒, "Reserva de selva en Campeche con jaguares, monos y zonas mayas."]
+    - [Selva Lacandona, 🐆, "Selva de Chiapas con gran parte de la biodiversidad del país."]
+  - nombre: Costas y mares
+    emoji: 🐋
+    color: "#1c7ed6"
+    casillas:
+    - [Laguna Ojo de Liebre, 🐋, "En Baja California Sur; ahí llegan a tener crías las ballenas grises."]
+    - [Arrecife de Cozumel, 🐠, "Parte del Sistema Arrecifal Mesoamericano, el segundo más grande del mundo."]
+    - [Mar de Cortés, 🐬, "Golfo de California, llamado «el acuario del mundo», casa de la vaquita marina."]
+  - nombre: Montaña
+    emoji: 🏔️
+    color: "#7048e8"
+    casillas:
+    - [Cerro de la Bufa, ⛰️, "Cerro emblemático de la ciudad de Zacatecas."]
+    - [Nevado de Toluca, 🏔️, "Volcán del Estado de México con dos lagunas en su cráter."]
+    - [Pico de Orizaba, 🗻, "La montaña más alta de México, entre Puebla y Veracruz."]
+  preguntas:
+  - ["¿Qué adaptación ayuda al nopal a vivir con poca agua?", ["Guarda agua en sus tallos (pencas)", "Tiene hojas grandes y delgadas", "Crece solo en ríos", "No necesita sol"], 0, "Las pencas almacenan agua y las espinas son hojas modificadas que pierden menos agua."]
+  - ["¿Cómo se llama el conjunto de seres vivos y su entorno físico que interactúan?", ["Ecosistema", "Población", "Especie", "Célula"], 0, "Ecosistema = seres vivos (bióticos) + factores físicos (abióticos) y sus relaciones."]
+  - ["En una cadena alimenticia, ¿quiénes son los productores?", ["Las plantas y algas", "Los carnívoros", "Los hongos", "Los herbívoros"], 0, "Los productores fabrican su alimento con la luz del sol (fotosíntesis)."]
+  - ["¿Qué hacen los hongos y bacterias descomponedores?", ["Regresan nutrientes al suelo", "Producen oxígeno de noche", "Cazan herbívoros", "Fabrican agua"], 0, "Descomponen restos de seres vivos y devuelven los nutrientes al suelo."]
+  - ["¿Por qué viaja la mariposa monarca a los bosques de México?", ["Para pasar el invierno en un clima templado", "Para buscar el mar", "Para poner huevos en la nieve", "Porque huye del calor del verano"], 0, "Migra desde Canadá y Estados Unidos para invernar en los bosques de oyamel."]
+  - ["¿Qué es una especie endémica?", ["La que solo vive en una región", "La que vive en todo el mundo", "La que ya se extinguió", "La que llegó de otro país"], 0, "Endémica = solo existe de forma natural en un lugar, como el ajolote de Xochimilco."]
+  - ["¿Cuál es un factor abiótico?", ["La temperatura", "Un árbol", "Un hongo", "Una ardilla"], 0, "Abiótico = sin vida: agua, luz, temperatura, suelo, aire."]
+  - ["¿Qué gas toman las plantas del aire para la fotosíntesis?", ["Dióxido de carbono", "Oxígeno", "Nitrógeno", "Helio"], 0, "Toman CO₂ y, con agua y luz, producen azúcar y liberan oxígeno."]
+  - ["¿Qué relación hay entre una abeja y una flor?", ["Mutualismo: las dos ganan", "Parasitismo", "Depredación", "Competencia"], 0, "La abeja obtiene néctar y la flor es polinizada."]
+  - ["¿Por qué son importantes los humedales?", ["Filtran el agua y son refugio de aves", "Solo sirven para pescar", "Producen petróleo", "Evitan que llueva"], 0, "Limpian el agua, controlan inundaciones y reciben aves migratorias."]
+  - ["¿Qué animal está en mayor peligro de extinción en el Mar de Cortés?", ["La vaquita marina", "La ballena azul", "El delfín nariz de botella", "El pelícano"], 0, "Quedan muy pocas; mueren atrapadas en redes de pesca ilegales."]
+  - ["¿Qué ocurre si desaparece un depredador de un ecosistema?", ["Sus presas pueden crecer sin control", "No pasa nada", "Llueve más", "Las plantas crecen mejor siempre"], 0, "Sin depredador, los herbívoros aumentan y pueden acabar con la vegetación."]
+  - ["Un arrecife de coral se blanquea principalmente por…", ["El aumento de la temperatura del mar", "El frío", "La luz de la luna", "Los peces payaso"], 0, "Con agua muy caliente el coral expulsa las algas que le dan color y alimento."]
+  - ["¿Qué nivel trófico ocupa un venado?", ["Consumidor primario (herbívoro)", "Productor", "Descomponedor", "Consumidor terciario"], 0, "Come plantas, así que es consumidor primario."]
+  - ["La selva tropical se caracteriza por…", ["Mucha lluvia y gran biodiversidad", "Poca lluvia y cactus", "Nieve todo el año", "Suelo salado"], 0, "Lluvia abundante, calor y muchísimas especies."]
+  - ["¿Qué es la deforestación?", ["La pérdida de bosques por tala o incendios", "Sembrar árboles", "El cambio de hojas en otoño", "Un tipo de suelo"], 0, "Quitar los árboles de un área para otros usos."]
+  - ["¿Qué es una población en ecología?", ["Individuos de la misma especie en un lugar", "Todas las especies de un lugar", "El clima de una región", "Un tipo de bosque"], 0, "Población = misma especie, mismo lugar y tiempo."]
+  - ["¿Por qué conviene proteger las montañas con bosque?", ["Captan agua de lluvia que llega a los ríos", "Producen arena", "Bajan la gravedad", "Evitan los sismos"], 0, "El bosque deja que el agua se infiltre y alimenta manantiales y ríos."]
+  - ["¿Qué es la biodiversidad?", ["La variedad de seres vivos de un lugar", "La cantidad de agua de un río", "Un tipo de energía", "Un animal en peligro"], 0, "Incluye la variedad de especies, de genes y de ecosistemas."]
+  - ["México es uno de los países…", ["Megadiversos del mundo", "Con menos especies de América", "Sin selvas", "Sin desiertos"], 0, "Está entre los pocos países que juntos tienen la mayoría de las especies del planeta."]
+
+- id: sus
+  nombre: Desarrollo Sustentable
+  materia: Desarrollo Sustentable
+  construye: [refugio, reserva]
+  iconos: ["🛖", "🏞️"]
+  grupos:
+  - nombre: Residuos
+    emoji: ♻️
+    color: "#868e96"
+    casillas:
+    - [Centro de acopio, 📦, "Recibe papel, cartón, PET y aluminio para reciclar."]
+    - [Composta escolar, 🍂, "Convierte restos de comida y hojas en abono."]
+    - [Planta de reciclaje, ♻️, "Separa y transforma residuos en materia prima nueva."]
+  - nombre: Agua
+    emoji: 💧
+    color: "#1c7ed6"
+    casillas:
+    - [Captación de lluvia, 🌧️, "Junta agua de los techos para regar o limpiar."]
+    - [Riego por goteo, 💧, "Da agua justo en la raíz y ahorra mucha agua."]
+    - [Planta tratadora, 🚰, "Limpia el agua usada para devolverla a ríos o reusarla."]
+  - nombre: Campo
+    emoji: 🌽
+    color: "#f59f00"
+    casillas:
+    - [Milpa, 🌽, "Maíz, frijol y calabaza juntos: se ayudan entre sí."]
+    - [Huerto de nopal, 🌵, "Cultivo de poca agua, muy común en Zacatecas."]
+    - [Colmenas, 🐝, "Abejas que polinizan cultivos y dan miel."]
+  - nombre: Ciudad
+    emoji: 🏙️
+    color: "#e64980"
+    casillas:
+    - [Huerto urbano, 🥬, "Verduras sembradas en la ciudad, cerca de quien las come."]
+    - [Azotea verde, 🌿, "Plantas en el techo que refrescan los edificios."]
+    - [Ciclovía, 🚲, "Carril para bicicletas: menos autos y menos humo."]
+  - nombre: Transporte
+    emoji: 🚆
+    color: "#7048e8"
+    casillas:
+    - [Bici pública, 🚴, "Bicicletas compartidas para moverse sin contaminar."]
+    - [Autobús eléctrico, 🚌, "Transporte público que no quema gasolina."]
+    - [Tren ligero, 🚆, "Lleva a muchas personas con menos energía por pasajero."]
+  - nombre: Energía
+    emoji: ⚡
+    color: "#2b8a3e"
+    casillas:
+    - [Parque solar Villanueva, ☀️, "En Coahuila, de los parques solares más grandes de América."]
+    - [Parque eólico La Ventosa, 🌬️, "En el Istmo de Oaxaca, donde el viento sopla muy fuerte."]
+    - [Geotermia Cerro Prieto, 🌋, "En Baja California, usa el calor de la Tierra para dar luz."]
+  preguntas:
+  - ["¿Qué es el desarrollo sustentable?", ["Cubrir nuestras necesidades sin quitarle recursos al futuro", "Producir lo más posible hoy", "Dejar de usar recursos naturales", "Vivir solo en el campo"], 0, "Equilibrio entre lo ambiental, lo social y lo económico, pensando en las próximas generaciones."]
+  - ["¿Cuáles son las 3 R?", ["Reducir, reutilizar y reciclar", "Romper, reparar y regalar", "Reunir, revisar y rentar", "Regar, recoger y rellenar"], 0, "La más importante es reducir: lo que no se usa no se vuelve basura."]
+  - ["¿Cuál es una fuente de energía renovable?", ["El viento", "El petróleo", "El carbón", "El gas natural"], 0, "El viento, el sol y el agua se renuevan; los combustibles fósiles no."]
+  - ["¿Qué residuo va a la composta?", ["Cáscaras de fruta", "Pilas", "Bolsas de plástico", "Latas"], 0, "La composta lleva residuos orgánicos: frutas, verduras, hojas, café."]
+  - ["¿Por qué el riego por goteo ahorra agua?", ["Moja solo la raíz y se evapora menos", "Usa agua salada", "Riega de noche con hielo", "No usa agua"], 0, "El agua llega gota a gota donde la planta la necesita."]
+  - ["¿Qué gas es el principal responsable del calentamiento global por actividades humanas?", ["Dióxido de carbono", "Oxígeno", "Helio", "Argón"], 0, "Sale sobre todo al quemar gasolina, gas y carbón."]
+  - ["¿Qué es la huella de carbono?", ["Los gases de efecto invernadero que genera lo que hacemos", "Una mancha de carbón", "La huella de un dinosaurio", "El carbón de una fogata"], 0, "Se mide en toneladas de CO₂ equivalente."]
+  - ["¿Por qué la milpa es un sistema sustentable?", ["Sus plantas se ayudan y cuidan el suelo", "Usa muchos químicos", "Solo siembra maíz", "Necesita mucha agua"], 0, "El frijol aporta nitrógeno, el maíz da soporte y la calabaza cubre el suelo."]
+  - ["¿Cuántos Objetivos de Desarrollo Sostenible (ODS) propuso la ONU para 2030?", ["17", "5", "10", "30"], 0, "Son 17 objetivos, como fin de la pobreza, agua limpia y acción por el clima."]
+  - ["¿Qué acción ahorra más energía en casa?", ["Apagar y desconectar lo que no se usa", "Dejar la luz prendida de día", "Abrir el refrigerador seguido", "Usar focos incandescentes"], 0, "Muchos aparatos gastan energía aunque estén apagados si siguen conectados."]
+  - ["¿Para qué sirve una planta tratadora de agua?", ["Limpiar el agua usada para reusarla", "Hacer agua salada", "Calentar el agua", "Embotellar refrescos"], 0, "Quita sólidos, grasa y contaminantes del agua residual."]
+  - ["La energía geotérmica aprovecha…", ["El calor del interior de la Tierra", "La luz de la luna", "Las mareas", "La fuerza de los animales"], 0, "Usa vapor y agua caliente del subsuelo para mover turbinas."]
+  - ["¿Por qué son importantes las abejas para la comida?", ["Polinizan muchos cultivos", "Fertilizan con miel", "Cuidan del frío", "Comen plagas"], 0, "Sin polinización muchas frutas y verduras no se formarían."]
+  - ["¿Qué es el consumo responsable?", ["Comprar solo lo necesario y pensar en su impacto", "Comprar lo más barato siempre", "Comprar en grandes cantidades", "No comprar nunca"], 0, "Pensar de dónde viene, cómo se hizo y qué pasará con el producto."]
+  - ["¿Cuál es un residuo peligroso que NO va a la basura común?", ["Las pilas", "El papel", "Las cáscaras", "El cartón"], 0, "Las pilas tienen metales tóxicos; se llevan a centros de acopio."]
+  - ["Moverse en bicicleta ayuda porque…", ["No quema combustible ni emite humo", "Gasta más energía eléctrica", "Hace más tráfico", "Produce CO₂"], 0, "Además es ejercicio y ocupa poco espacio."]
+  - ["¿Qué es la economía circular?", ["Reusar y reciclar para que los materiales no se vuelvan basura", "Vender en círculos", "Comprar y tirar", "Usar solo monedas"], 0, "Los productos se diseñan para repararse, reusarse y reciclarse."]
+  - ["Una azotea verde ayuda a…", ["Bajar el calor del edificio", "Gastar más agua sin razón", "Hacer más ruido", "Producir basura"], 0, "Las plantas dan sombra, absorben agua de lluvia y refrescan."]
+
+- id: ing
+  nombre: Inglés
+  materia: Inglés
+  construye: [casa, edificio]
+  iconos: ["🏠", "🏢"]
+  grupos:
+  - nombre: Simple
+    emoji: ⭐
+    color: "#e8590c"
+    casillas:
+    - [Present simple, ⭐, "I play / She plays. Hábitos y verdades."]
+    - [Past simple, ⭐, "I played / I went. Acciones terminadas."]
+    - [Future simple, ⭐, "I will play. Decisiones y predicciones."]
+    preguntas:
+    - ["She ___ to school every day.", ["goes", "go", "going", "gone"], 0, "Present simple con she/he/it: el verbo lleva -s o -es (goes)."]
+    - ["They ___ football yesterday.", ["played", "play", "plays", "will play"], 0, "Yesterday indica pasado: past simple (played)."]
+    - ["I think it ___ rain tomorrow.", ["will", "is", "did", "was"], 0, "Predicción con I think: will + verbo base."]
+    - ["___ you like pizza?", ["Do", "Does", "Are", "Did"], 0, "Pregunta en present simple con you: Do."]
+    - ["He ___ his homework last night.", ["didn't do", "don't do", "doesn't did", "not did"], 0, "Negativo en past simple: didn't + verbo base."]
+    - ["Water ___ at 100 °C.", ["boils", "boil", "is boil", "boiled"], 0, "Verdad científica: present simple; water = it, lleva -s."]
+  - nombre: Continuous
+    emoji: 🔄
+    color: "#d6336c"
+    casillas:
+    - [Present continuous, 🔄, "I am playing. Lo que pasa ahora."]
+    - [Past continuous, 🔄, "I was playing. Acción en progreso en el pasado."]
+    - [Future continuous, 🔄, "I will be playing. Acción en progreso en el futuro."]
+    preguntas:
+    - ["Look! The baby ___.", ["is sleeping", "sleeps", "slept", "sleep"], 0, "Look! indica que pasa ahora: present continuous."]
+    - ["I ___ TV when you called me.", ["was watching", "am watching", "watched", "will watch"], 0, "Acción larga interrumpida en el pasado: past continuous."]
+    - ["This time tomorrow, we ___ on the beach.", ["will be lying", "are lying", "lay", "were lying"], 0, "This time tomorrow: future continuous (will be + -ing)."]
+    - ["They ___ playing now.", ["aren't", "isn't", "don't", "wasn't"], 0, "They + are; negativo: aren't + -ing."]
+    - ["What ___ you doing at 8 p.m. yesterday?", ["were", "was", "are", "did"], 0, "Past continuous con you: were."]
+    - ["She ___ studying for her exam right now.", ["is", "are", "was", "be"], 0, "Right now: present continuous; she + is."]
+  - nombre: Perfect
+    emoji: ✅
+    color: "#0ca678"
+    casillas:
+    - [Present perfect, ✅, "I have played. Experiencias y resultados de hoy."]
+    - [Past perfect, ✅, "I had played. Lo que pasó antes de otro pasado."]
+    - [Future perfect, ✅, "I will have played. Lo que ya estará hecho."]
+    preguntas:
+    - ["I ___ never ___ sushi.", ["have / eaten", "has / eaten", "have / ate", "had / eat"], 0, "Present perfect: have + participio (eaten)."]
+    - ["She ___ already left when I arrived.", ["had", "has", "have", "was"], 0, "Lo que pasó antes de otra acción pasada: past perfect (had + participio)."]
+    - ["By 2030, they ___ the bridge.", ["will have built", "will build", "have built", "built"], 0, "By + fecha futura: future perfect (will have + participio)."]
+    - ["___ you ever been to Mexico City?", ["Have", "Has", "Did", "Are"], 0, "Pregunta de experiencia: Have you ever + participio."]
+    - ["He has lived here ___ 2015.", ["since", "for", "ago", "during"], 0, "Since + punto de inicio; for + duración."]
+    - ["We have known each other ___ ten years.", ["for", "since", "ago", "from"], 0, "For + cantidad de tiempo."]
+  - nombre: Perfect continuous
+    emoji: ⏳
+    color: "#1971c2"
+    casillas:
+    - [Present perfect continuous, ⏳, "I have been playing. Desde antes y hasta ahora."]
+    - [Past perfect continuous, ⏳, "I had been playing. Duración antes de otro pasado."]
+    - [Future perfect continuous, ⏳, "I will have been playing. Duración hasta un punto futuro."]
+    preguntas:
+    - ["I ___ for two hours and I'm tired.", ["have been running", "am running", "ran", "will run"], 0, "Duración hasta ahora con resultado visible: present perfect continuous."]
+    - ["She ___ for an hour when the bus finally came.", ["had been waiting", "has been waiting", "was wait", "waits"], 0, "Duración antes de otra acción pasada: past perfect continuous."]
+    - ["By June, I ___ English for five years.", ["will have been studying", "will study", "have studied", "am studying"], 0, "Duración hasta un punto futuro: future perfect continuous."]
+    - ["How long ___ you been learning English?", ["have", "has", "did", "are"], 0, "How long have you been + -ing."]
+    - ["It ___ raining since this morning.", ["has been", "have been", "is been", "had be"], 0, "It + has been + -ing."]
+    - ["They were tired because they ___ all day.", ["had been working", "have been working", "are working", "work"], 0, "Causa en el pasado anterior: past perfect continuous."]
+  - nombre: Going to y modales
+    emoji: 🧭
+    color: "#f08c00"
+    casillas:
+    - [Going to, 🧭, "I'm going to travel. Planes ya decididos."]
+    - [Can / Could, 💪, "I can swim. Habilidad y permiso."]
+    - [Must / Should, ☝️, "You should rest. Obligación y consejo."]
+    preguntas:
+    - ["Look at those clouds! It ___ rain.", ["is going to", "will to", "goes", "going"], 0, "Predicción con evidencia: be going to."]
+    - ["I ___ visit my grandma next weekend. I already bought the tickets.", ["am going to", "will be", "going", "goes to"], 0, "Plan decidido antes de hablar: going to."]
+    - ["___ you help me, please?", ["Could", "Must", "Should", "Are"], 0, "Petición amable: Could you…?"]
+    - ["You ___ wear a helmet. It's the law.", ["must", "can", "could", "would"], 0, "Obligación fuerte o regla: must."]
+    - ["You look tired. You ___ go to bed early.", ["should", "must not", "can't", "are"], 0, "Consejo: should + verbo base."]
+    - ["When I was five, I ___ ride a bike.", ["could", "can", "must", "should"], 0, "Habilidad en el pasado: could."]
+  - nombre: Conditionals
+    emoji: 🔀
+    color: "#6741d9"
+    casillas:
+    - [Zero conditional, 🔀, "If you heat ice, it melts. Hechos."]
+    - [First conditional, 🔀, "If it rains, I will stay home. Posible."]
+    - [Second conditional, 🔀, "If I had money, I would travel. Imaginario."]
+    preguntas:
+    - ["If you heat ice, it ___.", ["melts", "will melt", "would melt", "melted"], 0, "Zero conditional (hechos): if + presente, presente."]
+    - ["If it rains tomorrow, we ___ at home.", ["will stay", "would stay", "stayed", "stay"], 0, "First conditional: if + presente, will + verbo."]
+    - ["If I ___ a lot of money, I would buy a house.", ["had", "have", "will have", "would have"], 0, "Second conditional: if + pasado, would + verbo."]
+    - ["If I were you, I ___ study more.", ["would", "will", "am", "did"], 0, "Consejo imaginario: If I were you, I would…"]
+    - ["If she studies, she ___ the exam.", ["will pass", "would pass", "passed", "passes to"], 0, "First conditional: resultado probable con will."]
+    - ["Plants die if they ___ water.", ["don't get", "won't get", "wouldn't get", "didn't got"], 0, "Zero conditional: presente en las dos partes."]
