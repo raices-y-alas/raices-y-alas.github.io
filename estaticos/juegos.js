@@ -650,6 +650,7 @@
     ["carrera", "🏎️", "Primer lugar", "Ganaste una carrera de autos."],
     ["liebre", "🐇", "Liebre incansable", "Respondiste bien 8 preguntas en una carrera de Corre, liebre."],
     ["ruleta", "🎡", "Jardín completo", "Juntaste todas las semillas en la Ruleta del saber."],
+    ["tablero", "🎲", "Dueño del tablero", "Ganaste una partida de Raíces en Juego."],
     ["ingles", "💬", "Speaker", "Terminaste 10 juegos de Inglés."],
     ["clase", "🏫", "En clase", "Mandaste un resultado a la clase de tu maestro."]
   ];
@@ -1602,12 +1603,14 @@
   var cerrarCartas = null;
   // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
   var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, chipsNivel: chipsNivel, cuaderno: function (l) { if (P) P.anota(l); },
-    fresca: fresca, marca: marca, cola: colaFresca, saca: saca, bancoIngles: bancoIngles };
+    fresca: fresca, marca: marca, cola: colaFresca, saca: saca, bancoIngles: bancoIngles, aviso: aviso };
   // Cuenta opcional de alumno, cupones y racha diaria (estaticos/puntos.js).
   P = window.RAPuntos ? window.RAPuntos({ el: el, lee: lee, guarda: guarda, aviso: aviso, cabecera: cabecera, panel: panel, efecto: efecto, libro: LIBRO.map(function (c) { return [c.n, c.titulo]; }), MATERIAS: MATERIAS }) : null;
   if (window.RAJuegosExtra) window.RAJuegosExtra(herramientas);
   // Juegos de acción con preguntas (estaticos/juegos-arcade.js).
   if (window.RAJuegosArcade) window.RAJuegosArcade(herramientas);
+  // Juego de tablero Raíces en Juego (estaticos/juegos-tablero.js).
+  if (window.RAJuegosTablero) window.RAJuegosTablero(herramientas);
   function ruta() {
     var partes = location.hash.slice(1).split("/"), h = partes[0];
     var menu = $("#menu-juegos");

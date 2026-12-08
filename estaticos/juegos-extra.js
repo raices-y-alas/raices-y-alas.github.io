@@ -1476,6 +1476,7 @@ window.RAJuegosExtra = function (H) {
   H.juegos.dictado = dictado;
   H.juegos.trivia = trivia;
   // Salas compartidas con estaticos/juegos-arcade.js (carrera en vivo).
+  H.habla = habla; H.limpiaChat = limpiaChat;
   H.conectar = conectar; H.hayNube = function () { return !!(configFirebase() || local || window.RANube); }; H.LETRAS = LETRAS;
   if (H.fijaNivel) H.fijaNivel.vof = function (n) { vofEstado.nivel = n; };
   if (H.fijaMateria) H.fijaMateria.vof = function (m) { vofEstado.materia = m; };

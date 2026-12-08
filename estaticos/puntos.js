@@ -1,6 +1,6 @@
 // Puntos para la calificación: cuenta opcional de alumno (clave + PIN), cupones al ganar en difícil y racha diaria.
 // Sin cuenta todo funciona igual que antes. La conexión está en nube.js (RANube.puntos).
-// Reglas del docente: cupones de 1 a 3 puntos, tope de 10 puntos de cupones por parcial; racha: 1 punto cada 10 días seguidos.
+// Reglas del docente: cupones de 1 a 3 puntos (Raíces en Juego da 5), tope de 10 puntos de cupones por parcial; racha: 1 punto cada 10 días seguidos.
 (function () {
   var REGLAS = { mision: 3, cada: 10, tope: 10, porDia: 3 };
   // Juegos que dan cupón: [nombre, puntos base, qué hay que lograr en difícil, bono de +1]
@@ -23,7 +23,9 @@
     escuadron: ["Escuadrón del saber", 3, "Misión cumplida en difícil", ""],
     ruleta: ["Ruleta del saber", 3, "Juntar todas las semillas en difícil (1 jugador)", ""],
     dictado: ["Dictado en inglés", 3, "85 % o más en un texto largo", ""],
-    repaso: ["Examen de nivel de inglés", 2, "Aprobar B1 (2 puntos) o B2, C1 y C2 (3)", ""]
+    repaso: ["Examen de nivel de inglés", 2, "Aprobar B1 (2 puntos) o B2, C1 y C2 (3)", ""],
+    // El quinto dato es el máximo del cupón (los demás juegos dan hasta 3). Lo decidió el docente.
+    tablero: ["Raíces en Juego", 5, "Ganar en difícil contra la computadora o contra 2 personas o más", "", 5]
   };
   var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function nube() { return window.RANube && window.RANube.puntos; }
@@ -31,7 +33,7 @@
   // Día en hora del centro de México (UTC−6, sin horario de verano).
   function dia(t) { return new Date((t == null ? ahora() : t) - 216e5).toISOString().slice(0, 10); }
   function diaAntes(k, n) { return new Date(Date.parse(k + "T00:00:00Z") - (n == null ? 1 : n) * 864e5).toISOString().slice(0, 10); }
-  function valor(c) { return Math.min(3, (c.base || (TABLA[c.id] || [0, 1])[1]) + (c.bono ? 1 : 0)); }
+  function valor(c) { var t = TABLA[c.id] || [0, 1]; return Math.min(t[4] || 3, (c.base || t[1]) + (c.bono ? 1 : 0)); }
   function codigoNuevo() {
     var r = new Uint32Array(6), s = "";
     if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(r); else for (var i = 0; i < 6; i++) r[i] = Math.floor(Math.random() * 1e9);

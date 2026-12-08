@@ -837,6 +837,7 @@ JUEGO_DIA = [
     ("pesca", "🎣", "Pesca de conceptos", "Pesca el pez que trae la respuesta correcta."),
     ("carrera", "🏎️", "Carrera de autos", "Responde bien para avanzar; tres seguidas dan turbo."),
     ("liebre", "🐇", "Corre, liebre", "Carrera libre: responde para que tus poderes duren el doble."),
+    ("tablero", "🎲", "Raíces en Juego", "Compra lugares, construye y contesta retos en el tablero."),
 ]
 SCRIPT_JUEGO_DIA = "<script>(function(){var J=" + json.dumps([list(x) for x in JUEGO_DIA], ensure_ascii=False) + ";var d=Math.floor((Date.now()-216e5)/864e5),j=J[((d%J.length)+J.length)%J.length];var c=document.getElementById('juego-dia');if(c){c.querySelector('.jd-ico').textContent=j[1];c.querySelector('.jd-nombre').textContent=j[2];c.querySelector('.jd-desc').textContent=j[3];c.querySelector('a').href=c.dataset.base+'#'+j[0];c.hidden=false;}var t=document.querySelector('.juego-tile.juego-'+j[0]);if(t){t.classList.add('es-dia');var b=document.createElement('span');b.className='badge-dia';b.textContent='Juego del día';t.appendChild(b);}})();</script>"
 
@@ -947,6 +948,7 @@ def construir_juegos(datos):
     datos["habla"] = {k: [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in v] for k, v in datos.get("habla", {}).items()}
     datos["libro"] = libro_ingles()
     datos["banco"] = preguntas_ingles()
+    datos["tablero"] = cargar_yaml('tablero.yaml', {})
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
@@ -960,6 +962,7 @@ def construir_juegos(datos):
         ("pesca", "🎣", "Pesca de conceptos", "Baja el anzuelo y pesca el pez que trae la respuesta correcta."),
         ("liebre", "🐇", "Corre, liebre", "Carrera libre por la sierra: esquiva nopales, junta semillas y responde preguntas para que tus poderes duren el doble."),
         ("carrera", "🏎️", "Carrera de autos", "Cada acierto avanza tu auto y tres seguidos dan turbo. En vivo con tu grupo o contra la computadora."),
+        ("tablero", "🎲", "Raíces en Juego", "Juego de tablero: compra lugares de México o tiempos verbales, construye, comercia y contesta retos. En un celular o en sala."),
         ("duelo", "⚔️", "Duelo 1 contra 1", "Reta a un compañero: las mismas 10 preguntas, cada quien en su celular. Gana quien acierte más."),
         ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),
         ("palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos. Las letras te dan pistas."),
@@ -993,6 +996,7 @@ def construir_juegos(datos):
 <script>window.AUDIOS = {json.dumps(audios_ingles(), ensure_ascii=False, separators=(",", ":"))};</script><script src="voz.js?v={version('voz.js')}"></script>
 <link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
 <link rel="stylesheet" href="juegos-arcade.css?v={version('juegos-arcade.css')}"><script src="juegos-arcade.js?v={version('juegos-arcade.js')}"></script>
+<link rel="stylesheet" href="juegos-tablero.css?v={version('juegos-tablero.css')}"><script src="juegos-tablero.js?v={version('juegos-tablero.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False, separators=(",", ":"))};</script>
 {SCRIPT_JUEGO_DIA}
