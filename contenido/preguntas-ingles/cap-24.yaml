@@ -1,0 +1,1280 @@
+# Capítulo 24 · Science Matters (C1). 300 preguntas.
+# Generado con herramientas/preguntas/genera.py a partir de contenido/libro-ingles.yaml.
+# preguntas: [pregunta, [opciones], correcta desde 0, explicación, tipo]
+# vof: [afirmación, true/false, explicación]
+n: 24
+titulo: Science Matters
+preguntas:
+- - I've always ___ my mother. (admirar)
+  - [looked up to, looked after, looked into, looked down on]
+  - 0
+  - Look up to = admire.
+  - Gramática
+- - The police are ___ the case.
+  - [looking up, looking into, looking after, looking for]
+  - 1
+  - Look into = investigate.
+  - Gramática
+- - I look forward to ___ from you.
+  - [hear, hearing, heard, to hear]
+  - 1
+  - 'To is a preposition here: + -ing.'
+  - Gramática
+- - The rocket ___ at 11:42 tomorrow. (horario)
+  - [takes off, will taking off, is take off, take off]
+  - 0
+  - 'Timetables: present simple.'
+  - Gramática
+- - By 2030, I ___ my degree.
+  - [will finish, will have finished, have finished, am finishing]
+  - 1
+  - 'Future perfect: done before a future time.'
+  - Gramática
+- - This time tomorrow, I ___ on a beach.
+  - [will lie, will be lying, lie, have lain]
+  - 1
+  - 'Future continuous: in progress at a future time.'
+  - Gramática
+- - I'm having some friends over on Saturday is…
+  - [a timetable, a fixed arrangement, a prediction, an instant decision]
+  - 1
+  - Present continuous for arrangements.
+  - Gramática
+- - A light-year measures…
+  - [tiempo, distancia, luz, velocidad]
+  - 1
+  - The distance light travels in a year.
+  - Gramática
+- - 'Informal way to accept an invitation:'
+  - [I would be delighted to attend., Count me in!, Kindly RSVP., I will be unable to attend.]
+  - 1
+  - Count me in = cuenta conmigo.
+  - Gramática
+- - Look out! means…
+  - [Mira afuera, ¡Cuidado!, Búscalo, Sal]
+  - 1
+  - A warning.
+  - Gramática
+- - 'Complete: I''ve always ___ my mother. (admirar)'
+  - [looked up to, looks down on, looking forward to, Look out]
+  - 0
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: The police are ___ the case. (investigar)'
+  - [Look out, looked up, looking into, looking forward to]
+  - 2
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: I ___ the word in the dictionary. (busqué)'
+  - [looking forward to, Look out, looked up, looking into]
+  - 2
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: She ___ her little brother. (cuida)'
+  - [looking forward to, looked up, looks down on, looks after]
+  - 3
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: I''m ___ my keys. (buscando)'
+  - [looked up to, looking forward to, looks after, looking for]
+  - 3
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: He ___ people who are poor. (menosprecia)'
+  - [looking into, looks after, looks down on, looked up to]
+  - 2
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: ___! A car is coming! (¡cuidado!)'
+  - [Look out, looked up to, looked up, looks after]
+  - 0
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: I''m ___ the trip. (con ilusión)'
+  - [looking forward to, looks down on, looking for, looked up to]
+  - 0
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: The rocket ___ at 11:42 tomorrow. (timetable)'
+  - [takes off, is taking off to, will takes off, take off]
+  - 0
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'Complete: By 2030, I ___ my degree.'
+  - [will have finished, will be finish, will finish already, have finished]
+  - 0
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'Complete: This time tomorrow, I ___ on a beach.'
+  - [am lie, lie, will lie down now, will be lying]
+  - 3
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'Complete: I ___ some friends over on Saturday. (arrangement)'
+  - [have had, '''m having', will having, having]
+  - 1
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'Complete: Look at the sky! It ___ rain.'
+  - [is raining to, goes, '''s going to', will to]
+  - 2
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'Complete: I think robots ___ do most jobs one day.'
+  - [are, do, going, will]
+  - 3
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'Complete: The launch is ___ to start. (a punto de)'
+  - [almost, about, near, close]
+  - 1
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'Complete: Don''t call at 8; I ___ dinner then.'
+  - ['''ll have had', '''ll be having', having, have]
+  - 1
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'Complete: By the time you arrive, we ___.'
+  - [will leave already, have left, leave, will have left]
+  - 3
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'Complete: Our train ___ at 6:15. (timetable)'
+  - [leaves, will leaving, leaving, is leave]
+  - 0
+  - 'Timetable: present simple; arrangement: present continuous; evidence: going to; in progress at a future time: will be + -ing; completed before a future time: will have + participle.'
+  - Gramática
+- - 'A huge system of billions of stars:'
+  - [black hole, galaxy, orbit, light-year]
+  - 1
+  - galaxy.
+  - Vocabulario
+- - 'The path of a planet around the Sun:'
+  - [orbit, galaxy, astronaut, gravity]
+  - 0
+  - orbit.
+  - Vocabulario
+- - 'The force that pulls things down:'
+  - [comet, gravity, satellite, galaxy]
+  - 1
+  - gravity.
+  - Vocabulario
+- - 'A rock that travels through space, often with a tail:'
+  - [comet, black hole, gravity, light-year]
+  - 0
+  - comet.
+  - Vocabulario
+- - 'The distance light travels in one year:'
+  - [crew, gravity, light-year, astronaut]
+  - 2
+  - light-year.
+  - Vocabulario
+- - 'A place in space where gravity is so strong that light can''t escape:'
+  - [gravity, black hole, comet, light-year]
+  - 1
+  - black hole.
+  - Vocabulario
+- - 'A machine that goes around the Earth sending signals:'
+  - [satellite, gravity, astronaut, light-year]
+  - 0
+  - satellite.
+  - Vocabulario
+- - 'A person trained to travel into space:'
+  - [gravity, astronaut, galaxy, black hole]
+  - 1
+  - astronaut.
+  - Vocabulario
+- - 'An instrument to see distant objects:'
+  - [telescope, gravity, light-year, comet]
+  - 0
+  - telescope.
+  - Vocabulario
+- - 'The people who work on a spaceship:'
+  - [light-year, comet, crew, satellite]
+  - 2
+  - crew.
+  - Vocabulario
+- - 'Formal way to decline:'
+  - [I'm afraid I won't be able to attend., Count me out!, 'Nah, I''m busy.', No way!]
+  - 0
+  - I'm afraid I won't be able to attend.
+  - Gramática
+- - 'Formal invitation:'
+  - [You are cordially invited to our dinner., 'Dinner? You in?', 'Come eat, dude.', 'Wanna come to dinner?']
+  - 0
+  - You are cordially invited to our dinner.
+  - Gramática
+- - 'Informal way to decline:'
+  - [I regret to inform you I'm unable to attend., I'd be delighted to come., 'Sorry, I can''t make it.', Count me in!]
+  - 2
+  - Sorry, I can't make it.
+  - Gramática
+- - «I look forward to ___ from you.»
+  - [hearing, heard, hear, to hear]
+  - 0
+  - hearing
+  - Gramática
+- - A light-year measures…
+  - [time, distance, light intensity, speed]
+  - 1
+  - A light-year is the distance light travels in a year.
+  - Gramática
+- - 'Complete: By next year, you ___ enough money.'
+  - [will have saved, have saved, will save, will be saving]
+  - 0
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By 2030, you ___ your degree.'
+  - [will have finished, have finished, will finish, will be finishing]
+  - 0
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By the end of the term, she ___ 500 new words.'
+  - [will be learning, will have learned, have learned, will learn]
+  - 1
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By next year, I ___ enough money.'
+  - [will be saving, will have saved, have saved, will save]
+  - 1
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By next year, they ___ enough money.'
+  - [will have saved, have saved, will be saving, will save]
+  - 0
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By Friday, you ___ the whole book.'
+  - [will have read, have read, will be reading, will read]
+  - 0
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By the end of the term, they ___ 500 new words.'
+  - [will have learned, will be learning, will learn, have learned]
+  - 0
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By 2035, they ___ to a new city.'
+  - [will move, will have moved, will be moving, have moved]
+  - 1
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By Friday, he ___ the whole book.'
+  - [will be reading, have read, will have read, will read]
+  - 2
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By 2030, he ___ his degree.'
+  - [will finish, will be finishing, have finished, will have finished]
+  - 3
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By 2030, she ___ her degree.'
+  - [will have finished, will be finishing, have finished, will finish]
+  - 0
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By the end of the term, I ___ 500 new words.'
+  - [will be learning, have learned, will have learned, will learn]
+  - 2
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By Friday, they ___ the whole book.'
+  - [will have read, have read, will read, will be reading]
+  - 0
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By the end of the term, you ___ 500 new words.'
+  - [have learned, will have learned, will learn, will be learning]
+  - 1
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: By 2030, they ___ their degree.'
+  - [will have finished, have finished, will be finishing, will finish]
+  - 0
+  - 'Future perfect (will have + participle): finished before a future moment.'
+  - Gramática
+- - 'Complete: This time next week, they ___ on a beach.'
+  - [will lying, will be lying, will have lied, lie]
+  - 1
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: This time next week, she ___ on a beach.'
+  - [will lying, will be lying, lies, will have lied]
+  - 1
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: At this time tomorrow, she ___ her exam.'
+  - [will have taken, will taking, will be taking, takes]
+  - 2
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: Tonight at nine, she ___ for the test.'
+  - [studies, will studying, will have studied, will be studying]
+  - 3
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: This time next week, we ___ on a beach.'
+  - [will lying, will be lying, will have lied, lie]
+  - 1
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: At this time tomorrow, you ___ your exam.'
+  - [take, will taking, will have taken, will be taking]
+  - 3
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: Tonight at nine, you ___ for the test.'
+  - [will have studied, will studying, will be studying, study]
+  - 2
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: At this time tomorrow, they ___ their exam.'
+  - [take, will taking, will be taking, will have taken]
+  - 2
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: Tonight at nine, I ___ for the test.'
+  - [will have studied, will be studying, will studying, study]
+  - 1
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: At this time tomorrow, I ___ my exam.'
+  - [will taking, will have taken, take, will be taking]
+  - 3
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: In five years, you ___ in a hospital.'
+  - [will have worked, will working, will be working, work]
+  - 2
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: In five years, I ___ in a hospital.'
+  - [work, will have worked, will be working, will working]
+  - 2
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: In five years, she ___ in a hospital.'
+  - [will have worked, will working, will be working, works]
+  - 2
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: In five years, he ___ in a hospital.'
+  - [will working, works, will have worked, will be working]
+  - 3
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: At this time tomorrow, he ___ his exam.'
+  - [will have taken, will taking, will be taking, takes]
+  - 2
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: Tonight at nine, they ___ for the test.'
+  - [will studying, will have studied, will be studying, study]
+  - 2
+  - 'Future continuous (will be + -ing): in progress at a future moment.'
+  - Gramática
+- - 'Complete: He always ___ his little sister. (cuida)'
+  - [looks after, looks into, looks for, looks up]
+  - 0
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: She always ___ the problem. (investiga)'
+  - [looks for, looks after, looks up, looks into]
+  - 3
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: I always ___ a word in the dictionary. (busca)'
+  - [look into, look for, look up, look after]
+  - 2
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: We always ___ our little sister. (cuida)'
+  - [look up, look into, look for, look after]
+  - 3
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: She always ___ her little sister. (cuida)'
+  - [looks up, looks into, looks for, looks after]
+  - 3
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: I always ___ my glasses. (busca algo perdido)'
+  - [look after, look up, look for, look into]
+  - 2
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: They always ___ a word in the dictionary. (busca)'
+  - [look after, look into, look for, look up]
+  - 3
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: She always ___ her glasses. (busca algo perdido)'
+  - [looks up, looks for, looks into, looks after]
+  - 1
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: You always ___ your little sister. (cuida)'
+  - [look up, look for, look after, look into]
+  - 2
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: She always ___ a word in the dictionary. (busca)'
+  - [looks into, looks for, looks up, looks after]
+  - 2
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: He always ___ the problem. (investiga)'
+  - [looks for, looks after, looks into, looks up]
+  - 2
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: You always ___ the problem. (investiga)'
+  - [look after, look into, look up, look for]
+  - 1
+  - Phrasal verbs with look.
+  - Gramática
+- - 'Complete: The phone is ringing. — I ___ answer it!'
+  - ['''m going to', '''ll', answer, '''m answering']
+  - 1
+  - 'will: instant decisions, offers, opinions; going to: plans and evidence; present continuous: arrangements; present simple: timetables.'
+  - Gramática
+- - 'Complete: We''ve bought the tickets. We ___ visit Rome in May.'
+  - [visit, would, are going to, will to]
+  - 2
+  - 'will: instant decisions, offers, opinions; going to: plans and evidence; present continuous: arrangements; present simple: timetables.'
+  - Gramática
+- - 'Complete: Look out! That glass ___ fall!'
+  - [is falling to, will to, is going to, falls]
+  - 2
+  - 'will: instant decisions, offers, opinions; going to: plans and evidence; present continuous: arrangements; present simple: timetables.'
+  - Gramática
+- - 'Complete: I''m sure you ___ love the movie.'
+  - [going, are, would to, will]
+  - 3
+  - 'will: instant decisions, offers, opinions; going to: plans and evidence; present continuous: arrangements; present simple: timetables.'
+  - Gramática
+- - 'Complete: I ___ my dentist at 4 p.m. tomorrow. (cita)'
+  - [seeing, will to see, see, '''m seeing']
+  - 3
+  - 'will: instant decisions, offers, opinions; going to: plans and evidence; present continuous: arrangements; present simple: timetables.'
+  - Gramática
+- - 'Complete: The concert ___ at 8 p.m. (programa)'
+  - [will starting, starts, start, is start]
+  - 1
+  - 'will: instant decisions, offers, opinions; going to: plans and evidence; present continuous: arrangements; present simple: timetables.'
+  - Gramática
+- - 'Complete: It''s cold. — I ___ lend you my jacket.'
+  - ['''d', '''m lending to', lend, '''ll']
+  - 3
+  - 'will: instant decisions, offers, opinions; going to: plans and evidence; present continuous: arrangements; present simple: timetables.'
+  - Gramática
+- - 'Complete: She ___ have a baby in June. (ya está embarazada)'
+  - [will to, has, '''s going to', is having to]
+  - 2
+  - 'will: instant decisions, offers, opinions; going to: plans and evidence; present continuous: arrangements; present simple: timetables.'
+  - Gramática
+- - Which sentence has the correct word order?
+  - [I it online looked up, I looked online up it, I up it looked online, I looked it up online]
+  - 3
+  - 'I looked it up online. Look up: buscar información.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [she looks after her little brother, she after looks her brother little, she looks her after brother little, she looks little her after brother]
+  - 0
+  - 'She looks after her little brother. Look after: cuidar.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I look forward to hearing from you, I look to forward from hearing you, I look forward from to you hearing, I forward look hearing to from you]
+  - 0
+  - I look forward to hearing from you. Look forward to + -ing.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [the rocket takes off at eleven forty-two, the takes rocket eleven off at forty-two, the takes rocket at off eleven forty-two, the rocket takes at off forty-two eleven]
+  - 0
+  - The rocket takes off at eleven forty-two. Presente simple para horarios.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [the about launch to is start, the launch is about to start, the launch to about is start, the is launch about start to]
+  - 1
+  - 'The launch is about to start. Be about to: futuro muy cercano.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [this next time week I'll on be lying a beach, this time next week I'll be lying on a beach, this time week next I'll be lying on beach a, this time week next I'll lying be on a beach]
+  - 1
+  - This time next week I'll be lying on a beach. Futuro continuo.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [by 2030 I'll have finished my degree, by 2030 have I'll finished degree my, by 2030 finished I'll have degree my, by I'll 2030 have my finished degree]
+  - 0
+  - 'By 2030 I''ll have finished my degree. Futuro perfecto: will have + participio.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [you cordially are invited our to dinner, you cordially are invited to dinner our, you are invited cordially to dinner our, you are cordially invited to our dinner]
+  - 3
+  - You are cordially invited to our dinner. Invitación formal.
+  - Oraciones
+- - 'Past simple of «look up»:'
+  - [looked up, looks up, look up, looking up]
+  - 0
+  - look up → looked up → looked up (regular).
+  - Verbos
+- - 'Past participle of «look up»:'
+  - [look up, lookd up, looked up, looken up]
+  - 2
+  - look up → looked up → looked up.
+  - Verbos
+- - «looked up» is the past of…
+  - [look into, look down on, look up, look for]
+  - 2
+  - look up → looked up.
+  - Verbos
+- - What does the verb «look up» mean?
+  - [admirar, cuidar, menospreciar, buscar información]
+  - 3
+  - look up = buscar información.
+  - Verbos
+- - '-ing form of «look up»:'
+  - [lookking up, looking up, looks up, lookeing up]
+  - 1
+  - look up → looking up.
+  - Verbos
+- - '«look up» with he/she/it:'
+  - [lookes up, looks up, lookies up, look up]
+  - 1
+  - he/she/it looks up.
+  - Verbos
+- - 'Past simple of «look for»:'
+  - [lookked for, look for, looked for, looking for]
+  - 2
+  - look for → looked for → looked for (regular).
+  - Verbos
+- - 'Past participle of «look for»:'
+  - [lookd for, lookked for, looken for, looked for]
+  - 3
+  - look for → looked for → looked for.
+  - Verbos
+- - «looked for» is the past of…
+  - [look for, look up, look up to, look after]
+  - 0
+  - look for → looked for.
+  - Verbos
+- - What does the verb «look for» mean?
+  - [admirar, buscar, investigar, cuidar]
+  - 1
+  - look for = buscar.
+  - Verbos
+- - '-ing form of «look for»:'
+  - [lookking for, lookeing for, looks for, looking for]
+  - 3
+  - look for → looking for.
+  - Verbos
+- - '«look for» with he/she/it:'
+  - [look for, looks for, lookes for, lookies for]
+  - 1
+  - he/she/it looks for.
+  - Verbos
+- - 'Past simple of «look after»:'
+  - [looked after, lookked after, look after, looks after]
+  - 0
+  - look after → looked after → looked after (regular).
+  - Verbos
+- - 'Past participle of «look after»:'
+  - [lookked after, looking after, look after, looked after]
+  - 3
+  - look after → looked after → looked after.
+  - Verbos
+- - «looked after» is the past of…
+  - [look after, look for, look down on, launch]
+  - 0
+  - look after → looked after.
+  - Verbos
+- - What does the verb «look after» mean?
+  - [lanzar, cuidar, investigar, buscar]
+  - 1
+  - look after = cuidar.
+  - Verbos
+- - '-ing form of «look after»:'
+  - [lookeing after, lookking after, looks after, looking after]
+  - 3
+  - look after → looking after.
+  - Verbos
+- - '«look after» with he/she/it:'
+  - [lookes after, looks after, look after, lookies after]
+  - 1
+  - he/she/it looks after.
+  - Verbos
+- - 'Past simple of «look into»:'
+  - [looks into, looked into, looking into, lookked into]
+  - 1
+  - look into → looked into → looked into (regular).
+  - Verbos
+- - 'Past participle of «look into»:'
+  - [looking into, lookd into, looked into, looken into]
+  - 2
+  - look into → looked into → looked into.
+  - Verbos
+- - «looked into» is the past of…
+  - [look into, look after, land, look up]
+  - 0
+  - look into → looked into.
+  - Verbos
+- - What does the verb «look into» mean?
+  - [investigar, menospreciar, buscar, cuidar]
+  - 0
+  - look into = investigar.
+  - Verbos
+- - '-ing form of «look into»:'
+  - [looking into, looks into, lookking into, lookeing into]
+  - 0
+  - look into → looking into.
+  - Verbos
+- - '«look into» with he/she/it:'
+  - [look into, lookies into, looks into, lookes into]
+  - 2
+  - he/she/it looks into.
+  - Verbos
+- - 'Past simple of «look up to»:'
+  - [lookked up to, look up to, looks up to, looked up to]
+  - 3
+  - look up to → looked up to → looked up to (regular).
+  - Verbos
+- - 'Past participle of «look up to»:'
+  - [looks up to, looked up to, looken up to, lookd up to]
+  - 1
+  - look up to → looked up to → looked up to.
+  - Verbos
+- - «looked up to» is the past of…
+  - [look up to, look into, land, look down on]
+  - 0
+  - look up to → looked up to.
+  - Verbos
+- - What does the verb «look up to» mean?
+  - [admirar, buscar, buscar información, investigar]
+  - 0
+  - look up to = admirar.
+  - Verbos
+- - '-ing form of «look up to»:'
+  - [lookeing up to, lookking up to, looks up to, looking up to]
+  - 3
+  - look up to → looking up to.
+  - Verbos
+- - '«look up to» with he/she/it:'
+  - [looks up to, lookies up to, lookes up to, look up to]
+  - 0
+  - he/she/it looks up to.
+  - Verbos
+- - 'Past simple of «look down on»:'
+  - [lookked down on, looked down on, looks down on, look down on]
+  - 1
+  - look down on → looked down on → looked down on (regular).
+  - Verbos
+- - 'Past participle of «look down on»:'
+  - [look down on, looken down on, looks down on, looked down on]
+  - 3
+  - look down on → looked down on → looked down on.
+  - Verbos
+- - «looked down on» is the past of…
+  - [launch, look up to, look after, look down on]
+  - 3
+  - look down on → looked down on.
+  - Verbos
+- - What does the verb «look down on» mean?
+  - [menospreciar, buscar, admirar, aterrizar]
+  - 0
+  - look down on = menospreciar.
+  - Verbos
+- - '-ing form of «look down on»:'
+  - [lookeing down on, looking down on, looks down on, lookking down on]
+  - 1
+  - look down on → looking down on.
+  - Verbos
+- - '«look down on» with he/she/it:'
+  - [lookies down on, look down on, looks down on, lookes down on]
+  - 2
+  - he/she/it looks down on.
+  - Verbos
+- - 'Past simple of «launch»:'
+  - [launched, launching, launchs, launch]
+  - 0
+  - launch → launched → launched (regular).
+  - Verbos
+- - 'Past participle of «launch»:'
+  - [launchs, launchen, launch, launched]
+  - 3
+  - launch → launched → launched.
+  - Verbos
+- - «launched» is the past of…
+  - [look for, launch, look down on, look up to]
+  - 1
+  - launch → launched.
+  - Verbos
+- - What does the verb «launch» mean?
+  - [admirar, investigar, lanzar, buscar]
+  - 2
+  - launch = lanzar.
+  - Verbos
+- - '-ing form of «launch»:'
+  - [launcheing, launchhing, launching, launchs]
+  - 2
+  - launch → launching.
+  - Verbos
+- - '«launch» with he/she/it:'
+  - [launch, launchs, launchies, launches]
+  - 3
+  - he/she/it launches.
+  - Verbos
+- - 'Past simple of «land»:'
+  - [landed, lands, landd, landded]
+  - 0
+  - land → landed → landed (regular).
+  - Verbos
+- - 'Past participle of «land»:'
+  - [landen, lands, landed, landd]
+  - 2
+  - land → landed → landed.
+  - Verbos
+- - «landed» is the past of…
+  - [look after, look up, land, look up to]
+  - 2
+  - land → landed.
+  - Verbos
+- - What does the verb «land» mean?
+  - [aterrizar, menospreciar, lanzar, investigar]
+  - 0
+  - land = aterrizar.
+  - Verbos
+- - '-ing form of «land»:'
+  - [landding, landeing, landing, lands]
+  - 2
+  - land → landing.
+  - Verbos
+- - '«land» with he/she/it:'
+  - [lands, landies, landes, land]
+  - 0
+  - he/she/it lands.
+  - Verbos
+- - What does «universe» mean?
+  - [universo, incendio forestal, un español, seda]
+  - 0
+  - universe = universo.
+  - Vocabulario
+- - How do you say «universo» in English?
+  - [attachment, throughout, universe, leather]
+  - 2
+  - universo = universe.
+  - Vocabulario
+- - What is this in English? 🌌
+  - [invitation, moon, astronaut, universe]
+  - 3
+  - 🌌 = universe (universo).
+  - Vocabulario
+- - Which word is spelled correctly? (universo)
+  - [unuverse, uneverse, univers, universe]
+  - 3
+  - Se escribe universe.
+  - Ortografía
+- - Which letter is missing? uni_erse (universo)
+  - [n, y, i, v]
+  - 3
+  - Se escribe universe.
+  - Ortografía
+- - What does «galaxy» mean?
+  - [planeta, incendio forestal, gravedad, galaxia]
+  - 3
+  - galaxy = galaxia.
+  - Vocabulario
+- - How do you say «galaxia» in English?
+  - [crew, essay, galaxy, power outage]
+  - 2
+  - galaxia = galaxy.
+  - Vocabulario
+- - Which word is spelled correctly? (galaxia)
+  - [galixy, galaxxy, gaalxy, galaxy]
+  - 3
+  - Se escribe galaxy.
+  - Ortografía
+- - Which letter is missing? g_laxy (galaxia)
+  - [a, c, b, f]
+  - 0
+  - Se escribe galaxy.
+  - Ortografía
+- - What does «solar system» mean?
+  - [dentro de, entre (varios), aterrizaje, sistema solar]
+  - 3
+  - solar system = sistema solar.
+  - Vocabulario
+- - How do you say «sistema solar» in English?
+  - [belt, solar system, mission, whether]
+  - 1
+  - sistema solar = solar system.
+  - Vocabulario
+- - What does «planet» mean?
+  - [cometa, astronauta, neerlandés, planeta]
+  - 3
+  - planet = planeta.
+  - Vocabulario
+- - How do you say «planeta» in English?
+  - [signal, spaceship, planet, around]
+  - 2
+  - planeta = planet.
+  - Vocabulario
+- - What is this in English? 🪐
+  - [planet, universe, spaceship, rocket]
+  - 0
+  - 🪐 = planet (planeta).
+  - Vocabulario
+- - Which word is spelled correctly? (planeta)
+  - [plaent, planet, planat, plante]
+  - 1
+  - Se escribe planet.
+  - Ortografía
+- - Which letter is missing? pl_net (planeta)
+  - [a, b, w, l]
+  - 0
+  - Se escribe planet.
+  - Ortografía
+- - What does «moon» mean?
+  - [gemelos, incendio forestal, luna, en resumen]
+  - 2
+  - moon = luna.
+  - Vocabulario
+- - How do you say «luna» in English?
+  - [wrinkles, among, moon, to sum up]
+  - 2
+  - luna = moon.
+  - Vocabulario
+- - What is this in English? 🌙
+  - [moon, spaceship, satellite, comet]
+  - 0
+  - 🌙 = moon (luna).
+  - Vocabulario
+- - Which word is spelled correctly? (luna)
+  - [moon, maon, mion, moen]
+  - 0
+  - Se escribe moon.
+  - Ortografía
+- - Which letter is missing? moo_ (luna)
+  - [c, n, v, f]
+  - 1
+  - Se escribe moon.
+  - Ortografía
+- - What does «star» mean?
+  - [suizo, estrella, mientras que, no tiene caso]
+  - 1
+  - star = estrella.
+  - Vocabulario
+- - How do you say «estrella» in English?
+  - [heatwave, throughout, star, upload]
+  - 2
+  - estrella = star.
+  - Vocabulario
+- - What is this in English? ⭐
+  - [invitation, star, moon, telescope]
+  - 1
+  - ⭐ = star (estrella).
+  - Vocabulario
+- - Which word is spelled correctly? (estrella)
+  - [ctar, star, satr, stur]
+  - 1
+  - Se escribe star.
+  - Ortografía
+- - Which letter is missing? sta_ (estrella)
+  - [k, s, r, a]
+  - 2
+  - Se escribe star.
+  - Ortografía
+- - What does «orbit» mean?
+  - [en resumen, por todo, florero, órbita]
+  - 3
+  - orbit = órbita.
+  - Vocabulario
+- - How do you say «órbita» in English?
+  - [beneath, planet, orbit, wooden]
+  - 2
+  - órbita = orbit.
+  - Vocabulario
+- - Which word is spelled correctly? (órbita)
+  - [orbit, orbbit, erbit, orvit]
+  - 0
+  - Se escribe orbit.
+  - Ortografía
+- - Which letter is missing? o_bit (órbita)
+  - [l, r, b, m]
+  - 1
+  - Se escribe orbit.
+  - Ortografía
+- - What does «comet» mean?
+  - [aretes, cometa, por ejemplo, a lo largo de]
+  - 1
+  - comet = cometa.
+  - Vocabulario
+- - How do you say «cometa» in English?
+  - [comet, no point, satellite, Dutch]
+  - 0
+  - cometa = comet.
+  - Vocabulario
+- - What is this in English? ☄️
+  - [comet, moon, rocket, star]
+  - 0
+  - ☄️ = comet (cometa).
+  - Vocabulario
+- - Which word is spelled correctly? (cometa)
+  - [cemet, comet, comat, coemt]
+  - 1
+  - Se escribe comet.
+  - Ortografía
+- - Which letter is missing? c_met (cometa)
+  - [s, o, r, h]
+  - 1
+  - Se escribe comet.
+  - Ortografía
+- - What does «asteroid» mean?
+  - [seguro que, británico, contraseña, asteroide]
+  - 3
+  - asteroid = asteroide.
+  - Vocabulario
+- - How do you say «asteroide» in English?
+  - [asteroid, over, hailstorm, otherwise]
+  - 0
+  - asteroide = asteroid.
+  - Vocabulario
+- - Which word is spelled correctly? (asteroide)
+  - [asteroid, asetroid, astereid, atseroid]
+  - 0
+  - Se escribe asteroid.
+  - Ortografía
+- - Which letter is missing? astero_d (asteroide)
+  - [w, l, i, k]
+  - 2
+  - Se escribe asteroid.
+  - Ortografía
+- - What does «black hole» mean?
+  - [hay que reconocer que, invitación, agujero negro, debajo de]
+  - 2
+  - black hole = agujero negro.
+  - Vocabulario
+- - How do you say «agujero negro» in English?
+  - [planet, only child, black hole, astronaut]
+  - 2
+  - agujero negro = black hole.
+  - Vocabulario
+- - What does «light-year» mean?
+  - [luna, neerlandés, año luz, deslave]
+  - 2
+  - light-year = año luz.
+  - Vocabulario
+- - How do you say «año luz» in English?
+  - [silk, supposing, light-year, half-sister]
+  - 2
+  - año luz = light-year.
+  - Vocabulario
+- - What does «gravity» mean?
+  - [gravedad, a través (de lado a lado), señal, debajo de]
+  - 0
+  - gravity = gravedad.
+  - Vocabulario
+- - How do you say «gravedad» in English?
+  - [Norwegian, gravity, along, throughout]
+  - 1
+  - gravedad = gravity.
+  - Vocabulario
+- - Which word is spelled correctly? (gravedad)
+  - [graviti, graivty, gravity, gravvity]
+  - 2
+  - Se escribe gravity.
+  - Ortografía
+- - Which letter is missing? gravit_ (gravedad)
+  - [n, c, f, y]
+  - 3
+  - Se escribe gravity.
+  - Ortografía
+- - What does «astronaut» mean?
+  - [siempre que, galaxia, astronauta, aretes]
+  - 2
+  - astronaut = astronauta.
+  - Vocabulario
+- - How do you say «astronauta» in English?
+  - [Norwegian, light-year, astronaut, leather]
+  - 2
+  - astronauta = astronaut.
+  - Vocabulario
+- - What is this in English? 🧑‍🚀
+  - [rocket, spaceship, comet, astronaut]
+  - 3
+  - 🧑‍🚀 = astronaut (astronauta).
+  - Vocabulario
+- - Which word is spelled correctly? (astronauta)
+  - [atsronaut, astrunaut, asstronaut, astronaut]
+  - 3
+  - Se escribe astronaut.
+  - Ortografía
+- - Which letter is missing? astron_ut (astronauta)
+  - [l, a, v, i]
+  - 1
+  - Se escribe astronaut.
+  - Ortografía
+- - What does «spaceship» mean?
+  - [hay que reconocer que, incendio forestal, debajo de, nave espacial]
+  - 3
+  - spaceship = nave espacial.
+  - Vocabulario
+- - How do you say «nave espacial» in English?
+  - [only child, Dutch, spaceship, furthermore]
+  - 2
+  - nave espacial = spaceship.
+  - Vocabulario
+- - What is this in English? 🛸
+  - [invitation, spaceship, planet, moon]
+  - 1
+  - 🛸 = spaceship (nave espacial).
+  - Vocabulario
+- - Which word is spelled correctly? (nave espacial)
+  - [spacuship, speceship, spaceship, spoceship]
+  - 2
+  - Se escribe spaceship.
+  - Ortografía
+- - Which letter is missing? spac_ship (nave espacial)
+  - [u, f, s, e]
+  - 3
+  - Se escribe spaceship.
+  - Ortografía
+- - What does «rocket» mean?
+  - [cohete, desaliñado, un español, cometa]
+  - 0
+  - rocket = cohete.
+  - Vocabulario
+- - How do you say «cohete» in English?
+  - [power outage, throughout, alongside, rocket]
+  - 3
+  - cohete = rocket.
+  - Vocabulario
+- - What is this in English? 🚀
+  - [star, universe, rocket, telescope]
+  - 2
+  - 🚀 = rocket (cohete).
+  - Vocabulario
+- - Which word is spelled correctly? (cohete)
+  - [rokcet, rockot, rockket, rocket]
+  - 3
+  - Se escribe rocket.
+  - Ortografía
+- - Which letter is missing? rock_t (cohete)
+  - [s, n, d, e]
+  - 3
+  - Se escribe rocket.
+  - Ortografía
+- - What does «satellite» mean?
+  - [de ellos, no tiene caso, satélite, a pesar de]
+  - 2
+  - satellite = satélite.
+  - Vocabulario
+- - How do you say «satélite» in English?
+  - [satellite, beyond, work out, heatwave]
+  - 0
+  - satélite = satellite.
+  - Vocabulario
+- - What is this in English? 🛰️
+  - [satellite, comet, invitation, planet]
+  - 0
+  - 🛰️ = satellite (satélite).
+  - Vocabulario
+- - Which word is spelled correctly? (satélite)
+  - [satellite, catellite, sitellite, satillite]
+  - 0
+  - Se escribe satellite.
+  - Ortografía
+- - Which letter is missing? satell_te (satélite)
+  - [i, w, c, p]
+  - 0
+  - Se escribe satellite.
+  - Ortografía
+- - What does «telescope» mean?
+  - [telescopio, seda, satélite, británico]
+  - 0
+  - telescope = telescopio.
+  - Vocabulario
+- - How do you say «telescopio» in English?
+  - [blanket, earrings, telescope, back up]
+  - 2
+  - telescopio = telescope.
+  - Vocabulario
+- - What is this in English? 🔭
+  - [rocket, planet, invitation, telescope]
+  - 3
+  - 🔭 = telescope (telescopio).
+  - Vocabulario
+- - Which word is spelled correctly? (telescopio)
+  - [tulescope, teloscope, talescope, telescope]
+  - 3
+  - Se escribe telescope.
+  - Ortografía
+- - Which letter is missing? telesc_pe (telescopio)
+  - [l, c, e, o]
+  - 3
+  - Se escribe telescope.
+  - Ortografía
+- - What does «launch» mean?
+  - [lanzamiento, mío, a lo largo de, de lo contrario]
+  - 0
+  - launch = lanzamiento.
+  - Vocabulario
+- - How do you say «lanzamiento» in English?
+  - [download, launch, attachment, landing]
+  - 1
+  - lanzamiento = launch.
+  - Vocabulario
+- - Which word is spelled correctly? (lanzamiento)
+  - [leunch, laench, launch, laucnh]
+  - 2
+  - Se escribe launch.
+  - Ortografía
+- - Which letter is missing? l_unch (lanzamiento)
+  - [b, a, s, u]
+  - 1
+  - Se escribe launch.
+  - Ortografía
+- - What does «landing» mean?
+  - [apagón, aterrizaje, arrugas, salón]
+  - 1
+  - landing = aterrizaje.
+  - Vocabulario
+- - How do you say «aterrizaje» in English?
+  - [rocket, wrinkles, earrings, landing]
+  - 3
+  - aterrizaje = landing.
+  - Vocabulario
+- - Which word is spelled correctly? (aterrizaje)
+  - [landeng, landing, lunding, landung]
+  - 1
+  - Se escribe landing.
+  - Ortografía
+- - Which letter is missing? landin_ (aterrizaje)
+  - [b, e, g, i]
+  - 2
+  - Se escribe landing.
+  - Ortografía
+- - What does «crew» mean?
+  - [universo, de lo contrario, tripulación, en consecuencia]
+  - 2
+  - crew = tripulación.
+  - Vocabulario
+- - How do you say «tripulación» in English?
+  - [update, black hole, among, crew]
+  - 3
+  - tripulación = crew.
+  - Vocabulario
+- - Which word is spelled correctly? (tripulación)
+  - [crrew, criw, cerw, crew]
+  - 3
+  - Se escribe crew.
+  - Ortografía
+- - Which letter is missing? cre_ (tripulación)
+  - [g, y, t, w]
+  - 3
+  - Se escribe crew.
+  - Ortografía
+- - What does «mission» mean?
+  - [misión, familia política, por si acaso, más allá de]
+  - 0
+  - mission = misión.
+  - Vocabulario
+- - How do you say «misión» in English?
+  - [entrance, mission, Spaniard, wooden]
+  - 1
+  - misión = mission.
+  - Vocabulario
+- - Which word is spelled correctly? (misión)
+  - [mision, missiun, mission, misison]
+  - 2
+  - Se escribe mission.
+  - Ortografía
+- - Which letter is missing? missi_n (misión)
+  - [o, d, y, m]
+  - 0
+  - Se escribe mission.
+  - Ortografía
+- - What does «invitation» mean?
+  - [granizada, más allá de, trenzas, invitación]
+  - 3
+  - invitation = invitación.
+  - Vocabulario
+- - How do you say «invitación» in English?
+  - [hall, signal, theirs, invitation]
+  - 3
+  - invitación = invitation.
+  - Vocabulario
+- - What is this in English? 💌
+  - [universe, invitation, astronaut, rocket]
+  - 1
+  - 💌 = invitation (invitación).
+  - Vocabulario
+- - Which word is spelled correctly? (invitación)
+  - [invitation, invetation, ivnitation, invitatoon]
+  - 0
+  - Se escribe invitation.
+  - Ortografía
+- - Which letter is missing? invita_ion (invitación)
+  - [t, s, m, h]
+  - 0
+  - Se escribe invitation.
+  - Ortografía
+vof:
+- [Look after means cuidar., true, She looks after her brother.]
+- [Look forward to is followed by the base verb., false, It's followed by -ing.]
+- [Be about to expresses the very near future., true, The launch is about to start.]
+- [The future perfect is will have + past participle., true, I'll have finished.]
+- [RSVP asks you to reply to an invitation., true, Please reply.]
+- [Gravity is gravedad., true, The force that pulls things down.]
+- [Look down on means admirar., false, It means menospreciar.]
+- [A satellite orbits a planet., true, The Moon is Earth's natural satellite.]
+- [Will is used for fixed timetables., false, 'Use the present simple: The train leaves at 6.']
+- [The Milky Way is our galaxy., true, La Vía Láctea.]
+- ['In «The police are looking into the case.», the phrasal verb is «looking into».', true, Phrasal verbs with look.]
+- ['In «I''ve always looked up to my mother.», the phrasal verb is «looked up to».', true, Phrasal verbs with look.]
+- ['In «Look out! A car is coming!», the phrasal verb is «Look out».', true, Phrasal verbs with look.]
+- ['In «I''m looking forward to the trip.», the phrasal verb is «looking forward to».', true, Phrasal verbs with look.]
+- ['In «He looks down on people who are poor.», the phrasal verb is «looks down on».', true, Phrasal verbs with look.]
+- [«Look forward to» is followed by -ing., true, I look forward to hearing from you.]
+- ['We use the present simple for timetables: The train leaves at 6.', true, Timetables → present simple.]
+- [A light-year measures time., false, It measures distance.]
+- [«Count me in» means you accept., true, Count me in = cuenta conmigo.]
+- [Look up to someone means to look for them., false, look up to = admire.]
+- [The past of «look up» is «looking up»., false, Es looked up.]
+- [The past participle of «look up» is «looked up»., true, look up → looked up → looked up.]
+- [The past of «look for» is «look for»., false, Es looked for.]
+- [The past participle of «look for» is «looked for»., true, look for → looked for → looked for.]
+- [The past of «look after» is «look after»., false, Es looked after.]
+- [The past participle of «look after» is «looked after»., true, look after → looked after → looked after.]
+- [The past of «look into» is «looks into»., false, Es looked into.]
+- [The past participle of «look into» is «looked into»., true, look into → looked into → looked into.]
+- [The past of «look up to» is «look up to»., false, Es looked up to.]
+- [The past participle of «look up to» is «looked up to»., true, look up to → looked up to → looked up to.]
+- [The past of «look down on» is «lookked down on»., false, Es looked down on.]
+- [The past participle of «look down on» is «looked down on»., true, look down on → looked down on → looked down on.]
+- [«launch» is a regular verb., true, 'launch → launched: regular, termina en -ed.']
+- [The past of «launch» is «launched»., true, launch → launched.]
+- [The past participle of «launch» is «launched»., true, launch → launched → launched.]
+- [«land» is a regular verb., true, 'land → landed: regular, termina en -ed.']
+- [The past of «land» is «lands»., false, Es landed.]
+- [The past participle of «land» is «landed»., true, land → landed → landed.]
+- [«universe» means «universo»., true, universe = universo.]
+- [«galaxy» means «por encima de»., false, galaxy significa galaxia.]
+- [«solar system» means «sistema solar»., true, solar system = sistema solar.]
+- [«planet» means «ensayo»., false, planet significa planeta.]
+- [«moon» means «luna»., true, moon = luna.]
+- [«star» means «lana»., false, star significa estrella.]
+- [«orbit» means «órbita»., true, orbit = órbita.]
+- [«comet» means «debajo de»., false, comet significa cometa.]
+- [«asteroid» means «asteroide»., true, asteroid = asteroide.]
+- [«black hole» means «subir»., false, black hole significa agujero negro.]
+- [«light-year» means «año luz»., true, light-year = año luz.]
+- [«gravity» means «enfrente de»., false, gravity significa gravedad.]
+- [«astronaut» means «astronauta»., true, astronaut = astronauta.]
+- [«spaceship» means «gemelos»., false, spaceship significa nave espacial.]
+- [«rocket» means «cohete»., true, rocket = cohete.]
+- [«satellite» means «en resumen»., false, satellite significa satélite.]
+- [«telescope» means «telescopio»., true, telescope = telescopio.]
+- [«launch» means «en resumen»., false, launch significa lanzamiento.]
+- [«landing» means «aterrizaje»., true, landing = aterrizaje.]

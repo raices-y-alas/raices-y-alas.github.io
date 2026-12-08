@@ -1,0 +1,1296 @@
+# Capítulo 15 · Extension B1: Will, Conditionals and Relative Clauses (B1). 300 preguntas.
+# Generado con herramientas/preguntas/genera.py a partir de contenido/libro-ingles.yaml.
+# preguntas: [pregunta, [opciones], correcta desde 0, explicación, tipo]
+# vof: [afirmación, true/false, explicación]
+n: 15
+titulo: 'Extension B1: Will, Conditionals and Relative Clauses'
+preguntas:
+- - The phone is ringing. — I ___ get it!
+  - ['''ll', '''m going to', '''m', do]
+  - 0
+  - 'Instant decision: will.'
+  - Gramática
+- - Look at those clouds! It ___ rain.
+  - [will, is going to, rains, would]
+  - 1
+  - 'Evidence you can see: going to.'
+  - Gramática
+- - If it ___, we won't go.
+  - [will rain, rains, rained, raining]
+  - 1
+  - After if, use the present simple.
+  - Gramática
+- - If you heat ice, it ___.
+  - [melts, will melting, melted, melt]
+  - 0
+  - 'Zero conditional: present + present.'
+  - Gramática
+- - The man ___ lives next door is a pilot.
+  - [which, who, where, whose]
+  - 1
+  - Who for people.
+  - Gramática
+- - The app ___ I use is free.
+  - [who, which, where, whose]
+  - 1
+  - Which (or that) for things.
+  - Gramática
+- - That's the girl ___ father is a doctor.
+  - [who, which, whose, that]
+  - 2
+  - Whose shows possession.
+  - Gramática
+- - You won't pass ___ you study.
+  - [if, unless, when, because]
+  - 1
+  - Unless = if not.
+  - Gramática
+- - I enjoy ___ music.
+  - [to listen to, listening to, listen to, listened to]
+  - 1
+  - Enjoy + -ing.
+  - Gramática
+- - I decided ___ medicine.
+  - [studying, to study, study, studied]
+  - 1
+  - Decide + to.
+  - Gramática
+- - 'Complete: If it ___, we won''t go to the beach.'
+  - [rain, will rain, rained, rains]
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If you study, you ___ pass.'
+  - [would, will, do, are]
+  - 1
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If she ___ early, she''ll catch the bus.'
+  - [will leave, leaves, left, leave]
+  - 1
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: I''ll call you if I ___ time.'
+  - [will have, has, have, had]
+  - 2
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If they don''t hurry, they ___ late.'
+  - [will be, would be, are, be]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If we ___ now, we''ll arrive on time.'
+  - [leave, leaves, left, will leave]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: What will you do if you ___ the exam?'
+  - [fail, fails, failed, will fail]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If I see him, I ___ him.'
+  - [tell, would tell, told, '''ll tell']
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If you heat ice, it ___.'
+  - [melting, melted, melts, will melts]
+  - 2
+  - 'Zero conditional (facts): If + present, present.'
+  - Gramática
+- - 'Complete: If you mix red and blue, you ___ purple.'
+  - [get, gets, getting, got]
+  - 0
+  - 'Zero conditional (facts): If + present, present.'
+  - Gramática
+- - 'Complete: Water ___ if you heat it to 100 °C.'
+  - [boiling, boil, boils, boiled]
+  - 2
+  - 'Zero conditional (facts): If + present, present.'
+  - Gramática
+- - 'Complete: If plants don''t get water, they ___.'
+  - [dies, died, dying, die]
+  - 3
+  - 'Zero conditional (facts): If + present, present.'
+  - Gramática
+- - 'Complete: If you drop a glass, it ___.'
+  - [breaking, breaks, broke, break]
+  - 1
+  - 'Zero conditional (facts): If + present, present.'
+  - Gramática
+- - 'Complete: The man ___ lives next door is a pilot.'
+  - [which, whose, who, where]
+  - 2
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: The app ___ I use is free.'
+  - [who, which, where, whose]
+  - 1
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: That''s the girl ___ father is a doctor.'
+  - [whose, who, which, where]
+  - 0
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: This is the restaurant ___ we ate.'
+  - [where, who, which, whose]
+  - 0
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: The woman ___ called you is my aunt.'
+  - [whose, who, which, where]
+  - 1
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: The book ___ you lent me is great.'
+  - [who, where, which, whose]
+  - 2
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: The town ___ I was born is small.'
+  - [who, where, which, whose]
+  - 1
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: He''s the student ___ bike was stolen.'
+  - [where, whose, which, who]
+  - 1
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: I have a friend ___ speaks Japanese.'
+  - [which, who, where, whose]
+  - 1
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: The phone ___ I bought is broken.'
+  - [where, which, who, whose]
+  - 1
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: That''s the park ___ we play soccer.'
+  - [where, whose, who, which]
+  - 0
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: The singer ___ song won is from Mexico.'
+  - [whose, where, who, which]
+  - 0
+  - who = people; which = things; whose = possession; where = places.
+  - Gramática
+- - 'Complete: I need ___.'
+  - [to read, read, reading, to reading]
+  - 0
+  - need + to + base form.
+  - Gramática
+- - 'Complete: I hope ___.'
+  - [to travel, travel, to traveling, traveling]
+  - 0
+  - hope + to + base form.
+  - Gramática
+- - 'Complete: I need ___.'
+  - [to playing, to play, playing, play]
+  - 1
+  - need + to + base form.
+  - Gramática
+- - 'Complete: I keep ___ every day.'
+  - [to playing, to play, play, playing]
+  - 3
+  - keep + -ing.
+  - Gramática
+- - 'Complete: I hope ___.'
+  - [playing, to play, to playing, play]
+  - 1
+  - hope + to + base form.
+  - Gramática
+- - 'Complete: I planned ___.'
+  - [playing, to play, to playing, play]
+  - 1
+  - plan + to + base form.
+  - Gramática
+- - 'Complete: I practice ___ every day.'
+  - [to read, to reading, reading, read]
+  - 2
+  - practice + -ing.
+  - Gramática
+- - 'Complete: I need ___.'
+  - [studying, to studying, to study, study]
+  - 2
+  - need + to + base form.
+  - Gramática
+- - 'Complete: I decided ___.'
+  - [eat, to eat, eating, to eating]
+  - 1
+  - decide + to + base form.
+  - Gramática
+- - 'Complete: I miss ___.'
+  - [cooking, to cook, to cooking, cook]
+  - 0
+  - miss + -ing.
+  - Gramática
+- - 'Complete: I practice ___ every day.'
+  - [cooking, to cooking, cook, to cook]
+  - 0
+  - practice + -ing.
+  - Gramática
+- - 'Complete: I need ___.'
+  - [to eating, eat, eating, to eat]
+  - 3
+  - need + to + base form.
+  - Gramática
+- - 'Complete: I want ___.'
+  - [read, to read, to reading, reading]
+  - 1
+  - want + to + base form.
+  - Gramática
+- - 'Complete: I need ___.'
+  - [cooking, to cooking, to cook, cook]
+  - 2
+  - need + to + base form.
+  - Gramática
+- - 'Complete: I don''t mind ___.'
+  - [to cooking, cooking, to cook, cook]
+  - 1
+  - mind + -ing.
+  - Gramática
+- - 'Complete: I suggest ___.'
+  - [eating, to eat, eat, to eating]
+  - 0
+  - suggest + -ing.
+  - Gramática
+- - 'Complete: I learn ___.'
+  - [to traveling, traveling, travel, to travel]
+  - 3
+  - learn + to + base form.
+  - Gramática
+- - 'Complete: I planned ___.'
+  - [traveling, to traveling, to travel, travel]
+  - 2
+  - plan + to + base form.
+  - Gramática
+- - 'Complete: I suggest ___.'
+  - [reading, to read, read, to reading]
+  - 0
+  - suggest + -ing.
+  - Gramática
+- - 'Complete: I practice ___ every day.'
+  - [eat, eating, to eating, to eat]
+  - 1
+  - practice + -ing.
+  - Gramática
+- - 'Complete: I hope ___.'
+  - [reading, to reading, to read, read]
+  - 2
+  - hope + to + base form.
+  - Gramática
+- - 'Complete: I keep ___ every day.'
+  - [to studying, study, studying, to study]
+  - 2
+  - keep + -ing.
+  - Gramática
+- - 'Complete: The phone is ringing. — I ___ get it!'
+  - [get, '''m going to', '''ll', am]
+  - 2
+  - will for instant decisions, promises and opinions; going to for plans and evidence.
+  - Gramática
+- - 'Complete: Look at those clouds! It ___ rain.'
+  - [will to, going, is, is going to]
+  - 3
+  - will for instant decisions, promises and opinions; going to for plans and evidence.
+  - Gramática
+- - 'Complete: I think Mexico ___ win the match.'
+  - [wins to, going, is, will]
+  - 3
+  - will for instant decisions, promises and opinions; going to for plans and evidence.
+  - Gramática
+- - 'Complete: I''ve decided. I ___ study medicine.'
+  - ['''m', will to, '''m going to', going]
+  - 2
+  - will for instant decisions, promises and opinions; going to for plans and evidence.
+  - Gramática
+- - 'Complete: I promise I ___ tell anyone.'
+  - [not will, am not, won't, don't]
+  - 2
+  - will for instant decisions, promises and opinions; going to for plans and evidence.
+  - Gramática
+- - 'Complete: It''s cold. — I ___ close the window.'
+  - [am, '''m closing to', '''ll', close]
+  - 2
+  - will for instant decisions, promises and opinions; going to for plans and evidence.
+  - Gramática
+- - 'Complete: You won''t pass ___ you study.'
+  - [as soon as, unless, in case, when]
+  - 1
+  - unless.
+  - Gramática
+- - 'Complete: I''ll call you ___ I arrive.'
+  - [in case, as soon as, when, unless]
+  - 1
+  - as soon as.
+  - Gramática
+- - 'Complete: We''ll go out ___ it stops raining.'
+  - [when, as soon as, in case, unless]
+  - 0
+  - when.
+  - Gramática
+- - 'Complete: Take water ___ you get thirsty.'
+  - [when, unless, as soon as, in case]
+  - 3
+  - in case.
+  - Gramática
+- - 'Complete: If she eats too much, she ___ sick.'
+  - [feels, will feeling, felt, will feel]
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If I study hard, I ___ the exam.'
+  - [will pass, will passing, pass, passed]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If he takes the subway, he ___ early.'
+  - [will arriving, will arrive, arrived, arrives]
+  - 1
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If you leave now, you ___ the bus.'
+  - [will catch, will catching, caught, catch]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If I go to bed late, I ___ tired tomorrow.'
+  - [will be, was, will being, be]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If we practice every day, we ___ better.'
+  - [will getting, get, got, will get]
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If he ___ too much, he will feel sick.'
+  - [to eat, will eat, ate, eats]
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If I ___ too much, I will feel sick.'
+  - [will eat, ate, eat, to eat]
+  - 2
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If they forget the tickets, they ___ the concert.'
+  - [will missing, missed, will miss, miss]
+  - 2
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If they take the subway, they ___ early.'
+  - [will arrive, arrive, will arriving, arrived]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If we leave now, we ___ the bus.'
+  - [catch, caught, will catch, will catching]
+  - 2
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If we take the subway, we ___ early.'
+  - [arrive, arrived, will arriving, will arrive]
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If I take the subway, I ___ early.'
+  - [arrived, arrive, will arrive, will arriving]
+  - 2
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If I forget the tickets, I ___ the concert.'
+  - [will miss, missed, will missing, miss]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If he ___ hard, he will pass the exam.'
+  - [studied, studies, to study, will study]
+  - 1
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If she ___ the subway, she will arrive early.'
+  - [will take, to take, took, takes]
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If she leaves now, she ___ the bus.'
+  - [catches, caught, will catch, will catching]
+  - 2
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If they ___ money, they will buy a bike.'
+  - [save, saved, to save, will save]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If we ___ the tickets, we will miss the concert.'
+  - [will forget, to forget, forgot, forget]
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If I ___ money, I will buy a bike.'
+  - [to save, saved, will save, save]
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If he ___ money, he will buy a bike.'
+  - [saved, saves, will save, to save]
+  - 1
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If he ___ the tickets, he will miss the concert.'
+  - [will forget, forgot, forgets, to forget]
+  - 2
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If you go to bed late, you ___ tired tomorrow.'
+  - [be, will being, was, will be]
+  - 3
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If they practice every day, they ___ better.'
+  - [got, will get, get, will getting]
+  - 1
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If you ___ hard, you will pass the exam.'
+  - [to study, will study, study, studied]
+  - 2
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If you practice every day, you ___ better.'
+  - [get, will get, got, will getting]
+  - 1
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If she ___ hard, she will pass the exam.'
+  - [studies, will study, studied, to study]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If they study hard, they ___ the exam.'
+  - [will pass, passed, will passing, pass]
+  - 0
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If we study hard, we ___ the exam.'
+  - [will passing, passed, will pass, pass]
+  - 2
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: If we ___ money, we will buy a bike.'
+  - [to save, save, saved, will save]
+  - 1
+  - 'First conditional: If + present simple, will + base form.'
+  - Gramática
+- - 'Complete: The singer ___ helped me is very kind.'
+  - [which, whose, where, who]
+  - 3
+  - who for people.
+  - Gramática
+- - 'Complete: The doctor ___ helped me is very kind.'
+  - [where, who, which, whose]
+  - 1
+  - who for people.
+  - Gramática
+- - 'Complete: The boy ___ helped me is very kind.'
+  - [where, whose, which, who]
+  - 3
+  - who for people.
+  - Gramática
+- - 'Complete: The man ___ helped me is very kind.'
+  - [where, which, who, whose]
+  - 2
+  - who for people.
+  - Gramática
+- - 'Complete: My friend ___ helped me is very kind.'
+  - [where, whose, who, which]
+  - 2
+  - who for people.
+  - Gramática
+- - 'Complete: The phone ___ I like the most is old.'
+  - [which, whose, where, who]
+  - 0
+  - which (or that) for things.
+  - Gramática
+- - 'Complete: The app ___ I like the most is old.'
+  - [whose, who, where, which]
+  - 3
+  - which (or that) for things.
+  - Gramática
+- - 'Complete: The song ___ I like the most is old.'
+  - [which, whose, who, where]
+  - 0
+  - which (or that) for things.
+  - Gramática
+- - 'Complete: The movie ___ I like the most is old.'
+  - [where, which, whose, who]
+  - 1
+  - which (or that) for things.
+  - Gramática
+- - 'Complete: The book ___ I like the most is old.'
+  - [whose, where, which, who]
+  - 2
+  - which (or that) for things.
+  - Gramática
+- - 'Complete: The house ___ I grew up is beautiful.'
+  - [which, whose, who, where]
+  - 3
+  - where for places (= in which).
+  - Gramática
+- - 'Complete: The city ___ I grew up is beautiful.'
+  - [who, which, where, whose]
+  - 2
+  - where for places (= in which).
+  - Gramática
+- - 'Complete: The beach ___ I grew up is beautiful.'
+  - [which, whose, where, who]
+  - 2
+  - where for places (= in which).
+  - Gramática
+- - 'Complete: The school ___ I grew up is beautiful.'
+  - [which, where, whose, who]
+  - 1
+  - where for places (= in which).
+  - Gramática
+- - 'Complete: The cafe ___ I grew up is beautiful.'
+  - [which, whose, where, who]
+  - 2
+  - where for places (= in which).
+  - Gramática
+- - 'Complete: My friend ___ mother is a pilot lives here.'
+  - [whose, who, where, which]
+  - 0
+  - whose for possession.
+  - Gramática
+- - 'Complete: The doctor ___ mother is a pilot lives here.'
+  - [who, which, where, whose]
+  - 3
+  - whose for possession.
+  - Gramática
+- - 'Complete: The singer ___ mother is a pilot lives here.'
+  - [which, where, who, whose]
+  - 3
+  - whose for possession.
+  - Gramática
+- - 'Complete: The boy ___ mother is a pilot lives here.'
+  - [who, whose, which, where]
+  - 1
+  - whose for possession.
+  - Gramática
+- - 'Complete: The man ___ mother is a pilot lives here.'
+  - [which, whose, who, where]
+  - 1
+  - whose for possession.
+  - Gramática
+- - 'Complete: She avoids ___ every weekend.'
+  - [write, writing, to write, to writing]
+  - 1
+  - avoid + -ing.
+  - Gramática
+- - 'Complete: She refused ___.'
+  - [to dance, to dancing, dance, dancing]
+  - 0
+  - refuse + to + base form.
+  - Gramática
+- - 'Complete: She avoids ___ every weekend.'
+  - [to dancing, to dance, dancing, dance]
+  - 2
+  - avoid + -ing.
+  - Gramática
+- - 'Complete: She enjoys ___ every weekend.'
+  - [dance, dancing, to dance, to dancing]
+  - 1
+  - enjoy + -ing.
+  - Gramática
+- - 'Complete: She promised ___.'
+  - [to swimming, swim, to swim, swimming]
+  - 2
+  - promise + to + base form.
+  - Gramática
+- - 'Complete: She decided ___.'
+  - [running, to running, to run, run]
+  - 2
+  - decide + to + base form.
+  - Gramática
+- - 'Complete: She finishes ___ every weekend.'
+  - [travel, to travel, traveling, to traveling]
+  - 2
+  - finish + -ing.
+  - Gramática
+- - 'Complete: She practices ___ every weekend.'
+  - [to run, running, to running, run]
+  - 1
+  - practice + -ing.
+  - Gramática
+- - 'Complete: She learns ___.'
+  - [to dance, dance, dancing, to dancing]
+  - 0
+  - learn + to + base form.
+  - Gramática
+- - 'Complete: She practices ___ every weekend.'
+  - [to swim, swim, swimming, to swimming]
+  - 2
+  - practice + -ing.
+  - Gramática
+- - 'Complete: She misses ___ every weekend.'
+  - [to traveling, to travel, travel, traveling]
+  - 3
+  - miss + -ing.
+  - Gramática
+- - 'Complete: She promised ___.'
+  - [to drive, to driving, driving, drive]
+  - 0
+  - promise + to + base form.
+  - Gramática
+- - 'Complete: She enjoys ___ every weekend.'
+  - [write, to writing, writing, to write]
+  - 2
+  - enjoy + -ing.
+  - Gramática
+- - 'Complete: She practices ___ every weekend.'
+  - [to dancing, to dance, dance, dancing]
+  - 3
+  - practice + -ing.
+  - Gramática
+- - 'Complete: She hopes ___.'
+  - [to writing, write, to write, writing]
+  - 2
+  - hope + to + base form.
+  - Gramática
+- - 'Complete: She misses ___ every weekend.'
+  - [run, to running, running, to run]
+  - 2
+  - miss + -ing.
+  - Gramática
+- - 'Complete: She enjoys ___ every weekend.'
+  - [drive, driving, to drive, to driving]
+  - 1
+  - enjoy + -ing.
+  - Gramática
+- - 'Complete: She wants ___.'
+  - [to swimming, swim, to swim, swimming]
+  - 2
+  - want + to + base form.
+  - Gramática
+- - 'Complete: She misses ___ every weekend.'
+  - [dancing, dance, to dancing, to dance]
+  - 0
+  - miss + -ing.
+  - Gramática
+- - 'Complete: She practices ___ every weekend.'
+  - [to travel, traveling, to traveling, travel]
+  - 1
+  - practice + -ing.
+  - Gramática
+- - Which sentence has the correct word order?
+  - [I think it will stop soon, I it think will soon stop, I it think soon will stop, I it think stop will soon]
+  - 0
+  - I think it will stop soon. Will para predicciones de opinión.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I promise forget won't I, I promise I won't forget, I I forget promise won't, I I promise forget won't]
+  - 1
+  - I promise I won't forget. Won't = will not.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [if rains it won't we to go the beach, if it rains won't we go the to beach, if it we won't rains go the to beach, if it rains we won't go to the beach]
+  - 3
+  - 'If it rains, we won''t go to the beach. Primer condicional: if + presente, will + verbo.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [if you water to heat 100 degrees boils it, if you heat water to 100 degrees it boils, if heat water you to degrees 100 it boils, if you heat water 100 degrees to boils it]
+  - 1
+  - 'If you heat water to 100 degrees, it boils. Condicional cero: verdades generales.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [the woman lives who door next a is doctor, the who woman next lives door is a doctor, the woman who next lives door a is doctor, the woman who lives next door is a doctor]
+  - 3
+  - The woman who lives next door is a doctor. Who para personas.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [that's the restaurant where we ate, that's the where restaurant ate we, that's restaurant the we where ate, that's the we restaurant ate where]
+  - 0
+  - That's the restaurant where we ate. Where para lugares.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [you unless pass won't you study, you pass unless won't study you, you won't pass unless you study, you unless won't you pass study]
+  - 2
+  - You won't pass unless you study. Unless = if not.
+  - Oraciones
+- - 'Past simple of «decide»:'
+  - [decideed, decideeed, decides, decided]
+  - 3
+  - decide → decided → decided (regular).
+  - Verbos
+- - 'Past participle of «decide»:'
+  - [decideeed, decided, decide, decideen]
+  - 1
+  - decide → decided → decided.
+  - Verbos
+- - «decided» is the past of…
+  - [remember, promise, avoid, decide]
+  - 3
+  - decide → decided.
+  - Verbos
+- - What does the verb «decide» mean?
+  - [evitar, prometer, recordar, decidir]
+  - 3
+  - decide = decidir.
+  - Verbos
+- - '-ing form of «decide»:'
+  - [decideing, deciding, decideeing, decides]
+  - 1
+  - decide → deciding.
+  - Verbos
+- - '«decide» with he/she/it:'
+  - [decide, decidees, decides, decideies]
+  - 2
+  - he/she/it decides.
+  - Verbos
+- - 'Past simple of «promise»:'
+  - [promised, promises, promiseing, promiseed]
+  - 0
+  - promise → promised → promised (regular).
+  - Verbos
+- - 'Past participle of «promise»:'
+  - [promiseeed, promiseen, promised, promise]
+  - 2
+  - promise → promised → promised.
+  - Verbos
+- - «promised» is the past of…
+  - [avoid, decide, promise, remember]
+  - 2
+  - promise → promised.
+  - Verbos
+- - What does the verb «promise» mean?
+  - [recordar, evitar, prometer, decidir]
+  - 2
+  - promise = prometer.
+  - Verbos
+- - '-ing form of «promise»:'
+  - [promiseing, promiseeing, promising, promises]
+  - 2
+  - promise → promising.
+  - Verbos
+- - '«promise» with he/she/it:'
+  - [promiseies, promises, promise, promisees]
+  - 1
+  - he/she/it promises.
+  - Verbos
+- - 'Past simple of «avoid»:'
+  - [avoided, avoidd, avoid, avoids]
+  - 0
+  - avoid → avoided → avoided (regular).
+  - Verbos
+- - 'Past participle of «avoid»:'
+  - [avoids, avoidded, avoidd, avoided]
+  - 3
+  - avoid → avoided → avoided.
+  - Verbos
+- - «avoided» is the past of…
+  - [avoid, remember, promise, decide]
+  - 0
+  - avoid → avoided.
+  - Verbos
+- - What does the verb «avoid» mean?
+  - [decidir, prometer, evitar, recordar]
+  - 2
+  - avoid = evitar.
+  - Verbos
+- - '-ing form of «avoid»:'
+  - [avoidding, avoiding, avoideing, avoids]
+  - 1
+  - avoid → avoiding.
+  - Verbos
+- - '«avoid» with he/she/it:'
+  - [avoidies, avoid, avoids, avoides]
+  - 2
+  - he/she/it avoids.
+  - Verbos
+- - 'Past simple of «remember»:'
+  - [remembered, remembering, remembers, rememberred]
+  - 0
+  - remember → remembered → remembered (regular).
+  - Verbos
+- - 'Past participle of «remember»:'
+  - [remembering, rememberen, rememberred, remembered]
+  - 3
+  - remember → remembered → remembered.
+  - Verbos
+- - «remembered» is the past of…
+  - [decide, promise, avoid, remember]
+  - 3
+  - remember → remembered.
+  - Verbos
+- - What does the verb «remember» mean?
+  - [evitar, prometer, recordar, decidir]
+  - 2
+  - remember = recordar.
+  - Verbos
+- - '-ing form of «remember»:'
+  - [remembereing, remembers, rememberring, remembering]
+  - 3
+  - remember → remembering.
+  - Verbos
+- - '«remember» with he/she/it:'
+  - [remember, rememberes, remembers, rememberies]
+  - 2
+  - he/she/it remembers.
+  - Verbos
+- - What does «promise» mean?
+  - [promesa, trailero, demasiado, mantequilla]
+  - 0
+  - promise = promesa.
+  - Vocabulario
+- - How do you say «promesa» in English?
+  - [refund, salt, promise, prediction]
+  - 2
+  - promesa = promise.
+  - Vocabulario
+- - What is this in English? 🤞
+  - [sunscreen, prediction, heat, promise]
+  - 3
+  - 🤞 = promise (promesa).
+  - Vocabulario
+- - Which word is spelled correctly? (promesa)
+  - [promise, promese, primise, promuse]
+  - 0
+  - Se escribe promise.
+  - Ortografía
+- - Which letter is missing? pr_mise (promesa)
+  - [n, w, u, o]
+  - 3
+  - Se escribe promise.
+  - Ortografía
+- - What does «prediction» mean?
+  - [preguntándose, frasco, río, predicción]
+  - 3
+  - prediction = predicción.
+  - Vocabulario
+- - How do you say «predicción» in English?
+  - [score, while, forget, prediction]
+  - 3
+  - predicción = prediction.
+  - Vocabulario
+- - What is this in English? 🔮
+  - [heat, prediction, sandwich, rain]
+  - 1
+  - 🔮 = prediction (predicción).
+  - Vocabulario
+- - Which word is spelled correctly? (predicción)
+  - [prediction, predictino, perdiction, predicction]
+  - 0
+  - Se escribe prediction.
+  - Ortografía
+- - Which letter is missing? predict_on (predicción)
+  - [n, u, i, k]
+  - 2
+  - Se escribe prediction.
+  - Ortografía
+- - What does «sunscreen» mean?
+  - [bloqueador, evitar, en cuanto, equipaje]
+  - 0
+  - sunscreen = bloqueador.
+  - Vocabulario
+- - How do you say «bloqueador» in English?
+  - [island, sunscreen, butter, avoid]
+  - 1
+  - bloqueador = sunscreen.
+  - Vocabulario
+- - What is this in English? 🧴
+  - [heat, rain, sunscreen, sandwich]
+  - 2
+  - 🧴 = sunscreen (bloqueador).
+  - Vocabulario
+- - Which word is spelled correctly? (bloqueador)
+  - [sunscreen, sunsscreen, sunscrreen, sonscreen]
+  - 0
+  - Se escribe sunscreen.
+  - Ortografía
+- - Which letter is missing? sunsc_een (bloqueador)
+  - [r, t, g, u]
+  - 0
+  - Se escribe sunscreen.
+  - Ortografía
+- - What does «unless» mean?
+  - [juegos de mesa, a menos que, donde, formulario]
+  - 1
+  - unless = a menos que.
+  - Vocabulario
+- - How do you say «a menos que» in English?
+  - [tournament, unless, broccoli, mountain]
+  - 1
+  - a menos que = unless.
+  - Vocabulario
+- - Which word is spelled correctly? (a menos que)
+  - [unless, unlass, unelss, unlses]
+  - 0
+  - Se escribe unless.
+  - Ortografía
+- - Which letter is missing? unl_ss (a menos que)
+  - [a, y, r, e]
+  - 3
+  - Se escribe unless.
+  - Ortografía
+- - What does «as soon as» mean?
+  - [donde, farmacéutico, estilista, en cuanto]
+  - 3
+  - as soon as = en cuanto.
+  - Vocabulario
+- - How do you say «en cuanto» in English?
+  - [avoid, lobster, first, as soon as]
+  - 3
+  - en cuanto = as soon as.
+  - Vocabulario
+- - What does «who» mean?
+  - [océano, quien (personas), cuyo, casa de campaña]
+  - 1
+  - who = quien (personas).
+  - Vocabulario
+- - How do you say «quien (personas)» in English?
+  - [who, bake sale, at last, raffle]
+  - 0
+  - quien (personas) = who.
+  - Vocabulario
+- - What does «which» mean?
+  - [cuyo, que (cosas), promesa, lago]
+  - 1
+  - which = que (cosas).
+  - Vocabulario
+- - How do you say «que (cosas)» in English?
+  - [file, sunscreen, which, unless]
+  - 2
+  - que (cosas) = which.
+  - Vocabulario
+- - Which word is spelled correctly? (que (cosas))
+  - [which, whhich, whihc, whoch]
+  - 0
+  - Se escribe which.
+  - Ortografía
+- - Which letter is missing? whi_h (que (cosas))
+  - [c, o, e, m]
+  - 0
+  - Se escribe which.
+  - Ortografía
+- - What does «where» mean?
+  - [donde, océano, periodista, pesca]
+  - 0
+  - where = donde.
+  - Vocabulario
+- - How do you say «donde» in English?
+  - [where, scientist, journalist, heat]
+  - 0
+  - donde = where.
+  - Vocabulario
+- - Which word is spelled correctly? (donde)
+  - [where, whire, wherre, wheer]
+  - 0
+  - Se escribe where.
+  - Ortografía
+- - Which letter is missing? whe_e (donde)
+  - [r, i, f, c]
+  - 0
+  - Se escribe where.
+  - Ortografía
+- - What does «whose» mean?
+  - [mermelada, trailero, cascada, cuyo]
+  - 3
+  - whose = cuyo.
+  - Vocabulario
+- - How do you say «cuyo» in English?
+  - [whose, loaf, gallon, butter]
+  - 0
+  - cuyo = whose.
+  - Vocabulario
+- - Which word is spelled correctly? (cuyo)
+  - [whoce, whos, whose, whoes]
+  - 2
+  - Se escribe whose.
+  - Ortografía
+- - Which letter is missing? who_e (cuyo)
+  - [s, t, f, m]
+  - 0
+  - Se escribe whose.
+  - Ortografía
+- - What does «enough» mean?
+  - [suficiente, olvidar, yogur, lácteos]
+  - 0
+  - enough = suficiente.
+  - Vocabulario
+- - How do you say «suficiente» in English?
+  - [taxi, enough, who, bake sale]
+  - 1
+  - suficiente = enough.
+  - Vocabulario
+- - Which word is spelled correctly? (suficiente)
+  - [enough, ennough, enouggh, enoigh]
+  - 0
+  - Se escribe enough.
+  - Ortografía
+- - Which letter is missing? enou_h (suficiente)
+  - [w, r, g, k]
+  - 2
+  - Se escribe enough.
+  - Ortografía
+- - What does «too» mean?
+  - [demasiado, montaña, ventana, de repente]
+  - 0
+  - too = demasiado.
+  - Vocabulario
+- - How do you say «demasiado» in English?
+  - [too, broccoli, remember, can]
+  - 0
+  - demasiado = too.
+  - Vocabulario
+- - What does «decide» mean?
+  - [decidir, reembolso, muebles, océano]
+  - 0
+  - decide = decidir.
+  - Vocabulario
+- - How do you say «decidir» in English?
+  - [refund, too, notes, decide]
+  - 3
+  - decidir = decide.
+  - Vocabulario
+- - Which word is spelled correctly? (decidir)
+  - [decede, decide, decied, deccide]
+  - 1
+  - Se escribe decide.
+  - Ortografía
+- - Which letter is missing? deci_e (decidir)
+  - [r, e, d, o]
+  - 2
+  - Se escribe decide.
+  - Ortografía
+- - What does «avoid» mean?
+  - [marcador, al final, evitar, galón]
+  - 2
+  - avoid = evitar.
+  - Vocabulario
+- - How do you say «evitar» in English?
+  - [knitting, unless, avoid, crab]
+  - 2
+  - evitar = avoid.
+  - Vocabulario
+- - Which word is spelled correctly? (evitar)
+  - [avuid, avoid, aovid, aboid]
+  - 1
+  - Se escribe avoid.
+  - Ortografía
+- - Which letter is missing? avo_d (evitar)
+  - [p, i, y, a]
+  - 1
+  - Se escribe avoid.
+  - Ortografía
+- - What does «remember» mean?
+  - [rifa, senderismo, recordar, reembolso]
+  - 2
+  - remember = recordar.
+  - Vocabulario
+- - How do you say «recordar» in English?
+  - [nuts, crab, teenager, remember]
+  - 3
+  - recordar = remember.
+  - Vocabulario
+- - Which word is spelled correctly? (recordar)
+  - [remember, remembre, remmember, remmeber]
+  - 0
+  - Se escribe remember.
+  - Ortografía
+- - Which letter is missing? rem_mber (recordar)
+  - [c, e, u, i]
+  - 1
+  - Se escribe remember.
+  - Ortografía
+- - What does «forget» mean?
+  - [barra de pan, olvidar, estilista, nueces]
+  - 1
+  - forget = olvidar.
+  - Vocabulario
+- - How do you say «olvidar» in English?
+  - [forget, unless, refund, yogurt]
+  - 0
+  - olvidar = forget.
+  - Vocabulario
+- - Which word is spelled correctly? (olvidar)
+  - [forgte, forgget, forget, fogret]
+  - 2
+  - Se escribe forget.
+  - Ortografía
+- - Which letter is missing? fo_get (olvidar)
+  - [r, d, p, h]
+  - 0
+  - Se escribe forget.
+  - Ortografía
+- - What does «boil» mean?
+  - [volcán, isla, hervir, tren]
+  - 2
+  - boil = hervir.
+  - Vocabulario
+- - How do you say «hervir» in English?
+  - [jar, cookies, boil, ocean]
+  - 2
+  - hervir = boil.
+  - Vocabulario
+- - Which word is spelled correctly? (hervir)
+  - [boyl, boil, biol, beil]
+  - 1
+  - Se escribe boil.
+  - Ortografía
+- - Which letter is missing? b_il (hervir)
+  - [o, f, y, v]
+  - 0
+  - Se escribe boil.
+  - Ortografía
+- - What does «heat» mean?
+  - [frasco, relámpago, calentar, isla]
+  - 2
+  - heat = calentar.
+  - Vocabulario
+- - How do you say «calentar» in English?
+  - [rain, as soon as, heat, file]
+  - 2
+  - calentar = heat.
+  - Vocabulario
+- - What is this in English? 🔥
+  - [rain, heat, promise, sandwich]
+  - 1
+  - 🔥 = heat (calentar).
+  - Vocabulario
+- - Which word is spelled correctly? (calentar)
+  - [heat, heta, huat, hoat]
+  - 0
+  - Se escribe heat.
+  - Ortografía
+- - Which letter is missing? h_at (calentar)
+  - [a, e, k, f]
+  - 1
+  - Se escribe heat.
+  - Ortografía
+- - What does «pass» mean?
+  - [océano, aprobar, calentar, talla]
+  - 1
+  - pass = aprobar.
+  - Vocabulario
+- - How do you say «aprobar» in English?
+  - [first, boil, car wash, pass]
+  - 3
+  - aprobar = pass.
+  - Vocabulario
+- - Which letter is missing? pas_ (aprobar)
+  - [i, s, w, u]
+  - 1
+  - Se escribe pass.
+  - Ortografía
+- - What does «rain» mean?
+  - [ventana, mantequilla, lluvia, suficiente]
+  - 2
+  - rain = lluvia.
+  - Vocabulario
+- - How do you say «lluvia» in English?
+  - [souvenir, rain, teenager, taxi]
+  - 1
+  - lluvia = rain.
+  - Vocabulario
+- - What is this in English? 🌧️
+  - [sandwich, sunscreen, prediction, rain]
+  - 3
+  - 🌧️ = rain (lluvia).
+  - Vocabulario
+- - Which word is spelled correctly? (lluvia)
+  - [rain, riin, raon, raan]
+  - 0
+  - Se escribe rain.
+  - Ortografía
+- - Which letter is missing? rai_ (lluvia)
+  - [o, b, f, n]
+  - 3
+  - Se escribe rain.
+  - Ortografía
+- - What does «sandwich» mean?
+  - [suficiente, olvidar, tren, sándwich]
+  - 3
+  - sandwich = sándwich.
+  - Vocabulario
+- - How do you say «sándwich» in English?
+  - [sandwich, volcano, tent, heat]
+  - 0
+  - sándwich = sandwich.
+  - Vocabulario
+- - What is this in English? 🥪
+  - [rain, prediction, heat, sandwich]
+  - 3
+  - 🥪 = sandwich (sándwich).
+  - Vocabulario
+- - Which word is spelled correctly? (sándwich)
+  - [sanwdich, sandwich, sundwich, sandwwich]
+  - 1
+  - Se escribe sandwich.
+  - Ortografía
+- - Which letter is missing? sandwi_h (sándwich)
+  - [c, g, e, p]
+  - 0
+  - Se escribe sandwich.
+  - Ortografía
+vof:
+- ['After if, we don''t use will in the first conditional.', true, 'If it rains, not if it will rain.']
+- [Won't means will not., true, I won't tell anyone.]
+- [Who is used for things., false, Who for people; which for things.]
+- [Unless means if not., true, You won't pass unless you study.]
+- [The zero conditional talks about general truths., true, 'If you heat water to 100 °C, it boils.']
+- [Going to is for decisions made at the moment of speaking., false, 'That''s will: I''ll get it!']
+- [Enjoy is followed by to + verb., false, Enjoy + -ing.]
+- [Want is followed by to + verb., true, I want to travel.]
+- [Where is used for places in relative clauses., true, The restaurant where we ate.]
+- [Will is the same for all persons., true, 'I will, she will, they will.']
+- ['«If it will rain, we won''t go to the beach.» is correct.', false, 'Correct: If it rains, we won''t go to the beach.']
+- [«I'll call you if I will have time.» is correct., false, 'Correct: I''ll call you if I have time.']
+- ['«If they don''t hurry, they are late.» is correct.', false, 'Correct: If they don''t hurry, they will be late.']
+- ['«If I see him, I tell him.» is correct.', false, 'Correct: If I see him, I ''ll tell him.']
+- [«This is the restaurant where we ate.» uses the right relative pronoun., true, who/which/whose/where.]
+- [«The town where I was born is small.» uses the right relative pronoun., true, who/which/whose/where.]
+- [«The app which I use is free.» uses the right relative pronoun., true, who/which/whose/where.]
+- [«That's the girl whose father is a doctor.» uses the right relative pronoun., true, who/which/whose/where.]
+- [«That's the park where we play soccer.» uses the right relative pronoun., true, who/which/whose/where.]
+- [«The book which you lent me is great.» uses the right relative pronoun., true, who/which/whose/where.]
+- [We use «which» for people., false, who for people; which for things.]
+- ['Enjoy is followed by -ing: I enjoy swimming.', true, enjoy + -ing.]
+- ['Decide is followed by -ing: I decided studying.', false, 'decide + to: I decided to study.']
+- [«decide» is a regular verb., true, 'decide → decided: regular, termina en -ed.']
+- [The past of «decide» is «decided»., true, decide → decided.]
+- [The past participle of «decide» is «decided»., true, decide → decided → decided.]
+- [«promise» is a regular verb., true, 'promise → promised: regular, termina en -ed.']
+- [The past of «promise» is «promises»., false, Es promised.]
+- [The past participle of «promise» is «promised»., true, promise → promised → promised.]
+- [«avoid» is a regular verb., true, 'avoid → avoided: regular, termina en -ed.']
+- [The past of «avoid» is «avoided»., true, avoid → avoided.]
+- [The past participle of «avoid» is «avoided»., true, avoid → avoided → avoided.]
+- [«remember» is a regular verb., true, 'remember → remembered: regular, termina en -ed.']
+- [The past of «remember» is «remembers»., false, Es remembered.]
+- [The past participle of «remember» is «remembered»., true, remember → remembered → remembered.]
+- [«promise» means «promesa»., true, promise = promesa.]
+- [«prediction» means «primero»., false, prediction significa predicción.]
+- [«sunscreen» means «bloqueador»., true, sunscreen = bloqueador.]
+- [«unless» means «electricista»., false, unless significa a menos que.]
+- [«as soon as» means «en cuanto»., true, as soon as = en cuanto.]
+- [«who» means «arquitecto»., false, who significa quien (personas).]
+- [«which» means «que (cosas)»., true, which = que (cosas).]
+- [«where» means «metro»., false, where significa donde.]
+- [«whose» means «cuyo»., true, whose = cuyo.]
+- [«enough» means «promesa»., false, enough significa suficiente.]
+- [«too» means «demasiado»., true, too = demasiado.]
+- [«decide» means «adulto mayor»., false, decide significa decidir.]
+- [«avoid» means «evitar»., true, avoid = evitar.]
+- [«remember» means «aprobar»., false, remember significa recordar.]
+- [«forget» means «olvidar»., true, forget = olvidar.]
+- [«boil» means «avena»., false, boil significa hervir.]
+- [«heat» means «calentar»., true, heat = calentar.]
+- [«pass» means «camarón»., false, pass significa aprobar.]

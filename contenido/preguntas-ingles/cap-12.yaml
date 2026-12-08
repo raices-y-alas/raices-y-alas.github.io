@@ -1,0 +1,1328 @@
+# Capítulo 12 · In the Beginning (B1). 300 preguntas.
+# Generado con herramientas/preguntas/genera.py a partir de contenido/libro-ingles.yaml.
+# preguntas: [pregunta, [opciones], correcta desde 0, explicación, tipo]
+# vof: [afirmación, true/false, explicación]
+n: 12
+titulo: In the Beginning
+preguntas:
+- - The movie was long. I was very ___.
+  - [boring, bored, bore, bores]
+  - 1
+  - -ed = how you feel.
+  - Gramática
+- - 'Past of study:'
+  - [studyed, studied, studed, studid]
+  - 1
+  - Consonant + y → -ied.
+  - Gramática
+- - How do you pronounce the -ed in wanted?
+  - [/t/, /d/, /ɪd/, silent]
+  - 2
+  - After t and d, -ed adds a syllable.
+  - Gramática
+- - How do you pronounce the -ed in worked?
+  - [/t/, /d/, /ɪd/, /ed/]
+  - 0
+  - After voiceless sounds like k, -ed sounds /t/.
+  - Gramática
+- - 'Past of buy:'
+  - [buyed, bought, brought, buied]
+  - 1
+  - buy – bought (and bring – brought).
+  - Gramática
+- - Hace dos años =
+  - [ago two years, two years ago, before two years, two ago years]
+  - 1
+  - Ago goes after the period.
+  - Gramática
+- - Había mucha gente =
+  - [There had a lot of people., There was a lot of people., There were a lot of people., It had many people.]
+  - 2
+  - 'People is plural: there were.'
+  - Gramática
+- - He's a good singer. He sings ___.
+  - [good, well, goodly, better]
+  - 1
+  - The adverb of good is well.
+  - Gramática
+- - Frida Kahlo ___ born in 1907.
+  - [is, was, were, did]
+  - 1
+  - Was born = nació.
+  - Gramática
+- - What does I hardly slept mean?
+  - [Dormí mucho, Casi no dormí, Dormí duro, Dormí tarde]
+  - 1
+  - Hardly = apenas, casi no.
+  - Gramática
+- - 'Past simple of «open»:'
+  - [opend, openned, opent, opened]
+  - 3
+  - open → opened (regular).
+  - Ortografía
+- - 'Past simple of «play»:'
+  - [plaied, playd, playt, played]
+  - 3
+  - play → played (regular).
+  - Ortografía
+- - 'Past simple of «need»:'
+  - [needded, needed, needt, neeied]
+  - 1
+  - need → needed (regular).
+  - Ortografía
+- - 'Past simple of «cook»:'
+  - [cookt, cooked, cooied, cookked]
+  - 1
+  - cook → cooked (regular).
+  - Ortografía
+- - 'Past simple of «shop»:'
+  - [shoped, shopd, shopped, shoied]
+  - 2
+  - shop → shopped (regular).
+  - Ortografía
+- - 'Past simple of «enjoy»:'
+  - [enjoyed, enjoyt, enjoied, enjoyd]
+  - 0
+  - enjoy → enjoyed (regular).
+  - Ortografía
+- - 'Past simple of «cry»:'
+  - [cryyed, cried, cryed, cryt]
+  - 1
+  - cry → cried (regular).
+  - Ortografía
+- - 'Past simple of «jump»:'
+  - [jumped, jumpd, jumpped, jumpt]
+  - 0
+  - jump → jumped (regular).
+  - Ortografía
+- - 'Past simple of «want»:'
+  - [wanied, wantt, wanted, wantd]
+  - 2
+  - want → wanted (regular).
+  - Ortografía
+- - 'Past simple of «work»:'
+  - [workt, worked, workked, woried]
+  - 1
+  - work → worked (regular).
+  - Ortografía
+- - 'Past simple of «plan»:'
+  - [plaied, planed, pland, planned]
+  - 3
+  - plan → planned (regular).
+  - Ortografía
+- - 'Past simple of «visit»:'
+  - [visiied, visitted, visitd, visited]
+  - 3
+  - visit → visited (regular).
+  - Ortografía
+- - 'Past simple of «start»:'
+  - [startt, started, startted, startd]
+  - 1
+  - start → started (regular).
+  - Ortografía
+- - 'Past simple of «live»:'
+  - [livet, livied, lived, liveeed]
+  - 2
+  - live → lived (regular).
+  - Ortografía
+- - 'Past simple of «rain»:'
+  - [raind, raiied, rainned, rained]
+  - 3
+  - rain → rained (regular).
+  - Ortografía
+- - 'Past simple of «stop»:'
+  - [stopped, stopd, stopt, stoped]
+  - 0
+  - stop → stopped (regular).
+  - Ortografía
+- - 'Past simple of «decide»:'
+  - [decidet, decideed, decided, decideeed]
+  - 2
+  - decide → decided (regular).
+  - Ortografía
+- - 'Past simple of «study»:'
+  - [studyyed, studied, studyt, studyd]
+  - 1
+  - study → studied (regular).
+  - Ortografía
+- - 'Past simple of «walk»:'
+  - [walkt, walied, walkked, walked]
+  - 3
+  - walk → walked (regular).
+  - Ortografía
+- - 'Past simple of «close»:'
+  - [closet, closeeed, closeed, closed]
+  - 3
+  - close → closed (regular).
+  - Ortografía
+- - 'Past simple of «arrive»:'
+  - [arrivet, arrived, arriveed, arriveeed]
+  - 1
+  - arrive → arrived (regular).
+  - Ortografía
+- - 'Past simple of «listen»:'
+  - [listend, listent, listened, listeied]
+  - 2
+  - listen → listened (regular).
+  - Ortografía
+- - How do you pronounce the -ed in «wanted»?
+  - [/d/, /ɪd/, /t/, /ed/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «needed»?
+  - [/t/, /ɪd/, /ed/, /d/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «decided»?
+  - [/ɪd/, /d/, /t/, /ed/]
+  - 0
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «started»?
+  - [/d/, /t/, /ed/, /ɪd/]
+  - 3
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «visited»?
+  - [/d/, /ɪd/, /t/, /ed/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «ended»?
+  - [/d/, /ɪd/, /t/, /ed/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «worked»?
+  - [/ɪd/, /ed/, /t/, /d/]
+  - 2
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «watched»?
+  - [/d/, /t/, /ed/, /ɪd/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «stopped»?
+  - [/ɪd/, /t/, /ed/, /d/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «cooked»?
+  - [/ɪd/, /t/, /ed/, /d/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «washed»?
+  - [/ed/, /t/, /d/, /ɪd/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «laughed»?
+  - [/ed/, /ɪd/, /d/, /t/]
+  - 3
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «danced»?
+  - [/ɪd/, /t/, /ed/, /d/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «played»?
+  - [/d/, /t/, /ed/, /ɪd/]
+  - 0
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «lived»?
+  - [/t/, /ɪd/, /d/, /ed/]
+  - 2
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «cleaned»?
+  - [/ed/, /ɪd/, /t/, /d/]
+  - 3
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «opened»?
+  - [/d/, /t/, /ed/, /ɪd/]
+  - 0
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «called»?
+  - [/d/, /ɪd/, /ed/, /t/]
+  - 0
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «studied»?
+  - [/ed/, /d/, /ɪd/, /t/]
+  - 1
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - How do you pronounce the -ed in «arrived»?
+  - [/ɪd/, /t/, /d/, /ed/]
+  - 2
+  - /ɪd/ after t or d; /t/ after p, k, s, sh, ch, f; /d/ after other sounds.
+  - Gramática
+- - 'Complete: You ___ late this morning.'
+  - [be, was, were, did]
+  - 2
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: The dog ___ at the zoo last week.'
+  - [be, did, was, were]
+  - 2
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: My mother ___ in Cancún last summer.'
+  - [were, did, be, was]
+  - 3
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: Ana and Luis ___ at the concert yesterday.'
+  - [were, be, did, was]
+  - 0
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: It ___ late this morning.'
+  - [be, was, were, did]
+  - 1
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: She ___ late this morning.'
+  - [was, did, be, were]
+  - 0
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: Your brother ___ at the concert yesterday.'
+  - [was, did, be, were]
+  - 0
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: They ___ very happy yesterday.'
+  - [be, was, were, did]
+  - 2
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: You ___ at home on Sunday.'
+  - [did, were, be, was]
+  - 1
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: You ___ in Cancún last summer.'
+  - [were, was, did, be]
+  - 0
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: We ___ late this morning.'
+  - [was, did, were, be]
+  - 2
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: The students ___ at the zoo last week.'
+  - [was, be, were, did]
+  - 2
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: My mother ___ tired last night.'
+  - [be, were, was, did]
+  - 2
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: The students ___ at the concert yesterday.'
+  - [were, did, was, be]
+  - 0
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: My cousins ___ tired last night.'
+  - [be, was, did, were]
+  - 3
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: I ___ in Cancún last summer.'
+  - [was, were, did, be]
+  - 0
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: The students ___ tired last night.'
+  - [was, did, be, were]
+  - 3
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: You ___ tired last night.'
+  - [be, were, did, was]
+  - 1
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: Ana ___ late this morning.'
+  - [were, did, was, be]
+  - 2
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: The teacher ___ at the concert yesterday.'
+  - [did, were, be, was]
+  - 3
+  - 'Past of be: I/he/she/it was; you/we/they were.'
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [bor, bors, boring, bored]
+  - 2
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [bored, boredly, boring, bore]
+  - 0
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [interests, interesting, interested, interest]
+  - 1
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [interested, interesting, interestedly, intereste]
+  - 0
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [excits, exciting, excit, excited]
+  - 1
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [excited, excite, exciting, excitedly]
+  - 0
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [tiring, tiredly, tire, tired]
+  - 3
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [surpriss, surprised, surpris, surprising]
+  - 3
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [surprisedly, surprising, surprised, surprise]
+  - 2
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [confus, confuss, confused, confusing]
+  - 3
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [confuse, confusing, confusedly, confused]
+  - 3
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [amazs, amazing, amaz, amazed]
+  - 1
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [amazedly, amaze, amazed, amazing]
+  - 2
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [frightening, frightens, frighten, frightened]
+  - 0
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [frightene, frightening, frightened, frightenedly]
+  - 2
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [embarrasss, embarrassing, embarrassed, embarrass]
+  - 1
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [embarrassed, embarrasse, embarrassedly, embarrassing]
+  - 0
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [disappointing, disappoints, disappointed, disappoint]
+  - 0
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [disappointe, disappointed, disappointing, disappointedly]
+  - 1
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [relaxed, relaxing, relaxedly, relaxe]
+  - 0
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Complete: The movie was so ___.'
+  - [annoying, annoyed, annoys, annoy]
+  - 0
+  - -ing describes the thing that causes the feeling.
+  - Gramática
+- - 'Complete: I was really ___ after the trip.'
+  - [annoye, annoyedly, annoying, annoyed]
+  - 3
+  - -ed describes how a person feels.
+  - Gramática
+- - 'Adverb of «quick»:'
+  - [quick, quickily, quicklly, quickly]
+  - 3
+  - quick → quickly.
+  - Ortografía
+- - 'Adverb of «careful»:'
+  - [carefully, carefullly, carefulily, careful]
+  - 0
+  - careful → carefully.
+  - Ortografía
+- - 'Adverb of «good»:'
+  - [goodily, good, goodly, well]
+  - 3
+  - good → well.
+  - Ortografía
+- - 'Adverb of «fast»:'
+  - [fastily, fastlly, fastly, fast]
+  - 3
+  - fast → fast.
+  - Ortografía
+- - 'Adverb of «hard»:'
+  - [hardlly, hard, hardly, hardily]
+  - 1
+  - hard → hard.
+  - Ortografía
+- - 'Adverb of «easy»:'
+  - [easyly, easylly, easy, easily]
+  - 3
+  - easy → easily.
+  - Ortografía
+- - 'Adverb of «happy»:'
+  - [happyly, happily, happylly, happy]
+  - 1
+  - happy → happily.
+  - Ortografía
+- - 'Adverb of «bad»:'
+  - [badly, bad, badily, badlly]
+  - 0
+  - bad → badly.
+  - Ortografía
+- - 'Adverb of «slow»:'
+  - [slowily, slow, slowlly, slowly]
+  - 3
+  - slow → slowly.
+  - Ortografía
+- - 'Adverb of «quiet»:'
+  - [quiet, quietily, quietlly, quietly]
+  - 3
+  - quiet → quietly.
+  - Ortografía
+- - 'Adverb of «loud»:'
+  - [loudlly, loud, loudily, loudly]
+  - 3
+  - loud → loudly.
+  - Ortografía
+- - 'Adverb of «beautiful»:'
+  - [beautifully, beautiful, beautifullly, beautifulily]
+  - 0
+  - beautiful → beautifully.
+  - Ortografía
+- - 'Adverb of «angry»:'
+  - [angrylly, angrily, angry, angryly]
+  - 1
+  - angry → angrily.
+  - Ortografía
+- - 'Adverb of «early»:'
+  - [earlyly, early, earlylly, earlyily]
+  - 1
+  - early → early.
+  - Ortografía
+- - 'Adverb of «terrible»:'
+  - [terrible, terribly, terriblelly, terriblely]
+  - 1
+  - terrible → terribly.
+  - Ortografía
+- - 'Adverb of «gentle»:'
+  - [gentlelly, gentle, gentleily, gently]
+  - 3
+  - gentle → gently.
+  - Ortografía
+- - Hace una semana =
+  - [ago a week, since a week, one week before, a week ago]
+  - 3
+  - ago goes after the time period.
+  - Gramática
+- - Hace tres días =
+  - [ago three days, three days since, three days ago, before three days]
+  - 2
+  - ago goes after the time period.
+  - Gramática
+- - Which sentence has the correct word order?
+  - [I at was concert a with my cousins, I was at a concert with my cousins, I at was a with my concert cousins, I was a at with concert my cousins]
+  - 1
+  - I was at a concert with my cousins. Was es el pasado de am/is.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [there thousands were people of, there of thousands were people, there were people of thousands, there were thousands of people]
+  - 3
+  - There were thousands of people. There were = había (plural).
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [we and danced all sang night, we sang and danced all night, we danced and sang all night, we and danced sang night all]
+  - 2
+  - We danced and sang all night. Danced es regular; sang es irregular.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [she born was Coyoacán in, she in born was Coyoacán, she was born in Coyoacán, she in was Coyoacán born]
+  - 2
+  - She was born in Coyoacán. Nació = was born.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I him met years two ago, I two met him ago years, I met two ago him years, I met him two years ago]
+  - 3
+  - I met him two years ago. Ago va después del periodo.
+  - Oraciones
+- - 'Past simple of «be»:'
+  - [being, was/were, bed, beeed]
+  - 1
+  - be → was/were → been (irregular).
+  - Verbos
+- - 'Past participle of «be»:'
+  - [beed, being, beeed, been]
+  - 3
+  - be → was/were → been.
+  - Verbos
+- - What does the verb «be» mean?
+  - [ser/estar, poner, ver, dar]
+  - 0
+  - be = ser/estar.
+  - Verbos
+- - 'Past simple of «go»:'
+  - [gos, go, goed, went]
+  - 3
+  - go → went → gone (irregular).
+  - Verbos
+- - 'Past participle of «go»:'
+  - [gooed, gos, gone, god]
+  - 2
+  - go → went → gone.
+  - Verbos
+- - «went» is the past of…
+  - [find, become, sleep, go]
+  - 3
+  - go → went.
+  - Verbos
+- - What does the verb «go» mean?
+  - [tener, ir, escribir, pensar]
+  - 1
+  - go = ir.
+  - Verbos
+- - '-ing form of «go»:'
+  - [goeing, gooing, going, gos]
+  - 2
+  - go → going.
+  - Verbos
+- - '«go» with he/she/it:'
+  - [gos, goies, go, goes]
+  - 3
+  - he/she/it goes.
+  - Verbos
+- - 'Past simple of «have»:'
+  - [haved, have, had, haves]
+  - 2
+  - have → had → had (irregular).
+  - Verbos
+- - 'Past participle of «have»:'
+  - [have, haveeed, had, haveing]
+  - 2
+  - have → had → had.
+  - Verbos
+- - «had» is the past of…
+  - [sing, put, be, have]
+  - 3
+  - have → had.
+  - Verbos
+- - What does the verb «have» mean?
+  - [dar, pensar, tener, trabajar]
+  - 2
+  - have = tener.
+  - Verbos
+- - '-ing form of «have»:'
+  - [haves, having, haveeing, haveing]
+  - 1
+  - have → having.
+  - Verbos
+- - '«have» with he/she/it:'
+  - [haveies, havees, have, has]
+  - 3
+  - he/she/it has.
+  - Verbos
+- - 'Past simple of «see»:'
+  - [saw, seed, sees, seeed]
+  - 0
+  - see → saw → seen (irregular).
+  - Verbos
+- - 'Past participle of «see»:'
+  - [seeen, seeed, seen, seeeed]
+  - 2
+  - see → saw → seen.
+  - Verbos
+- - «saw» is the past of…
+  - [meet, drink, see, give]
+  - 2
+  - see → saw.
+  - Verbos
+- - What does the verb «see» mean?
+  - [ver, conocer, tomar, venir]
+  - 0
+  - see = ver.
+  - Verbos
+- - '-ing form of «see»:'
+  - [seeeing, seing, seeing, sees]
+  - 2
+  - see → seeing.
+  - Verbos
+- - '«see» with he/she/it:'
+  - [see, sees, seeies, seees]
+  - 1
+  - he/she/it sees.
+  - Verbos
+- - 'Past simple of «come»:'
+  - [comeing, come, comeed, came]
+  - 3
+  - come → came → come (irregular).
+  - Verbos
+- - 'Past participle of «come»:'
+  - [comeing, comeeed, come, comeed]
+  - 2
+  - come → came → come.
+  - Verbos
+- - «came» is the past of…
+  - [work, say, tell, come]
+  - 3
+  - come → came.
+  - Verbos
+- - What does the verb «come» mean?
+  - [escribir, poner, venir, querer]
+  - 2
+  - come = venir.
+  - Verbos
+- - '-ing form of «come»:'
+  - [comeing, comeeing, comes, coming]
+  - 3
+  - come → coming.
+  - Verbos
+- - '«come» with he/she/it:'
+  - [comees, comes, come, comeies]
+  - 1
+  - he/she/it comes.
+  - Verbos
+- - 'Past simple of «say»:'
+  - [sayyed, saied, saying, said]
+  - 3
+  - say → said → said (irregular).
+  - Verbos
+- - 'Past participle of «say»:'
+  - [say, saying, says, said]
+  - 3
+  - say → said → said.
+  - Verbos
+- - «said» is the past of…
+  - [run, be, say, take]
+  - 2
+  - say → said.
+  - Verbos
+- - What does the verb «say» mean?
+  - [comer, decir, detener, trabajar]
+  - 1
+  - say = decir.
+  - Verbos
+- - '-ing form of «say»:'
+  - [sayeing, says, sayying, saying]
+  - 3
+  - say → saying.
+  - Verbos
+- - '«say» with he/she/it:'
+  - [sayes, say, saies, says]
+  - 3
+  - he/she/it says.
+  - Verbos
+- - 'Past simple of «tell»:'
+  - [told, tell, telld, tells]
+  - 0
+  - tell → told → told (irregular).
+  - Verbos
+- - 'Past participle of «tell»:'
+  - [told, tell, tells, tellen]
+  - 0
+  - tell → told → told.
+  - Verbos
+- - «told» is the past of…
+  - [give, buy, become, tell]
+  - 3
+  - tell → told.
+  - Verbos
+- - What does the verb «tell» mean?
+  - [escribir, contar, decir, encontrar]
+  - 1
+  - tell = contar.
+  - Verbos
+- - '-ing form of «tell»:'
+  - [tellling, tells, telleing, telling]
+  - 3
+  - tell → telling.
+  - Verbos
+- - '«tell» with he/she/it:'
+  - [tells, tellies, tell, telles]
+  - 0
+  - he/she/it tells.
+  - Verbos
+- - 'Past simple of «take»:'
+  - [took, takeeed, taked, takeing]
+  - 0
+  - take → took → taken (irregular).
+  - Verbos
+- - 'Past participle of «take»:'
+  - [taken, takeing, takeen, takeeed]
+  - 0
+  - take → took → taken.
+  - Verbos
+- - «took» is the past of…
+  - [sleep, tell, see, take]
+  - 3
+  - take → took.
+  - Verbos
+- - What does the verb «take» mean?
+  - [comer, beber, tomar, correr]
+  - 2
+  - take = tomar.
+  - Verbos
+- - '-ing form of «take»:'
+  - [takeeing, taking, takeing, takes]
+  - 1
+  - take → taking.
+  - Verbos
+- - '«take» with he/she/it:'
+  - [takees, takes, take, takeies]
+  - 1
+  - he/she/it takes.
+  - Verbos
+- - 'Past simple of «give»:'
+  - [gived, giveeed, given, gave]
+  - 3
+  - give → gave → given (irregular).
+  - Verbos
+- - 'Past participle of «give»:'
+  - [gave, gives, giveen, given]
+  - 3
+  - give → gave → given.
+  - Verbos
+- - «gave» is the past of…
+  - [go, have, give, meet]
+  - 2
+  - give → gave.
+  - Verbos
+- - What does the verb «give» mean?
+  - [ser/estar, dar, pensar, decir]
+  - 1
+  - give = dar.
+  - Verbos
+- - '-ing form of «give»:'
+  - [giveing, gives, giving, giveeing]
+  - 2
+  - give → giving.
+  - Verbos
+- - '«give» with he/she/it:'
+  - [gives, giveies, givees, give]
+  - 0
+  - he/she/it gives.
+  - Verbos
+- - 'Past simple of «eat»:'
+  - [eaten, eatd, eat, ate]
+  - 3
+  - eat → ate → eaten (irregular).
+  - Verbos
+- - 'Past participle of «eat»:'
+  - [eaten, eated, eat, eatd]
+  - 0
+  - eat → ate → eaten.
+  - Verbos
+- - «ate» is the past of…
+  - [sing, come, eat, become]
+  - 2
+  - eat → ate.
+  - Verbos
+- - What does the verb «eat» mean?
+  - [decir, comer, correr, querer]
+  - 1
+  - eat = comer.
+  - Verbos
+- - '-ing form of «eat»:'
+  - [eateing, eating, eats, eatting]
+  - 1
+  - eat → eating.
+  - Verbos
+- - '«eat» with he/she/it:'
+  - [eates, eats, eaties, eat]
+  - 1
+  - he/she/it eats.
+  - Verbos
+- - 'Past simple of «drink»:'
+  - [drank, drinking, drinkd, drink]
+  - 0
+  - drink → drank → drunk (irregular).
+  - Verbos
+- - 'Past participle of «drink»:'
+  - [drunk, drinking, drinks, drinkd]
+  - 0
+  - drink → drank → drunk.
+  - Verbos
+- - «drank» is the past of…
+  - [drink, see, sing, become]
+  - 0
+  - drink → drank.
+  - Verbos
+- - What does the verb «drink» mean?
+  - [dar, convertirse, beber, escribir]
+  - 2
+  - drink = beber.
+  - Verbos
+- - '-ing form of «drink»:'
+  - [drinks, drinking, drinkking, drinkeing]
+  - 1
+  - drink → drinking.
+  - Verbos
+- - '«drink» with he/she/it:'
+  - [drinkes, drinks, drinkies, drink]
+  - 1
+  - he/she/it drinks.
+  - Verbos
+- - 'Past simple of «sing»:'
+  - [sang, sing, sung, sings]
+  - 0
+  - sing → sang → sung (irregular).
+  - Verbos
+- - 'Past participle of «sing»:'
+  - [sung, sings, sing, singged]
+  - 0
+  - sing → sang → sung.
+  - Verbos
+- - «sang» is the past of…
+  - [come, tell, take, sing]
+  - 3
+  - sing → sang.
+  - Verbos
+- - What does the verb «sing» mean?
+  - [cantar, tomar, pensar, contar]
+  - 0
+  - sing = cantar.
+  - Verbos
+- - '-ing form of «sing»:'
+  - [singging, singing, singeing, sings]
+  - 1
+  - sing → singing.
+  - Verbos
+- - '«sing» with he/she/it:'
+  - [sing, sings, singies, singes]
+  - 1
+  - he/she/it sings.
+  - Verbos
+- - 'Past simple of «write»:'
+  - [writed, writeed, wrote, writeeed]
+  - 2
+  - write → wrote → written (irregular).
+  - Verbos
+- - 'Past participle of «write»:'
+  - [writeen, writes, written, write]
+  - 2
+  - write → wrote → written.
+  - Verbos
+- - «wrote» is the past of…
+  - [write, stop, say, sing]
+  - 0
+  - write → wrote.
+  - Verbos
+- - What does the verb «write» mean?
+  - [detener, escribir, dar, tomar]
+  - 1
+  - write = escribir.
+  - Verbos
+- - '-ing form of «write»:'
+  - [writing, writes, writeeing, writeing]
+  - 0
+  - write → writing.
+  - Verbos
+- - '«write» with he/she/it:'
+  - [writees, writeies, write, writes]
+  - 3
+  - he/she/it writes.
+  - Verbos
+- - 'Past simple of «buy»:'
+  - [buyyed, buyd, buy, bought]
+  - 3
+  - buy → bought → bought (irregular).
+  - Verbos
+- - 'Past participle of «buy»:'
+  - [buy, buyyed, bought, buyen]
+  - 2
+  - buy → bought → bought.
+  - Verbos
+- - «bought» is the past of…
+  - [go, buy, come, sleep]
+  - 1
+  - buy → bought.
+  - Verbos
+- - What does the verb «buy» mean?
+  - [decir, comprar, conocer, escribir]
+  - 1
+  - buy = comprar.
+  - Verbos
+- - '-ing form of «buy»:'
+  - [buyying, buyeing, buys, buying]
+  - 3
+  - buy → buying.
+  - Verbos
+- - '«buy» with he/she/it:'
+  - [buies, buyes, buys, buy]
+  - 2
+  - he/she/it buys.
+  - Verbos
+- - 'Past simple of «think»:'
+  - [thinked, thinkked, thinking, thought]
+  - 3
+  - think → thought → thought (irregular).
+  - Verbos
+- - 'Past participle of «think»:'
+  - [thought, thinkked, thinken, thinkd]
+  - 0
+  - think → thought → thought.
+  - Verbos
+- - «thought» is the past of…
+  - [think, give, find, buy]
+  - 0
+  - think → thought.
+  - Verbos
+- - What does the verb «think» mean?
+  - [poner, convertirse, pensar, ver]
+  - 2
+  - think = pensar.
+  - Verbos
+- - '-ing form of «think»:'
+  - [thinkeing, thinks, thinkking, thinking]
+  - 3
+  - think → thinking.
+  - Verbos
+- - '«think» with he/she/it:'
+  - [thinkes, thinks, think, thinkies]
+  - 1
+  - he/she/it thinks.
+  - Verbos
+- - 'Past simple of «find»:'
+  - [finding, finds, found, finded]
+  - 2
+  - find → found → found (irregular).
+  - Verbos
+- - 'Past participle of «find»:'
+  - [find, finded, found, findd]
+  - 2
+  - find → found → found.
+  - Verbos
+- - «found» is the past of…
+  - [buy, write, find, put]
+  - 2
+  - find → found.
+  - Verbos
+- - What does the verb «find» mean?
+  - [encontrar, dormir, venir, correr]
+  - 0
+  - find = encontrar.
+  - Verbos
+- - '-ing form of «find»:'
+  - [finding, finds, findding, findeing]
+  - 0
+  - find → finding.
+  - Verbos
+- - '«find» with he/she/it:'
+  - [find, finds, findes, findies]
+  - 1
+  - he/she/it finds.
+  - Verbos
+- - 'Past simple of «meet»:'
+  - [meeting, met, meets, meetd]
+  - 1
+  - meet → met → met (irregular).
+  - Verbos
+- - 'Past participle of «meet»:'
+  - [meeting, meets, met, meetted]
+  - 2
+  - meet → met → met.
+  - Verbos
+- - «met» is the past of…
+  - [go, meet, put, take]
+  - 1
+  - meet → met.
+  - Verbos
+- - What does the verb «meet» mean?
+  - [conocer, correr, encontrar, detener]
+  - 0
+  - meet = conocer.
+  - Verbos
+- - '-ing form of «meet»:'
+  - [meetting, meeting, meeteing, meets]
+  - 1
+  - meet → meeting.
+  - Verbos
+- - '«meet» with he/she/it:'
+  - [meets, meeties, meetes, meet]
+  - 0
+  - he/she/it meets.
+  - Verbos
+- - 'Past simple of «become»:'
+  - [become, becomed, became, becomeing]
+  - 2
+  - become → became → become (irregular).
+  - Verbos
+- - 'Past participle of «become»:'
+  - [becomeed, became, becomed, become]
+  - 3
+  - become → became → become.
+  - Verbos
+- - «became» is the past of…
+  - [put, become, sing, see]
+  - 1
+  - become → became.
+  - Verbos
+- - What does the verb «become» mean?
+  - [contar, convertirse, dormir, dar]
+  - 1
+  - become = convertirse.
+  - Verbos
+- - '-ing form of «become»:'
+  - [becomes, becoming, becomeing, becomeeing]
+  - 1
+  - become → becoming.
+  - Verbos
+- - '«become» with he/she/it:'
+  - [becomees, becomeies, become, becomes]
+  - 3
+  - he/she/it becomes.
+  - Verbos
+- - 'Past simple of «sleep»:'
+  - [sleeped, sleepd, slept, sleepped]
+  - 2
+  - sleep → slept → slept (irregular).
+  - Verbos
+- - 'Past participle of «sleep»:'
+  - [sleeping, slept, sleeps, sleepd]
+  - 1
+  - sleep → slept → slept.
+  - Verbos
+- - «slept» is the past of…
+  - [stop, find, sleep, drink]
+  - 2
+  - sleep → slept.
+  - Verbos
+- - What does the verb «sleep» mean?
+  - [pensar, querer, encontrar, dormir]
+  - 3
+  - sleep = dormir.
+  - Verbos
+- - '-ing form of «sleep»:'
+  - [sleeps, sleeping, sleepping, sleepeing]
+  - 1
+  - sleep → sleeping.
+  - Verbos
+- - '«sleep» with he/she/it:'
+  - [sleep, sleepes, sleepies, sleeps]
+  - 3
+  - he/she/it sleeps.
+  - Verbos
+- - 'Past simple of «run»:'
+  - [ran, run, runs, runned]
+  - 0
+  - run → ran → run (irregular).
+  - Verbos
+- - 'Past participle of «run»:'
+  - [runing, run, runen, runs]
+  - 1
+  - run → ran → run.
+  - Verbos
+- - «ran» is the past of…
+  - [write, think, work, run]
+  - 3
+  - run → ran.
+  - Verbos
+- - What does the verb «run» mean?
+  - [correr, venir, tener, dar]
+  - 0
+  - run = correr.
+  - Verbos
+- - '-ing form of «run»:'
+  - [runs, running, runeing, runing]
+  - 1
+  - run → running.
+  - Verbos
+- - '«run» with he/she/it:'
+  - [runs, run, runes, runies]
+  - 0
+  - he/she/it runs.
+  - Verbos
+- - 'Past simple of «put»:'
+  - [put, puts, putd, putted]
+  - 0
+  - put → put → put (irregular).
+  - Verbos
+- - 'Past participle of «put»:'
+  - [puten, put, putted, puts]
+  - 1
+  - put → put → put.
+  - Verbos
+- - What does the verb «put» mean?
+  - [poner, beber, correr, pensar]
+  - 0
+  - put = poner.
+  - Verbos
+- - '-ing form of «put»:'
+  - [puts, puting, puteing, putting]
+  - 3
+  - put → putting.
+  - Verbos
+- - '«put» with he/she/it:'
+  - [puties, puts, putes, put]
+  - 1
+  - he/she/it puts.
+  - Verbos
+- - 'Past participle of «work»:'
+  - [workked, workd, worked, working]
+  - 2
+  - work → worked → worked.
+  - Verbos
+- - «worked» is the past of…
+  - [buy, meet, work, come]
+  - 2
+  - work → worked.
+  - Verbos
+- - What does the verb «work» mean?
+  - [trabajar, querer, dormir, poner]
+  - 0
+  - work = trabajar.
+  - Verbos
+- - '-ing form of «work»:'
+  - [works, workking, workeing, working]
+  - 3
+  - work → working.
+  - Verbos
+- - '«work» with he/she/it:'
+  - [work, workes, works, workies]
+  - 2
+  - he/she/it works.
+  - Verbos
+- - 'Past participle of «stop»:'
+  - [stopped, stoped, stop, stopd]
+  - 0
+  - stop → stopped → stopped.
+  - Verbos
+- - «stopped» is the past of…
+  - [stop, give, put, sleep]
+  - 0
+  - stop → stopped.
+  - Verbos
+- - What does the verb «stop» mean?
+  - [escribir, comer, dormir, detener]
+  - 3
+  - stop = detener.
+  - Verbos
+- - '-ing form of «stop»:'
+  - [stoping, stopping, stopeing, stops]
+  - 1
+  - stop → stopping.
+  - Verbos
+- - '«stop» with he/she/it:'
+  - [stops, stop, stopes, stopies]
+  - 0
+  - he/she/it stops.
+  - Verbos
+- - 'Past participle of «want»:'
+  - [wanten, wantted, wanted, want]
+  - 2
+  - want → wanted → wanted.
+  - Verbos
+- - «wanted» is the past of…
+  - [be, tell, sleep, want]
+  - 3
+  - want → wanted.
+  - Verbos
+- - What does the verb «want» mean?
+  - [ser/estar, trabajar, querer, decir]
+  - 2
+  - want = querer.
+  - Verbos
+- - '-ing form of «want»:'
+  - [wants, wanting, wanteing, wantting]
+  - 1
+  - want → wanting.
+  - Verbos
+- - '«want» with he/she/it:'
+  - [wants, want, wantes, wanties]
+  - 0
+  - he/she/it wants.
+  - Verbos
+- - What does «movie theater» mean?
+  - [entrenador, volcán, periodista, cine]
+  - 3
+  - movie theater = cine.
+  - Vocabulario
+vof:
+- [In the past simple there is no -s for he/she/it., true, 'I worked, she worked.']
+- [I'm boring means estoy aburrido., false, It means soy aburrido. Use I'm bored.]
+- ['Past of read is read, but it sounds «red».', true, 'Same spelling, different sound.']
+- [Played is pronounced play-ed with an extra syllable., false, The extra syllable only appears after t and d.]
+- [The adverb of fast is fastly., false, Fast is both adjective and adverb.]
+- [There was goes with singular nouns., true, There was a big crowd.]
+- [He borned in 1990 is correct., false, Say he was born.]
+- [Hardly means hard., false, 'Hardly means apenas, casi no.']
+- [Stop in the past is stopped., true, 'CVC: double the consonant.']
+- ['Was/were can mean era, estaba, fui and estuve.', true, English doesn't separate these with to be.]
+- [«It were in Cancún last summer» is correct., false, It was.]
+- [«You was very happy yesterday» is correct., false, You were.]
+- [«My friends was at the concert yesterday» is correct., false, My friends were.]
+- [«Ana and Luis was at home on Sunday» is correct., false, Ana and Luis were.]
+- [«She were at the zoo last week» is correct., false, She was.]
+- [«Our parents was tired last night» is correct., false, Our parents were.]
+- [The -ed in «worked» sounds /t/., true, 'Rule: /ɪd/ after t/d; /t/ after voiceless sounds; /d/ after voiced sounds.']
+- [The -ed in «called» sounds /d/., true, 'Rule: /ɪd/ after t/d; /t/ after voiceless sounds; /d/ after voiced sounds.']
+- [The -ed in «ended» sounds /ɪd/., true, 'Rule: /ɪd/ after t/d; /t/ after voiceless sounds; /d/ after voiced sounds.']
+- [The -ed in «danced» sounds /t/., true, 'Rule: /ɪd/ after t/d; /t/ after voiceless sounds; /d/ after voiced sounds.']
+- [The -ed in «washed» sounds /t/., true, 'Rule: /ɪd/ after t/d; /t/ after voiceless sounds; /d/ after voiced sounds.']
+- [The -ed in «laughed» sounds /t/., true, 'Rule: /ɪd/ after t/d; /t/ after voiceless sounds; /d/ after voiced sounds.']
+- [«I was boring at the party» means you felt bored., false, Felt = bored; boring describes the thing or person that causes it.]
+- [The adverb of good is well., true, She sings well.]
+- ['Ago goes before the period: ago two years.', false, two years ago.]
+- [The past of «be» is «beeed»., false, Es was/were.]
+- [The past participle of «be» is «been»., true, be → was/were → been.]
+- [«go» is a regular verb., false, 'go → went: irregular, no se forma con -ed.']
+- [The past of «go» is «went»., true, go → went.]
+- [The past participle of «go» is «gone»., true, go → went → gone.]
+- [«have» is a regular verb., false, 'have → had: irregular, no se forma con -ed.']
+- [The past of «have» is «haved»., false, Es had.]
+- [The past participle of «have» is «had»., true, have → had → had.]
+- [«see» is a regular verb., false, 'see → saw: irregular, no se forma con -ed.']
+- [The past of «see» is «saw»., true, see → saw.]
+- [The past participle of «see» is «seen»., true, see → saw → seen.]
+- [«come» is a regular verb., false, 'come → came: irregular, no se forma con -ed.']
+- [The past of «come» is «comeed»., false, Es came.]
+- [The past participle of «come» is «come»., true, come → came → come.]
+- [«say» is a regular verb., false, 'say → said: irregular, no se forma con -ed.']
+- [The past of «say» is «said»., true, say → said.]
+- [The past participle of «say» is «said»., true, say → said → said.]
+- [«tell» is a regular verb., false, 'tell → told: irregular, no se forma con -ed.']
+- [The past of «tell» is «tell»., false, Es told.]
+- [The past participle of «tell» is «told»., true, tell → told → told.]

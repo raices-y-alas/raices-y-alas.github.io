@@ -7,6 +7,46 @@
   var norm = function (t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, "").replace(/\s+/g, " ").trim(); };
   var guarda = function (k, v) { try { localStorage.setItem("ra-" + k, JSON.stringify(v)); } catch (e) {} };
   var lee = function (k, d) { try { var v = localStorage.getItem("ra-" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  // ---------- Preguntas sin repetir ----------
+  // Cada pregunta que se muestra queda anotada en este teléfono (ra-vistas: {c: contador, m: {id: cuándo}}).
+  // fresca() pone primero las que nunca ha visto (revueltas) y luego las vistas, de la más vieja a la más reciente:
+  // así no se repite ninguna hasta agotar el banco, y después vuelven primero las que vio hace más tiempo.
+  var VISTAS = null, tVistas = null;
+  function vistas() { if (!VISTAS) { VISTAS = lee("vistas", null); if (!VISTAS || !VISTAS.m) VISTAS = { c: 0, m: {} }; } return VISTAS; }
+  function idPregunta(q) {
+    var p, a = "";
+    if (Array.isArray(q)) p = q[0];
+    else { p = q.p || ""; if (!q.vf) { var o = q.o || q.opciones; if (o && q.r != null) a = o[q.r]; } }
+    var t = p + "|" + a, h = 5381;
+    for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  function guardaVistas() {
+    clearTimeout(tVistas);
+    tVistas = setTimeout(function () {
+      var m = VISTAS.m, k = Object.keys(m);
+      if (k.length > 12000) { k.sort(function (a, b) { return m[a] - m[b]; }); k.slice(0, k.length - 10000).forEach(function (x) { delete m[x]; }); }
+      guarda("vistas", VISTAS);
+    }, 600);
+  }
+  function marca(q) { var v = vistas(); v.c++; v.m[idPregunta(q)] = v.c; guardaVistas(); }
+  function fresca(lista) {
+    var m = vistas().m, nuevas = [], viejas = [];
+    lista.forEach(function (q) { var t = m[idPregunta(q)]; if (t) viejas.push([t, q]); else nuevas.push(q); });
+    viejas.sort(function (a, b) { return a[0] - b[0]; });
+    // Las ya vistas salen de la más vieja a la más nueva, revueltas por tramos para que el orden no se repita igual.
+    var tramo = Math.max(5, Math.ceil(viejas.length / 3)), resto = [];
+    for (var i = 0; i < viejas.length; i += tramo) resto = resto.concat(mezcla(viejas.slice(i, i + tramo).map(function (x) { return x[1]; })));
+    return mezcla(nuevas).concat(resto);
+  }
+  // Fila sin fin: cada llamada da la siguiente pregunta (y la anota como vista).
+  function colaFresca(lista) {
+    var orden = null, i = 0;
+    return function () { if (!orden || i >= orden.length) { orden = fresca(lista); i = 0; } var q = orden[i++]; marca(q); return q; };
+  }
+  // n preguntas sin repetir (y las anota como vistas).
+  function saca(lista, n) { var r = fresca(lista).slice(0, n); r.forEach(marca); return r; }
+  window.addEventListener("pagehide", function () { if (VISTAS) { clearTimeout(tVistas); guarda("vistas", VISTAS); } });
   var semana = Math.floor(((Date.now() - 216e5) / 864e5 + 3) / 7); // la semana cambia el lunes a las 00:00 hora del centro de México (UTC-6)
   var panel = $("#juego");
 
@@ -87,6 +127,9 @@
   }
   function chipsMaterias(actual, alElegir) {
     var fila = el("div", "chips materias");
+    // En Inglés se baja el banco del libro; al llegar, la pantalla se vuelve a dibujar si el alumno no ha tocado nada.
+    // (Solo dentro de un juego: la barra «Materia de hoy» del menú no se toca.)
+    if (actual === "Inglés" && typeof bancoIngles === "function") bancoIngles(function () { if (fila.isConnected && panel.contains(fila)) alElegir("Inglés"); });
     MATERIAS.forEach(function (m) {
       var c = el("button", "chip-materia" + (m.n === actual ? " activo" : ""));
       c.style.setProperty("--c", m.c); c.style.setProperty("--c2", m.c2);
@@ -259,17 +302,78 @@
   function conMateria(obj, valor) { var o = {}; Object.keys(obj || {}).forEach(function (k) { o[k] = obj[k]; }); o["Inglés"] = valor; return o; }
   function palabraSola(w) { return /^[A-Za-z]+$/.test(w) ? w.toUpperCase() : null; }
   function unicas(a) { var v = {}; return a.filter(function (x) { if (!x || v[x]) return false; v[x] = 1; return true; }); }
+  // Banco grande del libro (300 preguntas por capítulo, docs/preguntas/cap-NN.json; D.banco = {n: dirección}).
+  // Se baja solo cuando hace falta: con capítulo, solo el suyo; sin capítulo y en Inglés, los 28.
+  // El service worker los guarda, así que lo ya visitado sigue funcionando sin internet.
+  var BANCO = {}, URLS_BANCO = D.banco || {}, BAJANDO = {}, clicsPanel = 0;
+  var GRUPO_TIPO = { "Oraciones": "Gramática" }, ORDEN_TIPOS = ["Vocabulario", "Ortografía", "Gramática", "Verbos"];
+  function bajaCap(n) {
+    n = String(n);
+    if (BANCO[n]) return Promise.resolve(BANCO[n]);
+    if (!URLS_BANCO[n]) return Promise.resolve(null);
+    if (!BAJANDO[n]) BAJANDO[n] = fetch(URLS_BANCO[n]).then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (d) { BANCO[n] = d; return d; }).catch(function () { delete BAJANDO[n]; return null; });
+    return BAJANDO[n];
+  }
+  function bancoListo() { var c = capHoy(); return c ? !!BANCO[String(c.n)] || !URLS_BANCO[String(c.n)] : Object.keys(URLS_BANCO).every(function (k) { return BANCO[k]; }); }
+  // Baja lo que falte para Inglés. Si al terminar el alumno no ha tocado nada en la pantalla, la vuelve a dibujar con todo el banco.
+  function bancoIngles(redibuja) {
+    if (bancoListo()) return true;
+    var c = capHoy(), ns = c ? [String(c.n)] : Object.keys(URLS_BANCO);
+    setTimeout(function () {
+      var marcaClics = clicsPanel, hash = location.hash;
+      Promise.all(ns.map(bajaCap)).then(function () {
+        aplicaLibro();
+        if (redibuja && clicsPanel === marcaClics && location.hash === hash && bancoListo()) redibuja();
+      });
+    }, 0);
+    return false;
+  }
+  // Agrupa las preguntas del banco en categorías por tipo (sirven para la ruleta, la trivia y los juegos de acción).
+  function retosBanco(bancos, et) {
+    var por = {};
+    bancos.forEach(function (b) {
+      (b.q || []).forEach(function (q) {
+        var t = GRUPO_TIPO[q[4]] || q[4] || "Gramática";
+        (por[t] = por[t] || []).push({ p: q[0], opciones: q[1], r: q[2], explica: q[3] });
+      });
+    });
+    return ORDEN_TIPOS.concat(Object.keys(por).filter(function (t) { return ORDEN_TIPOS.indexOf(t) < 0; }))
+      .filter(function (t) { return por[t] && por[t].length; })
+      .map(function (t) { return { titulo: et + " · " + t, materia: "Inglés", preguntas: por[t] }; });
+  }
   function aplicaLibro() {
     Object.keys(ORIG).forEach(function (k) { D[k] = ORIG[k]; });
-    var c = capHoy(); if (!c) return;
+    var c = capHoy();
+    if (!c) {
+      // Sin capítulo: el banco general de Inglés más las 8,400 preguntas del libro (si ya se bajaron).
+      var todos = Object.keys(BANCO).sort(function (a, b) { return a - b; }).map(function (k) { return BANCO[k]; });
+      if (todos.length) {
+        var extra = retosBanco(todos, "Libro de inglés"), orig = ORIG.retos.filter(function (r) { return r.materia === "Inglés"; });
+        // Las preguntas del banco general entran en Gramática para no tener demasiadas categorías en la ruleta.
+        extra.forEach(function (r) { if (/Gramática$/.test(r.titulo)) orig.forEach(function (o) { r.preguntas = r.preguntas.concat(o.preguntas); }); });
+        D.retos = ORIG.retos.filter(function (r) { return r.materia !== "Inglés"; }).concat(extra);
+        var vfs = (ORIG.vof["Inglés"] || []).slice();
+        todos.forEach(function (b) { vfs = vfs.concat(b.v || []); });
+        D.vof = conMateria(ORIG.vof, vfs);
+      }
+      return;
+    }
     var V = c.vocab || [], img = V.filter(function (v) { return v[2] && v[2].img; }), verbos = c.verbos || [], ora = c.oraciones || [];
     var et = "Cap. " + c.n + " · " + c.titulo;
-    // Preguntas: dos retos de 5 (sirven como categorías de la ruleta, trivia, juegos de acción y cartas).
-    var qs = (c.preguntas || []).map(function (q) { return { p: q[0], opciones: q[1], r: q[2], explica: q[3] }; });
-    var retosCap = [];
-    for (var i = 0; i < qs.length; i += 5) retosCap.push({ titulo: et + (qs.length > 5 ? " (" + (i / 5 + 1) + ")" : ""), materia: "Inglés", preguntas: qs.slice(i, i + 5) });
-    D.retos = ORIG.retos.filter(function (r) { return r.materia !== "Inglés"; }).concat(retosCap);
-    D.vof = conMateria(ORIG.vof, c.vof || []);
+    var B = BANCO[String(c.n)];
+    if (B) {
+      // Con capítulo: solo sus 300 preguntas (incluyen las 10 y las V/F escritas en el libro).
+      D.retos = ORIG.retos.filter(function (r) { return r.materia !== "Inglés"; }).concat(retosBanco([B], "Cap. " + c.n));
+      D.vof = conMateria(ORIG.vof, B.v || []);
+    } else {
+      // Mientras baja (o sin internet la primera vez): las preguntas escritas en el libro.
+      var qs = (c.preguntas || []).map(function (q) { return { p: q[0], opciones: q[1], r: q[2], explica: q[3] }; });
+      var retosCap = [];
+      for (var i = 0; i < qs.length; i += 5) retosCap.push({ titulo: et + (qs.length > 5 ? " (" + (i / 5 + 1) + ")" : ""), materia: "Inglés", preguntas: qs.slice(i, i + 5) });
+      D.retos = ORIG.retos.filter(function (r) { return r.materia !== "Inglés"; }).concat(retosCap);
+      D.vof = conMateria(ORIG.vof, c.vof || []);
+    }
     D.ahorcado = conMateria(ORIG.ahorcado, V.filter(function (v) { return v[0].length >= 3; }).map(function (v) { return [v[0], "En español: " + v[1]]; }));
     var sueltas = unicas(V.map(function (v) { return palabraSola(v[0]); }).concat(verbos.map(function (v) { return palabraSola(v[0]); })));
     var sopa = sueltas.filter(function (w) { return w.length >= 3 && w.length <= 10; });
@@ -308,6 +412,7 @@
     guarda("capitulo", c ? { n: c.n, d: hoyClave(), profe: !!profe } : null);
     if (c) { guarda("tema-hoy", { m: "Inglés", d: hoyClave() }); aplicaTemaHoy(); }
     aplicaLibro(); barraLibro(); barraTema();
+    bancoIngles(null);
   }
   function barraLibro() {
     var cont = $("#juegos-libro"); if (!cont || !LIBRO.length) return;
@@ -1496,7 +1601,8 @@
   }
   var cerrarCartas = null;
   // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
-  var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, chipsNivel: chipsNivel, cuaderno: function (l) { if (P) P.anota(l); } };
+  var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, chipsNivel: chipsNivel, cuaderno: function (l) { if (P) P.anota(l); },
+    fresca: fresca, marca: marca, cola: colaFresca, saca: saca, bancoIngles: bancoIngles };
   // Cuenta opcional de alumno, cupones y racha diaria (estaticos/puntos.js).
   P = window.RAPuntos ? window.RAPuntos({ el: el, lee: lee, guarda: guarda, aviso: aviso, cabecera: cabecera, panel: panel, efecto: efecto, libro: LIBRO.map(function (c) { return [c.n, c.titulo]; }), MATERIAS: MATERIAS }) : null;
   if (window.RAJuegosExtra) window.RAJuegosExtra(herramientas);
@@ -1518,6 +1624,9 @@
   aplicaAjustes(); barraAjustes(); document.addEventListener("ra-ajustes", barraAjustes);
   aplicaTemaHoy(); barraTema();
   aplicaLibro(); barraLibro();
+  panel.addEventListener("click", function () { clicsPanel++; }, true);
+  // Con capítulo (o con Inglés como materia de hoy) el banco se baja al abrir la página.
+  if (capHoy() || temaHoy() === "Inglés") bancoIngles(function () { if (location.hash.length > 1) ruta(); });
   barraClase();
   if (P) P.barra();
   ruta();

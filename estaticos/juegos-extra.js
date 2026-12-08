@@ -635,6 +635,7 @@ window.RAJuegosExtra = function (H) {
     var st = trivEstado, retos = D.retos || [];
     var mats = []; retos.forEach(function (r) { if (mats.indexOf(r.materia) < 0) mats.push(r.materia); });
     if (!st.materia || mats.indexOf(st.materia) < 0) st.materia = mats[0];
+    if (st.materia === "Inglés" && H.bancoIngles) H.bancoIngles(function () { if (caja.isConnected) configurar(); });
     var caja = el("div", "quiz trivia"); panel.appendChild(caja);
     caja.appendChild(el("p", "papa-etiqueta", "Materia"));
     caja.appendChild(chips(mats, st.materia, function (x) { st.materia = x; st.reto = -1; configurar(); }));
@@ -652,7 +653,7 @@ window.RAJuegosExtra = function (H) {
     var b = boton("Abrir sala", "boton", function () {
       var preguntas, titulo;
       if (st.reto >= 0) { preguntas = retos[st.reto].preguntas; titulo = retos[st.reto].titulo; }
-      else { preguntas = []; deMat.forEach(function (x) { preguntas = preguntas.concat(x.r.preguntas); }); preguntas = mezcla(preguntas).slice(0, 10); titulo = st.materia; }
+      else { preguntas = []; deMat.forEach(function (x) { preguntas = preguntas.concat(x.r.preguntas); }); preguntas = H.saca ? H.saca(preguntas, 10) : mezcla(preguntas).slice(0, 10); titulo = st.materia; }
       var quiz = { titulo: titulo, materia: st.materia, preguntas: preguntas.map(function (q) { return { p: q.p, o: q.opciones, r: q.r, e: q.explica || "" }; }) };
       b.disabled = true; msg.textContent = "Abriendo sala…"; msg.className = "quiz-explica";
       conectar().then(function (N) {
@@ -884,7 +885,8 @@ window.RAJuegosExtra = function (H) {
     zona.appendChild(boton("⚡ ¡Empezar!", "boton vof-empezar", jugar));
     function jugar() {
       zona.innerHTML = "";
-      var orden = mezcla(banco), i = 0, pts = 0, racha = 0, mejorRacha = 0, bien = 0, total = 0, errores = [], ocupado = false;
+      var revuelve = H.fresca || mezcla;
+      var orden = revuelve(banco), i = 0, pts = 0, racha = 0, mejorRacha = 0, bien = 0, total = 0, errores = [], ocupado = false;
       var barra = el("div", "barra-juego"); tema(barra, m); zona.appendChild(barra);
       var bT = el("span"), bP = el("span"); barra.appendChild(bT); barra.appendChild(bP);
       var tiempo = el("div", "vof-tiempo"); var relleno = el("i"); tiempo.appendChild(relleno); zona.appendChild(tiempo);
@@ -896,7 +898,7 @@ window.RAJuegosExtra = function (H) {
       bots.appendChild(bF); bots.appendChild(bV);
       var fin = Date.now() + VOF_SEG * 1000;
       function pintaBarra() { bP.textContent = pts + " pts" + (racha >= 3 ? " · 🔥" + racha : ""); }
-      function muestra() { if (i >= orden.length) { orden = mezcla(banco); i = 0; } carta.textContent = orden[i][0]; carta.className = "vof-carta entra"; pintaBarra(); }
+      function muestra() { if (i >= orden.length) { orden = revuelve(banco); i = 0; } if (H.marca) H.marca(orden[i]); carta.textContent = orden[i][0]; carta.className = "vof-carta entra"; pintaBarra(); }
       function responde(v) {
         if (ocupado || Date.now() >= fin) return;
         var a = orden[i], ok = a[1] === v; total++;

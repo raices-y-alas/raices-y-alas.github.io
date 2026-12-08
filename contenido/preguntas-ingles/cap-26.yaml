@@ -1,0 +1,1260 @@
+# Capítulo 26 · Extension C1: Advanced Structures and Academic Writing (C1). 300 preguntas.
+# Generado con herramientas/preguntas/genera.py a partir de contenido/libro-ingles.yaml.
+# preguntas: [pregunta, [opciones], correcta desde 0, explicación, tipo]
+# vof: [afirmación, true/false, explicación]
+n: 26
+titulo: 'Extension C1: Advanced Structures and Academic Writing'
+preguntas:
+- - If I had accepted that job, I ___ in London now.
+  - [would live, would be living, would have lived, will live]
+  - 1
+  - 'Mixed conditional: past condition, present result.'
+  - Gramática
+- - Never ___ such a mess.
+  - [I have seen, have I seen, I saw, did I saw]
+  - 1
+  - Inversion after negative adverbs.
+  - Gramática
+- - Rarely ___ out.
+  - [we go, do we go, we do go, go we]
+  - 1
+  - Rarely + do + subject + verb.
+  - Gramática
+- - Take a jacket ___ it gets cold.
+  - [if, in case, unless, otherwise]
+  - 1
+  - In case = precaution.
+  - Gramática
+- - Hurry up, ___ we'll miss the train.
+  - [unless, otherwise, provided, despite]
+  - 1
+  - Otherwise = de lo contrario.
+  - Gramática
+- - It is believed that he lives abroad. → He is believed ___ abroad.
+  - [lives, to live, living, live]
+  - 1
+  - Subject + passive + to-infinitive.
+  - Gramática
+- - ___ the rain, we went out.
+  - [Although, Despite, However, Whereas]
+  - 1
+  - Despite + noun.
+  - Gramática
+- - ___ it was raining, we went out.
+  - [Despite, Although, In spite of, However]
+  - 1
+  - Although + clause.
+  - Gramática
+- - ___ in 1890, the bridge is still in use.
+  - [Building, Built, Builds, To build]
+  - 1
+  - 'Past participle clause: passive meaning.'
+  - Gramática
+- - Which marker adds an idea?
+  - [However, Furthermore, Therefore, Whereas]
+  - 1
+  - Furthermore = además.
+  - Gramática
+- - 'Complete: If I had accepted that job, I ___ in London now.'
+  - [will live, would be living, would have lived, had lived]
+  - 1
+  - 'Mixed conditionals: past condition → present result (would + base), or present condition → past result (would have + participle).'
+  - Gramática
+- - 'Complete: If she were more organized, she ___ the deadline yesterday.'
+  - [hadn't missed, wouldn't miss, won't miss, wouldn't have missed]
+  - 3
+  - 'Mixed conditionals: past condition → present result (would + base), or present condition → past result (would have + participle).'
+  - Gramática
+- - 'Complete: If I hadn''t eaten so much, I ___ sick now.'
+  - [didn't feel, wouldn't feel, won't feel, wouldn't have felt]
+  - 1
+  - 'Mixed conditionals: past condition → present result (would + base), or present condition → past result (would have + participle).'
+  - Gramática
+- - 'Complete: If he spoke English, he ___ the job last month.'
+  - [would get, had got, will get, would have got]
+  - 3
+  - 'Mixed conditionals: past condition → present result (would + base), or present condition → past result (would have + participle).'
+  - Gramática
+- - 'Complete: If we had left earlier, we ___ there by now.'
+  - [were, would have been yesterday, would be, will be]
+  - 2
+  - 'Mixed conditionals: past condition → present result (would + base), or present condition → past result (would have + participle).'
+  - Gramática
+- - 'Complete: Never ___ such a mess.'
+  - [seen I have, I have seen, I saw, have I seen]
+  - 3
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: Rarely ___ out.'
+  - [go we, we go, do we go, we do go]
+  - 2
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: Not only ___ late, but she also forgot the keys.'
+  - [did she was, she was, was she, she were]
+  - 2
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: Hardly ___ arrived when it started to rain.'
+  - [I had, I have, had I, did I]
+  - 2
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: No sooner ___ the door than the phone rang.'
+  - [did I opened, had I opened, I had opened, I opened]
+  - 1
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: Under no circumstances ___ open this door.'
+  - [you should, do you should, you must not, should you]
+  - 3
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: Little ___ know what was coming.'
+  - [he did, did he, he knew, knew he]
+  - 1
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: Not until later ___ realize the truth.'
+  - [did I, I did, had I realize, I]
+  - 0
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: Seldom ___ such talent.'
+  - [do we see, see we, we do see, we see]
+  - 0
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: Only then ___ understand.'
+  - [she, did she, she does, she did]
+  - 1
+  - After negative adverbials at the start (Never, Rarely, Not only, Hardly…) the auxiliary goes before the subject.
+  - Gramática
+- - 'Complete: ___ the rain, we went out.'
+  - [Although, Despite, Even though, However]
+  - 1
+  - Despite / in spite of + noun or -ing; although / even though + clause; however / nevertheless start a new sentence.
+  - Gramática
+- - 'Complete: ___ it was raining, we went out.'
+  - [However, In spite of, Despite, Although]
+  - 3
+  - Despite / in spite of + noun or -ing; although / even though + clause; however / nevertheless start a new sentence.
+  - Gramática
+- - 'Complete: Take a jacket ___ it gets cold.'
+  - [otherwise, in case, despite, unless]
+  - 1
+  - Despite / in spite of + noun or -ing; although / even though + clause; however / nevertheless start a new sentence.
+  - Gramática
+- - 'Complete: Hurry up, ___ we''ll miss the train.'
+  - [otherwise, whereas, in case, despite]
+  - 0
+  - Despite / in spite of + noun or -ing; although / even though + clause; however / nevertheless start a new sentence.
+  - Gramática
+- - 'Complete: He''s tall, ___ his brother is short.'
+  - [therefore, whereas, in case, despite]
+  - 1
+  - Despite / in spite of + noun or -ing; although / even though + clause; however / nevertheless start a new sentence.
+  - Gramática
+- - 'Complete: It was late. ___, we kept working.'
+  - [Nevertheless, Despite, Although, Whereas]
+  - 0
+  - Despite / in spite of + noun or -ing; although / even though + clause; however / nevertheless start a new sentence.
+  - Gramática
+- - 'Complete: She didn''t study. ___, she failed.'
+  - [Nevertheless, Consequently, Despite, Whereas]
+  - 1
+  - Despite / in spite of + noun or -ing; although / even though + clause; however / nevertheless start a new sentence.
+  - Gramática
+- - Which marker introduces an example?
+  - [For instance, Nevertheless, Whereas, Moreover]
+  - 0
+  - Linkers in academic writing.
+  - Gramática
+- - Which marker concludes an essay?
+  - [For instance, To sum up, Furthermore, Admittedly]
+  - 1
+  - Linkers in academic writing.
+  - Gramática
+- - 'Complete: ___ being tired, she finished the race.'
+  - [In spite of, However, Even though, Although]
+  - 0
+  - Despite / in spite of + noun or -ing; although / even though + clause; however / nevertheless start a new sentence.
+  - Gramática
+- - 'Complete: You can go, ___ you''re back by ten.'
+  - [provided that, otherwise, despite, in case]
+  - 0
+  - Despite / in spite of + noun or -ing; although / even though + clause; however / nevertheless start a new sentence.
+  - Gramática
+- - 'Complete: It is believed that he lives abroad. → He is believed ___ abroad.'
+  - [to be, to live, to have left, to have been]
+  - 1
+  - 'Impersonal passive: subject + be said/believed + to + infinitive (to have + participle for the past).'
+  - Gramática
+- - 'Complete: It is said that the castle is haunted. → The castle is said ___ haunted.'
+  - [to have been, to be, to have left, to live]
+  - 1
+  - 'Impersonal passive: subject + be said/believed + to + infinitive (to have + participle for the past).'
+  - Gramática
+- - 'Complete: It is thought that she left yesterday. → She is thought ___ yesterday.'
+  - [to have left, to live, to have been, to be]
+  - 0
+  - 'Impersonal passive: subject + be said/believed + to + infinitive (to have + participle for the past).'
+  - Gramática
+- - 'Complete: It is known that he was a spy. → He is known ___ a spy.'
+  - [to have left, to be, to live, to have been]
+  - 3
+  - 'Impersonal passive: subject + be said/believed + to + infinitive (to have + participle for the past).'
+  - Gramática
+- - 'Complete: It is reported that they are negotiating. → They are reported ___.'
+  - [to be negotiating, to live, to be, to have left]
+  - 0
+  - 'Impersonal passive: subject + be said/believed + to + infinitive (to have + participle for the past).'
+  - Gramática
+- - 'Emphasize: Marie Curie discovered radium.'
+  - [It was Marie Curie which discovered radium., It Marie Curie was who discovered radium., It was Marie Curie who discovered radium., Was Marie Curie who discovered radium.]
+  - 2
+  - 'Cleft sentences: It was X who…; What I need is…'
+  - Gramática
+- - 'Emphasize: I need a long vacation.'
+  - [That I need is a long vacation., What I need is a long vacation., What do I need is a long vacation., What I need it is a long vacation.]
+  - 1
+  - 'Cleft sentences: It was X who…; What I need is…'
+  - Gramática
+- - 'Emphasize: He wants to rest.'
+  - [What does he want is to rest., What he wants it is rest., What he wants is to rest., That he wants is to rest.]
+  - 2
+  - 'Cleft sentences: It was X who…; What I need is…'
+  - Gramática
+- - 'Complete: ___ in 1890, the bridge is still in use.'
+  - [To build, Built, Building, Having build]
+  - 1
+  - 'Participle clauses: -ing (active), past participle (passive), having + participle (earlier action).'
+  - Gramática
+- - 'Complete: ___ tired, I went to bed early.'
+  - [To feel, Felt, Having feel, Feeling]
+  - 3
+  - 'Participle clauses: -ing (active), past participle (passive), having + participle (earlier action).'
+  - Gramática
+- - 'Complete: ___ finished the exam, she left.'
+  - [Has, Having, Have, Had]
+  - 1
+  - 'Participle clauses: -ing (active), past participle (passive), having + participle (earlier action).'
+  - Gramática
+- - 'Complete: ___ by millions, the song became a hit.'
+  - [Having love, To love, Loved, Loving]
+  - 2
+  - 'Participle clauses: -ing (active), past participle (passive), having + participle (earlier action).'
+  - Gramática
+- - 'Complete: Rarely ___ a word in class.'
+  - [has he said, he said, has said he, he has said]
+  - 0
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Seldom ___ such a beautiful place.'
+  - [have seen I, have I seen, I seen, I have seen]
+  - 1
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Never ___ such good food.'
+  - [we eaten, we have eaten, have we eaten, have eaten we]
+  - 2
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Rarely ___ such good food.'
+  - [have eaten we, we have eaten, have we eaten, we eaten]
+  - 2
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Seldom ___ a word in class.'
+  - [he said, has he said, has said he, he has said]
+  - 1
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Never ___ to me.'
+  - [has lied she, has she lied, she lied, she has lied]
+  - 1
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Seldom ___ to me.'
+  - [she lied, has she lied, has lied she, she has lied]
+  - 1
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Rarely ___ to me.'
+  - [has lied she, she has lied, has she lied, she lied]
+  - 2
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Seldom ___ such good food.'
+  - [we have eaten, have we eaten, we eaten, have eaten we]
+  - 1
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Rarely ___ such a beautiful place.'
+  - [have I seen, have seen I, I have seen, I seen]
+  - 0
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Never ___ such a beautiful place.'
+  - [I seen, I have seen, have seen I, have I seen]
+  - 3
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: Never ___ a word in class.'
+  - [he said, has said he, has he said, he has said]
+  - 2
+  - 'After Never/Rarely/Seldom at the start: auxiliary + subject.'
+  - Gramática
+- - 'Complete: ___ the cold, she arrived on time.'
+  - [Even though, Despite, Although, However]
+  - 1
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ there was traffic, they kept playing.'
+  - [Even though, Despite, However, In spite of]
+  - 0
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ there was traffic, we went out.'
+  - [Even though, In spite of, However, Despite]
+  - 0
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ there was traffic, she arrived on time.'
+  - [In spite of, Even though, Despite, However]
+  - 1
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ it was cold, I finished the essay.'
+  - [However, Despite, Although, In spite of]
+  - 2
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ being tired, she arrived on time.'
+  - [Even though, Despite, Although, However]
+  - 1
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ the cold, they kept playing.'
+  - [However, Although, Despite, Even though]
+  - 2
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ I was tired, she arrived on time.'
+  - [However, Despite, In spite of, Although]
+  - 3
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ the traffic, she arrived on time.'
+  - [Although, However, Even though, In spite of]
+  - 3
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ the traffic, I finished the essay.'
+  - [Although, In spite of, However, Even though]
+  - 1
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ I was tired, we went out.'
+  - [In spite of, However, Although, Despite]
+  - 2
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ I was tired, I finished the essay.'
+  - [In spite of, However, Although, Despite]
+  - 2
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ it was cold, she arrived on time.'
+  - [Although, However, In spite of, Despite]
+  - 0
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ we lost, they kept playing.'
+  - [In spite of, Despite, Even though, However]
+  - 2
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ we lost, I finished the essay.'
+  - [Even though, In spite of, However, Despite]
+  - 0
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ it was cold, they kept playing.'
+  - [Although, Despite, However, In spite of]
+  - 0
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ losing, we went out.'
+  - [However, In spite of, Although, Even though]
+  - 1
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ we lost, we went out.'
+  - [Even though, In spite of, However, Despite]
+  - 0
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ it was cold, we went out.'
+  - [However, Although, In spite of, Despite]
+  - 1
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ losing, I finished the essay.'
+  - [However, Although, In spite of, Even though]
+  - 2
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ being tired, I finished the essay.'
+  - [Despite, Even though, However, Although]
+  - 0
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ the cold, I finished the essay.'
+  - [However, Despite, Even though, Although]
+  - 1
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ being tired, they kept playing.'
+  - [However, Despite, Although, Even though]
+  - 1
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ the traffic, they kept playing.'
+  - [Even though, Although, However, In spite of]
+  - 3
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ losing, they kept playing.'
+  - [Even though, However, Although, In spite of]
+  - 3
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ losing, she arrived on time.'
+  - [Even though, However, Although, In spite of]
+  - 3
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ the cold, we went out.'
+  - [Despite, However, Even though, Although]
+  - 0
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ the traffic, we went out.'
+  - [In spite of, Although, However, Even though]
+  - 0
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ being tired, we went out.'
+  - [However, Even though, Despite, Although]
+  - 2
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ there was traffic, I finished the essay.'
+  - [In spite of, However, Despite, Even though]
+  - 3
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ I was tired, they kept playing.'
+  - [In spite of, Despite, However, Although]
+  - 3
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___ we lost, she arrived on time.'
+  - [Despite, In spite of, Even though, However]
+  - 2
+  - Despite / In spite of + noun or -ing; Although / Even though + subject + verb.
+  - Gramática
+- - 'Complete: ___, the evidence is not conclusive. (hay que reconocer)'
+  - [Therefore, For instance, Moreover, Admittedly]
+  - 3
+  - Admittedly = hay que reconocer que (concession).
+  - Gramática
+- - 'Complete: Many species are in danger. ___, the axolotl is almost extinct in the wild.'
+  - [Otherwise, Whereas, However, For instance]
+  - 3
+  - For instance introduces an example.
+  - Gramática
+- - 'Complete: ___ you lose your phone, write your number here.'
+  - [Otherwise, Whereas, Despite, In case]
+  - 3
+  - In case = por si acaso.
+  - Gramática
+- - 'Complete: It was Marie Curie ___ discovered radium.'
+  - [which, what, where, who]
+  - 3
+  - 'Cleft sentence: It was + person + who…'
+  - Gramática
+- - 'Complete: It was Neil Armstrong ___ walked on the Moon first.'
+  - [where, what, who, which]
+  - 2
+  - 'Cleft sentence: It was + person + who…'
+  - Gramática
+- - 'Complete: It was Alexander Fleming ___ discovered penicillin.'
+  - [which, what, where, who]
+  - 3
+  - 'Cleft sentence: It was + person + who…'
+  - Gramática
+- - 'Complete: It was Mario Molina ___ won the Nobel Prize in Chemistry in 1995.'
+  - [what, who, where, which]
+  - 1
+  - 'Cleft sentence: It was + person + who…'
+  - Gramática
+- - 'Complete: It was Tim Berners-Lee ___ invented the World Wide Web.'
+  - [which, who, what, where]
+  - 1
+  - 'Cleft sentence: It was + person + who…'
+  - Gramática
+- - 'Complete: It was Frida Kahlo ___ painted The Two Fridas.'
+  - [which, what, where, who]
+  - 3
+  - 'Cleft sentence: It was + person + who…'
+  - Gramática
+- - 'Complete: It was Rosalind Franklin ___ took Photo 51 of DNA.'
+  - [what, which, where, who]
+  - 3
+  - 'Cleft sentence: It was + person + who…'
+  - Gramática
+- - 'Complete: It was Ada Lovelace ___ wrote the first computer program.'
+  - [what, who, which, where]
+  - 1
+  - 'Cleft sentence: It was + person + who…'
+  - Gramática
+- - 'Complete: ___ I need is a long vacation.'
+  - [Which, That, What, It]
+  - 2
+  - 'Cleft sentence: What I need is…'
+  - Gramática
+- - 'Complete: ___ I need is more time.'
+  - [What, It, Which, That]
+  - 0
+  - 'Cleft sentence: What I need is…'
+  - Gramática
+- - 'Complete: ___ I need is a good night''s sleep.'
+  - [Which, What, It, That]
+  - 1
+  - 'Cleft sentence: What I need is…'
+  - Gramática
+- - 'Complete: ___ I need is some help.'
+  - [Which, That, It, What]
+  - 3
+  - 'Cleft sentence: What I need is…'
+  - Gramática
+- - 'Complete: ___ I need is a new laptop.'
+  - [What, It, Which, That]
+  - 0
+  - 'Cleft sentence: What I need is…'
+  - Gramática
+- - 'Complete: ___ I need is a quiet place to study.'
+  - [Which, What, That, It]
+  - 1
+  - 'Cleft sentence: What I need is…'
+  - Gramática
+- - 'Complete: ___ finished the essay, she went to sleep.'
+  - [Having, Has, Had, Have]
+  - 0
+  - 'Having + participle: an action that happened before the main one.'
+  - Gramática
+- - 'Complete: ___ eaten lunch, we went back to work.'
+  - [Has, Had, Having, Have]
+  - 2
+  - 'Having + participle: an action that happened before the main one.'
+  - Gramática
+- - 'Complete: ___ read the instructions, he started the experiment.'
+  - [Have, Has, Having, Had]
+  - 2
+  - 'Having + participle: an action that happened before the main one.'
+  - Gramática
+- - 'Complete: ___ lost my keys, I couldn''t get in.'
+  - [Having, Have, Had, Has]
+  - 0
+  - 'Having + participle: an action that happened before the main one.'
+  - Gramática
+- - 'Complete: ___ seen the movie, they wanted to read the book.'
+  - [Having, Had, Has, Have]
+  - 0
+  - 'Having + participle: an action that happened before the main one.'
+  - Gramática
+- - 'Complete: Not only ___ French, but she also speaks German.'
+  - [speak she, she does speak, does she speak, she speaks]
+  - 2
+  - Not only + auxiliary + subject + verb (inversion).
+  - Gramática
+- - 'Complete: Not only ___ the match, but they also broke a record.'
+  - [they won, did they win, win they, they did win]
+  - 1
+  - Not only + auxiliary + subject + verb (inversion).
+  - Gramática
+- - 'Complete: Not only ___ late, but we also forgot the tickets.'
+  - [did we arrive, we did arrive, arrive we, we arrived]
+  - 0
+  - Not only + auxiliary + subject + verb (inversion).
+  - Gramática
+- - 'Complete: ___ I known, I would have helped.'
+  - [Did, Had, Have, If]
+  - 1
+  - 'Formal conditionals with inversion: Had I known = If I had known; Were I you = If I were you.'
+  - Gramática
+- - 'Complete: ___ I you, I would accept.'
+  - [Had, Was, Were, If]
+  - 2
+  - 'Formal conditionals with inversion: Had I known = If I had known; Were I you = If I were you.'
+  - Gramática
+- - 'Complete: ___ she called, I would have answered.'
+  - [Did, If, Had, Has]
+  - 2
+  - 'Formal conditionals with inversion: Had I known = If I had known; Were I you = If I were you.'
+  - Gramática
+- - 'Complete: ___ we left earlier, we wouldn''t have missed it.'
+  - [Did, If, Have, Had]
+  - 3
+  - 'Formal conditionals with inversion: Had I known = If I had known; Were I you = If I were you.'
+  - Gramática
+- - 'Complete: ___ he here, he would know what to do.'
+  - [Was, Is, Were, If]
+  - 2
+  - 'Formal conditionals with inversion: Had I known = If I had known; Were I you = If I were you.'
+  - Gramática
+- - 'Complete: If you had learned English as a child, you ___ it fluently now.'
+  - [would speak, had spoken, would have spoken, will speak]
+  - 0
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If they had studied medicine, they ___ a doctor now.'
+  - [would be, had been, will be, would have been]
+  - 0
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If she hadn''t missed the bus, she ___ at school now.'
+  - [would be, would have been, had been, will be]
+  - 0
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If you had saved money, you ___ a car now.'
+  - [would have, had had, would have had, will have]
+  - 0
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If I had learned English as a child, I ___ it fluently now.'
+  - [would speak, will speak, had spoken, would have spoken]
+  - 0
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If you hadn''t missed the bus, you ___ at school now.'
+  - [had been, would be, will be, would have been]
+  - 1
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If I hadn''t missed the bus, I ___ at school now.'
+  - [would have been, would be, had been, will be]
+  - 1
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If he had studied medicine, he ___ a doctor now.'
+  - [had been, would be, would have been, will be]
+  - 1
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If they had learned English as a child, they ___ it fluently now.'
+  - [will speak, would speak, would have spoken, had spoken]
+  - 1
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If we had saved money, we ___ a car now.'
+  - [would have, had had, will have, would have had]
+  - 0
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If we had learned English as a child, we ___ it fluently now.'
+  - [will speak, would speak, would have spoken, had spoken]
+  - 1
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If she had saved money, she ___ a car now.'
+  - [had had, will have, would have had, would have]
+  - 3
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If he had learned English as a child, he ___ it fluently now.'
+  - [would speak, had spoken, would have spoken, will speak]
+  - 0
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: If they hadn''t missed the bus, they ___ at school now.'
+  - [had been, would have been, would be, will be]
+  - 2
+  - 'Mixed conditional: past condition (had + participle) → present result (would + base form).'
+  - Gramática
+- - 'Complete: She was ill. ___, she stayed home.'
+  - [Nevertheless, Moreover, Furthermore, Therefore]
+  - 3
+  - Therefore/Consequently = result; Moreover/Furthermore = add; However/Nevertheless = contrast.
+  - Gramática
+- - 'Complete: He''s very talented. ___, he works hard.'
+  - [Therefore, Nevertheless, Moreover, However]
+  - 2
+  - Therefore/Consequently = result; Moreover/Furthermore = add; However/Nevertheless = contrast.
+  - Gramática
+- - 'Complete: It was expensive. ___, we bought it.'
+  - [Moreover, Furthermore, However, Consequently]
+  - 2
+  - Therefore/Consequently = result; Moreover/Furthermore = add; However/Nevertheless = contrast.
+  - Gramática
+- - 'Complete: The plan failed. ___, the company lost money.'
+  - [However, Consequently, Furthermore, Moreover]
+  - 1
+  - Therefore/Consequently = result; Moreover/Furthermore = add; However/Nevertheless = contrast.
+  - Gramática
+- - 'Complete: He didn''t train. ___, he won the race.'
+  - [Therefore, Furthermore, Consequently, Nevertheless]
+  - 3
+  - Therefore/Consequently = result; Moreover/Furthermore = add; However/Nevertheless = contrast.
+  - Gramática
+- - 'Complete: Exercise is good for you. ___, it improves your mood.'
+  - [However, Nevertheless, Consequently, Furthermore]
+  - 3
+  - Therefore/Consequently = result; Moreover/Furthermore = add; However/Nevertheless = contrast.
+  - Gramática
+- - Which sentence has the correct word order?
+  - [if I accepted had that job I would living be in London now, if I had accepted that job I would be living in London now, if accepted I had that I job would be living in London now, if I had accepted that job would I be living in now London]
+  - 1
+  - 'If I had accepted that job, I would be living in London now. Condicional mixto: pasado → presente.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [take umbrella an case in it rains, take an umbrella in case it rains, take an in umbrella rains case it, take an in umbrella it rains case]
+  - 1
+  - 'Take an umbrella in case it rains. In case: por precaución.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [never I have a seen such mess, never I have seen such mess a, never have I such seen mess a, never have I seen such a mess]
+  - 3
+  - 'Never have I seen such a mess. Inversión: Never + auxiliar + sujeto.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [not later until I did realize, not until did later realize I, not until did realize later I, not until later did I realize]
+  - 3
+  - Not until later did I realize. Inversión con Not until.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [it was Marie who radium Curie discovered, it was Marie Curie who discovered radium, it was Marie who Curie radium discovered, it was Curie Marie who radium discovered]
+  - 1
+  - 'It was Marie Curie who discovered radium. Oración hendida: It was… who…'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [what I need is a long vacation, what need I is long a vacation, what I is need long a vacation, what I is need a vacation long]
+  - 0
+  - What I need is a long vacation. What… is… para dar énfasis.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [the said castle is be to haunted, the is castle said to haunted be, the is castle to said haunted be, the castle is said to be haunted]
+  - 3
+  - 'The castle is said to be haunted. Pasiva impersonal: be said to.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [feeling tired I went to bed early, feeling tired went to I early bed, feeling I tired went bed to early, feeling I tired went bed early to]
+  - 0
+  - 'Feeling tired, I went to bed early. Oración de participio: -ing = porque me sentía.'
+  - Oraciones
+- - 'Past simple of «argue»:'
+  - [argueed, argues, argueeed, argued]
+  - 3
+  - argue → argued → argued (regular).
+  - Verbos
+- - 'Past participle of «argue»:'
+  - [argue, argued, argueed, argueen]
+  - 1
+  - argue → argued → argued.
+  - Verbos
+- - «argued» is the past of…
+  - [argue, expect, claim, believe]
+  - 0
+  - argue → argued.
+  - Verbos
+- - What does the verb «argue» mean?
+  - [esperar, afirmar, argumentar, creer]
+  - 2
+  - argue = argumentar.
+  - Verbos
+- - '-ing form of «argue»:'
+  - [argueing, arguing, argues, argueeing]
+  - 1
+  - argue → arguing.
+  - Verbos
+- - '«argue» with he/she/it:'
+  - [argueies, argues, arguees, argue]
+  - 1
+  - he/she/it argues.
+  - Verbos
+- - 'Past simple of «claim»:'
+  - [claimd, claimmed, claimed, claim]
+  - 2
+  - claim → claimed → claimed (regular).
+  - Verbos
+- - 'Past participle of «claim»:'
+  - [claimed, claims, claim, claimen]
+  - 0
+  - claim → claimed → claimed.
+  - Verbos
+- - «claimed» is the past of…
+  - [believe, expect, argue, claim]
+  - 3
+  - claim → claimed.
+  - Verbos
+- - What does the verb «claim» mean?
+  - [esperar, afirmar, argumentar, creer]
+  - 1
+  - claim = afirmar.
+  - Verbos
+- - '-ing form of «claim»:'
+  - [claiming, claimeing, claims, claimming]
+  - 0
+  - claim → claiming.
+  - Verbos
+- - '«claim» with he/she/it:'
+  - [claimes, claims, claim, claimies]
+  - 1
+  - he/she/it claims.
+  - Verbos
+- - 'Past simple of «believe»:'
+  - [believed, believeing, believeed, believe]
+  - 0
+  - believe → believed → believed (regular).
+  - Verbos
+- - 'Past participle of «believe»:'
+  - [believeed, believed, believes, believeing]
+  - 1
+  - believe → believed → believed.
+  - Verbos
+- - «believed» is the past of…
+  - [believe, argue, claim, expect]
+  - 0
+  - believe → believed.
+  - Verbos
+- - What does the verb «believe» mean?
+  - [argumentar, creer, esperar, afirmar]
+  - 1
+  - believe = creer.
+  - Verbos
+- - '-ing form of «believe»:'
+  - [believes, believing, believeeing, believeing]
+  - 1
+  - believe → believing.
+  - Verbos
+- - '«believe» with he/she/it:'
+  - [believe, believes, believees, believeies]
+  - 1
+  - he/she/it believes.
+  - Verbos
+- - 'Past simple of «expect»:'
+  - [expects, expect, expectted, expected]
+  - 3
+  - expect → expected → expected (regular).
+  - Verbos
+- - 'Past participle of «expect»:'
+  - [expected, expects, expecten, expect]
+  - 0
+  - expect → expected → expected.
+  - Verbos
+- - «expected» is the past of…
+  - [believe, argue, claim, expect]
+  - 3
+  - expect → expected.
+  - Verbos
+- - What does the verb «expect» mean?
+  - [afirmar, esperar, argumentar, creer]
+  - 1
+  - expect = esperar.
+  - Verbos
+- - '-ing form of «expect»:'
+  - [expectting, expects, expecting, expecteing]
+  - 2
+  - expect → expecting.
+  - Verbos
+- - '«expect» with he/she/it:'
+  - [expecties, expects, expectes, expect]
+  - 1
+  - he/she/it expects.
+  - Verbos
+- - What does «provided that» mean?
+  - [órbita, embrujado, siempre que, año luz]
+  - 2
+  - provided that = siempre que.
+  - Vocabulario
+- - How do you say «siempre que» in English?
+  - [solar system, provided that, heatwave, analysis]
+  - 1
+  - siempre que = provided that.
+  - Vocabulario
+- - What does «supposing» mean?
+  - [respaldar, ola de calor, terco, suponiendo que]
+  - 3
+  - supposing = suponiendo que.
+  - Vocabulario
+- - How do you say «suponiendo que» in English?
+  - [supposing, however, heatwave, solar system]
+  - 0
+  - suponiendo que = supposing.
+  - Vocabulario
+- - Which word is spelled correctly? (suponiendo que)
+  - [suppising, sopposing, supposing, supposeng]
+  - 2
+  - Se escribe supposing.
+  - Ortografía
+- - Which letter is missing? supposi_g (suponiendo que)
+  - [m, l, n, e]
+  - 2
+  - Se escribe supposing.
+  - Ortografía
+- - What does «otherwise» mean?
+  - [nave espacial, de lo contrario, año luz, hacer algo al aventón]
+  - 1
+  - otherwise = de lo contrario.
+  - Vocabulario
+- - How do you say «de lo contrario» in English?
+  - [provided that, mission, otherwise, so do I]
+  - 2
+  - de lo contrario = otherwise.
+  - Vocabulario
+- - Which word is spelled correctly? (de lo contrario)
+  - [otherwisse, otherwise, otehrwise, othrewise]
+  - 1
+  - Se escribe otherwise.
+  - Ortografía
+- - Which letter is missing? othe_wise (de lo contrario)
+  - [c, b, e, r]
+  - 3
+  - Se escribe otherwise.
+  - Ortografía
+- - What does «in case» mean?
+  - [por si acaso, café cargado, terco, por encima de]
+  - 0
+  - in case = por si acaso.
+  - Vocabulario
+- - How do you say «por si acaso» in English?
+  - [moreover, in case, moon, essay]
+  - 1
+  - por si acaso = in case.
+  - Vocabulario
+- - What does «furthermore» mean?
+  - [a través (de lado a lado), granizada, además, exigir]
+  - 2
+  - furthermore = además.
+  - Vocabulario
+- - How do you say «además» in English?
+  - [dare, for instance, provided that, furthermore]
+  - 3
+  - además = furthermore.
+  - Vocabulario
+- - Which word is spelled correctly? (además)
+  - [furthhermore, furtheromre, furthermore, furtharmore]
+  - 2
+  - Se escribe furthermore.
+  - Ortografía
+- - Which letter is missing? f_rthermore (además)
+  - [n, o, u, p]
+  - 2
+  - Se escribe furthermore.
+  - Ortografía
+- - What does «moreover» mean?
+  - [averiguar, año luz, además, 'asistir, ayudar']
+  - 2
+  - moreover = además.
+  - Vocabulario
+- - How do you say «además» in English?
+  - [moreover, asteroid, ascertain, rocket]
+  - 0
+  - además = moreover.
+  - Vocabulario
+- - Which word is spelled correctly? (además)
+  - [moerover, moreover, moreiver, moreaver]
+  - 1
+  - Se escribe moreover.
+  - Ortografía
+- - Which letter is missing? mo_eover (además)
+  - [u, l, r, t]
+  - 2
+  - Se escribe moreover.
+  - Ortografía
+- - What does «however» mean?
+  - [ahorrativo, sin embargo, de lo contrario, lanzamiento]
+  - 1
+  - however = sin embargo.
+  - Vocabulario
+- - How do you say «sin embargo» in English?
+  - [star, however, thesis, invitation]
+  - 1
+  - sin embargo = however.
+  - Vocabulario
+- - Which word is spelled correctly? (sin embargo)
+  - [howaver, howveer, however, howuver]
+  - 2
+  - Se escribe however.
+  - Ortografía
+- - Which letter is missing? howev_r (sin embargo)
+  - [o, e, r, h]
+  - 1
+  - Se escribe however.
+  - Ortografía
+- - What does «nevertheless» mean?
+  - [no obstante, crecimiento, galaxia, satélite]
+  - 0
+  - nevertheless = no obstante.
+  - Vocabulario
+- - How do you say «no obstante» in English?
+  - [invitation, nevertheless, junk food, log in]
+  - 1
+  - no obstante = nevertheless.
+  - Vocabulario
+- - Which word is spelled correctly? (no obstante)
+  - [nebertheless, navertheless, nevertheless, nevortheless]
+  - 2
+  - Se escribe nevertheless.
+  - Ortografía
+- - Which letter is missing? n_vertheless (no obstante)
+  - [f, w, e, m]
+  - 2
+  - Se escribe nevertheless.
+  - Ortografía
+- - What does «whereas» mean?
+  - [señal, crecimiento, mientras que, tesis]
+  - 2
+  - whereas = mientras que.
+  - Vocabulario
+- - How do you say «mientras que» in English?
+  - [whereas, in case, check-up, haunted]
+  - 0
+  - mientras que = whereas.
+  - Vocabulario
+- - Which word is spelled correctly? (mientras que)
+  - [whhereas, wherees, whreeas, whereas]
+  - 3
+  - Se escribe whereas.
+  - Ortografía
+- - Which letter is missing? wh_reas (mientras que)
+  - [o, f, h, e]
+  - 3
+  - Se escribe whereas.
+  - Ortografía
+- - What does «despite» mean?
+  - [a pesar de, yo también, aterrizaje, embrujado]
+  - 0
+  - despite = a pesar de.
+  - Vocabulario
+- - How do you say «a pesar de» in English?
+  - [hailstorm, insist, admittedly, despite]
+  - 3
+  - a pesar de = despite.
+  - Vocabulario
+- - Which word is spelled correctly? (a pesar de)
+  - [despite, dospite, daspite, despate]
+  - 0
+  - Se escribe despite.
+  - Ortografía
+- - Which letter is missing? despi_e (a pesar de)
+  - [m, u, e, t]
+  - 3
+  - Se escribe despite.
+  - Ortografía
+- - What does «therefore» mean?
+  - [archivo adjunto, análisis, matizar, por lo tanto]
+  - 3
+  - therefore = por lo tanto.
+  - Vocabulario
+- - How do you say «por lo tanto» in English?
+  - [satellite, planet, therefore, galaxy]
+  - 2
+  - por lo tanto = therefore.
+  - Vocabulario
+- - Which word is spelled correctly? (por lo tanto)
+  - [theerfore, therofore, therefore, therefire]
+  - 2
+  - Se escribe therefore.
+  - Ortografía
+- - Which letter is missing? theref_re (por lo tanto)
+  - [m, r, o, d]
+  - 2
+  - Se escribe therefore.
+  - Ortografía
+- - What does «consequently» mean?
+  - [en consecuencia, vital, iniciar sesión, análisis]
+  - 0
+  - consequently = en consecuencia.
+  - Vocabulario
+- - How do you say «en consecuencia» in English?
+  - [hedging, consequently, along, summit]
+  - 1
+  - en consecuencia = consequently.
+  - Vocabulario
+- - Which word is spelled correctly? (en consecuencia)
+  - [conseuqently, sonsequently, concequently, consequently]
+  - 3
+  - Se escribe consequently.
+  - Ortografía
+- - Which letter is missing? conseque_tly (en consecuencia)
+  - [m, s, n, v]
+  - 2
+  - Se escribe consequently.
+  - Ortografía
+- - What does «for instance» mean?
+  - [no obstante, sistema solar, por ejemplo, mientras que]
+  - 2
+  - for instance = por ejemplo.
+  - Vocabulario
+- - How do you say «por ejemplo» in English?
+  - [for instance, once in a blue moon, password, over]
+  - 0
+  - por ejemplo = for instance.
+  - Vocabulario
+- - What does «to sum up» mean?
+  - [tomarle el pelo a alguien, en resumen, invitación, tacaño]
+  - 1
+  - to sum up = en resumen.
+  - Vocabulario
+- - How do you say «en resumen» in English?
+  - [summit, supposing, to sum up, vital]
+  - 2
+  - en resumen = to sum up.
+  - Vocabulario
+- - What does «admittedly» mean?
+  - [hay que reconocer que, en absoluto, contraseña, sin embargo]
+  - 0
+  - admittedly = hay que reconocer que.
+  - Vocabulario
+- - How do you say «hay que reconocer que» in English?
+  - [tip of the iceberg, in case, admittedly, therefore]
+  - 2
+  - hay que reconocer que = admittedly.
+  - Vocabulario
+- - Which word is spelled correctly? (hay que reconocer que)
+  - [adimttedly, admittedly, admittadly, addmittedly]
+  - 1
+  - Se escribe admittedly.
+  - Ortografía
+- - Which letter is missing? admitted_y (hay que reconocer que)
+  - [a, l, b, s]
+  - 1
+  - Se escribe admittedly.
+  - Ortografía
+- - What does «essay» mean?
+  - [mientras que, por encima de, ensayo, invitación]
+  - 2
+  - essay = ensayo.
+  - Vocabulario
+- - How do you say «ensayo» in English?
+  - [rectify, analysis, essay, heavy rain]
+  - 2
+  - ensayo = essay.
+  - Vocabulario
+- - Which word is spelled correctly? (ensayo)
+  - [essai, essya, essey, essay]
+  - 3
+  - Se escribe essay.
+  - Ortografía
+- - Which letter is missing? essa_ (ensayo)
+  - [o, c, y, h]
+  - 2
+  - Se escribe essay.
+  - Ortografía
+- - What does «thesis» mean?
+  - [muy de vez en cuando, ola de calor, iniciar sesión, tesis]
+  - 3
+  - thesis = tesis.
+  - Vocabulario
+- - How do you say «tesis» in English?
+  - [thesis, vital, consequently, junk food]
+  - 0
+  - tesis = thesis.
+  - Vocabulario
+- - Which word is spelled correctly? (tesis)
+  - [thecis, thessis, thseis, thesis]
+  - 3
+  - Se escribe thesis.
+  - Ortografía
+- - Which letter is missing? the_is (tesis)
+  - [g, s, u, o]
+  - 1
+  - Se escribe thesis.
+  - Ortografía
+- - What does «haunted» mean?
+  - [aterrizaje, embrujado, matizar, por encima de]
+  - 1
+  - haunted = embrujado.
+  - Vocabulario
+- - How do you say «embrujado» in English?
+  - [pull someone's leg, haunted, password, essay]
+  - 1
+  - embrujado = haunted.
+  - Vocabulario
+- - Which word is spelled correctly? (embrujado)
+  - [hauntad, hauntde, haunted, hauntid]
+  - 2
+  - Se escribe haunted.
+  - Ortografía
+- - Which letter is missing? ha_nted (embrujado)
+  - [n, u, d, g]
+  - 1
+  - Se escribe haunted.
+  - Ortografía
+vof:
+- [In case means the same as if., false, 'In case is a precaution: take an umbrella in case it rains.']
+- ['After Never at the start, we invert subject and auxiliary.', true, Never have I seen…]
+- [Despite is followed by a noun or -ing., true, Despite the rain / Despite being tired.]
+- ['Although is followed by a noun: although the rain.', false, Although + clause.]
+- [Cleft sentences add emphasis., true, It was Ana who called.]
+- [Provided that means siempre que., true, You can go provided that you finish.]
+- [Therefore introduces a contrast., false, It introduces a consequence.]
+- [An opinion essay ends with a conclusion that restates your view., true, 'In conclusion, …']
+- [Unless means if not., true, We'll go unless it rains.]
+- [It is said that… is an impersonal passive., true, Common in news and academic writing.]
+- [«Not until later I did realize the truth.» is correct., false, 'Correct: Not until later did I realize the truth.']
+- [«Rarely we go out.» is correct., false, 'Correct: Rarely do we go out.']
+- [«Under no circumstances you should open this door.» is correct., false, 'Correct: Under no circumstances should you open this door.']
+- [«Only then she did understand.» is correct., false, 'Correct: Only then did she understand.']
+- ['Despite is followed by a noun or -ing, not by a full clause.', true, Despite the rain / Despite being tired.]
+- [«In case» means «a menos que»., false, in case = por si acaso; unless = a menos que.]
+- [Furthermore adds an idea., true, furthermore = además.]
+- [«Whereas» shows contrast between two facts., true, 'He''s tall, whereas his brother is short.']
+- [«argue» is a regular verb., true, 'argue → argued: regular, termina en -ed.']
+- [The past of «argue» is «argued»., true, argue → argued.]
+- [The past participle of «argue» is «argued»., true, argue → argued → argued.]
+- [«claim» is a regular verb., true, 'claim → claimed: regular, termina en -ed.']
+- [The past of «claim» is «claimmed»., false, Es claimed.]
+- [The past participle of «claim» is «claimed»., true, claim → claimed → claimed.]
+- [«believe» is a regular verb., true, 'believe → believed: regular, termina en -ed.']
+- [The past of «believe» is «believed»., true, believe → believed.]
+- [The past participle of «believe» is «believed»., true, believe → believed → believed.]
+- [«expect» is a regular verb., true, 'expect → expected: regular, termina en -ed.']
+- [The past of «expect» is «expectted»., false, Es expected.]
+- [The past participle of «expect» is «expected»., true, expect → expected → expected.]
+- [«provided that» means «siempre que»., true, provided that = siempre que.]
+- [«supposing» means «a pesar de»., false, supposing significa suponiendo que.]
+- [«otherwise» means «de lo contrario»., true, otherwise = de lo contrario.]
+- [«in case» means «llamada»., false, in case significa por si acaso.]
+- [«furthermore» means «además»., true, furthermore = además.]
+- [«moreover» means «lanzamiento»., false, moreover significa además.]
+- [«however» means «sin embargo»., true, however = sin embargo.]
+- [«nevertheless» means «archivo adjunto»., false, nevertheless significa no obstante.]
+- [«whereas» means «mientras que»., true, whereas = mientras que.]
+- [«despite» means «hay que reconocer que»., false, despite significa a pesar de.]
+- [«therefore» means «por lo tanto»., true, therefore = por lo tanto.]
+- [«consequently» means «atreverse»., false, consequently significa en consecuencia.]
+- [«for instance» means «por ejemplo»., true, for instance = por ejemplo.]
+- [«to sum up» means «luna»., false, to sum up significa en resumen.]
+- [«admittedly» means «hay que reconocer que»., true, admittedly = hay que reconocer que.]
+- [«essay» means «decisión»., false, essay significa ensayo.]
+- [«thesis» means «tesis»., true, thesis = tesis.]
+- [«haunted» means «nave espacial»., false, haunted significa embrujado.]
+- ['This sentence has the correct word order: «if I accepted had that job I would living be in London now».', false, 'Lo correcto es: If I had accepted that job, I would be living in London now.']
+- ['This sentence has the correct word order: «If I had accepted that job, I would be living in London now».', true, 'Condicional mixto: pasado → presente.']
+- ['This sentence has the correct word order: «take umbrella an case in it rains».', false, 'Lo correcto es: Take an umbrella in case it rains.']
+- ['This sentence has the correct word order: «Take an umbrella in case it rains».', true, 'In case: por precaución.']
+- ['This sentence has the correct word order: «never I have seen such mess a».', false, 'Lo correcto es: Never have I seen such a mess.']
+- ['This sentence has the correct word order: «Never have I seen such a mess».', true, 'Inversión: Never + auxiliar + sujeto.']
+- ['This sentence has the correct word order: «not later until I did realize».', false, 'Lo correcto es: Not until later did I realize.']
+- ['This sentence has the correct word order: «Not until later did I realize».', true, Inversión con Not until.]
+- ['This sentence has the correct word order: «it was Marie who radium Curie discovered».', false, 'Lo correcto es: It was Marie Curie who discovered radium.']
+- ['This sentence has the correct word order: «It was Marie Curie who discovered radium».', true, 'Oración hendida: It was… who…']
+- ['This sentence has the correct word order: «what I is need long a vacation».', false, 'Lo correcto es: What I need is a long vacation.']
+- ['This sentence has the correct word order: «What I need is a long vacation».', true, What… is… para dar énfasis.]
+- ['This sentence has the correct word order: «the said castle is be to haunted».', false, 'Lo correcto es: The castle is said to be haunted.']
+- ['This sentence has the correct word order: «The castle is said to be haunted».', true, 'Pasiva impersonal: be said to.']
