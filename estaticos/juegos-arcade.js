@@ -1372,7 +1372,10 @@ window.RAJuegosArcade = function (H) {
       var bPausa = boton("⏸", "lie-pausa", function () { alterna(); }); campo.appendChild(bPausa);
       var aviso = el("div", "esc-aviso"); campo.appendChild(aviso);
       var velo = el("div", "lie-velo"); velo.hidden = true; campo.appendChild(velo);
-      var capa = el("div", "lie-pregunta"); capa.hidden = true; campo.appendChild(capa);
+      // La pregunta va en una capa fija a pantalla completa (fuera del juego) para que no se apachurre en celulares chicos.
+      var capa = el("div", "lie-pregunta"); capa.hidden = true; tema(capa, m); capa.setAttribute("role", "dialog"); capa.setAttribute("aria-modal", "true"); document.body.appendChild(capa);
+      function quitaCapa() { if (capa.parentNode) capa.parentNode.removeChild(capa); document.documentElement.classList.remove("lie-modal"); window.removeEventListener("hashchange", quitaCapa); }
+      window.addEventListener("hashchange", quitaCapa);
       var pie = el("div", "esc-pie lie-pie"); zona.appendChild(pie);
       // Botones de control: responden al tocar (pointerdown) y también con teclado (Enter).
       function control(txt, etiqueta, f) {
@@ -1420,7 +1423,7 @@ window.RAJuegosArcade = function (H) {
         e.preventDefault();
       }
       function oculta() { if (document.hidden && !pausa && !fin && !preguntando) alterna(); }
-      function quita() { document.removeEventListener("keydown", tecla); document.removeEventListener("visibilitychange", oculta); L.quita(); }
+      function quita() { document.removeEventListener("keydown", tecla); document.removeEventListener("visibilitychange", oculta); L.quita(); quitaCapa(); }
       document.addEventListener("keydown", tecla); document.addEventListener("visibilitychange", oculta);
 
       // Poder + pregunta: el juego se detiene hasta que responda o la salte.
@@ -1428,7 +1431,7 @@ window.RAJuegosArcade = function (H) {
         preguntando = true;
         var P = PODERES[tipo], q = prepara(sig(), st.nivel);
         sonido(880, 0.12, "sine", 0.05);
-        capa.innerHTML = ""; capa.hidden = false; capa.ops = [];
+        capa.innerHTML = ""; capa.hidden = false; capa.ops = []; capa.scrollTop = 0; document.documentElement.classList.add("lie-modal");
         var caja = el("div", "lie-caja"); capa.appendChild(caja);
         caja.appendChild(el("p", "lie-poder", P.ico + " " + P.n + " · " + P.d));
         caja.appendChild(el("p", "lie-q", q.p));
@@ -1455,7 +1458,7 @@ window.RAJuegosArcade = function (H) {
           }
         }
         function cierra() {
-          capa.hidden = true; capa.innerHTML = ""; capa.ops = null;
+          capa.hidden = true; capa.innerHTML = ""; capa.ops = null; document.documentElement.classList.remove("lie-modal");
           preguntando = false; inv = Math.max(inv, 1); avisa("¡Ya!", "ok");
           if (!pausa && !fin) sigue();
         }
@@ -1547,8 +1550,8 @@ window.RAJuegosArcade = function (H) {
         if (Math.random() < dt * 14 && jug.y === 0) polvo.push({ x: jug.x + (Math.random() - 0.5) * 0.3, z: -0.2, y: 0.1, vx: (Math.random() - 0.5), vy: 0.6 + Math.random(), vida: 0.6, col: "#d9b38c" });
         polvo = polvo.filter(function (p) { p.x += p.vx * dt * 0.3; p.y += p.vy * dt; p.vy -= 4 * dt; p.vida -= dt; return p.vida > 0; });
         pinta();
-        hV.textContent = "❤️".repeat(Math.max(0, vidas)) + "🤍".repeat(Math.max(0, N.vidas - vidas));
-        hP.textContent = Math.round(v * 3.6) + " km/h · " + Math.floor(dist) + " m · 🌱 " + semillas + " · ★ " + Math.floor(pts);
+        hV.textContent = "❤️ " + Math.max(0, vidas);
+        hP.textContent = Math.round(v * 3.6) + " km/h · " + Math.floor(dist) + " m · 🌱" + semillas + " · ★" + Math.floor(pts);
         pinta_activos();
         if (toca) { poder(toca); return; }
         if (!fin) requestAnimationFrame(cuadro);
