@@ -1,0 +1,1328 @@
+# Capítulo 14 · That's Life (B1). 300 preguntas.
+# Generado con herramientas/preguntas/genera.py a partir de contenido/libro-ingles.yaml.
+# preguntas: [pregunta, [opciones], correcta desde 0, explicación, tipo]
+# vof: [afirmación, true/false, explicación]
+n: 14
+titulo: That's Life
+preguntas:
+- - Which is correct?
+  - [We didn't used to have phones., We didn't use to have phones., We don't used to have phones., We not use to have phones.]
+  - 1
+  - After didn't, write use to.
+  - Gramática
+- - Jugaba con muñecas =
+  - [I use to play with dolls., I used to play with dolls., I am used to play with dolls., I usually played with dolls.]
+  - 1
+  - Used to + base verb for past habits.
+  - Gramática
+- - Normalmente me levanto a las 6 =
+  - [I use to get up at 6., I usually get up at 6., I used to get up at 6., I'm used to get up at 6.]
+  - 1
+  - For present habits use usually.
+  - Gramática
+- - I go to work ___ bus.
+  - [in, by, 'on', with]
+  - 1
+  - By + transport, no article.
+  - Gramática
+- - I go to school ___ foot.
+  - [by, in, 'on', with]
+  - 2
+  - On foot is the exception.
+  - Gramática
+- - 'Past of teach:'
+  - [teached, taught, thought, tought]
+  - 1
+  - teach – taught.
+  - Gramática
+- - Could you read when you were four? — No, I ___.
+  - [didn't, couldn't, can't, wasn't]
+  - 1
+  - Short answer with could.
+  - Gramática
+- - Get married means…
+  - [comprometerse, casarse, divorciarse, enamorarse]
+  - 1
+  - Get + adjective often means volverse or ponerse.
+  - Gramática
+- - A drought is…
+  - [una inundación, una sequía, un relámpago, un huracán]
+  - 1
+  - No rain for a long time.
+  - Gramática
+- - The fire was big, but everybody ___ escape.
+  - [could, was able to, can, used to]
+  - 1
+  - For one specific achievement use was able to.
+  - Gramática
+- - 'Complete: We ___ write letters. (antes)'
+  - [use to, were used to, used to, used]
+  - 2
+  - 'used to + base form for past habits; after did/didn''t: use to.'
+  - Gramática
+- - 'Complete: We didn''t ___ have phones.'
+  - [used to, use to, uses to, using to]
+  - 1
+  - 'used to + base form for past habits; after did/didn''t: use to.'
+  - Gramática
+- - 'Complete: Did you ___ play with dolls?'
+  - [using, use to, used to, uses to]
+  - 1
+  - 'used to + base form for past habits; after did/didn''t: use to.'
+  - Gramática
+- - 'Complete: My grandpa ___ work on a farm.'
+  - [uses to, used to, use to, was use to]
+  - 1
+  - 'used to + base form for past habits; after did/didn''t: use to.'
+  - Gramática
+- - 'Complete: I ___ be afraid of the dark.'
+  - [use to, am used, used to, using to]
+  - 2
+  - 'used to + base form for past habits; after did/didn''t: use to.'
+  - Gramática
+- - 'Complete: She didn''t ___ like vegetables.'
+  - [use to, uses to, used to, using to]
+  - 0
+  - 'used to + base form for past habits; after did/didn''t: use to.'
+  - Gramática
+- - 'Complete: Where did you ___ live?'
+  - [use to, uses to, using to, used to]
+  - 0
+  - 'used to + base form for past habits; after did/didn''t: use to.'
+  - Gramática
+- - 'Complete: They ___ live in Fresnillo.'
+  - [were use to, use to, uses to, used to]
+  - 3
+  - 'used to + base form for past habits; after did/didn''t: use to.'
+  - Gramática
+- - «Jugaba con muñecas.» =
+  - [I'm used to play with dolls., I used to play with dolls., I usually play with dolls., I use to play with dolls.]
+  - 1
+  - used to = solía; usually = normalmente; be used to + -ing = estar acostumbrado.
+  - Gramática
+- - «Normalmente me levanto a las 6.» =
+  - [I'm used to get up at 6., I usually get up at 6., I used to get up at 6., I use to get up at 6.]
+  - 1
+  - used to = solía; usually = normalmente; be used to + -ing = estar acostumbrado.
+  - Gramática
+- - «Estoy acostumbrado a levantarme temprano.» =
+  - [I'm used to get up early., I used to get up early., I'm used to getting up early., I use to getting up early.]
+  - 2
+  - used to = solía; usually = normalmente; be used to + -ing = estar acostumbrado.
+  - Gramática
+- - «Antes vivíamos en el centro.» =
+  - [We're used to live downtown., We used to live downtown., We usually live downtown., We use to live downtown.]
+  - 1
+  - used to = solía; usually = normalmente; be used to + -ing = estar acostumbrado.
+  - Gramática
+- - 'Complete: I go to work ___ bus.'
+  - [in, by, 'on', with]
+  - 1
+  - by + transport (by bus, by car), but on foot.
+  - Gramática
+- - 'Complete: I go to work ___ car.'
+  - [by, 'on', in, with]
+  - 0
+  - by + transport (by bus, by car), but on foot.
+  - Gramática
+- - 'Complete: I go to work ___ plane.'
+  - [by, in, with, 'on']
+  - 0
+  - by + transport (by bus, by car), but on foot.
+  - Gramática
+- - 'Complete: I go to work ___ train.'
+  - [with, by, in, 'on']
+  - 1
+  - by + transport (by bus, by car), but on foot.
+  - Gramática
+- - 'Complete: I go to work ___ subway.'
+  - [by, in, 'on', with]
+  - 0
+  - by + transport (by bus, by car), but on foot.
+  - Gramática
+- - 'Complete: I go to work ___ bike.'
+  - [in, with, 'on', by]
+  - 3
+  - by + transport (by bus, by car), but on foot.
+  - Gramática
+- - 'Complete: I go to work ___ foot.'
+  - [with, 'on', by, in]
+  - 1
+  - by + transport (by bus, by car), but on foot.
+  - Gramática
+- - 'Complete: I go to work ___ taxi.'
+  - [in, 'on', by, with]
+  - 2
+  - by + transport (by bus, by car), but on foot.
+  - Gramática
+- - 'Complete: I go to work ___ boat.'
+  - ['on', with, by, in]
+  - 2
+  - by + transport (by bus, by car), but on foot.
+  - Gramática
+- - 'Complete: I go to school ___ my dad''s car.'
+  - [in, 'on', by, with]
+  - 0
+  - 'With a possessive or article: in my dad''s car, on the bus.'
+  - Gramática
+- - 'Complete: She''s ___ the bus right now.'
+  - [at, by, in, 'on']
+  - 3
+  - on the bus / on the train; in a car / in a taxi.
+  - Gramática
+- - 'Complete: Could you read when you were four? — No, I ___.'
+  - [wasn't, couldn't, can't, didn't could]
+  - 1
+  - could = past ability in general; was/were able to = managed to do it on one occasion.
+  - Gramática
+- - 'Complete: I ___ swim when I was five.'
+  - [could to, could, cans, can]
+  - 1
+  - could = past ability in general; was/were able to = managed to do it on one occasion.
+  - Gramática
+- - 'Complete: The fire was big, but everybody ___ escape.'
+  - [was able to, could, is able to, can]
+  - 0
+  - could = past ability in general; was/were able to = managed to do it on one occasion.
+  - Gramática
+- - 'Complete: She ___ ride a bike until she was ten. (no podía)'
+  - [can't, didn't can, couldn't, not could]
+  - 2
+  - could = past ability in general; was/were able to = managed to do it on one occasion.
+  - Gramática
+- - 'Complete: After hours of trying, we ___ open the door.'
+  - [are able, could, were able to, can]
+  - 2
+  - could = past ability in general; was/were able to = managed to do it on one occasion.
+  - Gramática
+- - A person who fixes pipes and toilets is a…
+  - [pilot, architect, hairdresser, plumber]
+  - 3
+  - A plumber fixes pipes and toilets.
+  - Vocabulario
+- - A person who designs buildings is a…
+  - [architect, truck driver, pilot, hairdresser]
+  - 0
+  - A architect designs buildings.
+  - Vocabulario
+- - A person who writes news stories is a…
+  - [plumber, veterinarian, hairdresser, journalist]
+  - 3
+  - A journalist writes news stories.
+  - Vocabulario
+- - A person who flies planes is a…
+  - [veterinarian, pharmacist, pilot, electrician]
+  - 2
+  - A pilot flies planes.
+  - Vocabulario
+- - A person who cuts and styles hair is a…
+  - [hairdresser, scientist, truck driver, pharmacist]
+  - 0
+  - A hairdresser cuts and styles hair.
+  - Vocabulario
+- - A person who prepares medicine at a drugstore is a…
+  - [pharmacist, plumber, veterinarian, journalist]
+  - 0
+  - A pharmacist prepares medicine at a drugstore.
+  - Vocabulario
+- - A person who takes care of sick animals is a…
+  - [veterinarian, truck driver, journalist, hairdresser]
+  - 0
+  - A veterinarian takes care of sick animals.
+  - Vocabulario
+- - A person who works with electrical wires is a…
+  - [journalist, truck driver, electrician, hairdresser]
+  - 2
+  - A electrician works with electrical wires.
+  - Vocabulario
+- - A person who drives big trucks is a…
+  - [truck driver, pharmacist, journalist, architect]
+  - 0
+  - A truck driver drives big trucks.
+  - Vocabulario
+- - A person who does experiments in a lab is a…
+  - [pharmacist, truck driver, architect, scientist]
+  - 3
+  - A scientist does experiments in a lab.
+  - Vocabulario
+- - Which life stage comes after «baby»?
+  - [child, adult, teenager, elderly person]
+  - 0
+  - baby → child → teenager → adult → elderly person.
+  - Vocabulario
+- - Which life stage comes after «child»?
+  - [teenager, elderly person, baby, adult]
+  - 0
+  - baby → child → teenager → adult → elderly person.
+  - Vocabulario
+- - Which life stage comes after «teenager»?
+  - [child, elderly person, baby, adult]
+  - 3
+  - baby → child → teenager → adult → elderly person.
+  - Vocabulario
+- - Which life stage comes after «adult»?
+  - [child, teenager, baby, elderly person]
+  - 3
+  - baby → child → teenager → adult → elderly person.
+  - Vocabulario
+- - What does «get married» mean?
+  - [nacer, crecer, conseguir trabajo, casarse]
+  - 3
+  - get married = casarse.
+  - Vocabulario
+- - What does «graduate» mean?
+  - [casarse, nacer, graduarse, crecer]
+  - 2
+  - graduate = graduarse.
+  - Vocabulario
+- - What does «retire» mean?
+  - [jubilarse, conseguir trabajo, graduarse, casarse]
+  - 0
+  - retire = jubilarse.
+  - Vocabulario
+- - What does «be born» mean?
+  - [crecer, nacer, graduarse, casarse]
+  - 1
+  - be born = nacer.
+  - Vocabulario
+- - What does «grow up» mean?
+  - [crecer, conseguir trabajo, nacer, casarse]
+  - 0
+  - grow up = crecer.
+  - Vocabulario
+- - What does «get a job» mean?
+  - [conseguir trabajo, jubilarse, crecer, casarse]
+  - 0
+  - get a job = conseguir trabajo.
+  - Vocabulario
+- - 'A long period without rain:'
+  - [earthquake, hurricane, lightning, drought]
+  - 3
+  - drought.
+  - Vocabulario
+- - 'Too much water covers the streets:'
+  - [flood, hurricane, lightning, drought]
+  - 0
+  - flood.
+  - Vocabulario
+- - 'A huge storm with very strong winds:'
+  - [hurricane, drought, flood, earthquake]
+  - 0
+  - hurricane.
+  - Vocabulario
+- - 'A flash of light in the sky during a storm:'
+  - [drought, flood, lightning, hurricane]
+  - 2
+  - lightning.
+  - Vocabulario
+- - 'The ground shakes:'
+  - [lightning, earthquake, drought, flood]
+  - 1
+  - earthquake.
+  - Vocabulario
+- - 'Past participle of «ride» (montar):'
+  - [rideed, rideen, ridden, ride]
+  - 2
+  - ride → rode → ridden.
+  - Verbos
+- - 'Past participle of «catch» (atrapar):'
+  - [caught, catched, catch, catchen]
+  - 0
+  - catch → caught → caught.
+  - Verbos
+- - 'Past participle of «fly» (volar):'
+  - [flew, flyed, flown, flyen]
+  - 2
+  - fly → flew → flown.
+  - Verbos
+- - 'Past participle of «drive» (manejar):'
+  - [drove, drive, driveen, driven]
+  - 3
+  - drive → drove → driven.
+  - Verbos
+- - 'Past participle of «choose» (elegir):'
+  - [chooseen, chooseed, chosen, choose]
+  - 2
+  - choose → chose → chosen.
+  - Verbos
+- - 'Past participle of «teach» (enseñar):'
+  - [taught, teachen, taughen, teach]
+  - 0
+  - teach → taught → taught.
+  - Verbos
+- - Which sentence has the correct word order?
+  - [we to letters used write, we used to write letters, we used letters write to, we to used letters write]
+  - 1
+  - 'We used to write letters. Used to: hábito pasado que ya no ocurre.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [we didn't use have phones to cell, we didn't have use to phones cell, we didn't use to have cell phones, we to didn't use cell have phones]
+  - 2
+  - We didn't use to have cell phones. Después de didn't se escribe use, sin -d.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I could swim when I was five, I swim could I when was five, I swim could when I five was, I could when swim was I five]
+  - 0
+  - 'I could swim when I was five. Could: habilidad en el pasado.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I couldn't bike ride a until was I fifteen, I couldn't ride a bike until I was fifteen, I a couldn't ride bike until was I fifteen, I couldn't a ride bike until I fifteen was]
+  - 1
+  - I couldn't ride a bike until I was fifteen. Couldn't + verbo base.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [he truck became driver a, he a driver became truck, he a became driver truck, he became a truck driver]
+  - 3
+  - He became a truck driver. Became es el pasado de become.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I go to school on foot, I to go on school foot, I go on to foot school, I go school to foot on]
+  - 0
+  - I go to school on foot. On foot, pero by car, by bus.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I'm to used up getting early, I'm used getting early to up, I'm used to getting up early, I'm used up getting to early]
+  - 2
+  - 'I''m used to getting up early. Be used to + -ing: estar acostumbrado.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [she as a worked waitress 2020 in, she worked waitress a as in 2020, she worked as a waitress in 2020, she as worked in a waitress 2020]
+  - 2
+  - She worked as a waitress in 2020. Pasado simple para algo terminado.
+  - Oraciones
+- - 'Past simple of «drive»:'
+  - [driveed, drove, drived, driveeed]
+  - 1
+  - drive → drove → driven (irregular).
+  - Verbos
+- - 'Past participle of «drive»:'
+  - [driven, drive, drives, driveen]
+  - 0
+  - drive → drove → driven.
+  - Verbos
+- - «drove» is the past of…
+  - [break, spend, drive, choose]
+  - 2
+  - drive → drove.
+  - Verbos
+- - What does the verb «drive» mean?
+  - [elegir, manejar, construir, volar]
+  - 1
+  - drive = manejar.
+  - Verbos
+- - '-ing form of «drive»:'
+  - [drives, driveing, driveeing, driving]
+  - 3
+  - drive → driving.
+  - Verbos
+- - '«drive» with he/she/it:'
+  - [driveies, drive, drives, drivees]
+  - 2
+  - he/she/it drives.
+  - Verbos
+- - 'Past simple of «ride»:'
+  - [rideeed, rided, ride, rode]
+  - 3
+  - ride → rode → ridden (irregular).
+  - Verbos
+- - 'Past participle of «ride»:'
+  - [rided, ridden, rideing, rides]
+  - 1
+  - ride → rode → ridden.
+  - Verbos
+- - «rode» is the past of…
+  - [ride, drive, break, fly]
+  - 0
+  - ride → rode.
+  - Verbos
+- - What does the verb «ride» mean?
+  - [olvidar, caer, gastar, montar]
+  - 3
+  - ride = montar.
+  - Verbos
+- - '-ing form of «ride»:'
+  - [rideing, riding, rides, rideeing]
+  - 1
+  - ride → riding.
+  - Verbos
+- - '«ride» with he/she/it:'
+  - [rides, ridees, ride, rideies]
+  - 0
+  - he/she/it rides.
+  - Verbos
+- - 'Past simple of «fly»:'
+  - [flyed, flys, flew, flyd]
+  - 2
+  - fly → flew → flown (irregular).
+  - Verbos
+- - 'Past participle of «fly»:'
+  - [flyd, flyen, flown, flying]
+  - 2
+  - fly → flew → flown.
+  - Verbos
+- - «flew» is the past of…
+  - [grow, fly, bring, choose]
+  - 1
+  - fly → flew.
+  - Verbos
+- - What does the verb «fly» mean?
+  - [traer, gastar, oír, volar]
+  - 3
+  - fly = volar.
+  - Verbos
+- - '-ing form of «fly»:'
+  - [flys, flyeing, flyying, flying]
+  - 3
+  - fly → flying.
+  - Verbos
+- - '«fly» with he/she/it:'
+  - [flyes, flys, flies, fly]
+  - 2
+  - he/she/it flies.
+  - Verbos
+- - 'Past simple of «fall»:'
+  - [falling, fall, fell, fallled]
+  - 2
+  - fall → fell → fallen (irregular).
+  - Verbos
+- - 'Past participle of «fall»:'
+  - [fell, fallen, fallled, falls]
+  - 1
+  - fall → fell → fallen.
+  - Verbos
+- - «fell» is the past of…
+  - [forget, spend, grow, fall]
+  - 3
+  - fall → fell.
+  - Verbos
+- - What does the verb «fall» mean?
+  - [gastar, construir, atrapar, caer]
+  - 3
+  - fall = caer.
+  - Verbos
+- - '-ing form of «fall»:'
+  - [falling, fallling, falls, falleing]
+  - 0
+  - fall → falling.
+  - Verbos
+- - '«fall» with he/she/it:'
+  - [falles, fallies, falls, fall]
+  - 2
+  - he/she/it falls.
+  - Verbos
+- - 'Past simple of «grow»:'
+  - [grew, grown, growed, grows]
+  - 0
+  - grow → grew → grown (irregular).
+  - Verbos
+- - 'Past participle of «grow»:'
+  - [grew, grown, growing, grow]
+  - 1
+  - grow → grew → grown.
+  - Verbos
+- - «grew» is the past of…
+  - [throw, grow, drive, forget]
+  - 1
+  - grow → grew.
+  - Verbos
+- - What does the verb «grow» mean?
+  - [olvidar, crecer, construir, gastar]
+  - 1
+  - grow = crecer.
+  - Verbos
+- - '-ing form of «grow»:'
+  - [grows, groweing, growing, growwing]
+  - 2
+  - grow → growing.
+  - Verbos
+- - '«grow» with he/she/it:'
+  - [grow, grows, growies, growes]
+  - 1
+  - he/she/it grows.
+  - Verbos
+- - 'Past simple of «throw»:'
+  - [threw, throwwed, throwd, throwing]
+  - 0
+  - throw → threw → thrown (irregular).
+  - Verbos
+- - 'Past participle of «throw»:'
+  - [throwen, throwwed, thrown, threw]
+  - 2
+  - throw → threw → thrown.
+  - Verbos
+- - «threw» is the past of…
+  - [forget, drive, throw, fly]
+  - 2
+  - throw → threw.
+  - Verbos
+- - What does the verb «throw» mean?
+  - [caer, lanzar, olvidar, volar]
+  - 1
+  - throw = lanzar.
+  - Verbos
+- - '-ing form of «throw»:'
+  - [throws, throweing, throwing, throwwing]
+  - 2
+  - throw → throwing.
+  - Verbos
+- - '«throw» with he/she/it:'
+  - [throwies, throws, throw, throwes]
+  - 1
+  - he/she/it throws.
+  - Verbos
+- - 'Past simple of «build»:'
+  - [building, buildd, built, buildded]
+  - 2
+  - build → built → built (irregular).
+  - Verbos
+- - 'Past participle of «build»:'
+  - [built, builden, builded, builds]
+  - 0
+  - build → built → built.
+  - Verbos
+- - «built» is the past of…
+  - [drive, spend, hear, build]
+  - 3
+  - build → built.
+  - Verbos
+- - What does the verb «build» mean?
+  - [enviar, olvidar, gastar, construir]
+  - 3
+  - build = construir.
+  - Verbos
+- - '-ing form of «build»:'
+  - [builds, building, buildeing, buildding]
+  - 1
+  - build → building.
+  - Verbos
+- - '«build» with he/she/it:'
+  - [buildes, buildies, builds, build]
+  - 2
+  - he/she/it builds.
+  - Verbos
+- - 'Past simple of «bring»:'
+  - [brought, bringing, bringged, bringd]
+  - 0
+  - bring → brought → brought (irregular).
+  - Verbos
+- - 'Past participle of «bring»:'
+  - [brought, bringged, bringen, bring]
+  - 0
+  - bring → brought → brought.
+  - Verbos
+- - «brought» is the past of…
+  - [teach, build, drive, bring]
+  - 3
+  - bring → brought.
+  - Verbos
+- - What does the verb «bring» mean?
+  - [crecer, gastar, traer, construir]
+  - 2
+  - bring = traer.
+  - Verbos
+- - '-ing form of «bring»:'
+  - [bringging, bringeing, brings, bringing]
+  - 3
+  - bring → bringing.
+  - Verbos
+- - '«bring» with he/she/it:'
+  - [brings, bring, bringes, bringies]
+  - 0
+  - he/she/it brings.
+  - Verbos
+- - 'Past simple of «catch»:'
+  - [catchhed, catchs, catching, caught]
+  - 3
+  - catch → caught → caught (irregular).
+  - Verbos
+- - 'Past participle of «catch»:'
+  - [catchen, caught, catchhed, catched]
+  - 1
+  - catch → caught → caught.
+  - Verbos
+- - «caught» is the past of…
+  - [throw, break, spend, catch]
+  - 3
+  - catch → caught.
+  - Verbos
+- - What does the verb «catch» mean?
+  - [volar, lanzar, atrapar, enviar]
+  - 2
+  - catch = atrapar.
+  - Verbos
+- - '-ing form of «catch»:'
+  - [catchs, catchhing, catcheing, catching]
+  - 3
+  - catch → catching.
+  - Verbos
+- - '«catch» with he/she/it:'
+  - [catchies, catchs, catches, catch]
+  - 2
+  - he/she/it catches.
+  - Verbos
+- - 'Past simple of «teach»:'
+  - [teach, taught, teaching, teachhed]
+  - 1
+  - teach → taught → taught (irregular).
+  - Verbos
+- - 'Past participle of «teach»:'
+  - [teachen, teachs, taught, teaching]
+  - 2
+  - teach → taught → taught.
+  - Verbos
+- - «taught» is the past of…
+  - [teach, hear, spend, fly]
+  - 0
+  - teach → taught.
+  - Verbos
+- - What does the verb «teach» mean?
+  - [enseñar, atrapar, enviar, manejar]
+  - 0
+  - teach = enseñar.
+  - Verbos
+- - '-ing form of «teach»:'
+  - [teaching, teacheing, teachs, teachhing]
+  - 0
+  - teach → teaching.
+  - Verbos
+- - '«teach» with he/she/it:'
+  - [teach, teaches, teachies, teachs]
+  - 1
+  - he/she/it teaches.
+  - Verbos
+- - 'Past simple of «spend»:'
+  - [spendded, spent, spends, spending]
+  - 1
+  - spend → spent → spent (irregular).
+  - Verbos
+- - 'Past participle of «spend»:'
+  - [spends, spent, spenden, spendd]
+  - 1
+  - spend → spent → spent.
+  - Verbos
+- - «spent» is the past of…
+  - [break, throw, hear, spend]
+  - 3
+  - spend → spent.
+  - Verbos
+- - What does the verb «spend» mean?
+  - [gastar, traer, montar, enviar]
+  - 0
+  - spend = gastar.
+  - Verbos
+- - '-ing form of «spend»:'
+  - [spending, spendding, spends, spendeing]
+  - 0
+  - spend → spending.
+  - Verbos
+- - '«spend» with he/she/it:'
+  - [spend, spendies, spendes, spends]
+  - 3
+  - he/she/it spends.
+  - Verbos
+- - 'Past simple of «send»:'
+  - [sended, sent, sendded, sendd]
+  - 1
+  - send → sent → sent (irregular).
+  - Verbos
+- - 'Past participle of «send»:'
+  - [sendd, sent, sended, sendded]
+  - 1
+  - send → sent → sent.
+  - Verbos
+- - «sent» is the past of…
+  - [send, drive, fly, bring]
+  - 0
+  - send → sent.
+  - Verbos
+- - What does the verb «send» mean?
+  - [construir, manejar, enviar, crecer]
+  - 2
+  - send = enviar.
+  - Verbos
+- - '-ing form of «send»:'
+  - [sends, sendding, sending, sendeing]
+  - 2
+  - send → sending.
+  - Verbos
+- - '«send» with he/she/it:'
+  - [sends, send, sendes, sendies]
+  - 0
+  - he/she/it sends.
+  - Verbos
+- - 'Past simple of «break»:'
+  - [breaked, broke, broken, breaks]
+  - 1
+  - break → broke → broken (irregular).
+  - Verbos
+- - 'Past participle of «break»:'
+  - [broken, breaked, breakked, broke]
+  - 0
+  - break → broke → broken.
+  - Verbos
+- - «broke» is the past of…
+  - [break, hear, forget, teach]
+  - 0
+  - break → broke.
+  - Verbos
+- - What does the verb «break» mean?
+  - [enseñar, elegir, enviar, romper]
+  - 3
+  - break = romper.
+  - Verbos
+- - '-ing form of «break»:'
+  - [breaks, breakking, breaking, breakeing]
+  - 2
+  - break → breaking.
+  - Verbos
+- - '«break» with he/she/it:'
+  - [break, breakes, breaks, breakies]
+  - 2
+  - he/she/it breaks.
+  - Verbos
+- - 'Past simple of «choose»:'
+  - [chose, chooseed, chosen, chooseing]
+  - 0
+  - choose → chose → chosen (irregular).
+  - Verbos
+- - 'Past participle of «choose»:'
+  - [choose, chooseen, chosen, chooseing]
+  - 2
+  - choose → chose → chosen.
+  - Verbos
+- - «chose» is the past of…
+  - [ride, catch, choose, build]
+  - 2
+  - choose → chose.
+  - Verbos
+- - What does the verb «choose» mean?
+  - [caer, elegir, traer, enviar]
+  - 1
+  - choose = elegir.
+  - Verbos
+- - '-ing form of «choose»:'
+  - [chooseing, choosing, chooseeing, chooses]
+  - 1
+  - choose → choosing.
+  - Verbos
+- - '«choose» with he/she/it:'
+  - [chooseies, choose, choosees, chooses]
+  - 3
+  - he/she/it chooses.
+  - Verbos
+- - 'Past simple of «forget»:'
+  - [forgets, forgot, forgetted, forgetd]
+  - 1
+  - forget → forgot → forgotten (irregular).
+  - Verbos
+- - 'Past participle of «forget»:'
+  - [forgot, forgetd, forget, forgotten]
+  - 3
+  - forget → forgot → forgotten.
+  - Verbos
+- - «forgot» is the past of…
+  - [forget, catch, break, throw]
+  - 0
+  - forget → forgot.
+  - Verbos
+- - What does the verb «forget» mean?
+  - [romper, manejar, olvidar, enviar]
+  - 2
+  - forget = olvidar.
+  - Verbos
+- - '-ing form of «forget»:'
+  - [forgetting, forgets, forgeteing, forgeting]
+  - 3
+  - forget → forgeting.
+  - Verbos
+- - '«forget» with he/she/it:'
+  - [forget, forgeties, forgetes, forgets]
+  - 3
+  - he/she/it forgets.
+  - Verbos
+- - 'Past simple of «hear»:'
+  - [hears, hear, heared, heard]
+  - 3
+  - hear → heard → heard (regular).
+  - Verbos
+- - 'Past participle of «hear»:'
+  - [heared, heard, hears, hearing]
+  - 1
+  - hear → heard → heard.
+  - Verbos
+- - «heard» is the past of…
+  - [throw, hear, catch, bring]
+  - 1
+  - hear → heard.
+  - Verbos
+- - What does the verb «hear» mean?
+  - [oír, enseñar, enviar, montar]
+  - 0
+  - hear = oír.
+  - Verbos
+- - '-ing form of «hear»:'
+  - [hearring, hearing, hears, heareing]
+  - 1
+  - hear → hearing.
+  - Verbos
+- - '«hear» with he/she/it:'
+  - [heares, hears, hearies, hear]
+  - 1
+  - he/she/it hears.
+  - Verbos
+- - What does «baby» mean?
+  - [árbitro, bebé, donde, motocicleta]
+  - 1
+  - baby = bebé.
+  - Vocabulario
+- - How do you say «bebé» in English?
+  - [subway, crocodile, baby, tournament]
+  - 2
+  - bebé = baby.
+  - Vocabulario
+- - What is this in English? 👶
+  - [hairdresser, scientist, lightning, baby]
+  - 3
+  - 👶 = baby (bebé).
+  - Vocabulario
+- - Which word is spelled correctly? (bebé)
+  - [buby, bayb, baby, bbay]
+  - 2
+  - Se escribe baby.
+  - Ortografía
+- - Which letter is missing? bab_ (bebé)
+  - [s, y, h, i]
+  - 1
+  - Se escribe baby.
+  - Ortografía
+- - What does «child» mean?
+  - [por fin, motocicleta, niño, adolescente]
+  - 2
+  - child = niño.
+  - Vocabulario
+- - How do you say «niño» in English?
+  - [shark, while, child, aquarium]
+  - 2
+  - niño = child.
+  - Vocabulario
+- - What is this in English? 🧒
+  - [train, subway, child, scientist]
+  - 2
+  - 🧒 = child (niño).
+  - Vocabulario
+- - Which word is spelled correctly? (niño)
+  - [chyld, cheld, child, shild]
+  - 2
+  - Se escribe child.
+  - Ortografía
+- - Which letter is missing? c_ild (niño)
+  - [m, w, i, h]
+  - 3
+  - Se escribe child.
+  - Ortografía
+- - What does «teenager» mean?
+  - [zoológico, al final, plomero, adolescente]
+  - 3
+  - teenager = adolescente.
+  - Vocabulario
+- - How do you say «adolescente» in English?
+  - [teenager, volcano, dolphin, journalist]
+  - 0
+  - adolescente = teenager.
+  - Vocabulario
+- - Which word is spelled correctly? (adolescente)
+  - [teenager, teenagger, teeanger, teenuger]
+  - 0
+  - Se escribe teenager.
+  - Ortografía
+- - Which letter is missing? t_enager (adolescente)
+  - [g, n, e, t]
+  - 2
+  - Se escribe teenager.
+  - Ortografía
+- - What does «elderly» mean?
+  - [sal, adulto mayor, tigre, formulario]
+  - 1
+  - elderly = adulto mayor.
+  - Vocabulario
+- - How do you say «adulto mayor» in English?
+  - [motorcycle, elderly, train, butterfly]
+  - 1
+  - adulto mayor = elderly.
+  - Vocabulario
+- - What is this in English? 🧓
+  - [child, hairdresser, baby, elderly]
+  - 3
+  - 🧓 = elderly (adulto mayor).
+  - Vocabulario
+- - Which word is spelled correctly? (adulto mayor)
+  - [eldorly, elderly, eldelry, eldurly]
+  - 1
+  - Se escribe elderly.
+  - Ortografía
+- - Which letter is missing? el_erly (adulto mayor)
+  - [v, m, s, d]
+  - 3
+  - Se escribe elderly.
+  - Ortografía
+- - What does «architect» mean?
+  - [estadio, preguntándose, árbitro, arquitecto]
+  - 3
+  - architect = arquitecto.
+  - Vocabulario
+- - How do you say «arquitecto» in English?
+  - [shark, car wash, island, architect]
+  - 3
+  - arquitecto = architect.
+  - Vocabulario
+- - Which word is spelled correctly? (arquitecto)
+  - [architcet, arcihtect, archetect, architect]
+  - 3
+  - Se escribe architect.
+  - Ortografía
+- - Which letter is missing? archi_ect (arquitecto)
+  - [l, s, t, h]
+  - 2
+  - Se escribe architect.
+  - Ortografía
+- - What does «scientist» mean?
+  - [científico, que (cosas), boliche, lobo]
+  - 0
+  - scientist = científico.
+  - Vocabulario
+- - How do you say «científico» in English?
+  - [score, form, scientist, valley]
+  - 2
+  - científico = scientist.
+  - Vocabulario
+- - What is this in English? 🧑‍🔬
+  - [pilot, scientist, compass, hurricane]
+  - 1
+  - 🧑‍🔬 = scientist (científico).
+  - Vocabulario
+- - Which word is spelled correctly? (científico)
+  - [scientist, scientsit, scienntist, scuentist]
+  - 0
+  - Se escribe scientist.
+  - Ortografía
+- - Which letter is missing? sc_entist (científico)
+  - [d, t, i, r]
+  - 2
+  - Se escribe scientist.
+  - Ortografía
+- - What does «journalist» mean?
+  - [lavado de coches, recordar, plomero, periodista]
+  - 3
+  - journalist = periodista.
+  - Vocabulario
+- - How do you say «periodista» in English?
+  - [zoo, eagle, while, journalist]
+  - 3
+  - periodista = journalist.
+  - Vocabulario
+- - Which word is spelled correctly? (periodista)
+  - [journalest, jounralist, journulist, journalist]
+  - 3
+  - Se escribe journalist.
+  - Ortografía
+- - Which letter is missing? journalis_ (periodista)
+  - [w, n, t, r]
+  - 2
+  - Se escribe journalist.
+  - Ortografía
+- - What does «pharmacist» mean?
+  - [luego, tren, farmacéutico, volcán]
+  - 2
+  - pharmacist = farmacéutico.
+  - Vocabulario
+- - How do you say «farmacéutico» in English?
+  - [pharmacist, crocodile, too, hairdresser]
+  - 0
+  - farmacéutico = pharmacist.
+  - Vocabulario
+- - Which word is spelled correctly? (farmacéutico)
+  - [pahrmacist, pharmacist, pharmacost, pharmacyst]
+  - 1
+  - Se escribe pharmacist.
+  - Ortografía
+- - Which letter is missing? pharm_cist (farmacéutico)
+  - [o, r, k, a]
+  - 3
+  - Se escribe pharmacist.
+  - Ortografía
+- - What does «pilot» mean?
+  - [torneo, piloto, emocionante, decidir]
+  - 1
+  - pilot = piloto.
+  - Vocabulario
+- - How do you say «piloto» in English?
+  - [heat, pilot, crocodile, remember]
+  - 1
+  - piloto = pilot.
+  - Vocabulario
+- - What is this in English? 🧑‍✈️
+  - [campfire, baby, truck driver, pilot]
+  - 3
+  - 🧑‍✈️ = pilot (piloto).
+  - Vocabulario
+- - Which word is spelled correctly? (piloto)
+  - [pelot, pilet, pilot, pilto]
+  - 2
+  - Se escribe pilot.
+  - Ortografía
+- - Which letter is missing? p_lot (piloto)
+  - [v, i, b, y]
+  - 1
+  - Se escribe pilot.
+  - Ortografía
+- - What does «plumber» mean?
+  - [formulario, plomero, venado, veterinario]
+  - 1
+  - plumber = plomero.
+  - Vocabulario
+- - How do you say «plomero» in English?
+  - [plumber, bored, electrician, file]
+  - 0
+  - plomero = plumber.
+  - Vocabulario
+- - Which word is spelled correctly? (plomero)
+  - [plumber, plumbir, plumbor, pllumber]
+  - 0
+  - Se escribe plumber.
+  - Ortografía
+- - Which letter is missing? plumb_r (plomero)
+  - [e, u, i, y]
+  - 0
+  - Se escribe plumber.
+  - Ortografía
+- - What does «electrician» mean?
+  - [lavado de coches, de repente, cebra, electricista]
+  - 3
+  - electrician = electricista.
+  - Vocabulario
+- - How do you say «electricista» in English?
+  - [bee, child, beach, electrician]
+  - 3
+  - electricista = electrician.
+  - Vocabulario
+- - Which word is spelled correctly? (electricista)
+  - [electracian, electrician, electtrician, elestrician]
+  - 1
+  - Se escribe electrician.
+  - Ortografía
+- - Which letter is missing? electr_cian (electricista)
+  - [k, i, s, l]
+  - 1
+  - Se escribe electrician.
+  - Ortografía
+- - What does «hairdresser» mean?
+  - [después de eso, formulario, desierto, estilista]
+  - 3
+  - hairdresser = estilista.
+  - Vocabulario
+- - How do you say «estilista» in English?
+  - [fair, bored, avoid, hairdresser]
+  - 3
+  - estilista = hairdresser.
+  - Vocabulario
+- - What is this in English? 💇
+  - [hairdresser, subway, scientist, hurricane]
+  - 0
+  - 💇 = hairdresser (estilista).
+  - Vocabulario
+- - Which word is spelled correctly? (estilista)
+  - [hairdrasser, hairdrecser, hairdrresser, hairdresser]
+  - 3
+  - Se escribe hairdresser.
+  - Ortografía
+- - Which letter is missing? haird_esser (estilista)
+  - [r, f, b, p]
+  - 0
+  - Se escribe hairdresser.
+  - Ortografía
+- - What does «truck driver» mean?
+  - [después de eso, trailero, niño, luego]
+  - 1
+  - truck driver = trailero.
+  - Vocabulario
+- - How do you say «trailero» in English?
+  - [boil, truck driver, giraffe, hairdresser]
+  - 1
+  - trailero = truck driver.
+  - Vocabulario
+- - What is this in English? 🚚
+  - [pilot, truck driver, hairdresser, baby]
+  - 1
+  - 🚚 = truck driver (trailero).
+  - Vocabulario
+- - What does «veterinarian» mean?
+  - [rápidamente, veterinario, zoológico, adolescente]
+  - 1
+  - veterinarian = veterinario.
+  - Vocabulario
+- - How do you say «veterinario» in English?
+  - [flashlight, zoo, sandwich, veterinarian]
+  - 3
+  - veterinario = veterinarian.
+  - Vocabulario
+- - Which word is spelled correctly? (veterinario)
+  - [veterinarian, voterinarian, veterinairan, veteranarian]
+  - 0
+  - Se escribe veterinarian.
+  - Ortografía
+- - Which letter is missing? veterinaria_ (veterinario)
+  - [n, c, d, k]
+  - 0
+  - Se escribe veterinarian.
+  - Ortografía
+- - What does «train» mean?
+  - [senderismo, parque acuático, tren, parque de diversiones]
+  - 2
+  - train = tren.
+  - Vocabulario
+- - How do you say «tren» in English?
+  - [train, enough, then, journalist]
+  - 0
+  - tren = train.
+  - Vocabulario
+- - What is this in English? 🚆
+  - [campfire, flashlight, train, hairdresser]
+  - 2
+  - 🚆 = train (tren).
+  - Vocabulario
+- - Which word is spelled correctly? (tren)
+  - [traun, trayn, trani, train]
+  - 3
+  - Se escribe train.
+  - Ortografía
+- - Which letter is missing? tr_in (tren)
+  - [a, m, h, v]
+  - 0
+  - Se escribe train.
+  - Ortografía
+- - What does «subway» mean?
+  - [metro, confundido, piloto, niño]
+  - 0
+  - subway = metro.
+  - Vocabulario
+- - How do you say «metro» in English?
+  - [child, car wash, taxi, subway]
+  - 3
+  - metro = subway.
+  - Vocabulario
+- - What is this in English? 🚇
+  - [child, subway, campfire, boat]
+  - 1
+  - 🚇 = subway (metro).
+  - Vocabulario
+- - Which word is spelled correctly? (metro)
+  - [subbway, sebway, suvway, subway]
+  - 3
+  - Se escribe subway.
+  - Ortografía
+- - Which letter is missing? subw_y (metro)
+  - [a, k, i, b]
+  - 0
+  - Se escribe subway.
+  - Ortografía
+- - What does «motorcycle» mean?
+  - [cueva, motocicleta, que (cosas), cocodrilo]
+  - 1
+  - motorcycle = motocicleta.
+  - Vocabulario
+- - How do you say «motocicleta» in English?
+  - [motorcycle, aquarium, bowling alley, bee]
+  - 0
+  - motocicleta = motorcycle.
+  - Vocabulario
+- - What is this in English? 🏍️
+  - [motorcycle, scientist, elderly, baby]
+  - 0
+  - 🏍️ = motorcycle (motocicleta).
+  - Vocabulario
+- - Which word is spelled correctly? (motocicleta)
+  - [motorccyle, motorcycle, mootrcycle, motorccycle]
+  - 1
+  - Se escribe motorcycle.
+  - Ortografía
+- - Which letter is missing? moto_cycle (motocicleta)
+  - [r, y, n, v]
+  - 0
+  - Se escribe motorcycle.
+  - Ortografía
+- - What does «boat» mean?
+  - [barco, taxi, de repente, águila]
+  - 0
+  - boat = barco.
+  - Vocabulario
+- - How do you say «barco» in English?
+  - [ocean, boat, valley, form]
+  - 1
+  - barco = boat.
+  - Vocabulario
+- - What is this in English? ⛵
+  - [hurricane, boat, flashlight, truck driver]
+  - 1
+  - ⛵ = boat (barco).
+  - Vocabulario
+- - Which word is spelled correctly? (barco)
+  - [boit, boat, voat, biat]
+  - 1
+  - Se escribe boat.
+  - Ortografía
+- - Which letter is missing? b_at (barco)
+  - [s, g, o, a]
+  - 2
+  - Se escribe boat.
+  - Ortografía
+- - What does «tent» mean?
+  - [motocicleta, casa de campaña, ventana, entrenador]
+  - 1
+  - tent = casa de campaña.
+  - Vocabulario
+vof:
+- [Used to talks about past habits that are no longer true., true, I used to play with dolls.]
+- [I use to get up early is correct for the present., false, Say I usually get up early.]
+- [We say by car and by bus without the., true, But on foot.]
+- [Could is the past of can for ability., true, I could swim when I was five.]
+- [Retire means jubilarse., true, To stop working because of age.]
+- [The past of fly is flied., false, fly – flew – flown.]
+- [A flashlight is a linterna., true, Useful for camping.]
+- [Be used to + -ing means estar acostumbrado., true, I'm used to getting up early.]
+- [Does and did both mark the present., false, Did marks the past for all persons.]
+- [A teenager is between 13 and 19 years old., true, 'Thirteen to nineteen: the -teen years.']
+- ['«Did you used to play?» is correct.', false, 'After did: use to.']
+- [We say «by foot»., false, We say on foot.]
+- [«I'm used to getting up early» means you are accustomed to it., true, be used to + -ing.]
+- [Could can describe a general ability in the past., true, I could swim when I was five.]
+- [A plumber designs buildings., false, That's an architect; a plumber fixes pipes.]
+- [«We used to write letters» talks about a past habit., true, used to = solía.]
+- [«drive» is a regular verb., false, 'drive → drove: irregular, no se forma con -ed.']
+- [The past of «drive» is «drove»., true, drive → drove.]
+- [The past participle of «drive» is «driven»., true, drive → drove → driven.]
+- [«ride» is a regular verb., false, 'ride → rode: irregular, no se forma con -ed.']
+- [The past of «ride» is «ride»., false, Es rode.]
+- [The past participle of «ride» is «ridden»., true, ride → rode → ridden.]
+- [«fly» is a regular verb., false, 'fly → flew: irregular, no se forma con -ed.']
+- [The past of «fly» is «flew»., true, fly → flew.]
+- [The past participle of «fly» is «flown»., true, fly → flew → flown.]
+- [«fall» is a regular verb., false, 'fall → fell: irregular, no se forma con -ed.']
+- [The past of «fall» is «fall»., false, Es fell.]
+- [The past participle of «fall» is «fallen»., true, fall → fell → fallen.]
+- [«grow» is a regular verb., false, 'grow → grew: irregular, no se forma con -ed.']
+- [The past of «grow» is «grew»., true, grow → grew.]
+- [The past participle of «grow» is «grown»., true, grow → grew → grown.]
+- [«throw» is a regular verb., false, 'throw → threw: irregular, no se forma con -ed.']
+- [The past of «throw» is «throwwed»., false, Es threw.]
+- [The past participle of «throw» is «thrown»., true, throw → threw → thrown.]
+- [«build» is a regular verb., false, 'build → built: irregular, no se forma con -ed.']
+- [The past of «build» is «built»., true, build → built.]
+- [The past participle of «build» is «built»., true, build → built → built.]
+- [«bring» is a regular verb., false, 'bring → brought: irregular, no se forma con -ed.']
+- [The past of «bring» is «bringd»., false, Es brought.]
+- [The past participle of «bring» is «brought»., true, bring → brought → brought.]
+- [«catch» is a regular verb., false, 'catch → caught: irregular, no se forma con -ed.']
+- [The past of «catch» is «caught»., true, catch → caught.]
+- [The past participle of «catch» is «caught»., true, catch → caught → caught.]
+- [«teach» is a regular verb., false, 'teach → taught: irregular, no se forma con -ed.']
+- [The past of «teach» is «teachhed»., false, Es taught.]

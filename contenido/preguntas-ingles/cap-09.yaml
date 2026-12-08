@@ -1,0 +1,1244 @@
+# Capítulo 9 · Special Days (A2). 300 preguntas.
+# Generado con herramientas/preguntas/genera.py a partir de contenido/libro-ingles.yaml.
+# preguntas: [pregunta, [opciones], correcta desde 0, explicación, tipo]
+# vof: [afirmación, true/false, explicación]
+n: 9
+titulo: Special Days
+preguntas:
+- - '«Hace calor» en inglés:'
+  - [It makes hot., It's hot., It has hot., There is hot.]
+  - 1
+  - El inglés usa be para el clima.
+  - Gramática
+- - 'Completa: Look! It ___.'
+  - [snows, is snowing, snowing, snow]
+  - 1
+  - 'Look! indica que pasa ahora: continuo.'
+  - Gramática
+- - 'Completa: It ___ a lot in Canada.'
+  - [snows, is snowing, snowing, are snowing]
+  - 0
+  - 'Verdad general: presente simple.'
+  - Gramática
+- - ¿Qué estás haciendo? (ahora mismo)
+  - ['What do you do?', 'What are you doing?', 'What you do?', 'What are you do?']
+  - 1
+  - Para ahora mismo se usa el continuo.
+  - Gramática
+- - ¿Cuál casi nunca va en continuo?
+  - [play, want, run, eat]
+  - 1
+  - 'Want es verbo de estado: I want, no I''m wanting.'
+  - Gramática
+- - ¿Qué le dices a alguien en su cumpleaños?
+  - [Congratulations!, Happy birthday!, Good luck!, Merry Christmas!]
+  - 1
+  - Congratulations es para un logro.
+  - Gramática
+- - 'Completa: ___ are you sad? — Because I''m tired.'
+  - [Because, Why, What, How]
+  - 1
+  - Why pregunta; because responde.
+  - Gramática
+- - 'Plan organizado para el viernes:'
+  - [I fly to Cancún on Friday., I'm flying to Cancún on Friday., I flying to Cancún on Friday., I'm fly to Cancún on Friday.]
+  - 1
+  - Presente continuo para planes ya hechos.
+  - Gramática
+- - ¿Cuándo es Thanksgiving en EE. UU.?
+  - [4 de julio, el cuarto jueves de noviembre, 31 de octubre, 25 de diciembre]
+  - 1
+  - Se reúnen en familia y comen pavo.
+  - Gramática
+- - ¿Qué significa foggy?
+  - [con niebla, ventoso, lluvioso, helado]
+  - 0
+  - Fog = niebla.
+  - Gramática
+- - 'Adjetivo del clima que viene de «sun»:'
+  - [suny, suning, sunny, sunful]
+  - 2
+  - sun → sunny.
+  - Ortografía
+- - 'Adjetivo del clima que viene de «cloud»:'
+  - [cloudful, clouddy, cloudy, cloudish]
+  - 2
+  - cloud → cloudy.
+  - Ortografía
+- - 'Adjetivo del clima que viene de «rain»:'
+  - [rainny, rainful, rainish, rainy]
+  - 3
+  - rain → rainy.
+  - Ortografía
+- - 'Adjetivo del clima que viene de «wind»:'
+  - [windy, winddy, windish, windful]
+  - 0
+  - wind → windy.
+  - Ortografía
+- - 'Adjetivo del clima que viene de «fog»:'
+  - [foging, foggy, fogish, fogy]
+  - 1
+  - fog → foggy.
+  - Ortografía
+- - 'Adjetivo del clima que viene de «snow»:'
+  - [snowish, snowwy, snowing, snowy]
+  - 3
+  - snow → snowy.
+  - Ortografía
+- - 'Adjetivo del clima que viene de «storm»:'
+  - [stormful, stormy, stormmy, storming]
+  - 1
+  - storm → stormy.
+  - Ortografía
+- - «Hace calor.» se dice…
+  - [It makes hot., It has hot., It's hot., Is hot.]
+  - 2
+  - Para el clima se usa It's + adjetivo o It's + verbo en -ing.
+  - Gramática
+- - «Hace frío.» se dice…
+  - [It has cold., It's cold., Is cold., It makes cold.]
+  - 1
+  - Para el clima se usa It's + adjetivo o It's + verbo en -ing.
+  - Gramática
+- - «Está lloviendo.» se dice…
+  - [It's raining., It rains now now., Is raining., It's rain.]
+  - 0
+  - Para el clima se usa It's + adjetivo o It's + verbo en -ing.
+  - Gramática
+- - «Hace viento.» se dice…
+  - [It's windy., It makes wind., It has wind., Is windy.]
+  - 0
+  - Para el clima se usa It's + adjetivo o It's + verbo en -ing.
+  - Gramática
+- - «Está nublado.» se dice…
+  - [Is cloudy., It has clouds now is., It's cloud., It's cloudy.]
+  - 3
+  - Para el clima se usa It's + adjetivo o It's + verbo en -ing.
+  - Gramática
+- - «Está nevando.» se dice…
+  - [It snowing., It's snow., Is snowing., It's snowing.]
+  - 3
+  - Para el clima se usa It's + adjetivo o It's + verbo en -ing.
+  - Gramática
+- - 'Completa: We ___ twice a week.'
+  - [are eating, eating, eat, eats]
+  - 2
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: She ___ TV right now.'
+  - [watches, watching, are watching, is watching]
+  - 3
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: They ___ TV at the moment.'
+  - [watch, watching, are watching, is watching]
+  - 2
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: Listen! We ___.'
+  - [sleep, are sleeping, sleeping, is sleeping]
+  - 1
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: Listen! The kids ___.'
+  - [are studying, study, is studying, studying]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: Look! We ___.'
+  - [are cooking, cooking, cook, is cooking]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: The kids ___ a letter on Sundays.'
+  - [writing, writes, are writing, write]
+  - 3
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: We ___ on Sundays.'
+  - [reads, read, are reading, reading]
+  - 1
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: They ___ twice a week.'
+  - [cooking, are cooking, cooks, cook]
+  - 3
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: The kids ___ right now.'
+  - [are cooking, cook, is cooking, cooking]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: She ___ soccer twice a week.'
+  - [playing, is playing, play, plays]
+  - 3
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: My dad ___ twice a week.'
+  - [studying, is studying, studies, study]
+  - 2
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: We ___ at the moment.'
+  - [cook, cooking, are cooking, is cooking]
+  - 2
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: We ___ on Sundays.'
+  - [dance, dancing, dances, are dancing]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: The kids ___ a letter every day.'
+  - [are writing, writes, write, writing]
+  - 2
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: She ___ on Sundays.'
+  - [studies, is studying, studying, study]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: They ___ at the moment.'
+  - [sleeping, is sleeping, sleep, are sleeping]
+  - 3
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: The kids ___ TV right now.'
+  - [watching, watch, are watching, is watching]
+  - 2
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: He usually ___.'
+  - [sleeping, sleep, is sleeping, sleeps]
+  - 3
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: He ___ right now.'
+  - [is driving, are driving, drives, driving]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: Listen! My dad ___.'
+  - [reads, is reading, reading, are reading]
+  - 1
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: She usually ___.'
+  - [swims, swim, is swimming, swimming]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: The kids ___ at the moment.'
+  - [swim, is swimming, are swimming, swimming]
+  - 2
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: My dad ___ twice a week.'
+  - [cooks, is cooking, cook, cooking]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: The kids ___ on Sundays.'
+  - [sleep, are sleeping, sleeping, sleeps]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: We ___ at the moment.'
+  - [is swimming, swim, swimming, are swimming]
+  - 3
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: My dad ___ at the moment.'
+  - [dancing, is dancing, dances, are dancing]
+  - 1
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: We usually ___.'
+  - [eats, are eating, eat, eating]
+  - 2
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: My dad ___ right now.'
+  - [are reading, reading, reads, is reading]
+  - 3
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: We ___ at the moment.'
+  - [are studying, studying, is studying, study]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: We ___ every day.'
+  - [swimming, swim, swims, are swimming]
+  - 1
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: He ___ at the moment.'
+  - [is reading, are reading, reading, reads]
+  - 0
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: My dad ___ right now.'
+  - [studying, is studying, studies, are studying]
+  - 1
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - 'Completa: She ___ every day.'
+  - [swim, is swimming, swims, swimming]
+  - 2
+  - Presente continuo (am/is/are + -ing) para lo que pasa ahora; presente simple para rutinas.
+  - Gramática
+- - ¿Cuál casi nunca va en presente continuo?
+  - [read, believe, run, eat]
+  - 1
+  - 'believe es un verbo de estado: I believe, no I''m believing.'
+  - Gramática
+- - ¿Cuál casi nunca va en presente continuo?
+  - [dance, eat, like, swim]
+  - 2
+  - 'like es un verbo de estado: I like, no I''m liking.'
+  - Gramática
+- - ¿Cuál casi nunca va en presente continuo?
+  - [prefer, read, write, eat]
+  - 0
+  - 'prefer es un verbo de estado: I prefer, no I''m prefering.'
+  - Gramática
+- - ¿Cuál casi nunca va en presente continuo?
+  - [love, swim, cook, dance]
+  - 0
+  - 'love es un verbo de estado: I love, no I''m loving.'
+  - Gramática
+- - ¿Cuál casi nunca va en presente continuo?
+  - [want, read, eat, write]
+  - 0
+  - 'want es un verbo de estado: I want, no I''m wanting.'
+  - Gramática
+- - ¿Cuál casi nunca va en presente continuo?
+  - [understand, play, read, write]
+  - 0
+  - 'understand es un verbo de estado: I understand, no I''m understanding.'
+  - Gramática
+- - ¿Cuándo es Day of the Dead?
+  - [April 30, February 14, July 4, November 2]
+  - 3
+  - 'Day of the Dead: November 2.'
+  - Vocabulario
+- - ¿Cuándo es Mexican Independence Day?
+  - [December 31, May 10, September 16, April 30]
+  - 2
+  - 'Mexican Independence Day: September 16.'
+  - Vocabulario
+- - ¿Cuándo es Christmas?
+  - [November 2, July 4, September 16, December 25]
+  - 3
+  - 'Christmas: December 25.'
+  - Vocabulario
+- - ¿Cuándo es Halloween?
+  - [December 31, October 31, April 30, May 10]
+  - 1
+  - 'Halloween: October 31.'
+  - Vocabulario
+- - ¿Cuándo es Valentine's Day?
+  - [July 4, February 14, November 2, October 31]
+  - 1
+  - 'Valentine''s Day: February 14.'
+  - Vocabulario
+- - ¿Cuándo es New Year's Eve?
+  - [February 14, November 2, December 31, July 4]
+  - 2
+  - 'New Year''s Eve: December 31.'
+  - Vocabulario
+- - ¿Cuándo es Mother's Day in Mexico?
+  - [July 4, December 31, October 31, May 10]
+  - 3
+  - 'Mother''s Day in Mexico: May 10.'
+  - Vocabulario
+- - ¿Cuándo es Children's Day in Mexico?
+  - [April 30, February 14, October 31, July 4]
+  - 0
+  - 'Children''s Day in Mexico: April 30.'
+  - Vocabulario
+- - ¿Cuándo es US Independence Day?
+  - [December 31, May 10, October 31, July 4]
+  - 3
+  - 'US Independence Day: July 4.'
+  - Vocabulario
+- - 'Completa: ___ are you doing? — I''m cooking.'
+  - [What, Who, When, Why]
+  - 0
+  - What.
+  - Gramática
+- - 'Completa: ___ is she going? — To the park.'
+  - [Where, Who, When, What]
+  - 0
+  - Where.
+  - Gramática
+- - 'Completa: ___ are you wearing a hat? — Because it''s sunny.'
+  - [Who, What, Why, Where]
+  - 2
+  - Why.
+  - Gramática
+- - 'Completa: ___ is it like today? — It''s windy. (the weather)'
+  - [When, Where, What, Why]
+  - 2
+  - What.
+  - Gramática
+- - «Mañana visitamos a mis abuelos (ya está planeado).» se dice…
+  - [We visit my grandparents yesterday., We're visiting my grandparents tomorrow., We're visit my grandparents tomorrow., We visiting my grandparents tomorrow.]
+  - 1
+  - 'Correcto: We''re visiting my grandparents tomorrow.'
+  - Gramática
+- - «¿Qué estás haciendo ahora?» se dice…
+  - ['What are you do now?', 'What do you doing now?', 'What are you doing now?', 'What you are doing now?']
+  - 2
+  - 'Correcto: What are you doing now?'
+  - Gramática
+- - «Estoy ayudando a mi mamá.» se dice…
+  - [I am helps my mom., I helping my mom., I'm helping my mom., I'm help my mom.]
+  - 2
+  - 'Correcto: I''m helping my mom.'
+  - Gramática
+- - ¿Cuál oración está en el orden correcto?
+  - [what are doing you now right, what doing are right you now, what you are right doing now, what are you doing right now]
+  - 3
+  - What are you doing right now. Presente continuo para lo que pasa ahora.
+  - Oraciones
+- - ¿Cuál oración está en el orden correcto?
+  - [I'm helping my mom in the kitchen, I'm my helping in mom the kitchen, I'm mom helping my in kitchen the, I'm my helping in the mom kitchen]
+  - 0
+  - I'm helping my mom in the kitchen. Be + verbo-ing.
+  - Oraciones
+- - ¿Cuál oración está en el orden correcto?
+  - [we're my visiting tomorrow grandparents, we're visiting my grandparents tomorrow, we're visiting tomorrow grandparents my, we're grandparents my visiting tomorrow]
+  - 1
+  - We're visiting my grandparents tomorrow. Continuo para planes ya organizados.
+  - Oraciones
+- - ¿Cuál oración está en el orden correcto?
+  - [I usually wear a uniform, I a wear usually uniform, I wear usually uniform a, I usually uniform a wear]
+  - 0
+  - I usually wear a uniform. Presente simple para hábitos.
+  - Oraciones
+- - ¿Cuál oración está en el orden correcto?
+  - [why wearing you are a hat, why you are a wearing hat, why are you wearing a hat, why you are hat wearing a]
+  - 2
+  - Why are you wearing a hat. Why pregunta la razón.
+  - Oraciones
+- - ¿Cuál oración está en el orden correcto?
+  - [what's the weather like today, what's weather the today like, what's like the today weather, what's like weather the today]
+  - 0
+  - What's the weather like today. Así se pregunta por el clima.
+  - Oraciones
+- - 'Pasado de «wear»:'
+  - [wearred, weard, worn, wore]
+  - 3
+  - wear → wore → worn (irregular).
+  - Verbos
+- - 'Participio de «wear»:'
+  - [wearing, worn, weard, weared]
+  - 1
+  - wear → wore → worn.
+  - Verbos
+- - «wore» es el pasado de…
+  - [blow, snow, celebrate, wear]
+  - 3
+  - wear → wore.
+  - Verbos
+- - ¿Qué significa el verbo «wear»?
+  - [llover, visitar, llevar puesto, soplar]
+  - 2
+  - wear = llevar puesto.
+  - Verbos
+- - 'Forma -ing de «wear»:'
+  - [weareing, wearring, wearing, wears]
+  - 2
+  - wear → wearing.
+  - Verbos
+- - '«wear» con he/she/it:'
+  - [weares, wearies, wear, wears]
+  - 3
+  - he/she/it wears.
+  - Verbos
+- - 'Pasado de «rain»:'
+  - [rain, raining, rained, raind]
+  - 2
+  - rain → rained → rained (regular).
+  - Verbos
+- - 'Participio de «rain»:'
+  - [rains, raining, rainned, rained]
+  - 3
+  - rain → rained → rained.
+  - Verbos
+- - «rained» es el pasado de…
+  - [celebrate, visit, snow, rain]
+  - 3
+  - rain → rained.
+  - Verbos
+- - ¿Qué significa el verbo «rain»?
+  - [visitar, celebrar, llevar puesto, llover]
+  - 3
+  - rain = llover.
+  - Verbos
+- - 'Forma -ing de «rain»:'
+  - [raineing, rainning, rains, raining]
+  - 3
+  - rain → raining.
+  - Verbos
+- - '«rain» con he/she/it:'
+  - [raines, rain, rains, rainies]
+  - 2
+  - he/she/it rains.
+  - Verbos
+- - 'Pasado de «snow»:'
+  - [snowd, snowwed, snows, snowed]
+  - 3
+  - snow → snowed → snowed (regular).
+  - Verbos
+- - 'Participio de «snow»:'
+  - [snowd, snowwed, snowed, snowen]
+  - 2
+  - snow → snowed → snowed.
+  - Verbos
+- - «snowed» es el pasado de…
+  - [blow, rain, snow, wear]
+  - 2
+  - snow → snowed.
+  - Verbos
+- - ¿Qué significa el verbo «snow»?
+  - [llevar puesto, visitar, celebrar, nevar]
+  - 3
+  - snow = nevar.
+  - Verbos
+- - 'Forma -ing de «snow»:'
+  - [snows, snoweing, snowing, snowwing]
+  - 2
+  - snow → snowing.
+  - Verbos
+- - '«snow» con he/she/it:'
+  - [snows, snow, snowes, snowies]
+  - 0
+  - he/she/it snows.
+  - Verbos
+- - 'Pasado de «visit»:'
+  - [visiting, visited, visit, visitd]
+  - 1
+  - visit → visited → visited (regular).
+  - Verbos
+- - 'Participio de «visit»:'
+  - [visited, visits, visiten, visiting]
+  - 0
+  - visit → visited → visited.
+  - Verbos
+- - «visited» es el pasado de…
+  - [wear, rain, visit, celebrate]
+  - 2
+  - visit → visited.
+  - Verbos
+- - ¿Qué significa el verbo «visit»?
+  - [visitar, nevar, llevar puesto, soplar]
+  - 0
+  - visit = visitar.
+  - Verbos
+- - 'Forma -ing de «visit»:'
+  - [visits, visiting, visiteing, visitting]
+  - 1
+  - visit → visiting.
+  - Verbos
+- - '«visit» con he/she/it:'
+  - [visites, visities, visits, visit]
+  - 2
+  - he/she/it visits.
+  - Verbos
+- - 'Pasado de «celebrate»:'
+  - [celebrates, celebrate, celebrateed, celebrated]
+  - 3
+  - celebrate → celebrated → celebrated (regular).
+  - Verbos
+- - 'Participio de «celebrate»:'
+  - [celebrateed, celebrateing, celebrated, celebrateen]
+  - 2
+  - celebrate → celebrated → celebrated.
+  - Verbos
+- - «celebrated» es el pasado de…
+  - [blow, rain, wear, celebrate]
+  - 3
+  - celebrate → celebrated.
+  - Verbos
+- - ¿Qué significa el verbo «celebrate»?
+  - [llevar puesto, celebrar, llover, nevar]
+  - 1
+  - celebrate = celebrar.
+  - Verbos
+- - 'Forma -ing de «celebrate»:'
+  - [celebrating, celebrateing, celebrateeing, celebrates]
+  - 0
+  - celebrate → celebrating.
+  - Verbos
+- - '«celebrate» con he/she/it:'
+  - [celebratees, celebrates, celebrate, celebrateies]
+  - 1
+  - he/she/it celebrates.
+  - Verbos
+- - 'Pasado de «blow»:'
+  - [blew, blown, blowd, blow]
+  - 0
+  - blow → blew → blown (irregular).
+  - Verbos
+- - 'Participio de «blow»:'
+  - [blew, blowing, blowd, blown]
+  - 3
+  - blow → blew → blown.
+  - Verbos
+- - «blew» es el pasado de…
+  - [wear, blow, rain, celebrate]
+  - 1
+  - blow → blew.
+  - Verbos
+- - ¿Qué significa el verbo «blow»?
+  - [visitar, nevar, celebrar, soplar]
+  - 3
+  - blow = soplar.
+  - Verbos
+- - 'Forma -ing de «blow»:'
+  - [bloweing, blows, blowwing, blowing]
+  - 3
+  - blow → blowing.
+  - Verbos
+- - '«blow» con he/she/it:'
+  - [blow, blows, blowes, blowies]
+  - 1
+  - he/she/it blows.
+  - Verbos
+- - ¿Qué significa «sunny»?
+  - [audífonos, soleado, videojuegos, fuegos artificiales]
+  - 1
+  - sunny = soleado.
+  - Vocabulario
+- - ¿Cómo se dice «soleado» en inglés?
+  - [small talk, sheet of paper, right, sunny]
+  - 3
+  - soleado = sunny.
+  - Vocabulario
+- - ¿Qué es esto en inglés? ☀️
+  - [candles, birthday cake, snowy, sunny]
+  - 3
+  - ☀️ = sunny (soleado).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (soleado)
+  - [snuny, sunyn, sunny, senny]
+  - 2
+  - Se escribe sunny.
+  - Ortografía
+- - ¿Qué letra falta? s_nny (soleado)
+  - [w, u, i, y]
+  - 1
+  - Se escribe sunny.
+  - Ortografía
+- - ¿Qué significa «cloudy»?
+  - [nublado, desfile, nevado, batería]
+  - 0
+  - cloudy = nublado.
+  - Vocabulario
+- - ¿Cómo se dice «nublado» en inglés?
+  - [weather, bank, cloudy, mountain]
+  - 2
+  - nublado = cloudy.
+  - Vocabulario
+- - ¿Qué es esto en inglés? ☁️
+  - [rainy, cloudy, turkey, candles]
+  - 1
+  - ☁️ = cloudy (nublado).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (nublado)
+  - [cliudy, clloudy, cleudy, cloudy]
+  - 3
+  - Se escribe cloudy.
+  - Ortografía
+- - ¿Qué letra falta? cloud_ (nublado)
+  - [t, v, y, a]
+  - 2
+  - Se escribe cloudy.
+  - Ortografía
+- - ¿Qué significa «rainy»?
+  - [pavo, cuarto, lluvioso, otoño]
+  - 2
+  - rainy = lluvioso.
+  - Vocabulario
+- - ¿Cómo se dice «lluvioso» en inglés?
+  - [rainy, lunch box, birthday cake, windy]
+  - 0
+  - lluvioso = rainy.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🌧️
+  - [turkey, heart, cold, rainy]
+  - 3
+  - 🌧️ = rainy (lluvioso).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (lluvioso)
+  - [ruiny, rainny, rainy, rauny]
+  - 2
+  - Se escribe rainy.
+  - Ortografía
+- - ¿Qué letra falta? ra_ny (lluvioso)
+  - [t, g, a, i]
+  - 3
+  - Se escribe rainy.
+  - Ortografía
+- - ¿Qué significa «snowy»?
+  - [celular, nevado, trompeta, divertido]
+  - 1
+  - snowy = nevado.
+  - Vocabulario
+- - ¿Cómo se dice «nevado» en inglés?
+  - [present, snowy, fall, clouds]
+  - 1
+  - nevado = snowy.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🌨️
+  - [skull, rainy, Easter egg, snowy]
+  - 3
+  - 🌨️ = snowy (nevado).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (nevado)
+  - [snnowy, snoyw, snowy, snwoy]
+  - 2
+  - Se escribe snowy.
+  - Ortografía
+- - ¿Qué letra falta? sn_wy (nevado)
+  - [o, b, e, g]
+  - 0
+  - Se escribe snowy.
+  - Ortografía
+- - ¿Qué significa «windy»?
+  - [miércoles, tarea, celular, ventoso]
+  - 3
+  - windy = ventoso.
+  - Vocabulario
+- - ¿Cómo se dice «ventoso» en inglés?
+  - [money, windy, quarter, weather]
+  - 1
+  - ventoso = windy.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🌬️
+  - [windy, Christmas tree, birthday cake, rainy]
+  - 0
+  - 🌬️ = windy (ventoso).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (ventoso)
+  - [windy, wondy, winddy, winyd]
+  - 0
+  - Se escribe windy.
+  - Ortografía
+- - ¿Qué letra falta? wind_ (ventoso)
+  - [t, f, y, v]
+  - 2
+  - Se escribe windy.
+  - Ortografía
+- - ¿Qué significa «foggy»?
+  - [con niebla, hoja de papel, banco, saxofón]
+  - 0
+  - foggy = con niebla.
+  - Vocabulario
+- - ¿Cómo se dice «con niebla» en inglés?
+  - [bus station, happier, foggy, warm]
+  - 2
+  - con niebla = foggy.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🌫️
+  - [windy, foggy, Easter egg, turkey]
+  - 1
+  - 🌫️ = foggy (con niebla).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (con niebla)
+  - [figgy, fogyg, foggy, feggy]
+  - 2
+  - Se escribe foggy.
+  - Ortografía
+- - ¿Qué letra falta? fo_gy (con niebla)
+  - [g, b, a, l]
+  - 0
+  - Se escribe foggy.
+  - Ortografía
+- - ¿Qué significa «storm»?
+  - [tormenta, miércoles, botella de agua, húmedo]
+  - 0
+  - storm = tormenta.
+  - Vocabulario
+- - ¿Cómo se dice «tormenta» en inglés?
+  - [dance, storm, dry, small talk]
+  - 1
+  - tormenta = storm.
+  - Vocabulario
+- - ¿Qué es esto en inglés? ⛈️
+  - [foggy, Christmas tree, candles, storm]
+  - 3
+  - ⛈️ = storm (tormenta).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (tormenta)
+  - [sotrm, storm, sturm, ctorm]
+  - 1
+  - Se escribe storm.
+  - Ortografía
+- - ¿Qué letra falta? stor_ (tormenta)
+  - [n, o, v, m]
+  - 3
+  - Se escribe storm.
+  - Ortografía
+- - ¿Qué significa «hot»?
+  - [caluroso, bailar, botella de agua, jueves]
+  - 0
+  - hot = caluroso.
+  - Vocabulario
+- - ¿Cómo se dice «caluroso» en inglés?
+  - [college, job, Easter egg, hot]
+  - 3
+  - caluroso = hot.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🥵
+  - [skull, hot, storm, Easter egg]
+  - 1
+  - 🥵 = hot (caluroso).
+  - Vocabulario
+- - ¿Qué significa «cold»?
+  - [aburrido, más caluroso, llaves, frío]
+  - 3
+  - cold = frío.
+  - Vocabulario
+- - ¿Cómo se dice «frío» en inglés?
+  - [cold, Christmas tree, keys, photos]
+  - 0
+  - frío = cold.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🥶
+  - [heart, turkey, cold, storm]
+  - 2
+  - 🥶 = cold (frío).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (frío)
+  - [cald, culd, cold, codl]
+  - 2
+  - Se escribe cold.
+  - Ortografía
+- - ¿Qué letra falta? col_ (frío)
+  - [v, d, g, h]
+  - 1
+  - Se escribe cold.
+  - Ortografía
+- - ¿Qué significa «warm»?
+  - [esta noche, templado, derecho, el mejor]
+  - 1
+  - warm = templado.
+  - Vocabulario
+- - ¿Cómo se dice «templado» en inglés?
+  - [skull, church, warm, vacuum]
+  - 2
+  - templado = warm.
+  - Vocabulario
+- - ¿Cuál está bien escrita? (templado)
+  - [werm, wram, warm, wirm]
+  - 2
+  - Se escribe warm.
+  - Ortografía
+- - ¿Qué letra falta? w_rm (templado)
+  - [y, w, k, a]
+  - 3
+  - Se escribe warm.
+  - Ortografía
+- - ¿Qué significa «cool»?
+  - [derecha, fresco, al extranjero, iglesia]
+  - 1
+  - cool = fresco.
+  - Vocabulario
+- - ¿Cómo se dice «fresco» en inglés?
+  - [job, mountain, cool, wallet]
+  - 2
+  - fresco = cool.
+  - Vocabulario
+- - ¿Cuál está bien escrita? (fresco)
+  - [cool, ciol, coel, caol]
+  - 0
+  - Se escribe cool.
+  - Ortografía
+- - ¿Qué letra falta? co_l (fresco)
+  - [o, s, u, h]
+  - 0
+  - Se escribe cool.
+  - Ortografía
+- - ¿Qué significa «freezing»?
+  - [banco, credencial, tormenta, helado]
+  - 3
+  - freezing = helado.
+  - Vocabulario
+- - ¿Cómo se dice «helado» en inglés?
+  - [Thursday, bank, freezing, lunch box]
+  - 2
+  - helado = freezing.
+  - Vocabulario
+- - ¿Cuál está bien escrita? (helado)
+  - [frreezing, freezing, ferezing, freezign]
+  - 1
+  - Se escribe freezing.
+  - Ortografía
+- - ¿Qué letra falta? fr_ezing (helado)
+  - [d, e, g, v]
+  - 1
+  - Se escribe freezing.
+  - Ortografía
+- - ¿Qué significa «humid»?
+  - [cuatrimestre, hoja de papel, ventoso, húmedo]
+  - 3
+  - humid = húmedo.
+  - Vocabulario
+- - ¿Cómo se dice «húmedo» en inglés?
+  - [piano, cold, movie theater, humid]
+  - 3
+  - húmedo = humid.
+  - Vocabulario
+- - ¿Cuál está bien escrita? (húmedo)
+  - [humud, humdi, hmuid, humid]
+  - 3
+  - Se escribe humid.
+  - Ortografía
+- - ¿Qué letra falta? hu_id (húmedo)
+  - [f, a, t, m]
+  - 3
+  - Se escribe humid.
+  - Ortografía
+- - ¿Qué significa «dry»?
+  - [semáforo, seco, fotos, relajante]
+  - 1
+  - dry = seco.
+  - Vocabulario
+- - ¿Cómo se dice «seco» en inglés?
+  - [dry, term, trash, charger]
+  - 0
+  - seco = dry.
+  - Vocabulario
+- - ¿Qué significa «fireworks»?
+  - [con niebla, jueves, fuegos artificiales, barrer]
+  - 2
+  - fireworks = fuegos artificiales.
+  - Vocabulario
+- - ¿Cómo se dice «fuegos artificiales» en inglés?
+  - [bike, water bottle, left, fireworks]
+  - 3
+  - fuegos artificiales = fireworks.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🎆
+  - [rainy, fireworks, heart, snowy]
+  - 1
+  - 🎆 = fireworks (fuegos artificiales).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (fuegos artificiales)
+  - [firewworks, fireworkc, fireworks, firewroks]
+  - 2
+  - Se escribe fireworks.
+  - Ortografía
+- - ¿Qué letra falta? fi_eworks (fuegos artificiales)
+  - [g, r, k, l]
+  - 1
+  - Se escribe fireworks.
+  - Ortografía
+- - ¿Qué significa «costume»?
+  - [disfraz, acampar, bici, primavera]
+  - 0
+  - costume = disfraz.
+  - Vocabulario
+- - ¿Cómo se dice «disfraz» en inglés?
+  - [corner, costume, drive, drums]
+  - 1
+  - disfraz = costume.
+  - Vocabulario
+- - ¿Cuál está bien escrita? (disfraz)
+  - [costume, custume, castume, csotume]
+  - 0
+  - Se escribe costume.
+  - Ortografía
+- - ¿Qué letra falta? cos_ume (disfraz)
+  - [d, t, g, u]
+  - 1
+  - Se escribe costume.
+  - Ortografía
+- - ¿Qué significa «pumpkin»?
+  - [verano, calabaza, saxofón, trompeta]
+  - 1
+  - pumpkin = calabaza.
+  - Vocabulario
+- - ¿Cómo se dice «calabaza» en inglés?
+  - [supermarket, pumpkin, midnight, relaxing]
+  - 1
+  - calabaza = pumpkin.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🎃
+  - [Easter egg, pumpkin, present, cold]
+  - 1
+  - 🎃 = pumpkin (calabaza).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (calabaza)
+  - [pumpkun, pumpcin, pempkin, pumpkin]
+  - 3
+  - Se escribe pumpkin.
+  - Ortografía
+- - ¿Qué letra falta? pump_in (calabaza)
+  - [k, o, c, b]
+  - 0
+  - Se escribe pumpkin.
+  - Ortografía
+- - ¿Qué significa «turkey»?
+  - [ajedrez, templado, pavo, jueves]
+  - 2
+  - turkey = pavo.
+  - Vocabulario
+- - ¿Cómo se dice «pavo» en inglés?
+  - [photos, cold, traffic lights, turkey]
+  - 3
+  - pavo = turkey.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🦃
+  - [fireworks, present, candles, turkey]
+  - 3
+  - 🦃 = turkey (pavo).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (pavo)
+  - [trukey, torkey, turrkey, turkey]
+  - 3
+  - Se escribe turkey.
+  - Ortografía
+- - ¿Qué letra falta? tu_key (pavo)
+  - [s, y, w, r]
+  - 3
+  - Se escribe turkey.
+  - Ortografía
+- - ¿Qué significa «Christmas tree»?
+  - [botella de agua, huevo de Pascua, árbol de Navidad, febrero]
+  - 2
+  - Christmas tree = árbol de Navidad.
+  - Vocabulario
+- - ¿Cómo se dice «árbol de Navidad» en inglés?
+  - [Christmas tree, hospital, the worst, weekend]
+  - 0
+  - árbol de Navidad = Christmas tree.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🎄
+  - [candles, skull, turkey, Christmas tree]
+  - 3
+  - 🎄 = Christmas tree (árbol de Navidad).
+  - Vocabulario
+- - ¿Qué significa «present»?
+  - [medianoche, regalo, más lejos, calavera]
+  - 1
+  - present = regalo.
+  - Vocabulario
+- - ¿Cómo se dice «regalo» en inglés?
+  - [present, spring, bus station, post office]
+  - 0
+  - regalo = present.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🎁
+  - [present, fireworks, foggy, cold]
+  - 0
+  - 🎁 = present (regalo).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (regalo)
+  - [presnet, present, prisent, presant]
+  - 1
+  - Se escribe present.
+  - Ortografía
+- - ¿Qué letra falta? presen_ (regalo)
+  - [t, s, g, v]
+  - 0
+  - Se escribe present.
+  - Ortografía
+- - ¿Qué significa «candles»?
+  - [velas, caluroso, huevo de Pascua, cartera]
+  - 0
+  - candles = velas.
+  - Vocabulario
+- - ¿Cómo se dice «velas» en inglés?
+  - [rocket, candles, Thursday, drugstore]
+  - 1
+  - velas = candles.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🕯️
+  - [candles, fireworks, sunny, Christmas tree]
+  - 0
+  - 🕯️ = candles (velas).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (velas)
+  - [candles, candels, sandles, cundles]
+  - 0
+  - Se escribe candles.
+  - Ortografía
+- - ¿Qué letra falta? candle_ (velas)
+  - [f, s, n, u]
+  - 1
+  - Se escribe candles.
+  - Ortografía
+- - ¿Qué significa «birthday cake»?
+  - [pastel de cumpleaños, más barato, lunes, el mejor]
+  - 0
+  - birthday cake = pastel de cumpleaños.
+  - Vocabulario
+- - ¿Cómo se dice «pastel de cumpleaños» en inglés?
+  - [photos, piano, birthday cake, vacuum]
+  - 2
+  - pastel de cumpleaños = birthday cake.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🎂
+  - [storm, hot, birthday cake, present]
+  - 2
+  - 🎂 = birthday cake (pastel de cumpleaños).
+  - Vocabulario
+- - ¿Qué significa «skull»?
+  - [calavera, nublado, el mejor, océano]
+  - 0
+  - skull = calavera.
+  - Vocabulario
+- - ¿Cómo se dice «calavera» en inglés?
+  - [hospital, monument, skull, humid]
+  - 2
+  - calavera = skull.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 💀
+  - [skull, storm, hot, turkey]
+  - 0
+  - 💀 = skull (calavera).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (calavera)
+  - [skull, ckull, skall, sukll]
+  - 0
+  - Se escribe skull.
+  - Ortografía
+- - ¿Qué letra falta? sk_ll (calavera)
+  - [m, b, u, y]
+  - 2
+  - Se escribe skull.
+  - Ortografía
+- - ¿Qué significa «parade»?
+  - [ajedrez, desfile, natación, audífonos]
+  - 1
+  - parade = desfile.
+  - Vocabulario
+- - ¿Cómo se dice «desfile» en inglés?
+  - [boss, hospital, fall, parade]
+  - 3
+  - desfile = parade.
+  - Vocabulario
+- - ¿Cuál está bien escrita? (desfile)
+  - [parode, pirade, parade, perade]
+  - 2
+  - Se escribe parade.
+  - Ortografía
+- - ¿Qué letra falta? para_e (desfile)
+  - [d, w, k, s]
+  - 0
+  - Se escribe parade.
+  - Ortografía
+- - ¿Qué significa «Easter egg»?
+  - [cuatrimestre, huevo de Pascua, barrer, el mejor]
+  - 1
+  - Easter egg = huevo de Pascua.
+  - Vocabulario
+- - ¿Cómo se dice «huevo de Pascua» en inglés?
+  - [Monday, post office, February, Easter egg]
+  - 3
+  - huevo de Pascua = Easter egg.
+  - Vocabulario
+- - ¿Qué es esto en inglés? 🥚
+  - [cloudy, cold, fireworks, Easter egg]
+  - 3
+  - 🥚 = Easter egg (huevo de Pascua).
+  - Vocabulario
+- - ¿Qué significa «heart»?
+  - [húmedo, corazón, templado, nevado]
+  - 1
+  - heart = corazón.
+  - Vocabulario
+- - ¿Cómo se dice «corazón» en inglés?
+  - [warm, drive, summer, heart]
+  - 3
+  - corazón = heart.
+  - Vocabulario
+- - ¿Qué es esto en inglés? ❤️
+  - [windy, hot, skull, heart]
+  - 3
+  - ❤️ = heart (corazón).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (corazón)
+  - [heart, herat, haert, hearrt]
+  - 0
+  - Se escribe heart.
+  - Ortografía
+- - ¿Qué letra falta? h_art (corazón)
+  - [l, e, s, t]
+  - 1
+  - Se escribe heart.
+  - Ortografía
+vof:
+- ['Para el clima se usa it: It''s raining.', true, Nunca se omite el sujeto.]
+- [Want y like se usan mucho en continuo., false, Son verbos de estado; casi nunca van en continuo.]
+- [El presente continuo puede expresar planes futuros., true, We're visiting my grandparents tomorrow.]
+- [Congratulations se usa para felicitar un cumpleaños., false, En cumpleaños se dice Happy birthday!]
+- [Why y because son la misma palabra., false, Why pregunta; because responde.]
+- [Halloween es el 31 de octubre., true, Con disfraces y trick-or-treating.]
+- ['Freezing significa helado, muy frío.', true, Más frío que cold.]
+- [She works from home this week usa bien el continuo., false, 'Es temporal: She''s working from home this week.']
+- [Make a wish es pedir un deseo., true, Antes de soplar las velas.]
+- [En EE. UU. la temperatura se da en grados Fahrenheit., true, 77 °F son 25 °C.]
+- [«I'm running» está en presente continuo., true, am + running.]
+- [«I'm eating» está en presente continuo., true, am + eating.]
+- [«I'm reading» está en presente continuo., true, am + reading.]
+- [«I'm swimming» está en presente continuo., true, am + swimming.]
+- [«I'm playing» está en presente continuo., true, am + playing.]
+- [«I'm cooking» está en presente continuo., true, am + cooking.]
+- [Es natural decir «I'm prefering it»., false, 'prefer casi nunca va en continuo: I prefer it.']
+- [Es natural decir «I'm loving it»., false, 'love casi nunca va en continuo: I love it.']
+- [Es natural decir «I'm knowing it»., false, 'know casi nunca va en continuo: I know it.']
+- [Es natural decir «I'm understanding it»., false, 'understand casi nunca va en continuo: I understand it.']
+- [Foggy significa «con niebla»., true, fog = niebla.]
+- [Para el clima se dice «It makes cold»., false, Se dice It's cold.]
+- [Thanksgiving en EE. UU. es el cuarto jueves de noviembre., true, Así es.]
+- [Look! It's raining. usa presente continuo porque pasa ahora., true, Look! indica que pasa en este momento.]
+- [«wear» es un verbo regular., false, 'wear → wore: irregular, no se forma con -ed.']
+- [El pasado de «wear» es «wore»., true, wear → wore.]
+- [El participio de «wear» es «worn»., true, wear → wore → worn.]
+- [«rain» es un verbo regular., true, 'rain → rained: regular, termina en -ed.']
+- [El pasado de «rain» es «raind»., false, Es rained.]
+- [El participio de «rain» es «rained»., true, rain → rained → rained.]
+- [«snow» es un verbo regular., true, 'snow → snowed: regular, termina en -ed.']
+- [El pasado de «snow» es «snowed»., true, snow → snowed.]
+- [El participio de «snow» es «snowed»., true, snow → snowed → snowed.]
+- [«visit» es un verbo regular., true, 'visit → visited: regular, termina en -ed.']
+- [El pasado de «visit» es «visiting»., false, Es visited.]
+- [El participio de «visit» es «visited»., true, visit → visited → visited.]
+- [«celebrate» es un verbo regular., true, 'celebrate → celebrated: regular, termina en -ed.']
+- [El pasado de «celebrate» es «celebrated»., true, celebrate → celebrated.]
+- [El participio de «celebrate» es «celebrated»., true, celebrate → celebrated → celebrated.]
+- [«blow» es un verbo regular., false, 'blow → blew: irregular, no se forma con -ed.']
+- [El pasado de «blow» es «blown»., false, Es blew.]
+- [El participio de «blow» es «blown»., true, blow → blew → blown.]
+- [«sunny» significa «soleado»., true, sunny = soleado.]
+- [«cloudy» significa «mediodía»., false, cloudy significa nublado.]
+- [«rainy» significa «lluvioso»., true, rainy = lluvioso.]
+- [«snowy» significa «jueves»., false, snowy significa nevado.]
+- [«windy» significa «ventoso»., true, windy = ventoso.]
+- [«foggy» significa «trompeta»., false, foggy significa con niebla.]
+- [«storm» significa «tormenta»., true, storm = tormenta.]
+- [«hot» significa «cuatrimestre»., false, hot significa caluroso.]
+- [«cold» significa «frío»., true, cold = frío.]
+- [«warm» significa «divertido»., false, warm significa templado.]
+- [«cool» significa «fresco»., true, cool = fresco.]
+- [«freezing» significa «árbol de Navidad»., false, freezing significa helado.]
+- [«humid» significa «húmedo»., true, humid = húmedo.]
+- [«dry» significa «lunes»., false, dry significa seco.]
+- [«fireworks» significa «fuegos artificiales»., true, fireworks = fuegos artificiales.]
+- [«costume» significa «jefe»., false, costume significa disfraz.]
+- [«pumpkin» significa «calabaza»., true, pumpkin = calabaza.]
+- [«turkey» significa «plática ligera»., false, turkey significa pavo.]
+- [«Christmas tree» significa «árbol de Navidad»., true, Christmas tree = árbol de Navidad.]
+- [«present» significa «universidad»., false, present significa regalo.]
+- [«candles» significa «velas»., true, candles = velas.]
+- [«birthday cake» significa «al extranjero»., false, birthday cake significa pastel de cumpleaños.]
+- [«skull» significa «calavera»., true, skull = calavera.]
+- [«parade» significa «celular»., false, parade significa desfile.]

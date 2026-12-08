@@ -915,6 +915,25 @@ def libro_ingles():
     return caps
 
 
+def preguntas_ingles():
+    """Banco de 300 preguntas por capítulo del libro de inglés (contenido/preguntas-ingles/cap-NN.yaml,
+    lo genera herramientas/preguntas/genera.py). Se escribe un JSON por capítulo en docs/preguntas/ para que
+    juegos.js lo baje solo cuando hace falta (no va dentro de juegos.html). Devuelve {n: "preguntas/cap-NN.json?v=huella"}."""
+    carpeta = CONTENIDO / "preguntas-ingles"
+    if not carpeta.exists():
+        return {}
+    dest = SALIDA / "preguntas"
+    dest.mkdir(exist_ok=True)
+    rutas = {}
+    for f in sorted(carpeta.glob("cap-*.yaml")):
+        d = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        texto = json.dumps({"n": d.get("n"), "q": d.get("preguntas", []), "v": d.get("vof", [])}, ensure_ascii=False, separators=(",", ":"))
+        nombre = f.stem + ".json"
+        (dest / nombre).write_text(texto, encoding="utf-8")
+        rutas[str(d.get("n"))] = f"preguntas/{nombre}?v={hashlib.md5(texto.encode()).hexdigest()[:8]}"
+    return rutas
+
+
 def construir_juegos(datos):
     datos = dict(datos)
     memo = []
@@ -927,6 +946,7 @@ def construir_juegos(datos):
     datos["escribe"] = [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in datos.get("escribe", [])]
     datos["habla"] = {k: [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in v] for k, v in datos.get("habla", {}).items()}
     datos["libro"] = libro_ingles()
+    datos["banco"] = preguntas_ingles()
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
@@ -1591,8 +1611,12 @@ def construir_sw():
     huella = hashlib.md5(json.dumps(huellas, sort_keys=True).encode() + b"".join(
         (SALIDA / (p if p != "./" else "index.html")).read_bytes() for p in paginas)).hexdigest()[:10]
     texto = (ESTATICOS / "sw-plantilla.js").read_text(encoding="utf-8")
+    # Bancos de preguntas del libro de inglés: no se bajan de antemano (pesan), pero si el teléfono ya tenía
+    # uno con la misma huella (?v=) se pasa a la copia nueva para que siga funcionando sin internet.
+    preguntas = sorted(f"preguntas/{f.name}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}" for f in (SALIDA / "preguntas").glob("*.json")) if (SALIDA / "preguntas").exists() else []
     texto = (texto.replace("__VERSION__", huella).replace("__PAGINAS__", json.dumps(paginas))
-             .replace("__ARCHIVOS__", json.dumps(huellas, separators=(",", ":"))))
+             .replace("__ARCHIVOS__", json.dumps(huellas, separators=(",", ":")))
+             .replace("__PREGUNTAS__", json.dumps(preguntas, separators=(",", ":"))))
     (SALIDA / "sw.js").write_text(texto, encoding="utf-8")
 
 

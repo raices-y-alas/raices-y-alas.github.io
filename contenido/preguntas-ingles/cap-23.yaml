@@ -1,0 +1,1328 @@
+# Capítulo 23 · That's Me (C1). 300 preguntas.
+# Generado con herramientas/preguntas/genera.py a partir de contenido/libro-ingles.yaml.
+# preguntas: [pregunta, [opciones], correcta desde 0, explicación, tipo]
+# vof: [afirmación, true/false, explicación]
+n: 23
+titulo: That's Me
+preguntas:
+- - Is this ___? (tuyo)
+  - [your, yours, your's, you]
+  - 1
+  - Possessive pronoun, no apostrophe.
+  - Gramática
+- - The idea was ___.
+  - [her, hers, her's, she]
+  - 1
+  - 'Pronoun: hers.'
+  - Gramática
+- - A friend of ___. (de ella)
+  - [her, hers, she, her's]
+  - 1
+  - A friend of hers.
+  - Gramática
+- - 'Correct adjective order:'
+  - [an Italian old beautiful jacket, a beautiful old Italian leather jacket, a leather beautiful Italian old jacket, an old leather beautiful Italian jacket]
+  - 1
+  - Opinion, age, origin, material.
+  - Gramática
+- - She ___ a shower right now.
+  - [has, is having, haves, having]
+  - 1
+  - Have as an activity can be continuous.
+  - Gramática
+- - This soup ___ great.
+  - [is tasting, tastes, taste, tasting]
+  - 1
+  - 'Taste as a quality: present simple.'
+  - Gramática
+- - She may not come means…
+  - [No debe venir, Puede que no venga, No puede venir, No vendrá]
+  - 1
+  - May not = possibility.
+  - Gramática
+- - Blue-eyed means…
+  - [de ojos azules, con ojos morados, ojos tristes, ciego]
+  - 0
+  - Adjective + noun-ed.
+  - Gramática
+- - A blended family is…
+  - [familia numerosa, familia reconstituida, familia política, familia adoptiva]
+  - 1
+  - Parents with children from earlier relationships.
+  - Gramática
+- - Prices ___ every month.
+  - [rise, are rising, rises, risen]
+  - 1
+  - 'Changing trends: present continuous.'
+  - Gramática
+- - 'Complete: Is this ___? (tuyo)'
+  - [your, your's, yours, yours']
+  - 2
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Complete: The idea was ___. (de ella)'
+  - [hers, her's, hers', her]
+  - 0
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Complete: A friend of ___. (mío)'
+  - [me, my, mines, mine]
+  - 3
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Complete: That car is ___. (de ellos)'
+  - [theirs, their, theirs', their's]
+  - 0
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Complete: The red bag is ___. (de nosotros)'
+  - [our's, ours', our, ours]
+  - 3
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Complete: Is this jacket ___? (de él)'
+  - [his, he's, him, hims]
+  - 0
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Complete: These books are ___. (míos)'
+  - [mines, me, my, mine]
+  - 3
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Complete: The choice is ___. (tuya)'
+  - [yours', your's, your, yours]
+  - 3
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Complete: She''s a cousin of ___. (de nosotros)'
+  - [ours', our, ours, our's]
+  - 2
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Complete: That house is ___. (de ella)'
+  - [hers, hers', her's, her]
+  - 0
+  - Possessive pronouns (mine, yours, his, hers, ours, theirs) replace the noun and never take an apostrophe.
+  - Gramática
+- - 'Correct adjective order:'
+  - [a wooden round small table, a small round wooden table, a round wooden small table, a small wooden round table]
+  - 1
+  - 'Order: opinion → size → age → shape → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a new red nice car, a nice new red car, a nice red new car, a new nice red car]
+  - 1
+  - 'Order: opinion → size → age → shape → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a big old brown dog, an old big brown dog, a brown old big dog, a brown big old dog]
+  - 0
+  - 'Order: opinion → size → age → shape → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a long silk lovely dress, a lovely long silk dress, a silk long lovely dress, a silk lovely long dress]
+  - 1
+  - 'Order: opinion → size → age → shape → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [an expensive black Japanese camera, a Japanese black expensive camera, a black Japanese expensive camera, a black expensive Japanese camera]
+  - 0
+  - 'Order: opinion → size → age → shape → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a little cute white cat, a little white cute cat, a cute little white cat, a cute white little cat]
+  - 2
+  - 'Order: opinion → size → age → shape → color → origin → material → noun.'
+  - Gramática
+- - 'Complete: This soup ___ great.'
+  - [taste, is tasting, tastes, tasting]
+  - 2
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - 'Complete: She ___ a shower right now.'
+  - [has, having, have, is having]
+  - 3
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - 'Complete: I ___ you''re right.'
+  - [thinking, think, thinks, am thinking]
+  - 1
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - 'Complete: I ___ about my vacation.'
+  - ['''m thinking', think, thinks, thinking am]
+  - 0
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - 'Complete: He ___ rude today. (not usual)'
+  - [is, '''s being', be, been]
+  - 1
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - 'Complete: This ___ to me.'
+  - [belonging, is belonging, belong, belongs]
+  - 3
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - 'Complete: Prices ___ every month. (trend)'
+  - [is rise, are rising, rising, rises]
+  - 1
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - 'Complete: He''s always ___ his things everywhere. (annoying)'
+  - [leaving, left, leave, leaves]
+  - 0
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - 'Complete: The train ___ at six. (timetable)'
+  - [leave, leaving, is leave, leaves]
+  - 3
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - 'Complete: I ___ what you mean.'
+  - [see, sees, am seeing, seeing]
+  - 0
+  - State verbs (taste, think = opinion, belong, see = understand) use simple; actions in progress, temporary behavior and trends use continuous.
+  - Gramática
+- - A table made of wood is a ___ table.
+  - [woodish, woody, wooded, wooden]
+  - 3
+  - made of wood → a wooden table.
+  - Vocabulario
+- - A table made of wool is a ___ table.
+  - [woolish, woolen, wooly, wooled]
+  - 1
+  - made of wool → a woolen table.
+  - Vocabulario
+- - A table made of gold is a ___ table.
+  - [golded, goldy, golden, goldish]
+  - 2
+  - made of gold → a golden table.
+  - Vocabulario
+- - A table made of leather is a ___ table.
+  - [leather, leathery, leatherish, leathered]
+  - 0
+  - made of leather → a leather table.
+  - Vocabulario
+- - A table made of cotton is a ___ table.
+  - [cottoned, cotton, cottonish, cottony]
+  - 1
+  - made of cotton → a cotton table.
+  - Vocabulario
+- - A table made of silk is a ___ table.
+  - [silked, silk, silky, silkish]
+  - 1
+  - made of silk → a silk table.
+  - Vocabulario
+- - A table made of glass is a ___ table.
+  - [glassish, glassy, glass, glassed]
+  - 2
+  - made of glass → a glass table.
+  - Vocabulario
+- - A table made of metal is a ___ table.
+  - [metaly, metal, metalish, metaled]
+  - 1
+  - made of metal → a metal table.
+  - Vocabulario
+- - Left-handed means…
+  - [zurdo, torpe, manco, que dejó la mano]
+  - 0
+  - zurdo.
+  - Vocabulario
+- - Well-dressed means…
+  - [con vestido, vestido viejo, sin vestir, bien vestido]
+  - 3
+  - bien vestido.
+  - Vocabulario
+- - Long-haired means…
+  - [con mucho pelo corto, de pelo largo, peludo, calvo]
+  - 1
+  - de pelo largo.
+  - Vocabulario
+- - In-laws are…
+  - [parientes lejanos, abogados, leyes familiares, familia política]
+  - 3
+  - familia política.
+  - Vocabulario
+- - An only child is…
+  - [un niño solitario, el único niño de la escuela, un niño solo, hijo único]
+  - 3
+  - hijo único.
+  - Vocabulario
+- - She may have bought it in India means…
+  - [Puede comprarlo en la India, Seguro lo compró en la India, Debe comprarlo en la India, Quizás lo compró en la India]
+  - 3
+  - may/might = possibility; may have + participle = possibility in the past.
+  - Gramática
+- - It might rain later means…
+  - [Llovió más tarde, No va a llover, Va a llover seguro, Podría llover más tarde]
+  - 3
+  - may/might = possibility; may have + participle = possibility in the past.
+  - Gramática
+- - 'Complete: Can I ___ your pen? (pedir prestado)'
+  - [borrowed, lent, borrow, lended]
+  - 2
+  - borrow = pedir prestado; lend (lent) = prestar.
+  - Gramática
+- - 'Complete: Can you ___ me your pen? (prestar)'
+  - [borrowed, lend, borrow, lended]
+  - 1
+  - borrow = pedir prestado; lend (lent) = prestar.
+  - Gramática
+- - 'Complete: She ___ me $20 last week. (me prestó)'
+  - [lent, lend, borrowed, borrow]
+  - 0
+  - borrow = pedir prestado; lend (lent) = prestar.
+  - Gramática
+- - 'Complete: I ___ a book from the library. (pedí prestado)'
+  - [borrowed, borrow, lend, lent]
+  - 0
+  - borrow = pedir prestado; lend (lent) = prestar.
+  - Gramática
+- - 'Correct adjective order:'
+  - [a new cotton Italian shirt, a Italian new cotton shirt, a new Italian cotton shirt, a Italian cotton new shirt]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a nice Mexican metal box, a Mexican nice metal box, a Mexican metal nice box, a nice metal Mexican box]
+  - 0
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a lovely blue silk dress, a silk blue lovely dress, a blue silk lovely dress, a blue lovely silk dress]
+  - 0
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a metal ugly huge lamp, a huge metal ugly lamp, an ugly huge metal lamp, an ugly metal huge lamp]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a green metal old lamp, a metal old green lamp, an old green metal lamp, an old metal green lamp]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [an old lovely silk dress, a lovely old silk dress, a lovely silk old dress, a silk lovely old dress]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a Mexican wooden new chair, a new Mexican wooden chair, a new wooden Mexican chair, a Mexican new wooden chair]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a metal old white lamp, an old white metal lamp, a white metal old lamp, an old metal white lamp]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a leather Italian white bag, a leather white Italian bag, a white leather Italian bag, a white Italian leather bag]
+  - 3
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a metal black big box, a big black metal box, a black big metal box, a metal big black box]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a red new silk scarf, a new red silk scarf, a new silk red scarf, a silk new red scarf]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a nice young leather bag, a young nice leather bag, a young leather nice bag, a nice leather young bag]
+  - 0
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a young wooden Japanese table, a wooden Japanese young table, a Japanese young wooden table, a young Japanese wooden table]
+  - 3
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a metal Italian lovely lamp, a Italian metal lovely lamp, a Italian lovely metal lamp, a lovely Italian metal lamp]
+  - 3
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a small leather French jacket, a leather French small jacket, a small French leather jacket, a French small leather jacket]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a silk old black scarf, an old black silk scarf, a black silk old scarf, an old silk black scarf]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a young metal beautiful box, a metal young beautiful box, a beautiful young metal box, a young beautiful metal box]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a blue Italian wooden chair, a blue wooden Italian chair, a wooden Italian blue chair, a Italian wooden blue chair]
+  - 0
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a metal French tiny box, a tiny metal French box, a French metal tiny box, a tiny French metal box]
+  - 3
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a wooden beautiful big box, a big beautiful wooden box, a beautiful big wooden box, a wooden big beautiful box]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a new blue cotton dress, a new cotton blue dress, a blue new cotton dress, a cotton new blue dress]
+  - 0
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a nice huge metal lamp, a metal nice huge lamp, a huge nice metal lamp, a nice metal huge lamp]
+  - 0
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a Italian huge leather jacket, a huge Italian leather jacket, a Italian leather huge jacket, a leather huge Italian jacket]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a new cotton French dress, a new French cotton dress, a cotton French new dress, a French new cotton dress]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a small silk young scarf, a silk small young scarf, a small young silk scarf, a silk young small scarf]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a leather small green jacket, a leather green small jacket, a small green leather jacket, a green small leather jacket]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a huge Italian metal box, a Italian metal huge box, a metal Italian huge box, a Italian huge metal box]
+  - 0
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a wooden small strange table, a strange wooden small table, a wooden strange small table, a strange small wooden table]
+  - 3
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a small red metal box, a red metal small box, a red small metal box, a metal small red box]
+  - 0
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a Mexican cotton black shirt, a black Mexican cotton shirt, a cotton Mexican black shirt, a Mexican black cotton shirt]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a white new leather jacket, a new white leather jacket, a leather white new jacket, a white leather new jacket]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a Italian metal tiny lamp, a tiny Italian metal lamp, a tiny metal Italian lamp, a metal tiny Italian lamp]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a white silk Japanese dress, a white Japanese silk dress, a Japanese white silk dress, a silk Japanese white dress]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a cotton French old shirt, a cotton old French shirt, an old French cotton shirt, an old cotton French shirt]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a black young wooden table, a young black wooden table, a wooden young black table, a young wooden black table]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a lovely old silk scarf, an old lovely silk scarf, a silk old lovely scarf, a lovely silk old scarf]
+  - 0
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a French young cotton dress, a cotton young French dress, a young French cotton dress, a young cotton French dress]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a nice metal white lamp, a metal white nice lamp, a nice white metal lamp, a metal nice white lamp]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a leather young lovely jacket, a lovely young leather jacket, a young lovely leather jacket, a leather lovely young jacket]
+  - 1
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Correct adjective order:'
+  - [a Italian old leather belt, a leather Italian old belt, an old Italian leather belt, an old leather Italian belt]
+  - 2
+  - 'Order: opinion → size → age → color → origin → material → noun.'
+  - Gramática
+- - 'Complete: This idea belongs to you. It''s ___.'
+  - [you, your, your's, yours]
+  - 3
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This idea belongs to me. It''s ___.'
+  - [my, me, mines, mine]
+  - 3
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This jacket belongs to her. It''s ___.'
+  - [her, her's, hers, she]
+  - 2
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This umbrella belongs to us. It''s ___.'
+  - [our, our's, us, ours]
+  - 3
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This notebook belongs to us. It''s ___.'
+  - [our's, us, ours, our]
+  - 2
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This dog belongs to me. It''s ___.'
+  - [mine, mines, my, me]
+  - 0
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This bike belongs to me. It''s ___.'
+  - [my, me, mine, mines]
+  - 2
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This umbrella belongs to you. It''s ___.'
+  - [yours, your's, your, you]
+  - 0
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This umbrella belongs to her. It''s ___.'
+  - [her's, she, her, hers]
+  - 3
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This dog belongs to you. It''s ___.'
+  - [your, you, your's, yours]
+  - 3
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This bike belongs to them. It''s ___.'
+  - [them, theirs, their, their's]
+  - 1
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This idea belongs to her. It''s ___.'
+  - [hers, her's, her, she]
+  - 0
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This umbrella belongs to me. It''s ___.'
+  - [mine, mines, me, my]
+  - 0
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This jacket belongs to him. It''s ___.'
+  - [his, he's, him, hims]
+  - 0
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This dog belongs to him. It''s ___.'
+  - [hims, him, his, he's]
+  - 2
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This jacket belongs to me. It''s ___.'
+  - [mine, mines, me, my]
+  - 0
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This jacket belongs to them. It''s ___.'
+  - [their's, theirs, their, them]
+  - 1
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This jacket belongs to us. It''s ___.'
+  - [our, ours, our's, us]
+  - 1
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This umbrella belongs to him. It''s ___.'
+  - [him, his, hims, he's]
+  - 1
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - 'Complete: This dog belongs to us. It''s ___.'
+  - [our's, ours, our, us]
+  - 1
+  - 'Possessive pronoun: mine, yours, his, hers, ours, theirs.'
+  - Gramática
+- - Which sentence has the correct word order?
+  - [it's not jacket my not it's mine, it's not my jacket it's not mine, it's my not jacket not it's mine, it's not jacket my mine it's not]
+  - 1
+  - It's not my jacket, it's not mine. My va con sustantivo; mine lo reemplaza.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [he's a mine of friend, he's of friend a mine, he's of a mine friend, he's a friend of mine]
+  - 3
+  - 'He''s a friend of mine. A friend of mine: un amigo mío.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [she may have it bought India in, she may have bought it in India, she have may bought in it India, she have may bought it India in]
+  - 1
+  - 'She may have bought it in India. May have + participio: especular sobre el pasado.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [he's always his everywhere leaving things, he's leaving always things his everywhere, he's always leaving his things everywhere, he's always his leaving everywhere things]
+  - 2
+  - He's always leaving his things everywhere. Always + continuo para un hábito molesto.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [the leaves six train at, the train leaves at six, the train six at leaves, the leaves train six at]
+  - 1
+  - The train leaves at six. Presente simple para horarios.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [she has small a round table wooden, she a has small round table wooden, she a has round small wooden table, she has a small round wooden table]
+  - 3
+  - 'She has a small round wooden table. Orden de adjetivos: tamaño, forma, material.'
+  - Oraciones
+- - 'Past simple of «lend»:'
+  - [lendd, lent, lending, lendded]
+  - 1
+  - lend → lent → lent (irregular).
+  - Verbos
+- - 'Past participle of «lend»:'
+  - [lendded, lending, lended, lent]
+  - 3
+  - lend → lent → lent.
+  - Verbos
+- - «lent» is the past of…
+  - [lend, belong, dye, borrow]
+  - 0
+  - lend → lent.
+  - Verbos
+- - What does the verb «lend» mean?
+  - [prestar, pertenecer, pedir prestado, teñir]
+  - 0
+  - lend = prestar.
+  - Verbos
+- - '-ing form of «lend»:'
+  - [lendding, lends, lendeing, lending]
+  - 3
+  - lend → lending.
+  - Verbos
+- - '«lend» with he/she/it:'
+  - [lends, lendes, lend, lendies]
+  - 0
+  - he/she/it lends.
+  - Verbos
+- - 'Past simple of «borrow»:'
+  - [borrowed, borrowwed, borrowd, borrow]
+  - 0
+  - borrow → borrowed → borrowed (regular).
+  - Verbos
+- - 'Past participle of «borrow»:'
+  - [borrows, borrowen, borrowed, borrow]
+  - 2
+  - borrow → borrowed → borrowed.
+  - Verbos
+- - «borrowed» is the past of…
+  - [dye, borrow, belong, lend]
+  - 1
+  - borrow → borrowed.
+  - Verbos
+- - What does the verb «borrow» mean?
+  - [pedir prestado, teñir, pertenecer, prestar]
+  - 0
+  - borrow = pedir prestado.
+  - Verbos
+- - '-ing form of «borrow»:'
+  - [borroweing, borrowing, borrows, borrowwing]
+  - 1
+  - borrow → borrowing.
+  - Verbos
+- - '«borrow» with he/she/it:'
+  - [borrows, borrowies, borrowes, borrow]
+  - 0
+  - he/she/it borrows.
+  - Verbos
+- - 'Past simple of «belong»:'
+  - [belonging, belonged, belong, belongs]
+  - 1
+  - belong → belonged → belonged (regular).
+  - Verbos
+- - 'Past participle of «belong»:'
+  - [belong, belongd, belonging, belonged]
+  - 3
+  - belong → belonged → belonged.
+  - Verbos
+- - «belonged» is the past of…
+  - [belong, dye, lend, borrow]
+  - 0
+  - belong → belonged.
+  - Verbos
+- - What does the verb «belong» mean?
+  - [pertenecer, teñir, pedir prestado, prestar]
+  - 0
+  - belong = pertenecer.
+  - Verbos
+- - '-ing form of «belong»:'
+  - [belongs, belongging, belonging, belongeing]
+  - 2
+  - belong → belonging.
+  - Verbos
+- - '«belong» with he/she/it:'
+  - [belongs, belongies, belonges, belong]
+  - 0
+  - he/she/it belongs.
+  - Verbos
+- - 'Past simple of «dye»:'
+  - [dyeed, dyeeed, dyed, dyeing]
+  - 2
+  - dye → dyed → dyed (regular).
+  - Verbos
+- - 'Past participle of «dye»:'
+  - [dyed, dyeeed, dye, dyes]
+  - 0
+  - dye → dyed → dyed.
+  - Verbos
+- - «dyed» is the past of…
+  - [lend, belong, borrow, dye]
+  - 3
+  - dye → dyed.
+  - Verbos
+- - What does the verb «dye» mean?
+  - [pertenecer, pedir prestado, teñir, prestar]
+  - 2
+  - dye = teñir.
+  - Verbos
+- - '-ing form of «dye»:'
+  - [dyes, dying, dyeing, dyeeing]
+  - 1
+  - dye → dying.
+  - Verbos
+- - '«dye» with he/she/it:'
+  - [dyeies, dyees, dye, dyes]
+  - 3
+  - he/she/it dyes.
+  - Verbos
+- - What does «stepbrother» mean?
+  - [por encima de, hermanastro, le dijo, negarse]
+  - 1
+  - stepbrother = hermanastro.
+  - Vocabulario
+- - How do you say «hermanastro» in English?
+  - [opposite, password, admit, stepbrother]
+  - 3
+  - hermanastro = stepbrother.
+  - Vocabulario
+- - Which word is spelled correctly? (hermanastro)
+  - [stebprother, stepbrother, stepbrether, stopbrother]
+  - 1
+  - Se escribe stepbrother.
+  - Ortografía
+- - Which letter is missing? stepbro_her (hermanastro)
+  - [c, t, h, o]
+  - 1
+  - Se escribe stepbrother.
+  - Ortografía
+- - What does «half-sister» mean?
+  - [entre (varios), negar, media hermana, alrededor de]
+  - 2
+  - half-sister = media hermana.
+  - Vocabulario
+- - How do you say «media hermana» in English?
+  - [telescope, half-sister, refuse, star]
+  - 1
+  - media hermana = half-sister.
+  - Vocabulario
+- - What does «only child» mean?
+  - [universo, nave espacial, hijo único, lanzamiento]
+  - 2
+  - only child = hijo único.
+  - Vocabulario
+- - How do you say «hijo único» in English?
+  - [wildfire, only child, regret, belt]
+  - 1
+  - hijo único = only child.
+  - Vocabulario
+- - What does «in-laws» mean?
+  - [familia política, media hermana, cobija, de ellos]
+  - 0
+  - in-laws = familia política.
+  - Vocabulario
+- - How do you say «familia política» in English?
+  - [landing, Dutch, in-laws, comet]
+  - 2
+  - familia política = in-laws.
+  - Vocabulario
+- - What does «twins» mean?
+  - [aretes, contraseña, tripulación, gemelos]
+  - 3
+  - twins = gemelos.
+  - Vocabulario
+- - How do you say «gemelos» in English?
+  - [download, twins, complain, wish]
+  - 1
+  - gemelos = twins.
+  - Vocabulario
+- - What is this in English? 👯
+  - [twins, wool, wooden, scarf]
+  - 0
+  - 👯 = twins (gemelos).
+  - Vocabulario
+- - Which word is spelled correctly? (gemelos)
+  - [twwins, twnis, twyns, twins]
+  - 3
+  - Se escribe twins.
+  - Ortografía
+- - Which letter is missing? twin_ (gemelos)
+  - [v, s, b, p]
+  - 1
+  - Se escribe twins.
+  - Ortografía
+- - What does «belt» mean?
+  - [iniciar sesión, actualizar, cinturón, mío]
+  - 2
+  - belt = cinturón.
+  - Vocabulario
+- - How do you say «cinturón» in English?
+  - [delegate, British, check-up, belt]
+  - 3
+  - cinturón = belt.
+  - Vocabulario
+- - Which word is spelled correctly? (cinturón)
+  - [bilt, belt, balt, betl]
+  - 1
+  - Se escribe belt.
+  - Ortografía
+- - Which letter is missing? bel_ (cinturón)
+  - [t, v, r, h]
+  - 0
+  - Se escribe belt.
+  - Ortografía
+- - What does «scarf» mean?
+  - [telescopio, florero, lana, bufanda]
+  - 3
+  - scarf = bufanda.
+  - Vocabulario
+- - How do you say «bufanda» in English?
+  - [beyond, told, scarf, check-up]
+  - 2
+  - bufanda = scarf.
+  - Vocabulario
+- - What is this in English? 🧣
+  - [tie, wooden, scarf, wool]
+  - 2
+  - 🧣 = scarf (bufanda).
+  - Vocabulario
+- - Which word is spelled correctly? (bufanda)
+  - [scarf, scraf, sacrf, scarrf]
+  - 0
+  - Se escribe scarf.
+  - Ortografía
+- - Which letter is missing? sc_rf (bufanda)
+  - [r, y, a, p]
+  - 2
+  - Se escribe scarf.
+  - Ortografía
+- - What does «bracelet» mean?
+  - [arrugas, enfrente de, hervidor, pulsera]
+  - 3
+  - bracelet = pulsera.
+  - Vocabulario
+- - How do you say «pulsera» in English?
+  - [bracelet, heatwave, invitation, launch]
+  - 0
+  - pulsera = bracelet.
+  - Vocabulario
+- - Which word is spelled correctly? (pulsera)
+  - [braccelet, bracelet, bracalet, bracleet]
+  - 1
+  - Se escribe bracelet.
+  - Ortografía
+- - Which letter is missing? bracel_t (pulsera)
+  - [n, d, e, a]
+  - 2
+  - Se escribe bracelet.
+  - Ortografía
+- - What does «earrings» mean?
+  - [trenzas, media hermana, invitación, aretes]
+  - 3
+  - earrings = aretes.
+  - Vocabulario
+- - How do you say «aretes» in English?
+  - [telescope, earrings, braids, attachment]
+  - 1
+  - aretes = earrings.
+  - Vocabulario
+- - Which word is spelled correctly? (aretes)
+  - [eorrings, earrinngs, earrinsg, earrings]
+  - 3
+  - Se escribe earrings.
+  - Ortografía
+- - Which letter is missing? earr_ngs (aretes)
+  - [n, w, y, i]
+  - 3
+  - Se escribe earrings.
+  - Ortografía
+- - What does «tie» mean?
+  - [corbata, británico, arrepentimiento, familia política]
+  - 0
+  - tie = corbata.
+  - Vocabulario
+- - How do you say «corbata» in English?
+  - [kettle, tie, warn, promise]
+  - 1
+  - corbata = tie.
+  - Vocabulario
+- - What is this in English? 👔
+  - [scarf, wooden, wool, tie]
+  - 3
+  - 👔 = tie (corbata).
+  - Vocabulario
+- - What does «cushion» mean?
+  - [órbita, por todo, bufanda, cojín]
+  - 3
+  - cushion = cojín.
+  - Vocabulario
+- - How do you say «cojín» in English?
+  - [cushion, complain, throughout, orbit]
+  - 0
+  - cojín = cushion.
+  - Vocabulario
+- - Which word is spelled correctly? (cojín)
+  - [ceshion, cushiin, cushion, cushaon]
+  - 2
+  - Se escribe cushion.
+  - Ortografía
+- - Which letter is missing? cush_on (cojín)
+  - [r, i, c, o]
+  - 1
+  - Se escribe cushion.
+  - Ortografía
+- - What does «blanket» mean?
+  - [lotería, consejo, cobija, apagón]
+  - 2
+  - blanket = cobija.
+  - Vocabulario
+- - How do you say «cobija» in English?
+  - [hers, light-year, blanket, whether]
+  - 2
+  - cobija = blanket.
+  - Vocabulario
+- - Which word is spelled correctly? (cobija)
+  - [blanekt, blannket, blonket, blanket]
+  - 3
+  - Se escribe blanket.
+  - Ortografía
+- - Which letter is missing? blanke_ (cobija)
+  - [m, t, e, w]
+  - 1
+  - Se escribe blanket.
+  - Ortografía
+- - What does «vase» mean?
+  - [quejarse, lana, satélite, florero]
+  - 3
+  - vase = florero.
+  - Vocabulario
+- - How do you say «florero» in English?
+  - [through, vase, within, promise]
+  - 1
+  - florero = vase.
+  - Vocabulario
+- - What is this in English? 🏺
+  - [tie, wool, vase, scarf]
+  - 2
+  - 🏺 = vase (florero).
+  - Vocabulario
+- - Which word is spelled correctly? (florero)
+  - [vase, vese, vace, vsae]
+  - 0
+  - Se escribe vase.
+  - Ortografía
+- - Which letter is missing? v_se (florero)
+  - [a, r, e, m]
+  - 0
+  - Se escribe vase.
+  - Ortografía
+- - What does «kettle» mean?
+  - [hacer ejercicio, cojín, británico, hervidor]
+  - 3
+  - kettle = hervidor.
+  - Vocabulario
+- - How do you say «hervidor» in English?
+  - [mine, satellite, kettle, within]
+  - 2
+  - hervidor = kettle.
+  - Vocabulario
+- - Which word is spelled correctly? (hervidor)
+  - [kattle, cettle, kettle, kettl]
+  - 2
+  - Se escribe kettle.
+  - Ortografía
+- - Which letter is missing? ke_tle (hervidor)
+  - [l, n, t, h]
+  - 2
+  - Se escribe kettle.
+  - Ortografía
+- - What does «drawer» mean?
+  - [misión, dijo, cajón, delegado]
+  - 2
+  - drawer = cajón.
+  - Vocabulario
+- - How do you say «cajón» in English?
+  - [earrings, drawer, half-sister, hailstorm]
+  - 1
+  - cajón = drawer.
+  - Vocabulario
+- - Which word is spelled correctly? (cajón)
+  - [drower, drawer, drawur, drawar]
+  - 1
+  - Se escribe drawer.
+  - Ortografía
+- - Which letter is missing? dra_er (cajón)
+  - [r, w, n, s]
+  - 1
+  - Se escribe drawer.
+  - Ortografía
+- - What does «wooden» mean?
+  - [de madera, consejo, cometa, suizo]
+  - 0
+  - wooden = de madera.
+  - Vocabulario
+- - How do you say «de madera» in English?
+  - [universe, around, wooden, signal]
+  - 2
+  - de madera = wooden.
+  - Vocabulario
+- - What is this in English? 🪵
+  - [wooden, tie, vase, twins]
+  - 0
+  - 🪵 = wooden (de madera).
+  - Vocabulario
+- - Which word is spelled correctly? (de madera)
+  - [woodan, woodon, wooden, woodden]
+  - 2
+  - Se escribe wooden.
+  - Ortografía
+- - Which letter is missing? woode_ (de madera)
+  - [o, n, g, t]
+  - 1
+  - Se escribe wooden.
+  - Ortografía
+- - What does «leather» mean?
+  - [más allá de, lanzamiento, galaxia, piel]
+  - 3
+  - leather = piel.
+  - Vocabulario
+- - How do you say «piel» in English?
+  - [Filipino, leather, check-up, cotton]
+  - 1
+  - piel = leather.
+  - Vocabulario
+- - Which word is spelled correctly? (piel)
+  - [leathar, leatehr, leathre, leather]
+  - 3
+  - Se escribe leather.
+  - Ortografía
+- - Which letter is missing? leath_r (piel)
+  - [l, i, u, e]
+  - 3
+  - Se escribe leather.
+  - Ortografía
+- - What does «cotton» mean?
+  - [algodón, de madera, quejarse, archivo adjunto]
+  - 0
+  - cotton = algodón.
+  - Vocabulario
+- - How do you say «algodón» in English?
+  - [asteroid, regret, cotton, stepbrother]
+  - 2
+  - algodón = cotton.
+  - Vocabulario
+- - Which word is spelled correctly? (algodón)
+  - [cutton, cototn, cotton, catton]
+  - 2
+  - Se escribe cotton.
+  - Ortografía
+- - Which letter is missing? cott_n (algodón)
+  - [o, m, w, n]
+  - 0
+  - Se escribe cotton.
+  - Ortografía
+- - What does «wool» mean?
+  - [consejo, lana, pecas, entre (varios)]
+  - 1
+  - wool = lana.
+  - Vocabulario
+- - How do you say «lana» in English?
+  - [moon, scarf, wool, comet]
+  - 2
+  - lana = wool.
+  - Vocabulario
+- - What is this in English? 🧶
+  - [wool, tie, wooden, vase]
+  - 0
+  - 🧶 = wool (lana).
+  - Vocabulario
+- - Which word is spelled correctly? (lana)
+  - [wolo, wul, wuol, wool]
+  - 3
+  - Se escribe wool.
+  - Ortografía
+- - Which letter is missing? wo_l (lana)
+  - [o, w, p, i]
+  - 0
+  - Se escribe wool.
+  - Ortografía
+- - What does «silk» mean?
+  - [apagón, de madera, asteroide, seda]
+  - 3
+  - silk = seda.
+  - Vocabulario
+- - How do you say «seda» in English?
+  - [silk, explain, ponytail, freckles]
+  - 0
+  - seda = silk.
+  - Vocabulario
+- - Which word is spelled correctly? (seda)
+  - [silk, silc, solk, sylk]
+  - 0
+  - Se escribe silk.
+  - Ortografía
+- - Which letter is missing? s_lk (seda)
+  - [t, y, k, i]
+  - 3
+  - Se escribe silk.
+  - Ortografía
+- - What does «freckles» mean?
+  - [no tiene caso, tripulación, pecas, por todo]
+  - 2
+  - freckles = pecas.
+  - Vocabulario
+- - How do you say «pecas» in English?
+  - [freckles, remind, telescope, power outage]
+  - 0
+  - pecas = freckles.
+  - Vocabulario
+- - Which word is spelled correctly? (pecas)
+  - [frecklis, frecklos, freckles, fruckles]
+  - 2
+  - Se escribe freckles.
+  - Ortografía
+- - Which letter is missing? fre_kles (pecas)
+  - [h, c, p, g]
+  - 1
+  - Se escribe freckles.
+  - Ortografía
+- - What does «wrinkles» mean?
+  - [florero, prometer, arrugas, entre (varios)]
+  - 2
+  - wrinkles = arrugas.
+  - Vocabulario
+- - How do you say «arrugas» in English?
+  - [hall, wrinkles, black hole, Peruvian]
+  - 1
+  - arrugas = wrinkles.
+  - Vocabulario
+- - Which word is spelled correctly? (arrugas)
+  - [wrankles, wrinklles, wrnikles, wrinkles]
+  - 3
+  - Se escribe wrinkles.
+  - Ortografía
+- - Which letter is missing? wrinkl_s (arrugas)
+  - [i, c, e, f]
+  - 2
+  - Se escribe wrinkles.
+  - Ortografía
+- - What does «ponytail» mean?
+  - [cola de caballo, filipino, ola de calor, órbita]
+  - 0
+  - ponytail = cola de caballo.
+  - Vocabulario
+- - How do you say «cola de caballo» in English?
+  - [Spaniard, hall, wrinkles, ponytail]
+  - 3
+  - cola de caballo = ponytail.
+  - Vocabulario
+- - Which word is spelled correctly? (cola de caballo)
+  - [ponytail, pinytail, ponnytail, ponyttail]
+  - 0
+  - Se escribe ponytail.
+  - Ortografía
+- - Which letter is missing? ponyta_l (cola de caballo)
+  - [o, l, d, i]
+  - 3
+  - Se escribe ponytail.
+  - Ortografía
+- - What does «braids» mean?
+  - [aretes, prometer, trenzas, por encima de]
+  - 2
+  - braids = trenzas.
+  - Vocabulario
+- - How do you say «trenzas» in English?
+  - [star, braids, said, among]
+  - 1
+  - trenzas = braids.
+  - Vocabulario
+- - Which word is spelled correctly? (trenzas)
+  - [braids, bradis, brauds, brraids]
+  - 0
+  - Se escribe braids.
+  - Ortografía
+- - Which letter is missing? br_ids (trenzas)
+  - [h, w, s, a]
+  - 3
+  - Se escribe braids.
+  - Ortografía
+- - What does «scruffy» mean?
+  - [desaliñado, deslave, lanzamiento, de ellos]
+  - 0
+  - scruffy = desaliñado.
+  - Vocabulario
+- - How do you say «desaliñado» in English?
+  - [delegate, Dutch, along, scruffy]
+  - 3
+  - desaliñado = scruffy.
+  - Vocabulario
+- - Which word is spelled correctly? (desaliñado)
+  - [scruffy, sccruffy, scrfufy, srcuffy]
+  - 0
+  - Se escribe scruffy.
+  - Ortografía
+- - Which letter is missing? scru_fy (desaliñado)
+  - [l, f, k, i]
+  - 1
+  - Se escribe scruffy.
+  - Ortografía
+- - What does «mine» mean?
+  - [mío, arrepentimiento, seda, media hermana]
+  - 0
+  - mine = mío.
+  - Vocabulario
+- - How do you say «mío» in English?
+  - [mission, mine, British, work out]
+  - 1
+  - mío = mine.
+  - Vocabulario
+- - Which word is spelled correctly? (mío)
+  - [min, mone, mine, mune]
+  - 2
+  - Se escribe mine.
+  - Ortografía
+- - Which letter is missing? m_ne (mío)
+  - [s, i, l, f]
+  - 1
+  - Se escribe mine.
+  - Ortografía
+- - What does «hers» mean?
+  - [no tiene caso, de ella, estrella, bufanda]
+  - 1
+  - hers = de ella.
+  - Vocabulario
+- - How do you say «de ella» in English?
+  - [tie, complain, only child, hers]
+  - 3
+  - de ella = hers.
+  - Vocabulario
+- - Which word is spelled correctly? (de ella)
+  - [herrs, hers, herc, hurs]
+  - 1
+  - Se escribe hers.
+  - Ortografía
+- - Which letter is missing? her_ (de ella)
+  - [w, s, i, k]
+  - 1
+  - Se escribe hers.
+  - Ortografía
+- - What does «theirs» mean?
+  - [cojín, respaldar, de ellos, galaxia]
+  - 2
+  - theirs = de ellos.
+  - Vocabulario
+- - How do you say «de ellos» in English?
+  - [hailstorm, warn, theirs, explain]
+  - 2
+  - de ellos = theirs.
+  - Vocabulario
+- - Which word is spelled correctly? (de ellos)
+  - [thiirs, theirs, theirrs, thoirs]
+  - 1
+  - Se escribe theirs.
+  - Ortografía
+- - Which letter is missing? thei_s (de ellos)
+  - [a, r, l, e]
+  - 1
+  - Se escribe theirs.
+  - Ortografía
+vof:
+- [Possessive pronouns never take an apostrophe., true, 'yours, hers, ours, theirs.']
+- ['Its has a pronoun form: its''.', false, Its has no pronoun form.]
+- [Wooden is the adjective of wood., true, A wooden table.]
+- [In-laws are your spouse's family., true, La familia política.]
+- [I'm thinking it's a good idea is correct for an opinion., false, 'For opinions: I think it''s a good idea.']
+- [The present simple is used for timetables., true, The train leaves at 6.]
+- ['May I sit here? asks for permission formally.', true, More formal than can.]
+- [Scruffy means very elegant., false, It means desaliñado.]
+- [Twins are gemelos., true, Two children born together.]
+- [Whose asks about the owner., true, 'Whose bag is this?']
+- [«She's a cousin of ours.» is correct., true, Possessive pronoun without apostrophe.]
+- ['«Is this yours?» is correct.', true, Possessive pronoun without apostrophe.]
+- [«The choice is yours.» is correct., true, Possessive pronoun without apostrophe.]
+- ['«Is this jacket his?» is correct.', true, Possessive pronoun without apostrophe.]
+- [«These books are mine.» is correct., true, Possessive pronoun without apostrophe.]
+- [«Her's» is the correct possessive pronoun., false, hers (no apostrophe).]
+- [«A friend of mine» is correct., true, a friend of + possessive pronoun.]
+- [«This soup is tasting great» is the most natural option., false, This soup tastes great.]
+- [Lend means «pedir prestado»., false, lend = prestar; borrow = pedir prestado.]
+- ['Opinion adjectives go before size: a beautiful big house.', true, opinion → size → age…]
+- [«lend» is a regular verb., false, 'lend → lent: irregular, no se forma con -ed.']
+- [The past of «lend» is «lent»., true, lend → lent.]
+- [The past participle of «lend» is «lent»., true, lend → lent → lent.]
+- [«borrow» is a regular verb., true, 'borrow → borrowed: regular, termina en -ed.']
+- [The past of «borrow» is «borrowwed»., false, Es borrowed.]
+- [The past participle of «borrow» is «borrowed»., true, borrow → borrowed → borrowed.]
+- [«belong» is a regular verb., true, 'belong → belonged: regular, termina en -ed.']
+- [The past of «belong» is «belonged»., true, belong → belonged.]
+- [The past participle of «belong» is «belonged»., true, belong → belonged → belonged.]
+- [«dye» is a regular verb., true, 'dye → dyed: regular, termina en -ed.']
+- [The past of «dye» is «dyeing»., false, Es dyed.]
+- [The past participle of «dye» is «dyed»., true, dye → dyed → dyed.]
+- [«stepbrother» means «hermanastro»., true, stepbrother = hermanastro.]
+- [«half-sister» means «comida chatarra»., false, half-sister significa media hermana.]
+- [«only child» means «hijo único»., true, only child = hijo único.]
+- [«in-laws» means «pulsera»., false, in-laws significa familia política.]
+- [«twins» means «gemelos»., true, twins = gemelos.]
+- [«belt» means «quejarse»., false, belt significa cinturón.]
+- [«scarf» means «bufanda»., true, scarf = bufanda.]
+- [«bracelet» means «luna»., false, bracelet significa pulsera.]
+- [«earrings» means «aretes»., true, earrings = aretes.]
+- [«tie» means «descargar»., false, tie significa corbata.]
+- [«cushion» means «cojín»., true, cushion = cojín.]
+- [«blanket» means «galaxia»., false, blanket significa cobija.]
+- [«vase» means «florero»., true, vase = florero.]

@@ -37,7 +37,9 @@ window.RAJuegosArcade = function (H) {
     }
     return { p: q.p, o: idx.map(function (i) { return q.o[i]; }), r: idx.indexOf(q.r), e: q.e, vf: q.vf, orig: q };
   }
+  // Fila de preguntas: sin repetir hasta agotar el banco (H.cola recuerda lo ya visto en este teléfono).
   function cola(lista) {
+    if (H.cola) return H.cola(lista);
     var orden = mezcla(lista), i = 0;
     return function () { if (i >= orden.length) { orden = mezcla(lista); i = 0; } return orden[i++]; };
   }
@@ -1055,6 +1057,8 @@ window.RAJuegosArcade = function (H) {
       b.onclick = function () { st.tema = t; ruleta(); }; fila.appendChild(b);
     });
     caja.appendChild(fila);
+    // Inglés usa el banco del libro: se baja si falta y la pantalla se vuelve a dibujar.
+    if (st.tema === "Inglés" && H.bancoIngles) H.bancoIngles(function () { if (caja.isConnected) ruleta(); });
     var cats = categorias(st.tema);
     caja.appendChild(el("p", "nota-reco", "Categorías: " + cats.map(function (c) { return c.ico + " " + c.n; }).join(" · ") + " · 🎲 Comodín (tú eliges)"));
     caja.appendChild(el("p", "papa-etiqueta", "Nivel"));
@@ -1235,7 +1239,7 @@ window.RAJuegosArcade = function (H) {
       caja.appendChild(boton("⚔️ Crear duelo y pasarle el código", "boton", function () {
         var n = inN.value.trim(); if (!n) return inN.focus(); guarda("cartas-nombre", n);
         var lista = banco(st.materia, { max: 60 }); if (lista.length < 10) lista = lista.concat(banco(st.materia));
-        var q = mezcla(lista).slice(0, 10).map(function (x) { var p = prepara(x, "medio"); return { p: p.p, o: p.o, r: p.r, e: p.e || "" }; });
+        var q = (H.saca ? H.saca(lista, 10) : mezcla(lista).slice(0, 10)).map(function (x) { var p = prepara(x, "medio"); return { p: p.p, o: p.o, r: p.r, e: p.e || "" }; });
         var A = "ABCDEFGHJKLMNPQRSTUVWXYZ", c = ""; for (var i = 0; i < 4; i++) c += A[Math.floor(Math.random() * A.length)];
         H.conectar().then(function (N) {
           var j = {}; j[N.uid] = { n: n, i: 0, ok: 0, ms: 0 };

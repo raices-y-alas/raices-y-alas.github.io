@@ -1,0 +1,1224 @@
+# Capítulo 27 · Mastery I: Precision Grammar (C2). 300 preguntas.
+# Generado con herramientas/preguntas/genera.py a partir de contenido/libro-ingles.yaml.
+# preguntas: [pregunta, [opciones], correcta desde 0, explicación, tipo]
+# vof: [afirmación, true/false, explicación]
+n: 27
+titulo: 'Mastery I: Precision Grammar'
+preguntas:
+- - The doctor recommended that he ___ more water.
+  - [drinks, drink, drank, to drink]
+  - 1
+  - 'Mandative subjunctive: base form.'
+  - Gramática
+- - It's high time we ___.
+  - [leave, left, will leave, leaving]
+  - 1
+  - Unreal past after It's high time.
+  - Gramática
+- - I'd rather you ___ tell anyone.
+  - [don't, didn't, won't, not]
+  - 1
+  - Would rather + subject + past.
+  - Gramática
+- - She can't swim. — ___.
+  - [So can I., Neither can I., Neither I can., So can't I.]
+  - 1
+  - Neither + auxiliary + subject.
+  - Gramática
+- - Will it rain? — I hope ___.
+  - ['no', not, don't, so not]
+  - 1
+  - I hope not.
+  - Gramática
+- - 'Nominal style of Prices rose sharply:'
+  - [Prices rising sharp, The sharp rise in prices, Rising sharply of prices, The prices sharp rise]
+  - 1
+  - Nominalization turns verbs into nouns.
+  - Gramática
+- - ___ you speak to me like that!
+  - [How dare, How dares, How dared, What dare]
+  - 0
+  - How dare you!
+  - Gramática
+- - You ___ to hand in the form by Friday. (instrucción oficial)
+  - [are, do, have been, will]
+  - 0
+  - Be to for official instructions.
+  - Gramática
+- - It was ___ the best concert. (por mucho)
+  - [by far, so far, far by, very far]
+  - 0
+  - By far intensifies superlatives.
+  - Gramática
+- - He talks as if he ___ the boss.
+  - [is, were, be, been]
+  - 1
+  - As if + were for unreal situations.
+  - Gramática
+- - 'Complete: The doctor recommended that he ___ more water.'
+  - [drinks, drink, to drink, drank]
+  - 1
+  - 'Subjunctive after recommend, insist, suggest, demand, require, essential, vital: base form for all persons.'
+  - Gramática
+- - 'Complete: It is essential that she ___ informed.'
+  - [be, is, was, being]
+  - 0
+  - 'Subjunctive after recommend, insist, suggest, demand, require, essential, vital: base form for all persons.'
+  - Gramática
+- - 'Complete: They insisted that he ___ at once.'
+  - [to leave, leave, left, leaves]
+  - 1
+  - 'Subjunctive after recommend, insist, suggest, demand, require, essential, vital: base form for all persons.'
+  - Gramática
+- - 'Complete: I suggest that she ___ a lawyer.'
+  - [sees, see, saw, to see]
+  - 1
+  - 'Subjunctive after recommend, insist, suggest, demand, require, essential, vital: base form for all persons.'
+  - Gramática
+- - 'Complete: The law requires that every driver ___ a license.'
+  - [having, have, has, had]
+  - 1
+  - 'Subjunctive after recommend, insist, suggest, demand, require, essential, vital: base form for all persons.'
+  - Gramática
+- - 'Complete: It''s vital that he ___ on time.'
+  - [arrived, arrive, to arrive, arrives]
+  - 1
+  - 'Subjunctive after recommend, insist, suggest, demand, require, essential, vital: base form for all persons.'
+  - Gramática
+- - 'Complete: We demand that the company ___ the money.'
+  - [return, returned, to return, returns]
+  - 0
+  - 'Subjunctive after recommend, insist, suggest, demand, require, essential, vital: base form for all persons.'
+  - Gramática
+- - 'Complete: It''s high time we ___.'
+  - [will leave, leave, left, had left already]
+  - 2
+  - 'Unreal past: it''s (high) time / would rather / as if / suppose + past for the present.'
+  - Gramática
+- - 'Complete: I''d rather you ___ tell anyone.'
+  - [didn't, not, won't, don't]
+  - 0
+  - 'Unreal past: it''s (high) time / would rather / as if / suppose + past for the present.'
+  - Gramática
+- - 'Complete: He talks as if he ___ the boss.'
+  - [be, will be, were, is being]
+  - 2
+  - 'Unreal past: it''s (high) time / would rather / as if / suppose + past for the present.'
+  - Gramática
+- - 'Complete: It''s about time you ___ a job.'
+  - [got, will get, getting, get]
+  - 0
+  - 'Unreal past: it''s (high) time / would rather / as if / suppose + past for the present.'
+  - Gramática
+- - 'Complete: I''d rather you ___ here. (por favor no fumes)'
+  - [not smoke, won't smoke, don't smoke, didn't smoke]
+  - 3
+  - 'Unreal past: it''s (high) time / would rather / as if / suppose + past for the present.'
+  - Gramática
+- - 'Complete: Suppose you ___ the lottery. What would you do?'
+  - [win, will win, winning, won]
+  - 3
+  - 'Unreal past: it''s (high) time / would rather / as if / suppose + past for the present.'
+  - Gramática
+- - 'Agree: I love jazz. — ___.'
+  - [So I do, So am I, So do I, Neither do I]
+  - 2
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Agree: I can''t swim. — ___.'
+  - [Neither can I, Neither I can, So can I, Neither do I]
+  - 0
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Agree: I''ve seen it. — ___.'
+  - [So I have, So have I, So do I, Neither have I]
+  - 1
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Agree: I didn''t go. — ___.'
+  - [Neither I did, Neither did I, So did I, Neither do I]
+  - 1
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Agree: I''m tired. — ___.'
+  - [Neither am I, So I am, So do I, So am I]
+  - 3
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Agree: I won''t go. — ___.'
+  - [Neither do I, So will I, Neither will I, Neither I will]
+  - 2
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Agree: She can''t swim. — ___.'
+  - [Neither I can, So can I, Neither do I, Neither can I]
+  - 3
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Agree: I was late. — ___.'
+  - [So do I, So I was, So was I, Neither was I]
+  - 2
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Agree: I haven''t finished. — ___.'
+  - [Neither I have, Neither do I, So have I, Neither have I]
+  - 3
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Agree: I''d like a coffee. — ___.'
+  - [So I would, Neither would I, So do I, So would I]
+  - 3
+  - So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.
+  - Gramática
+- - 'Complete: Will it rain? — I hope ___. (no quiero)'
+  - [not, so, 'yes', it]
+  - 0
+  - I hope so / I hope not; I think so / I don't think so.
+  - Gramática
+- - 'Complete: Is she coming? — I think ___. (sí)'
+  - [so, 'yes', it, not]
+  - 0
+  - I hope so / I hope not; I think so / I don't think so.
+  - Gramática
+- - 'Complete: Will we win? — I hope ___. (sí quiero)'
+  - [it, not, so, 'yes']
+  - 2
+  - I hope so / I hope not; I think so / I don't think so.
+  - Gramática
+- - 'Complete: Is it expensive? — I''m afraid ___. (sí, por desgracia)'
+  - [so, not, 'yes', it]
+  - 0
+  - I hope so / I hope not; I think so / I don't think so.
+  - Gramática
+- - 'Complete: Did he fail? — I hope ___.'
+  - [it, so, not, 'yes']
+  - 2
+  - I hope so / I hope not; I think so / I don't think so.
+  - Gramática
+- - 'Noun form of «rise»:'
+  - [the risement, the rise, the riseance, the riseing]
+  - 1
+  - rise → rise.
+  - Vocabulario
+- - 'Noun form of «decide»:'
+  - [the decideing, the decision, the decidement, the decideance]
+  - 1
+  - decide → decision.
+  - Vocabulario
+- - 'Noun form of «analyze»:'
+  - [the analyzeing, the analysis, the analyzement, the analyzeance]
+  - 1
+  - analyze → analysis.
+  - Vocabulario
+- - 'Noun form of «grow»:'
+  - [the growing, the growment, the growth, the growance]
+  - 2
+  - grow → growth.
+  - Vocabulario
+- - 'Noun form of «fail»:'
+  - [the failment, the failure, the failing, the failance]
+  - 1
+  - fail → failure.
+  - Vocabulario
+- - 'Noun form of «arrive»:'
+  - [the arriveing, the arriveance, the arrival, the arrivement]
+  - 2
+  - arrive → arrival.
+  - Vocabulario
+- - 'Noun form of «refuse»:'
+  - [the refuseing, the refusement, the refusal, the refuseance]
+  - 2
+  - refuse → refusal.
+  - Vocabulario
+- - 'Noun form of «succeed»:'
+  - [the succeedance, the succeeding, the succeedment, the success]
+  - 3
+  - succeed → success.
+  - Vocabulario
+- - 'Noun form of «improve»:'
+  - [the improvetion, the improveing, the improveance, the improvement]
+  - 3
+  - improve → improvement.
+  - Vocabulario
+- - 'Noun form of «develop»:'
+  - [the developing, the developance, the development, the develoption]
+  - 2
+  - develop → development.
+  - Vocabulario
+- - 'Noun form of «reduce»:'
+  - [the reduction, the reduceance, the reducement, the reduceing]
+  - 0
+  - reduce → reduction.
+  - Vocabulario
+- - 'Noun form of «deny»:'
+  - [the denyance, the denying, the denial, the denyment]
+  - 2
+  - deny → denial.
+  - Vocabulario
+- - 'Noun form of «approve»:'
+  - [the approval, the approvement, the approveing, the approveance]
+  - 0
+  - approve → approval.
+  - Vocabulario
+- - 'Noun form of «respond»:'
+  - [the responding, the response, the respondment, the respondance]
+  - 1
+  - respond → response.
+  - Vocabulario
+- - 'Noun form of «explain»:'
+  - [the explainment, the explainance, the explaining, the explanation]
+  - 3
+  - explain → explanation.
+  - Vocabulario
+- - 'Noun form of «investigate»:'
+  - [the investigateing, the investigation, the investigateance, the investigatement]
+  - 1
+  - investigate → investigation.
+  - Vocabulario
+- - 'Complete: ___ you speak to me like that!'
+  - [How must, How need, How would, How dare]
+  - 3
+  - 'Emphasis and formal structures: How dare…!, be to (official plans), by far, whatsoever, auxiliary do.'
+  - Gramática
+- - 'Complete: You ___ to hand in the form by Friday. (instrucción oficial)'
+  - [be, were, are, is]
+  - 2
+  - 'Emphasis and formal structures: How dare…!, be to (official plans), by far, whatsoever, auxiliary do.'
+  - Gramática
+- - 'Complete: It was ___ the best concert. (por mucho)'
+  - [by far, so far, by much, for much]
+  - 0
+  - 'Emphasis and formal structures: How dare…!, be to (official plans), by far, whatsoever, auxiliary do.'
+  - Gramática
+- - 'Complete: I have no interest ___. (en absoluto)'
+  - [at all no, nothing, anyhow, whatsoever]
+  - 3
+  - 'Emphasis and formal structures: How dare…!, be to (official plans), by far, whatsoever, auxiliary do.'
+  - Gramática
+- - 'Complete: I ___ like your idea! (énfasis)'
+  - [am, do, did do, does]
+  - 1
+  - 'Emphasis and formal structures: How dare…!, be to (official plans), by far, whatsoever, auxiliary do.'
+  - Gramática
+- - 'Complete: You ___ come if you don''t want to. (no hace falta)'
+  - [can't, mustn't, needn't, daren't to]
+  - 2
+  - 'Emphasis and formal structures: How dare…!, be to (official plans), by far, whatsoever, auxiliary do.'
+  - Gramática
+- - 'Complete: The teacher insisted that she ___ at once.'
+  - [to leave, leave, left, leaves]
+  - 1
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher proposed that the students ___ quiet.'
+  - [were, are, be, to be]
+  - 2
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher asked that she ___ more.'
+  - [to study, study, studied, studies]
+  - 1
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher suggested that he ___ a break.'
+  - [took, takes, take, to take]
+  - 2
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher asked that she ___ his parents.'
+  - [calls, call, to call, called]
+  - 1
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher recommended that my brother ___ at once.'
+  - [leave, to leave, leaves, left]
+  - 0
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher demanded that she ___ at once.'
+  - [left, to leave, leaves, leave]
+  - 3
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher demanded that the students ___ at once.'
+  - [to leave, will leave, leave, left]
+  - 2
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher asked that the students ___ early.'
+  - [arrived, to arrive, arrive, will arrive]
+  - 2
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher recommended that he ___ early.'
+  - [arrived, arrives, to arrive, arrive]
+  - 3
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher proposed that the students ___ at once.'
+  - [leave, left, to leave, will leave]
+  - 0
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher suggested that my brother ___ a break.'
+  - [take, takes, to take, took]
+  - 0
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher proposed that the students ___ more.'
+  - [study, will study, studied, to study]
+  - 0
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher proposed that the students ___ his parents.'
+  - [to call, call, called, will call]
+  - 1
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher asked that the students ___ quiet.'
+  - [be, to be, were, are]
+  - 0
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher recommended that the students ___ quiet.'
+  - [to be, are, were, be]
+  - 3
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher insisted that she ___ early.'
+  - [arrive, arrives, arrived, to arrive]
+  - 0
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher asked that everyone ___ quiet.'
+  - [is, to be, be, was]
+  - 2
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher asked that my brother ___ a break.'
+  - [took, to take, take, takes]
+  - 2
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher proposed that he ___ his parents.'
+  - [calls, to call, call, called]
+  - 2
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher recommended that everyone ___ quiet.'
+  - [to be, was, is, be]
+  - 3
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher suggested that the students ___ his parents.'
+  - [called, call, will call, to call]
+  - 1
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher asked that my brother ___ at once.'
+  - [to leave, left, leaves, leave]
+  - 3
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - 'Complete: The teacher insisted that he ___ more.'
+  - [studies, to study, studied, study]
+  - 3
+  - 'Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).'
+  - Gramática
+- - '«I like chocolate.» — Agree with the same idea:'
+  - [So am I., Neither do I., So I do., So do I.]
+  - 3
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - '«I don''t like coffee.» — Agree with the same idea:'
+  - [Neither am I., Neither I do., Neither do I., So do I.]
+  - 2
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - '«I can dance.» — Agree with the same idea:'
+  - [So I can., Neither can I., So do I., So can I.]
+  - 3
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - '«I''m hungry.» — Agree with the same idea:'
+  - [So do I., So I am., So am I., Neither am I.]
+  - 2
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - '«I wasn''t there.» — Agree with the same idea:'
+  - [Neither do I., So was I., Neither I was., Neither was I.]
+  - 3
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - '«I''ve been to Oaxaca.» — Agree with the same idea:'
+  - [So I have., Neither have I., So have I., So do I.]
+  - 2
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - '«I went to the party.» — Agree with the same idea:'
+  - [Neither did I., So I did., So did I., So do I.]
+  - 2
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - '«I won''t be late.» — Agree with the same idea:'
+  - [So will I., Neither do I., Neither I will., Neither will I.]
+  - 3
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - '«I''d love to go.» — Agree with the same idea:'
+  - [So I would., So do I., So would I., Neither would I.]
+  - 2
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - '«I didn''t understand.» — Agree with the same idea:'
+  - [Neither do I., So did I., Neither I did., Neither did I.]
+  - 3
+  - So + aux + I / Neither + aux + I, with the same auxiliary.
+  - Gramática
+- - 'Formal: «The meeting is to take place in Geneva» means…'
+  - [The meeting must move to Geneva., The meeting is planned officially for Geneva., The meeting might be in Geneva., The meeting took place in Geneva.]
+  - 1
+  - be to + base form = official plan or arrangement.
+  - Gramática
+- - «Need you ask?» means…
+  - [The answer is obvious., You can't ask., Ask me later., You need to ask.]
+  - 0
+  - 'Need as a modal in formal questions: Need you ask? = it''s obvious.'
+  - Gramática
+- - 'Complete: He daren''t ___ his boss.'
+  - [to tell, telling, tell, told]
+  - 2
+  - daren't + base form (modal use).
+  - Gramática
+- - '«I love tacos.» — Me too / Me neither:'
+  - [So did I., So I do., So do I., Neither do I.]
+  - 2
+  - So/Neither + the same auxiliary + I.
+  - Gramática
+- - '«I can''t sing.» — Me too / Me neither:'
+  - [Neither I can., So can I., Neither can I., Neither do I.]
+  - 2
+  - So/Neither + the same auxiliary + I.
+  - Gramática
+- - '«I''m from Zacatecas.» — Me too / Me neither:'
+  - [Neither am I., So I am., So am I., So do I.]
+  - 2
+  - So/Neither + the same auxiliary + I.
+  - Gramática
+- - '«I haven''t seen it.» — Me too / Me neither:'
+  - [Neither I have., Neither do I., So have I., Neither have I.]
+  - 3
+  - So/Neither + the same auxiliary + I.
+  - Gramática
+- - '«I liked the book.» — Me too / Me neither:'
+  - [So did I., Neither did I., So do I., So I did.]
+  - 0
+  - So/Neither + the same auxiliary + I.
+  - Gramática
+- - '«I don''t eat meat.» — Me too / Me neither:'
+  - [Neither I do., Neither do I., Neither did I., So do I.]
+  - 1
+  - So/Neither + the same auxiliary + I.
+  - Gramática
+- - '«I''ll be there.» — Me too / Me neither:'
+  - [Neither will I., So do I., So I will., So will I.]
+  - 3
+  - So/Neither + the same auxiliary + I.
+  - Gramática
+- - '«I wasn''t ready.» — Me too / Me neither:'
+  - [So was I., Neither do I., Neither I was., Neither was I.]
+  - 3
+  - So/Neither + the same auxiliary + I.
+  - Gramática
+- - 'Complete: It''s high time they ___ a new phone.'
+  - [bought, buying, will buy, buy]
+  - 0
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time they ___ studying.'
+  - [start, started, will start, starting]
+  - 1
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time he ___ home.'
+  - [gone, goes, went, will go]
+  - 2
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time you ___ home.'
+  - [will go, go, gone, went]
+  - 3
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time he ___ this room.'
+  - [cleaned, cleans, cleaning, will clean]
+  - 0
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time he ___ a new phone.'
+  - [will buy, buying, buys, bought]
+  - 3
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time they ___ home.'
+  - [go, gone, will go, went]
+  - 3
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time we ___ this room.'
+  - [cleaned, will clean, cleaning, clean]
+  - 0
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time we ___ now.'
+  - [leaving, left, will leave, leave]
+  - 1
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time we ___ the truth.'
+  - [telling, told, will tell, tell]
+  - 1
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time she ___ now.'
+  - [left, leaves, will leave, leaving]
+  - 0
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time she ___ the truth.'
+  - [tells, telling, will tell, told]
+  - 3
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time he ___ now.'
+  - [will leave, left, leaves, leaving]
+  - 1
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time you ___ the truth.'
+  - [telling, will tell, told, tell]
+  - 2
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time I ___ a new phone.'
+  - [buying, will buy, buy, bought]
+  - 3
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time he ___ the truth.'
+  - [telling, tells, will tell, told]
+  - 3
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time we ___ home.'
+  - [went, gone, go, will go]
+  - 0
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time I ___ studying.'
+  - [starting, will start, start, started]
+  - 3
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time you ___ this room.'
+  - [cleaned, cleaning, will clean, clean]
+  - 0
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - 'Complete: It''s high time you ___ studying.'
+  - [start, starting, will start, started]
+  - 3
+  - It's (high) time + subject + past simple (meaning now).
+  - Gramática
+- - Which sentence has the correct word order?
+  - [it essential is she that informed be, it essential is she that be informed, it is that essential be she informed, it is essential that she be informed]
+  - 3
+  - 'It is essential that she be informed. Subjuntivo: be sin conjugar después de essential that.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [they insisted that he leave at once, they insisted he that at leave once, they insisted he leave that once at, they that insisted leave he once at]
+  - 0
+  - 'They insisted that he leave at once. Subjuntivo: leave, no leaves.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [it's high time we left, it's we high left time, it's time high left we, it's time left high we]
+  - 0
+  - It's high time we left. It's high time + pasado irreal.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I'd you rather smoke here didn't, I'd rather you didn't smoke here, I'd rather didn't you here smoke, I'd didn't you rather smoke here]
+  - 1
+  - I'd rather you didn't smoke here. Would rather + sujeto + pasado.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [he talks as if he were the boss, he as if talks he were boss the, he as talks he if were boss the, he talks he if as were the boss]
+  - 0
+  - He talks as if he were the boss. As if + were para algo irreal.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I jazz love so I do, I jazz love I so do, I jazz love do I so, I love jazz so do I]
+  - 3
+  - 'I love jazz, so do I. So + auxiliar + sujeto: yo también.'
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [I like do idea your, I do like your idea, I do idea your like, I your like do idea]
+  - 1
+  - I do like your idea. Do enfático para dar fuerza.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [the summit to is place take Geneva in, the summit is to take place in Geneva, the summit take is to in place Geneva, the is summit to take in place Geneva]
+  - 1
+  - 'The summit is to take place in Geneva. Be to: planes oficiales.'
+  - Oraciones
+- - 'Past simple of «insist»:'
+  - [insisted, insist, insists, insistd]
+  - 0
+  - insist → insisted → insisted (regular).
+  - Verbos
+- - 'Past participle of «insist»:'
+  - [insisten, insistted, insisted, insist]
+  - 2
+  - insist → insisted → insisted.
+  - Verbos
+- - «insisted» is the past of…
+  - [require, insist, recommend, demand]
+  - 1
+  - insist → insisted.
+  - Verbos
+- - What does the verb «insist» mean?
+  - [requerir, insistir, recomendar, exigir]
+  - 1
+  - insist = insistir.
+  - Verbos
+- - '-ing form of «insist»:'
+  - [insisteing, insisting, insistting, insists]
+  - 1
+  - insist → insisting.
+  - Verbos
+- - '«insist» with he/she/it:'
+  - [insisties, insist, insists, insistes]
+  - 2
+  - he/she/it insists.
+  - Verbos
+- - 'Past simple of «demand»:'
+  - [demandded, demand, demanded, demands]
+  - 2
+  - demand → demanded → demanded (regular).
+  - Verbos
+- - 'Past participle of «demand»:'
+  - [demand, demanden, demands, demanded]
+  - 3
+  - demand → demanded → demanded.
+  - Verbos
+- - «demanded» is the past of…
+  - [require, demand, suggest, dare]
+  - 1
+  - demand → demanded.
+  - Verbos
+- - What does the verb «demand» mean?
+  - [recomendar, insistir, requerir, exigir]
+  - 3
+  - demand = exigir.
+  - Verbos
+- - '-ing form of «demand»:'
+  - [demandeing, demandding, demands, demanding]
+  - 3
+  - demand → demanding.
+  - Verbos
+- - '«demand» with he/she/it:'
+  - [demandies, demands, demand, demandes]
+  - 1
+  - he/she/it demands.
+  - Verbos
+- - 'Past simple of «recommend»:'
+  - [recommends, recommended, recommend, recommending]
+  - 1
+  - recommend → recommended → recommended (regular).
+  - Verbos
+- - 'Past participle of «recommend»:'
+  - [recommended, recommendded, recommends, recommenden]
+  - 0
+  - recommend → recommended → recommended.
+  - Verbos
+- - «recommended» is the past of…
+  - [insist, recommend, require, suggest]
+  - 1
+  - recommend → recommended.
+  - Verbos
+- - What does the verb «recommend» mean?
+  - [exigir, requerir, recomendar, atreverse]
+  - 2
+  - recommend = recomendar.
+  - Verbos
+- - '-ing form of «recommend»:'
+  - [recommendding, recommends, recommendeing, recommending]
+  - 3
+  - recommend → recommending.
+  - Verbos
+- - '«recommend» with he/she/it:'
+  - [recommendies, recommend, recommendes, recommends]
+  - 3
+  - he/she/it recommends.
+  - Verbos
+- - 'Past simple of «suggest»:'
+  - [suggests, suggestd, suggest, suggested]
+  - 3
+  - suggest → suggested → suggested (regular).
+  - Verbos
+- - 'Past participle of «suggest»:'
+  - [suggesten, suggested, suggestd, suggestted]
+  - 1
+  - suggest → suggested → suggested.
+  - Verbos
+- - «suggested» is the past of…
+  - [recommend, demand, suggest, require]
+  - 2
+  - suggest → suggested.
+  - Verbos
+- - What does the verb «suggest» mean?
+  - [exigir, recomendar, sugerir, requerir]
+  - 2
+  - suggest = sugerir.
+  - Verbos
+- - '-ing form of «suggest»:'
+  - [suggesteing, suggestting, suggesting, suggests]
+  - 2
+  - suggest → suggesting.
+  - Verbos
+- - '«suggest» with he/she/it:'
+  - [suggests, suggesties, suggestes, suggest]
+  - 0
+  - he/she/it suggests.
+  - Verbos
+- - 'Past simple of «require»:'
+  - [requireing, require, required, requires]
+  - 2
+  - require → required → required (regular).
+  - Verbos
+- - 'Past participle of «require»:'
+  - [requireed, required, requireeed, requires]
+  - 1
+  - require → required → required.
+  - Verbos
+- - «required» is the past of…
+  - [require, suggest, insist, recommend]
+  - 0
+  - require → required.
+  - Verbos
+- - What does the verb «require» mean?
+  - [requerir, insistir, recomendar, exigir]
+  - 0
+  - require = requerir.
+  - Verbos
+- - '-ing form of «require»:'
+  - [requires, requiring, requireing, requireeing]
+  - 1
+  - require → requiring.
+  - Verbos
+- - '«require» with he/she/it:'
+  - [requirees, requireies, requires, require]
+  - 2
+  - he/she/it requires.
+  - Verbos
+- - 'Past simple of «dare»:'
+  - [dared, dare, dareeed, dareed]
+  - 0
+  - dare → dared → dared (regular).
+  - Verbos
+- - 'Past participle of «dare»:'
+  - [dareeed, dareen, dared, dares]
+  - 2
+  - dare → dared → dared.
+  - Verbos
+- - «dared» is the past of…
+  - [insist, recommend, dare, require]
+  - 2
+  - dare → dared.
+  - Verbos
+- - What does the verb «dare» mean?
+  - [insistir, recomendar, requerir, atreverse]
+  - 3
+  - dare = atreverse.
+  - Verbos
+- - '-ing form of «dare»:'
+  - [daring, dareeing, dares, dareing]
+  - 0
+  - dare → daring.
+  - Verbos
+- - '«dare» with he/she/it:'
+  - [darees, dare, dareies, dares]
+  - 3
+  - he/she/it dares.
+  - Verbos
+- - What does «insist» mean?
+  - [en consecuencia, archivo adjunto, insistir, crecimiento]
+  - 2
+  - insist = insistir.
+  - Vocabulario
+- - How do you say «insistir» in English?
+  - [haunted, skinny, therefore, insist]
+  - 3
+  - insistir = insist.
+  - Vocabulario
+- - Which word is spelled correctly? (insistir)
+  - [insist, innsist, ynsist, insust]
+  - 0
+  - Se escribe insist.
+  - Ortografía
+- - Which letter is missing? insi_t (insistir)
+  - [e, s, w, l]
+  - 1
+  - Se escribe insist.
+  - Ortografía
+- - What does «demand» mean?
+  - [en resumen, exigir, pan comido, rectificar]
+  - 1
+  - demand = exigir.
+  - Vocabulario
+- - How do you say «exigir» in English?
+  - [by far, work out, thesis, demand]
+  - 3
+  - exigir = demand.
+  - Vocabulario
+- - Which word is spelled correctly? (exigir)
+  - [domand, damand, demand, dumand]
+  - 2
+  - Se escribe demand.
+  - Ortografía
+- - Which letter is missing? de_and (exigir)
+  - [b, m, h, c]
+  - 1
+  - Se escribe demand.
+  - Ortografía
+- - What does «essential» mean?
+  - [esencial, suponiendo que, insistir, por encima de]
+  - 0
+  - essential = esencial.
+  - Vocabulario
+- - How do you say «esencial» in English?
+  - [admittedly, acquire, essential, furthermore]
+  - 2
+  - esencial = essential.
+  - Vocabulario
+- - Which word is spelled correctly? (esencial)
+  - [essintial, essential, essentaal, essuntial]
+  - 1
+  - Se escribe essential.
+  - Ortografía
+- - Which letter is missing? esse_tial (esencial)
+  - [a, n, f, g]
+  - 1
+  - Se escribe essential.
+  - Ortografía
+- - What does «vital» mean?
+  - [comenzar, vital, cumbre, insistir]
+  - 1
+  - vital = vital.
+  - Vocabulario
+- - How do you say «vital» in English?
+  - [vital, whereas, furthermore, for instance]
+  - 0
+  - vital = vital.
+  - Vocabulario
+- - Which word is spelled correctly? (vital)
+  - [vitil, vittal, viatl, vital]
+  - 3
+  - Se escribe vital.
+  - Ortografía
+- - Which letter is missing? vit_l (vital)
+  - [g, v, a, p]
+  - 2
+  - Se escribe vital.
+  - Ortografía
+- - What does «high time» mean?
+  - [ya es hora, adquirir, ahorrativo, rectificar]
+  - 0
+  - high time = ya es hora.
+  - Vocabulario
+- - How do you say «ya es hora» in English?
+  - [over, heavy rain, high time, landslide]
+  - 2
+  - ya es hora = high time.
+  - Vocabulario
+- - What does «would rather» mean?
+  - [preferiría, hacer ejercicio, por ejemplo, a pesar de]
+  - 0
+  - would rather = preferiría.
+  - Vocabulario
+- - How do you say «preferiría» in English?
+  - [hailstorm, would rather, signal, dare]
+  - 1
+  - preferiría = would rather.
+  - Vocabulario
+- - What does «as if» mean?
+  - [como si, comida chatarra, ya es hora, en consecuencia]
+  - 0
+  - as if = como si.
+  - Vocabulario
+- - How do you say «como si» in English?
+  - [as if, over, growth, work out]
+  - 0
+  - como si = as if.
+  - Vocabulario
+- - What does «so do I» mean?
+  - [yo también, llamada, en absoluto, no hay mal que por bien no venga]
+  - 0
+  - so do I = yo también.
+  - Vocabulario
+- - How do you say «yo también» in English?
+  - [so do I, back up, as if, to sum up]
+  - 0
+  - yo también = so do I.
+  - Vocabulario
+- - What does «neither can I» mean?
+  - [por ejemplo, yo tampoco, no hay mal que por bien no venga, lluvia fuerte]
+  - 1
+  - neither can I = yo tampoco.
+  - Vocabulario
+- - How do you say «yo tampoco» in English?
+  - [attachment, neither can I, utterly, demand]
+  - 1
+  - yo tampoco = neither can I.
+  - Vocabulario
+- - What does «utterly» mean?
+  - [matizar, suponiendo que, totalmente, pan comido]
+  - 2
+  - utterly = totalmente.
+  - Vocabulario
+- - How do you say «totalmente» in English?
+  - [vital, dare, utterly, provided that]
+  - 2
+  - totalmente = utterly.
+  - Vocabulario
+- - Which word is spelled correctly? (totalmente)
+  - [utterli, utterly, uttelry, utterlly]
+  - 1
+  - Se escribe utterly.
+  - Ortografía
+- - Which letter is missing? u_terly (totalmente)
+  - [k, t, a, i]
+  - 1
+  - Se escribe utterly.
+  - Ortografía
+- - What does «by far» mean?
+  - [por mucho, tacaño, a través (de lado a lado), actualizar]
+  - 0
+  - by far = por mucho.
+  - Vocabulario
+- - How do you say «por mucho» in English?
+  - [by far, heatwave, summit, commence]
+  - 0
+  - por mucho = by far.
+  - Vocabulario
+- - What does «whatsoever» mean?
+  - [ahorrativo, granizada, en absoluto, siempre que]
+  - 2
+  - whatsoever = en absoluto.
+  - Vocabulario
+- - How do you say «en absoluto» in English?
+  - [whatsoever, phone call, landslide, tip of the iceberg]
+  - 0
+  - en absoluto = whatsoever.
+  - Vocabulario
+- - Which word is spelled correctly? (en absoluto)
+  - [whatsuever, whatsoever, whatsoeber, watsoever]
+  - 1
+  - Se escribe whatsoever.
+  - Ortografía
+- - Which letter is missing? w_atsoever (en absoluto)
+  - [h, u, l, m]
+  - 0
+  - Se escribe whatsoever.
+  - Ortografía
+- - What does «dare» mean?
+  - [atreverse, no hay mal que por bien no venga, llamada, de lo contrario]
+  - 0
+  - dare = atreverse.
+  - Vocabulario
+- - How do you say «atreverse» in English?
+  - [phone call, summit, dare, back up]
+  - 2
+  - atreverse = dare.
+  - Vocabulario
+- - Which word is spelled correctly? (atreverse)
+  - [daer, dare, drae, dar]
+  - 1
+  - Se escribe dare.
+  - Ortografía
+- - Which letter is missing? d_re (atreverse)
+  - [r, a, d, g]
+  - 1
+  - Se escribe dare.
+  - Ortografía
+- - What does «summit» mean?
+  - [por encima de, cumbre, decisión, en resumen]
+  - 1
+  - summit = cumbre.
+  - Vocabulario
+- - How do you say «cumbre» in English?
+  - [rectify, summit, dare, once in a blue moon]
+  - 1
+  - cumbre = summit.
+  - Vocabulario
+- - Which word is spelled correctly? (cumbre)
+  - [summot, summti, summet, summit]
+  - 3
+  - Se escribe summit.
+  - Ortografía
+- - Which letter is missing? su_mit (cumbre)
+  - [c, r, i, m]
+  - 3
+  - Se escribe summit.
+  - Ortografía
+- - What does «growth» mean?
+  - [granizada, crecimiento, rectificar, chequeo médico]
+  - 1
+  - growth = crecimiento.
+  - Vocabulario
+- - How do you say «crecimiento» in English?
+  - [cut corners, growth, pull someone's leg, supposing]
+  - 1
+  - crecimiento = growth.
+  - Vocabulario
+- - Which word is spelled correctly? (crecimiento)
+  - [growth, grewth, grwoth, growht]
+  - 0
+  - Se escribe growth.
+  - Ortografía
+- - Which letter is missing? g_owth (crecimiento)
+  - [r, i, p, b]
+  - 0
+  - Se escribe growth.
+  - Ortografía
+- - What does «decision» mean?
+  - [decisión, sin embargo, comida chatarra, por si acaso]
+  - 0
+  - decision = decisión.
+  - Vocabulario
+- - How do you say «decisión» in English?
+  - [in case, concern, essential, decision]
+  - 3
+  - decisión = decision.
+  - Vocabulario
+- - Which word is spelled correctly? (decisión)
+  - [dacision, deicsion, deccision, decision]
+  - 3
+  - Se escribe decision.
+  - Ortografía
+- - Which letter is missing? dec_sion (decisión)
+  - [r, b, i, v]
+  - 2
+  - Se escribe decision.
+  - Ortografía
+- - What does «analysis» mean?
+  - [hay que reconocer que, adquirir, análisis, respaldar]
+  - 2
+  - analysis = análisis.
+  - Vocabulario
+- - How do you say «análisis» in English?
+  - [along, analysis, consequently, summit]
+  - 1
+  - análisis = analysis.
+  - Vocabulario
+- - Which word is spelled correctly? (análisis)
+  - [analycis, anulysis, analysis, analyssis]
+  - 2
+  - Se escribe analysis.
+  - Ortografía
+- - Which letter is missing? an_lysis (análisis)
+  - [a, s, e, m]
+  - 0
+  - Se escribe analysis.
+  - Ortografía
+- - What does «concern» mean?
+  - [tomarle el pelo a alguien, preferiría, mientras que, preocupación]
+  - 3
+  - concern = preocupación.
+  - Vocabulario
+- - How do you say «preocupación» in English?
+  - [supposing, power outage, log in, concern]
+  - 3
+  - preocupación = concern.
+  - Vocabulario
+- - Which word is spelled correctly? (preocupación)
+  - [concern, cancern, conncern, cincern]
+  - 0
+  - Se escribe concern.
+  - Ortografía
+- - Which letter is missing? c_ncern (preocupación)
+  - [y, w, o, l]
+  - 2
+  - Se escribe concern.
+  - Ortografía
+vof:
+- ['After suggest that, the subjunctive uses the base form.', true, I suggest that he be on time.]
+- [It's high time we leave is the standard C2 form., false, It's high time we left.]
+- [So do I means yo también., true, I love jazz. — So do I.]
+- [Nominalization makes writing more informal., false, It makes writing more formal and dense.]
+- ['Emphatic do adds force: I do like it.', true, Sí me gusta.]
+- [How dare you! means ¡Cómo te atreves!, true, A strong reaction.]
+- [The president himself attended uses a reflexive for emphasis., true, Él mismo.]
+- [Would rather can be followed by a subject and a past verb., true, I'd rather you didn't.]
+- [If not and if so help avoid repetition., true, 'Are you free? If so, call me.']
+- [Be to can express official plans., true, The summit is to take place in Geneva.]
+- [«They insisted that he leaves at once.» is correct in formal English., false, 'Subjunctive: They insisted that he leave at once.']
+- [«I suggest that she sees a lawyer.» is correct in formal English., false, 'Subjunctive: I suggest that she see a lawyer.']
+- [«It's vital that he arrives on time.» is correct in formal English., false, 'Subjunctive: It''s vital that he arrive on time.']
+- [«It is essential that she is informed.» is correct in formal English., false, 'Subjunctive: It is essential that she be informed.']
+- [«I can't swim. — Neither can I.» is a correct way to agree., true, So/Neither + same auxiliary + I.]
+- [«I'm tired. — So am I.» is a correct way to agree., true, So/Neither + same auxiliary + I.]
+- [«I was late. — So was I.» is a correct way to agree., true, So/Neither + same auxiliary + I.]
+- [«She can't swim. — Neither can I.» is a correct way to agree., true, So/Neither + same auxiliary + I.]
+- [«It's high time we leave» is the standard form., false, It's high time we left.]
+- [«I'd rather you didn't smoke» refers to the present., true, would rather + past = present wish.]
+- [The noun of «grow» is «growth»., true, grow → growth.]
+- [«insist» is a regular verb., true, 'insist → insisted: regular, termina en -ed.']
+- [The past of «insist» is «insisted»., true, insist → insisted.]
+- [The past participle of «insist» is «insisted»., true, insist → insisted → insisted.]
+- [«demand» is a regular verb., true, 'demand → demanded: regular, termina en -ed.']
+- [The past of «demand» is «demand»., false, Es demanded.]
+- [The past participle of «demand» is «demanded»., true, demand → demanded → demanded.]
+- [«recommend» is a regular verb., true, 'recommend → recommended: regular, termina en -ed.']
+- [The past of «recommend» is «recommended»., true, recommend → recommended.]
+- [The past participle of «recommend» is «recommended»., true, recommend → recommended → recommended.]
+- [«suggest» is a regular verb., true, 'suggest → suggested: regular, termina en -ed.']
+- [The past of «suggest» is «suggest»., false, Es suggested.]
+- [The past participle of «suggest» is «suggested»., true, suggest → suggested → suggested.]
+- [«require» is a regular verb., true, 'require → required: regular, termina en -ed.']
+- [The past of «require» is «required»., true, require → required.]
+- [The past participle of «require» is «required»., true, require → required → required.]
+- [«dare» is a regular verb., true, 'dare → dared: regular, termina en -ed.']
+- [The past of «dare» is «dareeed»., false, Es dared.]
+- [The past participle of «dare» is «dared»., true, dare → dared → dared.]
+- [«insist» means «insistir»., true, insist = insistir.]
+- [«demand» means «respaldar»., false, demand significa exigir.]
+- [«essential» means «esencial»., true, essential = esencial.]
+- [«vital» means «matizar»., false, vital significa vital.]
+- [«high time» means «ya es hora»., true, high time = ya es hora.]
+- [«would rather» means «rectificar»., false, would rather significa preferiría.]
+- [«as if» means «como si»., true, as if = como si.]
+- [«so do I» means «ahorrativo»., false, so do I significa yo también.]
+- [«neither can I» means «yo tampoco»., true, neither can I = yo tampoco.]
+- [«utterly» means «pan comido»., false, utterly significa totalmente.]
+- [«by far» means «por mucho»., true, by far = por mucho.]
+- [«whatsoever» means «subir»., false, whatsoever significa en absoluto.]
+- [«dare» means «atreverse»., true, dare = atreverse.]
+- [«summit» means «no obstante»., false, summit significa cumbre.]
+- [«growth» means «crecimiento»., true, growth = crecimiento.]
+- [«decision» means «por lo tanto»., false, decision significa decisión.]
+- [«analysis» means «análisis»., true, analysis = análisis.]
+- [«concern» means «llamada»., false, concern significa preocupación.]
+- ['This sentence has the correct word order: «it essential is she that informed be».', false, 'Lo correcto es: It is essential that she be informed.']
+- ['This sentence has the correct word order: «It is essential that she be informed».', true, 'Subjuntivo: be sin conjugar después de essential that.']
+- ['This sentence has the correct word order: «they that insisted leave he once at».', false, 'Lo correcto es: They insisted that he leave at once.']
+- ['This sentence has the correct word order: «They insisted that he leave at once».', true, 'Subjuntivo: leave, no leaves.']
+- ['This sentence has the correct word order: «it''s time high left we».', false, 'Lo correcto es: It''s high time we left.']
+- ['This sentence has the correct word order: «It''s high time we left».', true, It's high time + pasado irreal.]
+- ['This sentence has the correct word order: «I''d didn''t you rather smoke here».', false, 'Lo correcto es: I''d rather you didn''t smoke here.']
+- ['This sentence has the correct word order: «I''d rather you didn''t smoke here».', true, Would rather + sujeto + pasado.]
+- ['This sentence has the correct word order: «he talks he if as were the boss».', false, 'Lo correcto es: He talks as if he were the boss.']
+- ['This sentence has the correct word order: «He talks as if he were the boss».', true, As if + were para algo irreal.]
+- ['This sentence has the correct word order: «I jazz love I so do».', false, 'Lo correcto es: I love jazz, so do I.']
+- ['This sentence has the correct word order: «I love jazz, so do I».', true, 'So + auxiliar + sujeto: yo también.']
+- ['This sentence has the correct word order: «I like do idea your».', false, 'Lo correcto es: I do like your idea.']
+- ['This sentence has the correct word order: «I do like your idea».', true, Do enfático para dar fuerza.]

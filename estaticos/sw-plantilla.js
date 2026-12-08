@@ -8,6 +8,7 @@ var VERSION = "ra-__VERSION__";
 var PAGINAS = __PAGINAS__;
 var ARCHIVOS = __ARCHIVOS__;
 var HUELLAS = "__huellas__";
+var PREGUNTAS = __PREGUNTAS__; // bancos del libro de inglés: se bajan al usarse; aquí solo se conservan los que ya estaban
 var ESPERA_PAGINA = 4000; // con señal muy lenta, a los 4 s se muestra la copia guardada (si hay)
 
 function huellasViejas() {
@@ -33,6 +34,10 @@ self.addEventListener("install", function (e) {
       }, Promise.resolve(null));
     }
     var tareas = PAGINAS.map(function (u) { return nueva.add(u); });
+    PREGUNTAS.forEach(function (u) {
+      tareas.push(viejas.reduce(function (p, v) { return p.then(function (m) { return m || v.c.match(u); }); }, Promise.resolve(null))
+        .then(function (m) { if (m) return nueva.put(u, m); }).catch(function () {}));
+    });
     Object.keys(ARCHIVOS).forEach(function (u) {
       tareas.push(reusa(u).then(function (m) { return m ? nueva.put(u, m) : nueva.add(u); }));
     });
