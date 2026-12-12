@@ -3,6 +3,8 @@
 // Ruleta del saber (solo o contra otra persona) y Corre, liebre (carrera sin fin de 3 carriles). Usan el banco de "retos" y de "vof" de cada materia.
 // juegos.js llama a RAJuegosArcade con sus herramientas, igual que RAJuegosExtra.
 window.RAJuegosArcade = function (H) {
+  // Ir a una sala; si la dirección ya era esa (entró con el enlace), no hay hashchange y se fuerza.
+  function vaHash(h) { if (location.hash === "#" + h) window.dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = h; }
   var D = H.D, el = H.el, panel = H.panel, MATERIAS = H.MATERIAS;
   var cabecera = H.cabecera, tema = H.tema, mezcla = H.mezcla, fiesta = H.fiesta, lee = H.lee, guarda = H.guarda;
   var sonido = H.sonido || function () {}, efecto = H.efecto || function () {}, logro = H.logro || function () {};
@@ -1009,7 +1011,7 @@ window.RAJuegosArcade = function (H) {
             if (!s || s.tipo !== "carrera") throw new Error("No encontré una carrera con el código " + c + ".");
             if (s.fase === "fin") throw new Error("Esa carrera ya terminó.");
             var n0 = Object.keys(s.j || {}).length;
-            return (s.j && s.j[N.uid] ? Promise.resolve() : sala.poner("j/" + N.uid, { n: n, c: CAR_COLORES[n0 % CAR_COLORES.length], p: 0 })).then(function () { location.hash = "carrera/" + c; });
+            return (s.j && s.j[N.uid] ? Promise.resolve() : sala.poner("j/" + N.uid, { n: n, c: CAR_COLORES[n0 % CAR_COLORES.length], p: 0 })).then(function () { vaHash("carrera/" + c); });
           });
         }).catch(function (err) { b.disabled = false; msg.textContent = err && /carrera/.test(err.message || "") ? err.message : "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
       };
@@ -1042,7 +1044,7 @@ window.RAJuegosArcade = function (H) {
             var sala = N.sala(c);
             sala.leer().then(function (s) {
               if (s && intento++ < 5) return prueba();
-              return sala.crear({ tipo: "carrera", host: N.uid, creado: Date.now(), fase: "espera", meta: st.meta, materia: st.materia, nivel: st.nivel }).then(function () { location.hash = "carrera/" + c; });
+              return sala.crear({ tipo: "carrera", host: N.uid, creado: Date.now(), fase: "espera", meta: st.meta, materia: st.materia, nivel: st.nivel }).then(function () { vaHash("carrera/" + c); });
             }).catch(function () { b.disabled = false; msg.textContent = "No se pudo abrir la sala. Revisa tu internet."; msg.className = "quiz-explica mal"; });
           })();
         }).catch(function () { b.disabled = false; msg.textContent = "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
@@ -1395,11 +1397,11 @@ window.RAJuegosArcade = function (H) {
         H.conectar().then(function (N) {
           var j = {}; j[N.uid] = { n: n, i: 0, ok: 0, ms: 0 };
           return N.sala(c).crear({ tipo: "duelo", m: st.materia, q: q, cr: N.uid, t: Date.now(), j: j });
-        }).then(function () { location.hash = "duelo/" + c; }).catch(function () { H.aviso && H.aviso("No se pudo crear el duelo. Revisa tu internet."); });
+        }).then(function () { vaHash("duelo/" + c); }).catch(function () { H.aviso && H.aviso("No se pudo crear el duelo. Revisa tu internet."); });
       }));
       caja.appendChild(el("p", "papa-etiqueta", "Entrar al duelo de un compañero"));
       var f = el("form", "trivia-entrar"), inC = el("input"), b = el("button", "boton", "Entrar"); b.type = "submit";
-      inC.maxLength = 4; inC.placeholder = "Código"; inC.className = "trivia-cod"; inC.autocomplete = "off"; inC.setAttribute("autocapitalize", "characters");
+      inC.maxLength = 4; inC.placeholder = "Código"; inC.className = "trivia-cod"; inC.autocomplete = "off"; inC.setAttribute("autocapitalize", "characters"); if (cod.length === 4) inC.value = cod;
       f.appendChild(inC); f.appendChild(b); caja.appendChild(f);
       var msg = el("p", "quiz-explica"); caja.appendChild(msg);
       f.onsubmit = function (e) {
@@ -1413,7 +1415,7 @@ window.RAJuegosArcade = function (H) {
             if (!s || s.tipo !== "duelo") throw new Error("No encontré un duelo con el código " + c + ".");
             var ids = Object.keys(s.j || {});
             if (!s.j[N.uid] && ids.length >= 2) throw new Error("Ese duelo ya tiene a sus dos jugadores.");
-            return (s.j[N.uid] ? Promise.resolve() : sala.poner("j/" + N.uid, { n: n, i: 0, ok: 0, ms: 0 })).then(function () { location.hash = "duelo/" + c; });
+            return (s.j[N.uid] ? Promise.resolve() : sala.poner("j/" + N.uid, { n: n, i: 0, ok: 0, ms: 0 })).then(function () { vaHash("duelo/" + c); });
           });
         }).catch(function (err) { b.disabled = false; msg.textContent = err && /duelo/.test(err.message || "") ? err.message : "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
       };

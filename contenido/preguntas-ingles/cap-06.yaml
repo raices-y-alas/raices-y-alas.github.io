@@ -56,72 +56,72 @@ preguntas:
   - Las cosas se sustituyen por it.
   - Gramática
 - - 'Ordinal de 22:'
-  - [twenty-third, twenty-first, twenty-second, twenty-twoth]
+  - [twenty-first, twenty-twoth, twenty-second, twenty-third]
   - 2
   - 22 → twenty-second (22nd).
   - Vocabulario
 - - 'Ordinal de 9:'
-  - [nineth, ninth, tenth, eighth]
+  - [nineth, ninth, eighth, tenth]
   - 1
   - 9 → ninth (9th).
   - Vocabulario
 - - 'Ordinal de 20:'
-  - [twentieth, twenty-first, twentyth, nineteenth]
+  - [twentieth, twenty-first, nineteenth, twentyth]
   - 0
   - 20 → twentieth (20th).
   - Vocabulario
 - - 'Ordinal de 8:'
-  - [eightth, ninth, eighth, seventh]
+  - [seventh, ninth, eighth, eightth]
   - 2
   - 8 → eighth (8th).
   - Vocabulario
 - - 'Ordinal de 30:'
-  - [thirty-first, twenty-ninth, thirtyth, thirtieth]
+  - [thirty-first, thirtyth, twenty-ninth, thirtieth]
   - 3
   - 30 → thirtieth (30th).
   - Vocabulario
 - - 'Ordinal de 1:'
-  - [second, first, oneth, third]
+  - [oneth, first, third, second]
   - 1
   - 1 → first (1st).
   - Vocabulario
 - - 'Ordinal de 23:'
-  - [twenty-second, twenty-third, twenty-fourth, twenty-threeth]
+  - [twenty-second, twenty-third, twenty-threeth, twenty-fourth]
   - 1
   - 23 → twenty-third (23rd).
   - Vocabulario
 - - 'Ordinal de 12:'
-  - [thirteenth, twelveth, eleventh, twelfth]
+  - [twelveth, thirteenth, eleventh, twelfth]
   - 3
   - 12 → twelfth (12th).
   - Vocabulario
 - - 'Ordinal de 5:'
-  - [fiveth, sixth, fourth, fifth]
+  - [sixth, fourth, fiveth, fifth]
   - 3
   - 5 → fifth (5th).
   - Vocabulario
 - - 'Ordinal de 2:'
-  - [twoth, third, first, second]
+  - [third, first, twoth, second]
   - 3
   - 2 → second (2nd).
   - Vocabulario
 - - 'Abreviatura de «second»:'
-  - [2st, 2rd, 2th, 2nd]
+  - [2rd, 2th, 2st, 2nd]
   - 3
   - second = 2nd.
   - Ortografía
 - - 'Abreviatura de «fifteenth»:'
-  - [15st, 15rd, 15nd, 15th]
+  - [15nd, 15st, 15rd, 15th]
   - 3
   - fifteenth = 15th.
   - Ortografía
 - - 'Abreviatura de «eleventh»:'
-  - [11th, 11st, 11nd, 11rd]
+  - [11th, 11nd, 11st, 11rd]
   - 0
   - eleventh = 11th.
   - Ortografía
 - - 'Abreviatura de «twenty-third»:'
-  - [23th, 23nd, 23rd, 23st]
+  - [23nd, 23st, 23rd, 23th]
   - 2
   - twenty-third = 23rd.
   - Ortografía
@@ -131,17 +131,17 @@ preguntas:
   - third = 3rd.
   - Ortografía
 - - 'Abreviatura de «thirtieth»:'
-  - [30th, 30st, 30rd, 30nd]
+  - [30th, 30nd, 30st, 30rd]
   - 0
   - thirtieth = 30th.
   - Ortografía
 - - 'Abreviatura de «one hundred oneth»:'
-  - [101nd, 101th, 101st, 101rd]
+  - [101nd, 101rd, 101st, 101th]
   - 2
   - one hundred oneth = 101st.
   - Ortografía
 - - 'Abreviatura de «thirteenth»:'
-  - [13st, 13rd, 13nd, 13th]
+  - [13rd, 13nd, 13st, 13th]
   - 3
   - thirteenth = 13th.
   - Ortografía
@@ -151,17 +151,17 @@ preguntas:
   - twenty-first = 21st.
   - Ortografía
 - - 'Abreviatura de «twenty-second»:'
-  - [22st, 22rd, 22nd, 22th]
+  - [22st, 22th, 22nd, 22rd]
   - 2
   - twenty-second = 22nd.
   - Ortografía
 - - 'Abreviatura de «thirty-first»:'
-  - [31st, 31th, 31rd, 31nd]
+  - [31st, 31nd, 31rd, 31th]
   - 0
   - thirty-first = 31st.
   - Ortografía
 - - 'Abreviatura de «twelfth»:'
-  - [12th, 12rd, 12st, 12nd]
+  - [12th, 12rd, 12nd, 12st]
   - 0
   - twelfth = 12th.
   - Ortografía
@@ -406,72 +406,72 @@ preguntas:
   - 'Correcto: What time does the class begin?'
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [my birthday on is twenty-first March, my birthday is on March twenty-first, my birthday is twenty-first March on, my is birthday March twenty-first on]
+  - [my birthday is twenty-first March on, my birthday is on March twenty-first, my birthday on is twenty-first March, my is birthday March twenty-first on]
   - 1
   - 'My birthday is on March twenty-first. Para fechas el inglés usa ordinales: twenty-first.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [the is library on second the floor, the library is second the on floor, the library is on the second floor, the on library is second the floor]
+  - [the library is second the on floor, the on library is second the floor, the library is on the second floor, the is library on second the floor]
   - 2
   - The library is on the second floor. Pisos con ordinal y on.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [where does your father work, where your does work father, where your work does father, where father does work your]
+  - [where does your father work, where your does work father, where father does work your, where your work does father]
   - 0
   - Where does your father work. Wh-word + does + sujeto + verbo base.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [can the you guitar play, can play guitar you the, can you play the guitar, can play you guitar the]
+  - [can play you guitar the, can play guitar you the, can you play the guitar, can the you guitar play]
   - 2
   - 'Can you play the guitar. Pregunta con can: Can + sujeto + verbo base.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [she with helps my me homework, she me my helps with homework, she helps my me homework with, she helps me with my homework]
+  - [she with helps my me homework, she helps my me homework with, she me my helps with homework, she helps me with my homework]
   - 3
   - She helps me with my homework. Me es objeto; my es posesivo.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [I get seven at up, I up get seven at, I get up at seven, I at get seven up]
+  - [I at get seven up, I get seven at up, I get up at seven, I up get seven at]
   - 2
   - 'I get up at seven. Get up no es reflexivo en inglés: no lleva myself.'
   - Oraciones
 - - 'Pasado de «get up»:'
-  - [getted up, gets up, get up, got up]
+  - [geting up, getd up, gets up, got up]
   - 3
-  - get up → got up → got up (irregular).
+  - get up → got up → gotten up (irregular).
   - Verbos
 - - 'Participio de «get up»:'
-  - [gets up, getd up, geted up, got up]
+  - [getd up, geten up, got up, gotten up]
   - 3
-  - get up → got up → got up.
+  - get up → got up → gotten up.
   - Verbos
 - - «got up» es el pasado de…
-  - [get up, take, understand, know]
+  - [get up, study, know, understand]
   - 0
   - get up → got up.
   - Verbos
 - - ¿Qué significa el verbo «get up»?
-  - [levantarse, entender, salir, saber]
+  - [levantarse, saber, llegar, estudiar]
   - 0
   - get up = levantarse.
   - Verbos
 - - 'Forma -ing de «get up»:'
-  - [gets up, getting up, geting up, geteing up]
+  - [geting up, getting up, gets up, geteing up]
   - 1
   - get up → getting up.
   - Verbos
 - - '«get up» con he/she/it:'
-  - [gets up, getes up, get up, geties up]
+  - [gets up, get up, getes up, geties up]
   - 0
   - he/she/it gets up.
   - Verbos
 - - 'Pasado de «take»:'
-  - [takeing, takeeed, took, takes]
+  - [taken, takeeed, took, takes]
   - 2
   - take → took → taken (irregular).
   - Verbos
 - - 'Participio de «take»:'
-  - [taken, takeeed, takeing, taked]
+  - [taken, takes, taked, takeeed]
   - 0
   - take → took → taken.
   - Verbos
@@ -491,7 +491,7 @@ preguntas:
   - take → taking.
   - Verbos
 - - '«take» con he/she/it:'
-  - [takeies, take, takees, takes]
+  - [takees, takeies, take, takes]
   - 3
   - he/she/it takes.
   - Verbos
@@ -501,7 +501,7 @@ preguntas:
   - begin → began → begun (irregular).
   - Verbos
 - - 'Participio de «begin»:'
-  - [begind, begining, begun, beginned]
+  - [begin, begining, begun, beginned]
   - 2
   - begin → began → begun.
   - Verbos
@@ -516,7 +516,7 @@ preguntas:
   - begin = empezar.
   - Verbos
 - - 'Forma -ing de «begin»:'
-  - [begineing, begining, begins, beginning]
+  - [beginning, begining, begins, begineing]
   - 1
   - begin → begining.
   - Verbos
@@ -526,12 +526,12 @@ preguntas:
   - he/she/it begins.
   - Verbos
 - - 'Pasado de «leave»:'
-  - [left, leaveeed, leave, leaveing]
+  - [left, leaveeed, leaved, leaveing]
   - 0
   - leave → left → left (irregular).
   - Verbos
 - - 'Participio de «leave»:'
-  - [leaved, leaves, left, leave]
+  - [leave, leaves, left, leaved]
   - 2
   - leave → left → left.
   - Verbos
@@ -551,17 +551,17 @@ preguntas:
   - leave → leaving.
   - Verbos
 - - '«leave» con he/she/it:'
-  - [leavees, leaveies, leaves, leave]
+  - [leave, leavees, leaves, leaveies]
   - 2
   - he/she/it leaves.
   - Verbos
 - - 'Pasado de «know»:'
-  - [knowed, knew, knowing, know]
+  - [know, knew, knows, knowing]
   - 1
   - know → knew → known (irregular).
   - Verbos
 - - 'Participio de «know»:'
-  - [knowwed, knowen, known, knowd]
+  - [knowed, knowen, known, knowd]
   - 2
   - know → knew → known.
   - Verbos
@@ -576,22 +576,22 @@ preguntas:
   - know = saber.
   - Verbos
 - - 'Forma -ing de «know»:'
-  - [knows, knoweing, knowwing, knowing]
+  - [knoweing, knows, knowwing, knowing]
   - 3
   - know → knowing.
   - Verbos
 - - '«know» con he/she/it:'
-  - [knowies, knows, knowes, know]
+  - [know, knows, knowies, knowes]
   - 1
   - he/she/it knows.
   - Verbos
 - - 'Pasado de «understand»:'
-  - [understands, understood, understanding, understandd]
+  - [understandd, understood, understanded, understand]
   - 1
   - understand → understood → understood (irregular).
   - Verbos
 - - 'Participio de «understand»:'
-  - [understandd, understanded, understandded, understood]
+  - [understand, understandded, understands, understood]
   - 3
   - understand → understood → understood.
   - Verbos
@@ -606,22 +606,22 @@ preguntas:
   - understand = entender.
   - Verbos
 - - 'Forma -ing de «understand»:'
-  - [understands, understanding, understandeing, understandding]
+  - [understandeing, understanding, understands, understandding]
   - 1
   - understand → understanding.
   - Verbos
 - - '«understand» con he/she/it:'
-  - [understandies, understands, understand, understandes]
+  - [understandes, understands, understandies, understand]
   - 1
   - he/she/it understands.
   - Verbos
 - - 'Pasado de «study»:'
-  - [studying, studyed, studied, studys]
+  - [studyed, studys, studied, studyyed]
   - 2
   - study → studied → studied (regular).
   - Verbos
 - - 'Participio de «study»:'
-  - [studyen, studyd, studyyed, studied]
+  - [studyen, studying, studyd, studied]
   - 3
   - study → studied → studied.
   - Verbos
@@ -636,22 +636,22 @@ preguntas:
   - study = estudiar.
   - Verbos
 - - 'Forma -ing de «study»:'
-  - [studyying, studying, studys, studyeing]
+  - [studys, studying, studyying, studyeing]
   - 1
   - study → studying.
   - Verbos
 - - '«study» con he/she/it:'
-  - [studys, study, studies, studyes]
+  - [studyes, study, studies, studys]
   - 2
   - he/she/it studies.
   - Verbos
 - - 'Pasado de «arrive»:'
-  - [arrive, arriveeed, arrived, arriveed]
+  - [arrive, arriveed, arrived, arriveeed]
   - 2
   - arrive → arrived → arrived (regular).
   - Verbos
 - - 'Participio de «arrive»:'
-  - [arriveeed, arrived, arriveen, arriveed]
+  - [arriveed, arrived, arriveen, arriveeed]
   - 1
   - arrive → arrived → arrived.
   - Verbos
@@ -666,12 +666,12 @@ preguntas:
   - arrive = llegar.
   - Verbos
 - - 'Forma -ing de «arrive»:'
-  - [arriveeing, arrives, arriving, arriveing]
+  - [arriveing, arrives, arriving, arriveeing]
   - 2
   - arrive → arriving.
   - Verbos
 - - '«arrive» con he/she/it:'
-  - [arrives, arriveies, arrivees, arrive]
+  - [arrives, arriveies, arrive, arrivees]
   - 0
   - he/she/it arrives.
   - Verbos
@@ -691,7 +691,7 @@ preguntas:
   - 🥇 = first (primero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (primero)
-  - [ferst, firsst, farst, first]
+  - [firrst, fisrt, firct, first]
   - 3
   - Se escribe first.
   - Ortografía
@@ -716,7 +716,7 @@ preguntas:
   - 🥈 = second (segundo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (segundo)
-  - [sacond, socond, second, seccond]
+  - [secind, secend, second, sucond]
   - 2
   - Se escribe second.
   - Ortografía
@@ -741,7 +741,7 @@ preguntas:
   - 🥉 = third (tercero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (tercero)
-  - [thirrd, third, thord, thyrd]
+  - [thidr, third, thyrd, thard]
   - 1
   - Se escribe third.
   - Ortografía
@@ -761,7 +761,7 @@ preguntas:
   - quinto = fifth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (quinto)
-  - [fofth, fifth, fufth, fiffth]
+  - [fafth, fifth, fufth, ffith]
   - 1
   - Se escribe fifth.
   - Ortografía
@@ -781,7 +781,7 @@ preguntas:
   - octavo = eighth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (octavo)
-  - [eughth, eigghth, eoghth, eighth]
+  - [egihth, eeghth, eightth, eighth]
   - 3
   - Se escribe eighth.
   - Ortografía
@@ -801,7 +801,7 @@ preguntas:
   - noveno = ninth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (noveno)
-  - [ninth, nonth, ninnth, nanth]
+  - [ninth, ninnth, nunth, nanth]
   - 0
   - Se escribe ninth.
   - Ortografía
@@ -821,7 +821,7 @@ preguntas:
   - duodécimo = twelfth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (duodécimo)
-  - [twelfht, twelftth, twlefth, twelfth]
+  - [twalfth, twelftth, twulfth, twelfth]
   - 3
   - Se escribe twelfth.
   - Ortografía
@@ -841,7 +841,7 @@ preguntas:
   - vigésimo = twentieth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (vigésimo)
-  - [twwentieth, twentieth, twontieth, twentietth]
+  - [twentiuth, twentieth, tewntieth, twentietth]
   - 1
   - Se escribe twentieth.
   - Ortografía
@@ -866,7 +866,7 @@ preguntas:
   - 🎂 = birthday (cumpleaños).
   - Vocabulario
 - - ¿Cuál está bien escrita? (cumpleaños)
-  - [bitrhday, virthday, barthday, birthday]
+  - [birthhday, byrthday, birthady, birthday]
   - 3
   - Se escribe birthday.
   - Ortografía
@@ -886,7 +886,7 @@ preguntas:
   - dirección = address.
   - Vocabulario
 - - ¿Cuál está bien escrita? (dirección)
-  - [adrdess, addross, addres, address]
+  - [adderss, addriss, addrecs, address]
   - 3
   - Se escribe address.
   - Ortografía
@@ -906,7 +906,7 @@ preguntas:
   - piso = floor.
   - Vocabulario
 - - ¿Cuál está bien escrita? (piso)
-  - [floor, floer, flloor, flaor]
+  - [floor, flaor, floar, floir]
   - 0
   - Se escribe floor.
   - Ortografía
@@ -931,7 +931,7 @@ preguntas:
   - 🎸 = guitar (guitarra).
   - Vocabulario
 - - ¿Cuál está bien escrita? (guitarra)
-  - [giitar, geitar, guutar, guitar]
+  - [guitra, giutar, giitar, guitar]
   - 3
   - Se escribe guitar.
   - Ortografía
@@ -956,7 +956,7 @@ preguntas:
   - 🚶 = walk (caminar).
   - Vocabulario
 - - ¿Cuál está bien escrita? (caminar)
-  - [walk, wilk, wulk, wolk]
+  - [walk, wolk, walc, wlak]
   - 0
   - Se escribe walk.
   - Ortografía
@@ -976,7 +976,7 @@ preguntas:
   - estudiar = study.
   - Vocabulario
 - - ¿Cuál está bien escrita? (estudiar)
-  - [study, stidy, stody, stduy]
+  - [study, ctudy, stedy, stduy]
   - 0
   - Se escribe study.
   - Ortografía
@@ -996,7 +996,7 @@ preguntas:
   - ver = watch.
   - Vocabulario
 - - ¿Cuál está bien escrita? (ver)
-  - [wacth, watsh, wathc, watch]
+  - [watsh, wutch, wathc, watch]
   - 3
   - Se escribe watch.
   - Ortografía
@@ -1021,7 +1021,7 @@ preguntas:
   - 🎧 = listen (escuchar).
   - Vocabulario
 - - ¿Cuál está bien escrita? (escuchar)
-  - [listten, lusten, lasten, listen]
+  - [lisetn, lasten, listten, listen]
   - 3
   - Se escribe listen.
   - Ortografía
@@ -1041,7 +1041,7 @@ preguntas:
   - saber = know.
   - Vocabulario
 - - ¿Cuál está bien escrita? (saber)
-  - [know, knnow, kniw, knaw]
+  - [know, knaw, knnow, cnow]
   - 0
   - Se escribe know.
   - Ortografía
@@ -1061,7 +1061,7 @@ preguntas:
   - entender = understand.
   - Vocabulario
 - - ¿Cuál está bien escrita? (entender)
-  - [undertsand, underctand, unnderstand, understand]
+  - [undarstand, understond, undderstand, understand]
   - 3
   - Se escribe understand.
   - Ortografía
@@ -1081,7 +1081,7 @@ preguntas:
   - llegar = arrive.
   - Vocabulario
 - - ¿Cuál está bien escrita? (llegar)
-  - [arrive, arrove, arreve, errive]
+  - [arrive, errive, arriv, arrove]
   - 0
   - Se escribe arrive.
   - Ortografía
@@ -1101,7 +1101,7 @@ preguntas:
   - salir = leave.
   - Vocabulario
 - - ¿Cuál está bien escrita? (salir)
-  - [leave, leuve, luave, laeve]
+  - [leave, laave, leaev, leeve]
   - 0
   - Se escribe leave.
   - Ortografía
@@ -1121,7 +1121,7 @@ preguntas:
   - terminar = finish.
   - Vocabulario
 - - ¿Cuál está bien escrita? (terminar)
-  - [finish, finush, funish, fynish]
+  - [finish, finosh, fniish, fanish]
   - 0
   - Se escribe finish.
   - Ortografía
@@ -1141,7 +1141,7 @@ preguntas:
   - de quién = whose.
   - Vocabulario
 - - ¿Cuál está bien escrita? (de quién)
-  - [whosse, whsoe, wohse, whose]
+  - [whoce, whese, whhose, whose]
   - 3
   - Se escribe whose.
   - Ortografía
@@ -1161,7 +1161,7 @@ preguntas:
   - cuál = which.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cuál)
-  - [which, whach, whoch, whcih]
+  - [which, whuch, whoch, whych]
   - 0
   - Se escribe which.
   - Ortografía
@@ -1201,7 +1201,7 @@ preguntas:
   - los, las (objeto) = them.
   - Vocabulario
 - - ¿Cuál está bien escrita? (los, las (objeto))
-  - [thhem, thum, them, thim]
+  - [tehm, thim, them, thhem]
   - 2
   - Se escribe them.
   - Ortografía
@@ -1234,8 +1234,8 @@ vof:
 - ['Se dice «Who does live here?».', false, 'Si who es el sujeto: Who lives here?']
 - [Him es el pronombre objeto de he., true, he → him.]
 - [Us es el pronombre objeto de they., false, they → them; we → us.]
-- [El pasado de «get up» es «getted up»., false, Es got up.]
-- [El participio de «get up» es «got up»., true, get up → got up → got up.]
+- [El pasado de «get up» es «geting up»., false, Es got up.]
+- [El participio de «get up» es «gotten up»., true, get up → got up → gotten up.]
 - [«take» es un verbo regular., false, 'take → took: irregular, no se forma con -ed.']
 - [El pasado de «take» es «took»., true, take → took.]
 - [El participio de «take» es «taken»., true, take → took → taken.]
@@ -1246,13 +1246,13 @@ vof:
 - [El pasado de «leave» es «left»., true, leave → left.]
 - [El participio de «leave» es «left»., true, leave → left → left.]
 - [«know» es un verbo regular., false, 'know → knew: irregular, no se forma con -ed.']
-- [El pasado de «know» es «know»., false, Es knew.]
+- [El pasado de «know» es «knowing»., false, Es knew.]
 - [El participio de «know» es «known»., true, know → knew → known.]
 - [«understand» es un verbo regular., false, 'understand → understood: irregular, no se forma con -ed.']
 - [El pasado de «understand» es «understood»., true, understand → understood.]
 - [El participio de «understand» es «understood»., true, understand → understood → understood.]
 - [«study» es un verbo regular., true, 'study → studied: regular, termina en -ed.']
-- [El pasado de «study» es «studys»., false, Es studied.]
+- [El pasado de «study» es «studyyed»., false, Es studied.]
 - [El participio de «study» es «studied»., true, study → studied → studied.]
 - [«arrive» es un verbo regular., true, 'arrive → arrived: regular, termina en -ed.']
 - [El pasado de «arrive» es «arrived»., true, arrive → arrived.]

@@ -451,17 +451,17 @@ preguntas:
   - supermarket.
   - Vocabulario
 - - ¿Cuál oración está en el orden correcto?
-  - [go straight for two blocks, go two straight blocks for, go straight blocks two for, go for blocks straight two]
+  - [go straight for two blocks, go two straight blocks for, go for blocks straight two, go straight blocks two for]
   - 0
   - 'Go straight for two blocks. Imperativo: verbo en forma base, sin sujeto.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [turn left at the traffic lights, turn at left lights the traffic, turn at left the lights traffic, turn left the at lights traffic]
+  - [turn left at the traffic lights, turn left the at lights traffic, turn at left lights the traffic, turn at left the lights traffic]
   - 0
   - 'Turn left at the traffic lights. At para puntos concretos: at the traffic lights.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [the museum on is right the, the is museum on right the, the on museum the is right, the museum is on the right]
+  - [the on museum the is right, the museum on is right the, the is museum on right the, the museum is on the right]
   - 3
   - 'The museum is on the right. Las indicaciones van con on: on the right.'
   - Oraciones
@@ -471,22 +471,22 @@ preguntas:
   - Let's go to the park. Let's + verbo para incluirte.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [the at opens bank nine, the bank opens at nine, the bank nine at opens, the opens nine bank at]
+  - [the bank nine at opens, the bank opens at nine, the at opens bank nine, the opens nine bank at]
   - 1
   - The bank opens at nine. At con horas exactas.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [my in is birthday October, my birthday October in is, my birthday is in October, my in birthday October is]
+  - [my birthday October in is, my in birthday October is, my birthday is in October, my in is birthday October]
   - 2
   - My birthday is in October. In con meses, años y estaciones.
   - Oraciones
 - - 'Pasado de «turn»:'
-  - [turnd, turned, turnned, turning]
+  - [turning, turned, turn, turns]
   - 1
   - turn → turned → turned (regular).
   - Verbos
 - - 'Participio de «turn»:'
-  - [turned, turns, turn, turnd]
+  - [turned, turnd, turnned, turning]
   - 0
   - turn → turned → turned.
   - Verbos
@@ -506,17 +506,17 @@ preguntas:
   - turn → turning.
   - Verbos
 - - '«turn» con he/she/it:'
-  - [turnies, turnes, turns, turn]
+  - [turnes, turn, turns, turnies]
   - 2
   - he/she/it turns.
   - Verbos
 - - 'Pasado de «cross»:'
-  - [crossd, crossed, crossing, crosssed]
+  - [crosss, crossed, crossd, crossing]
   - 1
   - cross → crossed → crossed (regular).
   - Verbos
 - - 'Participio de «cross»:'
-  - [crosssed, crossen, crossed, crossd]
+  - [crossing, crossen, crossed, crosss]
   - 2
   - cross → crossed → crossed.
   - Verbos
@@ -531,22 +531,22 @@ preguntas:
   - cross = cruzar.
   - Verbos
 - - 'Forma -ing de «cross»:'
-  - [crosssing, crossing, crosseing, crosss]
+  - [crosseing, crossing, crosss, crosssing]
   - 1
   - cross → crossing.
   - Verbos
 - - '«cross» con he/she/it:'
-  - [cross, crosss, crossies, crosses]
+  - [crossies, cross, crosss, crosses]
   - 3
   - he/she/it crosses.
   - Verbos
 - - 'Pasado de «go»:'
-  - [go, went, gos, gooed]
+  - [god, went, gos, gooed]
   - 1
   - go → went → gone (irregular).
   - Verbos
 - - 'Participio de «go»:'
-  - [go, gone, gos, went]
+  - [god, gone, gos, went]
   - 1
   - go → went → gone.
   - Verbos
@@ -561,22 +561,22 @@ preguntas:
   - go = ir.
   - Verbos
 - - 'Forma -ing de «go»:'
-  - [going, gooing, gos, goeing]
+  - [going, goeing, gos, gooing]
   - 0
   - go → going.
   - Verbos
 - - '«go» con he/she/it:'
-  - [go, goies, gos, goes]
+  - [goies, go, gos, goes]
   - 3
   - he/she/it goes.
   - Verbos
 - - 'Pasado de «open»:'
-  - [open, opened, opens, opend]
+  - [opens, opened, opening, openned]
   - 1
   - open → opened → opened (regular).
   - Verbos
 - - 'Participio de «open»:'
-  - [openen, opened, opens, open]
+  - [openen, opened, opening, opens]
   - 1
   - open → opened → opened.
   - Verbos
@@ -591,7 +591,7 @@ preguntas:
   - open = abrir.
   - Verbos
 - - 'Forma -ing de «open»:'
-  - [openning, opens, openeing, opening]
+  - [openeing, opens, openning, opening]
   - 3
   - open → opening.
   - Verbos
@@ -601,12 +601,12 @@ preguntas:
   - he/she/it opens.
   - Verbos
 - - 'Pasado de «close»:'
-  - [close, closeing, closeed, closed]
+  - [closeeed, close, closeed, closed]
   - 3
   - close → closed → closed (regular).
   - Verbos
 - - 'Participio de «close»:'
-  - [close, closeing, closeed, closed]
+  - [closeeed, close, closeed, closed]
   - 3
   - close → closed → closed.
   - Verbos
@@ -621,22 +621,22 @@ preguntas:
   - close = cerrar.
   - Verbos
 - - 'Forma -ing de «close»:'
-  - [closing, closeing, closeeing, closes]
+  - [closing, closes, closeing, closeeing]
   - 0
   - close → closing.
   - Verbos
 - - '«close» con he/she/it:'
-  - [close, closees, closeies, closes]
+  - [closeies, closees, close, closes]
   - 3
   - he/she/it closes.
   - Verbos
 - - 'Pasado de «see»:'
-  - [seeing, see, saw, seen]
+  - [sees, seed, saw, seen]
   - 2
   - see → saw → seen (irregular).
   - Verbos
 - - 'Participio de «see»:'
-  - [seed, seeed, seeen, seen]
+  - [seeing, seeed, seeen, seen]
   - 3
   - see → saw → seen.
   - Verbos
@@ -651,22 +651,22 @@ preguntas:
   - see = ver.
   - Verbos
 - - 'Forma -ing de «see»:'
-  - [seeeing, sees, seing, seeing]
+  - [sees, seeeing, seing, seeing]
   - 3
   - see → seeing.
   - Verbos
 - - '«see» con he/she/it:'
-  - [sees, seees, seeies, see]
+  - [sees, seeies, seees, see]
   - 0
   - he/she/it sees.
   - Verbos
 - - 'Pasado de «look»:'
-  - [lookked, lookd, looking, looked]
+  - [lookked, looks, looking, looked]
   - 3
   - look → looked → looked (regular).
   - Verbos
 - - 'Participio de «look»:'
-  - [look, looked, looks, lookd]
+  - [look, looked, lookd, looks]
   - 1
   - look → looked → looked.
   - Verbos
@@ -681,12 +681,12 @@ preguntas:
   - look = mirar.
   - Verbos
 - - 'Forma -ing de «look»:'
-  - [looking, lookeing, lookking, looks]
+  - [looking, looks, lookeing, lookking]
   - 0
   - look → looking.
   - Verbos
 - - '«look» con he/she/it:'
-  - [looks, lookes, look, lookies]
+  - [looks, look, lookes, lookies]
   - 0
   - he/she/it looks.
   - Verbos
@@ -706,7 +706,7 @@ preguntas:
   - 🏛️ = museum (museo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (museo)
-  - [meseum, musoum, museum, museom]
+  - [miseum, musoum, museum, maseum]
   - 2
   - Se escribe museum.
   - Ortografía
@@ -731,7 +731,7 @@ preguntas:
   - 🏦 = bank (banco).
   - Vocabulario
 - - ¿Cuál está bien escrita? (banco)
-  - [benk, bank, bannk, vank]
+  - [bnak, bank, benk, bannk]
   - 1
   - Se escribe bank.
   - Ortografía
@@ -756,7 +756,7 @@ preguntas:
   - ⛪ = church (iglesia).
   - Vocabulario
 - - ¿Cuál está bien escrita? (iglesia)
-  - [churhc, church, chhurch, chorch]
+  - [churcch, church, chirch, charch]
   - 1
   - Se escribe church.
   - Ortografía
@@ -781,7 +781,7 @@ preguntas:
   - 🏥 = hospital (hospital).
   - Vocabulario
 - - ¿Cuál está bien escrita? (hospital)
-  - [hsopital, hospitol, hospital, hespital]
+  - [hosptial, hocpital, hospital, hosspital]
   - 2
   - Se escribe hospital.
   - Ortografía
@@ -801,7 +801,7 @@ preguntas:
   - biblioteca = library.
   - Vocabulario
 - - ¿Cuál está bien escrita? (biblioteca)
-  - [librury, libarry, libbrary, library]
+  - [lobrary, librory, librayr, library]
   - 3
   - Se escribe library.
   - Ortografía
@@ -826,7 +826,7 @@ preguntas:
   - 🏞️ = park (parque).
   - Vocabulario
 - - ¿Cuál está bien escrita? (parque)
-  - [pakr, purk, park, pirk]
+  - [pirk, prak, park, parrk]
   - 2
   - Se escribe park.
   - Ortografía
@@ -851,7 +851,7 @@ preguntas:
   - 🛒 = supermarket (supermercado).
   - Vocabulario
 - - ¿Cuál está bien escrita? (supermercado)
-  - [supermarket, sopermarket, sapermarket, supermarkket]
+  - [supermarket, supirmarket, supermarkket, superrmarket]
   - 0
   - Se escribe supermarket.
   - Ortografía
@@ -876,7 +876,7 @@ preguntas:
   - 🥐 = bakery (panadería).
   - Vocabulario
 - - ¿Cuál está bien escrita? (panadería)
-  - [bakery, bakeri, bokery, vakery]
+  - [bakery, bakory, bakerry, bakury]
   - 0
   - Se escribe bakery.
   - Ortografía
@@ -916,7 +916,7 @@ preguntas:
   - 💊 = drugstore (farmacia).
   - Vocabulario
 - - ¿Cuál está bien escrita? (farmacia)
-  - [drugstore, drugsotre, drusgtore, drugstere]
+  - [drugstore, drugstroe, drugstire, drugsotre]
   - 0
   - Se escribe drugstore.
   - Ortografía
@@ -1001,7 +1001,7 @@ preguntas:
   - 🗽 = monument (monumento).
   - Vocabulario
 - - ¿Cuál está bien escrita? (monumento)
-  - [monumnet, monument, minument, monumennt]
+  - [menument, monument, monement, monumnet]
   - 1
   - Se escribe monument.
   - Ortografía
@@ -1036,7 +1036,7 @@ preguntas:
   - esquina = corner.
   - Vocabulario
 - - ¿Cuál está bien escrita? (esquina)
-  - [corenr, corner, cornar, croner]
+  - [corrner, corner, cirner, cornre]
   - 1
   - Se escribe corner.
   - Ortografía
@@ -1056,7 +1056,7 @@ preguntas:
   - cuadra = block.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cuadra)
-  - [blocck, bolck, block, blokc]
+  - [bluck, blok, block, blokc]
   - 2
   - Se escribe block.
   - Ortografía
@@ -1076,7 +1076,7 @@ preguntas:
   - derecho = straight.
   - Vocabulario
 - - ¿Cuál está bien escrita? (derecho)
-  - [straigth, straight, staright, ctraight]
+  - [straeght, straight, straoght, sttraight]
   - 1
   - Se escribe straight.
   - Ortografía
@@ -1101,7 +1101,7 @@ preguntas:
   - ⬅️ = left (izquierda).
   - Vocabulario
 - - ¿Cuál está bien escrita? (izquierda)
-  - [elft, luft, lfet, left]
+  - [lefft, letf, laft, left]
   - 3
   - Se escribe left.
   - Ortografía
@@ -1126,7 +1126,7 @@ preguntas:
   - ➡️ = right (derecha).
   - Vocabulario
 - - ¿Cuál está bien escrita? (derecha)
-  - [righht, rgiht, raght, right]
+  - [rihgt, roght, rught, right]
   - 3
   - Se escribe right.
   - Ortografía
@@ -1146,7 +1146,7 @@ preguntas:
   - lunes = Monday.
   - Vocabulario
 - - ¿Cuál está bien escrita? (lunes)
-  - [mondday, manday, Monday, mnoday]
+  - [mondey, mnoday, Monday, monduy]
   - 2
   - Se escribe Monday.
   - Ortografía
@@ -1166,7 +1166,7 @@ preguntas:
   - miércoles = Wednesday.
   - Vocabulario
 - - ¿Cuál está bien escrita? (miércoles)
-  - [wednesdey, Wednesday, wednusday, wednosday]
+  - [wedensday, Wednesday, wednesdday, wednesady]
   - 1
   - Se escribe Wednesday.
   - Ortografía
@@ -1186,7 +1186,7 @@ preguntas:
   - jueves = Thursday.
   - Vocabulario
 - - ¿Cuál está bien escrita? (jueves)
-  - [thursady, Thursday, thhursday, thursdey]
+  - [thursduy, Thursday, thurcday, thursdya]
   - 1
   - Se escribe Thursday.
   - Ortografía
@@ -1206,7 +1206,7 @@ preguntas:
   - febrero = February.
   - Vocabulario
 - - ¿Cuál está bien escrita? (febrero)
-  - [February, februayr, februarry, febraary]
+  - [February, februiry, februari, febraury]
   - 0
   - Se escribe February.
   - Ortografía
@@ -1231,7 +1231,7 @@ preguntas:
   - 🌸 = spring (primavera).
   - Vocabulario
 - - ¿Cuál está bien escrita? (primavera)
-  - [spreng, spring, sprign, srping]
+  - [sppring, spring, cpring, spreng]
   - 1
   - Se escribe spring.
   - Ortografía
@@ -1256,7 +1256,7 @@ preguntas:
   - 🌞 = summer (verano).
   - Vocabulario
 - - ¿Cuál está bien escrita? (verano)
-  - [sommer, smumer, summer, summir]
+  - [sommer, summre, summer, summor]
   - 2
   - Se escribe summer.
   - Ortografía
@@ -1310,19 +1310,19 @@ vof:
 - [El pasado de «turn» es «turned»., true, turn → turned.]
 - [El participio de «turn» es «turned»., true, turn → turned → turned.]
 - [«cross» es un verbo regular., true, 'cross → crossed: regular, termina en -ed.']
-- [El pasado de «cross» es «crossing»., false, Es crossed.]
+- [El pasado de «cross» es «crossd»., false, Es crossed.]
 - [El participio de «cross» es «crossed»., true, cross → crossed → crossed.]
 - [«go» es un verbo regular., false, 'go → went: irregular, no se forma con -ed.']
 - [El pasado de «go» es «went»., true, go → went.]
 - [El participio de «go» es «gone»., true, go → went → gone.]
 - [«open» es un verbo regular., true, 'open → opened: regular, termina en -ed.']
-- [El pasado de «open» es «opend»., false, Es opened.]
+- [El pasado de «open» es «openned»., false, Es opened.]
 - [El participio de «open» es «opened»., true, open → opened → opened.]
 - [«close» es un verbo regular., true, 'close → closed: regular, termina en -ed.']
 - [El pasado de «close» es «closed»., true, close → closed.]
 - [El participio de «close» es «closed»., true, close → closed → closed.]
 - [«see» es un verbo regular., false, 'see → saw: irregular, no se forma con -ed.']
-- [El pasado de «see» es «see»., false, Es saw.]
+- [El pasado de «see» es «seed»., false, Es saw.]
 - [El participio de «see» es «seen»., true, see → saw → seen.]
 - [«look» es un verbo regular., true, 'look → looked: regular, termina en -ed.']
 - [El pasado de «look» es «looked»., true, look → looked.]

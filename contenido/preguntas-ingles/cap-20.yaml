@@ -6,7 +6,7 @@ n: 20
 titulo: 'Extension B2: Perfect Tenses and the Passive'
 preguntas:
 - - When I got to the station, the train ___.
-  - [left, had left, has left, was leaving]
+  - [leave, had left, has left, had leave]
   - 1
   - 'The earlier action: past perfect.'
   - Gramática
@@ -561,42 +561,42 @@ preguntas:
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
 - - Which sentence has the correct word order?
-  - [the train had left I when to got the station, the train had left when I got to the station, the train left had I when to got the station, the train had when left to I got the station]
+  - [the train had left I when to got the station, the train had left when I got to the station, the train had when left to I got the station, the train left had I when to got the station]
   - 1
   - 'The train had left when I got to the station. Pasado perfecto: lo que pasó primero.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I had been for waiting hour an, I been waiting had for hour an, I had been waiting for an hour, I had waiting been for hour an]
+  - [I been waiting had for hour an, I had waiting been for hour an, I had been waiting for an hour, I had been for waiting hour an]
   - 2
   - 'I had been waiting for an hour. Pasado perfecto continuo: had been + -ing.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [my being car repaired is, my is car repaired being, my car is being repaired, my being is car repaired]
+  - [my being is car repaired, my being car repaired is, my car is being repaired, my is car repaired being]
   - 2
   - 'My car is being repaired. Pasiva en continuo: is being + participio.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [the has meeting moved been, the been meeting moved has, the meeting has been moved, the meeting moved been has]
+  - [the been meeting moved has, the has meeting moved been, the meeting has been moved, the meeting moved been has]
   - 2
   - The meeting has been moved. Pasiva en presente perfecto.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [the results be will tomorrow announced, the results will be announced tomorrow, the will results be tomorrow announced, the results be tomorrow will announced]
+  - [the results be tomorrow will announced, the results will be announced tomorrow, the results be will tomorrow announced, the will results be tomorrow announced]
   - 1
   - 'The results will be announced tomorrow. Pasiva con will: will be + participio.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I my had cut hair yesterday, I my had cut yesterday hair, I had my hair cut yesterday, I my had hair yesterday cut]
+  - [I my had cut yesterday hair, I my had cut hair yesterday, I had my hair cut yesterday, I my had hair yesterday cut]
   - 2
   - 'I had my hair cut yesterday. Have something done: alguien lo hizo por ti.'
   - Oraciones
 - - 'Past simple of «build»:'
-  - [built, build, builds, buildded]
+  - [built, builded, buildded, building]
   - 0
   - build → built → built (irregular).
   - Verbos
 - - 'Past participle of «build»:'
-  - [build, building, built, builds]
+  - [builded, buildd, built, buildded]
   - 2
   - build → built → built.
   - Verbos
@@ -621,12 +621,12 @@ preguntas:
   - he/she/it builds.
   - Verbos
 - - 'Past simple of «make»:'
-  - [makeed, makeing, made, make]
+  - [maked, makeed, made, makeeed]
   - 2
   - make → made → made (irregular).
   - Verbos
 - - 'Past participle of «make»:'
-  - [make, makes, maked, made]
+  - [makeeed, makeing, makes, made]
   - 3
   - make → made → made.
   - Verbos
@@ -641,22 +641,22 @@ preguntas:
   - make = fabricar.
   - Verbos
 - - '-ing form of «make»:'
-  - [makeeing, makeing, making, makes]
+  - [makes, makeeing, making, makeing]
   - 2
   - make → making.
   - Verbos
 - - '«make» with he/she/it:'
-  - [makes, makeies, make, makees]
+  - [makes, make, makeies, makees]
   - 0
   - he/she/it makes.
   - Verbos
 - - 'Past simple of «steal»:'
-  - [stolen, stole, steal, stealing]
+  - [stolen, stole, steald, stealing]
   - 1
   - steal → stole → stolen (irregular).
   - Verbos
 - - 'Past participle of «steal»:'
-  - [stealed, stealled, stolen, steal]
+  - [steals, stealled, stolen, steald]
   - 2
   - steal → stole → stolen.
   - Verbos
@@ -671,22 +671,22 @@ preguntas:
   - steal = robar.
   - Verbos
 - - '-ing form of «steal»:'
-  - [stealeing, stealling, steals, stealing]
+  - [stealling, stealeing, steals, stealing]
   - 3
   - steal → stealing.
   - Verbos
 - - '«steal» with he/she/it:'
-  - [steales, stealies, steal, steals]
+  - [steales, steal, stealies, steals]
   - 3
   - he/she/it steals.
   - Verbos
 - - 'Past simple of «sell»:'
-  - [sell, sold, selled, sells]
+  - [sellled, sold, selld, selled]
   - 1
   - sell → sold → sold (irregular).
   - Verbos
 - - 'Past participle of «sell»:'
-  - [sold, sellled, sell, selld]
+  - [sold, sell, sellled, sells]
   - 0
   - sell → sold → sold.
   - Verbos
@@ -701,22 +701,22 @@ preguntas:
   - sell = vender.
   - Verbos
 - - '-ing form of «sell»:'
-  - [selling, selleing, sellling, sells]
+  - [selling, selleing, sells, sellling]
   - 0
   - sell → selling.
   - Verbos
 - - '«sell» with he/she/it:'
-  - [sellies, selles, sells, sell]
+  - [sellies, sell, sells, selles]
   - 2
   - he/she/it sells.
   - Verbos
 - - 'Past simple of «announce»:'
-  - [announces, announced, announceed, announce]
+  - [announceeed, announced, announceing, announce]
   - 1
   - announce → announced → announced (regular).
   - Verbos
 - - 'Past participle of «announce»:'
-  - [announced, announceing, announce, announceed]
+  - [announced, announceed, announce, announceing]
   - 0
   - announce → announced → announced.
   - Verbos
@@ -731,22 +731,22 @@ preguntas:
   - announce = anunciar.
   - Verbos
 - - '-ing form of «announce»:'
-  - [announceing, announceeing, announces, announcing]
+  - [announces, announceeing, announceing, announcing]
   - 3
   - announce → announcing.
   - Verbos
 - - '«announce» with he/she/it:'
-  - [announces, announce, announcees, announceies]
+  - [announces, announceies, announce, announcees]
   - 0
   - he/she/it announces.
   - Verbos
 - - 'Past simple of «repair»:'
-  - [repair, repaird, repaired, repairing]
+  - [repairred, repairs, repaired, repairing]
   - 2
   - repair → repaired → repaired (regular).
   - Verbos
 - - 'Past participle of «repair»:'
-  - [repairen, repair, repaird, repaired]
+  - [repairen, repairred, repairs, repaired]
   - 3
   - repair → repaired → repaired.
   - Verbos
@@ -761,22 +761,22 @@ preguntas:
   - repair = reparar.
   - Verbos
 - - '-ing form of «repair»:'
-  - [repairs, repairring, repaireing, repairing]
+  - [repairring, repaireing, repairs, repairing]
   - 3
   - repair → repairing.
   - Verbos
 - - '«repair» with he/she/it:'
-  - [repair, repairs, repaires, repairies]
+  - [repaires, repairs, repairies, repair]
   - 1
   - he/she/it repairs.
   - Verbos
 - - 'Past simple of «cut»:'
-  - [cuted, cut, cuts, cutted]
+  - [cuting, cut, cutted, cuted]
   - 1
   - cut → cut → cut (irregular).
   - Verbos
 - - 'Past participle of «cut»:'
-  - [cuting, cuts, cut, cuten]
+  - [cutd, cutted, cut, cuten]
   - 2
   - cut → cut → cut.
   - Verbos
@@ -786,7 +786,7 @@ preguntas:
   - cut = cortar.
   - Verbos
 - - '-ing form of «cut»:'
-  - [cuts, cutting, cuteing, cuting]
+  - [cuts, cutting, cuting, cuteing]
   - 1
   - cut → cutting.
   - Verbos
@@ -811,7 +811,7 @@ preguntas:
   - 😫 = exhausted (agotado).
   - Vocabulario
 - - Which word is spelled correctly? (agotado)
-  - [exhautsed, ekshausted, exhuusted, exhausted]
+  - [exhhausted, exhaisted, exahusted, exhausted]
   - 3
   - Se escribe exhausted.
   - Ortografía
@@ -836,7 +836,7 @@ preguntas:
   - 🚉 = station (estación).
   - Vocabulario
 - - Which word is spelled correctly? (estación)
-  - [stution, station, statino, sttaion]
+  - [statien, station, statoon, ctation]
   - 1
   - Se escribe station.
   - Ortografía
@@ -861,7 +861,7 @@ preguntas:
   - 🚆 = train (tren).
   - Vocabulario
 - - Which word is spelled correctly? (tren)
-  - [trein, traen, train, tarin]
+  - [trrain, tarin, train, traan]
   - 2
   - Se escribe train.
   - Ortografía
@@ -886,7 +886,7 @@ preguntas:
   - 🌉 = bridge (puente).
   - Vocabulario
 - - Which word is spelled correctly? (puente)
-  - [brideg, bridge, brydge, brridge]
+  - [briddge, bridge, birdge, bridgge]
   - 1
   - Se escribe bridge.
   - Ortografía
@@ -911,7 +911,7 @@ preguntas:
   - 🖼️ = painting (pintura).
   - Vocabulario
 - - Which word is spelled correctly? (pintura)
-  - [paunting, painting, paintung, paitning]
+  - [paintung, painting, paonting, paunting]
   - 1
   - Se escribe painting.
   - Ortografía
@@ -936,7 +936,7 @@ preguntas:
   - ⛑️ = helmet (casco).
   - Vocabulario
 - - Which word is spelled correctly? (casco)
-  - [helemt, helmit, helmot, helmet]
+  - [helemt, hulmet, helmit, helmet]
   - 3
   - Se escribe helmet.
   - Ortografía
@@ -956,7 +956,7 @@ preguntas:
   - resultados = results.
   - Vocabulario
 - - Which word is spelled correctly? (resultados)
-  - [results, resolts, resulst, rusults]
+  - [results, resulst, resultts, resutls]
   - 0
   - Se escribe results.
   - Ortografía
@@ -976,7 +976,7 @@ preguntas:
   - junta = meeting.
   - Vocabulario
 - - Which word is spelled correctly? (junta)
-  - [meetang, meeting, mueting, meating]
+  - [meetung, meeting, meating, meeitng]
   - 1
   - Se escribe meeting.
   - Ortografía
@@ -1001,7 +1001,7 @@ preguntas:
   - 🎫 = tickets (boletos).
   - Vocabulario
 - - Which word is spelled correctly? (boletos)
-  - [tickuts, tikets, tyckets, tickets]
+  - [teckets, tiskets, ticckets, tickets]
   - 3
   - Se escribe tickets.
   - Ortografía
@@ -1026,7 +1026,7 @@ preguntas:
   - 💇 = haircut (corte de pelo).
   - Vocabulario
 - - Which word is spelled correctly? (corte de pelo)
-  - [haircut, hiircut, hayrcut, haircot]
+  - [haircut, haircit, haarcut, haorcut]
   - 0
   - Se escribe haircut.
   - Ortografía
@@ -1051,7 +1051,7 @@ preguntas:
   - 🧑‍🔧 = mechanic (mecánico).
   - Vocabulario
 - - Which word is spelled correctly? (mecánico)
-  - [meshanic, mechhanic, mechunic, mechanic]
+  - [mecahnic, mechanci, michanic, mechanic]
   - 3
   - Se escribe mechanic.
   - Ortografía
@@ -1071,7 +1071,7 @@ preguntas:
   - ya = already.
   - Vocabulario
 - - Which word is spelled correctly? (ya)
-  - [alruady, alerady, already, alrready]
+  - [arleady, alreayd, already, alraady]
   - 2
   - Se escribe already.
   - Ortografía
@@ -1106,7 +1106,7 @@ preguntas:
   - 🏗️ = built (construido).
   - Vocabulario
 - - Which word is spelled correctly? (construido)
-  - [boilt, built, bualt, buult]
+  - [beilt, built, buillt, vuilt]
   - 1
   - Se escribe built.
   - Ortografía
@@ -1141,7 +1141,7 @@ preguntas:
   - 🔧 = repaired (reparado).
   - Vocabulario
 - - Which word is spelled correctly? (reparado)
-  - [repiired, repaired, repaared, repairad]
+  - [reppaired, repaired, ripaired, repayred]
   - 1
   - Se escribe repaired.
   - Ortografía
@@ -1181,19 +1181,19 @@ vof:
 - [The past of «build» is «built»., true, build → built.]
 - [The past participle of «build» is «built»., true, build → built → built.]
 - [«make» is a regular verb., false, 'make → made: irregular, no se forma con -ed.']
-- [The past of «make» is «makeing»., false, Es made.]
+- [The past of «make» is «makeed»., false, Es made.]
 - [The past participle of «make» is «made»., true, make → made → made.]
 - [«steal» is a regular verb., false, 'steal → stole: irregular, no se forma con -ed.']
 - [The past of «steal» is «stole»., true, steal → stole.]
 - [The past participle of «steal» is «stolen»., true, steal → stole → stolen.]
 - [«sell» is a regular verb., false, 'sell → sold: irregular, no se forma con -ed.']
-- [The past of «sell» is «sells»., false, Es sold.]
+- [The past of «sell» is «selled»., false, Es sold.]
 - [The past participle of «sell» is «sold»., true, sell → sold → sold.]
 - [«announce» is a regular verb., true, 'announce → announced: regular, termina en -ed.']
 - [The past of «announce» is «announced»., true, announce → announced.]
 - [The past participle of «announce» is «announced»., true, announce → announced → announced.]
 - [«repair» is a regular verb., true, 'repair → repaired: regular, termina en -ed.']
-- [The past of «repair» is «repair»., false, Es repaired.]
+- [The past of «repair» is «repairred»., false, Es repaired.]
 - [The past participle of «repair» is «repaired»., true, repair → repaired → repaired.]
 - [«cut» is a regular verb., false, 'cut → cut: irregular, no se forma con -ed.']
 - [The past of «cut» is «cut»., true, cut → cut.]
@@ -1216,9 +1216,9 @@ vof:
 - [«repaired» means «revolver»., false, repaired significa reparado.]
 - ['This sentence has the correct word order: «the train had left I when to got the station».', false, 'Lo correcto es: The train had left when I got to the station.']
 - ['This sentence has the correct word order: «The train had left when I got to the station».', true, 'Pasado perfecto: lo que pasó primero.']
-- ['This sentence has the correct word order: «I had waiting been for hour an».', false, 'Lo correcto es: I had been waiting for an hour.']
+- ['This sentence has the correct word order: «I had been for waiting hour an».', false, 'Lo correcto es: I had been waiting for an hour.']
 - ['This sentence has the correct word order: «I had been waiting for an hour».', true, 'Pasado perfecto continuo: had been + -ing.']
-- ['This sentence has the correct word order: «cars are here made».', false, 'Lo correcto es: Cars are made here.']
+- ['This sentence has the correct word order: «cars made are here».', false, 'Lo correcto es: Cars are made here.']
 - ['This sentence has the correct word order: «Cars are made here».', true, 'Pasiva en presente: are + participio.']
 - ['This sentence has the correct word order: «the painting stolen was».', false, 'Lo correcto es: The painting was stolen.']
 - ['This sentence has the correct word order: «The painting was stolen».', true, 'Pasiva en pasado: was + participio.']

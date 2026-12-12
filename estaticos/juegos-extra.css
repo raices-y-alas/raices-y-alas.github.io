@@ -201,3 +201,7 @@
 .dib-aviso.fuerte { font-size: 1.05rem; }
 .juego-panel .opcion.dib-palabra { text-align: center; font-weight: 800; font-size: 1.15rem; }
 .habla-pide { font-weight: 800; font-size: 1.05rem; color: var(--c); margin: .2rem 0; }
+/* Revisión 2026-12: palabras largas del ahorcado caben en celular; nombre suelto con estilo (duelo y tablero) */
+.aho-grupo { flex-wrap: wrap; justify-content: center; gap: .15rem; }
+.aho-letra { width: clamp(1rem, calc((100vw - 6rem) / 16), 2rem); }
+.quiz > input { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem; padding: .65rem .8rem; margin: .3rem 0 .5rem; border-radius: 12px; border: 2px solid #e3def0; background: var(--tarjeta); color: var(--tinta); }

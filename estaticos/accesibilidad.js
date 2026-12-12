@@ -41,6 +41,8 @@
     }
     var obj = { abre: abre, cierra: cierra, caja: caja, boton: boton };
     boton.addEventListener("click", function (e) { e.stopPropagation(); if (caja.hidden) abre(); else cierra(); });
+    // Si el foco sale del panel con Tab (a otra parte de la página), se cierra para no tapar el contenido.
+    caja.addEventListener("focusout", function (e) { var d = e.relatedTarget; if (d && !caja.contains(d) && !boton.contains(d)) cierra(); });
     abiertos.push(obj);
     return obj;
   }
