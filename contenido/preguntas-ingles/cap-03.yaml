@@ -411,22 +411,22 @@ preguntas:
   - he/she/it goes.
   - Ortografía
 - - 'Tercera persona de «study» (he/she/it):'
-  - [studyz, studyes, studies, studys]
+  - [studyz, studes, studies, studyes]
   - 2
   - he/she/it studies.
   - Ortografía
 - - 'Tercera persona de «try» (he/she/it):'
-  - [tries, tres, tryz, tryes]
+  - [tries, tryz, tres, tryes]
   - 0
   - he/she/it tries.
   - Ortografía
 - - 'Tercera persona de «stay» (he/she/it):'
-  - [stays, stayes, staies, stayz]
+  - [stays, staes, staies, stayz]
   - 0
   - he/she/it stays.
   - Ortografía
 - - 'Tercera persona de «miss» (he/she/it):'
-  - [misses, mises, missies, misss]
+  - [misses, misss, missies, missz]
   - 0
   - he/she/it misses.
   - Ortografía
@@ -436,22 +436,22 @@ preguntas:
   - he/she/it watches.
   - Ortografía
 - - 'Tercera persona de «kiss» (he/she/it):'
-  - [kisss, kisses, kissz, kissies]
+  - [kissz, kisses, kises, kisss]
   - 1
   - he/she/it kisses.
   - Ortografía
 - - 'Tercera persona de «wash» (he/she/it):'
-  - [wases, washes, washies, washz]
+  - [washs, washes, washz, washies]
   - 1
   - he/she/it washes.
   - Ortografía
 - - 'Tercera persona de «play» (he/she/it):'
-  - [plays, plaes, plaies, playz]
+  - [plays, plaies, playz, plaes]
   - 0
   - he/she/it plays.
   - Ortografía
 - - 'Tercera persona de «relax» (he/she/it):'
-  - [relaxs, relaxes, relaxz, relaes]
+  - [relaxz, relaxes, relaes, relaxs]
   - 1
   - he/she/it relaxes.
   - Ortografía
@@ -461,37 +461,37 @@ preguntas:
   - he/she/it cries.
   - Ortografía
 - - 'Tercera persona de «teach» (he/she/it):'
-  - [teaches, teachz, teachies, teaces]
+  - [teaches, teachies, teachs, teachz]
   - 0
   - he/she/it teaches.
   - Ortografía
 - - 'Tercera persona de «fly» (he/she/it):'
-  - [flies, flyes, flys, flyz]
+  - [flies, fles, flyz, flyes]
   - 0
   - he/she/it flies.
   - Ortografía
 - - 'Tercera persona de «mix» (he/she/it):'
-  - [mies, mixies, mixs, mixes]
+  - [mixs, mixies, mixz, mixes]
   - 3
   - he/she/it mixes.
   - Ortografía
 - - 'Tercera persona de «have» (he/she/it):'
-  - [havees, haveies, havez, has]
+  - [havez, havees, haveies, has]
   - 3
   - he/she/it has.
   - Ortografía
 - - 'Tercera persona de «worry» (he/she/it):'
-  - [worrys, worryes, worries, worryz]
+  - [worres, worryes, worries, worrys]
   - 2
   - he/she/it worries.
   - Ortografía
 - - 'Tercera persona de «catch» (he/she/it):'
-  - [catchs, catches, catchies, catces]
+  - [catces, catches, catchies, catchs]
   - 1
   - he/she/it catches.
   - Ortografía
 - - 'Tercera persona de «do» (he/she/it):'
-  - [dos, does, doies, doz]
+  - [dos, does, doz, doies]
   - 1
   - he/she/it does.
   - Ortografía
@@ -726,37 +726,37 @@ preguntas:
   - 'Orden de los adjetivos: tamaño/largo → forma → color → sustantivo.'
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [my doesn't brother vegetables like, my brother doesn't like vegetables, my doesn't vegetables brother like, my brother vegetables like doesn't]
+  - [my brother vegetables like doesn't, my brother doesn't like vegetables, my doesn't brother vegetables like, my doesn't vegetables brother like]
   - 1
   - 'My brother doesn''t like vegetables. Negativo: doesn''t + verbo sin -s.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [she has long curly brown hair, she long brown has curly hair, she has brown curly long hair, she long has brown curly hair]
+  - [she has long curly brown hair, she has brown curly long hair, she long has brown curly hair, she long brown has curly hair]
   - 0
   - 'She has long curly brown hair. Orden del pelo: largo + tipo + color.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [what look he does like, what does he look like, what he like does look, what he does like look]
+  - [what he like does look, what does he look like, what look he does like, what he does like look]
   - 1
   - What does he look like. Pregunta por el aspecto físico.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [we have two dogs and a cat, we have two and cat dogs a, we two dogs have and cat a, we dogs two have and a cat]
+  - [we have two dogs and a cat, we have two and cat dogs a, we dogs two have and a cat, we two dogs have and cat a]
   - 0
   - We have two dogs and a cat. Have para posesiones y mascotas.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [my cat sister's very lazy is, my cat sister's very is lazy, my sister's is cat lazy very, my sister's cat is very lazy]
+  - [my cat sister's very is lazy, my sister's is cat lazy very, my cat sister's very lazy is, my sister's cat is very lazy]
   - 3
   - 'My sister''s cat is very lazy. El ''s indica de quién es: el gato de mi hermana.'
   - Oraciones
 - - 'Pasado de «like»:'
-  - [likes, likeeed, liked, like]
+  - [likes, like, liked, likeing]
   - 2
   - like → liked → liked (regular).
   - Verbos
 - - 'Participio de «like»:'
-  - [likes, likeeed, liked, likeed]
+  - [likes, like, liked, likeed]
   - 2
   - like → liked → liked.
   - Verbos
@@ -771,22 +771,22 @@ preguntas:
   - like = gustar.
   - Verbos
 - - 'Forma -ing de «like»:'
-  - [likeeing, liking, likeing, likes]
+  - [likes, liking, likeing, likeeing]
   - 1
   - like → liking.
   - Verbos
 - - '«like» con he/she/it:'
-  - [like, likes, likees, likeies]
+  - [likees, likes, like, likeies]
   - 1
   - he/she/it likes.
   - Verbos
 - - 'Pasado de «live»:'
-  - [lives, lived, live, liveed]
+  - [live, lived, lives, liveing]
   - 1
   - live → lived → lived (regular).
   - Verbos
 - - 'Participio de «live»:'
-  - [lived, liveen, liveing, liveeed]
+  - [lived, liveen, liveed, liveeed]
   - 0
   - live → lived → lived.
   - Verbos
@@ -801,22 +801,22 @@ preguntas:
   - live = vivir.
   - Verbos
 - - 'Forma -ing de «live»:'
-  - [lives, liveing, living, liveeing]
+  - [liveeing, lives, living, liveing]
   - 2
   - live → living.
   - Verbos
 - - '«live» con he/she/it:'
-  - [liveies, live, livees, lives]
+  - [livees, liveies, live, lives]
   - 3
   - he/she/it lives.
   - Verbos
 - - 'Pasado de «wear»:'
-  - [weard, wearred, wore, worn]
+  - [wear, wears, wore, worn]
   - 2
   - wear → wore → worn (irregular).
   - Verbos
 - - 'Participio de «wear»:'
-  - [worn, wearen, wearing, wearred]
+  - [worn, wearen, weared, wears]
   - 0
   - wear → wore → worn.
   - Verbos
@@ -831,7 +831,7 @@ preguntas:
   - wear = llevar puesto.
   - Verbos
 - - 'Forma -ing de «wear»:'
-  - [wears, wearring, weareing, wearing]
+  - [wearring, wears, weareing, wearing]
   - 3
   - wear → wearing.
   - Verbos
@@ -841,12 +841,12 @@ preguntas:
   - he/she/it wears.
   - Verbos
 - - 'Pasado de «feel»:'
-  - [feeld, feel, felt, feeling]
+  - [feeled, feeld, felt, feeling]
   - 2
   - feel → felt → felt (irregular).
   - Verbos
 - - 'Participio de «feel»:'
-  - [feels, feeled, felt, feelen]
+  - [feel, feels, felt, feelen]
   - 2
   - feel → felt → felt.
   - Verbos
@@ -871,12 +871,12 @@ preguntas:
   - he/she/it feels.
   - Verbos
 - - 'Pasado de «have»:'
-  - [haved, haveing, had, haves]
+  - [haves, haveed, had, haveing]
   - 2
   - have → had → had (irregular).
   - Verbos
 - - 'Participio de «have»:'
-  - [haveed, haveen, haveing, had]
+  - [haved, haveen, haveed, had]
   - 3
   - have → had → had.
   - Verbos
@@ -891,12 +891,12 @@ preguntas:
   - have = tener.
   - Verbos
 - - 'Forma -ing de «have»:'
-  - [haveeing, having, haves, haveing]
+  - [haveing, having, haveeing, haves]
   - 1
   - have → having.
   - Verbos
 - - '«have» con he/she/it:'
-  - [have, haveies, havees, has]
+  - [have, havees, haveies, has]
   - 3
   - he/she/it has.
   - Verbos
@@ -916,7 +916,7 @@ preguntas:
   - 👨 = father (papá).
   - Vocabulario
 - - ¿Cuál está bien escrita? (papá)
-  - [fathur, fatther, fatehr, father]
+  - [fathir, fathar, fathher, father]
   - 3
   - Se escribe father.
   - Ortografía
@@ -941,7 +941,7 @@ preguntas:
   - 👩 = mother (mamá).
   - Vocabulario
 - - ¿Cuál está bien escrita? (mamá)
-  - [mether, mothre, mother, mothar]
+  - [motther, mohter, mother, muther]
   - 2
   - Se escribe mother.
   - Ortografía
@@ -961,7 +961,7 @@ preguntas:
   - hermano = brother.
   - Vocabulario
 - - ¿Cuál está bien escrita? (hermano)
-  - [brtoher, brother, brether, brohter]
+  - [brothre, brother, brather, vrother]
   - 1
   - Se escribe brother.
   - Ortografía
@@ -981,7 +981,7 @@ preguntas:
   - hermana = sister.
   - Vocabulario
 - - ¿Cuál está bien escrita? (hermana)
-  - [cister, soster, sister, saster]
+  - [saster, sistre, sister, cister]
   - 2
   - Se escribe sister.
   - Ortografía
@@ -1006,7 +1006,7 @@ preguntas:
   - 👴 = grandfather (abuelo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (abuelo)
-  - [grandfather, grandfatther, grondfather, grandfathur]
+  - [grandfather, grandfathre, grandfathar, gradnfather]
   - 0
   - Se escribe grandfather.
   - Ortografía
@@ -1031,7 +1031,7 @@ preguntas:
   - 👵 = grandmother (abuela).
   - Vocabulario
 - - ¿Cuál está bien escrita? (abuela)
-  - [grandmothher, grandmotther, grandmather, grandmother]
+  - [grandmotther, grandmotehr, grandmtoher, grandmother]
   - 3
   - Se escribe grandmother.
   - Ortografía
@@ -1051,7 +1051,7 @@ preguntas:
   - tío = uncle.
   - Vocabulario
 - - ¿Cuál está bien escrita? (tío)
-  - [ucnle, unccle, uncl, uncle]
+  - [uncl, uncel, unclle, uncle]
   - 3
   - Se escribe uncle.
   - Ortografía
@@ -1071,7 +1071,7 @@ preguntas:
   - tía = aunt.
   - Vocabulario
 - - ¿Cuál está bien escrita? (tía)
-  - [aunnt, aant, aunt, anut]
+  - [aont, aant, aunt, aint]
   - 2
   - Se escribe aunt.
   - Ortografía
@@ -1091,7 +1091,7 @@ preguntas:
   - primo = cousin.
   - Vocabulario
 - - ¿Cuál está bien escrita? (primo)
-  - [ciusin, cousin, sousin, couisn]
+  - [cosuin, cousin, couson, cuusin]
   - 1
   - Se escribe cousin.
   - Ortografía
@@ -1116,7 +1116,7 @@ preguntas:
   - 👶 = baby (bebé).
   - Vocabulario
 - - ¿Cuál está bien escrita? (bebé)
-  - [boby, buby, bayb, baby]
+  - [buby, babby, beby, baby]
   - 3
   - Se escribe baby.
   - Ortografía
@@ -1171,7 +1171,7 @@ preguntas:
   - 🐰 = rabbit (conejo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (conejo)
-  - [rabbti, rbabit, rabbit, rabbut]
+  - [rabbat, rbabit, rabbit, rabbti]
   - 2
   - Se escribe rabbit.
   - Ortografía
@@ -1196,7 +1196,7 @@ preguntas:
   - 🐢 = turtle (tortuga).
   - Vocabulario
 - - ¿Cuál está bien escrita? (tortuga)
-  - [turtlle, turtle, tutrle, tertle]
+  - [turttle, turtle, trutle, tortle]
   - 1
   - Se escribe turtle.
   - Ortografía
@@ -1221,7 +1221,7 @@ preguntas:
   - 🐴 = horse (caballo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (caballo)
-  - [horse, hrose, hirse, horrse]
+  - [horse, horrse, hrose, harse]
   - 0
   - Se escribe horse.
   - Ortografía
@@ -1246,7 +1246,7 @@ preguntas:
   - 🐵 = monkey (mono).
   - Vocabulario
 - - ¿Cuál está bien escrita? (mono)
-  - [monkiy, monkuy, monkey, mokney]
+  - [monkei, mnokey, monkey, moneky]
   - 2
   - Se escribe monkey.
   - Ortografía
@@ -1271,7 +1271,7 @@ preguntas:
   - 🐘 = elephant (elefante).
   - Vocabulario
 - - ¿Cuál está bien escrita? (elefante)
-  - [elephent, elephant, elephnat, eliphant]
+  - [eliphant, elephant, elophant, elepahnt]
   - 1
   - Se escribe elephant.
   - Ortografía
@@ -1315,13 +1315,13 @@ vof:
 - [El pasado de «like» es «liked»., true, like → liked.]
 - [El participio de «like» es «liked»., true, like → liked → liked.]
 - [«live» es un verbo regular., true, 'live → lived: regular, termina en -ed.']
-- [El pasado de «live» es «live»., false, Es lived.]
+- [El pasado de «live» es «lives»., false, Es lived.]
 - [El participio de «live» es «lived»., true, live → lived → lived.]
 - [«wear» es un verbo regular., false, 'wear → wore: irregular, no se forma con -ed.']
 - [El pasado de «wear» es «wore»., true, wear → wore.]
 - [El participio de «wear» es «worn»., true, wear → wore → worn.]
 - [«feel» es un verbo regular., false, 'feel → felt: irregular, no se forma con -ed.']
-- [El pasado de «feel» es «feeld»., false, Es felt.]
+- [El pasado de «feel» es «feeled»., false, Es felt.]
 - [El participio de «feel» es «felt»., true, feel → felt → felt.]
 - [«have» es un verbo regular., false, 'have → had: irregular, no se forma con -ed.']
 - [El pasado de «have» es «had»., true, have → had.]

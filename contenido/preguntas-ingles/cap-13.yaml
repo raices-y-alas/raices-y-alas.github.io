@@ -496,42 +496,42 @@ preguntas:
   - Did + subject + base form.
   - Gramática
 - - Which sentence has the correct word order?
-  - [did you email the read, did the read you email, did read you email the, did you read the email]
+  - [did the read you email, did read you email the, did you email the read, did you read the email]
   - 3
   - 'Did you read the email. Pregunta en pasado: Did + sujeto + verbo base.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [we have didn't money enough, we have money didn't enough, we didn't have enough money, we enough didn't money have]
+  - [we have money didn't enough, we enough didn't money have, we didn't have enough money, we have didn't money enough]
   - 2
   - 'We didn''t have enough money. Negativo: didn''t + verbo base.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [why organize don't a we bake sale, why don't we organize a bake sale, why we don't a organize bake sale, why don't organize we a sale bake]
+  - [why don't organize we a sale bake, why don't we organize a bake sale, why organize don't a we bake sale, why we don't a organize bake sale]
   - 1
   - 'Why don''t we organize a bake sale. Why don''t we + verbo base: sugerencia.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [how about to going beach the, how to going about the beach, how going about the to beach, how about going to the beach]
+  - [how going about the to beach, how about to going beach the, how to going about the beach, how about going to the beach]
   - 3
   - How about going to the beach. How about + -ing.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [could help you please me, could me help you please, could you help me please, could you please me help]
+  - [could me help you please, could help you please me, could you help me please, could you please me help]
   - 2
   - Could you help me, please. Could es más cortés que can.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [would you like some coffee, would you coffee some like, would like you coffee some, would some you coffee like]
+  - [would you like some coffee, would like you coffee some, would some you coffee like, would you coffee some like]
   - 0
   - Would you like some coffee. Would you like ofrece algo con cortesía.
   - Oraciones
 - - 'Past simple of «win»:'
-  - [won, wind, wined, wining]
+  - [won, win, wins, wining]
   - 0
   - win → won → won (irregular).
   - Verbos
 - - 'Past participle of «win»:'
-  - [win, won, winen, wined]
+  - [wined, won, winen, wins]
   - 1
   - win → won → won.
   - Verbos
@@ -546,22 +546,22 @@ preguntas:
   - win = ganar.
   - Verbos
 - - '-ing form of «win»:'
-  - [winning, wining, wins, wineing]
+  - [winning, wins, wining, wineing]
   - 0
   - win → winning.
   - Verbos
 - - '«win» with he/she/it:'
-  - [win, wins, winies, wines]
+  - [winies, wins, win, wines]
   - 1
   - he/she/it wins.
   - Verbos
 - - 'Past simple of «lose»:'
-  - [loseeed, lost, loseed, loses]
+  - [loseed, lost, loseing, losed]
   - 1
   - lose → lost → lost (irregular).
   - Verbos
 - - 'Past participle of «lose»:'
-  - [lost, losed, lose, loseed]
+  - [lost, lose, loses, loseing]
   - 0
   - lose → lost → lost.
   - Verbos
@@ -576,22 +576,22 @@ preguntas:
   - lose = perder.
   - Verbos
 - - '-ing form of «lose»:'
-  - [losing, loseing, loseeing, loses]
+  - [losing, loseeing, loses, loseing]
   - 0
   - lose → losing.
   - Verbos
 - - '«lose» with he/she/it:'
-  - [lose, loses, losees, loseies]
+  - [losees, loses, lose, loseies]
   - 1
   - he/she/it loses.
   - Verbos
 - - 'Past simple of «sell»:'
-  - [sell, sold, selled, sells]
+  - [sellled, sold, selld, selled]
   - 1
   - sell → sold → sold (irregular).
   - Verbos
 - - 'Past participle of «sell»:'
-  - [sells, sell, sold, sellled]
+  - [selled, sellled, sold, sell]
   - 2
   - sell → sold → sold.
   - Verbos
@@ -606,22 +606,22 @@ preguntas:
   - sell = vender.
   - Verbos
 - - '-ing form of «sell»:'
-  - [selleing, sellling, sells, selling]
+  - [selleing, sells, sellling, selling]
   - 3
   - sell → selling.
   - Verbos
 - - '«sell» with he/she/it:'
-  - [sell, sells, selles, sellies]
+  - [selles, sells, sell, sellies]
   - 1
   - he/she/it sells.
   - Verbos
 - - 'Past simple of «raise»:'
-  - [raiseing, raiseeed, raised, raise]
+  - [raises, raiseing, raised, raise]
   - 2
   - raise → raised → raised (regular).
   - Verbos
 - - 'Past participle of «raise»:'
-  - [raised, raiseing, raises, raise]
+  - [raised, raises, raiseed, raise]
   - 0
   - raise → raised → raised.
   - Verbos
@@ -641,17 +641,17 @@ preguntas:
   - raise → raising.
   - Verbos
 - - '«raise» with he/she/it:'
-  - [raiseies, raises, raisees, raise]
+  - [raisees, raises, raiseies, raise]
   - 1
   - he/she/it raises.
   - Verbos
 - - 'Past simple of «donate»:'
-  - [donate, donateed, donated, donates]
+  - [donateing, donates, donated, donateeed]
   - 2
   - donate → donated → donated (regular).
   - Verbos
 - - 'Past participle of «donate»:'
-  - [donate, donateed, donateen, donated]
+  - [donateing, donates, donateen, donated]
   - 3
   - donate → donated → donated.
   - Verbos
@@ -666,22 +666,22 @@ preguntas:
   - donate = donar.
   - Verbos
 - - '-ing form of «donate»:'
-  - [donates, donating, donateing, donateeing]
+  - [donateeing, donating, donates, donateing]
   - 1
   - donate → donating.
   - Verbos
 - - '«donate» with he/she/it:'
-  - [donatees, donateies, donates, donate]
+  - [donate, donateies, donates, donatees]
   - 2
   - he/she/it donates.
   - Verbos
 - - 'Past simple of «read»:'
-  - [readded, readd, reading, read]
+  - [readed, reading, readded, read]
   - 3
   - read → read → read (irregular).
   - Verbos
 - - 'Past participle of «read»:'
-  - [read, readen, readd, readded]
+  - [read, readen, reading, readed]
   - 0
   - read → read → read.
   - Verbos
@@ -691,12 +691,12 @@ preguntas:
   - read = leer.
   - Verbos
 - - '-ing form of «read»:'
-  - [reads, readeing, readding, reading]
+  - [readeing, reads, readding, reading]
   - 3
   - read → reading.
   - Verbos
 - - '«read» with he/she/it:'
-  - [read, reades, readies, reads]
+  - [readies, read, reades, reads]
   - 3
   - he/she/it reads.
   - Verbos
@@ -716,7 +716,7 @@ preguntas:
   - ⛰️ = mountain (montaña).
   - Vocabulario
 - - Which word is spelled correctly? (montaña)
-  - [mountaen, mountaan, mountain, mountaun]
+  - [mounatin, muontain, mountain, monutain]
   - 2
   - Se escribe mountain.
   - Ortografía
@@ -741,7 +741,7 @@ preguntas:
   - 🌋 = volcano (volcán).
   - Vocabulario
 - - Which word is spelled correctly? (volcán)
-  - [bolcano, volacno, vilcano, volcano]
+  - [voclano, volcanno, vlocano, volcano]
   - 3
   - Se escribe volcano.
   - Ortografía
@@ -761,7 +761,7 @@ preguntas:
   - río = river.
   - Vocabulario
 - - Which word is spelled correctly? (río)
-  - [ryver, rivur, rivre, river]
+  - [rivor, rivver, rievr, river]
   - 3
   - Se escribe river.
   - Ortografía
@@ -781,7 +781,7 @@ preguntas:
   - lago = lake.
   - Vocabulario
 - - Which word is spelled correctly? (lago)
-  - [laek, lak, lake, lkae]
+  - [lakke, lak, lake, laek]
   - 2
   - Se escribe lake.
   - Ortografía
@@ -806,7 +806,7 @@ preguntas:
   - 🌊 = ocean (océano).
   - Vocabulario
 - - Which word is spelled correctly? (océano)
-  - [ocuan, ocean, ocein, ocian]
+  - [ocaan, ocean, oceun, ocian]
   - 1
   - Se escribe ocean.
   - Ortografía
@@ -831,7 +831,7 @@ preguntas:
   - 🏜️ = desert (desierto).
   - Vocabulario
 - - Which word is spelled correctly? (desierto)
-  - [dosert, desert, dseert, dusert]
+  - [dosert, desert, desetr, desirt]
   - 1
   - Se escribe desert.
   - Ortografía
@@ -856,7 +856,7 @@ preguntas:
   - 🌲 = forest (bosque).
   - Vocabulario
 - - Which word is spelled correctly? (bosque)
-  - [forest, forust, forect, farest]
+  - [forest, firest, froest, forset]
   - 0
   - Se escribe forest.
   - Ortografía
@@ -881,7 +881,7 @@ preguntas:
   - 🏖️ = beach (playa).
   - Vocabulario
 - - Which word is spelled correctly? (playa)
-  - [beuch, beach, beash, beich]
+  - [beoch, beach, beacch, boach]
   - 1
   - Se escribe beach.
   - Ortografía
@@ -906,7 +906,7 @@ preguntas:
   - 🏝️ = island (isla).
   - Vocabulario
 - - Which word is spelled correctly? (isla)
-  - [isladn, islond, island, islnad]
+  - [icland, issland, island, islind]
   - 2
   - Se escribe island.
   - Ortografía
@@ -926,7 +926,7 @@ preguntas:
   - valle = valley.
   - Vocabulario
 - - Which word is spelled correctly? (valle)
-  - [vlaley, valely, valley, valloy]
+  - [valluy, velley, valley, vulley]
   - 2
   - Se escribe valley.
   - Ortografía
@@ -946,7 +946,7 @@ preguntas:
   - cascada = waterfall.
   - Vocabulario
 - - Which word is spelled correctly? (cascada)
-  - [wuterfall, waterffall, waterfall, witerfall]
+  - [waterrfall, waterfoll, waterfall, watefrall]
   - 2
   - Se escribe waterfall.
   - Ortografía
@@ -966,7 +966,7 @@ preguntas:
   - cañón = canyon.
   - Vocabulario
 - - Which word is spelled correctly? (cañón)
-  - [canoyn, canyun, canyon, cenyon]
+  - [cnayon, canyin, canyon, cannyon]
   - 2
   - Se escribe canyon.
   - Ortografía
@@ -986,7 +986,7 @@ preguntas:
   - cueva = cave.
   - Vocabulario
 - - Which word is spelled correctly? (cueva)
-  - [cavve, cuve, cabe, cave]
+  - [cuve, caev, cav, cave]
   - 3
   - Se escribe cave.
   - Ortografía
@@ -1006,7 +1006,7 @@ preguntas:
   - equipo = team.
   - Vocabulario
 - - Which word is spelled correctly? (equipo)
-  - [tiam, teum, team, toam]
+  - [tiam, tema, team, taam]
   - 2
   - Se escribe team.
   - Ortografía
@@ -1026,7 +1026,7 @@ preguntas:
   - entrenador = coach.
   - Vocabulario
 - - Which word is spelled correctly? (entrenador)
-  - [caoch, caach, cuach, coach]
+  - [caach, soach, cuach, coach]
   - 3
   - Se escribe coach.
   - Ortografía
@@ -1046,7 +1046,7 @@ preguntas:
   - árbitro = referee.
   - Vocabulario
 - - Which word is spelled correctly? (árbitro)
-  - [reefree, referee, referae, refeere]
+  - [referoe, referee, ruferee, refere]
   - 1
   - Se escribe referee.
   - Ortografía
@@ -1071,7 +1071,7 @@ preguntas:
   - 🏆 = tournament (torneo).
   - Vocabulario
 - - Which word is spelled correctly? (torneo)
-  - [tournament, tourniment, tournamunt, tournument]
+  - [tournament, tournument, tiurnament, toirnament]
   - 0
   - Se escribe tournament.
   - Ortografía
@@ -1091,7 +1091,7 @@ preguntas:
   - marcador = score.
   - Vocabulario
 - - Which word is spelled correctly? (marcador)
-  - [scorre, socre, score, scor]
+  - [scire, scroe, score, ssore]
   - 2
   - Se escribe score.
   - Ortografía
@@ -1141,7 +1141,7 @@ preguntas:
   - 🎟️ = raffle (rifa).
   - Vocabulario
 - - Which word is spelled correctly? (rifa)
-  - [raffle, rfafle, raffel, rafflle]
+  - [raffle, reffle, raffl, raffel]
   - 0
   - Se escribe raffle.
   - Ortografía
@@ -1161,7 +1161,7 @@ preguntas:
   - recuerdo = souvenir.
   - Vocabulario
 - - Which word is spelled correctly? (recuerdo)
-  - [soavenir, souvunir, souvenri, souvenir]
+  - [souvanir, siuvenir, souevnir, souvenir]
   - 3
   - Se escribe souvenir.
   - Ortografía
@@ -1186,7 +1186,7 @@ preguntas:
   - 🥾 = hiking (senderismo).
   - Vocabulario
 - - Which word is spelled correctly? (senderismo)
-  - [hkiing, hikking, huking, hiking]
+  - [hyking, hiikng, hiknig, hiking]
   - 3
   - Se escribe hiking.
   - Ortografía
@@ -1211,7 +1211,7 @@ preguntas:
   - 🤿 = snorkeling (esnórquel).
   - Vocabulario
 - - Which word is spelled correctly? (esnórquel)
-  - [snorkeling, snorkoling, snorkelign, snorkelong]
+  - [snorkeling, snerkeling, snorkelign, snorkeilng]
   - 0
   - Se escribe snorkeling.
   - Ortografía
@@ -1249,19 +1249,19 @@ vof:
 - [The past of «win» is «won»., true, win → won.]
 - [The past participle of «win» is «won»., true, win → won → won.]
 - [«lose» is a regular verb., false, 'lose → lost: irregular, no se forma con -ed.']
-- [The past of «lose» is «loseed»., false, Es lost.]
+- [The past of «lose» is «loseing»., false, Es lost.]
 - [The past participle of «lose» is «lost»., true, lose → lost → lost.]
 - [«sell» is a regular verb., false, 'sell → sold: irregular, no se forma con -ed.']
 - [The past of «sell» is «sold»., true, sell → sold.]
 - [The past participle of «sell» is «sold»., true, sell → sold → sold.]
 - [«raise» is a regular verb., true, 'raise → raised: regular, termina en -ed.']
-- [The past of «raise» is «raiseeed»., false, Es raised.]
+- [The past of «raise» is «raiseing»., false, Es raised.]
 - [The past participle of «raise» is «raised»., true, raise → raised → raised.]
 - [«donate» is a regular verb., true, 'donate → donated: regular, termina en -ed.']
 - [The past of «donate» is «donated»., true, donate → donated.]
 - [The past participle of «donate» is «donated»., true, donate → donated → donated.]
 - [«read» is a regular verb., false, 'read → read: irregular, no se forma con -ed.']
-- [The past of «read» is «readd»., false, Es read.]
+- [The past of «read» is «reading»., false, Es read.]
 - [The past participle of «read» is «read»., true, read → read → read.]
 - [«mountain» means «montaña»., true, mountain = montaña.]
 - [«volcano» means «tarea»., false, volcano significa volcán.]

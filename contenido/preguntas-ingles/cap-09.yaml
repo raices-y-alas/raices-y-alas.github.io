@@ -401,42 +401,42 @@ preguntas:
   - 'Correcto: I''m helping my mom.'
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [what are doing you now right, what doing are right you now, what you are right doing now, what are you doing right now]
+  - [what you are right doing now, what are doing you now right, what doing are right you now, what are you doing right now]
   - 3
   - What are you doing right now. Presente continuo para lo que pasa ahora.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [I'm helping my mom in the kitchen, I'm my helping in mom the kitchen, I'm mom helping my in kitchen the, I'm my helping in the mom kitchen]
+  - [I'm helping my mom in the kitchen, I'm my helping in mom the kitchen, I'm my helping in the mom kitchen, I'm mom helping my in kitchen the]
   - 0
   - I'm helping my mom in the kitchen. Be + verbo-ing.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [we're my visiting tomorrow grandparents, we're visiting my grandparents tomorrow, we're visiting tomorrow grandparents my, we're grandparents my visiting tomorrow]
+  - [we're grandparents my visiting tomorrow, we're visiting my grandparents tomorrow, we're my visiting tomorrow grandparents, we're visiting tomorrow grandparents my]
   - 1
   - We're visiting my grandparents tomorrow. Continuo para planes ya organizados.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [I usually wear a uniform, I a wear usually uniform, I wear usually uniform a, I usually uniform a wear]
+  - [I usually wear a uniform, I a wear usually uniform, I usually uniform a wear, I wear usually uniform a]
   - 0
   - I usually wear a uniform. Presente simple para hábitos.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [why wearing you are a hat, why you are a wearing hat, why are you wearing a hat, why you are hat wearing a]
+  - [why you are a wearing hat, why wearing you are a hat, why are you wearing a hat, why you are hat wearing a]
   - 2
   - Why are you wearing a hat. Why pregunta la razón.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [what's the weather like today, what's weather the today like, what's like the today weather, what's like weather the today]
+  - [what's the weather like today, what's like weather the today, what's like the today weather, what's weather the today like]
   - 0
   - What's the weather like today. Así se pregunta por el clima.
   - Oraciones
 - - 'Pasado de «wear»:'
-  - [wearred, weard, worn, wore]
+  - [wears, wear, worn, wore]
   - 3
   - wear → wore → worn (irregular).
   - Verbos
 - - 'Participio de «wear»:'
-  - [wearing, worn, weard, weared]
+  - [weared, worn, wear, wearred]
   - 1
   - wear → wore → worn.
   - Verbos
@@ -451,7 +451,7 @@ preguntas:
   - wear = llevar puesto.
   - Verbos
 - - 'Forma -ing de «wear»:'
-  - [weareing, wearring, wearing, wears]
+  - [weareing, wears, wearing, wearring]
   - 2
   - wear → wearing.
   - Verbos
@@ -461,12 +461,12 @@ preguntas:
   - he/she/it wears.
   - Verbos
 - - 'Pasado de «rain»:'
-  - [rain, raining, rained, raind]
+  - [raind, raining, rained, rainned]
   - 2
   - rain → rained → rained (regular).
   - Verbos
 - - 'Participio de «rain»:'
-  - [rains, raining, rainned, rained]
+  - [rains, raining, rain, rained]
   - 3
   - rain → rained → rained.
   - Verbos
@@ -481,22 +481,22 @@ preguntas:
   - rain = llover.
   - Verbos
 - - 'Forma -ing de «rain»:'
-  - [raineing, rainning, rains, raining]
+  - [rains, raineing, rainning, raining]
   - 3
   - rain → raining.
   - Verbos
 - - '«rain» con he/she/it:'
-  - [raines, rain, rains, rainies]
+  - [rain, raines, rains, rainies]
   - 2
   - he/she/it rains.
   - Verbos
 - - 'Pasado de «snow»:'
-  - [snowd, snowwed, snows, snowed]
+  - [snow, snowd, snowing, snowed]
   - 3
   - snow → snowed → snowed (regular).
   - Verbos
 - - 'Participio de «snow»:'
-  - [snowd, snowwed, snowed, snowen]
+  - [snow, snowd, snowed, snowen]
   - 2
   - snow → snowed → snowed.
   - Verbos
@@ -516,17 +516,17 @@ preguntas:
   - snow → snowing.
   - Verbos
 - - '«snow» con he/she/it:'
-  - [snows, snow, snowes, snowies]
+  - [snows, snowes, snowies, snow]
   - 0
   - he/she/it snows.
   - Verbos
 - - 'Pasado de «visit»:'
-  - [visiting, visited, visit, visitd]
+  - [visits, visited, visiting, visitted]
   - 1
   - visit → visited → visited (regular).
   - Verbos
 - - 'Participio de «visit»:'
-  - [visited, visits, visiten, visiting]
+  - [visited, visit, visiten, visits]
   - 0
   - visit → visited → visited.
   - Verbos
@@ -541,22 +541,22 @@ preguntas:
   - visit = visitar.
   - Verbos
 - - 'Forma -ing de «visit»:'
-  - [visits, visiting, visiteing, visitting]
+  - [visiteing, visiting, visitting, visits]
   - 1
   - visit → visiting.
   - Verbos
 - - '«visit» con he/she/it:'
-  - [visites, visities, visits, visit]
+  - [visities, visit, visits, visites]
   - 2
   - he/she/it visits.
   - Verbos
 - - 'Pasado de «celebrate»:'
-  - [celebrates, celebrate, celebrateed, celebrated]
+  - [celebrates, celebrateed, celebrate, celebrated]
   - 3
   - celebrate → celebrated → celebrated (regular).
   - Verbos
 - - 'Participio de «celebrate»:'
-  - [celebrateed, celebrateing, celebrated, celebrateen]
+  - [celebrate, celebrateing, celebrated, celebrateen]
   - 2
   - celebrate → celebrated → celebrated.
   - Verbos
@@ -571,22 +571,22 @@ preguntas:
   - celebrate = celebrar.
   - Verbos
 - - 'Forma -ing de «celebrate»:'
-  - [celebrating, celebrateing, celebrateeing, celebrates]
+  - [celebrating, celebrateeing, celebrateing, celebrates]
   - 0
   - celebrate → celebrating.
   - Verbos
 - - '«celebrate» con he/she/it:'
-  - [celebratees, celebrates, celebrate, celebrateies]
+  - [celebratees, celebrates, celebrateies, celebrate]
   - 1
   - he/she/it celebrates.
   - Verbos
 - - 'Pasado de «blow»:'
-  - [blew, blown, blowd, blow]
+  - [blew, blown, blow, blowd]
   - 0
   - blow → blew → blown (irregular).
   - Verbos
 - - 'Participio de «blow»:'
-  - [blew, blowing, blowd, blown]
+  - [blew, blows, blow, blown]
   - 3
   - blow → blew → blown.
   - Verbos
@@ -601,12 +601,12 @@ preguntas:
   - blow = soplar.
   - Verbos
 - - 'Forma -ing de «blow»:'
-  - [bloweing, blows, blowwing, blowing]
+  - [blowwing, bloweing, blows, blowing]
   - 3
   - blow → blowing.
   - Verbos
 - - '«blow» con he/she/it:'
-  - [blow, blows, blowes, blowies]
+  - [blow, blows, blowies, blowes]
   - 1
   - he/she/it blows.
   - Verbos
@@ -626,7 +626,7 @@ preguntas:
   - ☀️ = sunny (soleado).
   - Vocabulario
 - - ¿Cuál está bien escrita? (soleado)
-  - [snuny, sunyn, sunny, senny]
+  - [sanny, sinny, sunny, suny]
   - 2
   - Se escribe sunny.
   - Ortografía
@@ -651,7 +651,7 @@ preguntas:
   - ☁️ = cloudy (nublado).
   - Vocabulario
 - - ¿Cuál está bien escrita? (nublado)
-  - [cliudy, clloudy, cleudy, cloudy]
+  - [clloudy, cloady, cloudi, cloudy]
   - 3
   - Se escribe cloudy.
   - Ortografía
@@ -676,7 +676,7 @@ preguntas:
   - 🌧️ = rainy (lluvioso).
   - Vocabulario
 - - ¿Cuál está bien escrita? (lluvioso)
-  - [ruiny, rainny, rainy, rauny]
+  - [raini, raany, rainy, roiny]
   - 2
   - Se escribe rainy.
   - Ortografía
@@ -701,7 +701,7 @@ preguntas:
   - 🌨️ = snowy (nevado).
   - Vocabulario
 - - ¿Cuál está bien escrita? (nevado)
-  - [snnowy, snoyw, snowy, snwoy]
+  - [snowwy, snewy, snowy, snowi]
   - 2
   - Se escribe snowy.
   - Ortografía
@@ -726,7 +726,7 @@ preguntas:
   - 🌬️ = windy (ventoso).
   - Vocabulario
 - - ¿Cuál está bien escrita? (ventoso)
-  - [windy, wondy, winddy, winyd]
+  - [windy, winddy, wondy, widny]
   - 0
   - Se escribe windy.
   - Ortografía
@@ -751,7 +751,7 @@ preguntas:
   - 🌫️ = foggy (con niebla).
   - Vocabulario
 - - ¿Cuál está bien escrita? (con niebla)
-  - [figgy, fogyg, foggy, feggy]
+  - [figgy, fgogy, foggy, foggi]
   - 2
   - Se escribe foggy.
   - Ortografía
@@ -776,7 +776,7 @@ preguntas:
   - ⛈️ = storm (tormenta).
   - Vocabulario
 - - ¿Cuál está bien escrita? (tormenta)
-  - [sotrm, storm, sturm, ctorm]
+  - [ctorm, storm, sterm, sttorm]
   - 1
   - Se escribe storm.
   - Ortografía
@@ -816,7 +816,7 @@ preguntas:
   - 🥶 = cold (frío).
   - Vocabulario
 - - ¿Cuál está bien escrita? (frío)
-  - [cald, culd, cold, codl]
+  - [culd, colld, cold, codl]
   - 2
   - Se escribe cold.
   - Ortografía
@@ -836,7 +836,7 @@ preguntas:
   - templado = warm.
   - Vocabulario
 - - ¿Cuál está bien escrita? (templado)
-  - [werm, wram, warm, wirm]
+  - [wram, wamr, warm, wirm]
   - 2
   - Se escribe warm.
   - Ortografía
@@ -856,7 +856,7 @@ preguntas:
   - fresco = cool.
   - Vocabulario
 - - ¿Cuál está bien escrita? (fresco)
-  - [cool, ciol, coel, caol]
+  - [cool, cuol, coul, caol]
   - 0
   - Se escribe cool.
   - Ortografía
@@ -876,7 +876,7 @@ preguntas:
   - helado = freezing.
   - Vocabulario
 - - ¿Cuál está bien escrita? (helado)
-  - [frreezing, freezing, ferezing, freezign]
+  - [freeizng, freezing, frreezing, freezyng]
   - 1
   - Se escribe freezing.
   - Ortografía
@@ -896,7 +896,7 @@ preguntas:
   - húmedo = humid.
   - Vocabulario
 - - ¿Cuál está bien escrita? (húmedo)
-  - [humud, humdi, hmuid, humid]
+  - [himid, humed, hemid, humid]
   - 3
   - Se escribe humid.
   - Ortografía
@@ -931,7 +931,7 @@ preguntas:
   - 🎆 = fireworks (fuegos artificiales).
   - Vocabulario
 - - ¿Cuál está bien escrita? (fuegos artificiales)
-  - [firewworks, fireworkc, fireworks, firewroks]
+  - [firreworks, fereworks, fireworks, fireowrks]
   - 2
   - Se escribe fireworks.
   - Ortografía
@@ -951,7 +951,7 @@ preguntas:
   - disfraz = costume.
   - Vocabulario
 - - ¿Cuál está bien escrita? (disfraz)
-  - [costume, custume, castume, csotume]
+  - [costume, cosutme, cestume, costtume]
   - 0
   - Se escribe costume.
   - Ortografía
@@ -976,7 +976,7 @@ preguntas:
   - 🎃 = pumpkin (calabaza).
   - Vocabulario
 - - ¿Cuál está bien escrita? (calabaza)
-  - [pumpkun, pumpcin, pempkin, pumpkin]
+  - [pumpken, pumpikn, pmupkin, pumpkin]
   - 3
   - Se escribe pumpkin.
   - Ortografía
@@ -1001,7 +1001,7 @@ preguntas:
   - 🦃 = turkey (pavo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (pavo)
-  - [trukey, torkey, turrkey, turkey]
+  - [turkoy, turrkey, turkiy, turkey]
   - 3
   - Se escribe turkey.
   - Ortografía
@@ -1041,7 +1041,7 @@ preguntas:
   - 🎁 = present (regalo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (regalo)
-  - [presnet, present, prisent, presant]
+  - [prusent, present, preesnt, prresent]
   - 1
   - Se escribe present.
   - Ortografía
@@ -1066,7 +1066,7 @@ preguntas:
   - 🕯️ = candles (velas).
   - Vocabulario
 - - ¿Cuál está bien escrita? (velas)
-  - [candles, candels, sandles, cundles]
+  - [candles, cadnles, canndles, canldes]
   - 0
   - Se escribe candles.
   - Ortografía
@@ -1106,7 +1106,7 @@ preguntas:
   - 💀 = skull (calavera).
   - Vocabulario
 - - ¿Cuál está bien escrita? (calavera)
-  - [skull, ckull, skall, sukll]
+  - [skull, sukll, skul, skall]
   - 0
   - Se escribe skull.
   - Ortografía
@@ -1126,7 +1126,7 @@ preguntas:
   - desfile = parade.
   - Vocabulario
 - - ¿Cuál está bien escrita? (desfile)
-  - [parode, pirade, parade, perade]
+  - [parad, paradde, parade, perade]
   - 2
   - Se escribe parade.
   - Ortografía
@@ -1166,7 +1166,7 @@ preguntas:
   - ❤️ = heart (corazón).
   - Vocabulario
 - - ¿Cuál está bien escrita? (corazón)
-  - [heart, herat, haert, hearrt]
+  - [heart, haert, hoart, hiart]
   - 0
   - Se escribe heart.
   - Ortografía
@@ -1204,13 +1204,13 @@ vof:
 - [El pasado de «wear» es «wore»., true, wear → wore.]
 - [El participio de «wear» es «worn»., true, wear → wore → worn.]
 - [«rain» es un verbo regular., true, 'rain → rained: regular, termina en -ed.']
-- [El pasado de «rain» es «raind»., false, Es rained.]
+- [El pasado de «rain» es «rainned»., false, Es rained.]
 - [El participio de «rain» es «rained»., true, rain → rained → rained.]
 - [«snow» es un verbo regular., true, 'snow → snowed: regular, termina en -ed.']
 - [El pasado de «snow» es «snowed»., true, snow → snowed.]
 - [El participio de «snow» es «snowed»., true, snow → snowed → snowed.]
 - [«visit» es un verbo regular., true, 'visit → visited: regular, termina en -ed.']
-- [El pasado de «visit» es «visiting»., false, Es visited.]
+- [El pasado de «visit» es «visits»., false, Es visited.]
 - [El participio de «visit» es «visited»., true, visit → visited → visited.]
 - [«celebrate» es un verbo regular., true, 'celebrate → celebrated: regular, termina en -ed.']
 - [El pasado de «celebrate» es «celebrated»., true, celebrate → celebrated.]
