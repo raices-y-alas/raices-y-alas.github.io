@@ -232,206 +232,357 @@ window.RAJuegosArcade = function (H) {
   }
 
   // ======================================================================
-  // Escuadrón del saber: lleva la flota hacia la tarjeta correcta.
+  // Escuadrón del saber: junta naves y derriba muros con números.
+  // Cada nave dispara sola: más naves = más disparos por segundo y el número del muro baja más rápido.
+  // Las cápsulas traen naves: al tocar una sale una pregunta. Bien = el doble, mal = nada, saltar = las de la cápsula.
+  // Si el muro llega a la flota, choca y se lleva tantas naves como el número que le quedaba.
   // ======================================================================
   var escEstado = { materia: MATERIAS[0].n, nivel: "medio" };
+  // naves: con cuántas empiezas; hp0 y g: número del primer muro y cuánto crece cada muro; seg: lo que tarda el muro en bajar;
+  // capsula: cada cuántos segundos cae una; a y b: rango de naves de la cápsula (crece con cada muro); minas: probabilidad de mina.
   var ESC_NIV = {
-    facil: { seg: 14, naves: 10, preguntas: 8, roca: 0.25, dano: 1 },
-    medio: { seg: 11, naves: 10, preguntas: 10, roca: 0.55, dano: 2 },
-    dificil: { seg: 8, naves: 8, preguntas: 12, roca: 0.9, dano: 2 }
+    facil: { naves: 6, muros: 5, hp0: 40, g: 2.0, seg: 20, capsula: 3, a: 2, b: 4, minas: 0 },
+    medio: { naves: 5, muros: 6, hp0: 45, g: 2.2, seg: 17, capsula: 3, a: 2, b: 4, minas: 0 },
+    dificil: { naves: 5, muros: 7, hp0: 40, g: 2.1, seg: 18, capsula: 3, a: 2, b: 4, minas: 0.22 }
   };
+  function numero(n) { return Math.max(0, Math.ceil(n)).toLocaleString("es-MX"); }
   function escuadron() {
     var st = escEstado, m = materia(st.materia), N = ESC_NIV[st.nivel] || ESC_NIV.medio;
     var recK = st.materia + "|" + st.nivel;
-    cabecera("Escuadrón del saber", "Mueve tu flota con el dedo hacia la tarjeta con la respuesta correcta antes de que llegue. Esquiva los asteroides.");
+    cabecera("Escuadrón del saber", "Junta naves y derriba los muros con números. Entre más naves tengas, más rápido disparas.");
     panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; escuadron(); }));
-    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; escuadron(); }, { facil: ESC_NIV.facil.seg + " s", medio: ESC_NIV.medio.seg + " s", dificil: ESC_NIV.dificil.seg + " s" }));
-    var preguntas = banco(st.materia, { max: 34 });
-    var zona = el("div", "quiz esc-zona"); tema(zona, m); panel.appendChild(zona);
+    panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; escuadron(); }, { facil: ESC_NIV.facil.muros + " muros", medio: ESC_NIV.medio.muros + " muros", dificil: ESC_NIV.dificil.muros + " muros y minas" }));
+    var preguntas = banco(st.materia, { max: 60 });
+    var zona = el("div", "quiz esc-zona esc2"); tema(zona, m); panel.appendChild(zona);
     if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
-    inicio(zona, m, "🚀 Escuadrón listo", N.preguntas + " preguntas. Cada tarjeta tarda " + N.seg + " s en llegar. Acierto: +2 naves. Error: −3 naves. Asteroide: −" + N.dano + ". Las ⭐ dan una nave más. Usa ⚡ Turbo para ganar puntos extra.", "esc-record", recK, jugar);
+    var muros = []; for (var k = 0; k < N.muros; k++) muros.push(Math.round(N.hp0 * Math.pow(N.g, k)));
+    inicio(zona, m, "🚀 Escuadrón listo", "Empiezas con " + N.naves + " naves. Cada nave dispara sola: entre más naves, más rápido baja el número del muro. Mueve la flota con el dedo (o las flechas) para atrapar las cápsulas 🛸. Al tocar una sale una pregunta: si aciertas, te dan el doble de naves; si fallas, no te dan nada; si la saltas, te dan las de la cápsula. Si un muro llega a tu flota, choca y te quita tantas naves como su número." + (N.minas ? " Cuidado con las minas rojas: te quitan naves." : ""), "esc-record", recK, jugar);
+    var lista = el("p", "esc-muros", "Muros: " + muros.map(numero).join(" · ")); zona.appendChild(lista);
 
     function jugar() {
       zona.innerHTML = "";
-      var sig = cola(preguntas), num = 0, naves = N.naves, pts = 0, bien = 0, errores = [], t0 = Date.now(), fin = false;
-      var cab = el("div", "esc-cab"); zona.appendChild(cab);
-      var cNum = el("span", "esc-num"), cPreg = el("p", "esc-pregunta"); cab.appendChild(cNum); cab.appendChild(cPreg);
-      var campo = el("div", "esc-campo"); zona.appendChild(campo);
-      var cv = el("canvas"); campo.appendChild(cv);
-      var capa = el("div", "esc-capa"); campo.appendChild(capa);
-      var hud = el("div", "esc-hud"); campo.appendChild(hud);
-      var hT = el("span", "esc-reloj"), hP = el("span", "esc-pts"); hud.appendChild(hT); hud.appendChild(hP);
+      var sig = cola(preguntas), naves = N.naves, maxNaves = naves, pts = 0, bien = 0, mal = 0, saltadas = 0, capsulas = 0, errores = [], t0 = Date.now();
+      var fin = false, pausa = false, preguntando = false, entre = 0;
+      var campo = el("div", "esc-campo esc2-campo"); zona.appendChild(campo);
+      var L = lienzo(campo, 1.35, 0.72), c = L.ctx;
+      var hud = el("div", "esc-hud esc2-hud"); campo.appendChild(hud);
+      var hM = el("span"), hN = el("span"), hP = el("span"); hud.appendChild(hM); hud.appendChild(hN); hud.appendChild(hP);
+      var bPausa = boton("⏸", "lie-pausa esc2-pausa", function () { alterna(); }); bPausa.setAttribute("aria-label", "Pausa"); campo.appendChild(bPausa);
       var aviso = el("div", "esc-aviso"); campo.appendChild(aviso);
-      var pie = el("div", "esc-pie"); zona.appendChild(pie);
-      var bIzq = boton("◀", "esc-flecha"), bTurbo = boton("⚡ Turbo", "esc-turbo"), bDer = boton("▶", "esc-flecha");
-      pie.appendChild(bIzq); pie.appendChild(bTurbo); pie.appendChild(bDer);
-      var fb = el("p", "quiz-explica"); zona.appendChild(fb);
-      var ctx = cv.getContext("2d"), W = 0, Hh = 0, dpr = 1;
-      function medida() {
-        W = campo.clientWidth; Hh = Math.round(Math.min(Math.max(W * 1.15, 380), window.innerHeight * 0.62, 640));
-        campo.style.height = Hh + "px";
-        dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = Hh * dpr; cv.style.width = W + "px"; cv.style.height = Hh + "px";
-      }
-      medida(); window.addEventListener("resize", medida);
-      // Estado del juego
-      var flotaX = 0.5, meta = 0.5, mueve = 0, estrellas = [], rocas = [], chispas = [], tarjetas = [], q = null, prog = 0, turbo = false, pausa = true, scroll = 0;
-      for (var s = 0; s < 70; s++) estrellas.push({ x: Math.random(), y: Math.random(), v: 0.15 + Math.random() * 0.5 });
-      function flotaY() { return Hh * 0.76; }
+      var velo = el("div", "lie-velo"); velo.hidden = true; campo.appendChild(velo);
+      // La pregunta va en una capa fija a pantalla completa (la misma de Corre, liebre).
+      var capa = el("div", "lie-pregunta"); capa.hidden = true; tema(capa, m); capa.setAttribute("role", "dialog"); capa.setAttribute("aria-modal", "true"); document.body.appendChild(capa);
+      function quitaCapa() { if (capa.parentNode) capa.parentNode.removeChild(capa); document.documentElement.classList.remove("lie-modal"); window.removeEventListener("hashchange", quitaCapa); }
+      window.addEventListener("hashchange", quitaCapa);
+      var pie = el("div", "esc-pie esc2-pie"); zona.appendChild(pie);
+      var bIzq = boton("◀", "esc-flecha"), bDer = boton("▶", "esc-flecha");
+      bIzq.setAttribute("aria-label", "Mover a la izquierda"); bDer.setAttribute("aria-label", "Mover a la derecha");
+      var info = el("span", "esc2-info"); pie.appendChild(bIzq); pie.appendChild(info); pie.appendChild(bDer);
+      try { zona.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+
+      // ----- Estado -----
+      var flotaX = 0.5, meta = 0.5, mueve = 0, estrellas = [], cosas = [], balas = [], chispas = [], textos = [], escombros = [];
+      var muro = null, nMuro = -1, proxCapsula = 1.2, emite = 0, golpe = 0, temblor = 0, ultimaX = 0.5, restas = 0, restaT = 0;
+      for (var s = 0; s < 70; s++) estrellas.push({ x: Math.random(), y: Math.random(), v: 0.04 + Math.random() * 0.12 });
+      function quieto() { return fin || pausa || preguntando; }
+      function flotaY() { return L.H * 0.72; }
+      function muroAlto() { return Math.max(46, L.H * 0.11); }
       function formacion() {
-        var n = Math.min(naves, 24), cols = Math.min(n, 6), filas = Math.ceil(n / cols), tam = Math.max(12, Math.min(20, W / 26)), sx = tam * 1.25, out = [];
+        var n = Math.min(naves, 48), cols = Math.min(Math.max(n, 1), 8), filas = Math.ceil(n / cols);
+        var tam = Math.max(9, Math.min(18, L.W / 24) - Math.max(0, filas - 2) * 1.5), sx = tam * 1.2, out = [];
         for (var i = 0; i < n; i++) {
-          var f = Math.floor(i / cols), enFila = Math.min(cols, n - f * cols), c = i - f * cols;
-          out.push({ x: (c - (enFila - 1) / 2) * sx + (f % 2 ? sx / 4 : 0), y: f * tam * 0.9 - (filas - 1) * tam * 0.45 });
+          var f = Math.floor(i / cols), enFila = Math.min(cols, n - f * cols), cc = i - f * cols;
+          out.push({ x: (cc - (enFila - 1) / 2) * sx + (f % 2 ? sx / 4 : 0), y: f * tam * 0.8 });
         }
-        return { pts: out, tam: tam, ancho: cols * sx };
+        return { pts: out, tam: tam, ancho: Math.max(1, cols) * sx, filas: filas };
       }
-      // Control: arrastrar el dedo, flechas del teclado o botones.
-      function apunta(e) { var r = cv.getBoundingClientRect(); meta = Math.max(0.05, Math.min(0.95, (e.clientX - r.left) / r.width)); }
-      campo.addEventListener("pointerdown", function (e) { e.preventDefault(); apunta(e); try { campo.setPointerCapture(e.pointerId); } catch (er) {} });
-      campo.addEventListener("pointermove", function (e) { if (e.buttons || e.pointerType === "touch") apunta(e); });
+      function avisa(txt, cls, ms) { aviso.textContent = txt; aviso.className = "esc-aviso ver " + cls; clearTimeout(avisa.t); avisa.t = setTimeout(function () { aviso.className = "esc-aviso"; }, ms || 1200); }
+      function flota(x, y, txt, color, grande) { textos.push({ x: x, y: y, txt: txt, c: color, vida: 1, g: grande }); }
+      function explota(x, y, color, n, fuerza) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.3, v = (0.5 + Math.random()) * (fuerza || 3); chispas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, c: color }); } }
+      function pinta() {
+        hM.textContent = "🧱 Muro " + Math.min(nMuro + 1, N.muros) + "/" + N.muros;
+        hN.textContent = "🚀 " + numero(naves);
+        hP.textContent = "★ " + numero(pts);
+        info.textContent = "🔥 " + numero(naves) + " disparos/s";
+      }
+
+      // ----- Muros -----
+      function nuevoMuro() {
+        nMuro++;
+        if (nMuro >= N.muros) return termina(true);
+        muro = { hp: muros[nMuro], hp0: muros[nMuro], prog: 0 };
+        entre = 0; proxCapsula = 1;
+        avisa("🧱 Muro " + (nMuro + 1) + ": " + numero(muro.hp0), "ok", 1400);
+        sonido(330, 0.15, "square", 0.04); setTimeout(function () { sonido(260, 0.2, "square", 0.04); }, 140);
+        pinta();
+      }
+      function muroY() { var y0 = L.H * 0.1 + muroAlto(), y1 = flotaY() - 14; return y0 + (y1 - y0) * muro.prog; } // borde de abajo
+      function derriba() {
+        var y = muroY(), h = muroAlto();
+        pts += muro.hp0; sonido(180, 0.4, "sawtooth", 0.06); setTimeout(function () { sonido(660, 0.15, "square", 0.05); }, 120);
+        for (var i = 0; i < 26; i++) escombros.push({ x: Math.random() * L.W, y: y - Math.random() * h, vx: (Math.random() - 0.5) * 160, vy: -60 - Math.random() * 120, w: 10 + Math.random() * 18, giro: Math.random() * 6, vg: (Math.random() - 0.5) * 8, vida: 1 });
+        explota(L.W / 2, y - h / 2, "#d0bfff", 30, 5);
+        temblor = 0.35; if (navigator.vibrate) navigator.vibrate(40);
+        avisa("💥 ¡Muro derribado! +" + numero(muro.hp0), "ok", 1400); efecto("bien");
+        muro = null; entre = 1.6; pinta();
+      }
+      function choca() {
+        var resta = Math.ceil(muro.hp), y = flotaY();
+        naves = Math.max(0, naves - resta);
+        explota(flotaX * L.W, y, "#ff8787", 40, 5); temblor = 0.6; efecto("mal");
+        sonido(110, 0.5, "sawtooth", 0.07); if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+        muro = null; pinta();
+        if (naves <= 0) { avisa("💥 El muro chocó con tu flota", "mal", 1600); fin = true; setTimeout(function () { termina(false); }, 1500); return; }
+        avisa("💥 El muro chocó: −" + numero(resta) + " naves", "mal", 1600);
+        entre = 1.8;
+      }
+
+      // ----- Cápsulas y minas -----
+      function soltar() {
+        var lado; do { lado = 0.1 + Math.random() * 0.8; } while (Math.abs(lado - ultimaX) < 0.18);
+        ultimaX = lado;
+        var y0 = muro ? muroY() + 22 : L.H * 0.2;
+        if (flotaY() - y0 < 90) return;
+        var mina = N.minas && Math.random() < N.minas;
+        var v = mina ? 2 + nMuro : N.a + nMuro + Math.floor(Math.random() * (N.b + nMuro + 1 - N.a));
+        cosas.push({ x: lado, y: y0, vy: (flotaY() - y0) / 3.2, v: v, mina: mina, giro: 0 });
+      }
+      function atrapa(o) {
+        var x = o.x * L.W;
+        if (o.mina) {
+          naves = Math.max(0, naves - o.v); explota(x, o.y, "#ff6b6b", 22, 4); flota(x, o.y, "−" + o.v, "#ff8787", true);
+          sonido(140, 0.3, "sawtooth", 0.06); if (navigator.vibrate) navigator.vibrate(60); pinta();
+          if (naves <= 0) { fin = true; avisa("💥 Te quedaste sin naves", "mal"); setTimeout(function () { termina(false); }, 1300); }
+          return;
+        }
+        explota(x, o.y, "#63e6be", 16, 3); pregunta(o.v);
+      }
+      function pregunta(v) {
+        preguntando = true; capsulas++; mueve = 0;
+        var q = prepara(sig(), st.nivel);
+        sonido(880, 0.12, "sine", 0.05);
+        capa.innerHTML = ""; capa.hidden = false; capa.ops = []; capa.scrollTop = 0; document.documentElement.classList.add("lie-modal");
+        var caja = el("div", "lie-caja"); capa.appendChild(caja);
+        caja.appendChild(el("p", "lie-poder esc2-capsula", "🛸 Cápsula con " + v + " naves"));
+        caja.appendChild(el("p", "esc2-reglas", "✓ Bien: +" + (v * 2) + " · ✗ Mal: +0 · ⏭ Saltar: +" + v));
+        caja.appendChild(el("p", "lie-q", q.p));
+        var ops = el("div", "quiz-opciones" + (q.o.length === 2 ? " dos" : "")); caja.appendChild(ops);
+        var fbp = el("p", "quiz-explica"); caja.appendChild(fbp);
+        var listo = false;
+        q.o.forEach(function (o, i) { var b = boton((i + 1) + ". " + o, "opcion", function () { responde(i, b); }); ops.appendChild(b); capa.ops.push(b); });
+        var bSalta = boton("Saltar pregunta (+" + v + " naves) ⏭", "boton-claro chico lie-saltar", function () { if (listo) return; listo = true; saltadas++; gana(v, "⏭ +" + v); cierra(); });
+        caja.appendChild(bSalta); capa.saltar = bSalta;
+        function responde(i, b) {
+          if (listo) return; listo = true;
+          capa.ops.forEach(function (x, j) { x.disabled = true; if (j === q.r) x.classList.add("correcta"); });
+          bSalta.remove();
+          if (i === q.r) {
+            bien++; fbp.textContent = "✓ ¡Correcto! Ganas el doble: +" + (v * 2) + " naves." + (q.e ? " " + q.e : ""); fbp.className = "quiz-explica ok";
+            gana(v * 2, "✓ +" + (v * 2)); setTimeout(cierra, 1300);
+          } else {
+            mal++; b.classList.add("incorrecta"); errores.push(q);
+            fbp.textContent = "✗ La respuesta era: " + q.o[q.r] + "." + (q.e ? " " + q.e : "") + " Esta vez no ganas naves."; fbp.className = "quiz-explica mal";
+            caja.appendChild(boton("Seguir ▶", "boton", cierra));
+          }
+        }
+        function cierra() {
+          capa.hidden = true; capa.innerHTML = ""; capa.ops = null; capa.saltar = null; document.documentElement.classList.remove("lie-modal");
+          preguntando = false;
+          if (!pausa && !fin) sigue();
+        }
+      }
+      function gana(n, txt) {
+        naves += n; maxNaves = Math.max(maxNaves, naves); pinta();
+        flota(flotaX * L.W, flotaY() - 30, txt, "#b2f2bb", true);
+        sonido(1000, 0.1, "sine", 0.05); setTimeout(function () { sonido(1320, 0.12, "sine", 0.05); }, 90);
+      }
+
+      // ----- Controles -----
+      function apunta(e) { var r = L.cv.getBoundingClientRect(); meta = Math.max(0.06, Math.min(0.94, (e.clientX - r.left) / r.width)); }
+      L.cv.addEventListener("pointerdown", function (e) { e.preventDefault(); apunta(e); try { L.cv.setPointerCapture(e.pointerId); } catch (er) {} });
+      L.cv.addEventListener("pointermove", function (e) { if (e.buttons || e.pointerType === "touch") apunta(e); });
       function mantener(b, d) {
         b.addEventListener("pointerdown", function (e) { e.preventDefault(); mueve = d; });
         ["pointerup", "pointerleave", "pointercancel"].forEach(function (t) { b.addEventListener(t, function () { if (mueve === d) mueve = 0; }); });
       }
       mantener(bIzq, -1); mantener(bDer, 1);
-      bTurbo.onclick = function () { if (!pausa) { turbo = true; bTurbo.classList.add("activo"); sonido(880, 0.15, "sawtooth", 0.04); } };
+      function alterna() {
+        if (fin || preguntando) return; pausa = !pausa; bPausa.textContent = pausa ? "▶" : "⏸"; velo.hidden = !pausa; velo.textContent = pausa ? "En pausa · toca ▶ para seguir" : "";
+        if (!pausa) sigue();
+      }
       function tecla(e) {
-        if (!zona.isConnected) return quitaTeclas();
-        if (e.key === "ArrowLeft") { mueve = -1; e.preventDefault(); } else if (e.key === "ArrowRight") { mueve = 1; e.preventDefault(); } else if (e.key === " " || e.key === "ArrowUp") { bTurbo.onclick(); e.preventDefault(); }
-      }
-      function suelta(e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") mueve = 0; }
-      function quitaTeclas() { document.removeEventListener("keydown", tecla); document.removeEventListener("keyup", suelta); window.removeEventListener("resize", medida); }
-      document.addEventListener("keydown", tecla); document.addEventListener("keyup", suelta);
-
-      function nueva() {
-        if (num >= N.preguntas || naves <= 0) return termina();
-        num++; q = prepara(sig(), st.nivel); prog = 0; turbo = false; bTurbo.classList.remove("activo");
-        cNum.textContent = "Pregunta " + num + " / " + N.preguntas; cPreg.textContent = q.p;
-        fb.textContent = ""; fb.className = "quiz-explica";
-        capa.innerHTML = ""; tarjetas = [];
-        q.o.forEach(function (o, i) {
-          var t = el("div", "esc-tarjeta" + (o.length > 18 ? " larga" : ""), o); capa.appendChild(t); tarjetas.push(t);
-        });
-        colocaTarjetas(); pausa = false;
-      }
-      function colocaTarjetas() {
-        var k = tarjetas.length, gap = Math.max(6, W * 0.025), ancho = (W - gap * (k + 1)) / k, alto = Math.min(Hh * 0.2, 120);
-        var escala = 0.72 + 0.28 * prog, y = Hh * 0.04 + (flotaY() - alto - Hh * 0.08 - Hh * 0.04) * prog;
-        tarjetas.forEach(function (t, i) {
-          var cx = gap + ancho / 2 + i * (ancho + gap);
-          t.style.width = ancho + "px"; t.style.height = alto + "px";
-          t.style.transform = "translate(" + (cx - ancho / 2) + "px," + y + "px) scale(" + escala + ")";
-          t.dataset.cx = cx;
-        });
-      }
-      function elegida() {
-        var x = flotaX * W, mejor = 0, d = 1e9;
-        tarjetas.forEach(function (t, i) { var dd = Math.abs(+t.dataset.cx - x); if (dd < d) { d = dd; mejor = i; } });
-        return mejor;
-      }
-      function choque(i) {
-        pausa = true;
-        var ok = i === q.r, t = tarjetas[i];
-        tarjetas[q.r].classList.add("correcta");
-        if (ok) {
-          bien++; var extra = turboUsado ? 50 : 0;
-          var gana = 100 + extra + naves * 5; pts += gana; naves += 2;
-          t.classList.add("estalla"); explota(+t.dataset.cx, flotaY() - Hh * 0.12, "#8ce99a", 26);
-          avisa("+" + gana + " · +2 naves", "ok"); efecto("bien");
-          setTimeout(nueva, 1100);
-        } else {
-          t.classList.add("incorrecta"); naves = Math.max(0, naves - 3); errores.push(q);
-          explota(flotaX * W, flotaY(), "#ff8787", 30); avisa("−3 naves", "mal"); efecto("mal");
-          fb.textContent = "Era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal";
-          if (naves <= 0) return setTimeout(termina, 1500);
-          var s = boton("Seguir →", "boton", function () { s.remove(); nueva(); }); zona.appendChild(s);
-          s.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (!zona.isConnected) return quita();
+        if (preguntando) {
+          var n = parseInt(e.key, 10);
+          if (n >= 1 && n <= 4 && capa.ops && capa.ops[n - 1]) { capa.ops[n - 1].click(); e.preventDefault(); }
+          else if ((e.key === "0" || e.key === "s") && capa.saltar) { capa.saltar.click(); e.preventDefault(); }
+          return;
         }
+        if (e.key === "ArrowLeft" || e.key === "a") mueve = -1; else if (e.key === "ArrowRight" || e.key === "d") mueve = 1;
+        else if (e.key === "p" || e.key === "Escape") alterna(); else return;
+        e.preventDefault();
       }
-      var turboUsado = false;
-      function avisa(txt, cls) { aviso.textContent = txt; aviso.className = "esc-aviso ver " + cls; clearTimeout(avisa.t); avisa.t = setTimeout(function () { aviso.className = "esc-aviso"; }, 1100); }
-      function explota(x, y, color, n) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.3, v = 1 + Math.random() * 4; chispas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, c: color }); } }
+      function suelta(e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "a" || e.key === "d") mueve = 0; }
+      function oculta() { if (document.hidden && !pausa && !fin && !preguntando) alterna(); }
+      function quita() { document.removeEventListener("keydown", tecla); document.removeEventListener("keyup", suelta); document.removeEventListener("visibilitychange", oculta); L.quita(); quitaCapa(); }
+      document.addEventListener("keydown", tecla); document.addEventListener("keyup", suelta); document.addEventListener("visibilitychange", oculta);
 
-      var ultimo = performance.now(), roca = 0, estrellaT = 0;
+      // ----- Ciclo -----
+      var ultimo = performance.now();
+      function sigue() { ultimo = performance.now(); requestAnimationFrame(cuadro); }
       function cuadro(ahora) {
-        if (!campo.isConnected) return quitaTeclas();
+        if (!campo.isConnected) return quita();
         var dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
-        if (mueve) meta = Math.max(0.05, Math.min(0.95, meta + mueve * dt * 0.9));
-        flotaX += (meta - flotaX) * Math.min(1, dt * 9);
-        scroll += dt * (turbo && !pausa ? 3 : 1);
-        if (!pausa && !fin) {
-          if (turbo) turboUsado = true;
-          prog += dt / N.seg * (turbo ? 3.2 : 1);
-          if (prog >= 1) { prog = 1; colocaTarjetas(); var i = elegida(); turbo = false; choque(i); turboUsado = false; }
-          else colocaTarjetas();
-          // Asteroides y estrellas
-          roca += dt * N.roca; if (roca >= 1 && prog < 0.8) { roca = 0; rocas.push({ x: 0.08 + Math.random() * 0.84, y: -0.05, v: 0.22 + Math.random() * 0.18, r: 10 + Math.random() * 10, giro: Math.random() * 6, estrella: false }); }
-          estrellaT += dt * 0.18; if (estrellaT >= 1) { estrellaT = 0; rocas.push({ x: 0.1 + Math.random() * 0.8, y: -0.05, v: 0.25, r: 11, giro: 0, estrella: true }); }
+        if (quieto() && !fin) { dibuja(0); return; }
+        if (mueve) meta = Math.max(0.06, Math.min(0.94, meta + mueve * dt * 1.1));
+        var F = formacion(), borde = Math.min(0.45, F.ancho / 2 / L.W + 0.02);
+        meta = Math.max(borde, Math.min(1 - borde, meta));
+        flotaX += (meta - flotaX) * Math.min(1, dt * 10);
+        var fy = flotaY(), fx = flotaX * L.W;
+        if (!fin) {
+          if (muro) {
+            // Disparo: cada nave quita 1 por segundo al muro.
+            var dano = naves * dt; muro.hp -= dano; restas += dano; restaT += dt;
+            if (restaT > 0.35 && restas >= 1) { flota(L.W * (0.2 + Math.random() * 0.6), muroY() + 20, "−" + Math.floor(restas), "#ffd43b", false); restas -= Math.floor(restas); restaT = 0; }
+            muro.prog += dt / N.seg;
+            emite += dt * Math.min(36, 3 + naves * 0.9);
+            while (emite >= 1) { emite--; if (F.pts.length) { var p = F.pts[Math.floor(Math.random() * Math.min(F.pts.length, 16))]; balas.push({ x: fx + p.x, y: fy + p.y - F.tam * 0.6 }); sonido(1500 + Math.random() * 300, 0.02, "square", 0.008); } }
+            if (muro.hp <= 0) derriba();
+            else if (muro.prog >= 1) choca();
+            else { proxCapsula -= dt; if (proxCapsula <= 0) { proxCapsula = N.capsula * (0.8 + Math.random() * 0.4); soltar(); } }
+          } else if (entre > 0) { entre -= dt; if (entre <= 0 && !fin) nuevoMuro(); }
         }
-        var F = formacion(), fy = flotaY(), fx = flotaX * W;
-        rocas = rocas.filter(function (r) {
-          r.y += r.v * dt; r.giro += dt * 2;
-          var rx = r.x * W, ry = r.y * Hh;
-          if (!fin && Math.abs(ry - fy) < r.r + F.tam && Math.abs(rx - fx) < F.ancho / 2 + r.r * 0.6) {
-            if (r.estrella) { naves++; avisa("⭐ +1 nave", "ok"); sonido(1200, 0.12, "sine", 0.06); explota(rx, ry, "#ffe066", 14); }
-            else { naves = Math.max(0, naves - N.dano); avisa("💥 −" + N.dano, "mal"); sonido(120, 0.3, "sawtooth", 0.06); explota(rx, ry, "#ffa94d", 22); if (navigator.vibrate) navigator.vibrate(60); if (naves <= 0) { pausa = true; setTimeout(termina, 900); } }
-            return false;
-          }
-          return r.y < 1.1;
+        // Balas
+        var tope = muro ? muroY() : -20;
+        balas = balas.filter(function (b) { b.y -= 820 * dt; if (b.y <= tope) { golpe = 0.08; if (Math.random() < 0.3) chispas.push({ x: b.x, y: tope, vx: (Math.random() - 0.5) * 3, vy: Math.random() * 2, vida: 0.6, c: "#ffe066" }); return false; } return b.y > -20; });
+        // Cápsulas y minas
+        cosas = cosas.filter(function (o) {
+          o.y += o.vy * dt; o.giro += dt * 3;
+          var x = o.x * L.W, r = Math.max(16, L.W * 0.045);
+          if (!fin && o.y + r > fy - F.tam && o.y - r < fy + (F.filas - 1) * F.tam * 0.8 + F.tam && Math.abs(x - fx) < F.ancho / 2 + r * 0.8) { atrapa(o); return false; }
+          return o.y < L.H + 30;
         });
-        dibuja(F, fx, fy, dt);
-        hT.textContent = "⏱ " + mmss((Date.now() - t0) / 1000);
-        hP.textContent = "★ " + pts;
-        if (!fin) requestAnimationFrame(cuadro);
+        dibuja(dt, F, fx, fy);
+        if (!fin || chispas.length || escombros.length) requestAnimationFrame(cuadro);
       }
-      function dibuja(F, fx, fy, dt) {
-        var c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
-        var g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, "#050a1f"); g.addColorStop(1, "#0d1b3d"); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
-        // Rejilla en perspectiva
-        c.strokeStyle = "rgba(90,160,120,.28)"; c.lineWidth = 1; var hz = Hh * 0.18;
-        for (var i = -6; i <= 6; i++) { c.beginPath(); c.moveTo(W / 2 + i * W * 0.05, hz); c.lineTo(W / 2 + i * W * 0.32, Hh); c.stroke(); }
-        for (var j = 0; j < 7; j++) { var p = ((j + (scroll * 0.6) % 1) / 7), yy = hz + (Hh - hz) * p * p; c.beginPath(); c.moveTo(0, yy); c.lineTo(W, yy); c.stroke(); }
-        // Estrellas fugaces
-        estrellas.forEach(function (s) { s.y += s.v * dt * (turbo ? 3 : 1); if (s.y > 1) { s.y = 0; s.x = Math.random(); } c.strokeStyle = "rgba(255,255,220," + (0.35 + s.v) + ")"; c.beginPath(); c.moveTo(s.x * W, s.y * Hh); c.lineTo(s.x * W, s.y * Hh + 4 + s.v * 14 * (turbo ? 2 : 1)); c.stroke(); });
-        // Asteroides y estrellas para recoger
-        rocas.forEach(function (r) {
-          var x = r.x * W, y = r.y * Hh; c.save(); c.translate(x, y); c.rotate(r.giro);
-          if (r.estrella) { c.fillStyle = "#ffe066"; c.beginPath(); for (var k = 0; k < 10; k++) { var rr = k % 2 ? r.r * 0.45 : r.r, a = k * Math.PI / 5; c.lineTo(Math.sin(a) * rr, -Math.cos(a) * rr); } c.fill(); }
-          else { c.fillStyle = "#8a6f5a"; c.beginPath(); for (var k2 = 0; k2 < 8; k2++) { var a2 = k2 * Math.PI / 4, rr2 = r.r * (0.75 + ((k2 * 37) % 5) / 14); c.lineTo(Math.cos(a2) * rr2, Math.sin(a2) * rr2); } c.fill(); c.fillStyle = "#6b5444"; c.beginPath(); c.arc(r.r * 0.2, -r.r * 0.15, r.r * 0.25, 0, 7); c.fill(); }
-          c.restore();
+
+      // ----- Dibujo -----
+      function dibuja(dt, F, fx, fy) {
+        F = F || formacion(); fx = fx == null ? flotaX * L.W : fx; fy = fy == null ? flotaY() : fy;
+        var W = L.W, Hh = L.H;
+        c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+        if (temblor > 0) { temblor -= dt; c.translate((Math.random() - 0.5) * 8 * temblor, (Math.random() - 0.5) * 8 * temblor); }
+        var g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, "#0b0726"); g.addColorStop(0.6, "#121a44"); g.addColorStop(1, "#0a2a3a"); c.fillStyle = g; c.fillRect(-10, -10, W + 20, Hh + 20);
+        // Nebulosa y estrellas
+        c.fillStyle = "rgba(151,117,250,.10)"; c.beginPath(); c.ellipse(W * 0.25, Hh * 0.35, W * 0.4, Hh * 0.18, -0.3, 0, 7); c.fill();
+        c.fillStyle = "rgba(56,217,169,.07)"; c.beginPath(); c.ellipse(W * 0.8, Hh * 0.6, W * 0.35, Hh * 0.2, 0.4, 0, 7); c.fill();
+        estrellas.forEach(function (s) { s.y += s.v * dt; if (s.y > 1) { s.y = 0; s.x = Math.random(); } c.fillStyle = "rgba(255,255,230," + (0.3 + s.v * 4) + ")"; c.fillRect(s.x * W, s.y * Hh, 1.5, 1.5 + s.v * 10); });
+        // Muro
+        if (muro) dibujaMuro(muroY(), muro.hp / muro.hp0);
+        // Escombros del muro derribado
+        escombros = escombros.filter(function (e) {
+          e.x += e.vx * dt; e.y += e.vy * dt; e.vy += 380 * dt; e.giro += e.vg * dt; e.vida -= dt * 0.8;
+          c.save(); c.globalAlpha = Math.max(0, e.vida); c.translate(e.x, e.y); c.rotate(e.giro); c.fillStyle = "#9775fa"; c.fillRect(-e.w / 2, -e.w / 3, e.w, e.w * 0.66); c.fillStyle = "#e5dbff"; c.fillRect(-e.w / 2, -e.w / 3, e.w, 3); c.restore();
+          return e.vida > 0 && e.y < Hh + 40;
         });
-        // Flota
-        var t = performance.now() / 90;
-        c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(fx, fy + F.tam * 1.6, F.ancho / 2, F.tam * 0.3, 0, 0, 7); c.fill();
-        F.pts.forEach(function (p, i) {
-          var x = fx + p.x, y = fy + p.y, s = F.tam;
-          c.fillStyle = (i + Math.floor(t)) % 2 ? "#ffa94d" : "#ffd43b"; c.beginPath(); c.moveTo(x - s * 0.18, y + s * 0.45); c.lineTo(x, y + s * (0.75 + 0.25 * Math.random())); c.lineTo(x + s * 0.18, y + s * 0.45); c.fill();
-          c.fillStyle = "#4dabf7"; c.beginPath(); c.moveTo(x, y - s * 0.6); c.lineTo(x + s * 0.5, y + s * 0.45); c.lineTo(x, y + s * 0.28); c.lineTo(x - s * 0.5, y + s * 0.45); c.closePath(); c.fill();
-          c.fillStyle = "#d0ebff"; c.beginPath(); c.moveTo(x, y - s * 0.6); c.lineTo(x + s * 0.16, y + s * 0.1); c.lineTo(x - s * 0.16, y + s * 0.1); c.fill();
-          c.fillStyle = "#1864ab"; c.beginPath(); c.arc(x, y - s * 0.02, s * 0.09, 0, 7); c.fill();
-        });
-        c.fillStyle = "#d8f5a2"; c.font = "800 " + Math.round(F.tam * 0.95) + "px system-ui, sans-serif"; c.textAlign = "center";
-        c.fillText(naves, fx, fy - F.tam * 1.2 - (Math.ceil(Math.min(naves, 24) / 6) - 1) * F.tam * 0.45);
-        // Chispas
-        chispas = chispas.filter(function (p) { p.x += p.vx; p.y += p.vy; p.vida -= dt * 1.6; c.globalAlpha = Math.max(0, p.vida); c.fillStyle = p.c; c.fillRect(p.x - 2, p.y - 2, 4, 4); return p.vida > 0; });
         c.globalAlpha = 1;
+        // Balas
+        c.strokeStyle = "#ffe066"; c.lineWidth = 2; c.beginPath();
+        balas.forEach(function (b) { c.moveTo(b.x, b.y); c.lineTo(b.x, b.y + 9); }); c.stroke();
+        // Cápsulas y minas
+        cosas.forEach(function (o) { dibujaCosa(o.x * W, o.y, Math.max(16, W * 0.045), o); });
+        // Flota
+        if (naves > 0) {
+          var t = performance.now() / 90;
+          F.pts.forEach(function (p, i) { nave(fx + p.x, fy + p.y, F.tam, (i + Math.floor(t)) % 2); });
+          var etiqueta = numero(naves) + (naves > 48 ? " 🚀" : "");
+          c.font = "900 " + Math.round(Math.max(16, F.tam * 1.15)) + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+          var ty = fy + (F.filas - 1) * F.tam * 0.8 + F.tam * 2.1;
+          if (ty > Hh - 6) ty = Hh - 6;
+          c.lineWidth = 4; c.strokeStyle = "#0b0726"; c.strokeText(etiqueta, fx, ty); c.fillStyle = "#b2f2bb"; c.fillText(etiqueta, fx, ty);
+        }
+        // Chispas y textos
+        chispas = chispas.filter(function (p) { p.x += p.vx; p.y += p.vy; p.vida -= (dt || 0.016) * 1.6; c.globalAlpha = Math.max(0, p.vida); c.fillStyle = p.c; c.fillRect(p.x - 2, p.y - 2, 4, 4); return p.vida > 0; });
+        textos = textos.filter(function (x) {
+          x.y -= 40 * (dt || 0.016); x.vida -= (dt || 0.016) * (x.g ? 0.8 : 1.4);
+          c.globalAlpha = Math.max(0, Math.min(1, x.vida * 1.5)); c.font = "900 " + (x.g ? 22 : 14) + "px system-ui, sans-serif"; c.textAlign = "center";
+          c.lineWidth = 3; c.strokeStyle = "#0b0726"; c.strokeText(x.txt, x.x, x.y); c.fillStyle = x.c; c.fillText(x.txt, x.x, x.y);
+          return x.vida > 0;
+        });
+        c.globalAlpha = 1;
+        if (golpe > 0) golpe -= dt || 0;
       }
-      function termina() {
-        if (fin) return; fin = true; pausa = true; quitaTeclas();
-        var gano = naves > 0;
-        if (gano) { pts += naves * 20; fiesta(); logro("escuadron"); }
+      function dibujaMuro(yb, frac) {
+        var W = L.W, h = muroAlto(), y = yb - h;
+        // Bloques de cristal en hileras
+        var filas = 3, fh = h / filas, bw = W / 7;
+        var base = frac > 0.66 ? ["#7048e8", "#9775fa"] : frac > 0.33 ? ["#ae3ec9", "#da77f2"] : ["#e8590c", "#ff922b"];
+        for (var f = 0; f < filas; f++) {
+          var off = f % 2 ? -bw / 2 : 0;
+          for (var x = off; x < W; x += bw) {
+            c.fillStyle = base[(f + Math.round(x / bw)) % 2]; c.fillRect(x + 1, y + f * fh + 1, bw - 2, fh - 2);
+            c.fillStyle = "rgba(255,255,255,.22)"; c.fillRect(x + 1, y + f * fh + 1, bw - 2, 3);
+          }
+        }
+        // Grietas conforme baja el número
+        c.strokeStyle = "rgba(20,10,40,.7)"; c.lineWidth = 2;
+        var grietas = frac < 0.33 ? 6 : frac < 0.66 ? 3 : 0;
+        for (var i = 0; i < grietas; i++) { var gx = W * ((i * 0.37 + 0.13) % 1); c.beginPath(); c.moveTo(gx, y); c.lineTo(gx + 8, y + h * 0.4); c.lineTo(gx - 5, y + h * 0.7); c.lineTo(gx + 4, y + h); c.stroke(); }
+        // Borde luminoso abajo (donde pegan las balas)
+        c.fillStyle = golpe > 0 ? "#fff3bf" : "#e5dbff"; c.fillRect(0, yb - 3, W, 3);
+        // Barra de lo que le queda
+        c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(W * 0.2, y - 9, W * 0.6, 5); c.fillStyle = "#ffd43b"; c.fillRect(W * 0.2, y - 9, W * 0.6 * Math.max(0, frac), 5);
+        // Número
+        var txt = numero(muro.hp);
+        c.font = "900 " + Math.round(h * 0.62) + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        var tw = c.measureText(txt).width + 24;
+        c.fillStyle = "rgba(11,7,38,.78)"; rRect(c, W / 2 - tw / 2, y + h * 0.12, tw, h * 0.76, 10); c.fill();
+        c.fillStyle = "#fff"; c.fillText(txt, W / 2, y + h / 2 + 1);
+        c.textBaseline = "alphabetic";
+      }
+      function dibujaCosa(x, y, r, o) {
+        c.save(); c.translate(x, y);
+        if (o.mina) {
+          c.rotate(o.giro);
+          c.fillStyle = "#c92a2a"; c.beginPath();
+          for (var k = 0; k < 16; k++) { var a = k * Math.PI / 8, rr = k % 2 ? r * 0.7 : r; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+          c.fill(); c.rotate(-o.giro);
+          c.fillStyle = "#ffe3e3"; c.font = "900 " + Math.round(r * 0.75) + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("−" + o.v, 0, 1);
+        } else {
+          var brillo = 0.5 + 0.5 * Math.sin(o.giro * 1.5);
+          c.fillStyle = "rgba(99,230,190," + (0.18 + 0.2 * brillo) + ")"; c.beginPath(); c.arc(0, 0, r * 1.45, 0, 7); c.fill();
+          c.fillStyle = "#e6fcf5"; rRect(c, -r, -r * 0.8, r * 2, r * 1.6, r * 0.55); c.fill();
+          c.lineWidth = 3; c.strokeStyle = "#12b886"; c.stroke();
+          c.fillStyle = "#087f5b"; c.font = "900 " + Math.round(r * 0.8) + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("+" + o.v, 0, 1);
+          c.fillStyle = "#12b886"; c.font = "700 " + Math.round(r * 0.42) + "px system-ui, sans-serif"; c.fillText("?", r * 0.72, -r * 0.5);
+        }
+        c.restore(); c.textBaseline = "alphabetic";
+      }
+      function nave(x, y, s, fuego) {
+        c.fillStyle = fuego ? "#ffa94d" : "#ffd43b"; c.beginPath(); c.moveTo(x - s * 0.18, y + s * 0.45); c.lineTo(x, y + s * (0.8 + 0.2 * Math.random())); c.lineTo(x + s * 0.18, y + s * 0.45); c.fill();
+        c.fillStyle = "#4dabf7"; c.beginPath(); c.moveTo(x, y - s * 0.6); c.lineTo(x + s * 0.5, y + s * 0.45); c.lineTo(x, y + s * 0.28); c.lineTo(x - s * 0.5, y + s * 0.45); c.closePath(); c.fill();
+        c.fillStyle = "#d0ebff"; c.beginPath(); c.moveTo(x, y - s * 0.6); c.lineTo(x + s * 0.16, y + s * 0.1); c.lineTo(x - s * 0.16, y + s * 0.1); c.fill();
+        c.fillStyle = "#1864ab"; c.beginPath(); c.arc(x, y - s * 0.02, s * 0.09, 0, 7); c.fill();
+      }
+
+      function termina(gano) {
+        if (termina.hecho) return; termina.hecho = true; fin = true; quita();
+        var derribados = gano ? N.muros : nMuro;
+        if (gano) { pts += naves; fiesta(); logro("escuadron"); }
         zona.innerHTML = "";
-        var c = el("div", "fin-juego"); tema(c, m); zona.appendChild(c);
-        c.appendChild(el("p", "trivia-grande", gano ? "🚀 ¡Misión cumplida!" : "💥 Te quedaste sin naves"));
-        c.appendChild(el("p", "quiz-puntos", pts + " puntos"));
-        c.appendChild(el("p", null, bien + " de " + num + " correctas · " + naves + " naves al final · " + mmss((Date.now() - t0) / 1000) + " min"));
-        record("esc-record", recK, pts, c);
-        listaRepaso(c, errores, m.n);
-        constancia(c, "Escuadrón del saber", m.n, (gano ? "Misión cumplida con " + naves + " naves" : "Sin naves en la pregunta " + num) + " (" + bien + " de " + num + " correctas)", pts, { cupon: { id: "escuadron", gano: gano, dif: st.nivel === "dificil", bono: naves >= 5 } });
-        c.appendChild(boton("Jugar otra vez", "boton", jugar));
+        var cf = el("div", "fin-juego"); tema(cf, m); zona.appendChild(cf);
+        cf.appendChild(el("p", "trivia-grande", gano ? "🚀 ¡Derribaste los " + N.muros + " muros!" : "💥 Te quedaste sin naves en el muro " + (nMuro + 1)));
+        cf.appendChild(el("p", "quiz-puntos", numero(pts) + " puntos"));
+        cf.appendChild(el("p", null, derribados + " de " + N.muros + " muros · " + bien + " de " + (bien + mal) + " correctas" + (saltadas ? " · " + saltadas + " saltadas" : "") + " · " + (gano ? numero(naves) + " naves al final · " : "") + "flota más grande: " + numero(maxNaves) + " · " + mmss((Date.now() - t0) / 1000) + " min"));
+        record("esc-record", recK, pts, cf);
+        listaRepaso(cf, errores, m.n);
+        constancia(cf, "Escuadrón del saber", m.n, (gano ? "Derribó los " + N.muros + " muros con " + naves + " naves" : "Derribó " + derribados + " de " + N.muros + " muros") + " (" + bien + " de " + (bien + mal) + " correctas)", pts, { cupon: { id: "escuadron", gano: gano, dif: st.nivel === "dificil", bono: false } });
+        cf.appendChild(boton("Jugar otra vez", "boton", jugar));
       }
-      nueva();
-      requestAnimationFrame(function (a) { ultimo = a; cuadro(a); });
+      termina.hecho = false;
+      pinta();
+      nuevoMuro();
+      sigue();
     }
   }
 

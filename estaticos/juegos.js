@@ -644,7 +644,7 @@
     ["papa10", "💣", "Sin miedo a la bomba", "10 palabras en papa caliente."],
     ["cartas", "🃏", "Reacción ganadora", "Ganaste una partida de Reacción en cadena."],
     ["gallina", "🐔", "Gallina valiente", "Llevaste a la gallina hasta la granja."],
-    ["escuadron", "🚀", "Misión cumplida", "Terminaste el Escuadrón del saber con naves de sobra."],
+    ["escuadron", "🚀", "Misión cumplida", "Derribaste todos los muros del Escuadrón del saber."],
     ["defensa", "🌎", "Guardián de la Tierra", "Destruiste 10 meteoritos correctos en una partida."],
     ["pesca", "🎣", "Buen pescador", "Pescaste 10 peces correctos en una partida."],
     ["carrera", "🏎️", "Primer lugar", "Ganaste una carrera de autos."],
