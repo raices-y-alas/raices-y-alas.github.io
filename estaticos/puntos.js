@@ -20,7 +20,7 @@
     carrera: ["Carrera de autos", 2, "1.er lugar contra la computadora en difícil", "+1 sin errores"],
     ecuacion: ["Balancea la ecuación", 3, "80 % sin ayuda en difícil", ""],
     gallina: ["Gallina al otro lado", 3, "Llegar a la granja en difícil (si fallas retrocedes)", ""],
-    escuadron: ["Escuadrón del saber", 3, "Misión cumplida en difícil", ""],
+    escuadron: ["Escuadrón del saber", 3, "Derribar los 7 muros en difícil", ""],
     ruleta: ["Ruleta del saber", 3, "Juntar todas las semillas en difícil (1 jugador)", ""],
     dictado: ["Dictado en inglés", 3, "85 % o más en un texto largo", ""],
     repaso: ["Examen de nivel de inglés", 2, "Aprobar B1 (2 puntos) o B2, C1 y C2 (3)", ""],

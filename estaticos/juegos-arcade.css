@@ -133,3 +133,16 @@ html.oscuro .juego-panel button.esc-flecha { color: color-mix(in srgb, var(--c) 
 .lie-caja .opcion { min-width: 0; overflow-wrap: anywhere; }
 .lie-caja .lie-saltar { max-width: 100%; white-space: normal; }
 @media (max-height: 560px) { .lie-caja { padding: .6rem; } .lie-q { font-size: 1rem; margin-bottom: .4rem; } .lie-caja .opcion { padding: .55rem .8rem; min-height: 2.4rem; } }
+
+/* Escuadrón del saber (naves contra muros con números) */
+.esc-zona.esc2 { scroll-margin-top: 4.8rem; }
+.esc-muros { margin: .5rem 0 0; font-weight: 800; font-size: .9rem; opacity: .85; font-variant-numeric: tabular-nums; }
+.esc2-campo { background: #0b0726; }
+.esc2-hud { top: .5rem; bottom: auto; gap: .3rem; }
+.esc2-hud span { font-size: clamp(.68rem, 3.1vw, .85rem); white-space: nowrap; padding: .2rem .55rem; border-width: 2px; border-color: #9775fa; }
+.juego-panel button.esc2-pausa { border-color: #9775fa; }
+.esc2-pie { grid-template-columns: 1fr 1.4fr 1fr; align-items: center; }
+.esc2-info { text-align: center; font-weight: 900; font-size: .95rem; color: var(--c); font-variant-numeric: tabular-nums; }
+.esc2-reglas { margin: 0 0 .5rem; text-align: center; font-weight: 800; font-size: .85rem; opacity: .85; }
+html.oscuro .esc2-info { color: color-mix(in srgb, var(--c) 50%, #fff); }
+.esc2 .esc-aviso { font-size: clamp(1rem, 5.2vw, 1.45rem); white-space: nowrap; }
