@@ -49,6 +49,9 @@ SITIO = {
         "projectId": "raices-y-alas-juegos",
         "appId": "1:155239362640:web:2d2d30bb156969be8e2155",
     },
+    # Diseño del sitio: "editorial" (letra grande, crema, azul y naranja; estaticos/editorial.css)
+    # o "clasico" (el anterior, morado y con degradados). Para volver al anterior, cambiar aquí y correr build.py.
+    "diseno": "editorial",
     "descripcion": "Raíces y Alas: escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad en México, con material didáctico, juegos y convocatorias.",
 }
 
@@ -287,6 +290,20 @@ MENU_GRUPOS = "\n".join(
 )
 
 
+def pie_html(base):
+    """Pie del diseño editorial: marca, enlaces y créditos."""
+    enlaces = "".join(f'<a href="{base}{h}">{t}</a>' for h, t in (
+        ("trabajos.html", "Trabajos"), ("juegos.html", "Juegos"), ("material.html", "Material"),
+        ("glosario.html", "Glosario"), ("acerca.html", "Acerca")))
+    return f"""<footer class="pie ed-pie">
+  <a class="ed-pie-marca" href="{base}index.html">{SITIO['nombre']}</a>
+  <span class="ed-raya" aria-hidden="true"></span>
+  <nav aria-label="Enlaces del pie">{enlaces}</nav>
+  <span class="ed-raya" aria-hidden="true"></span>
+  <p class="ed-pie-texto">{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}. Cada trabajo pertenece a sus autores.</p>
+</footer>"""
+
+
 def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=None, indexar=True, imagen=""):
     desc = esc(recortar(descripcion or SITIO["descripcion"]))
     titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
@@ -298,8 +315,15 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
         extra += f'<meta name="google-site-verification" content="{esc(SITIO["google"])}">\n'
     for d in datos or []:
         extra += '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    ed = SITIO.get("diseno") == "editorial"
+    css_ed = (f'<link rel="preload" href="{base}fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>\n'
+              f'<link rel="stylesheet" href="{base}editorial.css?v={version("editorial.css")}">\n') if ed else ""
+    pie = pie_html(base) if ed else f"""<footer class="pie">
+  <p>{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}.</p>
+  <p>Cada trabajo pertenece a sus autores.</p>
+</footer>"""
     return f"""<!DOCTYPE html>
-<html lang="es">
+<html lang="es"{' class="ed"' if ed else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -314,7 +338,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <meta property="og:url" content="{SITIO['url']}/{RUTA}">
 <meta property="og:image" content="{esc(img)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7b4bd6">
+<meta name="theme-color" content="{'#eeebe5' if ed else '#7b4bd6'}">
 <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="{base}manifest.webmanifest">
 <link rel="apple-touch-icon" href="{base}iconos/apple-touch-icon.png">
@@ -324,7 +348,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}}catch(e){{}}</script>
 {extra}<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
-</head>
+{css_ed}</head>
 <body>
 <header class="barra">
   <a class="marca" href="{base}index.html"><span class="marca-nombre">{SITIO['nombre']}</span><span class="marca-lema">{SITIO['lema']}</span></a>
@@ -345,10 +369,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <main>
 {contenido}
 </main>
-<footer class="pie">
-  <p>{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}.</p>
-  <p>Cada trabajo pertenece a sus autores.</p>
-</footer>
+{pie}
 <script src="{base}accesibilidad.js?v={version('accesibilidad.js')}" defer></script>
 <script src="{base}animaciones.js?v={version('animaciones.js')}" defer></script>
 <script src="{base}instalar.js?v={version('instalar.js')}" defer></script>
@@ -1375,8 +1396,132 @@ def construir_buscar(trabajos, material, noticias, convs):
 </script>"""
     (SALIDA / "buscar.html").write_text(pagina("Buscar", contenido, "", "Busca trabajos, material, noticias y convocatorias de Raíces y Alas.", indexar=False), encoding="utf-8")
 
+# Íconos de línea propios para la fila «Explora» de la portada editorial.
+ED_ICONOS = {
+    "trabajos": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    "juegos": '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" fill="currentColor" stroke="none" opacity=".9"/>',
+    "material": '<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+    "glosario": '<path d="M12 2c.6 5 1.9 8.4 10 10-8.1 1.6-9.4 5-10 10-.6-5-1.9-8.4-10-10 8.1-1.6 9.4-5 10-10z"/>',
+    "orientacion": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    "convocatorias": '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+}
+ED_EXPLORA = [
+    ("trabajos", "trabajos.html", "Trabajos", "de alumnos"),
+    ("juegos", "juegos.html", "Juegos", "para repasar"),
+    ("material", "material.html", "Material", "didáctico"),
+    ("glosario", "glosario.html", "Glosario", "científico"),
+    ("orientacion", "orientacion.html", "Orientación", "vocacional"),
+    ("convocatorias", "convocatorias.html", "Convocatorias", "y becas"),
+]
+
+
+def ed_icono(clave):
+    return (f'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" '
+            f'stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">{ED_ICONOS[clave]}</svg>')
+
+
+def ed_etiqueta(n, texto):
+    return f'<p class="ed-etq"><b>{n:02d}</b> / {esc(texto)}</p>'
+
+
+def ed_tarjeta(t, i):
+    enlace = f"trabajos/{t['slug']}.html"
+    if t.get("imagen"):
+        img = img_trabajo(t, "", 'alt="" loading="lazy" decoding="async"', "(max-width: 700px) 100vw, 400px")
+    else:
+        img = f'<span class="ed-sin-imagen fondo-{t["tipo"]}"><span>{esc(t["titulo"])}</span></span>'
+    return f"""<article class="ed-tarjeta">
+  <a class="ed-tarjeta-img" href="{enlace}" tabindex="-1" aria-hidden="true">{img}</a>
+  <div class="ed-tarjeta-pie">
+    <h3><a href="{enlace}">{esc(t['titulo'])}</a></h3>
+    <span class="ed-num">{i:02d}</span>
+  </div>
+  <p class="ed-tarjeta-tipo">{TIPOS[t['tipo']]} · {fecha_texto(t.get('fecha', ''))}</p>
+</article>"""
+
+
+def inicio_editorial(trabajos):
+    """Portada del diseño editorial: letra grande, secciones numeradas, crema, azul y naranja."""
+    heroe = foto("nat-monarca")
+    sobre = foto("nat-maguey")
+    img_heroe = img_html("fotos/" + heroe["archivo"], "", 'alt="Mariposa monarca" width="640" height="640" fetchpriority="high"', "(max-width: 860px) 80vw, 480px") if heroe else ""
+    img_sobre = img_html("fotos/" + sobre["archivo"], "", 'alt="Maguey pulquero en el altiplano" loading="lazy" decoding="async"', "(max-width: 860px) 100vw, 560px") if sobre else ""
+    tarjetas = "".join(ed_tarjeta(t, i) for i, t in enumerate(trabajos[:3], 1))
+    secciones = [
+        ("Actualidad", noticia_inicio(cargar_noticias())),
+        ("Últimas publicaciones", None),
+        ("Aprende jugando", juegos_inicio()),
+        ("Lo mejor del periodo", destacados_html(trabajos, "")),
+        ("Tu futuro", orientacion_inicio() + glosario_inicio()),
+        ("Oportunidades", convocatorias_inicio(cargar_yaml('convocatorias.yaml', []))),
+        ("Para clase", material_inicio(cargar_material(), "")),
+        ("Conoce y cuida", naturaleza_inicio()),
+    ]
+    n, bloques = 2, ""
+    for titulo, html in secciones:
+        if html is None:
+            n += 1
+            bloques += f"""<div class="ed-bloque ed-ultimas">
+  <div class="ed-cabeza">{ed_etiqueta(n, titulo)}<a class="ed-enlace" href="trabajos.html">Ver todos <span aria-hidden="true">→</span></a></div>
+  <div class="ed-tarjetas">{tarjetas}</div>
+</div>
+"""
+        elif html.strip():
+            n += 1
+            bloques += f'<div class="ed-bloque">{ed_etiqueta(n, titulo)}{html}</div>\n'
+    explora = "".join(f'<a href="{h}">{ed_icono(c)}<span>{t}<small>{s}</small></span></a>' for c, h, t, s in ED_EXPLORA)
+    credito_h = f'<figcaption>{credito_foto(heroe)}</figcaption>' if heroe else ""
+    credito_s = f'<figcaption>{credito_foto(sobre)}</figcaption>' if sobre else ""
+    return f"""<div class="ed-inicio">
+<section class="ed-heroe">
+  <div class="ed-heroe-texto">
+    <p class="ed-kicker">Divulgación científica · Preparatoria y universidad</p>
+    <h1><span>De las aulas</span> <span>al mundo</span></h1>
+    <p class="ed-sub">Escritos, carteles y proyectos de ciencia hechos por alumnos, con juegos, material y convocatorias para seguir aprendiendo.</p>
+    <a class="ed-boton" href="trabajos.html">Ver trabajos <span aria-hidden="true">→</span></a>
+  </div>
+  <figure class="ed-arte">
+    <span class="ed-circulo" aria-hidden="true"></span>
+    <span class="ed-foto">{img_heroe}</span>
+    <svg class="ed-orbita" viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="200" rx="196" ry="78" transform="rotate(-24 200 200)"/><circle class="ed-punto" cx="352" cy="118" r="11"/></svg>
+    {credito_h}
+  </figure>
+  <ul class="ed-lado" aria-label="Qué publicamos">
+    <li>Escritos</li><li>Carteles</li><li>Proyectos</li><li>Juegos</li>
+  </ul>
+</section>
+<section class="ed-sobre">
+  <figure class="ed-sobre-img">{img_sobre}{credito_s}</figure>
+  <div class="ed-sobre-texto">
+    {ed_etiqueta(1, "El proyecto")}
+    <h2>Hecho para que se lea</h2>
+    <p>Muchos trabajos excelentes se quedan en una clase o en una revisión. Raíces y Alas los publica para que más gente los lea, y les da a sus autores un primer acercamiento a la publicación académica.</p>
+    <p>Cada trabajo tiene su propia página y un enlace permanente, para mostrarlo hoy y cuando egresen.</p>
+    <a class="ed-enlace" href="acerca.html">Saber más <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section class="ed-explora" aria-label="Explora">
+  {ed_etiqueta(2, "Explora")}
+  <nav class="ed-explora-fila">{explora}</nav>
+</section>
+{bloques}<section class="ed-llamado">
+  <h2>¿Hiciste un buen trabajo?</h2>
+  <span class="ed-llamado-raya" aria-hidden="true"></span>
+  <div>
+    <p>Pídele a tu docente que lo publique en Raíces y Alas. Descarga el formato, llénalo con tu equipo y entrégalo junto con tu trabajo.</p>
+    <a class="ed-boton" href="material/formato-de-entrega.pdf" download>Formato de entrega <span aria-hidden="true">→</span></a>
+  </div>
+  <svg class="ed-ola" viewBox="0 0 320 160" preserveAspectRatio="none" aria-hidden="true"><path class="ed-ola-azul" d="M0 160C90 150 170 110 220 60 250 30 285 10 320 0v160z"/><circle class="ed-ola-sol" cx="300" cy="150" r="44"/></svg>
+</section>
+</div>"""
+
+
+
 def construir_inicio(trabajos):
     base = ""
+    scripts = f"""{SCRIPT_CONVOCATORIAS}
+{SCRIPT_JUEGO_DIA}
+<script>window.JUEGOS = {json.dumps({'retos': [{'titulo': r['titulo'], 'materia': r['materia']} for r in cargar_yaml('juegos.yaml', {}).get('retos', [])]}, ensure_ascii=False)};(function(){{var R=window.JUEGOS.retos;if(!R.length)return;var s=Math.floor(((Date.now()-216e5)/864e5+3)/7);var r=R[((s%R.length)+R.length)%R.length];document.getElementById('reto-titulo').textContent=r.titulo+' · '+r.materia;}})();</script>"""
     ultimas = "".join(tarjeta_noticia(t, base) for t in trabajos[:3])
     contenido = f"""<div class="franja-aviso">
   <p>¿Hiciste un buen trabajo en clase y quieres que más gente lo lea? Pídele a tu docente que lo publique en Raíces y Alas.</p>
@@ -1412,9 +1557,9 @@ def construir_inicio(trabajos):
 {glosario_inicio()}
 {convocatorias_inicio(cargar_yaml('convocatorias.yaml', []))}
 {material_inicio(cargar_material(), base)}
-{SCRIPT_CONVOCATORIAS}
-{SCRIPT_JUEGO_DIA}
-<script>window.JUEGOS = {json.dumps({'retos': [{'titulo': r['titulo'], 'materia': r['materia']} for r in cargar_yaml('juegos.yaml', {}).get('retos', [])]}, ensure_ascii=False)};(function(){{var R=window.JUEGOS.retos;if(!R.length)return;var s=Math.floor(((Date.now()-216e5)/864e5+3)/7);var r=R[((s%R.length)+R.length)%R.length];document.getElementById('reto-titulo').textContent=r.titulo+' · '+r.materia;}})();</script>"""
+{scripts}"""
+    if SITIO.get("diseno") == "editorial":
+        contenido = inicio_editorial(trabajos) + scripts
     datos = [{
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -1629,6 +1774,8 @@ def construir_sw():
     for f in sorted(SALIDA.iterdir()):
         if f.is_file() and f.suffix in (".css", ".js") and f.name not in ("sw.js", "sw-plantilla.js", "firebase.js", "clase.js"):
             archivos.append(f"{f.name}?v={version(f.name)}")
+    if (SALIDA / "fuentes" / "archivo.woff2").exists():
+        archivos.append("fuentes/archivo.woff2")
     img = SALIDA / "juegos-img"
     if img.exists():
         archivos += [f"juegos-img/{f.name}" for f in sorted(img.iterdir()) if f.suffix == ".svg"]
