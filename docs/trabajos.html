@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
-<link rel="stylesheet" href="estilos.css?v=ecd41212">
+<link rel="stylesheet" href="estilos.css?v=7fbf14ed">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="editorial.css?v=fe657a06">
 </head>
@@ -56,7 +56,7 @@
     <div class="filtros" aria-label="Filtros"><label>Tipo<select data-filtro="tipo"><option value="">Todos</option><option value="escrito">Escrito</option><option value="cartel">Cartel</option><option value="proyecto">Proyecto</option></select></label><label>Nivel<select data-filtro="nivel"><option value="">Todos</option><option value="Preparatoria">Preparatoria</option><option value="Universidad">Universidad</option></select></label><label>Materia<select data-filtro="materia"><option value="">Todos</option><option value="Biología">Biología</option><option value="Ecología y medio ambiente">Ecología y medio ambiente</option><option value="Química">Química</option></select></label><label>Generación<select data-filtro="generacion"><option value="">Todos</option><option value="2027">2027</option></select></label></div>
     <p class="conteo" id="conteo"></p>
     <div class="feed" id="rejilla">
-<article class="tarjeta post borde-escrito" data-tipo="escrito" data-nivel="Preparatoria" data-materia="Ecología y medio ambiente" data-generacion="2027">
+<article class="tarjeta post borde-escrito" data-tipo="escrito" data-nivel="Preparatoria" data-materia="Ecología y medio ambiente" data-generacion="2027" data-fecha="2026-12-05">
   <header class="post-cabeza">
     <span class="avatar fondo-escrito" aria-hidden="true">TD</span>
     <div class="post-quien">
@@ -74,7 +74,7 @@
     <button class="accion compartir" type="button" data-url="https://raices-y-alas.github.io/trabajos/ejemplo-escrito-acuiferos.html" data-titulo="El agua que no vemos: los acuíferos de Zacatecas">Compartir</button>
   </footer>
 </article>
-<article class="tarjeta post borde-cartel" data-tipo="cartel" data-nivel="Preparatoria" data-materia="Biología" data-generacion="2027">
+<article class="tarjeta post borde-cartel" data-tipo="cartel" data-nivel="Preparatoria" data-materia="Biología" data-generacion="2027" data-fecha="2026-12-04">
   <header class="post-cabeza">
     <span class="avatar fondo-cartel" aria-hidden="true">TD</span>
     <div class="post-quien">
@@ -92,7 +92,7 @@
     <button class="accion compartir" type="button" data-url="https://raices-y-alas.github.io/trabajos/ejemplo-cartel-murcielagos.html" data-titulo="Murciélagos magueyeros: los polinizadores de la noche">Compartir</button>
   </footer>
 </article>
-<article class="tarjeta post borde-proyecto" data-tipo="proyecto" data-nivel="Universidad" data-materia="Química" data-generacion="2027">
+<article class="tarjeta post borde-proyecto" data-tipo="proyecto" data-nivel="Universidad" data-materia="Química" data-generacion="2027" data-fecha="2026-12-03">
   <header class="post-cabeza">
     <span class="avatar fondo-proyecto" aria-hidden="true">TD</span>
     <div class="post-quien">
@@ -189,7 +189,11 @@
 })();
 </script>
 </div>
-<script src="filtros.js?v=11a11f34"></script>
+<script src="filtros.js?v=d34454c4"></script>
+<script>window.RA_URL = "https://raices-y-alas.github.io";</script>
+<script>window.RA_FIREBASE = {"apiKey": "AIzaSyBXmFHxnswJ1-23P6wzNTFrMQnt9q9Ft-Y", "authDomain": "raices-y-alas-juegos.firebaseapp.com", "databaseURL": "https://raices-y-alas-juegos-default-rtdb.firebaseio.com", "projectId": "raices-y-alas-juegos", "appId": "1:155239362640:web:2d2d30bb156969be8e2155"}; window.RA_APPCHECK = "6LfPKEEuAAAAAJGj5tDZD2Aadlefw2X51JgwI84t";</script>
+<script src="nube.js?v=ede2c233"></script>
+<script src="publicados.js?v=296e0e79"></script>
 </main>
 <footer class="pie ed-pie">
   <a class="ed-pie-marca" href="index.html">Raíces y Alas</a>

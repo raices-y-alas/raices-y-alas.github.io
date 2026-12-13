@@ -1197,3 +1197,13 @@ html.en-app .pie { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
 .libro-tarjeta, .material-tarjeta, .publicacion { overflow-wrap: anywhere; }
 .libro-tarjeta .mat-cuerpo { min-width: 0; }
 .post-acciones { flex-wrap: wrap; }
+
+/* Trabajos subidos desde el panel del docente (publicados.js y clase.html#trabajos) */
+.post-nube-img { display: block; }
+.post-nube-img:empty { min-height: 0; }
+.trabajo-nube-img img { max-width: 100%; display: block; margin: 1rem auto; border-radius: 10px; }
+.trabajo-form { max-width: 720px; }
+.trabajo-form small { font-weight: 400; margin: 0; }
+.trabajo-fila { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; }
+.trabajo-fila > .entrega-campo { flex: 1 1 160px; min-width: 0; }
+.entrega-item.oculto { opacity: .6; }

@@ -473,7 +473,7 @@ def iniciales(nombre):
 
 def publicacion(t, base):
     """Tarjeta tipo red social para la portada."""
-    datos = {"tipo": t["tipo"], "nivel": t["nivel"], "materia": t["materia"], "generacion": str(t["generacion"])}
+    datos = {"tipo": t["tipo"], "nivel": t["nivel"], "materia": t["materia"], "generacion": str(t["generacion"]), "fecha": str(t.get("fecha", ""))}
     attrs = " ".join(f'data-{k}="{esc(v)}"' for k, v in datos.items())
     enlace = f"{base}trabajos/{t['slug']}.html"
     imagen = ""
@@ -1059,10 +1059,15 @@ def script_nube():
 <script src="nube.js?v={version('nube.js')}"></script>"""
 
 
+# Materias que el panel del docente sugiere al subir un trabajo (se suman las de los trabajos del sitio).
+MATERIAS_TRABAJOS = ["Biología", "Química", "Ecología y medio ambiente", "Desarrollo Sustentable", "Inglés"]
+
+
 def construir_clase():
     contenido = f"""<section class="autor"><h1>Registro de clase</h1>
 <p>Para el docente. Abre una sesión, comparte el código con el grupo y aquí verás en vivo quién terminó cada juego, con su resultado y su código de constancia. Al final puedes descargar la lista para Excel.</p></section>
 <section id="panel-clase" class="juego-panel"></section>
+<script>window.RA_URL = {json.dumps(SITIO['url'])}; window.RA_MATERIAS = {json.dumps(sorted({str(t['materia']) for t in cargar_trabajos()} | set(MATERIAS_TRABAJOS)), ensure_ascii=False)};</script>
 <script>window.LIBRO_CAPS = {json.dumps([[c["n"], c["titulo"], c["nivel"], c["curso"]] for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])], ensure_ascii=False)};</script>
 {script_nube()}
 <script src="puntos.js?v={version('puntos.js')}"></script>
@@ -1594,8 +1599,24 @@ def construir_muro(trabajos):
   </section>
   {recomendados_html()}
 </div>
-<script src="filtros.js?v={version('filtros.js')}"></script>"""
+<script src="filtros.js?v={version('filtros.js')}"></script>
+{script_publicados()}"""
     (SALIDA / "trabajos.html").write_text(pagina("Trabajos", contenido, base, "Escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad: química, biología, ecología, sustentabilidad e inglés."), encoding="utf-8")
+
+
+def script_publicados():
+    """Trabajos que el docente sube desde su panel (Firebase): los agrega publicados.js al cargar la página."""
+    return f"""<script>window.RA_URL = {json.dumps(SITIO['url'])};</script>
+{script_nube()}
+<script src="publicados.js?v={version('publicados.js')}"></script>"""
+
+
+def construir_trabajo_nube():
+    """trabajo.html?id=…: página de un trabajo subido desde el panel del docente (el contenido llega de Firebase)."""
+    contenido = f"""<div id="trabajo-nube"><article class="trabajo"><p class="nota">Cargando el trabajo…</p></article></div>
+<script src="filtros.js?v={version('filtros.js')}"></script>
+{script_publicados()}"""
+    (SALIDA / "trabajo.html").write_text(pagina("Trabajo", contenido, "", "Escrito, cartel o proyecto de alumnos publicado en Raíces y Alas.", indexar=False), encoding="utf-8")
 
 
 def construir_trabajo(t):
@@ -1831,6 +1852,7 @@ def main():
     trabajos = cargar_trabajos()
     construir_inicio(trabajos)
     construir_muro(trabajos)
+    construir_trabajo_nube()
     construir_noticias(cargar_noticias())
     for t in trabajos:
         construir_trabajo(t)
