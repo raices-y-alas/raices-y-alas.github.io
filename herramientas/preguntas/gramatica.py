@@ -156,6 +156,8 @@ IRREG = [("be", "was/were", "been", "ser"), ("begin", "began", "begun", "empezar
          ("win", "won", "won", "ganar"), ("write", "wrote", "written", "escribir")]
 PP = {b: p for b, _, p, _ in IRREG}
 PAS = {b: s for b, s, _, _ in IRREG}
+# Irregulares que no están en IRREG pero salen en otras plantillas (cap. 16: "the phone rang", "I hurt my ankle").
+PAS.update({"ring": "rang", "hurt": "hurt"}); PP.update({"ring": "rung", "hurt": "hurt"})
 
 
 def participio(v):
@@ -1416,6 +1418,7 @@ def c22(g, c):
             alt.append((aux + "n't " + pr) if aux not in ("will", "can", "shall") else {"will": "won't", "can": "can't", "shall": "shan't"}[aux] + " " + pr)
         otros = ["isn't it", "don't you", "doesn't he", "didn't they", "aren't they", "is she", "do they", "won't you", "amn't I"]
         malas = alt + [o for o in otros if o != ok and o not in alt]
+        if s.startswith("Open"): malas = [o for o in malas if o != "won't you"]  # con imperativo, "won't you" también vale
         g.mc(f"{s}, ___?", ok, malas[:1] + g.toma(malas[1:], 2), "Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I'm → aren't I; Let's → shall we; nobody → they.")
     nat = [("a person from Spain", "a Spaniard", ["a Spanish", "a Spainer", "a Spanian"]), ("a person from the Netherlands", "a Dutch person", ["a Netherlander man", "a Hollandish", "a Dutchian"]),
            ("a person from Switzerland", "a Swiss person", ["a Switzerlander", "a Swissian", "a Switzish"]), ("a person from Norway", "a Norwegian", ["a Norwayan", "a Norse-ish", "a Norwayer"]),
@@ -2028,7 +2031,7 @@ def y16(g, c):
         resto = " ".join(v.split()[1:] + [o]).strip()
         g.hueco(f"Would you mind ___ {resto}?", ing(b), [b, "to " + b, pasado(b)], "Would you mind + -ing?")
         g.hueco(f"Could you possibly ___ {resto}?", b, [ing(b), "to " + b, pasado(b)], "Could you (possibly) + base form?")
-        if b not in ("lend", "explain"):
+        if b not in ("lend", "explain", "help", "send"):
             g.hueco(f"Would you like me ___ {resto}?", "to " + b, [b, ing(b), "for " + ing(b)], "Would you like me to + base form? (offer)")
 
 

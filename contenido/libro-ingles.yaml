@@ -432,7 +432,7 @@ capitulos:
   - [me, me (objeto)]
   - [them, "los, las (objeto)"]
   verbos:
-  - [get up, got up, got up, levantarse]
+  - [get up, got up, gotten up, levantarse]
   - [take, took, taken, tomar]
   - [begin, began, begun, empezar]
   - [leave, left, left, salir]
@@ -1484,7 +1484,7 @@ capitulos:
   - ["The results will be announced tomorrow", "Pasiva con will: will be + participio."]
   - ["I had my hair cut yesterday", "Have something done: alguien lo hizo por ti."]
   preguntas:
-  - ["When I got to the station, the train ___.", ["left", "had left", "has left", "was leaving"], 1, "The earlier action: past perfect."]
+  - ["When I got to the station, the train ___.", ["leave", "had left", "has left", "had leave"], 1, "The earlier action: past perfect."]
   - ["Passive of They make cars here:", ["Cars make here.", "Cars are made here.", "Cars were made here.", "Cars are making here."], 1, "be + past participle."]
   - ["Passive of Someone stole the painting:", ["The painting stole.", "The painting was stolen.", "The painting is stolen.", "The painting has stole."], 1, "Past simple passive: was + participle."]
   - ["My car ___ repaired right now.", ["is", "is being", "has", "was"], 1, "Present continuous passive."]

@@ -235,7 +235,7 @@ preguntas:
   - 3
   - The short action that interrupts goes in past simple.
   - Gramática
-- - 'Complete: He ___ TV when the phone ringed.'
+- - 'Complete: He ___ TV when the phone rang.'
   - [watched, were watching, was watching, was watch]
   - 2
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
@@ -255,7 +255,7 @@ preguntas:
   - 0
   - The short action that interrupts goes in past simple.
   - Gramática
-- - 'Complete: You ___ soccer when I hurted my ankle.'
+- - 'Complete: You ___ soccer when I hurt my ankle.'
   - [were play, were playing, played, was playing]
   - 1
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
@@ -285,13 +285,13 @@ preguntas:
   - 2
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
   - Gramática
-- - 'Complete: I ___ TV when the phone ringed.'
+- - 'Complete: I ___ TV when the phone rang.'
   - [watched, was watching, were watching, was watch]
   - 1
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
   - Gramática
 - - 'Complete: They were playing soccer when I ___ my ankle.'
-  - [was hurting, hurted, hurt, had hurting]
+  - [was hurting, hurt, hurts, had hurting]
   - 1
   - The short action that interrupts goes in past simple.
   - Gramática
@@ -300,7 +300,7 @@ preguntas:
   - 2
   - The short action that interrupts goes in past simple.
   - Gramática
-- - 'Complete: I ___ soccer when I hurted my ankle.'
+- - 'Complete: I ___ soccer when I hurt my ankle.'
   - [were playing, was play, played, was playing]
   - 3
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
@@ -315,7 +315,7 @@ preguntas:
   - 1
   - The short action that interrupts goes in past simple.
   - Gramática
-- - 'Complete: She ___ TV when the phone ringed.'
+- - 'Complete: She ___ TV when the phone rang.'
   - [watched, was watching, were watching, was watch]
   - 1
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
@@ -326,11 +326,11 @@ preguntas:
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
   - Gramática
 - - 'Complete: We were watching TV when the phone ___.'
-  - [ringed, had ringing, ring, was ringing]
+  - [rang, had ringing, ring, was ringing]
   - 0
   - The short action that interrupts goes in past simple.
   - Gramática
-- - 'Complete: They ___ TV when the phone ringed.'
+- - 'Complete: They ___ TV when the phone rang.'
   - [watched, were watching, were watch, was watching]
   - 1
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
@@ -346,7 +346,7 @@ preguntas:
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
   - Gramática
 - - 'Complete: She was playing soccer when I ___ my ankle.'
-  - [hurted, had hurting, hurt, was hurting]
+  - [hurt, had hurting, hurts, was hurting]
   - 0
   - The short action that interrupts goes in past simple.
   - Gramática
@@ -371,11 +371,11 @@ preguntas:
   - The short action that interrupts goes in past simple.
   - Gramática
 - - 'Complete: He was playing soccer when I ___ my ankle.'
-  - [was hurting, hurted, had hurting, hurt]
+  - [was hurting, hurt, had hurting, hurts]
   - 1
   - The short action that interrupts goes in past simple.
   - Gramática
-- - 'Complete: You ___ TV when the phone ringed.'
+- - 'Complete: You ___ TV when the phone rang.'
   - [were watch, watched, was watching, were watching]
   - 3
   - Past continuous (was/were + -ing) for the longer action; past simple for the short one.
@@ -440,329 +440,319 @@ preguntas:
   - 3
   - Could you (possibly) + base form?
   - Gramática
-- - 'Complete: Would you like me ___ me with this box?'
-  - [help, for helping, helping, to help]
-  - 3
-  - Would you like me to + base form? (offer)
-  - Gramática
 - - 'Complete: Would you mind ___ me your charger?'
-  - [to lend, lended, lend, lending]
+  - [lend, lended, to lend, lending]
   - 3
   - Would you mind + -ing?
   - Gramática
 - - 'Complete: Could you possibly ___ me your charger?'
-  - [lend, lending, to lend, lended]
-  - 0
+  - [to lend, lended, lending, lend]
+  - 3
   - Could you (possibly) + base form?
   - Gramática
 - - 'Complete: Would you mind ___ a moment?'
-  - [wait, to wait, waited, waiting]
-  - 3
-  - Would you mind + -ing?
-  - Gramática
-- - 'Complete: Could you possibly ___ a moment?'
-  - [waiting, waited, wait, to wait]
-  - 2
-  - Could you (possibly) + base form?
-  - Gramática
-- - 'Complete: Would you like me ___ a moment?'
-  - [for waiting, wait, waiting, to wait]
-  - 3
-  - Would you like me to + base form? (offer)
-  - Gramática
-- - 'Complete: Would you mind ___ a taxi?'
-  - [calling, called, to call, call]
+  - [waiting, wait, to wait, waited]
   - 0
   - Would you mind + -ing?
   - Gramática
+- - 'Complete: Could you possibly ___ a moment?'
+  - [waiting, to wait, waited, wait]
+  - 3
+  - Could you (possibly) + base form?
+  - Gramática
+- - 'Complete: Would you like me ___ a moment?'
+  - [wait, for waiting, to wait, waiting]
+  - 2
+  - Would you like me to + base form? (offer)
+  - Gramática
+- - 'Complete: Would you mind ___ a taxi?'
+  - [called, call, to call, calling]
+  - 3
+  - Would you mind + -ing?
+  - Gramática
 - - 'Complete: Could you possibly ___ a taxi?'
-  - [call, calling, called, to call]
+  - [call, called, to call, calling]
   - 0
   - Could you (possibly) + base form?
   - Gramática
 - - 'Complete: Would you mind ___ me the file?'
-  - [send, sent, to send, sending]
-  - 3
+  - [sending, send, sent, to send]
+  - 0
   - Would you mind + -ing?
   - Gramática
 - - 'Complete: Could you possibly ___ me the file?'
-  - [sending, to send, send, sent]
-  - 2
+  - [sending, sent, to send, send]
+  - 3
   - Could you (possibly) + base form?
   - Gramática
-- - 'Complete: Would you like me ___ me the file?'
-  - [to send, for sending, send, sending]
-  - 0
-  - Would you like me to + base form? (offer)
-  - Gramática
 - - 'Complete: Would you mind ___ my bag?'
-  - [carry, to carry, carried, carrying]
-  - 3
+  - [carry, to carry, carrying, carried]
+  - 2
   - Would you mind + -ing?
   - Gramática
 - - 'Complete: Could you possibly ___ my bag?'
-  - [carried, to carry, carry, carrying]
-  - 2
+  - [carry, carried, carrying, to carry]
+  - 0
   - Could you (possibly) + base form?
   - Gramática
 - - 'Complete: Would you like me ___ my bag?'
-  - [for carrying, to carry, carry, carrying]
-  - 1
+  - [carry, carrying, for carrying, to carry]
+  - 3
   - Would you like me to + base form? (offer)
   - Gramática
 - - 'Complete: Would you mind ___ it again?'
-  - [explained, explain, explaining, to explain]
+  - [explained, to explain, explaining, explain]
   - 2
   - Would you mind + -ing?
   - Gramática
 - - 'Complete: Could you possibly ___ it again?'
-  - [to explain, explaining, explained, explain]
-  - 3
+  - [explained, explain, explaining, to explain]
+  - 1
   - Could you (possibly) + base form?
   - Gramática
 - - Which sentence has the correct word order?
-  - [as as soon we landed they us told the news, as soon as we landed they told us the news, as as soon we they landed told us the news, as as soon we landed they told the us news]
-  - 1
+  - [as as soon we landed they told the us news, as as soon we they landed told us the news, as soon as we landed they told us the news, as as soon we landed they us told the news]
+  - 2
   - 'As soon as we landed, they told us the news. As soon as: en cuanto.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [eventually found suitcase they my, eventually they suitcase my found, eventually found they suitcase my, eventually they found my suitcase]
+  - [eventually found they suitcase my, eventually found suitcase they my, eventually they suitcase my found, eventually they found my suitcase]
   - 3
   - Eventually, they found my suitcase. Eventually = al final, no eventualmente.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [would you closing mind door the, would you closing door mind the, would you mind closing the door, would mind closing you door the]
-  - 2
+  - [would you closing mind door the, would you mind closing the door, would you closing door mind the, would mind closing you door the]
+  - 1
   - 'Would you mind closing the door. Would you mind + -ing: muy cortés.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [would you like to me a call taxi, would you me like call to taxi a, would you like me to call a taxi, would you me call like to a taxi]
-  - 2
+  - [would you like to me a call taxi, would you me like call to taxi a, would you me call like to a taxi, would you like me to call a taxi]
+  - 3
   - Would you like me to call a taxi. Would you like me to + verbo para ofrecer.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I was you if wondering could help me, I if was you wondering could help me, I was wondering you could if me help, I was wondering if you could help me]
-  - 3
+  - [I was wondering you could if me help, I was you if wondering could help me, I was wondering if you could help me, I if was you wondering could help me]
+  - 2
   - I was wondering if you could help me. Petición muy cortés.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [we used to visit my grandparents every summer, we used visit to my every summer grandparents, we to used my visit grandparents every summer, we to used visit grandparents my every summer]
-  - 0
+  - [we to used my visit grandparents every summer, we used visit to my every summer grandparents, we used to visit my grandparents every summer, we to used visit grandparents my every summer]
+  - 2
   - We used to visit my grandparents every summer. Used to para hábitos pasados.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [grandpa would stories us tell, grandpa us would stories tell, grandpa would tell us stories, grandpa tell would stories us]
-  - 2
+  - [grandpa tell would stories us, grandpa us would stories tell, grandpa would stories us tell, grandpa would tell us stories]
+  - 3
   - Grandpa would tell us stories. Would para acciones repetidas en una historia.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [we waited the until stopped rain, we waited until the rain stopped, we until waited the stopped rain, we the waited rain until stopped]
-  - 1
+  - [we waited until the rain stopped, we waited the until stopped rain, we until waited the stopped rain, we the waited rain until stopped]
+  - 0
   - 'We waited until the rain stopped. Until: hasta que.'
   - Oraciones
 - - 'Past simple of «land»:'
-  - [landd, lands, landed, land]
+  - [landing, landd, landed, landded]
   - 2
   - land → landed → landed (regular).
   - Verbos
 - - 'Past participle of «land»:'
-  - [landd, landed, landing, lands]
+  - [landded, landed, landd, lands]
   - 1
   - land → landed → landed.
   - Verbos
 - - «landed» is the past of…
-  - [land, spend, mind, bring]
-  - 0
+  - [bring, spend, land, mind]
+  - 2
   - land → landed.
   - Verbos
 - - What does the verb «land» mean?
-  - [llenar, aterrizar, traer, importar]
+  - [llenar, aterrizar, importar, traer]
   - 1
   - land = aterrizar.
   - Verbos
 - - '-ing form of «land»:'
-  - [landing, landding, landeing, lands]
+  - [landing, landding, lands, landeing]
   - 0
   - land → landing.
   - Verbos
 - - '«land» with he/she/it:'
-  - [land, landes, landies, lands]
-  - 3
+  - [landies, lands, land, landes]
+  - 1
   - he/she/it lands.
   - Verbos
 - - 'Past simple of «lose»:'
-  - [losed, lose, lost, loses]
-  - 2
+  - [lost, losed, lose, loses]
+  - 0
   - lose → lost → lost (irregular).
   - Verbos
 - - 'Past participle of «lose»:'
-  - [lost, lose, loseen, loseing]
-  - 0
+  - [loseen, loseeed, loses, lost]
+  - 3
   - lose → lost → lost.
   - Verbos
 - - «lost» is the past of…
-  - [mind, spend, bring, lose]
-  - 3
+  - [spend, mind, lose, bring]
+  - 2
   - lose → lost.
   - Verbos
 - - What does the verb «lose» mean?
-  - [llenar, pasar tiempo, perder, prestar]
-  - 2
+  - [perder, llenar, prestar, pasar tiempo]
+  - 0
   - lose = perder.
   - Verbos
 - - '-ing form of «lose»:'
-  - [losing, loseing, loseeing, loses]
-  - 0
+  - [loses, loseing, loseeing, losing]
+  - 3
   - lose → losing.
   - Verbos
 - - '«lose» with he/she/it:'
-  - [lose, losees, loses, loseies]
+  - [loseies, lose, loses, losees]
   - 2
   - he/she/it loses.
   - Verbos
 - - 'Past simple of «fill in»:'
-  - [filling in, filled in, filld in, fills in]
-  - 1
+  - [filled in, filling in, fillled in, fill in]
+  - 0
   - fill in → filled in → filled in (regular).
   - Verbos
 - - 'Past participle of «fill in»:'
-  - [filld in, fillled in, fillen in, filled in]
-  - 3
+  - [filld in, fillen in, filled in, filling in]
+  - 2
   - fill in → filled in → filled in.
   - Verbos
 - - «filled in» is the past of…
-  - [land, lose, mind, fill in]
-  - 3
+  - [land, fill in, lose, mind]
+  - 1
   - fill in → filled in.
   - Verbos
 - - What does the verb «fill in» mean?
-  - [aterrizar, llenar, pasar tiempo, prestar]
-  - 1
+  - [pasar tiempo, prestar, aterrizar, llenar]
+  - 3
   - fill in = llenar.
   - Verbos
 - - '-ing form of «fill in»:'
-  - [filleing in, filling in, fills in, fillling in]
-  - 1
+  - [filleing in, fillling in, fills in, filling in]
+  - 3
   - fill in → filling in.
   - Verbos
 - - '«fill in» with he/she/it:'
-  - [fillies in, filles in, fill in, fills in]
-  - 3
+  - [fill in, fills in, filles in, fillies in]
+  - 1
   - he/she/it fills in.
   - Verbos
 - - 'Past simple of «lend»:'
-  - [lend, lends, lendded, lent]
-  - 3
+  - [lends, lent, lended, lending]
+  - 1
   - lend → lent → lent (irregular).
   - Verbos
 - - 'Past participle of «lend»:'
-  - [lendd, lent, lended, lenden]
-  - 1
+  - [lend, lendded, lenden, lent]
+  - 3
   - lend → lent → lent.
   - Verbos
 - - «lent» is the past of…
-  - [lose, land, lend, mind]
-  - 2
+  - [land, lose, mind, lend]
+  - 3
   - lend → lent.
   - Verbos
 - - What does the verb «lend» mean?
-  - [prestar, traer, aterrizar, llenar]
-  - 0
+  - [aterrizar, prestar, traer, llenar]
+  - 1
   - lend = prestar.
   - Verbos
 - - '-ing form of «lend»:'
-  - [lendeing, lending, lendding, lends]
-  - 1
+  - [lendding, lendeing, lending, lends]
+  - 2
   - lend → lending.
   - Verbos
 - - '«lend» with he/she/it:'
-  - [lendies, lends, lendes, lend]
-  - 1
+  - [lends, lend, lendies, lendes]
+  - 0
   - he/she/it lends.
   - Verbos
 - - 'Past simple of «bring»:'
-  - [bringing, brought, bringd, bring]
+  - [bringed, brought, brings, bringing]
   - 1
   - bring → brought → brought (irregular).
   - Verbos
 - - 'Past participle of «bring»:'
-  - [bringged, bringd, bringen, brought]
-  - 3
+  - [bringing, brought, bringd, bringen]
+  - 1
   - bring → brought → brought.
   - Verbos
 - - «brought» is the past of…
-  - [land, mind, bring, lend]
-  - 2
+  - [mind, bring, land, lend]
+  - 1
   - bring → brought.
   - Verbos
 - - What does the verb «bring» mean?
-  - [perder, pasar tiempo, traer, prestar]
-  - 2
+  - [pasar tiempo, prestar, perder, traer]
+  - 3
   - bring = traer.
   - Verbos
 - - '-ing form of «bring»:'
-  - [bringging, bringing, bringeing, brings]
-  - 1
+  - [bringging, bringeing, bringing, brings]
+  - 2
   - bring → bringing.
   - Verbos
 - - '«bring» with he/she/it:'
-  - [brings, bringies, bringes, bring]
-  - 0
+  - [bringes, bringies, brings, bring]
+  - 2
   - he/she/it brings.
   - Verbos
 - - 'Past simple of «spend»:'
-  - [spendded, spends, spent, spending]
-  - 2
+  - [spendded, spent, spendd, spend]
+  - 1
   - spend → spent → spent (irregular).
   - Verbos
 - - 'Past participle of «spend»:'
-  - [spendded, spent, spendd, spend]
-  - 1
+  - [spent, spendd, spending, spends]
+  - 0
   - spend → spent → spent.
   - Verbos
 - - «spent» is the past of…
-  - [spend, lend, fill in, lose]
-  - 0
+  - [lend, lose, spend, fill in]
+  - 2
   - spend → spent.
   - Verbos
 - - What does the verb «spend» mean?
-  - [pasar tiempo, traer, prestar, importar]
-  - 0
+  - [importar, pasar tiempo, prestar, traer]
+  - 1
   - spend = pasar tiempo.
   - Verbos
 - - '-ing form of «spend»:'
-  - [spendeing, spendding, spends, spending]
-  - 3
+  - [spending, spendeing, spends, spendding]
+  - 0
   - spend → spending.
   - Verbos
 - - '«spend» with he/she/it:'
-  - [spend, spends, spendies, spendes]
-  - 1
+  - [spends, spendes, spend, spendies]
+  - 0
   - he/she/it spends.
   - Verbos
 - - 'Past simple of «mind»:'
-  - [minding, mind, minded, mindded]
-  - 2
+  - [minds, mindd, mindded, minded]
+  - 3
   - mind → minded → minded (regular).
   - Verbos
 - - 'Past participle of «mind»:'
-  - [minding, minds, minded, mindd]
-  - 2
+  - [minding, minded, mindd, mind]
+  - 1
   - mind → minded → minded.
   - Verbos
 - - «minded» is the past of…
-  - [mind, bring, lose, spend]
-  - 0
+  - [lose, bring, mind, spend]
+  - 2
   - mind → minded.
   - Verbos
 - - What does the verb «mind» mean?
-  - [pasar tiempo, traer, importar, aterrizar]
+  - [aterrizar, traer, importar, pasar tiempo]
   - 2
   - mind = importar.
   - Verbos
 - - '-ing form of «mind»:'
-  - [mindeing, mindding, minds, minding]
-  - 3
+  - [minding, mindeing, mindding, minds]
+  - 0
   - mind → minding.
   - Verbos
 - - '«mind» with he/she/it:'
@@ -771,178 +761,178 @@ preguntas:
   - he/she/it minds.
   - Verbos
 - - What does «suitcase» mean?
-  - [sospechoso, bolsa de dormir, brújula, maleta]
+  - [sospechoso, brújula, bolsa de dormir, maleta]
   - 3
   - suitcase = maleta.
   - Vocabulario
 - - How do you say «maleta» in English?
-  - [police, suitcase, sleeping bag, lightning]
-  - 1
+  - [lightning, police, suitcase, sleeping bag]
+  - 2
   - maleta = suitcase.
   - Vocabulario
 - - What is this in English? 🧳
-  - [suitcase, notes, airline, fishing]
-  - 0
+  - [notes, fishing, airline, suitcase]
+  - 3
   - 🧳 = suitcase (maleta).
   - Vocabulario
 - - Which word is spelled correctly? (maleta)
-  - [suittcase, suticase, suitcase, suitcasse]
-  - 2
+  - [siitcase, suitcase, soitcase, suitcese]
+  - 1
   - Se escribe suitcase.
   - Ortografía
 - - Which letter is missing? suitca_e (maleta)
-  - [k, i, p, s]
-  - 3
+  - [s, p, i, k]
+  - 0
   - Se escribe suitcase.
   - Ortografía
 - - What does «airline» mean?
-  - [aerolínea, demasiado, lluvia, botella]
-  - 0
+  - [botella, lluvia, aerolínea, demasiado]
+  - 2
   - airline = aerolínea.
   - Vocabulario
 - - How do you say «aerolínea» in English?
-  - [nuts, airline, gloves, rain]
-  - 1
+  - [gloves, rain, nuts, airline]
+  - 3
   - aerolínea = airline.
   - Vocabulario
 - - What is this in English? ✈️
-  - [airline, file, suddenly, window]
+  - [airline, window, suddenly, file]
   - 0
   - ✈️ = airline (aerolínea).
   - Vocabulario
 - - Which word is spelled correctly? (aerolínea)
-  - [airrline, airline, ariline, airlien]
+  - [ailrine, airline, airlien, airlin]
   - 1
   - Se escribe airline.
   - Ortografía
 - - Which letter is missing? airl_ne (aerolínea)
-  - [t, k, i, o]
-  - 2
+  - [i, o, t, k]
+  - 0
   - Se escribe airline.
   - Ortografía
 - - What does «form» mean?
-  - [veterinario, galletas, mantequilla, formulario]
-  - 3
+  - [galletas, formulario, mantequilla, veterinario]
+  - 1
   - form = formulario.
   - Vocabulario
 - - How do you say «formulario» in English?
-  - [who, form, flood, bottle]
-  - 1
+  - [who, bottle, form, flood]
+  - 2
   - formulario = form.
   - Vocabulario
 - - What is this in English? 📋
-  - [notes, form, airline, salt]
-  - 1
+  - [notes, airline, salt, form]
+  - 3
   - 📋 = form (formulario).
   - Vocabulario
 - - Which word is spelled correctly? (formulario)
-  - [furm, fomr, forrm, form]
-  - 3
+  - [furm, form, fomr, forrm]
+  - 1
   - Se escribe form.
   - Ortografía
 - - Which letter is missing? for_ (formulario)
-  - [g, i, p, m]
-  - 3
+  - [i, m, g, p]
+  - 1
   - Se escribe form.
   - Ortografía
 - - What does «fishing» mean?
-  - [relámpago, talla, linterna, pesca]
+  - [linterna, talla, relámpago, pesca]
   - 3
   - fishing = pesca.
   - Vocabulario
 - - How do you say «pesca» in English?
-  - [ghost, decide, fishing, mystery]
-  - 2
+  - [mystery, decide, ghost, fishing]
+  - 3
   - pesca = fishing.
   - Vocabulario
 - - What is this in English? 🎣
-  - [suddenly, salt, fishing, notes]
-  - 2
+  - [suddenly, salt, notes, fishing]
+  - 3
   - 🎣 = fishing (pesca).
   - Vocabulario
 - - Which word is spelled correctly? (pesca)
-  - [fiching, fushing, fisihng, fishing]
-  - 3
+  - [fisheng, fishang, fishing, foshing]
+  - 2
   - Se escribe fishing.
   - Ortografía
 - - Which letter is missing? fishi_g (pesca)
-  - [n, v, k, i]
-  - 0
+  - [v, k, n, i]
+  - 2
   - Se escribe fishing.
   - Ortografía
 - - What does «memories» mean?
-  - [demasiado, recuerdos, pulgar, ladrón]
-  - 1
+  - [ladrón, demasiado, pulgar, recuerdos]
+  - 3
   - memories = recuerdos.
   - Vocabulario
 - - How do you say «recuerdos» in English?
-  - [crab, furniture, memories, cheek]
-  - 2
+  - [memories, crab, furniture, cheek]
+  - 0
   - recuerdos = memories.
   - Vocabulario
 - - Which word is spelled correctly? (recuerdos)
-  - [memeries, memroies, memoryes, memories]
-  - 3
+  - [memorries, memories, mamories, mmeories]
+  - 1
   - Se escribe memories.
   - Ortografía
 - - Which letter is missing? memor_es (recuerdos)
-  - [n, l, u, i]
-  - 3
+  - [u, n, i, l]
+  - 2
   - Se escribe memories.
   - Ortografía
 - - How do you say «primero» in English?
-  - [first, witness, sleeping bag, then]
-  - 0
+  - [then, witness, sleeping bag, first]
+  - 3
   - primero = first.
   - Vocabulario
 - - Which word is spelled correctly? (primero)
-  - [farst, firrst, firsst, first]
+  - [fisrt, ferst, firct, first]
   - 3
   - Se escribe first.
   - Ortografía
 - - Which letter is missing? fir_t (primero)
-  - [e, i, v, s]
-  - 3
+  - [s, i, e, v]
+  - 0
   - Se escribe first.
   - Ortografía
 - - What does «then» mean?
-  - [bebé, motocicleta, luego, maleta]
-  - 2
+  - [bebé, motocicleta, maleta, luego]
+  - 3
   - then = luego.
   - Vocabulario
 - - How do you say «luego» in English?
-  - [then, teenager, file, size]
-  - 0
+  - [teenager, file, size, then]
+  - 3
   - luego = then.
   - Vocabulario
 - - Which word is spelled correctly? (luego)
-  - [tehn, thhen, then, thne]
+  - [tehn, thne, then, thhen]
   - 2
   - Se escribe then.
   - Ortografía
 - - Which letter is missing? the_ (luego)
-  - [n, u, f, b]
+  - [n, b, u, f]
   - 0
   - Se escribe then.
   - Ortografía
 - - How do you say «después de eso» in English?
-  - [promise, can, pound, after that]
-  - 3
+  - [pound, promise, after that, can]
+  - 2
   - después de eso = after that.
   - Vocabulario
 - - How do you say «de repente» in English?
-  - [suddenly, haunted, drought, memories]
+  - [suddenly, drought, haunted, memories]
   - 0
   - de repente = suddenly.
   - Vocabulario
 - - What is this in English? ⚡
-  - [form, fishing, notes, suddenly]
+  - [notes, fishing, form, suddenly]
   - 3
   - ⚡ = suddenly (de repente).
   - Vocabulario
 - - Which word is spelled correctly? (de repente)
-  - [sudednly, suddenly, suddunly, suddinly]
-  - 1
+  - [suddenly, saddenly, suddanly, suddnely]
+  - 0
   - Se escribe suddenly.
   - Ortografía
 - - Which letter is missing? sudde_ly (de repente)
@@ -951,167 +941,167 @@ preguntas:
   - Se escribe suddenly.
   - Ortografía
 - - How do you say «al final» in English?
-  - [drought, plumber, form, eventually]
-  - 3
+  - [form, eventually, plumber, drought]
+  - 1
   - al final = eventually.
   - Vocabulario
 - - Which word is spelled correctly? (al final)
-  - [eventuelly, eventulaly, eventually, eventualy]
-  - 2
+  - [evenntually, eventuelly, eventuolly, eventually]
+  - 3
   - Se escribe eventually.
   - Ortografía
 - - Which letter is missing? eventua_ly (al final)
-  - [l, h, o, c]
-  - 0
+  - [c, o, h, l]
+  - 3
   - Se escribe eventually.
   - Ortografía
 - - How do you say «por fin» in English?
-  - [thief, at last, form, which]
-  - 1
+  - [form, which, at last, thief]
+  - 2
   - por fin = at last.
   - Vocabulario
 - - What does «as soon as» mean?
-  - [mermelada, lácteos, en cuanto, arquitecto]
-  - 2
+  - [en cuanto, mermelada, arquitecto, lácteos]
+  - 0
   - as soon as = en cuanto.
   - Vocabulario
 - - How do you say «en cuanto» in English?
-  - [as soon as, knitting, ghost, sandwich]
-  - 0
+  - [sandwich, as soon as, knitting, ghost]
+  - 1
   - en cuanto = as soon as.
   - Vocabulario
 - - What does «while» mean?
-  - [plomero, mientras, cangrejo, hasta que]
-  - 1
+  - [cangrejo, plomero, mientras, hasta que]
+  - 2
   - while = mientras.
   - Vocabulario
 - - How do you say «mientras» in English?
-  - [motorcycle, fingerprint, sleeping bag, while]
-  - 3
+  - [while, motorcycle, sleeping bag, fingerprint]
+  - 0
   - mientras = while.
   - Vocabulario
 - - Which word is spelled correctly? (mientras)
-  - [whele, whil, while, whyle]
-  - 2
+  - [whule, while, whil, whiel]
+  - 1
   - Se escribe while.
   - Ortografía
 - - Which letter is missing? whil_ (mientras)
-  - [n, f, e, t]
-  - 2
+  - [n, f, t, e]
+  - 3
   - Se escribe while.
   - Ortografía
 - - What does «until» mean?
-  - [casa de campaña, pista, ventana, hasta que]
-  - 3
+  - [casa de campaña, ventana, hasta que, pista]
+  - 2
   - until = hasta que.
   - Vocabulario
 - - How do you say «hasta que» in English?
-  - [until, cookies, campfire, flashlight]
-  - 0
+  - [campfire, cookies, until, flashlight]
+  - 2
   - hasta que = until.
   - Vocabulario
 - - Which word is spelled correctly? (hasta que)
-  - [until, unitl, untul, untyl]
-  - 0
+  - [untyl, untel, untli, until]
+  - 3
   - Se escribe until.
   - Ortografía
 - - Which letter is missing? unti_ (hasta que)
-  - [b, l, v, f]
-  - 1
+  - [l, v, b, f]
+  - 0
   - Se escribe until.
   - Ortografía
 - - What does «salt» mean?
-  - [fantasma, al final, sal, libra]
-  - 2
+  - [sal, libra, fantasma, al final]
+  - 0
   - salt = sal.
   - Vocabulario
 - - How do you say «sal» in English?
-  - [boil, salt, while, who]
+  - [who, salt, while, boil]
   - 1
   - sal = salt.
   - Vocabulario
 - - What is this in English? 🧂
-  - [suddenly, salt, file, form]
-  - 1
+  - [file, form, salt, suddenly]
+  - 2
   - 🧂 = salt (sal).
   - Vocabulario
 - - Which word is spelled correctly? (sal)
-  - [satl, sallt, salt, solt]
-  - 2
+  - [solt, salt, selt, calt]
+  - 1
   - Se escribe salt.
   - Ortografía
 - - Which letter is missing? s_lt (sal)
-  - [y, e, w, a]
-  - 3
+  - [y, a, w, e]
+  - 1
   - Se escribe salt.
   - Ortografía
 - - What does «file» mean?
-  - [recordar, inundación, archivo, camarón]
+  - [inundación, camarón, archivo, recordar]
   - 2
   - file = archivo.
   - Vocabulario
 - - How do you say «archivo» in English?
-  - [yogurt, file, after that, suddenly]
-  - 1
+  - [after that, suddenly, yogurt, file]
+  - 3
   - archivo = file.
   - Vocabulario
 - - What is this in English? 📁
-  - [file, fishing, airline, form]
-  - 0
+  - [airline, fishing, file, form]
+  - 2
   - 📁 = file (archivo).
   - Vocabulario
 - - Which word is spelled correctly? (archivo)
-  - [file, fale, flie, fule]
-  - 0
+  - [fole, file, fale, flie]
+  - 1
   - Se escribe file.
   - Ortografía
 - - Which letter is missing? fi_e (archivo)
-  - [o, s, b, l]
-  - 3
+  - [l, s, o, b]
+  - 0
   - Se escribe file.
   - Ortografía
 - - What does «notes» mean?
-  - [frente, apuntes, recuerdos, relámpago]
-  - 1
+  - [apuntes, relámpago, frente, recuerdos]
+  - 0
   - notes = apuntes.
   - Vocabulario
 - - How do you say «apuntes» in English?
-  - [hurricane, police, notes, chin]
-  - 2
+  - [chin, hurricane, police, notes]
+  - 3
   - apuntes = notes.
   - Vocabulario
 - - What is this in English? 🗒️
-  - [form, notes, suitcase, salt]
+  - [suitcase, notes, form, salt]
   - 1
   - 🗒️ = notes (apuntes).
   - Vocabulario
 - - Which word is spelled correctly? (apuntes)
-  - [notse, ntoes, notes, notas]
+  - [notus, nottes, notes, notos]
   - 2
   - Se escribe notes.
   - Ortografía
 - - Which letter is missing? not_s (apuntes)
-  - [k, a, e, g]
-  - 2
+  - [g, e, k, a]
+  - 1
   - Se escribe notes.
   - Ortografía
 - - What does «taxi» mean?
-  - [tobillo, archivo, taxi, cicatriz]
+  - [archivo, cicatriz, taxi, tobillo]
   - 2
   - taxi = taxi.
   - Vocabulario
 - - How do you say «taxi» in English?
-  - [child, too, electrician, taxi]
-  - 3
+  - [child, too, taxi, electrician]
+  - 2
   - taxi = taxi.
   - Vocabulario
 - - What is this in English? 🚕
-  - [fishing, salt, airline, taxi]
-  - 3
+  - [salt, airline, taxi, fishing]
+  - 2
   - 🚕 = taxi (taxi).
   - Vocabulario
 - - Which word is spelled correctly? (taxi)
-  - [tuxi, toxi, texi, taxi]
+  - [taix, toxi, tuxi, taxi]
   - 3
   - Se escribe taxi.
   - Ortografía
@@ -1121,48 +1111,48 @@ preguntas:
   - Se escribe taxi.
   - Ortografía
 - - What does «window» mean?
-  - [archivo, ladrón, cuyo, ventana]
+  - [ladrón, cuyo, archivo, ventana]
   - 3
   - window = ventana.
   - Vocabulario
 - - How do you say «ventana» in English?
-  - [police, rain, window, heat]
-  - 2
+  - [rain, police, heat, window]
+  - 3
   - ventana = window.
   - Vocabulario
 - - What is this in English? 🪟
-  - [form, airline, window, suddenly]
-  - 2
+  - [suddenly, form, airline, window]
+  - 3
   - 🪟 = window (ventana).
   - Vocabulario
 - - Which word is spelled correctly? (ventana)
-  - [wandow, window, windiw, winndow]
-  - 1
+  - [wondow, winodw, window, wendow]
+  - 2
   - Se escribe window.
   - Ortografía
 - - Which letter is missing? win_ow (ventana)
-  - [g, d, p, w]
-  - 1
+  - [g, p, d, w]
+  - 2
   - Se escribe window.
   - Ortografía
 - - What does «wondering» mean?
-  - [preguntándose, reembolso, metro, predicción]
-  - 0
+  - [predicción, preguntándose, metro, reembolso]
+  - 1
   - wondering = preguntándose.
   - Vocabulario
 - - How do you say «preguntándose» in English?
-  - [first, forget, whose, wondering]
-  - 3
+  - [whose, wondering, first, forget]
+  - 1
   - preguntándose = wondering.
   - Vocabulario
 - - Which word is spelled correctly? (preguntándose)
-  - [wondering, wondoring, wodnering, wonndering]
+  - [wondering, wnodering, wonderyng, wondeirng]
   - 0
   - Se escribe wondering.
   - Ortografía
 - - Which letter is missing? wo_dering (preguntándose)
-  - [w, h, n, v]
-  - 2
+  - [v, w, h, n]
+  - 3
   - Se escribe wondering.
   - Ortografía
 vof:
@@ -1186,21 +1176,21 @@ vof:
 - [The past of «land» is «landed»., true, land → landed.]
 - [The past participle of «land» is «landed»., true, land → landed → landed.]
 - [«lose» is a regular verb., false, 'lose → lost: irregular, no se forma con -ed.']
-- [The past of «lose» is «lose»., false, Es lost.]
+- [The past of «lose» is «loses»., false, Es lost.]
 - [The past participle of «lose» is «lost»., true, lose → lost → lost.]
-- [The past of «fill in» is «fills in»., false, Es filled in.]
+- [The past of «fill in» is «fillled in»., false, Es filled in.]
 - [The past participle of «fill in» is «filled in»., true, fill in → filled in → filled in.]
 - [«lend» is a regular verb., false, 'lend → lent: irregular, no se forma con -ed.']
 - [The past of «lend» is «lent»., true, lend → lent.]
 - [The past participle of «lend» is «lent»., true, lend → lent → lent.]
 - [«bring» is a regular verb., false, 'bring → brought: irregular, no se forma con -ed.']
-- [The past of «bring» is «bring»., false, Es brought.]
+- [The past of «bring» is «bringed»., false, Es brought.]
 - [The past participle of «bring» is «brought»., true, bring → brought → brought.]
 - [«spend» is a regular verb., false, 'spend → spent: irregular, no se forma con -ed.']
 - [The past of «spend» is «spent»., true, spend → spent.]
 - [The past participle of «spend» is «spent»., true, spend → spent → spent.]
 - [«mind» is a regular verb., true, 'mind → minded: regular, termina en -ed.']
-- [The past of «mind» is «minding»., false, Es minded.]
+- [The past of «mind» is «mindd»., false, Es minded.]
 - [The past participle of «mind» is «minded»., true, mind → minded → minded.]
 - [«suitcase» means «maleta»., true, suitcase = maleta.]
 - [«airline» means «suficiente»., false, airline significa aerolínea.]
@@ -1224,13 +1214,15 @@ vof:
 - [«wondering» means «botella»., false, wondering significa preguntándose.]
 - ['This sentence has the correct word order: «as as soon we they landed told us the news».', false, 'Lo correcto es: As soon as we landed, they told us the news.']
 - ['This sentence has the correct word order: «As soon as we landed, they told us the news».', true, 'As soon as: en cuanto.']
-- ['This sentence has the correct word order: «eventually they suitcase my found».', false, 'Lo correcto es: Eventually, they found my suitcase.']
+- ['This sentence has the correct word order: «eventually found suitcase they my».', false, 'Lo correcto es: Eventually, they found my suitcase.']
 - ['This sentence has the correct word order: «Eventually, they found my suitcase».', true, 'Eventually = al final, no eventualmente.']
-- ['This sentence has the correct word order: «would mind closing you door the».', false, 'Lo correcto es: Would you mind closing the door.']
+- ['This sentence has the correct word order: «would you closing door mind the».', false, 'Lo correcto es: Would you mind closing the door.']
 - ['This sentence has the correct word order: «Would you mind closing the door».', true, 'Would you mind + -ing: muy cortés.']
-- ['This sentence has the correct word order: «would you me call like to a taxi».', false, 'Lo correcto es: Would you like me to call a taxi.']
+- ['This sentence has the correct word order: «would you me like call to taxi a».', false, 'Lo correcto es: Would you like me to call a taxi.']
 - ['This sentence has the correct word order: «Would you like me to call a taxi».', true, Would you like me to + verbo para ofrecer.]
 - ['This sentence has the correct word order: «I if was you wondering could help me».', false, 'Lo correcto es: I was wondering if you could help me.']
 - ['This sentence has the correct word order: «I was wondering if you could help me».', true, Petición muy cortés.]
-- ['This sentence has the correct word order: «we to used my visit grandparents every summer».', false, 'Lo correcto es: We used to visit my grandparents every summer.']
+- ['This sentence has the correct word order: «we to used visit grandparents my every summer».', false, 'Lo correcto es: We used to visit my grandparents every summer.']
 - ['This sentence has the correct word order: «We used to visit my grandparents every summer».', true, Used to para hábitos pasados.]
+- ['This sentence has the correct word order: «grandpa us would stories tell».', false, 'Lo correcto es: Grandpa would tell us stories.']
+- ['This sentence has the correct word order: «Grandpa would tell us stories».', true, Would para acciones repetidas en una historia.]

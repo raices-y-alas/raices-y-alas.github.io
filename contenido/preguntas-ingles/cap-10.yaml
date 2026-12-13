@@ -571,7 +571,7 @@ preguntas:
   - as + adjetivo + as.
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [I'm going engineering study to, I'm to going engineering study, I'm going to study engineering, I'm to engineering going study]
+  - [I'm going engineering study to, I'm to engineering going study, I'm going to study engineering, I'm to going engineering study]
   - 2
   - I'm going to study engineering. Be + going to + verbo para planes.
   - Oraciones
@@ -581,22 +581,22 @@ preguntas:
   - What are you going to do after high school. Pregunta con going to.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [look those at clouds it's rain going to, look clouds at those it's to going rain, look at those clouds it's going to rain, look clouds those at it's going to rain]
+  - [look clouds at those it's to going rain, look those at clouds it's rain going to, look at those clouds it's going to rain, look clouds those at it's going to rain]
   - 2
   - Look at those clouds, it's going to rain. Going to para predecir con evidencia.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [Monterrey bigger Zacatecas is than, Monterrey than is Zacatecas bigger, Monterrey is bigger than Zacatecas, Monterrey bigger is Zacatecas than]
+  - [Monterrey than is Zacatecas bigger, Monterrey bigger is Zacatecas than, Monterrey is bigger than Zacatecas, Monterrey bigger Zacatecas is than]
   - 2
   - 'Monterrey is bigger than Zacatecas. Comparativo corto: -er + than.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [medicine more interesting is math than, medicine interesting more is than math, medicine is more math than interesting, medicine is more interesting than math]
+  - [medicine is more math than interesting, medicine interesting more is than math, medicine more interesting is math than, medicine is more interesting than math]
   - 3
   - 'Medicine is more interesting than math. Adjetivo largo: more + adjetivo + than.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [Mexico City is biggest in the city Mexico, Mexico City is the city biggest Mexico in, Mexico City biggest the is city in Mexico, Mexico City is the biggest city in Mexico]
+  - [Mexico City is the city biggest Mexico in, Mexico City is biggest in the city Mexico, Mexico City biggest the is city in Mexico, Mexico City is the biggest city in Mexico]
   - 3
   - 'Mexico City is the biggest city in Mexico. Superlativo: the + -est; con lugares se usa in.'
   - Oraciones
@@ -606,17 +606,17 @@ preguntas:
   - 'I''m as hard-working as my mom. As + adjetivo + as: igualdad.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [Zacatecas isn't as Monterrey as hot, Zacatecas hot as isn't as Monterrey, Zacatecas as isn't as Monterrey hot, Zacatecas isn't as hot as Monterrey]
+  - [Zacatecas isn't as Monterrey as hot, Zacatecas as isn't as Monterrey hot, Zacatecas hot as isn't as Monterrey, Zacatecas isn't as hot as Monterrey]
   - 3
   - 'Zacatecas isn''t as hot as Monterrey. Not as… as: no tan… como.'
   - Oraciones
 - - 'Pasado de «get»:'
-  - [got, getd, gotten, gets]
+  - [got, geted, gotten, getd]
   - 0
   - get → got → gotten (irregular).
   - Verbos
 - - 'Participio de «get»:'
-  - [geted, getd, geten, gotten]
+  - [get, geted, geten, gotten]
   - 3
   - get → got → gotten.
   - Verbos
@@ -631,22 +631,22 @@ preguntas:
   - get = conseguir.
   - Verbos
 - - 'Forma -ing de «get»:'
-  - [geting, getting, geteing, gets]
+  - [gets, getting, geteing, geting]
   - 1
   - get → getting.
   - Verbos
 - - '«get» con he/she/it:'
-  - [gets, geties, getes, get]
+  - [gets, geties, get, getes]
   - 0
   - he/she/it gets.
   - Verbos
 - - 'Pasado de «save»:'
-  - [saveeed, saved, saveed, saves]
+  - [saves, saved, save, saveeed]
   - 1
   - save → saved → saved (regular).
   - Verbos
 - - 'Participio de «save»:'
-  - [saveen, saves, saved, saveing]
+  - [saveen, saveeed, saved, saveing]
   - 2
   - save → saved → saved.
   - Verbos
@@ -661,7 +661,7 @@ preguntas:
   - save = ahorrar.
   - Verbos
 - - 'Forma -ing de «save»:'
-  - [saveing, saving, saveeing, saves]
+  - [saves, saving, saveeing, saveing]
   - 1
   - save → saving.
   - Verbos
@@ -671,12 +671,12 @@ preguntas:
   - he/she/it saves.
   - Verbos
 - - 'Pasado de «move»:'
-  - [moveing, moved, moveed, moves]
+  - [moveing, moved, moves, moveeed]
   - 1
   - move → moved → moved (regular).
   - Verbos
 - - 'Participio de «move»:'
-  - [moves, moved, moveed, move]
+  - [moveeed, moved, moves, move]
   - 1
   - move → moved → moved.
   - Verbos
@@ -691,22 +691,22 @@ preguntas:
   - move = mudarse.
   - Verbos
 - - 'Forma -ing de «move»:'
-  - [moveing, moves, moving, moveeing]
+  - [moves, moveing, moving, moveeing]
   - 2
   - move → moving.
   - Verbos
 - - '«move» con he/she/it:'
-  - [moveies, movees, moves, move]
+  - [movees, moveies, moves, move]
   - 2
   - he/she/it moves.
   - Verbos
 - - 'Pasado de «travel»:'
-  - [traveled, travel, travelled, travels]
+  - [traveled, traveling, travel, traveld]
   - 0
   - travel → traveled → traveled (regular).
   - Verbos
 - - 'Participio de «travel»:'
-  - [travel, traveled, travels, travelled]
+  - [traveling, traveled, traveld, travel]
   - 1
   - travel → traveled → traveled.
   - Verbos
@@ -721,22 +721,22 @@ preguntas:
   - travel = viajar.
   - Verbos
 - - 'Forma -ing de «travel»:'
-  - [travelling, travels, traveleing, traveling]
+  - [travels, travelling, traveleing, traveling]
   - 3
   - travel → traveling.
   - Verbos
 - - '«travel» con he/she/it:'
-  - [travel, traveles, travelies, travels]
+  - [travel, travelies, traveles, travels]
   - 3
   - he/she/it travels.
   - Verbos
 - - 'Pasado de «learn»:'
-  - [learn, learnned, learned, learning]
+  - [learns, learn, learned, learnd]
   - 2
   - learn → learned → learned (regular).
   - Verbos
 - - 'Participio de «learn»:'
-  - [learning, learnen, learnd, learned]
+  - [learnd, learnen, learning, learned]
   - 3
   - learn → learned → learned.
   - Verbos
@@ -756,17 +756,17 @@ preguntas:
   - learn → learning.
   - Verbos
 - - '«learn» con he/she/it:'
-  - [learns, learn, learnies, learnes]
+  - [learns, learnies, learn, learnes]
   - 0
   - he/she/it learns.
   - Verbos
 - - 'Pasado de «start»:'
-  - [starting, startd, startted, started]
+  - [startd, start, starting, started]
   - 3
   - start → started → started (regular).
   - Verbos
 - - 'Participio de «start»:'
-  - [startd, started, starting, starten]
+  - [start, started, startd, starten]
   - 1
   - start → started → started.
   - Verbos
@@ -781,12 +781,12 @@ preguntas:
   - start = empezar.
   - Verbos
 - - 'Forma -ing de «start»:'
-  - [starteing, starting, startting, starts]
+  - [starts, starting, startting, starteing]
   - 1
   - start → starting.
   - Verbos
 - - '«start» con he/she/it:'
-  - [starties, starts, start, startes]
+  - [start, starts, starties, startes]
   - 1
   - he/she/it starts.
   - Verbos
@@ -806,7 +806,7 @@ preguntas:
   - 🎓 = college (universidad).
   - Vocabulario
 - - ¿Cuál está bien escrita? (universidad)
-  - [cillege, callege, collegge, college]
+  - [collegge, colleg, colluge, college]
   - 3
   - Se escribe college.
   - Ortografía
@@ -846,7 +846,7 @@ preguntas:
   - 🚗 = drive (manejar).
   - Vocabulario
 - - ¿Cuál está bien escrita? (manejar)
-  - [drivve, driv, drive, dryve]
+  - [dryve, dribe, drive, dreve]
   - 2
   - Se escribe drive.
   - Ortografía
@@ -871,7 +871,7 @@ preguntas:
   - ✈️ = abroad (al extranjero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (al extranjero)
-  - [abriad, abroad, abroda, abruad]
+  - [arboad, abroad, abrood, abread]
   - 1
   - Se escribe abroad.
   - Ortografía
@@ -891,7 +891,7 @@ preguntas:
   - negocio = business.
   - Vocabulario
 - - ¿Cuál está bien escrita? (negocio)
-  - [busaness, businoss, busines, business]
+  - [basiness, bisiness, bsuiness, business]
   - 3
   - Se escribe business.
   - Ortografía
@@ -916,7 +916,7 @@ preguntas:
   - 💰 = money (dinero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (dinero)
-  - [maney, money, monye, mnoey]
+  - [monei, money, moeny, monney]
   - 1
   - Se escribe money.
   - Ortografía
@@ -941,7 +941,7 @@ preguntas:
   - 🌙 = tonight (esta noche).
   - Vocabulario
 - - ¿Cuál está bien escrita? (esta noche)
-  - [tonighht, tonight, tonught, tinight]
+  - [tonyght, tonight, tanight, tnoight]
   - 1
   - Se escribe tonight.
   - Ortografía
@@ -961,7 +961,7 @@ preguntas:
   - mañana = tomorrow.
   - Vocabulario
 - - ¿Cuál está bien escrita? (mañana)
-  - [tomorrow, tmoorrow, tomarrow, tomorruw]
+  - [tomorrow, tomorrwo, tomrorow, tomorraw]
   - 0
   - Se escribe tomorrow.
   - Ortografía
@@ -991,7 +991,7 @@ preguntas:
   - más grande = bigger.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más grande)
-  - [bigegr, biggar, bigger, biggur]
+  - [biggir, biggar, bigger, biggre]
   - 2
   - Se escribe bigger.
   - Ortografía
@@ -1011,7 +1011,7 @@ preguntas:
   - más caluroso = hotter.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más caluroso)
-  - [hotter, hetter, hottir, hottre]
+  - [hotter, hutter, hetter, hoter]
   - 0
   - Se escribe hotter.
   - Ortografía
@@ -1031,7 +1031,7 @@ preguntas:
   - más feliz = happier.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más feliz)
-  - [happeir, happiur, hapier, happier]
+  - [happior, happiur, happeer, happier]
   - 3
   - Se escribe happier.
   - Ortografía
@@ -1051,7 +1051,7 @@ preguntas:
   - mejor = better.
   - Vocabulario
 - - ¿Cuál está bien escrita? (mejor)
-  - [better, botter, beter, betetr]
+  - [better, beter, bettir, betetr]
   - 0
   - Se escribe better.
   - Ortografía
@@ -1071,7 +1071,7 @@ preguntas:
   - peor = worse.
   - Vocabulario
 - - ¿Cuál está bien escrita? (peor)
-  - [wors, worse, warse, werse]
+  - [warse, worse, wosre, wurse]
   - 1
   - Se escribe worse.
   - Ortografía
@@ -1116,7 +1116,7 @@ preguntas:
   - más lejos = farther.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más lejos)
-  - [farther, farthor, farthre, farhter]
+  - [farther, farthre, fatrher, farthir]
   - 0
   - Se escribe farther.
   - Ortografía
@@ -1136,7 +1136,7 @@ preguntas:
   - más barato = cheaper.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más barato)
-  - [sheaper, chheaper, cheaper, chiaper]
+  - [sheaper, cheapor, cheaper, chiaper]
   - 2
   - Se escribe cheaper.
   - Ortografía
@@ -1161,7 +1161,7 @@ preguntas:
   - ⛰️ = mountain (montaña).
   - Vocabulario
 - - ¿Cuál está bien escrita? (montaña)
-  - [mounatin, mounntain, meuntain, mountain]
+  - [mountaan, mountiin, muuntain, mountain]
   - 3
   - Se escribe mountain.
   - Ortografía
@@ -1186,7 +1186,7 @@ preguntas:
   - 🌊 = ocean (océano).
   - Vocabulario
 - - ¿Cuál está bien escrita? (océano)
-  - [ocaan, oecan, oceen, ocean]
+  - [ocaen, oecan, oceon, ocean]
   - 3
   - Se escribe ocean.
   - Ortografía
@@ -1211,7 +1211,7 @@ preguntas:
   - 🚀 = rocket (cohete).
   - Vocabulario
 - - ¿Cuál está bien escrita? (cohete)
-  - [rockot, rcoket, recket, rocket]
+  - [roket, rockit, rucket, rocket]
   - 3
   - Se escribe rocket.
   - Ortografía
@@ -1236,7 +1236,7 @@ preguntas:
   - ☁️ = clouds (nubes).
   - Vocabulario
 - - ¿Cuál está bien escrita? (nubes)
-  - [cloudc, cloudds, cllouds, clouds]
+  - [clauds, clousd, cleuds, clouds]
   - 3
   - Se escribe clouds.
   - Ortografía
@@ -1273,19 +1273,19 @@ vof:
 - [El pasado de «get» es «got»., true, get → got.]
 - [El participio de «get» es «gotten»., true, get → got → gotten.]
 - [«save» es un verbo regular., true, 'save → saved: regular, termina en -ed.']
-- [El pasado de «save» es «saveeed»., false, Es saved.]
+- [El pasado de «save» es «saves»., false, Es saved.]
 - [El participio de «save» es «saved»., true, save → saved → saved.]
 - [«move» es un verbo regular., true, 'move → moved: regular, termina en -ed.']
 - [El pasado de «move» es «moved»., true, move → moved.]
 - [El participio de «move» es «moved»., true, move → moved → moved.]
 - [«travel» es un verbo regular., true, 'travel → traveled: regular, termina en -ed.']
-- [El pasado de «travel» es «travel»., false, Es traveled.]
+- [El pasado de «travel» es «traveling»., false, Es traveled.]
 - [El participio de «travel» es «traveled»., true, travel → traveled → traveled.]
 - [«learn» es un verbo regular., true, 'learn → learned: regular, termina en -ed.']
 - [El pasado de «learn» es «learned»., true, learn → learned.]
 - [El participio de «learn» es «learned»., true, learn → learned → learned.]
 - [«start» es un verbo regular., true, 'start → started: regular, termina en -ed.']
-- [El pasado de «start» es «startted»., false, Es started.]
+- [El pasado de «start» es «starting»., false, Es started.]
 - [El participio de «start» es «started»., true, start → started → started.]
 - [«college» significa «universidad»., true, college = universidad.]
 - [«job» significa «calabaza»., false, job significa trabajo.]

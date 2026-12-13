@@ -731,12 +731,12 @@ preguntas:
   - 'She is sixteen years old. La edad va con to be, no con have: She is sixteen.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [my favorite biology is subject, my favorite subject is biology, my is subject favorite biology, my subject favorite biology is]
+  - [my is subject favorite biology, my favorite subject is biology, my subject favorite biology is, my favorite biology is subject]
   - 1
   - My favorite subject is biology. My es posesivo y no cambia en plural.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [his sister is a nurse, his is nurse sister a, his is sister nurse a, his a sister nurse is]
+  - [his sister is a nurse, his is sister nurse a, his a sister nurse is, his is nurse sister a]
   - 0
   - His sister is a nurse. His es «de él». Con profesiones se usa a.
   - Oraciones
@@ -756,7 +756,7 @@ preguntas:
   - 🧑‍🏫 = teacher (maestro).
   - Vocabulario
 - - ¿Cuál está bien escrita? (maestro)
-  - [tecaher, teachher, teacher, teicher]
+  - [teaccher, teachir, teacher, taecher]
   - 2
   - Se escribe teacher.
   - Ortografía
@@ -781,7 +781,7 @@ preguntas:
   - 🧑‍⚕️ = doctor (médico).
   - Vocabulario
 - - ¿Cuál está bien escrita? (médico)
-  - [doctro, doctor, docotr, docttor]
+  - [dotcor, doctor, dactor, docotr]
   - 1
   - Se escribe doctor.
   - Ortografía
@@ -801,7 +801,7 @@ preguntas:
   - enfermero = nurse.
   - Vocabulario
 - - ¿Cuál está bien escrita? (enfermero)
-  - [nerse, nirse, nurse, nusre]
+  - [nures, nusre, nurse, nruse]
   - 2
   - Se escribe nurse.
   - Ortografía
@@ -821,7 +821,7 @@ preguntas:
   - ingeniero = engineer.
   - Vocabulario
 - - ¿Cuál está bien escrita? (ingeniero)
-  - [engineur, engineer, engyneer, enguneer]
+  - [enigneer, engineer, enginere, enginier]
   - 1
   - Se escribe engineer.
   - Ortografía
@@ -841,7 +841,7 @@ preguntas:
   - abogado = lawyer.
   - Vocabulario
 - - ¿Cuál está bien escrita? (abogado)
-  - [lawwyer, luwyer, lawyer, lwayer]
+  - [lawyir, lawyur, lawyer, lawyar]
   - 2
   - Se escribe lawyer.
   - Ortografía
@@ -866,7 +866,7 @@ preguntas:
   - 🧑‍🚒 = firefighter (bombero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (bombero)
-  - [firefighter, firefightter, firrefighter, firefaghter]
+  - [firefighter, firefightre, firofighter, friefighter]
   - 0
   - Se escribe firefighter.
   - Ortografía
@@ -891,7 +891,7 @@ preguntas:
   - 🧑‍🌾 = farmer (agricultor).
   - Vocabulario
 - - ¿Cuál está bien escrita? (agricultor)
-  - [farmre, fermer, farmor, farmer]
+  - [farmre, farmar, farmor, farmer]
   - 3
   - Se escribe farmer.
   - Ortografía
@@ -916,7 +916,7 @@ preguntas:
   - 🧑‍🍳 = cook (cocinero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (cocinero)
-  - [couk, cooc, coko, cook]
+  - [cuok, ceok, cuk, cook]
   - 3
   - Se escribe cook.
   - Ortografía
@@ -941,7 +941,7 @@ preguntas:
   - 🧑‍🎓 = student (estudiante).
   - Vocabulario
 - - ¿Cuál está bien escrita? (estudiante)
-  - [studint, student, stadent, stduent]
+  - [studant, student, stident, sttudent]
   - 1
   - Se escribe student.
   - Ortografía
@@ -961,7 +961,7 @@ preguntas:
   - dentista = dentist.
   - Vocabulario
 - - ¿Cuál está bien escrita? (dentista)
-  - [dnetist, dentits, dintist, dentist]
+  - [dentits, dentast, dontist, dentist]
   - 3
   - Se escribe dentist.
   - Ortografía
@@ -986,7 +986,7 @@ preguntas:
   - 🧑‍🔧 = mechanic (mecánico).
   - Vocabulario
 - - ¿Cuál está bien escrita? (mecánico)
-  - [mechanic, mechannic, mochanic, mechanyc]
+  - [mechanic, mechhanic, mechanoc, mechanec]
   - 0
   - Se escribe mechanic.
   - Ortografía
@@ -1006,7 +1006,7 @@ preguntas:
   - mesero = waiter.
   - Vocabulario
 - - ¿Cuál está bien escrita? (mesero)
-  - [waiter, wauter, waitar, waitre]
+  - [waiter, wiater, waitir, wuiter]
   - 0
   - Se escribe waiter.
   - Ortografía
@@ -1031,7 +1031,7 @@ preguntas:
   - ⚽ = soccer (fútbol).
   - Vocabulario
 - - ¿Cuál está bien escrita? (fútbol)
-  - [soccre, succer, seccer, soccer]
+  - [soccre, seccer, soccur, soccer]
   - 3
   - Se escribe soccer.
   - Ortografía
@@ -1056,7 +1056,7 @@ preguntas:
   - 🏀 = basketball (básquetbol).
   - Vocabulario
 - - ¿Cuál está bien escrita? (básquetbol)
-  - [busketball, basketball, baskettball, bosketball]
+  - [backetball, basketball, basektball, besketball]
   - 1
   - Se escribe basketball.
   - Ortografía
@@ -1081,7 +1081,7 @@ preguntas:
   - ⚾ = baseball (béisbol).
   - Vocabulario
 - - ¿Cuál está bien escrita? (béisbol)
-  - [baseball, basaball, baceball, baseboll]
+  - [baseball, basebal, boseball, bsaeball]
   - 0
   - Se escribe baseball.
   - Ortografía
@@ -1106,7 +1106,7 @@ preguntas:
   - 🎾 = tennis (tenis).
   - Vocabulario
 - - ¿Cuál está bien escrita? (tenis)
-  - [tinnis, tennsi, tennis, tannis]
+  - [tennas, tonnis, tennis, tennys]
   - 2
   - Se escribe tennis.
   - Ortografía
@@ -1131,7 +1131,7 @@ preguntas:
   - 🏊 = swimming (natación).
   - Vocabulario
 - - ¿Cuál está bien escrita? (natación)
-  - [swimming, siwmming, swimmong, swwimming]
+  - [swimming, swwimming, swimmong, cwimming]
   - 0
   - Se escribe swimming.
   - Ortografía
@@ -1156,7 +1156,7 @@ preguntas:
   - 🚴 = cycling (ciclismo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (ciclismo)
-  - [ccyling, cycling, cyclling, sycling]
+  - [sycling, cycling, cyycling, cycilng]
   - 1
   - Se escribe cycling.
   - Ortografía
@@ -1181,7 +1181,7 @@ preguntas:
   - 🥊 = boxing (box).
   - Vocabulario
 - - ¿Cuál está bien escrita? (box)
-  - [voxing, boxeng, boxing, boixng]
+  - [baxing, bxoing, boxing, boxong]
   - 2
   - Se escribe boxing.
   - Ortografía
@@ -1206,7 +1206,7 @@ preguntas:
   - ➗ = math (matemáticas).
   - Vocabulario
 - - ¿Cuál está bien escrita? (matemáticas)
-  - [math, maht, muth, mtah]
+  - [math, mtah, muth, matth]
   - 0
   - Se escribe math.
   - Ortografía
@@ -1231,7 +1231,7 @@ preguntas:
   - 🧬 = biology (biología).
   - Vocabulario
 - - ¿Cuál está bien escrita? (biología)
-  - [bialogy, biilogy, biology, biologgy]
+  - [baology, byology, biology, biilogy]
   - 2
   - Se escribe biology.
   - Ortografía
@@ -1256,7 +1256,7 @@ preguntas:
   - ⚗️ = chemistry (química).
   - Vocabulario
 - - ¿Cuál está bien escrita? (química)
-  - [chemisttry, chemitsry, cehmistry, chemistry]
+  - [chumistry, chemitsry, chemystry, chemistry]
   - 3
   - Se escribe chemistry.
   - Ortografía
@@ -1276,7 +1276,7 @@ preguntas:
   - historia = history.
   - Vocabulario
 - - ¿Cuál está bien escrita? (historia)
-  - [history, hictory, histtory, histury]
+  - [history, histury, hitsory, histary]
   - 0
   - Se escribe history.
   - Ortografía

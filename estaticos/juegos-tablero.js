@@ -4,6 +4,8 @@
 // (salas/<CÓDIGO> con tipo "tablero", chat y comercio). Datos en contenido/tablero.yaml (D.tablero).
 // juegos.js llama a RAJuegosTablero con sus herramientas, igual que a RAJuegosArcade.
 window.RAJuegosTablero = function (H) {
+  // Ir a una sala; si la dirección ya era esa (entró con el enlace), no hay hashchange y se fuerza.
+  function vaHash(h) { if (location.hash === "#" + h) window.dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = h; }
   var D = H.D, el = H.el, panel = H.panel, MATERIAS = H.MATERIAS;
   var cabecera = H.cabecera, tema = H.tema, mezcla = H.mezcla, fiesta = H.fiesta, lee = H.lee, guarda = H.guarda;
   var logro = H.logro || function () {};
@@ -590,7 +592,7 @@ window.RAJuegosTablero = function (H) {
       var A = "ABCDEFGHJKLMNPQRSTUVWXYZ", c = ""; for (var i = 0; i < 4; i++) c += A[azar(A.length)];
       H.conectar().then(function (Nn) {
         return Nn.sala(c).crear({ tipo: "tablero", estado: "espera", cr: Nn.uid, t: Date.now(), cfg: { tb: st.tb, nivel: st.nivel, vueltas: st.vueltas, vic: copia(st.vic), habla: st.habla && st.tb === "ing" ? 1 : 0 }, lob: [{ id: Nn.uid, n: n }] });
-      }).then(function () { location.hash = "tablero/" + c; }).catch(function () { msg.textContent = "No se pudo crear la sala. Revisa tu internet."; msg.className = "quiz-explica mal"; });
+      }).then(function () { vaHash("tablero/" + c); }).catch(function () { msg.textContent = "No se pudo crear la sala. Revisa tu internet."; msg.className = "quiz-explica mal"; });
     }));
     var f = el("form", "trivia-entrar"), inC = el("input"), b = el("button", "boton", "Entrar"); b.type = "submit";
     inC.maxLength = 4; inC.placeholder = "Código"; inC.className = "trivia-cod"; inC.autocomplete = "off"; inC.setAttribute("autocapitalize", "characters");
@@ -605,11 +607,11 @@ window.RAJuegosTablero = function (H) {
         return sala.leer().then(function (s) {
           if (!s || s.tipo !== "tablero") throw new Error("No encontré una partida con el código " + c + ".");
           var lob = arr(s.lob);
-          if (lob.some(function (x) { return x.id === Nn.uid; })) { location.hash = "tablero/" + c; return; }
+          if (lob.some(function (x) { return x.id === Nn.uid; })) { vaHash("tablero/" + c); return; }
           if (s.estado !== "espera") throw new Error("Esa partida ya empezó.");
           if (lob.length >= 6) throw new Error("La sala ya tiene 6 jugadores.");
           return sala.transaccion(function (v) { if (!v || v.estado !== "espera") return; var L = arr(v.lob); if (L.length >= 6 || L.some(function (x) { return x.id === Nn.uid; })) return v; L.push({ id: Nn.uid, n: n }); v.lob = L; return v; })
-            .then(function () { location.hash = "tablero/" + c; });
+            .then(function () { vaHash("tablero/" + c); });
         });
       }).catch(function (err) { b.disabled = false; msg.textContent = err && /partida|sala/.test(err.message || "") ? err.message : "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
     };
@@ -665,6 +667,19 @@ window.RAJuegosTablero = function (H) {
         var ul = el("div", "tab-lobby");
         lob.forEach(function (x, i) { var d = el("div", "tab-jug-fila"); d.style.setProperty("--jc", COLORES[i]); d.appendChild(el("span", "tab-ficha", FICHAS[i])); d.appendChild(el("strong", null, x.n + (x.id === yo ? " (tú)" : "") + (x.id === s.cr ? " · anfitrión" : ""))); ul.appendChild(d); });
         caja.appendChild(ul);
+        if (!lob.some(function (x) { return x.id === yo; })) {
+          // Llegó con el enlace y aún no está anotado: deja escribir el nombre y unirse.
+          if (lob.length >= 6) { caja.appendChild(el("p", "quiz-explica mal", "La sala ya tiene 6 jugadores.")); return; }
+          var fN = el("form", "trivia-entrar"), inN = el("input"), bU = el("button", "boton", "Unirme"); bU.type = "submit";
+          inN.maxLength = 16; inN.placeholder = "Tu nombre"; inN.value = miNombre(); inN.autocomplete = "off";
+          fN.appendChild(inN); fN.appendChild(bU); caja.appendChild(fN);
+          fN.onsubmit = function (e) {
+            e.preventDefault(); var n = inN.value.trim(); if (!n) return inN.focus();
+            bU.disabled = true; guarda("cartas-nombre", n);
+            sala.transaccion(function (v) { if (!v || v.estado !== "espera") return; var L = arr(v.lob); if (L.length >= 6 || L.some(function (x) { return x.id === yo; })) return v; L.push({ id: yo, n: n }); v.lob = L; return v; });
+          };
+          return;
+        }
         caja.appendChild(el("p", null, lob.length < 2 ? "Pásales el código a tus compañeros. Se necesitan al menos 2." : esHost ? "Cuando estén todos, empieza la partida." : "Esperando a que el anfitrión empiece…"));
         if (esHost && lob.length >= 2) caja.appendChild(boton("🎲 Empezar partida", "boton vof-empezar", function () {
           sala.transaccion(function (v) { if (!v || v.estado !== "espera") return; var L = arr(v.lob); v.juego = nuevoJuego(v.cfg, L.map(function (x) { return { n: x.n, id: x.id }; })); v.estado = "juego"; return copia(v); });

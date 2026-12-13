@@ -551,17 +551,17 @@ preguntas:
   - 'Pregunta: Is there + singular?'
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [the is cat under bed the, the under is cat the bed, the cat the is bed under, the cat is under the bed]
+  - [the under is cat the bed, the cat the is bed under, the is cat under bed the, the cat is under the bed]
   - 3
   - 'The cat is under the bed. Under: debajo de.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [the lamp is next to the sofa, the is lamp to the next sofa, the lamp next is the sofa to, the lamp next is to sofa the]
+  - [the lamp is next to the sofa, the lamp next is to sofa the, the lamp next is the sofa to, the is lamp to the next sofa]
   - 0
   - 'The lamp is next to the sofa. Next to: junto a.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [my bright bedroom and is comfortable, my bedroom is bright and comfortable, my bedroom bright is comfortable and, my bedroom is comfortable and bright]
+  - [my bright bedroom and is comfortable, my bedroom is bright and comfortable, my bedroom is comfortable and bright, my bedroom bright is comfortable and]
   - 1
   - My bedroom is bright and comfortable. To be + adjetivos para describir.
   - Oraciones
@@ -576,7 +576,7 @@ preguntas:
   - cocina = kitchen.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cocina)
-  - [kitchon, kittchen, kithcen, kitchen]
+  - [kytchen, kitchun, kicthen, kitchen]
   - 3
   - Se escribe kitchen.
   - Ortografía
@@ -596,7 +596,7 @@ preguntas:
   - recámara = bedroom.
   - Vocabulario
 - - ¿Cuál está bien escrita? (recámara)
-  - [bedromo, bedreom, vedroom, bedroom]
+  - [bedruom, bedroam, bedorom, bedroom]
   - 3
   - Se escribe bedroom.
   - Ortografía
@@ -616,7 +616,7 @@ preguntas:
   - baño = bathroom.
   - Vocabulario
 - - ¿Cuál está bien escrita? (baño)
-  - [bahtroom, bathruom, bathrum, bathroom]
+  - [vathroom, bathrroom, bathraom, bathroom]
   - 3
   - Se escribe bathroom.
   - Ortografía
@@ -651,7 +651,7 @@ preguntas:
   - 🏡 = garden (jardín).
   - Vocabulario
 - - ¿Cuál está bien escrita? (jardín)
-  - [gadren, garden, gardun, garrden]
+  - [gardne, garden, gerden, graden]
   - 1
   - Se escribe garden.
   - Ortografía
@@ -671,7 +671,7 @@ preguntas:
   - cochera = garage.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cochera)
-  - [garige, gurage, garage, garagge]
+  - [garagge, gaarge, garage, garaeg]
   - 2
   - Se escribe garage.
   - Ortografía
@@ -706,7 +706,7 @@ preguntas:
   - almohada = pillow.
   - Vocabulario
 - - ¿Cuál está bien escrita? (almohada)
-  - [pellow, plilow, pillaw, pillow]
+  - [pilluw, plilow, pilolw, pillow]
   - 3
   - Se escribe pillow.
   - Ortografía
@@ -731,7 +731,7 @@ preguntas:
   - 💡 = lamp (lámpara).
   - Vocabulario
 - - ¿Cuál está bien escrita? (lámpara)
-  - [lmap, lemp, lamp, lapm]
+  - [lmap, lemp, lamp, lammp]
   - 2
   - Se escribe lamp.
   - Ortografía
@@ -756,7 +756,7 @@ preguntas:
   - 🛋️ = sofa (sillón).
   - Vocabulario
 - - ¿Cuál está bien escrita? (sillón)
-  - [cofa, sefa, sofa, soffa]
+  - [soffa, soaf, sofa, sifa]
   - 2
   - Se escribe sofa.
   - Ortografía
@@ -781,7 +781,7 @@ preguntas:
   - 🪞 = mirror (espejo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (espejo)
-  - [mirror, mirorr, mirrur, miror]
+  - [mirror, mirrro, miror, mriror]
   - 0
   - Se escribe mirror.
   - Ortografía
@@ -806,7 +806,7 @@ preguntas:
   - 🚿 = shower (regadera).
   - Vocabulario
 - - ¿Cuál está bien escrita? (regadera)
-  - [shower, showor, showar, shiwer]
+  - [shower, showir, shawer, showwer]
   - 0
   - Se escribe shower.
   - Ortografía
@@ -831,7 +831,7 @@ preguntas:
   - 🛁 = bathtub (tina).
   - Vocabulario
 - - ¿Cuál está bien escrita? (tina)
-  - [bothtub, bathteb, batthub, bathtub]
+  - [btahtub, bathttub, bahttub, bathtub]
   - 3
   - Se escribe bathtub.
   - Ortografía
@@ -856,7 +856,7 @@ preguntas:
   - 🚽 = toilet (inodoro).
   - Vocabulario
 - - ¿Cuál está bien escrita? (inodoro)
-  - [toilet, toilot, toielt, toylet]
+  - [toilet, teilet, tailet, toilat]
   - 0
   - Se escribe toilet.
   - Ortografía
@@ -876,7 +876,7 @@ preguntas:
   - toalla = towel.
   - Vocabulario
 - - ¿Cuál está bien escrita? (toalla)
-  - [towul, tiwel, towal, towel]
+  - [toewl, towle, towal, towel]
   - 3
   - Se escribe towel.
   - Ortografía
@@ -896,7 +896,7 @@ preguntas:
   - refrigerador = fridge.
   - Vocabulario
 - - ¿Cuál está bien escrita? (refrigerador)
-  - [frudge, fridge, frdige, friddge]
+  - [frdige, fridge, frydge, fridgge]
   - 1
   - Se escribe fridge.
   - Ortografía
@@ -916,7 +916,7 @@ preguntas:
   - estufa = stove.
   - Vocabulario
 - - ¿Cuál está bien escrita? (estufa)
-  - [ctove, sttove, stove, stoev]
+  - [stuve, stvoe, stove, ctove]
   - 2
   - Se escribe stove.
   - Ortografía
@@ -936,7 +936,7 @@ preguntas:
   - fregadero = sink.
   - Vocabulario
 - - ¿Cuál está bien escrita? (fregadero)
-  - [sikn, synk, sink, cink]
+  - [sinc, sonk, sink, sinnk]
   - 2
   - Se escribe sink.
   - Ortografía
@@ -956,7 +956,7 @@ preguntas:
   - alacena = cupboard.
   - Vocabulario
 - - ¿Cuál está bien escrita? (alacena)
-  - [cupboard, cupobard, supboard, cupbourd]
+  - [cupboard, cupbourd, cupboadr, copboard]
   - 0
   - Se escribe cupboard.
   - Ortografía
@@ -976,7 +976,7 @@ preguntas:
   - cortinas = curtains.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cortinas)
-  - [curtains, curatins, certains, curtayns]
+  - [curtains, curtainns, curtaens, curtians]
   - 0
   - Se escribe curtains.
   - Ortografía
@@ -1001,7 +1001,7 @@ preguntas:
   - 🚪 = door (puerta).
   - Vocabulario
 - - ¿Cuál está bien escrita? (puerta)
-  - [doro, deor, door, dur]
+  - [dior, deor, door, doar]
   - 2
   - Se escribe door.
   - Ortografía
@@ -1026,7 +1026,7 @@ preguntas:
   - 🪟 = window (ventana).
   - Vocabulario
 - - ¿Cuál está bien escrita? (ventana)
-  - [wendow, windwo, window, winddow]
+  - [windiw, wandow, window, wnidow]
   - 2
   - Se escribe window.
   - Ortografía
@@ -1051,7 +1051,7 @@ preguntas:
   - 🏠 = house (casa).
   - Vocabulario
 - - ¿Cuál está bien escrita? (casa)
-  - [house, hoese, housse, houes]
+  - [house, hiuse, huuse, huose]
   - 0
   - Se escribe house.
   - Ortografía
@@ -1086,7 +1086,7 @@ preguntas:
   - debajo de = under.
   - Vocabulario
 - - ¿Cuál está bien escrita? (debajo de)
-  - [undar, under, undur, undre]
+  - [undre, under, undder, unedr]
   - 1
   - Se escribe under.
   - Ortografía
@@ -1106,7 +1106,7 @@ preguntas:
   - detrás de = behind.
   - Vocabulario
 - - ¿Cuál está bien escrita? (detrás de)
-  - [behind, bahind, beihnd, vehind]
+  - [behind, behynd, behend, behond]
   - 0
   - Se escribe behind.
   - Ortografía
@@ -1126,7 +1126,7 @@ preguntas:
   - entre = between.
   - Vocabulario
 - - ¿Cuál está bien escrita? (entre)
-  - [bteween, between, batween, butween]
+  - [betewen, between, betweun, betwuen]
   - 1
   - Se escribe between.
   - Ortografía
@@ -1156,7 +1156,7 @@ preguntas:
   - limpio = clean.
   - Vocabulario
 - - ¿Cuál está bien escrita? (limpio)
-  - [cleen, cluan, clean, slean]
+  - [clein, celan, clean, cloan]
   - 2
   - Se escribe clean.
   - Ortografía
@@ -1176,7 +1176,7 @@ preguntas:
   - sucio = dirty.
   - Vocabulario
 - - ¿Cuál está bien escrita? (sucio)
-  - [dirty, dyrty, drity, darty]
+  - [dirty, dyrty, durty, derty]
   - 0
   - Se escribe dirty.
   - Ortografía
@@ -1196,7 +1196,7 @@ preguntas:
   - ruidoso = noisy.
   - Vocabulario
 - - ¿Cuál está bien escrita? (ruidoso)
-  - [noisy, noissy, niosy, noosy]
+  - [noisy, naisy, niisy, noosy]
   - 0
   - Se escribe noisy.
   - Ortografía
@@ -1216,7 +1216,7 @@ preguntas:
   - barato = cheap.
   - Vocabulario
 - - ¿Cuál está bien escrita? (barato)
-  - [cheop, sheap, chuap, cheap]
+  - [chiap, cheop, chheap, cheap]
   - 3
   - Se escribe cheap.
   - Ortografía

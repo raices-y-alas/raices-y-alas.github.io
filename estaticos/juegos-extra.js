@@ -909,7 +909,7 @@ window.RAJuegosExtra = function (H) {
           i++; ocupado = true; setTimeout(function () { ocupado = false; muestra(); }, 220);
         } else {
           racha = 0; errores.push(a);
-          fb.textContent = (a[1] ? "Era verdadera. " : "Era falsa. ") + a[2]; fb.className = "vof-fb mal"; carta.className = "vof-carta mal";
+          fb.textContent = (a[1] ? "La anterior era verdadera. " : "La anterior era falsa. ") + a[2]; fb.className = "vof-fb mal"; carta.className = "vof-carta mal";
           sonido(190, 0.18, "triangle", 0.06); if (navigator.vibrate) navigator.vibrate(70);
           i++; ocupado = true; setTimeout(function () { ocupado = false; muestra(); }, 1500);
         }

@@ -457,7 +457,7 @@ def publicacion(t, base):
     enlace = f"{base}trabajos/{t['slug']}.html"
     imagen = ""
     if t.get("imagen"):
-        imagen = f'<a href="{enlace}">' + img_trabajo(t, base, 'class="post-imagen" alt="" loading="lazy" decoding="async"') + '</a>'
+        imagen = f'<a href="{enlace}" tabindex="-1" aria-hidden="true">' + img_trabajo(t, base, 'class="post-imagen" alt="" loading="lazy" decoding="async"') + '</a>'
     pdf = f'<a class="accion" href="{base}trabajos/pdf/{t["slug"]}.pdf" download>⬇ PDF</a>' if t.get("tiene_pdf") else ""
     url = f"{SITIO['url']}/trabajos/{t['slug']}.html"
     return f"""<article class="tarjeta post borde-{t['tipo']}" {attrs}>
@@ -690,7 +690,7 @@ def tarjeta_noticia(t, base):
             f'<span class="ns-titulo">{esc(t["titulo"])}</span></span>'
         )
     return f"""<article class="noticia">
-  <a class="noticia-portada" href="{enlace}">{portada}</a>
+  <a class="noticia-portada" href="{enlace}" tabindex="-1" aria-hidden="true">{portada}</a>
   <div class="noticia-cuerpo">
     <h3><a href="{enlace}">{esc(t['titulo'])}</a></h3>
     <p class="noticia-fecha">{fecha_texto(t.get('fecha', ''))} · {TIPOS[t['tipo']]}</p>

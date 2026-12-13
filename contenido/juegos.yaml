@@ -142,7 +142,7 @@ retos:
     opciones: [I willn't go, I won't go, I don't will go, I not will go]
     r: 1
     explica: Won't es la contracción de will not.
-  - p: "What ___ you do this weekend?"
+  - p: "What ___ you do next weekend?"
     opciones: [are, will, did, is]
     r: 1
     explica: Con will preguntas por planes o decisiones en el futuro. Are necesitaría el verbo con -ing (are you doing).
