@@ -714,6 +714,48 @@
       ul.appendChild(li);
     });
     panel.appendChild(ul);
+    panel.appendChild(empezarDeCero());
+  }
+
+  // Borrar insignias, historial y récords de este celular para empezar de cero.
+  // No toca la cuenta de puntos (cupones y misiones las lleva el maestro), ni ajustes, ni el nombre.
+  var BORRABLES = [
+    ["progreso", "🏅 Insignias, días seguidos y últimas constancias", true, function (k) { return k === "ra-progreso"; }],
+    ["records", "🏆 Récords de los juegos y retos hechos", true, function (k) { return /^ra-(memo-|sopa-|retos$|.+-record$|.+-stats$)/.test(k); }],
+    ["vistas", "👀 Preguntas ya vistas (vuelven a salir desde el principio)", false, function (k) { return /^ra-(vistas$|.+-vistas-)/.test(k); }]
+  ];
+  function borraDatos(elegidos) {
+    var n = 0, claves = [];
+    try { for (var i = 0; i < localStorage.length; i++) claves.push(localStorage.key(i)); } catch (e) { return 0; }
+    claves.forEach(function (k) {
+      if (!k || k.indexOf("ra-") !== 0) return;
+      if (BORRABLES.some(function (b) { return elegidos[b[0]] && b[3](k); })) { try { localStorage.removeItem(k); n++; } catch (e) {} }
+    });
+    if (elegidos.vistas) { clearTimeout(tVistas); VISTAS = null; }
+    return n;
+  }
+  function empezarDeCero() {
+    var caja = el("details", "de-cero");
+    caja.appendChild(el("summary", null, "🧹 Empezar de cero"));
+    caja.appendChild(el("p", "nota-reco", "Borra lo que elijas de este celular. Tu cuenta de puntos (cupones, misiones y lo que ve tu maestro) no se borra."));
+    var elegidos = {};
+    BORRABLES.forEach(function (b) {
+      var lab = el("label", "de-cero-op"), cb = el("input"); cb.type = "checkbox"; cb.checked = b[2]; elegidos[b[0]] = b[2];
+      cb.onchange = function () { elegidos[b[0]] = cb.checked; };
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(" " + b[1])); caja.appendChild(lab);
+    });
+    var fila = el("div", "de-cero-botones"), borrar = el("button", "boton-claro borrar", "🗑 Borrar lo marcado");
+    borrar.onclick = function () {
+      if (!BORRABLES.some(function (b) { return elegidos[b[0]]; })) { aviso("Marca al menos una opción."); return; }
+      fila.innerHTML = "";
+      fila.appendChild(el("p", "de-cero-seguro", "¿Seguro? Esto no se puede deshacer."));
+      var si = el("button", "boton-claro borrar armado", "Sí, borrar"), no = el("button", "boton-claro", "Cancelar");
+      si.onclick = function () { borraDatos(elegidos); progresoPagina(); aviso("🧹 Listo: empiezas de cero."); };
+      no.onclick = function () { progresoPagina(); };
+      fila.appendChild(si); fila.appendChild(no);
+    };
+    fila.appendChild(borrar); caja.appendChild(fila);
+    return caja;
   }
 
   // ---------- Memorama ----------
