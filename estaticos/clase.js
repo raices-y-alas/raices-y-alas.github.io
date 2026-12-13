@@ -54,6 +54,8 @@
     caja.appendChild(est);
     var pun = el("a", "boton-claro", "🎟 Alumnos, cupones y rachas"); pun.href = "#puntos";
     caja.appendChild(pun);
+    var tra = el("a", "boton-claro", "📰 Subir trabajos al sitio"); tra.href = "#trabajos";
+    caja.appendChild(tra);
     var mis = lee("mis-clases", []);
     if (mis.length) {
       caja.appendChild(el("p", "papa-etiqueta", "Sesiones anteriores (en este celular)"));
@@ -657,6 +659,15 @@
           });
         };
         it.appendChild(bd);
+        var bp = el("button", "boton-claro chico", "🌐 Publicar en Trabajos");
+        bp.onclick = function () {
+          bp.disabled = true;
+          (x.im && !imgDat ? P.imagenEntrega(e.c, e.id) : Promise.resolve(imgDat)).then(function (d) {
+            desdeEntrega = { ti: x.ti, tp: x.tp, au: [e.a.n], tx: x.d || "", l: x.l || "", img: d || null, en: e.c + "/" + e.id, f: new Date(x.t || Date.now()).toISOString().slice(0, 10) };
+            location.hash = "trabajos";
+          }).catch(function () { bp.disabled = false; });
+        };
+        it.appendChild(bp);
         it.appendChild(botonBorrar("🗑 Borrar entrega", function () { P.quitaEntrega(e.c, e.id).then(carga); }));
         cen.appendChild(it);
       });
@@ -848,6 +859,164 @@
     carga();
   }
 
+  // ---------- Subir trabajos al sitio (#trabajos) ----------
+  // Lo que sube el docente se guarda en Firebase (publicados/<id> y publicados-img/<id>) y sale solo en trabajos.html
+  // con sus filtros (tipo, nivel, materia y generación) y en su propia página trabajo.html?id=<id>.
+  var desdeEntrega = null;
+  var TIPOS_T = [["escrito", "📝 Escrito"], ["cartel", "🖼 Cartel"], ["proyecto", "🔬 Proyecto"]];
+  var NIVELES_T = ["Preparatoria", "Universidad"];
+  function hoyISO() { var d = new Date(); return d.getFullYear() + "-" + dosD(d.getMonth() + 1) + "-" + dosD(d.getDate()); }
+  function lista(v) { return Array.isArray(v) ? v.filter(Boolean) : v && typeof v === "object" ? Object.keys(v).map(function (k) { return v[k]; }) : v ? [String(v)] : []; }
+  // Achica una imagen a JPEG con lado mayor ≤ lado y menos de max caracteres.
+  function jpeg(fuente, lado, max) {
+    return new Promise(function (res, rej) {
+      var img = new Image(), url = typeof fuente === "string" ? fuente : URL.createObjectURL(fuente);
+      img.onload = function () {
+        var k = Math.min(1, lado / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+        if (typeof fuente !== "string") URL.revokeObjectURL(url);
+        var q = 0.85, d = cv.toDataURL("image/jpeg", q);
+        while (d.length > max && q > 0.35) { q -= 0.1; d = cv.toDataURL("image/jpeg", q); }
+        if (d.length > max) return rej(new Error("grande"));
+        res(d);
+      };
+      img.onerror = function () { rej(new Error("imagen")); };
+      img.src = url;
+    });
+  }
+  function trabajosDocente(editar) {
+    var T = N.publicados;
+    raiz.innerHTML = "";
+    barraDocente();
+    var v = el("a", "volver", "← Mis sesiones"); v.href = "#"; raiz.appendChild(v);
+    raiz.appendChild(el("h2", null, "📰 Subir trabajos al sitio"));
+    raiz.appendChild(el("p", "nota-reco", "Solo tú ves este panel. Lo que publiques aquí sale al momento en la sección Trabajos, con sus filtros, y tiene su propia página para compartir."));
+    var previo = editar || null, entrega = null;
+    if (!previo && desdeEntrega) { entrega = desdeEntrega; desdeEntrega = null; }
+    var base = previo ? previo.x : (entrega || {});
+
+    var caja = el("div", "papa-config"); raiz.appendChild(caja);
+    caja.appendChild(el("p", "papa-etiqueta", previo ? "✏️ Editar trabajo" : entrega ? "🌐 Publicar la entrega de " + (entrega.au[0] || "un alumno") : "➕ Nuevo trabajo"));
+    if (entrega) caja.appendChild(el("p", "nota-reco", "Llené lo que mandó el alumno. Revisa el texto y completa lo que falta (nivel, materia, generación y resumen)."));
+    var f = el("form", "entrega-form trabajo-form"); caja.appendChild(f);
+    function campo(txt, nodo, ayuda) { var l = el("label", "entrega-campo"); l.appendChild(el("span", null, txt)); l.appendChild(nodo); if (ayuda) l.appendChild(el("small", "nota-reco", ayuda)); f.appendChild(l); return nodo; }
+    var fila = function () { var d = el("div", "trabajo-fila"); f.appendChild(d); return d; };
+    var ti = campo("Título *", el("input")); ti.maxLength = 150; ti.required = true; ti.value = base.ti || "";
+    var au = campo("Autores * (uno por renglón)", el("textarea"), "Nombre como debe aparecer. No pongas el nombre de la escuela."); au.rows = 3; au.required = true; au.value = lista(base.au).join("\n");
+    var f1 = fila();
+    function enFila(d, txt, nodo) { var l = el("label", "entrega-campo"); l.appendChild(el("span", null, txt)); l.appendChild(nodo); d.appendChild(l); return nodo; }
+    var tp = enFila(f1, "Tipo *", el("select")); TIPOS_T.forEach(function (x) { var o = el("option", null, x[1]); o.value = x[0]; tp.appendChild(o); }); tp.value = base.tp || "escrito";
+    var ni = enFila(f1, "Nivel *", el("select")); NIVELES_T.forEach(function (x) { var o = el("option", null, x); o.value = x; ni.appendChild(o); }); ni.value = base.ni || "Preparatoria";
+    var f2 = fila();
+    var ma = enFila(f2, "Materia *", el("input")); ma.maxLength = 60; ma.required = true; ma.value = base.ma || ""; ma.setAttribute("list", "trabajo-materias"); ma.placeholder = "Escribe o elige";
+    var dl = el("datalist"); dl.id = "trabajo-materias"; f.appendChild(dl);
+    var ge = enFila(f2, "Generación *", el("input")); ge.type = "number"; ge.min = 2000; ge.max = 2100; ge.required = true; ge.value = base.ge || ""; ge.placeholder = "Año de egreso (ej. 2027)";
+    var fe = enFila(f2, "Fecha de publicación", el("input")); fe.type = "date"; fe.value = base.f || hoyISO();
+    var re = campo("Resumen * (2 o 3 líneas)", el("textarea"), "Sale en la tarjeta del muro y en el buscador de Google al compartir."); re.rows = 3; re.maxLength = 400; re.required = true; re.value = base.re || "";
+    var pc = campo("Palabras clave (separadas por comas)", el("input")); pc.maxLength = 200; pc.value = lista(base.pc).join(", ");
+    var tx = campo("Texto del trabajo", el("textarea"), "Deja un renglón en blanco entre párrafos. Para un subtítulo empieza la línea con ## . Para una lista, empieza cada línea con - . **Así** queda en negritas."); tx.rows = 12; tx.maxLength = 60000; tx.value = base.tx || "";
+    var li = campo("Enlace al documento (opcional)", el("input"), "PDF en Drive, Zenodo, Canva… Debe empezar con https://"); li.type = "url"; li.maxLength = 400; li.placeholder = "https://"; li.value = base.l || "";
+    var fi = el("input"); fi.type = "file"; fi.accept = "image/*"; campo(tp.value === "cartel" ? "Imagen del cartel *" : "Imagen o foto (opcional)", fi, "Obligatoria en carteles. Sin rostros de alumnos ni datos personales.");
+    var etqImg = fi.parentNode.querySelector("span");
+    tp.onchange = function () { etqImg.textContent = tp.value === "cartel" ? "Imagen del cartel *" : "Imagen o foto (opcional)"; };
+    var vista = el("div", "entrega-vista"); f.appendChild(vista);
+    var img = { m: null, g: null }, imgCambio = false, tieneImg = !!(previo && previo.x.im);
+    function muestraImg(src) {
+      vista.innerHTML = "";
+      if (!src) return;
+      var im = el("img"); im.src = src; im.alt = "Vista previa"; vista.appendChild(im);
+      var q = el("button", "boton-claro chico", "Quitar imagen"); q.type = "button";
+      q.onclick = function () { img = { m: null, g: null }; imgCambio = true; tieneImg = false; fi.value = ""; vista.innerHTML = ""; };
+      vista.appendChild(q);
+    }
+    function preparaImg(fuente) {
+      vista.innerHTML = ""; vista.appendChild(el("p", "nota-reco", "Preparando la imagen…"));
+      return Promise.all([jpeg(fuente, 1600, 1100000), jpeg(fuente, 560, 90000)]).then(function (r) {
+        img = { g: r[0], m: r[1] }; imgCambio = true; tieneImg = true; muestraImg(r[0]);
+      }).catch(function () { vista.innerHTML = ""; fi.value = ""; vista.appendChild(el("p", "quiz-explica mal", "No pude usar esa imagen. Prueba con otra.")); });
+    }
+    fi.onchange = function () { if (fi.files[0]) preparaImg(fi.files[0]); };
+    if (entrega && entrega.img) preparaImg(entrega.img);
+    if (previo && previo.x.im) T.imagen(previo.id, "g").then(function (d) { if (d && !imgCambio) muestraImg(d); }).catch(function () {});
+
+    var msg = el("p", "quiz-explica"); f.appendChild(msg);
+    var acc = el("div", "trabajo-fila"); f.appendChild(acc);
+    var b = el("button", "boton", previo ? "💾 Guardar cambios" : "🌐 Publicar"); b.type = "submit"; acc.appendChild(b);
+    if (previo || entrega) { var cx = el("button", "boton-claro", "Cancelar"); cx.type = "button"; cx.onclick = function () { trabajosDocente(); }; acc.appendChild(cx); }
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var mal = function (t, n) { msg.textContent = t; msg.className = "quiz-explica mal"; if (n) n.focus(); };
+      var autores = au.value.split(/\n|;/).map(function (x) { return x.trim(); }).filter(Boolean);
+      var g = String(ge.value || "").trim(), l = li.value.trim();
+      if (!ti.value.trim()) return mal("Falta el título.", ti);
+      if (!autores.length) return mal("Falta al menos un autor.", au);
+      if (!ma.value.trim()) return mal("Falta la materia.", ma);
+      if (!/^\d{4}$/.test(g)) return mal("La generación debe ser un año, por ejemplo 2027.", ge);
+      if (!re.value.trim()) return mal("Falta el resumen.", re);
+      if (l && !/^https:\/\/\S+$/.test(l)) return mal("El enlace debe empezar con https://", li);
+      if (tp.value === "cartel" && !tieneImg) return mal("Los carteles necesitan su imagen.", fi);
+      if (!tx.value.trim() && !l && !tieneImg) return mal("Agrega el texto, un enlace o una imagen del trabajo.", tx);
+      var d = {
+        ti: ti.value.trim(), au: autores.slice(0, 30), tp: tp.value, ni: ni.value, ma: ma.value.trim().replace(/\s+/g, " "), ge: g,
+        f: fe.value || hoyISO(), re: re.value.trim(),
+        pc: pc.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 15),
+        t: previo ? (previo.x.t || Date.now()) : Date.now(), u: Date.now()
+      };
+      if (tx.value.trim()) d.tx = tx.value.trim();
+      if (l) d.l = l;
+      if (tieneImg) d.im = true;
+      if (previo && previo.x.oc) d.oc = true;
+      var en = previo ? previo.x.en : entrega && entrega.en; if (en) d.en = en;
+      if (!d.pc.length) delete d.pc;
+      var id = previo ? previo.id : "p" + Date.now().toString(36);
+      b.disabled = true; msg.textContent = "Publicando…"; msg.className = "quiz-explica";
+      T.guarda(id, d, imgCambio ? (img.g ? { m: img.m, g: img.g } : null) : undefined).then(function () {
+        // Si venía de una entrega de alumno, la marca como «Publicado en el sitio».
+        var k = entrega && entrega.en ? entrega.en.split("/") : null;
+        return k ? N.puntos.revisaEntrega(k[0], k[1], "pub", "").catch(function () {}) : null;
+      }).then(function () {
+        trabajosDocente(); 
+        var ok = raiz.querySelector(".trabajo-ok"); if (ok) { ok.hidden = false; ok.querySelector("a").href = "trabajo.html?id=" + id; }
+      }).catch(function (er) {
+        b.disabled = false;
+        mal(/PERMISSION/i.test(er && (er.code || er.message) || "") ? "Firebase no dejó guardar. Pega las reglas nuevas (herramientas/firebase/reglas.json) en Realtime Database → Reglas." : "No se pudo publicar. Revisa tu internet e inténtalo otra vez.");
+      });
+    };
+    var ok = el("p", "quiz-explica ok trabajo-ok", "✅ ¡Listo! Ya está en Trabajos. "); ok.hidden = true;
+    var vo = el("a", null, "Verlo en el sitio"); vo.target = "_blank"; ok.appendChild(vo);
+    raiz.insertBefore(ok, caja);
+
+    // Lista de lo publicado
+    var cl = el("div", "papa-config"); raiz.appendChild(cl);
+    cl.appendChild(el("p", "papa-etiqueta", "📚 Publicados desde el panel"));
+    var ul = el("div"); cl.appendChild(ul); ul.appendChild(el("p", "nota-reco", "Cargando…"));
+    var materias = {}; (window.RA_MATERIAS || []).forEach(function (m) { materias[m] = 1; });
+    function llenaMaterias() { dl.innerHTML = ""; Object.keys(materias).sort(function (a, c) { return a.localeCompare(c, "es"); }).forEach(function (m) { var o = el("option"); o.value = m; dl.appendChild(o); }); }
+    llenaMaterias();
+    T.lista().then(function (todos) {
+      ul.innerHTML = "";
+      var ids = Object.keys(todos || {}).filter(function (id) { return todos[id] && todos[id].ti; });
+      ids.forEach(function (id) { if (todos[id].ma) materias[todos[id].ma] = 1; }); llenaMaterias();
+      ids.sort(function (a, c) { return String(todos[c].f || "").localeCompare(String(todos[a].f || "")) || (todos[c].t || 0) - (todos[a].t || 0); });
+      if (!ids.length) { ul.appendChild(el("p", "nota-reco", "Todavía no subes trabajos desde aquí.")); return; }
+      ids.forEach(function (id) {
+        var x = todos[id], it = el("div", "entrega-item" + (x.oc ? " oculto" : ""));
+        it.appendChild(el("strong", null, (x.oc ? "🙈 " : "") + x.ti));
+        it.appendChild(el("p", "constancia-dato", lista(x.au).join(", ") + " · " + ({ escrito: "Escrito", cartel: "Cartel", proyecto: "Proyecto" }[x.tp] || x.tp) + " · " + x.ni + " · " + x.ma + " · Gen. " + x.ge + " · " + (x.f || "")));
+        var bs = el("div", "trabajo-fila");
+        var ve = el("a", "boton-claro chico", "👁 Ver"); ve.href = "trabajo.html?id=" + id; ve.target = "_blank"; bs.appendChild(ve);
+        var ed = el("button", "boton-claro chico", "✏️ Editar"); ed.onclick = function () { trabajosDocente({ id: id, x: x }); scrollTo(0, 0); }; bs.appendChild(ed);
+        var oc = el("button", "boton-claro chico", x.oc ? "👀 Volver a mostrar" : "🙈 Ocultar del sitio");
+        oc.onclick = function () { oc.disabled = true; T.oculta(id, !x.oc).then(function () { trabajosDocente(); }).catch(function () { oc.disabled = false; }); };
+        bs.appendChild(oc);
+        bs.appendChild(botonBorrar("🗑 Borrar", function () { T.borra(id).then(function () { trabajosDocente(); }); }));
+        it.appendChild(bs);
+        ul.appendChild(it);
+      });
+    }).catch(function () { ul.innerHTML = ""; ul.appendChild(el("p", "quiz-explica mal", "No se pudo leer la lista. Revisa tu internet o pega las reglas nuevas de Firebase.")); });
+  }
+
   function ruta() {
     if (quitar) { quitar(); quitar = null; }
     document.body.classList.remove("modo-grande");
@@ -856,6 +1025,7 @@
     if (/^GRANDE\/[A-Z0-9]{5}$/.test(h)) grande(h.slice(7));
     else if (h === "ESTADISTICAS") estadisticas();
     else if (h === "PUNTOS") puntosDocente();
+    else if (h === "TRABAJOS") trabajosDocente();
     else if (/^[A-Z0-9]{5}$/.test(h)) sesion(h); else inicio();
   }
   window.addEventListener("hashchange", ruta);

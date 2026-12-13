@@ -171,6 +171,52 @@
           ".validate": "$i.matches(/^e[0-9]{13}$/) && newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 460000"
         }
       }
+    },
+    "publicados": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3'",
+      "$id": {
+        ".validate": "$id.matches(/^p[0-9a-z]{6,12}$/) && newData.hasChildren(['ti','au','tp','ni','ma','ge','re','t'])",
+        "ti": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 150"
+        },
+        "tp": {
+          ".validate": "newData.val() === 'escrito' || newData.val() === 'cartel' || newData.val() === 'proyecto'"
+        },
+        "ni": {
+          ".validate": "newData.val() === 'Preparatoria' || newData.val() === 'Universidad'"
+        },
+        "ma": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+        },
+        "ge": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}$/)"
+        },
+        "re": {
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
+        "tx": {
+          ".validate": "newData.isString() && newData.val().length <= 60000"
+        },
+        "l": {
+          ".validate": "newData.isString() && newData.val().length <= 400 && newData.val().beginsWith('https://')"
+        }
+      }
+    },
+    "publicados-img": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3'",
+      "$id": {
+        "m": {
+          ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 100000"
+        },
+        "g": {
+          ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 1200000"
+        },
+        "$otro": {
+          ".validate": false
+        }
+      }
     }
   }
 }

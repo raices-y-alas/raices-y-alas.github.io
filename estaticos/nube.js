@@ -262,5 +262,38 @@ window.RANube = (function () {
     return conexion;
   }
 
-  return { conectar: conectar, codigo: codigo, clase: clase, local: local, salas: salas, docente: docente, puntos: puntos };
+  // Trabajos que el docente sube desde el panel (clase.html#trabajos) y que salen en trabajos.html y trabajo.html?id=.
+  // publicados/<id> = { ti, au: [..], tp, ni, ma, ge, f, re, pc: [..], tx, l, im, oc, en, t } (lectura pública, escribe solo el docente)
+  // publicados-img/<id> = { m: miniatura JPEG, g: imagen completa JPEG } (aparte para no bajar imágenes al leer la lista)
+  var publicados = local ? (function () {
+    function lee(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
+    function pon(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    return {
+      lista: function () { return Promise.resolve(lee("ra-publicados-local")); },
+      uno: function (id) { return Promise.resolve(lee("ra-publicados-local")[id] || null); },
+      imagen: function (id, cual) { var v = lee("ra-publicados-img-local")[id]; return Promise.resolve(v && v[cual] || null); },
+      guarda: function (id, d, img) {
+        var t = lee("ra-publicados-local"); t[id] = d; pon("ra-publicados-local", t);
+        if (img !== undefined) { var i = lee("ra-publicados-img-local"); if (img) i[id] = img; else delete i[id]; pon("ra-publicados-img-local", i); }
+        return Promise.resolve();
+      },
+      oculta: function (id, si) { var t = lee("ra-publicados-local"); if (t[id]) { if (si) t[id].oc = true; else delete t[id].oc; } pon("ra-publicados-local", t); return Promise.resolve(); },
+      borra: function (id) { var t = lee("ra-publicados-local"), i = lee("ra-publicados-img-local"); delete t[id]; delete i[id]; pon("ra-publicados-local", t); pon("ra-publicados-img-local", i); return Promise.resolve(); }
+    };
+  })() : {
+    lista: function () { return cargar().then(function (B) { return B.F.get(B.F.ref(B.db, "publicados")).then(function (x) { return x.val() || {}; }); }); },
+    uno: function (id) { return cargar().then(function (B) { return B.F.get(B.F.ref(B.db, "publicados/" + id)).then(function (x) { return x.val(); }); }); },
+    imagen: function (id, cual) { return cargar().then(function (B) { return B.F.get(B.F.ref(B.db, "publicados-img/" + id + "/" + cual)).then(function (x) { return x.val(); }); }); },
+    guarda: function (id, d, img) {
+      return cargar().then(function (B) {
+        var o = {}; o["publicados/" + id] = d;
+        if (img !== undefined) o["publicados-img/" + id] = img || null;
+        return B.F.update(B.F.ref(B.db), o);
+      });
+    },
+    oculta: function (id, si) { return cargar().then(function (B) { return B.F.set(B.F.ref(B.db, "publicados/" + id + "/oc"), si ? true : null); }); },
+    borra: function (id) { return cargar().then(function (B) { var o = {}; o["publicados/" + id] = null; o["publicados-img/" + id] = null; return B.F.update(B.F.ref(B.db), o); }); }
+  };
+
+  return { conectar: conectar, codigo: codigo, clase: clase, local: local, salas: salas, docente: docente, puntos: puntos, publicados: publicados };
 })();
