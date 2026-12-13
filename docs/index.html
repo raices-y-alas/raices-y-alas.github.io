@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="ed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://raices-y-alas.github.io/">
 <meta property="og:image" content="https://raices-y-alas.github.io/compartir.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7b4bd6">
+<meta name="theme-color" content="#eeebe5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
@@ -26,6 +26,8 @@
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Raíces y Alas", "alternateName": "Raíces y Alas: de las aulas al mundo", "url": "https://raices-y-alas.github.io/", "inLanguage": "es-MX", "description": "Raíces y Alas: escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad en México, con material didáctico, juegos y convocatorias.", "potentialAction": {"@type": "SearchAction", "target": "https://raices-y-alas.github.io/buscar.html?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
 <link rel="stylesheet" href="estilos.css?v=ecd41212">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="editorial.css?v=fe657a06">
 </head>
 <body>
 <header class="barra">
@@ -48,37 +50,39 @@
   <div id="panel-acc" class="panel-acc" role="dialog" aria-label="Accesibilidad" hidden></div>
 </header>
 <main>
-<div class="franja-aviso">
-  <p>¿Hiciste un buen trabajo en clase y quieres que más gente lo lea? Pídele a tu docente que lo publique en Raíces y Alas.</p>
-  <a class="boton-claro" href="material/formato-de-entrega.pdf" download>Formato de entrega</a>
-</div>
-<section class="heroe">
-  <div class="heroe-texto">
-    <h1>Raíces y Alas, la vitrina de los trabajos de alumnos</h1>
-    <p>De las aulas al mundo: escritos, carteles y proyectos de preparatoria y universidad.</p>
-    <a class="boton" href="trabajos.html">Ver trabajos</a>
+<div class="ed-inicio">
+<section class="ed-heroe">
+  <div class="ed-heroe-texto">
+    <p class="ed-kicker">Divulgación científica · Preparatoria y universidad</p>
+    <h1><span>De las aulas</span> <span>al mundo</span></h1>
+    <p class="ed-sub">Escritos, carteles y proyectos de ciencia hechos por alumnos, con juegos, material y convocatorias para seguir aprendiendo.</p>
+    <a class="ed-boton" href="trabajos.html">Ver trabajos <span aria-hidden="true">→</span></a>
   </div>
-  <div class="heroe-imagen mancha-1"><img src="ilustracion-portada.svg" alt=""></div>
+  <figure class="ed-arte">
+    <span class="ed-circulo" aria-hidden="true"></span>
+    <span class="ed-foto"><picture><source type="image/webp" srcset="fotos/nat-monarca-400.webp 400w, fotos/nat-monarca-800.webp 800w" sizes="(max-width: 860px) 80vw, 480px"><img src="fotos/nat-monarca.jpg" alt="Mariposa monarca" width="640" height="640" fetchpriority="high"></picture></span>
+    <svg class="ed-orbita" viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="200" rx="196" ry="78" transform="rotate(-24 200 200)"/><circle class="ed-punto" cx="352" cy="118" r="11"/></svg>
+    <figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Mariposa_Monarca,_El_Rosario,_Michoac%C3%A1n.jpg" target="_blank" rel="noopener">Maricint</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</figcaption>
+  </figure>
+  <ul class="ed-lado" aria-label="Qué publicamos">
+    <li>Escritos</li><li>Carteles</li><li>Proyectos</li><li>Juegos</li>
+  </ul>
 </section>
-<section class="sobre">
-  <div class="sobre-imagen mancha-2"><img src="ilustracion-sobre.svg" alt=""></div>
-  <div class="sobre-texto">
-    <h2>Sobre Raíces y Alas</h2>
+<section class="ed-sobre">
+  <figure class="ed-sobre-img"><picture><source type="image/webp" srcset="fotos/nat-maguey-400.webp 400w" sizes="(max-width: 860px) 100vw, 560px"><img src="fotos/nat-maguey.jpg" alt="Maguey pulquero en el altiplano" loading="lazy" decoding="async"></picture><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:%C3%9Altimo_Maguey_pulquero._-_panoramio.jpg" target="_blank" rel="noopener">ArCaRa</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>, vía Wikimedia Commons</figcaption></figure>
+  <div class="ed-sobre-texto">
+    <p class="ed-etq"><b>01</b> / El proyecto</p>
+    <h2>Hecho para que se lea</h2>
     <p>Muchos trabajos excelentes se quedan en una clase o en una revisión. Raíces y Alas los publica para que más gente los lea, y les da a sus autores un primer acercamiento a la publicación académica.</p>
-    <p>Cada trabajo tiene su propia página y un enlace permanente, para que sus autores lo puedan mostrar hoy y cuando egresen.</p>
-    <a class="boton" href="acerca.html">Saber más</a>
+    <p>Cada trabajo tiene su propia página y un enlace permanente, para mostrarlo hoy y cuando egresen.</p>
+    <a class="ed-enlace" href="acerca.html">Saber más <span aria-hidden="true">→</span></a>
   </div>
 </section>
-<section class="naturaleza">
-  <h2 class="titulo-centro">Naturaleza de México</h2>
-  <p class="centro nota-reco">Especies que vale la pena conocer (y cuidar).</p>
-  <div class="nat-rejilla"><figure class="nat-tarjeta"><picture><source type="image/webp" srcset="fotos/nat-ajolote-400.webp 400w, fotos/nat-ajolote-800.webp 800w" sizes="(max-width: 600px) 100vw, 400px"><img src="fotos/nat-ajolote.jpg" alt="Ajolote (Ambystoma mexicanum)" loading="lazy" decoding="async"></picture>
-  <figcaption><strong>Ajolote</strong> <em>Ambystoma mexicanum</em><p>Solo vive libre en los canales de Xochimilco. Puede regenerar patas, cola y hasta partes del corazón.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_1.jpg" target="_blank" rel="noopener">Stan Shebs</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, vía Wikimedia Commons</small></figcaption></figure><figure class="nat-tarjeta"><picture><source type="image/webp" srcset="fotos/nat-monarca-400.webp 400w, fotos/nat-monarca-800.webp 800w" sizes="(max-width: 600px) 100vw, 400px"><img src="fotos/nat-monarca.jpg" alt="Mariposa monarca (Danaus plexippus)" loading="lazy" decoding="async"></picture>
-  <figcaption><strong>Mariposa monarca</strong> <em>Danaus plexippus</em><p>Vuela unos 4 000 km desde Canadá para pasar el invierno en los bosques de oyamel de Michoacán y el Estado de México.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Mariposa_Monarca,_El_Rosario,_Michoac%C3%A1n.jpg" target="_blank" rel="noopener">Maricint</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figcaption></figure><figure class="nat-tarjeta"><picture><source type="image/webp" srcset="fotos/nat-murcielago-400.webp 400w, fotos/nat-murcielago-800.webp 800w" sizes="(max-width: 600px) 100vw, 400px"><img src="fotos/nat-murcielago.jpg" alt="Murciélago magueyero (Leptonycteris yerbabuenae)" loading="lazy" decoding="async"></picture>
-  <figcaption><strong>Murciélago magueyero</strong> <em>Leptonycteris yerbabuenae</em><p>Come néctar y, de flor en flor, poliniza magueyes y cactus. Sin él habría menos agaves.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Leptonycteris_yerbabuenae_5502051.jpg" target="_blank" rel="noopener">Juan Cruzado Cortés</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figcaption></figure><figure class="nat-tarjeta"><picture><source type="image/webp" srcset="fotos/nat-maguey-400.webp 400w" sizes="(max-width: 600px) 100vw, 400px"><img src="fotos/nat-maguey.jpg" alt="Maguey pulquero (Agave salmiana)" loading="lazy" decoding="async"></picture>
-  <figcaption><strong>Maguey pulquero</strong> <em>Agave salmiana</em><p>Crece en el altiplano, Zacatecas incluido. De él salen el aguamiel y el pulque.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:%C3%9Altimo_Maguey_pulquero._-_panoramio.jpg" target="_blank" rel="noopener">ArCaRa</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>, vía Wikimedia Commons</small></figcaption></figure></div>
+<section class="ed-explora" aria-label="Explora">
+  <p class="ed-etq"><b>02</b> / Explora</p>
+  <nav class="ed-explora-fila"><a href="trabajos.html"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Trabajos<small>de alumnos</small></span></a><a href="juegos.html"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" fill="currentColor" stroke="none" opacity=".9"/></svg><span>Juegos<small>para repasar</small></span></a><a href="material.html"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Material<small>didáctico</small></span></a><a href="glosario.html"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2c.6 5 1.9 8.4 10 10-8.1 1.6-9.4 5-10 10-.6-5-1.9-8.4-10-10 8.1-1.6 9.4-5 10-10z"/></svg><span>Glosario<small>científico</small></span></a><a href="orientacion.html"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Orientación<small>vocacional</small></span></a><a href="convocatorias.html"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Convocatorias<small>y becas</small></span></a></nav>
 </section>
-<section class="seccion-noticia" aria-label="Noticia de la semana">
+<div class="ed-bloque"><p class="ed-etq"><b>03</b> / Actualidad</p><section class="seccion-noticia" aria-label="Noticia de la semana">
   <article class="noticia-semana grande">
   <p class="noticia-etiqueta">📰 Noticia de la semana · 7 de diciembre de 2026</p>
   <h3>Estudiantes de un tecnológico ganan el HackaTec nacional en 48 horas</h3>
@@ -87,8 +91,33 @@
   <p class="noticia-fuente">Fuente: <a href="https://tribunademexico.com/alumnos-itlp-primer-lugar-innovatecnm/" target="_blank" rel="noopener">Tribuna de México (27 de noviembre de 2026)</a></p>
 </article>
   <p class="centro"><a class="leer-mas" href="noticias.html">Noticias anteriores →</a></p>
-</section>
-<section class="juegos-inicio">
+</section></div>
+<div class="ed-bloque ed-ultimas">
+  <div class="ed-cabeza"><p class="ed-etq"><b>04</b> / Últimas publicaciones</p><a class="ed-enlace" href="trabajos.html">Ver todos <span aria-hidden="true">→</span></a></div>
+  <div class="ed-tarjetas"><article class="ed-tarjeta">
+  <a class="ed-tarjeta-img" href="trabajos/ejemplo-escrito-acuiferos.html" tabindex="-1" aria-hidden="true"><span class="ed-sin-imagen fondo-escrito"><span>El agua que no vemos: los acuíferos de Zacatecas</span></span></a>
+  <div class="ed-tarjeta-pie">
+    <h3><a href="trabajos/ejemplo-escrito-acuiferos.html">El agua que no vemos: los acuíferos de Zacatecas</a></h3>
+    <span class="ed-num">01</span>
+  </div>
+  <p class="ed-tarjeta-tipo">Escrito · 5 de diciembre de 2026</p>
+</article><article class="ed-tarjeta">
+  <a class="ed-tarjeta-img" href="trabajos/ejemplo-cartel-murcielagos.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="trabajos/medios/ejemplo-cartel-murcielagos-480.webp 480w, trabajos/medios/ejemplo-cartel-murcielagos-960.webp 960w" sizes="(max-width: 700px) 100vw, 400px"><img src="trabajos/medios/ejemplo-cartel-murcielagos.jpg" alt="" loading="lazy" decoding="async"></picture></a>
+  <div class="ed-tarjeta-pie">
+    <h3><a href="trabajos/ejemplo-cartel-murcielagos.html">Murciélagos magueyeros: los polinizadores de la noche</a></h3>
+    <span class="ed-num">02</span>
+  </div>
+  <p class="ed-tarjeta-tipo">Cartel · 4 de diciembre de 2026</p>
+</article><article class="ed-tarjeta">
+  <a class="ed-tarjeta-img" href="trabajos/ejemplo-proyecto-dureza.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="trabajos/medios/ejemplo-proyecto-dureza-grafica-480.webp 480w, trabajos/medios/ejemplo-proyecto-dureza-grafica-786.webp 786w" sizes="(max-width: 700px) 100vw, 400px"><img src="trabajos/medios/ejemplo-proyecto-dureza-grafica.png" alt="" loading="lazy" decoding="async"></picture></a>
+  <div class="ed-tarjeta-pie">
+    <h3><a href="trabajos/ejemplo-proyecto-dureza.html">¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua</a></h3>
+    <span class="ed-num">03</span>
+  </div>
+  <p class="ed-tarjeta-tipo">Proyecto · 3 de diciembre de 2026</p>
+</article></div>
+</div>
+<div class="ed-bloque"><p class="ed-etq"><b>05</b> / Aprende jugando</p><section class="juegos-inicio">
   <div id="juego-dia" class="juego-dia" data-base="juegos.html" hidden>
   <span class="jd-ico"></span>
   <div><p class="conv-tema">🎮 Juego del día</p><p class="jd-nombre"></p><p class="jd-desc"></p></div>
@@ -100,8 +129,8 @@
     <p>Cada lunes hay un reto nuevo de 5 preguntas. También hay memorama con imágenes, palabra secreta, sopa de letras y juegos para escribir y pronunciar en inglés.</p>
     <a class="boton" href="juegos.html#reto">Jugar el reto</a> <a class="boton-claro" href="juegos.html">Ver todos los juegos</a>
   </div>
-</section>
-<section class="destacados" aria-label="Trabajos destacados">
+</section></div>
+<div class="ed-bloque"><p class="ed-etq"><b>06</b> / Lo mejor del periodo</p><section class="destacados" aria-label="Trabajos destacados">
   <h2 class="titulo-centro">Destacados</h2>
   <div class="destacados-fila"><a class="destacado borde-escrito" href="trabajos/ejemplo-escrito-acuiferos.html">
   <span class="insignia">★ Trabajo de la semana</span>
@@ -119,49 +148,19 @@
   <span class="destacado-titulo">¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua</span>
   <span class="destacado-por">TRABAJO DE EJEMPLO · Proyecto</span>
 </a></div>
-</section>
-<section class="ultimas">
-  <h2 class="titulo-centro">Últimas publicaciones</h2>
-  <div class="noticias"><article class="noticia">
-  <a class="noticia-portada" href="trabajos/ejemplo-escrito-acuiferos.html" tabindex="-1" aria-hidden="true"><span class="noticia-sin-imagen fondo-escrito"><span class="ns-icono">📄</span><span class="ns-titulo">El agua que no vemos: los acuíferos de Zacatecas</span></span></a>
-  <div class="noticia-cuerpo">
-    <h3><a href="trabajos/ejemplo-escrito-acuiferos.html">El agua que no vemos: los acuíferos de Zacatecas</a></h3>
-    <p class="noticia-fecha">5 de diciembre de 2026 · Escrito</p>
-    <p class="noticia-texto">Explica qué es un acuífero y por qué los que abastecen a la zona más poblada de Zacatecas pierden casi el doble de agua de la que reciben cada año. Termina con acciones concretas para cuidarlos.</p>
-    <a class="leer-mas" href="trabajos/ejemplo-escrito-acuiferos.html">Leer más</a>
-  </div>
-</article><article class="noticia">
-  <a class="noticia-portada" href="trabajos/ejemplo-cartel-murcielagos.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="trabajos/medios/ejemplo-cartel-murcielagos-480.webp 480w, trabajos/medios/ejemplo-cartel-murcielagos-960.webp 960w" sizes="(max-width: 700px) 100vw, 600px"><img src="trabajos/medios/ejemplo-cartel-murcielagos.jpg" alt="" loading="lazy" decoding="async"></picture></a>
-  <div class="noticia-cuerpo">
-    <h3><a href="trabajos/ejemplo-cartel-murcielagos.html">Murciélagos magueyeros: los polinizadores de la noche</a></h3>
-    <p class="noticia-fecha">4 de diciembre de 2026 · Cartel</p>
-    <p class="noticia-texto">Cartel sobre los murciélagos que polinizan agaves y cactos. Cuenta cómo una de sus especies pasó de menos de mil individuos en 1988 a cerca de 200,000 en 2018.</p>
-    <a class="leer-mas" href="trabajos/ejemplo-cartel-murcielagos.html">Leer más</a>
-  </div>
-</article><article class="noticia">
-  <a class="noticia-portada" href="trabajos/ejemplo-proyecto-dureza.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="trabajos/medios/ejemplo-proyecto-dureza-grafica-480.webp 480w, trabajos/medios/ejemplo-proyecto-dureza-grafica-786.webp 786w" sizes="(max-width: 700px) 100vw, 600px"><img src="trabajos/medios/ejemplo-proyecto-dureza-grafica.png" alt="" loading="lazy" decoding="async"></picture></a>
-  <div class="noticia-cuerpo">
-    <h3><a href="trabajos/ejemplo-proyecto-dureza.html">¿Qué tan dura es el agua que tomamos? Dureza total en cuatro muestras de agua</a></h3>
-    <p class="noticia-fecha">3 de diciembre de 2026 · Proyecto</p>
-    <p class="noticia-texto">Proyecto de laboratorio que mide la dureza del agua de la llave, de garrafón y de lluvia con una titulación con EDTA, y compara los resultados con el límite de la NOM-127-SSA1-2021.</p>
-    <a class="leer-mas" href="trabajos/ejemplo-proyecto-dureza.html">Leer más</a>
-  </div>
-</article></div>
-  <p class="centro"><a class="boton" href="trabajos.html">Ver todos los trabajos</a></p>
-</section>
-<section class="ov-inicio">
+</section></div>
+<div class="ed-bloque"><p class="ed-etq"><b>07</b> / Tu futuro</p><section class="ov-inicio">
   <span class="ov-emoji">🧭</span>
   <div><p class="conv-tema">Orientación vocacional</p><h2>¿Qué vas a estudiar después de la prepa?</h2>
   <p>Haz un test de 30 frases, conoce 16 carreras y revisa dónde estudiarlas en Zacatecas.</p></div>
   <a class="boton" href="orientacion.html">Hacer el test</a>
-</section>
-<section class="ov-inicio glo-inicio">
+</section><section class="ov-inicio glo-inicio">
   <span class="ov-emoji">📖</span>
   <div><p class="conv-tema">Glosario científico</p><h2>¿No entendiste una palabra?</h2>
   <p>140 términos de Química, Biología y Desarrollo Sustentable, explicados con ejemplos.</p>
   <form class="glo-mini" action="glosario.html" role="search"><input name="q" type="search" placeholder="Ej. pH, mitosis, huella hídrica" aria-label="Buscar en el glosario"><button class="boton" type="submit">Buscar</button></form></div>
-</section>
-<section class="conv-inicio" aria-label="Convocatorias">
+</section></div>
+<div class="ed-bloque"><p class="ed-etq"><b>08</b> / Oportunidades</p><section class="conv-inicio" aria-label="Convocatorias">
   <div class="titulo-seccion"><h2>Próximos cierres de convocatorias</h2><a href="convocatorias.html">Ver calendario →</a></div>
   <div class="conv-lista"><article class="convocatoria" data-cierre="2027-01-15">
   <span class="conv-fecha"><span class="conv-dia">15</span><span class="conv-mes">ene 2027</span></span>
@@ -194,8 +193,8 @@
     <div class="conv-pie"><span class="etiqueta">Universidad</span><a class="accion" href="https://sic.cultura.gob.mx/ficha.php?table=convocatoria&amp;table_id=1096" target="_blank" rel="noopener">Ver convocatoria</a></div>
   </div>
 </article></div>
-</section>
-<section class="material-inicio" aria-label="Material didáctico">
+</section></div>
+<div class="ed-bloque"><p class="ed-etq"><b>09</b> / Para clase</p><section class="material-inicio" aria-label="Material didáctico">
   <div class="titulo-seccion"><h2>Material didáctico</h2><a href="material.html">Ver todo →</a></div>
   <p class="nota-reco">Libros del docente y 37 materiales de clase para descargar, ordenados por ciclo escolar.</p>
   <div class="mat-fila"><article class="material libro-tarjeta">
@@ -223,8 +222,26 @@
     <div class="post-acciones"><a class="accion" href="material/libros/libro-de-ingles-a1-a-c2.pdf" download>⬇ Descargar PDF</a></div>
   </div>
 </article></div>
+</section></div>
+<div class="ed-bloque"><p class="ed-etq"><b>10</b> / Conoce y cuida</p><section class="naturaleza">
+  <h2 class="titulo-centro">Naturaleza de México</h2>
+  <p class="centro nota-reco">Especies que vale la pena conocer (y cuidar).</p>
+  <div class="nat-rejilla"><figure class="nat-tarjeta"><picture><source type="image/webp" srcset="fotos/nat-ajolote-400.webp 400w, fotos/nat-ajolote-800.webp 800w" sizes="(max-width: 600px) 100vw, 400px"><img src="fotos/nat-ajolote.jpg" alt="Ajolote (Ambystoma mexicanum)" loading="lazy" decoding="async"></picture>
+  <figcaption><strong>Ajolote</strong> <em>Ambystoma mexicanum</em><p>Solo vive libre en los canales de Xochimilco. Puede regenerar patas, cola y hasta partes del corazón.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_1.jpg" target="_blank" rel="noopener">Stan Shebs</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, vía Wikimedia Commons</small></figcaption></figure><figure class="nat-tarjeta"><picture><source type="image/webp" srcset="fotos/nat-monarca-400.webp 400w, fotos/nat-monarca-800.webp 800w" sizes="(max-width: 600px) 100vw, 400px"><img src="fotos/nat-monarca.jpg" alt="Mariposa monarca (Danaus plexippus)" loading="lazy" decoding="async"></picture>
+  <figcaption><strong>Mariposa monarca</strong> <em>Danaus plexippus</em><p>Vuela unos 4 000 km desde Canadá para pasar el invierno en los bosques de oyamel de Michoacán y el Estado de México.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Mariposa_Monarca,_El_Rosario,_Michoac%C3%A1n.jpg" target="_blank" rel="noopener">Maricint</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figcaption></figure><figure class="nat-tarjeta"><picture><source type="image/webp" srcset="fotos/nat-murcielago-400.webp 400w, fotos/nat-murcielago-800.webp 800w" sizes="(max-width: 600px) 100vw, 400px"><img src="fotos/nat-murcielago.jpg" alt="Murciélago magueyero (Leptonycteris yerbabuenae)" loading="lazy" decoding="async"></picture>
+  <figcaption><strong>Murciélago magueyero</strong> <em>Leptonycteris yerbabuenae</em><p>Come néctar y, de flor en flor, poliniza magueyes y cactus. Sin él habría menos agaves.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Leptonycteris_yerbabuenae_5502051.jpg" target="_blank" rel="noopener">Juan Cruzado Cortés</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, vía Wikimedia Commons</small></figcaption></figure><figure class="nat-tarjeta"><picture><source type="image/webp" srcset="fotos/nat-maguey-400.webp 400w" sizes="(max-width: 600px) 100vw, 400px"><img src="fotos/nat-maguey.jpg" alt="Maguey pulquero (Agave salmiana)" loading="lazy" decoding="async"></picture>
+  <figcaption><strong>Maguey pulquero</strong> <em>Agave salmiana</em><p>Crece en el altiplano, Zacatecas incluido. De él salen el aguamiel y el pulque.</p><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:%C3%9Altimo_Maguey_pulquero._-_panoramio.jpg" target="_blank" rel="noopener">ArCaRa</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>, vía Wikimedia Commons</small></figcaption></figure></div>
+</section></div>
+<section class="ed-llamado">
+  <h2>¿Hiciste un buen trabajo?</h2>
+  <span class="ed-llamado-raya" aria-hidden="true"></span>
+  <div>
+    <p>Pídele a tu docente que lo publique en Raíces y Alas. Descarga el formato, llénalo con tu equipo y entrégalo junto con tu trabajo.</p>
+    <a class="ed-boton" href="material/formato-de-entrega.pdf" download>Formato de entrega <span aria-hidden="true">→</span></a>
+  </div>
+  <svg class="ed-ola" viewBox="0 0 320 160" preserveAspectRatio="none" aria-hidden="true"><path class="ed-ola-azul" d="M0 160C90 150 170 110 220 60 250 30 285 10 320 0v160z"/><circle class="ed-ola-sol" cx="300" cy="150" r="44"/></svg>
 </section>
-<script>
+</div><script>
 (function () {
   var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
   var cerradas = document.getElementById("conv-cerradas");
@@ -242,9 +259,12 @@
 <script>(function(){var J=[["memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."], ["vof", "⚡", "Verdadero o falso relámpago", "60 segundos para responder todas las que puedas."], ["palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos."], ["clasifica", "👆", "Clasifica rápido", "Desliza cada tarjeta a su lado lo más rápido que puedas."], ["ahorcado", "🌱", "Ahorcado científico", "Adivina el término antes de que la planta pierda sus hojas."], ["ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."], ["sopa", "🔤", "Sopa de letras", "Encuentra las palabras escondidas de cada materia."], ["ecuacion", "⚖️", "Balancea la ecuación", "Ajusta los coeficientes hasta que cuadren los átomos."], ["habla", "🗣️", "Habla y gana", "Mira la imagen y dila en inglés con el micrófono."], ["repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 o repaso de verbos, con constancia."], ["dictado", "🎧", "Dictado en inglés", "Escucha y escribe lo que oyes."], ["escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."], ["ruleta", "🎡", "Ruleta del saber", "Gira la ruleta y junta las semillas de cada categoría."], ["gallina", "🐔", "Gallina al otro lado", "Responde bien para que la gallina cruce hasta la granja."], ["escuadron", "🚀", "Escuadrón del saber", "Junta naves respondiendo y derriba muros con números."], ["defensa", "🌎", "Defensa de la Tierra", "Destruye el meteorito con la respuesta correcta."], ["pesca", "🎣", "Pesca de conceptos", "Pesca el pez que trae la respuesta correcta."], ["carrera", "🏎️", "Carrera de autos", "Responde bien para avanzar; tres seguidas dan turbo."], ["liebre", "🐇", "Corre, liebre", "Carrera libre: responde para que tus poderes duren el doble."], ["tablero", "🎲", "Raíces en Juego", "Compra lugares, construye y contesta retos en el tablero."]];var d=Math.floor((Date.now()-216e5)/864e5),j=J[((d%J.length)+J.length)%J.length];var c=document.getElementById('juego-dia');if(c){c.querySelector('.jd-ico').textContent=j[1];c.querySelector('.jd-nombre').textContent=j[2];c.querySelector('.jd-desc').textContent=j[3];c.querySelector('a').href=c.dataset.base+'#'+j[0];c.hidden=false;}var t=document.querySelector('.juego-tile.juego-'+j[0]);if(t){t.classList.add('es-dia');var b=document.createElement('span');b.className='badge-dia';b.textContent='Juego del día';t.appendChild(b);}})();</script>
 <script>window.JUEGOS = {"retos": [{"titulo": "Enlaces químicos", "materia": "Química"}, {"titulo": "La huella que dejamos", "materia": "Desarrollo Sustentable"}, {"titulo": "Past simple", "materia": "Inglés"}, {"titulo": "Plantas y otros organismos", "materia": "Biología"}, {"titulo": "Configuración electrónica", "materia": "Química"}, {"titulo": "Future and plans", "materia": "Inglés"}, {"titulo": "El agua y la Tierra", "materia": "Ciencias"}, {"titulo": "At school", "materia": "Inglés"}]};(function(){var R=window.JUEGOS.retos;if(!R.length)return;var s=Math.floor(((Date.now()-216e5)/864e5+3)/7);var r=R[((s%R.length)+R.length)%R.length];document.getElementById('reto-titulo').textContent=r.titulo+' · '+r.materia;})();</script>
 </main>
-<footer class="pie">
-  <p>Raíces y Alas: de las aulas al mundo. Proyecto de Luis Enrique Báez Padilla.</p>
-  <p>Cada trabajo pertenece a sus autores.</p>
+<footer class="pie ed-pie">
+  <a class="ed-pie-marca" href="index.html">Raíces y Alas</a>
+  <span class="ed-raya" aria-hidden="true"></span>
+  <nav aria-label="Enlaces del pie"><a href="trabajos.html">Trabajos</a><a href="juegos.html">Juegos</a><a href="material.html">Material</a><a href="glosario.html">Glosario</a><a href="acerca.html">Acerca</a></nav>
+  <span class="ed-raya" aria-hidden="true"></span>
+  <p class="ed-pie-texto">Raíces y Alas: de las aulas al mundo. Proyecto de Luis Enrique Báez Padilla. Cada trabajo pertenece a sus autores.</p>
 </footer>
 <script src="accesibilidad.js?v=3c689687" defer></script>
 <script src="animaciones.js?v=61d6f41f" defer></script>
