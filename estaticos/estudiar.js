@@ -58,15 +58,46 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-ingles]");
     if (a) try { localStorage.setItem("ra-tema-hoy", JSON.stringify({ m: "Inglés", d: hoy() })); } catch (err) {}
+    var c = e.target.closest && e.target.closest("a[data-cap]");
+    if (c) try {
+      localStorage.setItem("ra-capitulo", JSON.stringify({ n: +c.dataset.cap, d: hoy() }));
+      localStorage.setItem("ra-tema-hoy", JSON.stringify({ m: "Inglés", d: hoy() }));
+    } catch (err) {}
+  });
+
+  // Preguntas de opción (las de cada parte y la prueba de práctica): respuesta inmediata con explicación.
+  // Solo cuenta el primer intento; "contestada" sirve para el total de la prueba.
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".es-op"); if (!b) return;
+    var caja = b.closest(".es-op-caja"), ops = $$(".es-op", caja), bien = +b.dataset.i === +caja.dataset.correcta;
+    if (!caja.dataset.r) caja.dataset.r = bien ? "1" : "0";
+    ops.forEach(function (x) { x.classList.remove("ok", "mal"); });
+    b.classList.add(bien ? "ok" : "mal");
+    if (!bien) ops[+caja.dataset.correcta].classList.add("ok");
+    $(".es-explica", caja).hidden = false;
+    var prueba = caja.closest(".es-prueba");
+    if (prueba) {
+      var todas = $$(".es-op-caja", prueba), hechas = todas.filter(function (x) { return x.dataset.r; });
+      var bienes = hechas.filter(function (x) { return x.dataset.r === "1"; }).length;
+      $(".es-prueba-total", prueba).textContent = hechas.length < todas.length
+        ? "Llevas " + hechas.length + " de " + todas.length + "."
+        : (bienes >= todas.length * 0.8 ? "🎉 " : "💪 ") + "Te salieron " + bienes + " de " + todas.length + " a la primera." +
+          (bienes >= todas.length * 0.8 ? " ¡Muy bien! Ya dominas este tema." : " Lee otra vez las partes donde fallaste y vuelve a intentarlo mañana.");
+    }
   });
 
   function avance(slug) { var l = (lee().leido || {})[slug] || []; return { n: l.length, total: E.lecciones[slug] || 0 }; }
+  function tocaRepasar(slug) {
+    var d = lee(); if (!ajustes().repaso || !d.term || !d.term[slug]) return false;
+    var r = (d.rep || {})[slug] || 0, dias = Math.round((new Date(hoy()) - new Date(d.term[slug])) / 864e5);
+    return [1, 3, 7][r] !== undefined && dias >= [1, 3, 7][r];
+  }
   function pintaMiniBarras() {
     $$(".es-leccion[data-slug]").forEach(function (a) {
       var av = avance(a.dataset.slug), pct = av.total ? Math.round(av.n * 100 / av.total) : 0;
       var barra = $(".es-mini-barra span", a); if (barra) barra.style.width = pct + "%";
       var t = $(".es-leccion-avance", a);
-      if (t) t.textContent = av.n === 0 ? av.total + " partes cortas" : (av.n >= av.total ? "✓ Terminada" : "Llevas " + av.n + " de " + av.total);
+      if (t) t.textContent = av.n === 0 ? av.total + " partes cortas" : (av.n >= av.total ? (tocaRepasar(a.dataset.slug) ? "🔁 Hoy te toca repasarla" : "✓ Terminada") : "Llevas " + av.n + " de " + av.total);
     });
   }
 
@@ -175,6 +206,8 @@
       $(".es-avance-texto").textContent = n + " de " + total + " partes";
       av.setAttribute("aria-valuenow", n);
       $("#es-fin").hidden = n < total;
+      art.classList.toggle("terminada", n >= total);
+      if (n >= total) repaso();
     }
 
     // --- Una parte a la vez ---
@@ -216,19 +249,6 @@
         var q = $(".es-pregunta", p);
         if (!ya && q && a.repaso) { q.hidden = false; q.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
       });
-      var q = $(".es-pregunta", p);
-      if (q) {
-        if (!a.repaso) q.hidden = true;
-        $$(".es-op", q).forEach(function (b) {
-          b.addEventListener("click", function () {
-            var bien = +b.dataset.i === +q.dataset.correcta;
-            $$(".es-op", q).forEach(function (x) { x.classList.remove("ok", "mal"); });
-            b.classList.add(bien ? "ok" : "mal");
-            if (!bien) $$(".es-op", q)[+q.dataset.correcta].classList.add("ok");
-            $(".es-explica", q).hidden = false;
-          });
-        });
-      }
     });
 
     // --- Escuchar ---
@@ -272,6 +292,20 @@
       window.addEventListener("pagehide", para);
     }
     h.classList.toggle("es-grande", !!a.escuchar);
+    // Ejemplos en inglés: cada uno con su 🔊 (grabación si existe; si no, voz del navegador en inglés).
+    $$(".es-di").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var txt = b.dataset.t, rate = a.lento ? 0.7 : 0.9;
+        para();
+        if (window.RAVoz && RAVoz.di(txt, rate, function () { dice(txt, rate); })) return;
+        dice(txt, rate);
+      });
+    });
+    function dice(txt, rate) {
+      if (!s) return;
+      var v = voz("en"), u = new SpeechSynthesisUtterance(txt);
+      u.lang = v ? v.lang : "en-US"; if (v) u.voice = v; u.rate = rate; s.cancel(); s.speak(u);
+    }
 
     // --- Traducción y resumen ---
     if (a.traduccion) $$(".es-traduccion").forEach(function (t) { t.open = true; });
@@ -305,6 +339,21 @@
         para(); pausa.hidden = false; $("#es-pausa-ok").focus();
       }, ms);
       $("#es-pausa-ok").addEventListener("click", function () { pausa.hidden = true; clearTimeout(reloj); reloj = setTimeout(function () { pausa.hidden = false; $("#es-pausa-ok").focus(); }, ms); });
+    }
+
+    // --- Repaso espaciado: al terminar se anota la fecha; si el alumno marcó "no retengo",
+    // la clase le pide volver al día siguiente, a los 3 días y a la semana. ---
+    function repaso() {
+      var dd = lee(); dd.term = dd.term || {}; dd.rep = dd.rep || {};
+      if (!dd.term[slug]) { dd.term[slug] = hoy(); dd.rep[slug] = 0; guarda(dd); }
+      var caja = $("#es-fin"), nota = $(".es-repaso", caja);
+      if (!a.repaso) return;
+      if (!nota) { nota = document.createElement("p"); nota.className = "es-repaso"; caja.insertBefore(nota, caja.lastElementChild); }
+      nota.textContent = "🔁 Para que no se te olvide, vuelve a leer el resumen y hacer la prueba mañana, en 3 días y en una semana. Te avisaremos en Estudiar cuando toque.";
+    }
+    if (leidas().length >= total) {
+      var dd0 = lee(), dias = dd0.term && dd0.term[slug] ? Math.round((new Date(hoy()) - new Date(dd0.term[slug])) / 864e5) : 0, r = (dd0.rep || {})[slug] || 0;
+      if ([1, 3, 7][r] !== undefined && dias >= [1, 3, 7][r]) { dd0.rep[slug] = r + 1; dd0.term[slug] = dd0.term[slug]; guarda(dd0); if (resumen) resumen.open = true; }
     }
 
     pinta(); pintaUna(); pintaEnfoque();

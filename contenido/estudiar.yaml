@@ -11,9 +11,11 @@
 #   meta_corta (propone empezar con 5 minutos), sin_reloj (cuestionarios sin tiempo).
 #   «recomienda» sube esos modos al principio.
 # lecciones: clases en partes cortas. Cada una se publica en estudiar/<slug>.html.
-#   materia (id o "general"), titulo, descripcion, ideas (resumen de 3 a 5 ideas), partes
-#   (titulo, texto en Markdown, idioma: en si está en inglés, traduccion opcional, pregunta opcional
-#   {p, opciones, correcta (índice desde 0), explica}).
+#   materia (id o "general"), capitulo (n del libro: agrega prueba y juegos del capítulo), pdf (ruta en material/),
+#   titulo, descripcion, ideas (resumen de 3 a 5 ideas), partes
+#   (titulo, texto en Markdown, idioma: en si está en inglés, traduccion opcional, ejemplos [[inglés, español]]
+#   con botón 🔊 cada uno, pregunta opcional {p, opciones, correcta (índice desde 0), explica} o {libro: i}
+#   = pregunta i del capítulo en libro-ingles.yaml). PDF: python3 herramientas/estudiar/leccion_tex.py <slug>.
 
 materias:
   - id: ingles
@@ -209,3 +211,197 @@ lecciones:
           opciones: [En la página de Estudiar, En Juegos, En el glosario]
           correcta: 0
           explica: En Estudiar, en la parte «¿Qué se te dificulta?».
+
+  - slug: ingles-cap-01-introduction
+    materia: ingles
+    capitulo: 1
+    pdf: 2026-2027/ingles/09-estudiar-cap-01-introduction.pdf
+    titulo: "Capítulo 1 · Introduction: saludos, alfabeto, números y salón"
+    descripcion: Saluda, preséntate, deletrea tu nombre, cuenta hasta 100 y usa a, an y the. Basado en el capítulo 1 del libro.
+    ideas:
+      - Good evening es para llegar en la noche. Good night solo es para irte.
+      - "En inglés la A suena «ei», la E suena «i» y la I suena «ai»."
+      - Los números en -teen llevan la fuerza al final (fifTEEN) y las decenas al principio (FIFty).
+      - "El color va antes de la cosa: a red car, nunca a car red."
+      - "A va antes de sonido de consonante (a book) y an antes de sonido de vocal (an apple)."
+    partes:
+      - titulo: The first day of class
+        idioma: en
+        texto: |
+          **Teacher:** Good morning, everyone! My name is Mr. Báez. I'm your English teacher.
+
+          **Sofía:** My name is Sofía. Nice to meet you!
+
+          **Teacher:** Please open your books to page ten.
+
+          **Diego:** Sorry, teacher. Can you repeat, please?
+        traduccion: "Maestro: ¡Buenos días a todos! Me llamo Sr. Báez. Soy su profesor de inglés. Sofía: Me llamo Sofía. ¡Mucho gusto! Maestro: Por favor, abran sus libros en la página diez. Diego: Perdón, profesor. ¿Puede repetir, por favor?"
+      - titulo: Saludar
+        texto: |
+          Para saludar a cualquiera sirve **Hello**. Con tus amigos puedes decir **Hi**. Si quieres sonar más formal, usa el saludo según la hora del día.
+
+          Ojo con la noche. En español "buenas noches" sirve para llegar y para irte, pero en inglés no. Al llegar se dice **Good evening**. **Good night** es solo para despedirte o cuando te vas a dormir. Si entras a un salón diciendo "Good night", van a pensar que ya te vas.
+        ejemplos:
+          - ["Hello!", "¡Hola! (sirve siempre)"]
+          - ["Hi!", "¡Hola! (con amigos)"]
+          - ["Good morning!", "¡Buenos días! (hasta el mediodía)"]
+          - ["Good afternoon!", "¡Buenas tardes!"]
+          - ["Good evening!", "¡Buenas noches! (al llegar)"]
+          - ["How are you?", "¿Cómo estás?"]
+        pregunta: {libro: 0}
+      - titulo: Responder y presentarte
+        texto: |
+          Cuando alguien te pregunta **How are you?**, lo normal es contestar algo corto y regresar la pregunta. Para decir tu nombre tienes dos opciones que significan lo mismo: **My name is...** o **I'm...**
+
+          *I'm* es la forma corta de *I am*. En inglés hablado casi siempre se usan estas formas cortas.
+        ejemplos:
+          - ["I'm fine, thanks. And you?", "Bien, gracias. ¿Y tú?"]
+          - ["Not bad.", "No me va mal."]
+          - ["What's your name?", "¿Cómo te llamas?"]
+          - ["My name is Ana.", "Me llamo Ana."]
+          - ["Nice to meet you.", "Mucho gusto."]
+          - ["Nice to meet you too.", "Igualmente."]
+      - titulo: Despedirte y hablar con respeto
+        texto: |
+          Para despedirte puedes usar **Goodbye** o **Bye**, o decir cuándo se van a ver.
+
+          Para hablarle con respeto a un adulto se usa un título y su **apellido**, nunca su nombre: *Mr. Báez*, no "Mr. Luis". Con las mujeres, **Ms.** ("miz") es lo más usado hoy, porque no dice si la persona está casada o no.
+        ejemplos:
+          - ["See you later!", "¡Hasta luego!"]
+          - ["See you tomorrow!", "¡Hasta mañana!"]
+          - ["Have a nice day!", "¡Que tengas buen día!"]
+          - ["Take care!", "¡Cuídate!"]
+          - ["Good morning, Ms. García.", "Buenos días, señora García."]
+        pregunta: {libro: 9}
+      - titulo: Las letras que más se confunden
+        texto: |
+          El inglés usa las mismas letras que el español (menos la ñ), pero se llaman distinto. Hay tres que confunde casi todo el mundo, y vale la pena aprenderlas primero:
+
+          - La **A** suena "ei".
+          - La **E** suena "i".
+          - La **I** suena "ai".
+
+          Un truco: piensa en la palabra *eat* ("comer"), que suena "it". Así recuerdas que la E dice "i". Otras que se confunden: la **G** suena "yi" y la **J** suena "yei".
+        ejemplos:
+          - ["A", "«ei»"]
+          - ["E", "«i»"]
+          - ["I", "«ai»"]
+          - ["G", "«yi»"]
+          - ["J", "«yei»"]
+          - ["Y", "«uái», como la palabra why"]
+        pregunta: {libro: 1}
+      - titulo: Deletrear tu nombre
+        texto: |
+          En inglés se deletrea muchísimo, porque cómo se escribe una palabra no siempre dice cómo suena. Por eso te van a preguntar seguido **How do you spell it?**
+
+          Cuando una letra se repite se dice **double**: Anna es "A, double N, A". En un correo, la @ se dice **at** y el punto se dice **dot**.
+        ejemplos:
+          - ["How do you spell your name?", "¿Cómo se escribe tu nombre?"]
+          - ["R, U, I, Z.", "R, U, I, Z."]
+          - ["A, double N, A.", "A, doble N, A (Anna)."]
+          - ["sofia at gmail dot com", "sofia@gmail.com"]
+      - titulo: Números del 0 al 20
+        texto: |
+          Del 13 al 19 todos terminan en **-teen**, y la fuerza de la voz va al final: thir**TEEN**, fif**TEEN**. Fíjate bien en esto, porque así distingues 15 de 50 cuando alguien te dicta un número.
+
+          Para la edad, el inglés usa el verbo *to be* ("ser/estar") y no "tener": **I'm sixteen** quiere decir "tengo dieciséis".
+        ejemplos:
+          - ["one, two, three", "uno, dos, tres"]
+          - ["eleven, twelve", "once, doce"]
+          - ["thirteen", "trece"]
+          - ["fifteen", "quince"]
+          - ["How old are you?", "¿Cuántos años tienes?"]
+          - ["I'm sixteen.", "Tengo dieciséis."]
+        pregunta: {libro: 2}
+      - titulo: Decenas y números de teléfono
+        texto: |
+          Las decenas terminan en **-ty** y aquí la fuerza va al principio: **THIR**ty, **FIF**ty. Para el 21, 35 o 99 se unen con guion: *twenty-one*, *thirty-five*, *ninety-nine*.
+
+          Cuidado con **forty** (40): se escribe sin u, aunque *four* sí la lleva.
+
+          Un teléfono se dice número por número. El cero se dice "oh" y si un número se repite se dice *double*.
+        ejemplos:
+          - ["twenty", "veinte"]
+          - ["forty", "cuarenta"]
+          - ["fifty", "cincuenta"]
+          - ["one hundred", "cien"]
+          - ["four nine two, three oh oh, double five, double seven", "492 300 5577"]
+        pregunta: {libro: 3}
+      - titulo: Los colores
+        texto: |
+          En español decimos "un coche rojo". En inglés el color va **antes** de la cosa: **a red car**.
+
+          Además, los colores en inglés nunca cambian: no tienen femenino ni plural. Se dice *a red car* y también *two red cars*. Para preguntar el color: **What color is it?**
+        ejemplos:
+          - ["red", "rojo"]
+          - ["blue", "azul"]
+          - ["yellow", "amarillo"]
+          - ["green", "verde"]
+          - ["a red car", "un coche rojo"]
+          - ["two red cars", "dos coches rojos"]
+        pregunta: {libro: 6}
+      - titulo: Las cosas del salón
+        texto: |
+          Estas son las palabras que vas a usar todos los días en clase. La forma más fácil de aprenderlas es nombrar lo que tienes enfrente: mira tu mesa y di en voz alta qué es cada cosa.
+
+          Para preguntar qué es algo: **What's this?** y se contesta **It's a...**
+        ejemplos:
+          - ["board", "pizarrón"]
+          - ["desk", "pupitre o escritorio"]
+          - ["notebook", "cuaderno"]
+          - ["pencil", "lápiz"]
+          - ["eraser", "goma"]
+          - ["backpack", "mochila"]
+          - ["What's this? It's a pencil.", "¿Qué es esto? Es un lápiz."]
+        pregunta: {libro: 8}
+      - titulo: Pedir ayuda en clase
+        texto: |
+          Estas frases te sacan de apuros. Con ellas puedes pedir que te repitan, decir que no entendiste o preguntar cómo se dice algo, todo sin cambiar al español.
+
+          También conviene entender lo que pide el profesor, por ejemplo **Raise your hand** ("levanten la mano") o **Look at the board** ("miren el pizarrón").
+        ejemplos:
+          - ["Can you repeat, please?", "¿Puede repetir, por favor?"]
+          - ["I don't understand.", "No entiendo."]
+          - ["How do you say 'lápiz' in English?", "¿Cómo se dice \"lápiz\" en inglés?"]
+          - ["May I go to the restroom?", "¿Puedo ir al baño?"]
+          - ["Raise your hand.", "Levanten la mano."]
+          - ["Open your books.", "Abran sus libros."]
+        pregunta: {libro: 7}
+      - titulo: A y an
+        texto: |
+          **A** y **an** significan "un" o "una". Cuál usar depende del **sonido** con que empieza la palabra, no de la letra:
+
+          - **a** antes de sonido de consonante: *a book*, *a car*.
+          - **an** antes de sonido de vocal: *an apple*, *an eraser*.
+
+          Hay dos casos tramposos. *University* empieza con u pero suena "iu", así que lleva **a**. *Hour* empieza con h, pero la h no suena, así que lleva **an**.
+        ejemplos:
+          - ["a book", "un libro"]
+          - ["an apple", "una manzana"]
+          - ["a university", "una universidad"]
+          - ["an hour", "una hora"]
+        pregunta: {libro: 5}
+      - titulo: The, y cuándo no va artículo
+        texto: |
+          **The** es "el, la, los, las", todo en una palabra. Se usa cuando hablas de algo específico o que ya mencionaste: *I have a book. The book is red.*
+
+          Dos diferencias con el español:
+
+          - Para hablar de algo en general **no** se usa artículo: *I like music* ("me gusta la música").
+          - Con profesiones **sí** se usa a: *She's a teacher*. Decir "She's teacher" está mal.
+        ejemplos:
+          - ["I have a book. The book is red.", "Tengo un libro. El libro es rojo."]
+          - ["I like music.", "Me gusta la música."]
+          - ["She's a teacher.", "Es maestra."]
+        pregunta: {libro: 4}
+      - titulo: El sonido th
+        texto: |
+          El sonido **th** no existe en el español de México. Para hacerlo, pon la punta de la lengua entre los dientes y sopla. Así suenan *three*, *thank you* y *thirteen*.
+
+          No lo cambies por t: **three** (tres) y **tree** (árbol) son palabras distintas. Toca el botón de cada ejemplo y repite en voz alta tres veces.
+        ejemplos:
+          - ["three", "tres"]
+          - ["tree", "árbol"]
+          - ["thank you", "gracias"]
+          - ["the", "el/la"]
+          - ["this", "esto"]

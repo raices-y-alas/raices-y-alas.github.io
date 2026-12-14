@@ -89,7 +89,7 @@ html.es-grande .es-escuchar { font-size: 1.1rem; padding: .8rem 1.4rem; backgrou
 .es-op.ok { background: #2b8a3e; border-color: #2b8a3e; color: #fff; }
 .es-op.mal { background: #c92a2a; border-color: #c92a2a; color: #fff; }
 .es-explica { margin: .6rem 0 0; }
-.es-navega { display: flex; justify-content: space-between; gap: .5rem; margin-top: 1rem; }
+.es-navega { display: none; justify-content: space-between; gap: .5rem; margin-top: 1rem; }
 .es-clase.una-parte .es-parte { display: none; }
 .es-clase.una-parte .es-parte.actual { display: block; animation: es-entra .25s ease-out; }
 .es-clase.una-parte .es-navega { display: flex !important; }
@@ -110,3 +110,17 @@ html.es-enfoque body { background: var(--fondo); }
 @keyframes es-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 html.sin-anim .es-panel, html.sin-anim .es-clase.una-parte .es-parte.actual { animation: none; }
 @media (prefers-reduced-motion: reduce) { .es-panel, .es-clase.una-parte .es-parte.actual { animation: none; } }
+
+/* Ejemplos con audio, prueba de práctica y juegos del capítulo */
+.es-ejemplos { list-style: none; margin: .4rem 0 .8rem; padding: 0; display: grid; gap: .35rem; }
+.es-ejemplos li { display: grid; grid-template-columns: auto 1fr; gap: 0 .6rem; align-items: center; padding: .35rem .5rem; border-radius: var(--radio); background: var(--tinte); }
+.es-di { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linea); background: var(--tarjeta); cursor: pointer; font-size: 1rem; }
+.es-en { font-weight: 700; }
+.es-trad { font-size: .88rem; color: var(--suave); }
+.es-op-caja + .es-op-caja { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
+.es-prueba, .es-practica { margin: 1.5rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); }
+.es-prueba h2, .es-practica h2 { margin-top: 0; }
+.es-sin-presion { color: var(--suave); }
+.es-prueba-total { font-weight: 800; margin: 1rem 0 0; }
+.es-clase.una-parte:not(.terminada) .es-prueba, .es-clase.una-parte:not(.terminada) .es-practica { display: none; }
+.es-repaso { font-weight: 700; }

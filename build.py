@@ -1442,7 +1442,19 @@ def construir_estudiar(datos):
 
     # --- Cada clase en partes cortas ---
     (SALIDA / "estudiar").mkdir(exist_ok=True)
+    libro = {c["n"]: c for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])}
+
+    def pregunta_html(q, cap):
+        # {libro: i} toma la pregunta i del capítulo del libro (contenido/libro-ingles.yaml).
+        if "libro" in q:
+            p = libro[cap]["preguntas"][q["libro"]]
+            q = {"p": p[0], "opciones": p[1], "correcta": p[2], "explica": p[3]}
+        ops = "".join(f'<button type="button" class="es-op" data-i="{j}">{esc(o)}</button>' for j, o in enumerate(q["opciones"]))
+        return (f'<div class="es-op-caja" data-correcta="{int(q["correcta"])}"><p><strong>{esc(q["p"])}</strong></p><div class="es-ops">{ops}</div>'
+                f'<p class="es-explica" hidden>{esc(q.get("explica", ""))}</p></div>')
+
     for l in lecciones:
+        cap = l.get("capitulo")
         partes = l.get("partes", [])
         total = len(partes)
         secciones = []
@@ -1452,16 +1464,18 @@ def construir_estudiar(datos):
             trad = f'<details class="es-traduccion"><summary>Ver en español</summary><p>{esc(p["traduccion"])}</p></details>' if p.get("traduccion") else ""
             preg = ""
             if p.get("pregunta"):
-                q = p["pregunta"]
-                ops = "".join(f'<button type="button" class="es-op" data-i="{j}">{esc(o)}</button>' for j, o in enumerate(q["opciones"]))
-                preg = (f'<div class="es-pregunta" data-correcta="{int(q["correcta"])}" hidden><p class="es-pregunta-titulo">Para recordarlo mejor</p>'
-                        f'<p><strong>{esc(q["p"])}</strong></p><div class="es-ops">{ops}</div>'
-                        f'<p class="es-explica" hidden>{esc(q.get("explica", ""))}</p></div>')
+                preg = f'<div class="es-pregunta" hidden><p class="es-pregunta-titulo">Para recordarlo mejor</p>{pregunta_html(p["pregunta"], cap)}</div>'
+            ejemplos = ""
+            if p.get("ejemplos"):
+                ejemplos = '<ul class="es-ejemplos">' + "".join(
+                    f'<li><button type="button" class="es-di no-leer" data-t="{esc(e[0])}" aria-label="Escuchar: {esc(e[0])}">🔊</button>'
+                    f'<span class="es-en" lang="en">{esc(e[0])}</span><span class="es-trad">{esc(e[1]) if len(e) > 1 else ""}</span></li>'
+                    for e in p["ejemplos"]) + "</ul>"
             secciones.append(f"""<section class="es-parte" id="parte-{i + 1}" data-i="{i}"{' data-idioma="en"' if en else ''}>
   <p class="es-parte-num">Parte {i + 1} de {total}</p>
   <h2{lang}>{esc(p['titulo'])}</h2>
   <div class="es-texto"{lang}>{md_a_html(p.get('texto', ''))}</div>
-  {trad}
+  {ejemplos}{trad}
   <div class="es-acciones">
     <button type="button" class="es-escuchar no-leer" aria-pressed="false">🔊 Escuchar</button>
     <button type="button" class="es-leido no-leer" aria-pressed="false">☐ Ya lo leí</button>
@@ -1471,6 +1485,24 @@ def construir_estudiar(datos):
 </section>""")
         ideas = "".join(f"<li>{esc(x)}</li>" for x in l.get("ideas", []))
         resumen = f'<details class="es-resumen" id="es-resumen"><summary>📌 Resumen: lo más importante</summary><ul>{ideas}</ul></details>' if ideas else ""
+        final = ""
+        if cap and cap in libro:
+            preguntas = "".join(pregunta_html({"libro": i}, cap) for i in range(len(libro[cap].get("preguntas", []))))
+            final += f"""<section class="es-prueba no-leer" id="es-prueba">
+  <h2>✅ Prueba de práctica</h2>
+  <p class="es-sin-presion">Sin reloj y sin calificación: es solo para que veas qué ya sabes. Contesta con calma; al final ves cuántas llevas bien.</p>
+  <div class="es-prueba-preguntas">{preguntas}</div>
+  <p class="es-prueba-total" aria-live="polite"></p>
+</section>"""
+            juegos_cap = [("memorama", "🃏", "Memorama"), ("dictado", "🎧", "Dictado"), ("escribe", "✍️", "Escribe en inglés"), ("vof", "⚡", "Verdadero o falso"), ("palabra", "🔤", "Palabra secreta"), ("ordena", "🧩", "Ordena la oración")]
+            enlaces = "".join(f'<a class="es-recurso" href="../juegos.html#{j}" data-cap="{cap}"><strong>{e} {n}</strong><small>Con el vocabulario de este capítulo</small><span aria-hidden="true">→</span></a>' for j, e, n in juegos_cap)
+            final += f"""<section class="es-practica no-leer" id="es-practica">
+  <h2>🎮 Sigue practicando</h2>
+  <p>Estos juegos usan solo las palabras y frases de este capítulo del libro.</p>
+  <div class="es-recursos">{enlaces}</div>
+</section>"""
+        if l.get("pdf"):
+            final += f'<p class="es-pdf no-leer"><a class="boton-claro" href="../material/{esc(l["pdf"])}" download>📄 Descargar esta clase en PDF</a></p>'
         cuerpo = f"""{css}<article class="es-clase" data-slug="{esc(l['slug'])}" data-total="{total}">
 <a class="es-volver no-leer" href="../estudiar.html">← Estudiar</a>
 <p class="es-leccion-materia">{esc(nombres.get(l.get('materia', 'general'), ''))}</p>
@@ -1486,7 +1518,8 @@ def construir_estudiar(datos):
 <div class="es-adaptado no-leer" id="es-adaptado" hidden></div>
 {resumen}
 <div class="es-partes">{''.join(secciones)}</div>
-<div class="es-fin no-leer" id="es-fin" hidden><p class="es-emoji" aria-hidden="true">🎉</p><h2>¡Terminaste la clase!</h2><p>Leíste las {total} partes. Ahora pon a prueba lo que aprendiste.</p><p><a class="boton" href="../estudiar.html#como">Elegir otra forma de estudiar</a></p></div>
+<div class="es-fin no-leer" id="es-fin" hidden><p class="es-emoji" aria-hidden="true">🎉</p><h2>¡Terminaste la clase!</h2><p>Leíste las {total} partes. {"Ahora haz la prueba de práctica de aquí abajo." if final else ""}</p><p><a class="boton-claro" href="../estudiar.html#como">Elegir otra forma de estudiar</a></p></div>
+{final}
 <div class="es-pausa no-leer" id="es-pausa" role="alertdialog" aria-labelledby="es-pausa-t" hidden><div><p class="es-emoji" aria-hidden="true">🌿</p><h2 id="es-pausa-t">Toma una pausa</h2><p>Llevas un buen rato estudiando. Levántate, estírate o toma agua durante un minuto.</p><button type="button" class="boton" id="es-pausa-ok">Listo, sigo</button></div></div>
 </article>
 {script_datos.replace('window.ESTUDIO', 'window.ESTUDIO')}{js}"""
