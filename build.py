@@ -4,6 +4,7 @@
 Uso: python3 build.py
 Requiere: pip install markdown pyyaml pillow (y, para minificar, npm install en herramientas/minificar)
 """
+import zlib
 import html
 import json
 import re
@@ -1444,11 +1445,20 @@ def construir_estudiar(datos):
     (SALIDA / "estudiar").mkdir(exist_ok=True)
     libro = {c["n"]: c for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])}
 
+    def revuelve_opciones(texto, opciones, correcta):
+        # En el libro la respuesta casi siempre es la b. Se cambia de lugar con una
+        # posición fija que sale del texto de la pregunta (igual en la página y en el PDF).
+        ops = list(opciones)
+        destino = zlib.crc32(texto.encode("utf-8")) % len(ops)
+        ops[correcta], ops[destino] = ops[destino], ops[correcta]
+        return ops, destino
+
     def pregunta_html(q, cap):
         # {libro: i} toma la pregunta i del capítulo del libro (contenido/libro-ingles.yaml).
         if "libro" in q:
             p = libro[cap]["preguntas"][q["libro"]]
-            q = {"p": p[0], "opciones": p[1], "correcta": p[2], "explica": p[3]}
+            ops, c = revuelve_opciones(p[0], p[1], p[2])
+            q = {"p": p[0], "opciones": ops, "correcta": c, "explica": p[3]}
         ops = "".join(f'<button type="button" class="es-op" data-i="{j}">{esc(o)}</button>' for j, o in enumerate(q["opciones"]))
         return (f'<div class="es-op-caja" data-correcta="{int(q["correcta"])}"><p><strong>{esc(q["p"])}</strong></p><div class="es-ops">{ops}</div>'
                 f'<p class="es-explica" hidden>{esc(q.get("explica", ""))}</p></div>')

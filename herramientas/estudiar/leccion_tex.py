@@ -5,6 +5,7 @@ Uso: python3 herramientas/estudiar/leccion_tex.py <slug> > salida.tex
 Toma la clase de contenido/estudiar.yaml y, si tiene `capitulo`, la prueba de práctica de
 contenido/libro-ingles.yaml (sin respuestas: se revisan en la página). Compila con pdflatex, sin babel.
 """
+import zlib
 import re
 import sys
 from pathlib import Path
@@ -72,7 +73,10 @@ def main(slug):
     if cap and cap in libro:
         items = []
         for q in libro[cap].get("preguntas", []):
-            ops = " \\quad ".join(f"{chr(97 + j)}) {tex(o)}" for j, o in enumerate(q[1]))
+            opciones = list(q[1])
+            destino = zlib.crc32(q[0].encode("utf-8")) % len(opciones)  # igual que en build.py
+            opciones[q[2]], opciones[destino] = opciones[destino], opciones[q[2]]
+            ops = " \\quad ".join(f"{chr(97 + j)}) {tex(o)}" for j, o in enumerate(opciones))
             items.append(rf"\item {tex(q[0])}\\ {ops}")
         prueba = ("\\section*{Prueba de práctica}\nSin reloj y sin calificación: contesta en tu libreta y revisa tus respuestas en la sección "
                   "\\textbf{Estudiar} de Raíces y Alas, donde cada pregunta trae su explicación.\n\\begin{enumerate}[itemsep=6pt]\n"
@@ -83,7 +87,7 @@ def main(slug):
 \usepackage{{lmodern}}
 \usepackage[letterpaper,margin=2cm]{{geometry}}
 \usepackage[table]{{xcolor}}
-\usepackage{{tabularx,array,enumitem}}
+\usepackage{{tabularx,array,enumitem,needspace}}
 \usepackage[most]{{tcolorbox}}
 \definecolor{{azul}}{{HTML}}{{1D3FCF}}
 \definecolor{{gris}}{{HTML}}{{E5E1D8}}
@@ -93,7 +97,7 @@ def main(slug):
 \setlength{{\parskip}}{{6pt}}
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
 \renewcommand{{\arraystretch}}{{1.35}}
-\newcommand{{\parte}}[3]{{\par\bigskip{{\color{{suave}}\textsf{{\footnotesize PARTE #1 DE #2}}}}\\[-2pt]{{\Large\bfseries\sffamily #3}}\par\nopagebreak}}
+\newcommand{{\parte}}[3]{{\par\bigskip\needspace{{7\baselineskip}}{{\color{{suave}}\textsf{{\footnotesize PARTE #1 DE #2}}}}\\[-2pt]{{\Large\bfseries\sffamily #3}}\par\nopagebreak}}
 \pagestyle{{plain}}
 \begin{{document}}
 {{\color{{azul}}\textsf{{\small\bfseries INGLÉS · RAÍCES Y ALAS · ESTUDIAR}}}}\par

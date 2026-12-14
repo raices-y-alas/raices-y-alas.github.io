@@ -405,3 +405,627 @@ lecciones:
           - ["thank you", "gracias"]
           - ["the", "el/la"]
           - ["this", "esto"]
+
+  - slug: ingles-cap-02-school-days
+    materia: ingles
+    capitulo: 2
+    pdf: 2026-2027/ingles/10-estudiar-cap-02-school-days.pdf
+    titulo: "Capítulo 2 · School Days: el verbo to be y tu información personal"
+    descripcion: Usa el verbo to be, los pronombres y los posesivos para presentarte y hablar de otros. Basado en el capítulo 2 del libro.
+    ideas:
+      - "En inglés el sujeto siempre se dice: It's interesting, nunca Is interesting."
+      - "To be es ser y estar a la vez: I'm Mexican, I'm tired."
+      - "La edad, el hambre o el frío van con to be: I'm sixteen, I'm hungry."
+      - "Respuesta corta sin contracción: Yes, I am. Nunca Yes, I'm."
+      - "His es de él y her es de ella, sin importar de qué cosa se hable."
+    partes:
+      - titulo: A new classmate
+        idioma: en
+        texto: |
+          **Daniel:** Hi! Are you a new student?
+
+          **Lucy:** Yes, I am. I'm Lucy. I'm from Canada.
+
+          **Daniel:** Nice to meet you, Lucy! I'm Daniel. I'm from Zacatecas. How old are you?
+
+          **Lucy:** I'm sixteen. What's your favorite subject?
+
+          **Daniel:** My favorite subject is biology. Our teacher is great.
+        traduccion: "Daniel: ¡Hola! ¿Eres alumna nueva? Lucy: Sí. Soy Lucy. Soy de Canadá. Daniel: ¡Mucho gusto, Lucy! Soy Daniel. Soy de Zacatecas. ¿Cuántos años tienes? Lucy: Tengo dieciséis. ¿Cuál es tu materia favorita? Daniel: Mi materia favorita es biología. Nuestra maestra es genial."
+      - titulo: Los pronombres
+        texto: |
+          Los pronombres son las palabras que usas en lugar del nombre de alguien: yo, tú, él, ella...
+
+          Hay dos detalles que no existen en español. **I** ("yo") siempre va con mayúscula, aunque esté a mitad de la oración. Y existe **it**, que se usa para cosas, animales, el clima o la hora. Un libro no es "he" ni "she": es **it**.
+        ejemplos:
+          - ["I", "yo"]
+          - ["you", "tú, usted o ustedes"]
+          - ["he / she", "él / ella"]
+          - ["it", "para cosas y animales"]
+          - ["we", "nosotros"]
+          - ["they", "ellos o ellas"]
+        pregunta: {libro: 3}
+      - titulo: El sujeto siempre se dice
+        texto: |
+          En español puedes decir "es interesante" o "soy de Zacatecas" sin decir quién. En inglés no se puede: **siempre** hay que poner el sujeto.
+
+          Este es uno de los errores más comunes de los hispanohablantes. Si no hay una persona, usa **it**: *It's cold* ("hace frío"), *It's three o'clock* ("son las tres").
+        ejemplos:
+          - ["It's interesting.", "Es interesante."]
+          - ["I'm from Zacatecas.", "Soy de Zacatecas."]
+          - ["It's cold today.", "Hoy hace frío."]
+        pregunta: {libro: 6}
+      - titulo: To be, ser y estar al mismo tiempo
+        texto: |
+          En español tienes que elegir entre "ser" y "estar". En inglés no: **to be** sirve para los dos. *I'm Mexican* es "soy mexicano" y *I'm tired* es "estoy cansado".
+
+          Casi siempre se usa la forma corta: **I'm**, **you're**, **he's**, **she's**, **it's**, **we're**, **they're**.
+        ejemplos:
+          - ["I am / I'm", "yo soy o estoy"]
+          - ["you are / you're", "tú eres o estás"]
+          - ["she is / she's", "ella es o está"]
+          - ["we are / we're", "nosotros somos o estamos"]
+          - ["they are / they're", "ellos son o están"]
+      - titulo: Lo que en español va con "tener"
+        texto: |
+          Aquí está una de las trampas más grandes. En inglés **la edad no se "tiene"**, se "es": *I'm sixteen*. Lo mismo pasa con el hambre, la sed, el frío, el calor y el miedo.
+
+          Si dices "I have sixteen", nadie te va a entender. Piensa así: en inglés "estás" con hambre y "eres" de dieciséis años.
+        ejemplos:
+          - ["I'm sixteen.", "Tengo dieciséis años."]
+          - ["I'm hungry.", "Tengo hambre."]
+          - ["I'm thirsty.", "Tengo sed."]
+          - ["I'm cold.", "Tengo frío."]
+          - ["I'm afraid.", "Tengo miedo."]
+        pregunta: {libro: 1}
+      - titulo: Decir que no
+        texto: |
+          Para negar con to be solo agregas **not** después del verbo. En la conversación se junta: **isn't** (is not) y **aren't** (are not). Con *I* solo existe **I'm not**.
+
+          Nunca uses "no" en medio de la oración: se dice *He isn't tired*, no "He no is tired".
+        ejemplos:
+          - ["I'm not tired.", "No estoy cansado."]
+          - ["She isn't at home.", "Ella no está en casa."]
+          - ["They aren't friends.", "No son amigos."]
+          - ["Biology isn't my favorite.", "Biología no es mi favorita."]
+        pregunta: {libro: 8}
+      - titulo: Preguntar y contestar corto
+        texto: |
+          Para hacer una pregunta, el verbo se pasa **antes** del sujeto: *You are a student* se vuelve *Are you a student?*
+
+          Contestar solo "Yes" o "No" suena brusco. Lo normal es una respuesta corta: **Yes, I am** o **No, I'm not**. Ojo: en la respuesta corta afirmativa **no** se usa la forma corta. Se dice *Yes, I am*, nunca "Yes, I'm".
+        ejemplos:
+          - ["Are you a student? Yes, I am.", "¿Eres estudiante? Sí."]
+          - ["Is she Mexican? No, she isn't.", "¿Es mexicana? No."]
+          - ["Is it expensive? Yes, it is.", "¿Es caro? Sí."]
+        pregunta: {libro: 2}
+      - titulo: Las palabras para preguntar
+        texto: |
+          Las preguntas con **What, Where, Who, How old** no se contestan con sí o no, sino con información. El orden es: palabra de pregunta + verbo + sujeto.
+
+          En inglés la pregunta muchas veces **termina** con la preposición. "¿De dónde eres?" se dice *Where are you from?* No digas "From where are you?"
+        ejemplos:
+          - ["What's your name?", "¿Cómo te llamas?"]
+          - ["Where are you from?", "¿De dónde eres?"]
+          - ["Who is your teacher?", "¿Quién es tu maestro?"]
+          - ["How old is your brother?", "¿Cuántos años tiene tu hermano?"]
+          - ["When is your birthday?", "¿Cuándo es tu cumpleaños?"]
+        pregunta: {libro: 4}
+      - titulo: Mi, tu, su
+        texto: |
+          Los posesivos dicen de quién es algo: **my**, **your**, **his**, **her**, **its**, **our**, **their**.
+
+          En español "su" sirve para todo y a veces no se entiende de quién hablas. En inglés depende del **dueño**: **his** si es de él y **her** si es de ella. "La mamá de él" es *his mother*; "el papá de ella" es *her father*.
+
+          Además, nunca cambian en plural (*my books*) y nunca llevan *the* antes.
+        ejemplos:
+          - ["my book, my books", "mi libro, mis libros"]
+          - ["his mother", "la mamá de él"]
+          - ["her father", "el papá de ella"]
+          - ["our school", "nuestra escuela"]
+          - ["their parents", "los papás de ellos"]
+        pregunta: {libro: 5}
+      - titulo: Se oyen igual, se escriben distinto
+        texto: |
+          Hay parejas que suenan igual pero no son lo mismo. Hasta los nativos se equivocan:
+
+          - **its** es "su" (de una cosa) y **it's** es *it is*.
+          - **your** es "tu" y **you're** es *you are*.
+          - **their** es "su" (de ellos) y **they're** es *they are*.
+
+          Truco: si puedes cambiarla por "it is", "you are" o "they are", lleva apóstrofo.
+        ejemplos:
+          - ["It's cold.", "Hace frío. (it is)"]
+          - ["The cat wants its toy.", "El gato quiere su juguete."]
+          - ["You're my friend.", "Eres mi amigo. (you are)"]
+          - ["They're in the library.", "Están en la biblioteca. (they are)"]
+      - titulo: Países y nacionalidades
+        texto: |
+          En inglés las nacionalidades y los idiomas **siempre** van con mayúscula: *Mexican*, *Spanish*, *English*. También los días y los meses.
+
+          Fíjate que el país y la nacionalidad casi siempre son palabras distintas: alguien de **France** es **French**.
+        ejemplos:
+          - ["Mexico, Mexican", "México, mexicano"]
+          - ["Canada, Canadian", "Canadá, canadiense"]
+          - ["the United States, American", "Estados Unidos, estadounidense"]
+          - ["Spain, Spanish", "España, español"]
+          - ["France, French", "Francia, francés"]
+          - ["Japan, Japanese", "Japón, japonés"]
+        pregunta: {libro: 7}
+      - titulo: Materias, profesiones y deportes
+        texto: |
+          Con estas palabras ya puedes hablar de ti. Recuerda que con las profesiones se usa **a** o **an**: *He's a doctor*, *She's an engineer*.
+
+          Para el estado civil: **single** es "soltero" (no "sencillo") y **married** es "casado".
+        ejemplos:
+          - ["Math, Biology, Chemistry", "matemáticas, biología, química"]
+          - ["P.E.", "educación física"]
+          - ["He's a doctor.", "Es médico."]
+          - ["She's an engineer.", "Es ingeniera."]
+          - ["soccer, basketball, swimming", "fútbol, básquetbol, natación"]
+          - ["I'm single.", "Soy soltero."]
+        pregunta: {libro: 9}
+      - titulo: Junta todo y preséntate
+        texto: |
+          Ya tienes todo para presentarte. Lee este modelo en voz alta y luego escribe el tuyo en tu libreta, cambiando los datos por los tuyos.
+
+          Después intenta presentar a otra persona. Solo cambias *I'm* por *He's* o *She's*, y *my* por *his* o *her*.
+        ejemplos:
+          - ["Hello! My name is Andrea.", "¡Hola! Me llamo Andrea."]
+          - ["I'm seventeen years old.", "Tengo diecisiete años."]
+          - ["I'm from Fresnillo, Zacatecas.", "Soy de Fresnillo, Zacatecas."]
+          - ["My favorite subjects are English and Chemistry.", "Mis materias favoritas son inglés y química."]
+          - ["This is my teacher. His name is Mr. Johnson.", "Este es mi maestro. Se llama Mr. Johnson."]
+
+  - slug: ingles-cap-03-people
+    materia: ingles
+    capitulo: 3
+    pdf: 2026-2027/ingles/11-estudiar-cap-03-people.pdf
+    titulo: "Capítulo 3 · People: la familia, cómo es la gente y el presente simple"
+    descripcion: Habla de tu familia, describe a las personas y usa el presente simple con do y does. Basado en el capítulo 3 del libro.
+    ideas:
+      - "Parents son tus papás, no tus parientes."
+      - "Ana's book es el libro de Ana: el dueño va primero, con 's."
+      - "Con he, she e it el verbo lleva -s: She lives in Monterrey."
+      - "Con does, la -s se va: She doesn't like pizza."
+      - "Like funciona al revés que gustar: I like dogs (me gustan los perros)."
+    partes:
+      - titulo: Family photos
+        idioma: en
+        texto: |
+          **Paola:** Who's this in the photo?
+
+          **Mateo:** That's my brother, Leo. He lives in Monterrey. He works in a bank.
+
+          **Paola:** He's very tall! Does he have children?
+
+          **Mateo:** Yes, he does. He has a daughter. She has curly hair and big brown eyes.
+        traduccion: "Paola: ¿Quién es este de la foto? Mateo: Es mi hermano, Leo. Vive en Monterrey. Trabaja en un banco. Paola: ¡Es muy alto! ¿Tiene hijos? Mateo: Sí. Tiene una hija. Tiene el pelo rizado y ojos grandes color café."
+      - titulo: La familia
+        texto: |
+          Ojo con **parents**: significa "papás" (papá y mamá), no "parientes". Los parientes en general son **relatives**.
+
+          Otra ayuda: **cousin** sirve para primo y para prima, y **children** puede ser "hijos" o "niños".
+        ejemplos:
+          - ["mother, father", "mamá, papá"]
+          - ["parents", "papás"]
+          - ["brother, sister", "hermano, hermana"]
+          - ["grandmother, grandfather", "abuela, abuelo"]
+          - ["uncle, aunt", "tío, tía"]
+          - ["cousin", "primo o prima"]
+        pregunta: {libro: 2}
+      - titulo: El libro de Ana
+        texto: |
+          Para decir de quién es algo, en inglés se pone primero el **dueño** con **'s** y luego la cosa. "El libro de Ana" se dice **Ana's book**.
+
+          Si el dueño es un plural que ya termina en s, solo se pone el apóstrofo: *my parents' house*. Con cosas se usa **of**: *the door of the house*.
+        ejemplos:
+          - ["Ana's book", "el libro de Ana"]
+          - ["my brother's car", "el coche de mi hermano"]
+          - ["my parents' house", "la casa de mis papás"]
+          - ["the children's toys", "los juguetes de los niños"]
+        pregunta: {libro: 3}
+      - titulo: Mascotas y animales
+        texto: |
+          Con las mascotas es común usar **he** o **she** en vez de *it*, porque son parte de la familia: *I have a dog. His name is Max.*
+        ejemplos:
+          - ["dog, cat, fish", "perro, gato, pez"]
+          - ["bird, rabbit, turtle", "pájaro, conejo, tortuga"]
+          - ["horse, cow, pig", "caballo, vaca, cerdo"]
+          - ["Do you have a pet?", "¿Tienes mascota?"]
+          - ["Yes, I have a dog. His name is Max.", "Sí, tengo un perro. Se llama Max."]
+      - titulo: Cómo es físicamente
+        texto: |
+          Hay dos formas de describir a alguien:
+
+          - Con **be** + cómo es: *She's tall and thin*.
+          - Con **have** + lo que tiene: *He has short black hair*.
+
+          El pelo se describe en este orden: largo, tipo y color (*long curly brown hair*). Y **hair** no tiene plural: *Her hair is long*.
+        ejemplos:
+          - ["She's tall and thin.", "Es alta y delgada."]
+          - ["He has short black hair.", "Tiene el pelo corto y negro."]
+          - ["She has long curly brown hair.", "Tiene el pelo largo, rizado y castaño."]
+          - ["He has blue eyes.", "Tiene ojos azules."]
+          - ["He wears glasses.", "Usa lentes."]
+        pregunta: {libro: 9}
+      - titulo: Cómo es su forma de ser
+        texto: |
+          Hay dos preguntas que se parecen mucho. **What does she look like?** pregunta por cómo se **ve**. **What is she like?** pregunta por cómo **es** su forma de ser.
+
+          Cuidado con los falsos amigos: **embarrassed** es "avergonzado" (no "embarazada", que es *pregnant*) y **sensible** es "sensato".
+        ejemplos:
+          - ["What is she like? She's friendly and funny.", "¿Cómo es ella? Es amigable y chistosa."]
+          - ["What does he look like? He's tall.", "¿Cómo es físicamente? Es alto."]
+          - ["shy, outgoing", "tímido, extrovertido"]
+          - ["kind, lazy, hard-working", "amable, flojo, trabajador"]
+          - ["embarrassed", "avergonzado"]
+        pregunta: {libro: 6}
+      - titulo: El cuerpo y la ropa
+        texto: |
+          Para hablar del cuerpo, en inglés se usa el posesivo y no el artículo: *I wash my hands* ("me lavo **las** manos").
+
+          Las prendas de dos partes van siempre en plural: **pants**, **jeans**, **glasses**. *My jeans are new*.
+        ejemplos:
+          - ["head, eyes, nose, mouth", "cabeza, ojos, nariz, boca"]
+          - ["hand, arm, leg, foot", "mano, brazo, pierna, pie"]
+          - ["I wash my hands.", "Me lavo las manos."]
+          - ["T-shirt, jacket, shoes", "playera, chamarra, zapatos"]
+          - ["My jeans are new.", "Mis jeans son nuevos."]
+      - titulo: El presente simple
+        texto: |
+          El presente simple sirve para lo que haces siempre o seguido: tus rutinas, tus gustos y cosas que son verdad.
+
+          Es fácil porque el verbo casi no cambia. La única regla importante: con **he**, **she** e **it** el verbo lleva **-s** al final. *I live*, pero *she lives*. Olvidar esa -s es el error más común en todos los niveles.
+        ejemplos:
+          - ["I live in Zacatecas.", "Vivo en Zacatecas."]
+          - ["She lives in Monterrey.", "Ella vive en Monterrey."]
+          - ["We like pizza.", "Nos gusta la pizza."]
+          - ["He works in a bank.", "Él trabaja en un banco."]
+        pregunta: {libro: 0}
+      - titulo: Cómo se escribe la -s
+        texto: |
+          Casi siempre solo agregas -s. Hay tres casos especiales:
+
+          - Si termina en -s, -sh, -ch, -x u -o, se agrega **-es**: *watches*, *goes*, *does*.
+          - Si termina en consonante + y, la y cambia a **-ies**: *study*, *studies*.
+          - **have** cambia a **has**.
+        ejemplos:
+          - ["work, works", "trabajar, trabaja"]
+          - ["watch, watches", "ver, ve"]
+          - ["go, goes", "ir, va"]
+          - ["study, studies", "estudiar, estudia"]
+          - ["have, has", "tener, tiene"]
+        pregunta: {libro: 7}
+      - titulo: Do y does para negar y preguntar
+        texto: |
+          Para negar o preguntar se usa una palabra ayudante: **do**, o **does** con he, she e it.
+
+          La regla de oro: **la -s solo va una vez**. Si ya pusiste *does*, el verbo se queda sin -s. Se dice *She doesn't like pizza* y *Does she live here?*
+        ejemplos:
+          - ["I don't like pizza.", "No me gusta la pizza."]
+          - ["She doesn't like pizza.", "A ella no le gusta la pizza."]
+          - ["Do you like pizza? Yes, I do.", "¿Te gusta la pizza? Sí."]
+          - ["Does she live here? No, she doesn't.", "¿Vive aquí? No."]
+          - ["Where does she live?", "¿Dónde vive?"]
+        pregunta: {libro: 1}
+      - titulo: Like, al revés que gustar
+        texto: |
+          En "me gustan los perros", quien hace la acción son los perros. En inglés es al revés: la persona es el sujeto. **I like dogs**.
+
+          Por eso "a ella le gusta" es **she likes**. Nunca digas "to her likes".
+        ejemplos:
+          - ["I like dogs.", "Me gustan los perros."]
+          - ["She likes music.", "A ella le gusta la música."]
+          - ["They don't like coffee.", "No les gusta el café."]
+      - titulo: To have y los plurales raros
+        texto: |
+          **Have** sirve para lo que tienes: cosas, familia y características. Con he, she e it se vuelve **has**: *She has two brothers*.
+
+          Algunos plurales no siguen la regla de la -s y hay que aprenderlos de memoria.
+        ejemplos:
+          - ["She has two brothers.", "Ella tiene dos hermanos."]
+          - ["man, men", "hombre, hombres"]
+          - ["woman, women", "mujer, mujeres"]
+          - ["child, children", "niño, niños"]
+          - ["person, people", "persona, personas"]
+          - ["foot, feet / tooth, teeth", "pie, pies / diente, dientes"]
+        pregunta: {libro: 4}
+
+  - slug: ingles-cap-04-my-home
+    materia: ingles
+    capitulo: 4
+    pdf: 2026-2027/ingles/12-estudiar-cap-04-my-home.pdf
+    titulo: "Capítulo 4 · My Home: la casa, there is y there are"
+    descripcion: Describe tu casa, di qué hay y dónde están las cosas, y usa this, that, some y any. Basado en el capítulo 4 del libro.
+    ideas:
+      - "There is va con una cosa y there are con varias. Hay nunca se dice con have."
+      - "In es dentro y on es encima: in the box, on the table."
+      - "This y these están cerca; that y those están lejos."
+      - "Some en afirmativas y any en negativas y preguntas."
+      - "Para ofrecer algo se usa some: Would you like some coffee?"
+    partes:
+      - titulo: A new apartment
+        idioma: en
+        texto: |
+          **Ben:** Welcome to my new apartment! Come in.
+
+          **Clara:** Wow, it's nice! Is there a balcony?
+
+          **Ben:** Yes, there is. It's next to the living room. And there are two bedrooms.
+
+          **Clara:** The kitchen is small, but it's very clean.
+
+          **Ben:** Are there any glasses? I want some juice.
+        traduccion: "Ben: ¡Bienvenida a mi departamento nuevo! Pasa. Clara: ¡Guau, está bonito! ¿Hay balcón? Ben: Sí, hay. Está junto a la sala. Y hay dos recámaras. Clara: La cocina es pequeña, pero está muy limpia. Ben: ¿Hay vasos? Quiero un poco de jugo."
+      - titulo: Los cuartos de la casa
+        texto: |
+          **Room** quiere decir "cuarto" en general, pero la recámara se llama **bedroom**. El baño de una casa es **bathroom**; el de un lugar público, en Estados Unidos, es **restroom**.
+        ejemplos:
+          - ["living room", "sala"]
+          - ["kitchen", "cocina"]
+          - ["bedroom", "recámara"]
+          - ["bathroom", "baño"]
+          - ["dining room", "comedor"]
+          - ["garden, garage", "jardín, cochera"]
+        pregunta: {libro: 7}
+      - titulo: Las cosas de la casa
+        texto: |
+          Recorre tu casa mentalmente y nombra lo que hay en cada cuarto. Si puedes, hazlo de verdad: camina y di en voz alta el nombre de cada cosa en inglés.
+        ejemplos:
+          - ["bed, pillow, closet", "cama, almohada, clóset"]
+          - ["sofa, armchair, rug", "sillón, sillón individual, tapete"]
+          - ["stove, fridge, sink", "estufa, refrigerador, fregadero"]
+          - ["shower, mirror, towel", "regadera, espejo, toalla"]
+          - ["table, chairs, lamp", "mesa, sillas, lámpara"]
+      - titulo: There is y there are
+        texto: |
+          En español "hay" nunca cambia: hay un libro, hay dos libros. En inglés depende de lo que sigue:
+
+          - **There is** (o *there's*) con una sola cosa.
+          - **There are** con dos o más.
+
+          Y nunca traduzcas "hay" con *have*. "There have" no existe.
+        ejemplos:
+          - ["There's a sofa.", "Hay un sillón."]
+          - ["There are two bedrooms.", "Hay dos recámaras."]
+          - ["There isn't a garage.", "No hay cochera."]
+          - ["There aren't any chairs.", "No hay sillas."]
+        pregunta: {libro: 1}
+      - titulo: Preguntar qué hay
+        texto: |
+          Para preguntar se voltea el orden: **Is there...?** o **Are there...?** Se contesta corto: *Yes, there is* o *No, there aren't*.
+
+          Para preguntar cuántos hay: **How many... are there?**
+        ejemplos:
+          - ["Is there a balcony? Yes, there is.", "¿Hay balcón? Sí."]
+          - ["Are there any windows? No, there aren't.", "¿Hay ventanas? No."]
+          - ["How many bedrooms are there?", "¿Cuántas recámaras hay?"]
+        pregunta: {libro: 9}
+      - titulo: In, on y under
+        texto: |
+          En español "en" sirve para todo. En inglés hay que elegir:
+
+          - **in** es **dentro**: *in the box*, *in the kitchen*.
+          - **on** es **encima, tocando**: *on the table*, *on the wall*.
+          - **under** es **debajo**.
+
+          Truco: piensa si la cosa está **adentro** de algo (*in*) o **apoyada sobre** algo (*on*). Un cuadro en la pared está *on the wall* porque está pegado a ella.
+        ejemplos:
+          - ["The milk is in the fridge.", "La leche está en el refrigerador."]
+          - ["The book is on the table.", "El libro está sobre la mesa."]
+          - ["The cat is under the bed.", "El gato está debajo de la cama."]
+        pregunta: {libro: 2}
+      - titulo: Más palabras para decir dónde
+        texto: |
+          Cuidado con **in front of**: es "delante de". Si algo está enfrente pero **al otro lado** de la calle, se dice **across from**.
+        ejemplos:
+          - ["next to", "junto a"]
+          - ["behind", "detrás de"]
+          - ["in front of", "delante de"]
+          - ["between", "entre"]
+          - ["above", "arriba de (sin tocar)"]
+          - ["The bank is across from the park.", "El banco está enfrente del parque, al otro lado."]
+        pregunta: {libro: 6}
+      - titulo: This, that, these, those
+        texto: |
+          Piensa en dos cosas: ¿está cerca o lejos?, ¿es una o son varias?
+
+          - Cerca: **this** (una) y **these** (varias).
+          - Lejos: **that** (una) y **those** (varias).
+
+          Al presentar a alguien o al hablar por teléfono también se usa *this*: *This is my friend Clara*.
+        ejemplos:
+          - ["This is my room.", "Este es mi cuarto."]
+          - ["These are my books.", "Estos son mis libros."]
+          - ["What's that?", "¿Qué es eso?"]
+          - ["Those shoes are expensive.", "Esos zapatos son caros."]
+          - ["Hi, this is Ben.", "Hola, habla Ben."]
+        pregunta: {libro: 3}
+      - titulo: Some y any
+        texto: |
+          Las dos quieren decir algo como "algunos" o "un poco de".
+
+          - **some** en oraciones afirmativas: *I want some juice*.
+          - **any** en negativas y preguntas: *Are there any glasses?*
+
+          Hay una excepción: cuando **ofreces** o **pides** algo, se usa *some* aunque sea pregunta: *Would you like some coffee?*
+        ejemplos:
+          - ["There are some photos on the wall.", "Hay unas fotos en la pared."]
+          - ["There aren't any chairs.", "No hay sillas."]
+          - ["Are there any glasses?", "¿Hay vasos?"]
+          - ["Would you like some coffee?", "¿Quieres café?"]
+        pregunta: {libro: 4}
+      - titulo: Cómo es una casa
+        texto: |
+          Estos adjetivos vienen en parejas de opuestos. Aprende las dos palabras juntas: así es más fácil recordarlas.
+        ejemplos:
+          - ["big, small", "grande, pequeño"]
+          - ["clean, dirty", "limpio, sucio"]
+          - ["tidy, messy", "ordenado, desordenado"]
+          - ["bright, dark", "luminoso, oscuro"]
+          - ["quiet, noisy", "tranquilo, ruidoso"]
+          - ["cheap, expensive", "barato, caro"]
+        pregunta: {libro: 8}
+      - titulo: Describe tu casa en cinco pasos
+        texto: |
+          Para describir un lugar sigue este orden: qué es y dónde está, qué hay, cómo es, dónde está cada cosa y qué opinas.
+
+          Escucha el modelo y luego escribe en tu libreta la descripción de tu casa siguiendo los mismos cinco pasos.
+        ejemplos:
+          - ["I live in a small house near the city center.", "Vivo en una casa pequeña cerca del centro."]
+          - ["There are two bedrooms and a kitchen.", "Hay dos recámaras y una cocina."]
+          - ["My bedroom is bright and comfortable.", "Mi recámara es luminosa y cómoda."]
+          - ["There's a big bed next to the window.", "Hay una cama grande junto a la ventana."]
+          - ["My favorite room is the kitchen.", "Mi cuarto favorito es la cocina."]
+
+  - slug: ingles-cap-05-food
+    materia: ingles
+    capitulo: 5
+    pdf: 2026-2027/ingles/13-estudiar-cap-05-food.pdf
+    titulo: "Capítulo 5 · Let's Get Some Food: comida, precios y cantidades"
+    descripcion: Pide comida con cortesía, di precios, usa how much y how many, y di qué tan seguido haces algo. Basado en el capítulo 5 del libro.
+    ideas:
+      - "I'd like es más cortés que I want."
+      - "How many con lo que se cuenta (apples) y how much con lo que no (milk)."
+      - "Hundred, thousand y million no llevan -s: two thousand."
+      - "Los años se leen de dos en dos: 2026 = twenty twenty-six."
+      - "Always, usually y never van antes del verbo: I always have breakfast."
+    partes:
+      - titulo: At the café
+        idioma: en
+        texto: |
+          **Waiter:** Hi, are you ready to order?
+
+          **Megan:** Yes. I'd like a cheese sandwich and an orange juice, please.
+
+          **Raúl:** Can I have a chicken salad? How much is the soup of the day?
+
+          **Waiter:** It's four fifty.
+
+          **Megan:** Can we have the check, please?
+        traduccion: "Mesero: Hola, ¿ya están listos para ordenar? Megan: Sí. Quisiera un sándwich de queso y un jugo de naranja, por favor. Raúl: ¿Me da una ensalada de pollo? ¿Cuánto cuesta la sopa del día? Mesero: Cuatro cincuenta. Megan: ¿Nos trae la cuenta, por favor?"
+      - titulo: Comida y bebida
+        texto: |
+          Una forma fácil de aprender estas palabras: la próxima vez que comas, di en inglés qué hay en tu plato.
+        ejemplos:
+          - ["bread, rice, beans", "pan, arroz, frijoles"]
+          - ["eggs, cheese, chicken", "huevos, queso, pollo"]
+          - ["apple, banana, orange", "manzana, plátano, naranja"]
+          - ["tomato, potato, onion", "jitomate, papa, cebolla"]
+          - ["water, milk, juice", "agua, leche, jugo"]
+          - ["breakfast, lunch, dinner", "desayuno, comida, cena"]
+      - titulo: Pedir con cortesía
+        texto: |
+          Decir **I want a coffee** en un restaurante suena brusco, casi como una orden. Lo cortés es **I'd like...** ("quisiera") o **Can I have...?** y siempre con **please**.
+        ejemplos:
+          - ["I'd like a coffee, please.", "Quisiera un café, por favor."]
+          - ["Can I have a chicken salad, please?", "¿Me da una ensalada de pollo, por favor?"]
+          - ["What do you recommend?", "¿Qué me recomienda?"]
+          - ["For here or to go?", "¿Para aquí o para llevar?"]
+          - ["Can we have the check, please?", "¿Nos trae la cuenta, por favor?"]
+        pregunta: {libro: 0}
+      - titulo: Una receta fácil
+        texto: |
+          Las recetas usan el verbo solo, sin sujeto, como una orden: **Chop** the onion. **Mix** the eggs.
+
+          Para unir los pasos se usa **first**, **then**, **next** y **finally**.
+        ejemplos:
+          - ["First, chop the onion.", "Primero, pica la cebolla."]
+          - ["Then, mix the eggs and the milk.", "Luego, mezcla los huevos y la leche."]
+          - ["Next, heat a little oil.", "Después, calienta un poco de aceite."]
+          - ["Finally, serve it hot.", "Al final, sírvelo caliente."]
+      - titulo: Números grandes
+        texto: |
+          **Hundred**, **thousand** y **million** no llevan -s cuando hay un número antes: *two thousand*, no "two thousands".
+
+          Otra diferencia: en inglés los miles se separan con **coma** y los decimales con **punto**. 1,500 es mil quinientos.
+        ejemplos:
+          - ["one hundred", "cien"]
+          - ["two hundred fifty", "doscientos cincuenta"]
+          - ["two thousand", "dos mil"]
+          - ["ten thousand", "diez mil"]
+          - ["one million", "un millón"]
+        pregunta: {libro: 4}
+      - titulo: Años y precios
+        texto: |
+          Los años se leen **de dos en dos**: 1998 es *nineteen ninety-eight* y 2026 es *twenty twenty-six*.
+
+          Los precios en la conversación se dicen cortos: $4.50 es *four fifty*.
+        ejemplos:
+          - ["nineteen ninety-eight", "1998"]
+          - ["twenty twenty-six", "2026"]
+          - ["four fifty", "$4.50"]
+          - ["How much is this T-shirt? It's fifteen dollars.", "¿Cuánto cuesta esta playera? Quince dólares."]
+        pregunta: {libro: 5}
+      - titulo: Lo que se cuenta y lo que no
+        texto: |
+          Algunas cosas se pueden contar: una manzana, dos manzanas. Otras no se cuentan directo, como el agua, la leche o el arroz. Esas no tienen plural ni llevan *a* o *an*.
+
+          Para contarlas se usa un recipiente o una medida: *a glass of water*, *a piece of cheese*.
+
+          Cuidado: algunas que en español sí se cuentan, en inglés no. **Bread**, **advice**, **homework** e **information** nunca llevan -s.
+        ejemplos:
+          - ["an apple, two apples", "una manzana, dos manzanas"]
+          - ["water, milk, rice", "agua, leche, arroz"]
+          - ["a glass of water", "un vaso de agua"]
+          - ["a piece of cheese", "un pedazo de queso"]
+          - ["a piece of advice", "un consejo"]
+        pregunta: {libro: 3}
+      - titulo: How much y how many
+        texto: |
+          Las dos quieren decir "cuánto" o "cuántos":
+
+          - **How many** con lo que se cuenta: *How many eggs?*
+          - **How much** con lo que no se cuenta: *How much milk?*
+
+          Y **How much is it?** sirve para preguntar el precio.
+        ejemplos:
+          - ["How many eggs do you need?", "¿Cuántos huevos necesitas?"]
+          - ["How much milk do you want?", "¿Cuánta leche quieres?"]
+          - ["How much is it?", "¿Cuánto cuesta?"]
+        pregunta: {libro: 1}
+      - titulo: Mucho, poco y algunos
+        texto: |
+          **A lot of** sirve para todo. **Many** (contables) y **much** (incontables) se usan más en negativas y preguntas.
+
+          Fíjate en la diferencia entre **a few** y **few**. *I have a few friends* es "tengo algunos amigos" (está bien). *I have few friends* es "tengo pocos amigos" (casi ninguno). Lo mismo pasa con **a little** y **little**.
+        ejemplos:
+          - ["There are a lot of apples.", "Hay muchas manzanas."]
+          - ["There isn't much milk.", "No hay mucha leche."]
+          - ["I have a few friends in Canada.", "Tengo algunos amigos en Canadá."]
+          - ["I have few friends.", "Tengo pocos amigos."]
+          - ["Add a little salt.", "Agrega un poco de sal."]
+        pregunta: {libro: 8}
+      - titulo: Qué tan seguido
+        texto: |
+          Estas palabras dicen qué tan seguido haces algo, de nunca a siempre. Van **antes** del verbo (*I always have breakfast*), pero **después** de to be (*He's usually late*).
+
+          **Never** ya es negativo. No digas "I don't never eat".
+        ejemplos:
+          - ["always", "siempre"]
+          - ["usually", "casi siempre"]
+          - ["often", "seguido"]
+          - ["sometimes", "a veces"]
+          - ["hardly ever", "casi nunca"]
+          - ["never", "nunca"]
+          - ["I always have breakfast.", "Siempre desayuno."]
+        pregunta: {libro: 6}
+      - titulo: How often
+        texto: |
+          Para preguntar qué tan seguido haces algo se usa **How often...?** Se contesta con una de las palabras anteriores o con *once a week* (una vez a la semana), *twice a month* (dos veces al mes) o *every day* (todos los días).
+        ejemplos:
+          - ["How often do you eat fast food?", "¿Qué tan seguido comes comida rápida?"]
+          - ["Once a week.", "Una vez a la semana."]
+          - ["Twice a month.", "Dos veces al mes."]
+          - ["I never eat meat.", "Nunca como carne."]
+        pregunta: {libro: 7}
+      - titulo: Sabores y productos de higiene
+        texto: |
+          Con estos adjetivos puedes decir cómo sabe la comida. *Hot* puede ser "caliente" o "picante"; para que no haya duda, picante también se dice **spicy**.
+        ejemplos:
+          - ["sweet, salty", "dulce, salado"]
+          - ["spicy", "picante"]
+          - ["delicious, healthy", "delicioso, saludable"]
+          - ["soap, shampoo, toothpaste", "jabón, champú, pasta de dientes"]
+          - ["toothbrush, towel", "cepillo de dientes, toalla"]
