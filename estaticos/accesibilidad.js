@@ -1,7 +1,7 @@
 /* Menú desplegable y panel de accesibilidad de todo el sitio.
    Los ajustes se guardan en el teléfono en "ra-ajustes" (los mismos que usa Juegos):
    letra (false | true | "xl"), tema (claro | oscuro | auto), contraste, lectura,
-   enlaces, sonido y anim. El script del <head> los aplica antes de pintar la página. */
+   enlaces, sonido, anim y facil (false | "atk" | "od": lectura fácil con Atkinson u OpenDyslexic). El script del <head> los aplica antes de pintar la página. */
 (function () {
   "use strict";
   var h = document.documentElement;
@@ -17,6 +17,8 @@
     h.classList.toggle("letra-xl", a.letra === "xl");
     h.classList.toggle("contraste", !!a.contraste);
     h.classList.toggle("lectura", !!a.lectura);
+    h.classList.toggle("facil", !!a.facil);
+    h.classList.toggle("facil-od", a.facil === "od");
     h.classList.toggle("enlaces-sub", !!a.enlaces);
     var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     h.classList.toggle("sin-anim", a.anim === false);
@@ -155,6 +157,9 @@
     cajaAcc.appendChild(grupo("letra", "Tamaño de letra",
       [[false, '<span style="font-size:.9em">A</span> Normal'], [true, '<span style="font-size:1.1em">A</span> Grande'], ["xl", '<span style="font-size:1.3em">A</span> Muy grande']],
       a.letra || false, function (v) { cambia("letra", v); }));
+    cajaAcc.appendChild(grupo("facil", "Lectura fácil (letra más clara y con más espacio)",
+      [[false, "Apagada"], ["atk", '<span style="font-family:\'Atkinson Hyperlegible\'">Aa</span> Clara'], ["od", '<span style="font-family:OpenDyslexic">Aa</span> Dislexia']],
+      a.facil || false, function (v) { cambia("facil", v); }));
     cajaAcc.appendChild(grupo("tema", "Colores de pantalla",
       [["claro", "☀️ Claro"], ["oscuro", "🌙 Oscuro"], ["auto", "🌓 Auto"]],
       a.tema || "claro", function (v) { cambia("tema", v); }));
@@ -191,5 +196,5 @@
   // Otra pestaña cambió los ajustes
   window.addEventListener("storage", function (e) { if (e.key === CLAVE) { aplica(); if (cajaAcc && !cajaAcc.hidden) pinta(); } });
 
-  window.RAAcc = { abre: function () { if (acc) setTimeout(function () { acc.abre(); window.scrollTo({ top: 0 }); }, 0); }, aplica: aplica, lee: lee };
+  window.RAAcc = { cambia: function (k, v) { var a = lee(); a[k] = v; guarda(a); aplica(); if (cajaAcc && !cajaAcc.hidden) pinta(); }, abre: function () { if (acc) setTimeout(function () { acc.abre(); window.scrollTo({ top: 0 }); }, 0); }, aplica: aplica, lee: lee };
 })();

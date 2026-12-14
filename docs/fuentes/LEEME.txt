@@ -1,2 +1,10 @@
 Archivo (archivo.woff2), de Omnibus-Type. Licencia SIL Open Font License 1.1: https://openfontlicense.org
 Fuente: https://fonts.google.com/specimen/Archivo
+
+Atkinson Hyperlegible (atkinson-400.woff2, atkinson-700.woff2), del Braille Institute. Licencia SIL Open Font License 1.1.
+Fuente: https://fonts.google.com/specimen/Atkinson+Hyperlegible
+Se usa en el modo «Lectura fácil».
+
+OpenDyslexic (opendyslexic-400.woff2, opendyslexic-700.woff2), de Abbie Gonzalez. Licencia SIL Open Font License 1.1
+(nombre reservado: OpenDyslexic). Fuente: https://opendyslexic.org (archivos tomados del paquete @fontsource/opendyslexic).
+Se usa en el modo «Lectura fácil» con la opción OpenDyslexic.

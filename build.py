@@ -268,6 +268,7 @@ MENU = [
         ("autores/index.html", "✍️", "Autores", "Quiénes escriben aquí"),
     ]),
     ("Aprende", [
+        ("estudiar.html", "🧠", "Estudiar", "Aprende a tu manera"),
         ("juegos.html", "🎮", "Juegos", "Repasa jugando desde el celular"),
         ("material.html", "📚", "Material", "Libros, apuntes y guías"),
         ("glosario.html", "🔤", "Glosario", "Palabras de ciencia explicadas"),
@@ -346,7 +347,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="{SITIO['nombre']}">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}}catch(e){{}}</script>
+<script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.facil)h.classList.add("facil");if(a.facil==="od")h.classList.add("facil-od");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}}catch(e){{}}</script>
 {extra}<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
 {css_ed}</head>
 <body>
@@ -355,6 +356,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
   <nav class="menu" aria-label="Menú principal">
     <a class="menu-top" href="{base}index.html">Inicio</a>
     <a class="menu-top" href="{base}trabajos.html">Trabajos</a>
+    <a class="menu-top" href="{base}estudiar.html">Estudiar</a>
     <a class="menu-top" href="{base}juegos.html">Juegos</a>
     <a class="menu-top" href="{base}material.html">Material</a>
     <button type="button" class="menu-boton" id="boton-menu" aria-expanded="false" aria-controls="menu-panel"><span aria-hidden="true">☰</span> <span class="solo-pc">Más</span><span class="solo-cel">Menú</span></button>
@@ -1339,6 +1341,159 @@ def construir_glosario(datos):
         encoding="utf-8")
 
 
+def construir_estudiar(datos):
+    """Sección «Estudiar»: el alumno elige materia, cómo quiere estudiar y qué se le dificulta, y el material
+    se adapta a él (estaticos/estudiar.js). Las clases en partes cortas van en estudiar/<slug>.html."""
+    materias = datos.get("materias", [])
+    nombres = {m["id"]: m["nombre"] for m in materias}
+    nombres["general"] = "Para todas las materias"
+    lecciones = datos.get("lecciones") or []
+    leidos_js = {}
+    for l in lecciones:
+        leidos_js[l["slug"]] = len(l.get("partes", []))
+    css = f'<link rel="stylesheet" href="{{base}}estudiar.css?v={version("estudiar.css")}">'
+    js = f'<script src="{{base}}estudiar.js?v={version("estudiar.js")}" defer></script>'
+    datos_js = {
+        "materias": [{"id": m["id"], "nombre": m["nombre"], "activa": bool(m.get("activa"))} for m in materias],
+        "dificultades": [{"id": d["id"], "texto": d["texto"], "ayuda": d.get("ayuda", ""), "ajustes": d.get("ajustes") or {}, "recomienda": d.get("recomienda") or []} for d in datos.get("dificultades", [])],
+        "modos": [{"id": m["id"], "nombre": m["nombre"]} for m in datos.get("modos", [])],
+        "lecciones": leidos_js,
+    }
+    script_datos = "<script>window.ESTUDIO=" + json.dumps(datos_js, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script>"
+
+    # --- Materias ---
+    chips_m = []
+    for m in materias:
+        if m.get("activa"):
+            chips_m.append(f'<button type="button" class="es-materia" data-materia="{esc(m["id"])}" aria-pressed="false"><span class="es-emoji" aria-hidden="true">{m.get("emoji", "")}</span><strong>{esc(m["nombre"])}</strong><small>{esc(m.get("texto", ""))}</small></button>')
+        else:
+            chips_m.append(f'<div class="es-materia es-pronto" aria-disabled="true"><span class="es-emoji" aria-hidden="true">{m.get("emoji", "")}</span><strong>{esc(m["nombre"])}</strong><small>{esc(m.get("texto", ""))}</small><span class="es-etq-pronto">Próximamente</span></div>')
+
+    # --- Dificultades ---
+    casillas = "".join(
+        f'<label class="es-casilla"><input type="checkbox" name="dif" value="{esc(d["id"])}"><span class="es-emoji" aria-hidden="true">{d.get("emoji", "")}</span><span>{esc(d["texto"])}</span></label>'
+        for d in datos.get("dificultades", []))
+
+    # --- Lecciones (tarjetas) ---
+    def tarjeta_leccion(l, base):
+        n = len(l.get("partes", []))
+        return (f'<a class="es-leccion" href="{base}estudiar/{esc(l["slug"])}.html" data-slug="{esc(l["slug"])}" data-materia="{esc(l.get("materia", "general"))}">'
+                f'<span class="es-leccion-materia">{esc(nombres.get(l.get("materia", "general"), ""))}</span>'
+                f'<strong>{esc(l["titulo"])}</strong><small>{esc(l.get("descripcion", ""))}</small>'
+                f'<span class="es-mini-barra" aria-hidden="true"><span style="width:0%"></span></span>'
+                f'<span class="es-leccion-avance">{n} partes cortas</span></a>')
+
+    def lista_lecciones(materia, base):
+        propias = [l for l in lecciones if l.get("materia") == materia]
+        if propias:
+            return "".join(tarjeta_leccion(l, base) for l in propias)
+        return f'<p class="es-vacio">Muy pronto vas a encontrar aquí las clases de {esc(nombres.get(materia, ""))} en partes cortas.</p>'
+
+    # --- Modos con sus recursos por materia ---
+    botones_modo, paneles = [], []
+    for m in datos.get("modos", []):
+        botones_modo.append(f'<button type="button" class="es-modo" role="tab" id="tab-{m["id"]}" aria-controls="modo-{m["id"]}" aria-selected="false" data-modo="{m["id"]}"><span class="es-emoji" aria-hidden="true">{m["emoji"]}</span><strong>{esc(m["nombre"])}</strong><span class="es-reco" hidden>Recomendado para ti</span></button>')
+        bloques = []
+        for mat in materias:
+            if not mat.get("activa"):
+                continue
+            items = []
+            for r in (m.get("recursos") or {}).get(mat["id"], []):
+                extra = ' data-ingles="1"' if r.get("juego_ingles") else ""
+                items.append(f'<a class="es-recurso" href="{esc(r["enlace"])}"{extra}><strong>{esc(r["titulo"])}</strong><small>{esc(r.get("texto", ""))}</small><span aria-hidden="true">→</span></a>')
+            if m["id"] == "lectura":
+                items.insert(0, f'<div class="es-lecciones">{lista_lecciones(mat["id"], "")}</div>')
+            if not items:
+                items.append('<p class="es-vacio">Muy pronto habrá material aquí.</p>')
+            bloques.append(f'<div class="es-recursos" data-materia="{esc(mat["id"])}">{"".join(items)}</div>')
+        paneles.append(f'<div class="es-panel" role="tabpanel" id="modo-{m["id"]}" aria-labelledby="tab-{m["id"]}" data-modo="{m["id"]}" hidden><p class="nota-reco">{esc(m.get("texto", ""))}</p>{"".join(bloques)}</div>')
+
+    generales = [l for l in lecciones if l.get("materia") == "general"]
+    guia = "".join(tarjeta_leccion(l, "") for l in generales)
+
+    contenido = f"""{css}<section class="autor es-cabeza">
+  <h1>Estudiar</h1>
+  <p>Aquí estudias a tu manera. Elige la materia, dinos qué se te dificulta y escoge cómo quieres aprender: escuchando, leyendo, con actividades, jugando o con cuestionarios. El material se acomoda a ti.</p>
+  <div class="es-herramientas">
+    <button type="button" class="es-boton-facil" data-facil aria-pressed="false">🔤 Lectura fácil</button>
+  </div>
+  {('<div class="es-guia">' + guia + '</div>') if guia else ''}
+</section>
+<section class="es-paso" id="materia">
+  <h2><span class="es-num">1</span> Elige tu materia</h2>
+  <div class="es-materias">{"".join(chips_m)}</div>
+</section>
+<section class="es-paso" id="dificultades">
+  <h2><span class="es-num">2</span> ¿Qué se te dificulta?</h2>
+  <p class="nota-reco">Marca todas las que te pasen. Nadie más lo ve: se guarda solo en este celular.</p>
+  <fieldset class="es-casillas"><legend class="solo-lectores">Lo que se me dificulta</legend>{casillas}</fieldset>
+  <div class="es-plan" id="es-plan" aria-live="polite" hidden></div>
+</section>
+<section class="es-paso" id="como">
+  <h2><span class="es-num">3</span> ¿Cómo quieres estudiar?</h2>
+  <p class="nota-reco" id="es-sin-materia">Primero elige una materia.</p>
+  <div class="es-modos" role="tablist" aria-label="Formas de estudiar">{"".join(botones_modo)}</div>
+  {"".join(paneles)}
+</section>
+{script_datos}{js}"""
+    (SALIDA / "estudiar.html").write_text(
+        pagina("Estudiar", contenido.replace("{base}", ""), "", "Estudia a tu manera: elige materia, marca qué se te dificulta y aprende escuchando, leyendo, con actividades, juegos o cuestionarios."),
+        encoding="utf-8")
+
+    # --- Cada clase en partes cortas ---
+    (SALIDA / "estudiar").mkdir(exist_ok=True)
+    for l in lecciones:
+        partes = l.get("partes", [])
+        total = len(partes)
+        secciones = []
+        for i, p in enumerate(partes):
+            en = p.get("idioma") == "en"
+            lang = ' lang="en"' if en else ""
+            trad = f'<details class="es-traduccion"><summary>Ver en español</summary><p>{esc(p["traduccion"])}</p></details>' if p.get("traduccion") else ""
+            preg = ""
+            if p.get("pregunta"):
+                q = p["pregunta"]
+                ops = "".join(f'<button type="button" class="es-op" data-i="{j}">{esc(o)}</button>' for j, o in enumerate(q["opciones"]))
+                preg = (f'<div class="es-pregunta" data-correcta="{int(q["correcta"])}" hidden><p class="es-pregunta-titulo">Para recordarlo mejor</p>'
+                        f'<p><strong>{esc(q["p"])}</strong></p><div class="es-ops">{ops}</div>'
+                        f'<p class="es-explica" hidden>{esc(q.get("explica", ""))}</p></div>')
+            secciones.append(f"""<section class="es-parte" id="parte-{i + 1}" data-i="{i}"{' data-idioma="en"' if en else ''}>
+  <p class="es-parte-num">Parte {i + 1} de {total}</p>
+  <h2{lang}>{esc(p['titulo'])}</h2>
+  <div class="es-texto"{lang}>{md_a_html(p.get('texto', ''))}</div>
+  {trad}
+  <div class="es-acciones">
+    <button type="button" class="es-escuchar no-leer" aria-pressed="false">🔊 Escuchar</button>
+    <button type="button" class="es-leido no-leer" aria-pressed="false">☐ Ya lo leí</button>
+  </div>
+  {preg}
+  <div class="es-navega no-leer" hidden><button type="button" class="boton-claro es-ant">← Anterior</button><button type="button" class="boton es-sig">Siguiente parte →</button></div>
+</section>""")
+        ideas = "".join(f"<li>{esc(x)}</li>" for x in l.get("ideas", []))
+        resumen = f'<details class="es-resumen" id="es-resumen"><summary>📌 Resumen: lo más importante</summary><ul>{ideas}</ul></details>' if ideas else ""
+        cuerpo = f"""{css}<article class="es-clase" data-slug="{esc(l['slug'])}" data-total="{total}">
+<a class="es-volver no-leer" href="../estudiar.html">← Estudiar</a>
+<p class="es-leccion-materia">{esc(nombres.get(l.get('materia', 'general'), ''))}</p>
+<h1>{esc(l['titulo'])}</h1>
+<div class="es-avance no-leer" role="progressbar" aria-label="Avance de la clase" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="0">
+  <span class="es-avance-barra"><span></span></span><span class="es-avance-texto">0 de {total} partes</span>
+</div>
+<div class="es-herramientas no-leer">
+  <button type="button" class="es-boton-facil" data-facil aria-pressed="false">🔤 Lectura fácil</button>
+  <button type="button" class="es-boton-una" aria-pressed="false">☝️ Una parte a la vez</button>
+  <button type="button" class="es-boton-enfoque" aria-pressed="false">🎯 Sin distracciones</button>
+</div>
+<div class="es-adaptado no-leer" id="es-adaptado" hidden></div>
+{resumen}
+<div class="es-partes">{''.join(secciones)}</div>
+<div class="es-fin no-leer" id="es-fin" hidden><p class="es-emoji" aria-hidden="true">🎉</p><h2>¡Terminaste la clase!</h2><p>Leíste las {total} partes. Ahora pon a prueba lo que aprendiste.</p><p><a class="boton" href="../estudiar.html#como">Elegir otra forma de estudiar</a></p></div>
+<div class="es-pausa no-leer" id="es-pausa" role="alertdialog" aria-labelledby="es-pausa-t" hidden><div><p class="es-emoji" aria-hidden="true">🌿</p><h2 id="es-pausa-t">Toma una pausa</h2><p>Llevas un buen rato estudiando. Levántate, estírate o toma agua durante un minuto.</p><button type="button" class="boton" id="es-pausa-ok">Listo, sigo</button></div></div>
+</article>
+{script_datos.replace('window.ESTUDIO', 'window.ESTUDIO')}{js}"""
+        (SALIDA / "estudiar" / f"{l['slug']}.html").write_text(
+            pagina(l["titulo"], cuerpo.replace("{base}", "../"), "../", l.get("descripcion", "")), encoding="utf-8")
+
+
 def construir_buscar(trabajos, material, noticias, convs):
     idx = []
     for t in trabajos:
@@ -1399,6 +1554,7 @@ def construir_buscar(trabajos, material, noticias, convs):
 # Íconos de línea propios para la fila «Explora» de la portada editorial.
 ED_ICONOS = {
     "trabajos": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    "estudiar": '<path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.4 12 6z"/><path d="M12 6v14.5"/>',
     "juegos": '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" fill="currentColor" stroke="none" opacity=".9"/>',
     "material": '<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
     "glosario": '<path d="M12 2c.6 5 1.9 8.4 10 10-8.1 1.6-9.4 5-10 10-.6-5-1.9-8.4-10-10 8.1-1.6 9.4-5 10-10z"/>',
@@ -1407,6 +1563,7 @@ ED_ICONOS = {
 }
 ED_EXPLORA = [
     ("trabajos", "trabajos.html", "Trabajos", "de alumnos"),
+    ("estudiar", "estudiar.html", "Estudiar", "a tu manera"),
     ("juegos", "juegos.html", "Juegos", "para repasar"),
     ("material", "material.html", "Material", "didáctico"),
     ("glosario", "glosario.html", "Glosario", "científico"),
@@ -1768,7 +1925,7 @@ def construir_sw():
     """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet.
     Los JS y CSS se guardan con la misma dirección que piden las páginas (?v=huella) para no bajarlos dos veces.
     No se guardan de antemano firebase.js (solo para salas y cuentas, que necesitan internet) ni clase.js (panel del docente)."""
-    paginas = ["./", "index.html", "juegos.html", "glosario.html", "sin-conexion.html"]
+    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "glosario.html", "sin-conexion.html"]
     archivos = ["favicon.svg", "manifest.webmanifest"]
     archivos += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
     for f in sorted(SALIDA.iterdir()):
@@ -1864,6 +2021,7 @@ def main():
     construir_juegos(cargar_yaml('juegos.yaml', {}))
     construir_creditos()
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
+    construir_estudiar(cargar_yaml('estudiar.yaml', {}))
     construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)

@@ -1,0 +1,211 @@
+# Sección «Estudiar» (estudiar.html). La arma build.py con construir_estudiar().
+# materias: la que tenga activa: true se puede elegir; las demás salen como «Próximamente».
+# modos: formas de estudiar. Cada modo tiene recursos por materia (id de la materia → lista).
+#   Un recurso lleva titulo, texto, enlace (relativo al sitio) y opcional juego_ingles: true
+#   (al abrirlo deja Inglés como materia de hoy en Juegos). Si una materia no tiene recursos en un modo,
+#   sale «Muy pronto».
+# dificultades: casillas que marca el alumno. «ajustes» dice cómo se adapta el material:
+#   una_parte (una parte a la vez), facil (lectura fácil: atk | od), escuchar (botón Escuchar grande),
+#   lento (voz más despacio), descanso (minutos entre pausas), repaso (pregunta al final de cada parte),
+#   traduccion (muestra la traducción de lo que está en inglés), resumen (resumen abierto al inicio),
+#   meta_corta (propone empezar con 5 minutos), sin_reloj (cuestionarios sin tiempo).
+#   «recomienda» sube esos modos al principio.
+# lecciones: clases en partes cortas. Cada una se publica en estudiar/<slug>.html.
+#   materia (id o "general"), titulo, descripcion, ideas (resumen de 3 a 5 ideas), partes
+#   (titulo, texto en Markdown, idioma: en si está en inglés, traduccion opcional, pregunta opcional
+#   {p, opciones, correcta (índice desde 0), explica}).
+
+materias:
+  - id: ingles
+    nombre: Inglés
+    emoji: "💬"
+    activa: true
+    texto: Vocabulario, gramática, lectura y pronunciación, del nivel A1 al C2.
+  - id: quimica
+    nombre: Química
+    emoji: "⚗️"
+    texto: Materia, átomos, tabla periódica y reacciones.
+  - id: desarrollo-sustentable
+    nombre: Desarrollo Sustentable
+    emoji: "🌎"
+    texto: Ambiente, sociedad y economía para cuidar el futuro.
+  - id: ecologia
+    nombre: Ecología y medio ambiente
+    emoji: "🌵"
+    texto: Seres vivos, ecosistemas y cómo cuidarlos.
+
+modos:
+  - id: audio
+    emoji: "🎧"
+    nombre: Escuchar
+    texto: Oye las explicaciones y practica tu oído. Sirve si te cansas de leer.
+    recursos:
+      ingles:
+        - titulo: Dictado en inglés
+          texto: Escucha frases y escríbelas. Puedes oírlas completas o frase por frase.
+          enlace: juegos.html#dictado
+          juego_ingles: true
+        - titulo: Pronuncia
+          texto: Lee en voz alta y el celular te dice si se entendió (funciona en Chrome).
+          enlace: juegos.html#pronuncia
+          juego_ingles: true
+        - titulo: Habla y gana
+          texto: Ves una imagen y dices la palabra en inglés.
+          enlace: juegos.html#habla
+          juego_ingles: true
+  - id: lectura
+    emoji: "📖"
+    nombre: Leer
+    texto: Clases en partes cortas, con botón Escuchar y barra de avance.
+    recursos:
+      ingles:
+        - titulo: Libro de inglés A1–C2
+          texto: El libro completo de la clase, en PDF.
+          enlace: material.html#libros
+  - id: actividades
+    emoji: "✏️"
+    nombre: Actividades
+    texto: Ejercicios para hacer a mano o en el celular, paso a paso.
+    recursos:
+      ingles:
+        - titulo: Escribe en inglés
+          texto: Ves una imagen y escribes la palabra.
+          enlace: juegos.html#escribe
+          juego_ingles: true
+        - titulo: Ordena la oración
+          texto: Acomoda las palabras para formar oraciones correctas.
+          enlace: juegos.html#ordena
+          juego_ingles: true
+        - titulo: Material de clase
+          texto: Apuntes y actividades de Inglés para descargar.
+          enlace: material.html#clases
+  - id: juegos
+    emoji: "🎮"
+    nombre: Juegos
+    texto: Repasa jugando. Ideal si te aburres rápido.
+    recursos:
+      ingles:
+        - titulo: Memorama
+          texto: Une cada palabra con su imagen.
+          enlace: juegos.html#memorama
+          juego_ingles: true
+        - titulo: Palabra secreta
+          texto: Adivina la palabra en 6 intentos.
+          enlace: juegos.html#palabra
+          juego_ingles: true
+        - titulo: Sopa de letras
+          texto: Encuentra el vocabulario escondido.
+          enlace: juegos.html#sopa
+          juego_ingles: true
+        - titulo: Todos los juegos
+          texto: Abre Juegos con Inglés como materia de hoy.
+          enlace: juegos.html
+          juego_ingles: true
+  - id: cuestionarios
+    emoji: "✅"
+    nombre: Cuestionarios
+    texto: Preguntas para saber cuánto dominas un tema.
+    recursos:
+      ingles:
+        - titulo: Examen de nivel A1–C2
+          texto: Descubre tu nivel de inglés. También hay repaso de verbos.
+          enlace: juegos.html#repaso
+        - titulo: Verdadero o falso
+          texto: Preguntas rápidas en 60 segundos.
+          enlace: juegos.html#vof
+          juego_ingles: true
+        - titulo: Repasa tus errores
+          texto: Vuelve a ver lo que fallaste, justo cuando toca repasarlo.
+          enlace: juegos.html#repasa
+
+dificultades:
+  - id: distraigo
+    emoji: "🦋"
+    texto: Me distraigo fácil
+    ayuda: Verás una parte a la vez, sin nada alrededor, y una pausa cada 10 minutos.
+    ajustes: {una_parte: true, descanso: 10, sin_distraccion: true}
+    recomienda: [juegos, audio]
+  - id: textos
+    emoji: "🤔"
+    texto: No entiendo los textos
+    ayuda: Se activa la lectura fácil, el resumen sale abierto al inicio y el botón Escuchar se hace más grande.
+    ajustes: {facil: atk, resumen: true, escuchar: true}
+    recomienda: [audio, lectura]
+  - id: retengo
+    emoji: "🧠"
+    texto: No retengo la información
+    ayuda: Al terminar cada parte te haremos una pregunta corta para que lo recuerdes mejor.
+    ajustes: {repaso: true, resumen: true}
+    recomienda: [cuestionarios, juegos]
+  - id: cansancio
+    emoji: "😮‍💨"
+    texto: Me canso de leer mucho
+    ayuda: Te sugerimos escuchar las clases y las partes se muestran de una en una.
+    ajustes: {una_parte: true, escuchar: true}
+    recomienda: [audio, juegos]
+  - id: letras
+    emoji: "🔀"
+    texto: Las letras se me revuelven al leer
+    ayuda: Se activa una letra pensada para la dislexia, con más espacio entre renglones.
+    ajustes: {facil: od, escuchar: true}
+    recomienda: [audio, lectura]
+  - id: empezar
+    emoji: "⏳"
+    texto: Me cuesta empezar a estudiar
+    ayuda: Te proponemos una meta pequeña, solo 5 minutos, y te marcamos por dónde empezar.
+    ajustes: {meta_corta: true}
+    recomienda: [juegos, actividades]
+  - id: nervios
+    emoji: "😰"
+    texto: Los exámenes me dan nervios
+    ayuda: Practica sin reloj y sin calificación. Primero repasa, luego pruébate.
+    ajustes: {sin_reloj: true, repaso: true}
+    recomienda: [actividades, cuestionarios]
+  - id: ingles
+    emoji: "👂"
+    texto: Me cuesta entender el inglés
+    ayuda: Lo que está en inglés se lee más despacio y verás su traducción al español.
+    ajustes: {lento: true, traduccion: true, escuchar: true}
+    recomienda: [audio, lectura]
+
+lecciones:
+  - slug: como-estudiar-aqui
+    materia: general
+    titulo: Cómo estudiar en esta sección
+    descripcion: Una guía corta para aprovechar las clases en partes, el botón Escuchar y la lectura fácil.
+    ideas:
+      - Cada clase viene en partes cortas. Al terminar una, márcala con «Ya lo leí».
+      - La barra de arriba te dice cuánto llevas.
+      - El botón Escuchar lee cada parte en voz alta.
+      - La lectura fácil cambia la letra para que leas sin esfuerzo.
+    partes:
+      - titulo: Por qué en partes cortas
+        texto: |
+          Leer un texto largo de corrido cansa, sobre todo si te distraes fácil. Por eso aquí cada clase está dividida en partes que se leen en uno o dos minutos.
+
+          Lee una parte, piensa un momento en lo que dice y luego toca **Ya lo leí**. Tu avance se guarda en este celular, así que puedes dejarla a medias y volver después.
+      - titulo: El botón Escuchar
+        texto: |
+          Cada parte tiene un botón **🔊 Escuchar**. Lo lee en voz alta con la voz de tu celular. Puedes escuchar mientras sigues el texto con la vista, o solo escuchar si te cansa leer.
+
+          Si una parte está en inglés, el celular la lee con voz en inglés. Pruébalo en la siguiente parte.
+        pregunta:
+          p: ¿Qué hace el botón Escuchar?
+          opciones: [Traduce el texto, Lee la parte en voz alta, Borra tu avance]
+          correcta: 1
+          explica: Lee la parte con la voz de tu celular. En inglés usa voz en inglés.
+      - titulo: Try it in English
+        idioma: en
+        texto: |
+          Hello! This is a short text in English. Press the button to listen to it. You can read and listen at the same time.
+        traduccion: ¡Hola! Este es un texto corto en inglés. Toca el botón para escucharlo. Puedes leer y escuchar al mismo tiempo.
+      - titulo: Hazla a tu medida
+        texto: |
+          En la página de Estudiar puedes marcar qué se te dificulta: si te distraes, si no entiendes los textos o si se te olvida lo que lees. Las clases cambian según lo que marques. Por ejemplo, si te distraes, verás una sola parte a la vez.
+
+          También puedes activar la **lectura fácil** con el botón de arriba o desde **Aa** en el menú.
+        pregunta:
+          p: ¿Dónde marcas lo que se te dificulta?
+          opciones: [En la página de Estudiar, En Juegos, En el glosario]
+          correcta: 0
+          explica: En Estudiar, en la parte «¿Qué se te dificulta?».

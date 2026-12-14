@@ -32,6 +32,22 @@ html.contraste .tarjeta, html.contraste .juego-tile, html.contraste button, html
 html.contraste :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 html.lectura body { font-family: Verdana, "Atkinson Hyperlegible", "DejaVu Sans", Tahoma, sans-serif; letter-spacing: .03em; word-spacing: .12em; line-height: 1.85; }
 html.lectura p, html.lectura li { max-width: 70ch; }
+/* Lectura fácil (botón Aa y sección Estudiar): letra más grande, más aire y una letra fácil de leer.
+   facil-atk = Atkinson Hyperlegible; facil-od = OpenDyslexic. Las letras solo se descargan si se usan. */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fuentes/atkinson-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fuentes/atkinson-700.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fuentes/opendyslexic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fuentes/opendyslexic-700.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+html.facil, html.ed.facil { --letra: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif; font-size: 115%; }
+html.facil.letra-grande { font-size: 125%; }
+html.facil.letra-xl { font-size: 140%; }
+html.facil-od, html.ed.facil-od { --letra: "OpenDyslexic", "Atkinson Hyperlegible", Verdana, sans-serif; }
+html.facil body, html.ed.facil body, html.facil h1, html.facil h2, html.facil h3, html.facil button, html.facil input, html.facil textarea { font-family: var(--letra); }
+html.facil body { line-height: 1.9; letter-spacing: .035em; word-spacing: .16em; }
+html.facil-od body { letter-spacing: 0; word-spacing: .1em; line-height: 1.95; }
+html.facil h1, html.facil h2, html.facil h3, html.ed.facil h1, html.ed.facil h2, html.ed.facil h3 { letter-spacing: 0; font-stretch: 100%; line-height: 1.25; text-transform: none; }
+html.facil main p, html.facil main li { max-width: 62ch; text-align: left; hyphens: none; }
+html.facil main p + p { margin-top: 1.1em; }
 html.enlaces-sub main a:not(.boton):not(.juego-tile):not(.ajuste), html.enlaces-sub .pie a { text-decoration: underline !important; text-underline-offset: 3px; }
 
 * { box-sizing: border-box; }
