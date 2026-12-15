@@ -2592,3 +2592,863 @@ lecciones:
           - ["She's old enough to drive.", "Ya tiene edad para manejar."]
           - ["We don't have enough money.", "No tenemos suficiente dinero."]
           - ["too much sugar, too many people", "demasiada azúcar, demasiada gente"]
+  - slug: ingles-cap-16-telling-stories
+    materia: ingles
+    capitulo: 16
+    pdf: 2026-2027/ingles/24-estudiar-cap-16-telling-stories.pdf
+    titulo: "Capítulo 16 · Telling Stories: contar historias, peticiones y used to"
+    descripcion: Cuenta una historia en orden con first, then y eventually, pide favores y ofrece ayuda con cortesía, y habla de tus hábitos de niño con used to y would. Basado en el capítulo 16 del libro.
+    ideas:
+      - "Eventually significa «al final», no «eventualmente»."
+      - "A Would you mind...? se contesta No para decir que sí: No, not at all."
+      - "«¿Quieres que te ayude?» es Do you want me to help you?, nunca want that I."
+      - "Used to sirve para acciones y estados; would solo para acciones que se repetían."
+      - "After y before pueden ir con -ing: After finishing school, she moved."
+    partes:
+      - titulo: A trip to remember
+        idioma: en
+        texto: |
+          **Andrea:** How was your trip to Vancouver? You didn't post anything!
+
+          **Kevin:** It was a bit of an adventure. As soon as we landed, the airline told us they had lost my suitcase.
+
+          **Kevin:** First, I filled in a form. Then a really kind woman at the desk asked, "Would you like me to call your hotel?" Eventually, they found it two days later.
+
+          **Andrea:** At least you got it back. Did you visit your grandparents?
+
+          **Kevin:** Yes! I used to spend every summer with them when I was little. We would go fishing every morning.
+
+          **Andrea:** That sounds lovely. Would you mind showing me some photos?
+
+          **Kevin:** Not at all. Here, take a look.
+        traduccion: "Andrea: ¿Qué tal tu viaje a Vancouver? ¡No publicaste nada! Kevin: Fue toda una aventura. En cuanto aterrizamos, la aerolínea nos dijo que habían perdido mi maleta. Primero llené un formulario. Luego una señora muy amable del mostrador me preguntó: «¿Quiere que llame a su hotel?». Al final, la encontraron dos días después. Andrea: Al menos la recuperaste. ¿Visitaste a tus abuelos? Kevin: ¡Sí! De niño pasaba todos los veranos con ellos. Íbamos a pescar todas las mañanas. Andrea: Suena precioso. ¿Te molestaría enseñarme algunas fotos? Kevin: Para nada. Toma, mira."
+      - titulo: El pasado simple en un vistazo
+        texto: |
+          - Afirmativo, igual para todos: *I worked*, *I went*.
+          - Negativo y pregunta con *did* + verbo base: *I didn't go*, *Where did you go?*
+          - To be: *was* y *were*.
+          - Si *who* o *what* es el sujeto, no va *did*: *Who called?*
+
+          Y el sujeto siempre se dice, aunque sea *it*: *It was raining*.
+        ejemplos:
+          - ["Where did you go last summer?", "¿A dónde fuiste el verano pasado?"]
+          - ["I didn't post anything.", "No publiqué nada."]
+          - ["Who called?", "¿Quién llamó?"]
+          - ["It was raining, so we stayed home.", "Estaba lloviendo, así que nos quedamos en casa."]
+        pregunta: {libro: 9}
+      - titulo: Cuenta en orden
+        texto: |
+          Estas palabras ordenan una historia: unas para empezar, otras para el medio y otras para el final. Úsalas al principio de la oración, con coma.
+        ejemplos:
+          - ["First, One day, Last summer,", "Primero, Un día, El verano pasado,"]
+          - ["Then, Next, After that, Later,", "Luego, Después, Después de eso, Más tarde,"]
+          - ["Suddenly,", "De repente,"]
+          - ["Finally, Eventually, In the end,", "Por último, Al final, Al final,"]
+      - titulo: Eventually y at last
+        texto: |
+          **Eventually** es un falso amigo. No significa "eventualmente" (de vez en cuando), sino **al final**, después de mucho tiempo o de un proceso.
+
+          **At last** expresa alivio después de esperar: *At last you're here!*
+        ejemplos:
+          - ["Eventually, they found my suitcase.", "Al final encontraron mi maleta."]
+          - ["At last you're here! I waited for hours.", "¡Por fin llegas! Te esperé horas."]
+          - ["I go to the movies from time to time.", "Eventualmente voy al cine."]
+        pregunta: {libro: 1}
+      - titulo: When, as soon as, until
+        texto: |
+          Estas palabras unen dos partes de una historia:
+
+          - **as soon as**: en cuanto.
+          - **until**: hasta que.
+          - **before** y **after** pueden ir con una oración o con -ing: *After finishing school, she moved to Canada.*
+          - **while** con el continuo: *While I was cooking, the lights went out.*
+        ejemplos:
+          - ["As soon as we landed, they told us the bad news.", "En cuanto aterrizamos, nos dieron la mala noticia."]
+          - ["After finishing school, she moved to Canada.", "Después de terminar la escuela, se mudó a Canadá."]
+          - ["We waited until the rain stopped.", "Esperamos hasta que paró la lluvia."]
+          - ["I was cooking when the lights went out.", "Estaba cocinando cuando se fue la luz."]
+        pregunta: {libro: 4}
+      - titulo: Pedir de forma cortés
+        texto: |
+          Entre más formal la situación, más larga la petición:
+
+          - *Can you pass me the salt?* (informal)
+          - *Could you send me the file?* (neutral)
+          - *Would you mind closing the door?* (cortés)
+          - *I was wondering if you could help me.* (muy cortés)
+          - *Could you possibly lend me your notes?* (muy cortés)
+        ejemplos:
+          - ["Can you pass me the salt? Sure!", "¿Me pasas la sal? ¡Claro!"]
+          - ["Could you send me the file? Of course.", "¿Me podrías mandar el archivo? Claro."]
+          - ["I was wondering if you could help me.", "Me preguntaba si me podría ayudar."]
+          - ["Could you possibly lend me your notes?", "¿Habría manera de que me prestaras tus apuntes?"]
+          - ["I'm afraid I can't, sorry.", "Me temo que no puedo, perdón."]
+        pregunta: {libro: 5}
+      - titulo: Would you mind...?
+        texto: |
+          **Mind** significa "importar" o "molestar". Por eso, para decir que **sí** harás el favor, contestas **no**: *Would you mind waiting? No, not at all* (no me molesta, claro que espero).
+
+          Si contestas *Yes!*, estás diciendo que sí te molesta.
+        ejemplos:
+          - ["Would you mind waiting? No, not at all.", "¿Le molestaría esperar? Para nada."]
+          - ["Would you mind closing the door? No problem.", "¿Te molesta cerrar la puerta? No hay problema."]
+          - ["Would you mind if I opened the window? Go ahead.", "¿Le molesta si abro la ventana? Adelante."]
+        pregunta: {libro: 0}
+      - titulo: Ofrecer ayuda
+        texto: |
+          Para ofrecerte a hacer algo: **Would you like me to** + verbo. En inglés no se dice "Would you like that I call...".
+
+          "¿Quieres que te ayude?" es **Do you want me to help you?**
+        ejemplos:
+          - ["Would you like me to call a taxi? That would be great.", "¿Quiere que le pida un taxi? Sería genial."]
+          - ["Do you want me to help? Don't worry, I can manage.", "¿Quieres que te ayude? No te preocupes, puedo solo."]
+          - ["Shall I open the window? Yes, please.", "¿Abro la ventana? Sí, por favor."]
+          - ["Let me help you with that. Thanks a lot!", "Déjame ayudarte con eso. ¡Muchas gracias!"]
+          - ["I'll carry that for you.", "Yo te lo llevo."]
+        pregunta: {libro: 2}
+      - titulo: Shall I...?
+        texto: |
+          **Shall I...?** es una forma británica de ofrecer ayuda. No es una pregunta sobre el futuro: es un ofrecimiento.
+        ejemplos:
+          - ["Shall I open the window?", "¿Abro la ventana?"]
+          - ["Shall I call you later?", "¿Te llamo más tarde?"]
+        pregunta: {libro: 7}
+      - titulo: Used to y would
+        texto: |
+          Los dos hablan de algo que se repetía en el pasado y ya no pasa: *When I was a kid, I used to go fishing* o *I would go fishing*.
+
+          La diferencia: **used to** sirve para acciones y para estados (*I used to have long hair*). **Would** solo sirve para acciones que se repetían. "I would have long hair" está mal.
+        ejemplos:
+          - ["I used to have long hair.", "Tenía el pelo largo."]
+          - ["We used to live in Puebla.", "Vivíamos en Puebla."]
+          - ["We would go fishing every morning.", "Íbamos a pescar todas las mañanas."]
+        pregunta: {libro: 3}
+      - titulo: Would para contar recuerdos
+        texto: |
+          *Would* es muy común al contar recuerdos. Normalmente primero se usa *used to* para poner la escena y luego *would* para lo que pasaba. Equivale a "íbamos", "nadábamos". No es el condicional.
+        ejemplos:
+          - ["We used to visit my grandparents every summer.", "Visitábamos a mis abuelos cada verano."]
+          - ["We would swim in the river.", "Nadábamos en el río."]
+          - ["Grandpa would tell us stories.", "El abuelo nos contaba historias."]
+  - slug: ingles-cap-17-habits
+    materia: ingles
+    capitulo: 17
+    pdf: 2026-2027/ingles/25-estudiar-cap-17-habits.pdf
+    titulo: "Capítulo 17 · Habits: comida, compras, medidas y cuantificadores"
+    descripcion: Compra comida y ropa en inglés, cuenta lo que no se cuenta con a bottle of o a piece of, entiende libras y pulgadas, y usa some, any, no y none. Basado en el capítulo 17 del libro.
+    ideas:
+      - "Lo que no se cuenta se cuenta con un recipiente: two loaves of bread, a piece of advice."
+      - "News, advice, luggage y homework van en singular: The news is good."
+      - "Los números en adjetivo no llevan plural: a ten-year-old boy."
+      - "No hay doble negación: I didn't see anybody, nunca I didn't see nobody."
+      - "Hardly any es «casi nada»: There's hardly any oil left."
+    partes:
+      - titulo: At the supermarket
+        idioma: en
+        texto: |
+          **Mom:** Have we got everything on the list? We need a carton of milk, a dozen eggs and two pounds of chicken.
+
+          **Daniel:** Got them. How much rice do we need?
+
+          **Mom:** Just one bag. There's still some at home. Oh, and we don't have any olive oil.
+
+          **Daniel:** There's hardly any left on the shelf. Only a couple of bottles, and they're pretty expensive.
+
+          **Mom:** Never mind. How many cans of tuna did you put in the cart?
+
+          **Daniel:** Too many, I think. Eight! I'll put a few back.
+
+          **Cashier:** That'll be eighty-four fifty. Would you like a bag?
+        traduccion: "Mamá: ¿Ya tenemos todo lo de la lista? Necesitamos un cartón de leche, una docena de huevos y dos libras de pollo. Daniel: Ya están. ¿Cuánto arroz necesitamos? Mamá: Solo una bolsa. Todavía hay en casa. Ah, y no tenemos nada de aceite de oliva. Daniel: Casi no queda en el estante. Solo un par de botellas, y están bastante caras. Mamá: No importa. ¿Cuántas latas de atún pusiste en el carrito? Daniel: Demasiadas, creo. ¡Ocho! Voy a regresar algunas. Cajera: Son ochenta y cuatro cincuenta. ¿Quiere una bolsa?"
+      - titulo: Hábitos de comida
+        texto: |
+          Ojo con las papas. En Estados Unidos, **chips** son papas de bolsa y **French fries** son papas a la francesa. En Reino Unido es al revés: las de bolsa son *crisps* y las francesas son *chips*.
+        ejemplos:
+          - ["dairy products, grains, protein", "lácteos, cereales, proteína"]
+          - ["a balanced diet, processed food", "una dieta equilibrada, comida procesada"]
+          - ["go on a diet, skip a meal", "ponerse a dieta, saltarse una comida"]
+          - ["I have a sweet tooth.", "Soy goloso."]
+          - ["We eat out on Fridays.", "Comemos fuera los viernes."]
+        pregunta: {libro: 5}
+      - titulo: Pasatiempos
+        texto: |
+          **Take up** es empezar un pasatiempo y **be into** es que algo te guste mucho.
+        ejemplos:
+          - ["I took up baking during the pandemic.", "Empecé con la repostería en la pandemia."]
+          - ["Now I'm really into it.", "Ahora me encanta."]
+          - ["gardening, knitting, board games", "jardinería, tejer, juegos de mesa"]
+          - ["I'm a beginner, not an expert.", "Soy principiante, no experto."]
+        pregunta: {libro: 9}
+      - titulo: Recipientes
+        texto: |
+          Lo que no se cuenta (leche, arroz, aceite) se cuenta con el recipiente donde viene.
+        ejemplos:
+          - ["a bottle of water, a can of tuna", "una botella de agua, una lata de atún"]
+          - ["a carton of milk, a jar of honey", "un cartón de leche, un frasco de miel"]
+          - ["a box of cereal, a bag of rice", "una caja de cereal, una bolsa de arroz"]
+          - ["a pack of gum, a tube of toothpaste", "un paquete de chicles, un tubo de pasta de dientes"]
+        pregunta: {libro: 1}
+      - titulo: Pedazos y porciones
+        texto: |
+          Lo que no se cuenta no lleva *a* ni número directo. "Two breads" está mal: se dice **two loaves of bread**. "An advice" está mal: se dice **a piece of advice**.
+        ejemplos:
+          - ["a piece of cake, a piece of advice", "un pedazo de pastel, un consejo"]
+          - ["a slice of pizza, a loaf of bread", "una rebanada de pizza, una pieza de pan"]
+          - ["two loaves of bread", "dos piezas de pan"]
+          - ["a bar of chocolate, a bar of soap", "una barra de chocolate, una barra de jabón"]
+          - ["a bunch of bananas, a head of lettuce", "un racimo de plátanos, una lechuga"]
+          - ["a pinch of salt", "una pizca de sal"]
+        pregunta: {libro: 0}
+      - titulo: De compras
+        texto: |
+          En Estados Unidos el precio de la etiqueta casi nunca incluye el impuesto (**sales tax**): se suma en la caja, así que pagas un poco más.
+        ejemplos:
+          - ["I'm just looking, thanks.", "Solo estoy viendo, gracias."]
+          - ["Do you have this in a medium?", "¿Lo tiene en mediana?"]
+          - ["Can I try it on?", "¿Me lo puedo probar?"]
+          - ["It's too tight. It's too loose.", "Me queda apretado. Me queda flojo."]
+          - ["Is it on sale? It's thirty percent off.", "¿Está en oferta? Tiene treinta por ciento de descuento."]
+          - ["I'd like to return this. Can I get a refund?", "Quisiera devolver esto. ¿Me pueden reembolsar?"]
+        pregunta: {libro: 8}
+      - titulo: Medidas de Estados Unidos
+        texto: |
+          En Estados Unidos se usan pulgadas, pies, millas, libras y galones. Una libra es casi medio kilo; una milla es 1.6 km.
+
+          Cuando el número va como adjetivo **no lleva plural**: *a ten-year-old boy*, *a five-minute walk*, *a two-liter bottle*.
+        ejemplos:
+          - ["He's six feet tall.", "Mide 1.83 metros."]
+          - ["The beach is two miles away.", "La playa está a tres kilómetros."]
+          - ["two pounds of chicken", "casi un kilo de pollo"]
+          - ["It's eighty-six degrees today.", "Hoy estamos a 30 grados."]
+          - ["a ten-year-old boy", "un niño de diez años"]
+        pregunta: {libro: 4}
+      - titulo: Contables e incontables
+        texto: |
+          - Contables: tienen plural y llevan *a* o *an*. Se pregunta con **How many**.
+          - Incontables: no tienen plural ni *a*. Se pregunta con **How much**.
+          - Los dos usan **some** en afirmativo y **any** en preguntas y negativas.
+        ejemplos:
+          - ["an apple, some apples", "una manzana, unas manzanas"]
+          - ["some rice, any rice?", "algo de arroz, ¿hay arroz?"]
+          - ["How many cookies? How much rice?", "¿Cuántas galletas? ¿Cuánto arroz?"]
+      - titulo: Incontables en inglés, contables en español
+        texto: |
+          Estas palabras no llevan *a* ni plural, y van con verbo en singular: **advice**, **information**, **news**, **furniture**, **luggage**, **homework**, **traffic**, **weather**, **money**, **hair**.
+        ejemplos:
+          - ["The news is good.", "Las noticias son buenas."]
+          - ["My luggage is heavy.", "Mis maletas pesan mucho."]
+          - ["Can you give me some advice?", "¿Me das un consejo?"]
+          - ["There's a lot of traffic today.", "Hay mucho tráfico hoy."]
+        pregunta: {libro: 3}
+      - titulo: Palabras con dos sentidos
+        texto: |
+          Algunas palabras cambian de sentido si llevan *a* o no: *a coffee* es una taza de café y *coffee* es la bebida; *a chicken* es el animal y *chicken* es la carne.
+        ejemplos:
+          - ["a coffee, coffee", "un café, el café"]
+          - ["a paper, paper", "un periódico o ensayo, papel"]
+          - ["a glass, glass", "un vaso, vidrio"]
+          - ["a chicken, chicken", "una gallina, pollo (carne)"]
+      - titulo: Some, any, no y none
+        texto: |
+          - **no** = *not any*, con verbo afirmativo: *There's no milk* = *There isn't any milk*.
+          - **none** va sola, como respuesta: *How many eggs are there? None.*
+          - **any** en afirmativo es "cualquier": *You can take any seat.*
+
+          En inglés no hay doble negación. "No vi a nadie" es *I didn't see anybody* o *I saw nobody*, nunca "I didn't see nobody".
+        ejemplos:
+          - ["There's no milk.", "No hay leche."]
+          - ["How many eggs are there? None.", "¿Cuántos huevos hay? Ninguno."]
+          - ["I didn't see anybody.", "No vi a nadie."]
+          - ["You can take any seat.", "Puedes sentarte en cualquier lugar."]
+          - ["somebody, anything, nowhere, everybody", "alguien, cualquier cosa, ningún lugar, todos"]
+        pregunta: {libro: 6}
+      - titulo: Cuánto hay
+        texto: |
+          - **plenty of**: de sobra.
+          - **a couple of**: un par.
+          - **several**: varios.
+          - **hardly any**: casi nada.
+          - **too much** (incontables) y **too many** (contables): demasiado.
+          - **enough**: suficiente.
+        ejemplos:
+          - ["There's plenty of food for everyone.", "Hay comida de sobra para todos."]
+          - ["Only a couple of bottles left.", "Solo quedan un par de botellas."]
+          - ["There's hardly any oil left.", "Casi no queda aceite."]
+          - ["You put too much salt in it.", "Le pusiste demasiada sal."]
+          - ["We don't have enough chairs.", "No tenemos suficientes sillas."]
+          - ["I've read several of her books.", "He leído varios de sus libros."]
+  - slug: ingles-cap-18-fact-or-fiction
+    materia: ingles
+    capitulo: 18
+    pdf: 2026-2027/ingles/26-estudiar-cap-18-fact-or-fiction.pdf
+    titulo: "Capítulo 18 · Fact or Fiction?: crimen, misterio y el pasado continuo"
+    descripcion: Habla del cuerpo y las lesiones, del crimen y los misterios, y cuenta una historia con el pasado continuo y el pasado simple. Basado en el capítulo 18 del libro.
+    ideas:
+      - "Rob es robar a una persona o un lugar; steal es robar una cosa: Someone stole my phone."
+      - "El pasado continuo es «estaba haciendo»: I was watching a movie."
+      - "When va con la acción corta y while con la larga: The phone rang while I was sleeping."
+      - "Know, want y need no van en continuo ni en pasado: I knew the answer."
+      - "Algunos plurales vienen del latín y el griego: crisis, crises; phenomenon, phenomena."
+    partes:
+      - titulo: The police interview
+        idioma: en
+        texto: |
+          **Detective:** Where were you at ten o'clock last night, Mr. Hall?
+
+          **Mr. Hall:** I was watching a movie at home with my wife.
+
+          **Detective:** Really? Your neighbor says she saw you outside. She says you were carrying a large bag.
+
+          **Mr. Hall:** Oh, that! I was taking out the trash. It only took a minute.
+
+          **Detective:** And what were you doing while the alarm at the jewelry store was ringing?
+
+          **Mr. Hall:** I told you. I was sitting on my sofa. I didn't hear anything.
+
+          **Detective:** Then why did we find these gloves in your trash can?
+        traduccion: "Detective: ¿Dónde estaba usted anoche a las diez, señor Hall? Sr. Hall: Estaba viendo una película en casa con mi esposa. Detective: ¿En serio? Su vecina dice que lo vio afuera. Dice que usted cargaba una bolsa grande. Sr. Hall: ¡Ah, eso! Estaba sacando la basura. Solo me tomó un minuto. Detective: ¿Y qué hacía usted mientras sonaba la alarma de la joyería? Sr. Hall: Ya le dije. Estaba sentado en mi sillón. No oí nada. Detective: Entonces, ¿por qué encontramos estos guantes en su bote de basura?"
+      - titulo: El cuerpo
+        texto: |
+          Partes del cuerpo para el nivel B2. "Muñeca" de la mano es **wrist**; la muñeca de juguete es *doll*.
+        ejemplos:
+          - ["forehead, cheek, chin", "frente, mejilla, barbilla"]
+          - ["eyebrow, eyelash", "ceja, pestaña"]
+          - ["wrist, elbow, thumb, fingernail", "muñeca, codo, pulgar, uña"]
+          - ["ankle, heel", "tobillo, talón"]
+          - ["chest, waist, hip, thigh", "pecho, cintura, cadera, muslo"]
+      - titulo: Lesiones
+        texto: |
+          - **hurt** es general y también sirve para sentimientos: *She hurt my feelings.*
+          - **injure** es para accidentes y deportes: *He injured his knee.*
+          - **wound** es con un arma: *The soldier was wounded.*
+        ejemplos:
+          - ["I broke my arm.", "Me rompí el brazo."]
+          - ["She sprained her ankle.", "Se torció el tobillo."]
+          - ["My back hurts.", "Me duele la espalda."]
+          - ["She hurt my feelings.", "Hirió mis sentimientos."]
+          - ["He injured his knee playing soccer.", "Se lastimó la rodilla jugando futbol."]
+          - ["a bruise, a scar, a black eye", "un moretón, una cicatriz, un ojo morado"]
+        pregunta: {libro: 9}
+      - titulo: Rob y steal
+        texto: |
+          En español "robar" sirve para todo. En inglés no:
+
+          - **rob** a una persona o un lugar: *They robbed a bank.*
+          - **steal** una cosa: *Someone stole my phone.* "Someone robbed my phone" está mal.
+
+          Las formas de *steal* son *steal, stole, stolen*.
+        ejemplos:
+          - ["They robbed a bank last night.", "Asaltaron un banco anoche."]
+          - ["Someone stole my phone.", "Alguien se robó mi teléfono."]
+          - ["They stole a million dollars from the bank.", "Robaron un millón de dólares del banco."]
+        pregunta: {libro: 0}
+      - titulo: Delitos y delincuentes
+        texto: |
+          Cada delito tiene su nombre y su delincuente. **Thief** tiene un plural irregular: *thieves*.
+        ejemplos:
+          - ["robbery, robber", "asalto, asaltante"]
+          - ["theft, thief, thieves", "robo, ladrón, ladrones"]
+          - ["burglary, burglar, break into a house", "robo a casa, ladrón de casas, meterse a robar"]
+          - ["shoplifting, shoplifter", "robo en tiendas, ladrón de tiendas"]
+          - ["kidnapping, fraud, vandalism", "secuestro, fraude, vandalismo"]
+        pregunta: {libro: 1}
+      - titulo: La justicia
+        texto: |
+          **Alibi** es la coartada: la prueba de que estabas en otro lugar cuando pasó el delito.
+        ejemplos:
+          - ["commit a crime, be arrested", "cometer un delito, ser arrestado"]
+          - ["a suspect, a witness, an alibi", "un sospechoso, un testigo, una coartada"]
+          - ["evidence, clues, a trial", "pruebas, pistas, un juicio"]
+          - ["a fine, community service", "una multa, servicio comunitario"]
+          - ["go to prison, a life sentence", "ir a la cárcel, cadena perpetua"]
+          - ["He was found guilty.", "Lo declararon culpable."]
+        pregunta: {libro: 7}
+      - titulo: Misterios
+        texto: |
+          Palabras para leer o escribir una historia de misterio. Un **hoax** es un engaño o una farsa.
+        ejemplos:
+          - ["solve a case, a clue, a fingerprint", "resolver un caso, una pista, una huella digital"]
+          - ["disappear, vanish", "desaparecer, esfumarse"]
+          - ["a ghost, a haunted house", "un fantasma, una casa embrujada"]
+          - ["spooky, creepy", "escalofriante, que da miedo"]
+          - ["a legend, a hoax", "una leyenda, una farsa"]
+        pregunta: {libro: 8}
+      - titulo: El pasado continuo
+        texto: |
+          Se forma con **was** o **were** + verbo con **-ing**: *I was watching TV*, *We were walking*. Equivale a "estaba haciendo" y a muchos usos del copretérito.
+
+          - Negativo: *She wasn't sleeping.*
+          - Pregunta: *Were you driving?*
+        ejemplos:
+          - ["At ten p.m. I was watching a movie.", "A las diez de la noche estaba viendo una película."]
+          - ["She wasn't sleeping.", "Ella no estaba dormida."]
+          - ["What were you doing?", "¿Qué estabas haciendo?"]
+          - ["It was raining and the wind was blowing.", "Estaba lloviendo y soplaba el viento."]
+      - titulo: Una acción larga y una corta
+        texto: |
+          En una historia, el pasado continuo es la acción larga (lo que estaba pasando) y el pasado simple es la acción corta que la interrumpe.
+
+          - **when** va con la acción corta: *I was sleeping when the alarm went off.*
+          - **while** va con la acción larga: *The alarm went off while I was sleeping.*
+        ejemplos:
+          - ["I was taking a shower when the phone rang.", "Me estaba bañando cuando sonó el teléfono."]
+          - ["The alarm went off while I was sleeping.", "La alarma sonó mientras dormía."]
+          - ["While I was cooking, my brother was playing video games.", "Mientras yo cocinaba, mi hermano jugaba videojuegos."]
+        pregunta: {libro: 2}
+      - titulo: Dos acciones seguidas
+        texto: |
+          Si una acción pasó después de la otra, las dos van en pasado simple: *When the alarm went off, I woke up* (primero la alarma, luego desperté).
+
+          Compara: *When I arrived, they were eating* (ya estaban comiendo) y *When I arrived, they ate* (empezaron a comer cuando llegué).
+        ejemplos:
+          - ["When the alarm went off, I woke up.", "Cuando sonó la alarma, me desperté."]
+          - ["When I arrived, they were eating.", "Cuando llegué, estaban comiendo."]
+          - ["When I arrived, they ate.", "Cuando llegué, se pusieron a comer."]
+        pregunta: {libro: 3}
+      - titulo: Verbos de estado en pasado
+        texto: |
+          Los verbos de estado (*know*, *want*, *believe*, *own*, *need*, *like*) tampoco van en continuo en pasado.
+        ejemplos:
+          - ["I knew the answer.", "Sabía la respuesta."]
+          - ["She wanted to leave.", "Ella quería irse."]
+          - ["We needed more time.", "Necesitábamos más tiempo."]
+        pregunta: {libro: 4}
+      - titulo: Plurales irregulares
+        texto: |
+          Algunos vienen del latín y del griego: *crisis* da **crises**, *phenomenon* da **phenomena**, *criterion* da **criteria**, *cactus* da **cacti**.
+
+          Otros no cambian: *deer*, *species*, *series*.
+        ejemplos:
+          - ["thief, thieves; life, lives", "ladrón, ladrones; vida, vidas"]
+          - ["goose, geese; ox, oxen", "ganso, gansos; buey, bueyes"]
+          - ["crisis, crises; analysis, analyses", "crisis; análisis"]
+          - ["phenomenon, phenomena; criterion, criteria", "fenómeno, fenómenos; criterio, criterios"]
+          - ["one deer, two deer", "un venado, dos venados"]
+        pregunta: {libro: 5}
+      - titulo: Parecen plurales y no lo son
+        texto: |
+          **News**, **physics**, **mathematics** y **economics** van con verbo en singular. **Police** siempre va en plural.
+        ejemplos:
+          - ["Physics is my favorite subject.", "La física es mi materia favorita."]
+          - ["The police are investigating.", "La policía está investigando."]
+          - ["The data shows a big change.", "Los datos muestran un gran cambio."]
+        pregunta: {libro: 6}
+  - slug: ingles-cap-19-experiences
+    materia: ingles
+    capitulo: 19
+    pdf: 2026-2027/ingles/27-estudiar-cap-19-experiences.pdf
+    titulo: "Capítulo 19 · Experiences: el presente perfecto"
+    descripcion: Habla de tus experiencias con el presente perfecto, di desde cuándo haces algo con for y since, usa already, yet y just, y elige entre presente perfecto y pasado. Basado en el capítulo 19 del libro.
+    ideas:
+      - "«Vivo aquí desde 2016» es I've lived here since 2016, nunca I live here since 2016."
+      - "For con un periodo (for ten years) y since con un punto de inicio (since 2016)."
+      - "«Acabo de comer» es I've just eaten."
+      - "Been to es que fuiste y regresaste; gone to es que sigues allá."
+      - "Si dices cuándo (yesterday, in 2019), va pasado simple: I visited Canada in 2019."
+    partes:
+      - titulo: A job interview
+        idioma: en
+        texto: |
+          **Interviewer:** So, Ms. Vega, have you ever worked in a restaurant before?
+
+          **Ana:** Yes, I have. I've worked in two. I started as a waitress when I was eighteen.
+
+          **Interviewer:** And how long have you worked at your current job?
+
+          **Ana:** I've been there for three years, since I graduated from culinary school.
+
+          **Interviewer:** Have you ever managed a team?
+
+          **Ana:** Not yet, but I've just finished a course in restaurant management. I got my certificate last month.
+
+          **Interviewer:** Excellent. Have you already seen our menu?
+
+          **Ana:** Yes, I have. I've never tried Peruvian food, but I'd love to learn.
+        traduccion: "Entrevistador: Entonces, señorita Vega, ¿ha trabajado antes en un restaurante? Ana: Sí. He trabajado en dos. Empecé de mesera a los dieciocho. Entrevistador: ¿Y cuánto tiempo lleva en su trabajo actual? Ana: Llevo tres años ahí, desde que me gradué de la escuela de gastronomía. Entrevistador: ¿Alguna vez ha dirigido un equipo? Ana: Todavía no, pero acabo de terminar un curso de administración de restaurantes. Recibí mi certificado el mes pasado. Entrevistador: Excelente. ¿Ya vio nuestro menú? Ana: Sí. Nunca he probado la comida peruana, pero me encantaría aprender."
+      - titulo: Cómo se forma
+        texto: |
+          **have** o **has** + participio: *I've worked*, *She's worked*.
+
+          En los verbos regulares el participio es igual al pasado (*worked*). Los irregulares tienen su propia forma, la tercera columna: *go, went, gone*; *see, saw, seen*; *eat, ate, eaten*.
+        ejemplos:
+          - ["I've worked in two restaurants.", "He trabajado en dos restaurantes."]
+          - ["She hasn't finished.", "Ella no ha terminado."]
+          - ["Have you eaten? Yes, I have.", "¿Ya comiste? Sí."]
+          - ["go, went, gone; see, saw, seen", "ir; ver"]
+          - ["do, did, done; write, wrote, written", "hacer; escribir"]
+      - titulo: He's gone o he's going
+        texto: |
+          *He's* puede ser *he is* o *he has*. Fíjate en el verbo que sigue: si es participio, es *has*; si termina en -ing, es *is*.
+        ejemplos:
+          - ["He's gone.", "Se ha ido (he has)."]
+          - ["He's going.", "Va para allá (he is)."]
+          - ["She's finished her homework.", "Ya terminó su tarea (she has)."]
+        pregunta: {libro: 9}
+      - titulo: Experiencias de la vida
+        texto: |
+          El presente perfecto habla de experiencias sin decir cuándo pasaron.
+
+          **Ever** (alguna vez) se usa en preguntas y **never** (nunca) en oraciones afirmativas. Los dos van entre *have* y el participio. **Before** va al final.
+        ejemplos:
+          - ["Have you ever eaten insects?", "¿Alguna vez has comido insectos?"]
+          - ["No, I've never eaten insects.", "No, nunca he comido insectos."]
+          - ["She has visited Europe three times.", "Ha visitado Europa tres veces."]
+          - ["I've seen this movie before.", "Ya he visto esta película."]
+      - titulo: Been y gone
+        texto: |
+          - **has been to**: fue y ya regresó (es una experiencia).
+          - **has gone to**: fue y sigue allá.
+
+          "¿Has ido a...?" se dice **Have you been to...?**, no "Have you gone to...?".
+        ejemplos:
+          - ["She has been to Paris.", "Ha ido a París (y ya regresó)."]
+          - ["She has gone to Paris.", "Se fue a París (sigue allá)."]
+          - ["Have you ever been to New York?", "¿Alguna vez has ido a Nueva York?"]
+        pregunta: {libro: 4}
+      - titulo: For y since
+        texto: |
+          Para algo que empezó en el pasado y sigue ahora:
+
+          - **for** + un periodo: *for three years*, *for two hours*, *for ages*.
+          - **since** + el momento en que empezó: *since 2020*, *since Monday*, *since I was a child*.
+
+          Para preguntar: *How long have you lived here?*
+        ejemplos:
+          - ["I've lived here for ten years.", "Llevo diez años viviendo aquí."]
+          - ["I've lived here since 2016.", "Vivo aquí desde 2016."]
+          - ["How long have you worked here?", "¿Cuánto tiempo llevas trabajando aquí?"]
+          - ["I've known her since I was a child.", "La conozco desde que era niño."]
+        pregunta: {libro: 0}
+      - titulo: El error más común
+        texto: |
+          En español usamos el presente: "vivo aquí desde 2016", "estudio inglés desde hace dos años". En inglés eso está mal con el presente simple.
+
+          "Llevo", "desde" y "desde hace" se dicen con **presente perfecto + for o since**.
+        ejemplos:
+          - ["I've lived here since 2016.", "Vivo aquí desde 2016."]
+          - ["I've studied English for two years.", "Estudio inglés desde hace dos años."]
+          - ["We've been friends for ages.", "Somos amigos desde hace muchísimo."]
+        pregunta: {libro: 2}
+      - titulo: Already, yet y just
+        texto: |
+          - **already** (ya, antes de lo esperado) va antes del participio: *I've already finished.*
+          - **yet** va al final. En negativas es "todavía" y en preguntas es "ya": *I haven't finished yet. Have you finished yet?*
+          - **just** (acabar de) va antes del participio: *I've just eaten.*
+
+          En inglés de Estados Unidos también se oyen con pasado: *I just saw him*. En exámenes, mejor el presente perfecto.
+        ejemplos:
+          - ["I've already finished.", "Ya terminé."]
+          - ["I haven't finished yet.", "Todavía no termino."]
+          - ["Have you finished yet?", "¿Ya terminaste?"]
+          - ["I've just eaten.", "Acabo de comer."]
+        pregunta: {libro: 6}
+      - titulo: Perfecto o pasado
+        texto: |
+          - **Presente perfecto**: sin decir cuándo, o algo que sigue ahora. Va con *ever*, *never*, *already*, *yet*, *for*, *since*, *this week*.
+          - **Pasado simple**: un momento terminado. Va con *yesterday*, *last year*, *ago*, *in 2010*.
+
+          Si dices cuándo, usa pasado: "I have seen him yesterday" está mal.
+        ejemplos:
+          - ["I've been to Canada.", "He ido a Canadá."]
+          - ["I went to Canada in 2019.", "Fui a Canadá en 2019."]
+          - ["I've worked here for two years.", "Llevo dos años trabajando aquí (sigo)."]
+          - ["I worked there for two years.", "Trabajé ahí dos años (ya no)."]
+        pregunta: {libro: 5}
+      - titulo: Así se platica
+        texto: |
+          En una conversación se empieza con el presente perfecto (la experiencia) y se sigue con el pasado (los detalles).
+        ejemplos:
+          - ["Have you ever been to Mexico?", "¿Has ido a México?"]
+          - ["Yes, I have. I went there last year.", "Sí. Fui el año pasado."]
+          - ["Did you like it? I loved it!", "¿Te gustó? ¡Me encantó!"]
+      - titulo: Lugares y cocina
+        texto: |
+          Verbos para una receta y lugares de la ciudad que no viste en el capítulo 7.
+        ejemplos:
+          - ["town hall, courthouse, embassy", "ayuntamiento, juzgado, embajada"]
+          - ["playground, parking lot", "área de juegos, estacionamiento"]
+          - ["grill, roast, steam", "asar, hornear, cocer al vapor"]
+          - ["stir, peel, slice, season", "revolver, pelar, rebanar, sazonar"]
+      - titulo: Escuela y trabajo
+        texto: |
+          Falsos amigos de la escuela:
+
+          - **career** es trayectoria profesional; la carrera de la universidad es *degree* o *major*.
+          - **college** en Estados Unidos es la universidad, no el colegio.
+          - **assist** es ayudar; asistir a clase es **attend** class.
+          - **lecture** es una conferencia; la lectura es *reading*.
+        ejemplos:
+          - ["apply to university, get a scholarship", "solicitar ingreso a la universidad, conseguir una beca"]
+          - ["pass an exam, fail an exam", "aprobar un examen, reprobar un examen"]
+          - ["I attend class every day.", "Asisto a clase todos los días."]
+          - ["apply for a job, job interview, résumé", "solicitar un trabajo, entrevista, currículum"]
+          - ["hire, fire, get a raise", "contratar, despedir, recibir un aumento"]
+        pregunta: {libro: 7}
+  - slug: ingles-cap-20-perfect-passive
+    materia: ingles
+    capitulo: 20
+    pdf: 2026-2027/ingles/28-estudiar-cap-20-perfect-passive.pdf
+    titulo: "Capítulo 20 · Tiempos perfectos y voz pasiva (ampliación B2)"
+    descripcion: Ordena el pasado con had, di cuánto tiempo llevas haciendo algo, usa la voz pasiva y di que mandaste hacer algo con have something done. Basado en el capítulo 20 del libro.
+    ideas:
+      - "Had + participio es «había hecho»: the train had left (ya se había ido)."
+      - "Have been + -ing es «llevo... haciendo»: I've been studying English for five years."
+      - "La pasiva es be + participio: The painting was stolen."
+      - "Muchos «se» del español van en pasiva: English is spoken here."
+      - "«Me corté el pelo» en la estética es I had my hair cut."
+    partes:
+      - titulo: A bad start to the day
+        idioma: en
+        texto: |
+          **Lucía:** You look exhausted. What happened?
+
+          **Max:** When I got to the station, the train had already left. I'd been waiting for the bus for forty minutes before I gave up.
+
+          **Lucía:** Oh no. And your car?
+
+          **Max:** It's being repaired. The brakes were damaged in that storm last week. I'm having them replaced.
+
+          **Lucía:** You've been having a terrible week!
+
+          **Max:** Tell me about it. And my presentation has been moved to this afternoon!
+        traduccion: "Lucía: Te ves agotado. ¿Qué pasó? Max: Cuando llegué a la estación, el tren ya se había ido. Llevaba cuarenta minutos esperando el camión cuando me rendí. Lucía: ¡No! ¿Y tu coche? Max: Lo están reparando. Los frenos se dañaron en la tormenta de la semana pasada. Me los están cambiando. Lucía: ¡Has tenido una semana terrible! Max: ¡Ni me digas! ¡Y me cambiaron la presentación para esta tarde!"
+      - titulo: El pasado perfecto
+        texto: |
+          **had** + participio dice que algo pasó **antes** de otra cosa en el pasado. Equivale a "había hecho".
+
+          *When I got to the station, the train had already left*: primero se fue el tren y luego llegué yo.
+        ejemplos:
+          - ["When I got to the station, the train had left.", "Cuando llegué a la estación, el tren ya se había ido."]
+          - ["She hadn't eaten all day.", "No había comido en todo el día."]
+          - ["Had you ever seen snow before?", "¿Habías visto nieve antes?"]
+        pregunta: {libro: 0}
+      - titulo: Cuándo hace falta
+        texto: |
+          Si el orden ya se entiende (con *before* o *after*), basta con el pasado simple: *After I finished, I went home.*
+
+          Pero compara:
+
+          - *When I arrived, she left.* Se fue después de que llegué.
+          - *When I arrived, she had left.* Ya se había ido cuando llegué.
+        ejemplos:
+          - ["When I arrived, she left.", "Cuando llegué, ella se fue."]
+          - ["When I arrived, she had left.", "Cuando llegué, ella ya se había ido."]
+          - ["By the time we got there, the movie had started.", "Para cuando llegamos, la película ya había empezado."]
+      - titulo: Llevo un rato haciéndolo
+        texto: |
+          **have/has been** + -ing habla de algo que empezó antes y sigue ahora, o que acaba de terminar. Pone la atención en cuánto ha durado.
+
+          Compara: *I've written three emails* (el resultado) y *I've been writing emails all morning* (la actividad).
+        ejemplos:
+          - ["I've been studying English for five years.", "Llevo cinco años estudiando inglés."]
+          - ["It's been raining all day.", "Ha estado lloviendo todo el día."]
+          - ["You look tired. I've been running.", "Te ves cansado. Estuve corriendo."]
+          - ["I've been writing emails all morning.", "Llevo toda la mañana escribiendo correos."]
+      - titulo: Llevaba un rato haciéndolo
+        texto: |
+          **had been** + -ing es una acción larga que duró hasta un momento del pasado: "llevaba... haciendo".
+
+          Con verbos de estado no va el continuo: *I've known him for years*, no "I've been knowing".
+        ejemplos:
+          - ["I'd been waiting for forty minutes when the bus arrived.", "Llevaba cuarenta minutos esperando cuando llegó el camión."]
+          - ["She was tired because she'd been working all day.", "Estaba cansada porque había trabajado todo el día."]
+          - ["I've known him for years.", "Lo conozco desde hace años."]
+        pregunta: {libro: 7}
+      - titulo: La voz pasiva
+        texto: |
+          La pasiva pone la atención en lo que pasó o en quién lo recibió, no en quién lo hizo. Se forma con **be** + participio. Para decir quién lo hizo se usa **by**.
+        ejemplos:
+          - ["They make cars here. Cars are made here.", "Aquí fabrican coches. Aquí se fabrican coches."]
+          - ["Someone stole the painting. The painting was stolen.", "Alguien robó la pintura. La pintura fue robada."]
+          - ["The Mona Lisa was painted by Leonardo da Vinci.", "La Mona Lisa fue pintada por Leonardo da Vinci."]
+        pregunta: {libro: 1}
+      - titulo: La pasiva en cada tiempo
+        texto: |
+          El verbo *be* cambia de tiempo y el participio se queda igual.
+        ejemplos:
+          - ["My car is being repaired.", "Están reparando mi coche."]
+          - ["A bridge was being built.", "Estaban construyendo un puente."]
+          - ["The meeting has been moved.", "Cambiaron la junta."]
+          - ["The tickets had been sold.", "Ya se habían vendido los boletos."]
+          - ["The results will be announced tomorrow.", "Los resultados se anunciarán mañana."]
+          - ["A helmet must be worn.", "Es obligatorio usar casco."]
+        pregunta: {libro: 4}
+      - titulo: Cuándo usar la pasiva
+        texto: |
+          - Cuando no se sabe quién lo hizo o no importa: *My phone was stolen.*
+          - En textos formales, científicos y noticias: *The samples were analyzed in the laboratory.*
+          - Para poner la atención en el resultado: *Penicillin was discovered in 1928.*
+
+          Muchas frases con "se" del español van en pasiva: *Se habla inglés* es *English is spoken*.
+        ejemplos:
+          - ["My phone was stolen.", "Me robaron el teléfono."]
+          - ["The streets are cleaned every day.", "Las calles se limpian todos los días."]
+          - ["English is spoken here.", "Aquí se habla inglés."]
+          - ["Penicillin was discovered in 1928.", "La penicilina se descubrió en 1928."]
+        pregunta: {libro: 2}
+      - titulo: I was born y I was given
+        texto: |
+          **Be born** tiene forma de pasiva: *I was born in 2009*.
+
+          Cuando hay dos objetos, lo más común es que la persona sea el sujeto: *They gave me a prize* se vuelve *I was given a prize*.
+        ejemplos:
+          - ["I was born in 2009.", "Nací en 2009."]
+          - ["I was given a prize.", "Me dieron un premio."]
+          - ["She was offered a job.", "Le ofrecieron un trabajo."]
+        pregunta: {libro: 8}
+      - titulo: Mandar hacer algo
+        texto: |
+          Cuando le pagas a alguien para que haga algo por ti: **have** (o **get**, más informal) + cosa + participio.
+
+          Ojo: "me corté el pelo" casi siempre quiere decir que fuiste a la estética: *I had my hair cut*. Si dices *I cut my hair*, te lo cortaste tú.
+
+          También sirve para cosas malas que te pasaron: *He had his wallet stolen.*
+        ejemplos:
+          - ["I'm having my car repaired.", "Estoy mandando arreglar mi coche."]
+          - ["She had her hair cut yesterday.", "Ayer se cortó el pelo (en la estética)."]
+          - ["We're going to get the house painted.", "Vamos a mandar pintar la casa."]
+          - ["He had his wallet stolen.", "Le robaron la cartera."]
+        pregunta: {libro: 5}
+  - slug: ingles-cap-21-hypothetical-reported
+    materia: ingles
+    capitulo: 21
+    pdf: 2026-2027/ingles/29-estudiar-cap-21-hypothetical-reported.pdf
+    titulo: "Capítulo 21 · Situaciones imaginarias y estilo indirecto (ampliación B2)"
+    descripcion: Imagina situaciones con el segundo y el tercer condicional, di lo que desearías con I wish y cuenta lo que dijo otra persona. Basado en el capítulo 21 del libro.
+    ideas:
+      - "«Si tuviera..., haría...» es If I had..., I would..."
+      - "«Si hubiera..., habría...» es If I had..., I would have..."
+      - "I wish es para lo que no es real; para algo posible se usa I hope."
+      - "Al contar lo que alguien dijo, el verbo se recorre un tiempo atrás: I am → she was."
+      - "Tell lleva persona (She told me); say no (She said)."
+    partes:
+      - titulo: If only...
+        idioma: en
+        texto: |
+          **Pablo:** If I had more money, I'd travel around the world.
+
+          **Eva:** Me too. But I wish I had studied harder for the scholarship exam. If I had passed it, I would be in London now.
+
+          **Pablo:** What did your teacher say?
+
+          **Eva:** She told me not to give up. She said I could try again next year.
+
+          **Pablo:** She's right. If I were you, I'd start preparing now.
+
+          **Eva:** I know. She asked me if I wanted extra classes, and I agreed.
+        traduccion: "Pablo: Si tuviera más dinero, viajaría por el mundo. Eva: Yo también. Pero ojalá hubiera estudiado más para el examen de la beca. Si lo hubiera pasado, estaría en Londres ahora. Pablo: ¿Qué te dijo tu maestra? Eva: Me dijo que no me rindiera. Dijo que podía intentarlo otra vez el próximo año. Pablo: Tiene razón. Yo que tú, empezaría a prepararme ya. Eva: Ya sé. Me preguntó si quería clases extra, y acepté."
+      - titulo: El segundo condicional
+        texto: |
+          Es para situaciones imaginarias o poco probables, en el presente o el futuro: **if + pasado, would + verbo**. Equivale a "si tuviera..., haría...".
+
+          El pasado después de *if* no habla del pasado: habla de algo que no es real.
+        ejemplos:
+          - ["If I had more money, I'd travel around the world.", "Si tuviera más dinero, viajaría por el mundo."]
+          - ["If she lived closer, we'd see each other more often.", "Si viviera más cerca, nos veríamos más seguido."]
+          - ["What would you do if you won the lottery?", "¿Qué harías si te ganaras la lotería?"]
+          - ["If I had a car, I could drive you.", "Si tuviera coche, te podría llevar."]
+      - titulo: If I were you
+        texto: |
+          Con *be*, en inglés formal se usa **were** con todas las personas: *If I were you, I'd accept.* En la plática informal también se oye *If I was...*
+
+          **If I were you** es la forma de dar un consejo: "yo que tú".
+        ejemplos:
+          - ["If I were you, I'd start preparing now.", "Yo que tú, empezaría a prepararme ya."]
+          - ["If I were rich, I would buy a house.", "Si fuera rico, compraría una casa."]
+          - ["If it were cheaper, I'd buy it.", "Si fuera más barato, lo compraría."]
+        pregunta: {libro: 0}
+      - titulo: Primero o segundo
+        texto: |
+          Depende de qué tan probable te parece:
+
+          - *If I get the job, I'll move to Mexico City.* Sí puede pasar.
+          - *If I got the job, I'd move to Mexico City.* No creo que pase.
+        ejemplos:
+          - ["If I get the job, I'll move to Mexico City.", "Si me dan el trabajo, me voy a mudar a la Ciudad de México."]
+          - ["If I got the job, I'd move to Mexico City.", "Si me dieran el trabajo, me mudaría a la Ciudad de México."]
+      - titulo: El tercer condicional
+        texto: |
+          Es para cosas del pasado que no pasaron y lo que habría pasado: **if + had + participio, would have + participio**. Equivale a "si hubiera..., habría...".
+
+          En la contracción *If I'd known, I'd have come*, el primer *'d* es *had* y el segundo es *would*.
+        ejemplos:
+          - ["If I had studied, I would have passed.", "Si hubiera estudiado, habría pasado."]
+          - ["If you had told me, I would have helped you.", "Si me hubieras dicho, te habría ayudado."]
+          - ["We wouldn't have missed the flight if we hadn't stopped for coffee.", "No habríamos perdido el vuelo si no nos hubiéramos parado por un café."]
+          - ["If I'd known, I'd have come.", "Si hubiera sabido, habría venido."]
+        pregunta: {libro: 1}
+      - titulo: Condicionales mezclados
+        texto: |
+          Se puede mezclar algo del pasado con su resultado en el presente: *If I had passed the exam, I would be in London now.* Los verás a fondo en el capítulo 26.
+        ejemplos:
+          - ["If I had passed the exam, I would be in London now.", "Si hubiera pasado el examen, ahora estaría en Londres."]
+      - titulo: Deseos con I wish
+        texto: |
+          - Sobre el presente: **wish + pasado**. *I wish I had more time.*
+          - Sobre el pasado (algo que lamentas): **wish + had + participio**. *I wish I had studied harder.*
+          - Sobre algo que otra persona hace y te molesta: **wish + would**. *I wish you would stop interrupting!*
+
+          **If only** es lo mismo, pero con más emoción.
+        ejemplos:
+          - ["I wish I had more time.", "Ojalá tuviera más tiempo."]
+          - ["I wish I had studied more.", "Ojalá hubiera estudiado más."]
+          - ["I wish you would stop interrupting!", "¡Ojalá dejaras de interrumpir!"]
+          - ["If only I had listened to you!", "¡Si tan solo te hubiera hecho caso!"]
+        pregunta: {libro: 3}
+      - titulo: I wish o I hope
+        texto: |
+          "Ojalá" con algo que sí puede pasar se dice **I hope**: *I hope it doesn't rain*. **I wish** es para lo que no es real.
+        ejemplos:
+          - ["I hope it doesn't rain tomorrow.", "Ojalá no llueva mañana."]
+          - ["I wish it weren't raining.", "Ojalá no estuviera lloviendo."]
+          - ["I hope you pass the exam.", "Ojalá pases el examen."]
+        pregunta: {libro: 2}
+      - titulo: Contar lo que alguien dijo
+        texto: |
+          Si cuentas lo que alguien dijo con *said* o *told*, el verbo se recorre un tiempo hacia atrás:
+
+          - *am* pasa a *was*; *saw* pasa a *had seen*; *will* pasa a *would*; *can* pasa a *could*.
+
+          También cambian *today* a *that day*, *tomorrow* a *the next day* y *here* a *there*.
+        ejemplos:
+          - ["'I am tired.' She said she was tired.", "«Estoy cansada.» Dijo que estaba cansada."]
+          - ["'I saw the movie.' She said she had seen the movie.", "«Vi la película.» Dijo que había visto la película."]
+          - ["'I will call you.' She said she would call me.", "«Te llamo.» Dijo que me llamaría."]
+          - ["'I can help.' He said he could help.", "«Puedo ayudar.» Dijo que podía ayudar."]
+        pregunta: {libro: 4}
+      - titulo: Say y tell
+        texto: |
+          **Tell** necesita a la persona: *She told me (that) she was tired.*
+
+          **Say** no lleva a la persona directo: *She said (that) she was tired* o *She said to me...* Nunca "She said me".
+        ejemplos:
+          - ["He told me that he was busy.", "Me dijo que estaba ocupado."]
+          - ["She said that she was busy.", "Dijo que estaba ocupada."]
+          - ["She said to me that she was busy.", "Me dijo que estaba ocupada."]
+        pregunta: {libro: 6}
+      - titulo: Contar preguntas y órdenes
+        texto: |
+          - Las preguntas contadas van en orden normal, sin *do* ni signo de pregunta: *He asked me where I lived.*
+          - Si la pregunta era de sí o no, se usa **if** o **whether**: *She asked me if I wanted extra classes.*
+          - Las órdenes van con **tell** o **ask** + persona + **to**: *She told me not to give up.*
+        ejemplos:
+          - ["He asked me where I lived.", "Me preguntó dónde vivía."]
+          - ["She asked me if I wanted extra classes.", "Me preguntó si quería clases extra."]
+          - ["She told me not to give up.", "Me dijo que no me rindiera."]
+          - ["He asked me to close the door.", "Me pidió que cerrara la puerta."]
+        pregunta: {libro: 5}
+      - titulo: Otros verbos para contar
+        texto: |
+          Cada verbo pide su forma:
+
+          - + **to**: *agree*, *offer*, *promise*, *refuse*. *She agreed to help.*
+          - + persona + **to**: *advise*, *encourage*, *remind*, *warn*. *He advised me to rest.*
+          - + **-ing**: *admit*, *deny*, *suggest*, *recommend*. *He denied stealing the money.*
+          - + preposición + **-ing**: *apologize for*, *insist on*. *He apologized for being late.*
+        ejemplos:
+          - ["She agreed to help.", "Aceptó ayudar."]
+          - ["He advised me to rest.", "Me aconsejó descansar."]
+          - ["He denied stealing the money.", "Negó haber robado el dinero."]
+          - ["She explained that the bus was late.", "Explicó que el camión se retrasó."]
+          - ["He apologized for being late.", "Se disculpó por llegar tarde."]
+        pregunta: {libro: 8}
