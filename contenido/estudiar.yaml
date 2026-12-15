@@ -3452,3 +3452,964 @@ lecciones:
           - ["She explained that the bus was late.", "Explicó que el camión se retrasó."]
           - ["He apologized for being late.", "Se disculpó por llegar tarde."]
         pregunta: {libro: 8}
+  - slug: ingles-cap-22-back-to-basics
+    materia: ingles
+    capitulo: 22
+    pdf: 2026-2027/ingles/30-estudiar-cap-22-back-to-basics.pdf
+    titulo: "Capítulo 22 · Back to Basics, the C1 Way: preguntas indirectas y question tags"
+    descripcion: Pregunta con cortesía con Could you tell me...?, confirma con question tags, usa there seems to be y las preposiciones de lugar con precisión. Basado en el capítulo 22 del libro.
+    ideas:
+      - "En las preguntas indirectas el orden es de oración: Could you tell me where the station is?"
+      - "Oración afirmativa, tag negativo: You're from Mexico, aren't you?"
+      - "I'm right, aren't I? y Let's go, shall we? son casos especiales."
+      - "There's no point + -ing es «no tiene caso»: There's no point arguing."
+      - "Between es entre dos; among, entre más de dos."
+    partes:
+      - titulo: At an international conference
+        idioma: en
+        texto: |
+          **Delegate:** Excuse me, you're the speaker from Mexico, aren't you?
+
+          **Dr. Ruiz:** That's right. Fernando Ruiz, from Zacatecas. Pleased to meet you.
+
+          **Delegate:** Likewise. I'm Ingrid, I'm Norwegian. Could you tell me what time your talk starts? The program seems to have changed.
+
+          **Dr. Ruiz:** It's at a quarter past three, in the hall opposite the main entrance. There's bound to be a sign.
+
+          **Delegate:** Great. Do you know whether there will be simultaneous translation?
+
+          **Dr. Ruiz:** I'm not sure, but I can speak slowly. You don't speak Spanish, do you?
+
+          **Delegate:** Only a little! But I'll manage. See you there.
+        traduccion: "Delegada: Disculpe, usted es el ponente de México, ¿verdad? Dr. Ruiz: Así es. Fernando Ruiz, de Zacatecas. Mucho gusto. Delegada: Igualmente. Soy Ingrid, noruega. ¿Me podría decir a qué hora empieza su plática? Parece que cambió el programa. Dr. Ruiz: Es a las tres y cuarto, en la sala frente a la entrada principal. Seguro hay un letrero. Delegada: Perfecto. ¿Sabe si habrá traducción simultánea? Dr. Ruiz: No estoy seguro, pero puedo hablar despacio. Usted no habla español, ¿verdad? Delegada: ¡Solo un poco! Pero me las arreglaré. Nos vemos allá."
+      - titulo: Países, adjetivos y personas
+        texto: |
+          A veces la persona no se dice igual que el adjetivo: una persona de España es **a Spaniard** (el adjetivo es *Spanish*). Y *the Netherlands*, *the UK* y *the Philippines* llevan *the*.
+        ejemplos:
+          - ["Spain, Spanish, a Spaniard", "España, español, un español"]
+          - ["the UK, British, a Briton", "Reino Unido, británico, un británico"]
+          - ["the Netherlands, Dutch", "Países Bajos, neerlandés"]
+          - ["Switzerland, Swiss", "Suiza, suizo"]
+          - ["Norway, Norwegian; Peru, Peruvian", "Noruega, noruego; Perú, peruano"]
+        pregunta: {libro: 5}
+      - titulo: Saludos formales y la hora
+        texto: |
+          A *How do you do?* se contesta con lo mismo: *How do you do?*
+
+          En horarios y aerolíneas se usa el reloj de 24 horas: 15:45 es *fifteen forty-five*. En la plática se aproxima: *It's about ten*, *around seven-ish*.
+        ejemplos:
+          - ["Pleased to meet you.", "Mucho gusto."]
+          - ["Allow me to introduce myself.", "Permítame presentarme."]
+          - ["It was a pleasure meeting you.", "Fue un placer conocerlo."]
+          - ["I look forward to seeing you again.", "Espero volver a verlo."]
+          - ["It's nearly midnight.", "Ya casi es medianoche."]
+      - titulo: Preguntas indirectas
+        texto: |
+          Son más corteses y se usan mucho en situaciones formales. Después de la frase de entrada, el orden es de oración normal: sin *do*, *does* ni *did*, y sin voltear el verbo.
+
+          El error típico es "Could you tell me where is the station?". Lo correcto es **where the station is**.
+        ejemplos:
+          - ["Do you know where the station is?", "¿Sabe dónde está la estación?"]
+          - ["Could you tell me what time the talk starts?", "¿Me podría decir a qué hora empieza la plática?"]
+          - ["I wonder how old she is.", "Me pregunto cuántos años tiene."]
+          - ["I'd like to know why he left.", "Me gustaría saber por qué se fue."]
+        pregunta: {libro: 0}
+      - titulo: If y whether
+        texto: |
+          Si la pregunta directa se contesta con sí o no, la indirecta lleva **if** o **whether**: *Will there be translation?* se vuelve *Do you know whether there will be translation?*
+        ejemplos:
+          - ["Do you know whether there will be translation?", "¿Sabe si habrá traducción?"]
+          - ["Can I ask if you're coming?", "¿Puedo preguntar si vas a venir?"]
+          - ["Would you mind telling me where you work?", "¿Le molestaría decirme dónde trabaja?"]
+        pregunta: {libro: 1}
+      - titulo: Question tags
+        texto: |
+          Son la preguntita del final, como "¿verdad?" o "¿no?". Si la oración es afirmativa, el tag es negativo, y al revés. Se usa el mismo auxiliar.
+
+          Con la voz bajando buscas que te confirmen; subiendo, es una pregunta de verdad.
+        ejemplos:
+          - ["You're from Mexico, aren't you?", "Eres de México, ¿verdad?"]
+          - ["You don't speak Spanish, do you?", "No hablas español, ¿verdad?"]
+          - ["She lives in Oslo, doesn't she?", "Vive en Oslo, ¿no?"]
+          - ["They've finished, haven't they?", "Ya terminaron, ¿no?"]
+          - ["He can swim, can't he?", "Sabe nadar, ¿verdad?"]
+        pregunta: {libro: 2}
+      - titulo: Tags especiales
+        texto: |
+          - Con *I am* el tag es **aren't I**: *I'm right, aren't I?*
+          - Con *Let's* es **shall we**: *Let's go, shall we?*
+          - Con una orden es **will you**: *Open the door, will you?*
+          - Con *nobody* o *everybody* el tag va con **they**: *Nobody called, did they?*
+        ejemplos:
+          - ["I'm right, aren't I?", "Tengo razón, ¿no?"]
+          - ["Let's go, shall we?", "Vámonos, ¿sí?"]
+          - ["Open the door, will you?", "Abre la puerta, ¿sí?"]
+          - ["Nobody called, did they?", "No llamó nadie, ¿verdad?"]
+        pregunta: {libro: 3}
+      - titulo: Más allá de there is
+        texto: |
+          Estas formas suenan más naturales en un nivel avanzado.
+        ejemplos:
+          - ["There seems to be a problem.", "Parece que hay un problema."]
+          - ["There's bound to be a sign.", "Seguro hay un letrero."]
+          - ["There's no point arguing.", "No tiene caso discutir."]
+          - ["There's no need to shout.", "No hace falta gritar."]
+          - ["There used to be a cinema here.", "Aquí había un cine."]
+          - ["There must be a mistake.", "Debe haber un error."]
+        pregunta: {libro: 6}
+      - titulo: Be to y be about to
+        texto: |
+          En noticias y avisos oficiales, **be to** + verbo habla de planes u obligaciones: *The president is to visit Mexico next week.*
+
+          **Be about to** es "estar a punto de".
+        ejemplos:
+          - ["The president is to visit Mexico next week.", "El presidente visitará México la próxima semana."]
+          - ["You are not to leave the building.", "No deben salir del edificio."]
+          - ["The train is about to leave.", "El tren está a punto de salir."]
+      - titulo: Preposiciones de lugar precisas
+        texto: |
+          **Between** es entre dos cosas; **among** es entre más de dos.
+        ejemplos:
+          - ["The hall opposite the entrance.", "La sala frente a la entrada."]
+          - ["The path runs alongside the river.", "El camino va junto al río."]
+          - ["A house among the trees.", "Una casa entre los árboles."]
+          - ["within 24 hours, within the city walls", "en menos de 24 horas, dentro de las murallas"]
+          - ["beyond the mountains", "más allá de las montañas"]
+          - ["throughout the country", "por todo el país"]
+        pregunta: {libro: 7}
+      - titulo: In, at y on con lugares
+        texto: |
+          - **at** para un punto o un evento: *at the station*, *at a party*, *at the conference*.
+          - **in** para dentro de un área o edificio: *in the hall*, *in Oslo*.
+          - **on** para superficies, calles, pisos y transporte: *on the third floor*, *on the bus*, *on Fifth Avenue*.
+        ejemplos:
+          - ["I'm at the conference.", "Estoy en el congreso."]
+          - ["The talk is in the main hall.", "La plática es en la sala principal."]
+          - ["My office is on the third floor.", "Mi oficina está en el tercer piso."]
+          - ["She's on the bus.", "Ella va en el camión."]
+      - titulo: Can con matices
+        texto: |
+          **Can** también sirve para decir cómo suele ser alguien o algo, y para los sentidos. En otros tiempos se usa **be able to**.
+        ejemplos:
+          - ["He can be very rude sometimes.", "A veces puede ser muy grosero."]
+          - ["Winters here can get very cold.", "Aquí los inviernos pueden ser muy fríos."]
+          - ["I can smell something burning.", "Huele a quemado."]
+          - ["I've never been able to dance.", "Nunca he podido bailar."]
+          - ["I'll be able to help tomorrow.", "Mañana voy a poder ayudar."]
+        pregunta: {libro: 9}
+  - slug: ingles-cap-23-thats-me
+    materia: ingles
+    capitulo: 23
+    pdf: 2026-2027/ingles/31-estudiar-cap-23-thats-me.pdf
+    titulo: "Capítulo 23 · That's Me: familias, apariencia, mine y may"
+    descripcion: Describe a la gente con adjetivos compuestos, ordena varios adjetivos, usa mine, yours y hers, y di lo que puede ser con may. Basado en el capítulo 23 del libro.
+    ideas:
+      - "Los adjetivos compuestos resumen mucho: blue-eyed, curly-haired, well-dressed."
+      - "Orden de adjetivos: opinión, tamaño, edad, forma, color, origen, material."
+      - "«Un amigo mío» es a friend of mine."
+      - "Yours, hers y ours nunca llevan apóstrofo."
+      - "May not es «puede que no»: She may not come."
+    partes:
+      - titulo: Whose is this?
+        idioma: en
+        texto: |
+          **Marina:** Is this leather jacket yours? It's gorgeous.
+
+          **Teo:** No, it's not mine. It may be my brother's. He's always leaving his stuff around.
+
+          **Marina:** Your brother is the tall, curly-haired guy, isn't he?
+
+          **Teo:** That's my stepbrother, actually. My brother is the one with the beard. We're a blended family.
+
+          **Marina:** I see. And this wooden box? It looks antique.
+
+          **Teo:** That's my grandmother's. She's lending it to us while she's living abroad. She may have bought it in India.
+
+          **Marina:** A friend of mine collects boxes like this. She'd love it!
+        traduccion: "Marina: ¿Esta chamarra de piel es tuya? Está preciosa. Teo: No, no es mía. Puede que sea de mi hermano. Siempre anda dejando sus cosas por todos lados. Marina: Tu hermano es el alto de pelo rizado, ¿verdad? Teo: En realidad ese es mi hermanastro. Mi hermano es el de barba. Somos una familia reconstituida. Marina: Ya veo. ¿Y esta caja de madera? Se ve antigua. Teo: Es de mi abuela. Nos la está prestando mientras vive en el extranjero. Quizá la compró en la India. Marina: Una amiga mía colecciona cajas así. ¡Le encantaría!"
+      - titulo: Las familias de hoy
+        texto: |
+          **Step-** es para la familia que llega por un nuevo matrimonio; **half-** es para quien comparte solo uno de los papás.
+        ejemplos:
+          - ["blended family", "familia reconstituida"]
+          - ["stepbrother, half-sister", "hermanastro, media hermana"]
+          - ["single parent, only child", "padre o madre soltera, hijo único"]
+          - ["in-laws, foster parents", "familia política, padres de acogida"]
+          - ["adopted, twins", "adoptado, gemelos"]
+        pregunta: {libro: 8}
+      - titulo: Ropa y accesorios
+        texto: |
+          **Fit** es quedar bien de talla y **suit** es quedar bien de estilo: *That color suits you, but the shirt doesn't fit.*
+        ejemplos:
+          - ["belt, scarf, gloves, tie", "cinturón, bufanda, guantes, corbata"]
+          - ["bracelet, earrings, handbag", "pulsera, aretes, bolso"]
+          - ["put on, take off, try on", "ponerse, quitarse, probarse"]
+          - ["dress up, get dressed", "arreglarse, vestirse"]
+          - ["That color suits you, but the shirt doesn't fit.", "Ese color te queda, pero la camisa no es de tu talla."]
+      - titulo: Objetos y materiales
+        texto: |
+          Casi todos los materiales sirven como adjetivo tal cual: *a leather jacket*, *a cotton shirt*. Algunos cambian: *wood* da **wooden**, *wool* da **woolen**.
+
+          **Made of** es cuando el material se sigue viendo; **made from** es cuando se transformó: *Paper is made from wood.*
+        ejemplos:
+          - ["It's made of wood. It's a wooden box.", "Está hecha de madera. Es una caja de madera."]
+          - ["a leather jacket, a glass door", "una chamarra de piel, una puerta de vidrio"]
+          - ["Paper is made from wood.", "El papel se hace de la madera."]
+          - ["cushion, blanket, vase, drawer", "cojín, cobija, florero, cajón"]
+          - ["kettle, iron, vacuum cleaner", "hervidor, plancha, aspiradora"]
+      - titulo: La apariencia
+        texto: |
+          Vocabulario para describir a alguien con precisión. **In his twenties** es "de veintitantos".
+        ejemplos:
+          - ["slim, stocky, well-built", "delgado, bajo y fornido, fornido"]
+          - ["freckles, wrinkles, dimples", "pecas, arrugas, hoyuelos"]
+          - ["shoulder-length hair, a ponytail, braids", "pelo a los hombros, cola de caballo, trenzas"]
+          - ["pale, tanned, olive-skinned", "pálido, bronceado, de piel aceitunada"]
+          - ["scruffy, elegant", "desaliñado, elegante"]
+          - ["She's in her twenties.", "Tiene veintitantos."]
+      - titulo: Adjetivos compuestos
+        texto: |
+          Hacen las descripciones más cortas:
+
+          - adjetivo + sustantivo con -ed: *blue-eyed*, *curly-haired*, *left-handed*.
+          - adverbio + participio: *well-dressed*, *good-looking*, *well-known*.
+          - número + sustantivo: *a six-foot man*, *a three-year-old child*.
+        ejemplos:
+          - ["He's a tall, curly-haired man in his thirties.", "Es un hombre alto de pelo rizado, de treinta y tantos."]
+          - ["a blue-eyed baby", "un bebé de ojos azules"]
+          - ["She's always well-dressed.", "Siempre está bien vestida."]
+          - ["a well-known writer", "un escritor muy conocido"]
+        pregunta: {libro: 7}
+      - titulo: El orden de los adjetivos
+        texto: |
+          Cuando van varios adjetivos antes de una cosa, el orden normal es: **opinión, tamaño, edad, forma, color, origen, material, para qué sirve** y luego la cosa.
+        ejemplos:
+          - ["a beautiful old Italian leather jacket", "una bonita chamarra de piel italiana antigua"]
+          - ["a small round wooden table", "una mesita redonda de madera"]
+          - ["a lovely big red car", "un coche rojo, grande y precioso"]
+        pregunta: {libro: 3}
+      - titulo: Presente simple, usos avanzados
+        texto: |
+          Además de hábitos, el presente simple se usa para horarios (*The train leaves at 6*), para contar chistes o narrar un partido, y para dar instrucciones (*You take the first left*).
+        ejemplos:
+          - ["She lives abroad.", "Vive en el extranjero."]
+          - ["The train leaves at six.", "El tren sale a las seis."]
+          - ["A man walks into a bar...", "Un señor entra a un bar..."]
+          - ["You take the first left.", "Toma la primera a la izquierda."]
+      - titulo: Presente continuo, usos avanzados
+        texto: |
+          El continuo sirve para algo temporal, para planes ya hechos, para tendencias que van cambiando y, con **always**, para quejarte de una costumbre molesta: *He's always leaving his stuff around!*
+        ejemplos:
+          - ["She's living abroad this year.", "Este año vive en el extranjero."]
+          - ["I'm meeting Ana at six.", "Quedé con Ana a las seis."]
+          - ["Prices are rising every month.", "Los precios suben cada mes."]
+          - ["He's always leaving his stuff around!", "¡Siempre anda dejando sus cosas por todos lados!"]
+        pregunta: {libro: 9}
+      - titulo: Verbos con dos sentidos
+        texto: |
+          Algunos verbos de estado sí van en continuo cuando hablan de una acción:
+
+          - *I think it's a good idea* (opinión) / *I'm thinking about it* (lo estoy pensando).
+          - *She has a car* (tiene) / *She's having a shower* (se está bañando).
+          - *This soup tastes great* (sabe) / *He's tasting the soup* (la está probando).
+          - *He is rude* (así es) / *He's being rude* (así se está portando ahora).
+        ejemplos:
+          - ["I'm thinking about the problem.", "Estoy pensando en el problema."]
+          - ["She's having a shower right now.", "Se está bañando ahorita."]
+          - ["This soup tastes great.", "Esta sopa sabe muy rica."]
+          - ["He's being rude.", "Se está portando grosero."]
+        pregunta: {libro: 5}
+      - titulo: Mine, yours, hers
+        texto: |
+          El posesivo con la cosa es *my book*; sin la cosa es *mine*: *The book is mine.*
+
+          - *mine*, *yours*, *his*, *hers*, *ours*, *theirs*. Nunca llevan apóstrofo: "your's" y "her's" están mal.
+          - "Un amigo mío" es **a friend of mine**, no "a my friend".
+          - **Whose...?** pregunta de quién es: *Whose jacket is this? It's my brother's.*
+        ejemplos:
+          - ["Is this yours? No, it's not mine.", "¿Es tuyo? No, no es mío."]
+          - ["The idea was hers.", "La idea fue de ella."]
+          - ["This house is ours.", "Esta casa es nuestra."]
+          - ["A friend of mine collects boxes.", "Una amiga mía colecciona cajas."]
+          - ["Whose jacket is this? It's my brother's.", "¿De quién es esta chamarra? Es de mi hermano."]
+        pregunta: {libro: 0}
+      - titulo: El verbo may
+        texto: |
+          - Permiso formal: *May I sit here?*
+          - Algo que puede pasar (igual que *might*): *It may rain later.*
+          - En negativo: *She may not come* (puede que no venga).
+          - Sobre el pasado: **may have** + participio. *She may have bought it in India.*
+
+          *Might* casi significa lo mismo, suena un poco menos seguro y se usa más al hablar.
+        ejemplos:
+          - ["May I sit here? Of course you may.", "¿Me puedo sentar aquí? Claro."]
+          - ["It may be my brother's.", "Puede que sea de mi hermano."]
+          - ["She may not come.", "Puede que no venga."]
+          - ["She may have bought it in India.", "Quizá la compró en la India."]
+          - ["May you live a long and happy life!", "¡Que vivas muchos años y feliz!"]
+        pregunta: {libro: 6}
+  - slug: ingles-cap-24-science-matters
+    materia: ingles
+    capitulo: 24
+    pdf: 2026-2027/ingles/32-estudiar-cap-24-science-matters.pdf
+    titulo: "Capítulo 24 · Science Matters: el espacio, look y todos los futuros"
+    descripcion: Habla del espacio, usa los phrasal verbs con look, elige el futuro correcto, usa will be + -ing y will have + participio, e invita a alguien. Basado en el capítulo 24 del libro.
+    ideas:
+      - "Look up es buscar información; look for, buscar algo perdido; look after, cuidar."
+      - "Look forward to va con -ing: I look forward to hearing from you."
+      - "Los horarios van en presente simple: The rocket takes off at 11:42."
+      - "Después de when o as soon as va presente, no will: when they come back."
+      - "Will have + participio es «habré hecho»: By 2030, I'll have finished."
+    partes:
+      - titulo: The launch
+        idioma: en
+        texto: |
+          **Iris:** Are you going to watch the rocket launch tonight?
+
+          **Jorge:** Definitely! It takes off at 11:42. I've been looking forward to it for weeks.
+
+          **Iris:** I looked it up online. The astronauts will be living on the space station for six months.
+
+          **Jorge:** Amazing. By the time they come back, they'll have completed hundreds of experiments.
+
+          **Iris:** I think humans will reach Mars before 2040.
+
+          **Jorge:** Maybe. Hey, I'm having some friends over to watch it. Would you like to come?
+
+          **Iris:** I'd love to! I'll bring snacks.
+        traduccion: "Iris: ¿Vas a ver el lanzamiento del cohete esta noche? Jorge: ¡Claro! Despega a las 11:42. Llevo semanas esperándolo con ganas. Iris: Lo busqué en internet. Los astronautas van a estar viviendo en la estación espacial seis meses. Jorge: Increíble. Para cuando regresen, habrán completado cientos de experimentos. Iris: Creo que los humanos llegarán a Marte antes de 2040. Jorge: Puede ser. Oye, voy a invitar a unos amigos a verlo. ¿Te gustaría venir? Iris: ¡Me encantaría! Yo llevo botanas."
+      - titulo: El espacio
+        texto: |
+          **Light-year** (año luz) mide distancia, no tiempo: es lo que recorre la luz en un año.
+        ejemplos:
+          - ["the universe, galaxy, the Milky Way", "el universo, galaxia, la Vía Láctea"]
+          - ["solar system, orbit, gravity", "sistema solar, órbita, gravedad"]
+          - ["comet, asteroid, black hole", "cometa, asteroide, agujero negro"]
+          - ["light-year", "año luz"]
+          - ["rocket, spacecraft, space station", "cohete, nave espacial, estación espacial"]
+          - ["launch, take off, land", "lanzamiento, despegar, aterrizar"]
+        pregunta: {libro: 7}
+      - titulo: Los planetas
+        texto: |
+          Para recordarlos en orden hay una frase en inglés: *My Very Educated Mother Just Served Us Nachos.*
+
+          Los planetas van sin artículo (*Mars*, *Venus*), pero se dice *the Moon* y *the Sun*.
+        ejemplos:
+          - ["Mercury, Venus, Earth, Mars", "Mercurio, Venus, Tierra, Marte"]
+          - ["Jupiter, Saturn, Uranus, Neptune", "Júpiter, Saturno, Urano, Neptuno"]
+          - ["the Moon, the Sun", "la Luna, el Sol"]
+      - titulo: Phrasal verbs con look (1)
+        texto: |
+          Un *phrasal verb* es un verbo con una partícula que le cambia el sentido.
+        ejemplos:
+          - ["I looked it up online.", "Lo busqué en internet."]
+          - ["I'm looking for my keys.", "Estoy buscando mis llaves."]
+          - ["She looks after her little brother.", "Ella cuida a su hermanito."]
+          - ["The police are looking into the case.", "La policía está investigando el caso."]
+          - ["Look out! Look out for falling rocks.", "¡Cuidado! Ojo con las piedras que caen."]
+        pregunta: {libro: 1}
+      - titulo: Phrasal verbs con look (2)
+        texto: |
+          **Look forward to** lleva **-ing** porque *to* aquí es preposición: *I look forward to seeing you*, no "to see".
+        ejemplos:
+          - ["I look forward to hearing from you.", "Quedo en espera de su respuesta."]
+          - ["I've always looked up to my mother.", "Siempre he admirado a mi mamá."]
+          - ["Don't look down on people.", "No menosprecies a la gente."]
+          - ["Look through these documents.", "Revisa estos documentos."]
+          - ["I look back on those years with joy.", "Recuerdo esos años con alegría."]
+        pregunta: {libro: 2}
+      - titulo: Se separan o no
+        texto: |
+          Algunos phrasal verbs se pueden separar: *look up the word* o *look the word up*. Si el objeto es un pronombre, **tiene** que ir en medio: *look it up*, nunca "look up it".
+
+          Otros no se separan: *look after the baby*, *look after her*.
+        ejemplos:
+          - ["Look up the word. Look the word up.", "Busca la palabra."]
+          - ["Look it up.", "Búscala."]
+          - ["Can you look after her?", "¿La puedes cuidar?"]
+        pregunta: {libro: 0}
+      - titulo: Todos los futuros
+        texto: |
+          - **going to**: planes y lo que se ve venir.
+          - **will**: opiniones, decisiones del momento, ofrecimientos y promesas.
+          - **presente continuo**: planes ya acordados con otras personas.
+          - **presente simple**: horarios.
+          - **be about to**: algo que está por pasar.
+        ejemplos:
+          - ["I'm going to study astrophysics.", "Voy a estudiar astrofísica."]
+          - ["Humans will reach Mars. I'll bring snacks.", "Los humanos llegarán a Marte. Yo llevo botanas."]
+          - ["I'm having some friends over tonight.", "Hoy en la noche vienen unos amigos."]
+          - ["The rocket takes off at 11:42.", "El cohete despega a las 11:42."]
+          - ["The launch is about to start.", "El lanzamiento está por empezar."]
+        pregunta: {libro: 3}
+      - titulo: Planes ya acordados
+        texto: |
+          *I'm having some friends over on Saturday* es un plan ya hecho con otras personas, por eso va en presente continuo.
+        ejemplos:
+          - ["I'm having some friends over on Saturday.", "El sábado vienen unos amigos a la casa."]
+          - ["We're flying to Monterrey next week.", "La próxima semana volamos a Monterrey."]
+        pregunta: {libro: 6}
+      - titulo: Cuando regresen
+        texto: |
+          Después de **when**, **as soon as**, **before**, **after**, **until**, **once**, **if** y **unless** se usa presente para hablar del futuro, nunca *will*.
+
+          Es como en español, que decimos "cuando regresen" y no "cuando regresarán".
+        ejemplos:
+          - ["When they come back, they'll give a press conference.", "Cuando regresen, darán una conferencia de prensa."]
+          - ["I'll call you as soon as I arrive.", "Te llamo en cuanto llegue."]
+          - ["Once you finish, send me the file.", "En cuanto termines, mándame el archivo."]
+      - titulo: Will be + -ing
+        texto: |
+          El futuro continuo habla de algo que estará pasando en un momento del futuro. También sirve para preguntar planes con cortesía: *Will you be using the car tonight?*
+        ejemplos:
+          - ["This time tomorrow, I'll be lying on a beach.", "Mañana a esta hora estaré tirado en una playa."]
+          - ["The astronauts will be living on the station for six months.", "Los astronautas estarán viviendo en la estación seis meses."]
+          - ["Will you be using the car tonight?", "¿Vas a usar el coche hoy en la noche?"]
+        pregunta: {libro: 5}
+      - titulo: Will have + participio
+        texto: |
+          El futuro perfecto es "habré hecho": algo que ya estará terminado antes de un momento del futuro. Suele ir con **by** (para) o **by the time** (para cuando).
+        ejemplos:
+          - ["By 2030, I'll have finished my degree.", "Para 2030 habré terminado la carrera."]
+          - ["By the time they come back, they'll have completed hundreds of experiments.", "Para cuando regresen, habrán completado cientos de experimentos."]
+          - ["By Friday, we'll have finished the project.", "Para el viernes habremos terminado el proyecto."]
+        pregunta: {libro: 4}
+      - titulo: Invitar y contestar
+        texto: |
+          **RSVP** viene del francés y significa "favor de confirmar". Va en las invitaciones formales.
+        ejemplos:
+          - ["You are cordially invited to Stargazing Night.", "Queda usted cordialmente invitado a la Noche de Estrellas."]
+          - ["Kindly RSVP by November 13th.", "Favor de confirmar antes del 13 de noviembre."]
+          - ["I'm having a party and I'd love you to come!", "¡Voy a hacer una fiesta y me encantaría que vinieras!"]
+          - ["I'd love to! Count me in.", "¡Me encantaría! Cuenta conmigo."]
+          - ["Sorry, I can't make it. Maybe next time?", "Perdón, no puedo ir. ¿La próxima?"]
+          - ["Unfortunately, I will be unable to attend.", "Lamentablemente no podré asistir."]
+        pregunta: {libro: 8}
+  - slug: ingles-cap-25-problems-solutions
+    materia: ingles
+    capitulo: 25
+    pdf: 2026-2027/ingles/33-estudiar-cap-25-problems-solutions.pdf
+    titulo: "Capítulo 25 · Problems and Solutions: el teléfono, la salud y los modales"
+    descripcion: Habla por teléfono, resuelve problemas de computadora, cuida tu salud, da consejos con should y deduce con must have y can't have. Basado en el capítulo 25 del libro.
+    ideas:
+      - "Al teléfono se dice This is Laura, no I am Laura."
+      - "Mustn't es «está prohibido»; don't have to es «no es necesario»."
+      - "Must be es «debe ser» (casi seguro); can't be es «no puede ser»."
+      - "Should have + participio es «debí haber»: I should have called you."
+      - "Must no tiene pasado: «tuve que» es had to."
+    partes:
+      - titulo: Tech support
+        idioma: en
+        texto: |
+          **Agent:** Good morning, TechHelp. This is Sam speaking. How may I help you?
+
+          **Customer:** Hi. My laptop won't turn on. It was working fine yesterday.
+
+          **Agent:** I see. Have you tried charging it? The battery must be dead.
+
+          **Customer:** It can't be the battery. It's plugged in and the light is on.
+
+          **Agent:** Then you should hold down the power button for thirty seconds. You don't have to remove the battery.
+
+          **Customer:** OK... It's working! I should have called you yesterday.
+
+          **Agent:** Great! You must remember to update the system, though.
+        traduccion: "Agente: Buenos días, TechHelp. Habla Sam. ¿En qué le puedo ayudar? Cliente: Hola. Mi laptop no prende. Ayer funcionaba bien. Agente: Ya veo. ¿Ha intentado cargarla? La batería debe estar descargada. Cliente: No puede ser la batería. Está conectada y el foco está prendido. Agente: Entonces debería mantener presionado el botón de encendido treinta segundos. No tiene que quitar la batería. Cliente: Bueno... ¡Ya funciona! Debí haberle llamado ayer. Agente: ¡Excelente! Eso sí, debe acordarse de actualizar el sistema."
+      - titulo: Al teléfono
+        texto: |
+          Para decir quién eres se dice **This is Laura** o **It's Laura**, no "I am Laura". Para preguntar quién llama: **Who's calling, please?**, nunca "Who are you?".
+        ejemplos:
+          - ["Good morning, ABC Company. How may I help you?", "Buenos días, Compañía ABC. ¿En qué le puedo ayudar?"]
+          - ["This is Laura Gómez speaking.", "Habla Laura Gómez."]
+          - ["Could I speak to Mr. Lee, please?", "¿Podría hablar con el señor Lee, por favor?"]
+          - ["Hold on, please. I'll put you through.", "Espere, por favor. Lo comunico."]
+          - ["I'm afraid she's not available. Can I take a message?", "Me temo que no está disponible. ¿Le dejo un recado?"]
+          - ["Sorry, you're breaking up.", "Perdón, se está cortando."]
+        pregunta: {libro: 0}
+      - titulo: Phrasal verbs del teléfono
+        texto: |
+          Son muy comunes en las llamadas. **Hang up** es colgar y **pick up** es contestar.
+        ejemplos:
+          - ["I'll call you back.", "Te devuelvo la llamada."]
+          - ["Don't hang up!", "¡No cuelgues!"]
+          - ["Nobody picked up.", "Nadie contestó."]
+          - ["I couldn't get through.", "No pude comunicarme."]
+          - ["We got cut off.", "Se cortó la llamada."]
+        pregunta: {libro: 6}
+      - titulo: Computadoras
+        texto: |
+          **Back up** es respaldar tus archivos. Hazlo antes de que la computadora falle.
+        ejemplos:
+          - ["download, upload", "descargar, subir"]
+          - ["log in, log out, password", "iniciar sesión, cerrar sesión, contraseña"]
+          - ["My laptop crashed. The screen froze.", "Mi laptop falló. Se congeló la pantalla."]
+          - ["back up, update", "respaldar, actualizar"]
+          - ["attachment, malware", "archivo adjunto, software malicioso"]
+      - titulo: Problemas del clima
+        texto: |
+          Un **power outage** es un apagón. **Landslide** es un deslave.
+        ejemplos:
+          - ["heatwave, drought, flood", "ola de calor, sequía, inundación"]
+          - ["hurricane, hailstorm", "huracán, granizada"]
+          - ["landslide, wildfire", "deslave, incendio forestal"]
+          - ["power outage", "apagón"]
+        pregunta: {libro: 8}
+      - titulo: Hábitos de salud
+        texto: |
+          **Binge-watch** es ver muchos capítulos de una serie seguidos, "maratonear". **Stay up late** es desvelarse.
+        ejemplos:
+          - ["work out, get enough sleep", "hacer ejercicio, dormir lo suficiente"]
+          - ["cut down on sugar, stay hydrated", "reducir el azúcar, mantenerse hidratado"]
+          - ["manage stress, have a check-up", "manejar el estrés, hacerse un chequeo"]
+          - ["skip breakfast, eat junk food", "saltarse el desayuno, comer comida chatarra"]
+          - ["binge-watch, stay up late", "maratonear series, desvelarse"]
+      - titulo: Preposiciones de movimiento
+        texto: |
+          **Through** es "a través de", por dentro (un túnel, un parque). **Across** es de un lado al otro por encima (un puente, una calle).
+        ejemplos:
+          - ["Walk across the bridge.", "Cruza el puente."]
+          - ["Go through the park.", "Atraviesa el parque."]
+          - ["We walked through the tunnel.", "Pasamos por el túnel."]
+          - ["along the river, around the lake", "a lo largo del río, alrededor del lago"]
+          - ["into the room, out of the house", "hacia dentro del cuarto, fuera de la casa"]
+          - ["Walk past the bank and turn into Oak Street.", "Pasa el banco y da vuelta en Oak Street."]
+        pregunta: {libro: 7}
+      - titulo: Obligación y consejo
+        texto: |
+          - **must**: obligación fuerte o regla. *You must remember to update the system.*
+          - **have to**: obligación que viene de fuera. *I have to wear a uniform at work.*
+          - **should** u **ought to**: consejo. *You should hold down the button.*
+          - **could**: una opción. *You could try restarting it.*
+          - **had better**: consejo fuerte, casi advertencia. *You'd better back up your files.*
+
+          *Must* no tiene pasado ni futuro: se usa *had to* y *will have to*.
+        ejemplos:
+          - ["I have to wear a uniform at work.", "Tengo que usar uniforme en el trabajo."]
+          - ["You should get enough sleep.", "Deberías dormir lo suficiente."]
+          - ["You'd better back up your files.", "Más te vale respaldar tus archivos."]
+          - ["I had to call tech support.", "Tuve que llamar a soporte técnico."]
+      - titulo: Mustn't y don't have to
+        texto: |
+          Es una trampa clásica:
+
+          - **mustn't** es "está prohibido": *You mustn't share your password.*
+          - **don't have to** es "no es necesario" (pero puedes): *You don't have to wear a tie.*
+        ejemplos:
+          - ["You mustn't share your password.", "No debes compartir tu contraseña."]
+          - ["You don't have to wear a tie.", "No es necesario que uses corbata."]
+          - ["You don't have to remove the battery.", "No tiene que quitar la batería."]
+        pregunta: {libro: 1}
+      - titulo: Deducir en presente
+        texto: |
+          - **must**: estás casi seguro de que es cierto. *The battery must be dead.*
+          - **can't**: estás casi seguro de que no es cierto. *It can't be the battery.*
+          - **might**, **may** o **could**: es posible. *It might be a software problem.*
+        ejemplos:
+          - ["The battery must be dead.", "La batería debe estar descargada."]
+          - ["The lights are off. They can't be at home.", "Las luces están apagadas. No pueden estar en casa."]
+          - ["It might be a software problem.", "Puede ser un problema del programa."]
+        pregunta: {libro: 3}
+      - titulo: Deducir en pasado
+        texto: |
+          Modal + **have** + participio:
+
+          - **must have**: seguro pasó. *She must have forgotten.*
+          - **can't have**: no pudo haber pasado. *He can't have finished already!*
+          - **might have** o **could have**: tal vez pasó. *They might have missed the bus.*
+
+          Cuidado: "debió de haber" (deducción) es *must have*; "debió haber" (crítica) es *should have*.
+        ejemplos:
+          - ["She must have forgotten.", "Seguro se le olvidó."]
+          - ["He can't have finished already!", "¡No puede ser que ya haya terminado!"]
+          - ["He's not here. He might have missed the bus.", "No está. A lo mejor perdió el camión."]
+        pregunta: {libro: 4}
+      - titulo: Lo que debiste hacer
+        texto: |
+          - **should have**: crítica o arrepentimiento. *I should have called you yesterday.*
+          - **shouldn't have**: *You shouldn't have said that.*
+          - **could have**: una oportunidad que no se aprovechó. *You could have told me!*
+          - **needn't have**: no hacía falta, pero lo hiciste. *You needn't have brought a gift.*
+        ejemplos:
+          - ["I should have called you yesterday.", "Debí haberte llamado ayer."]
+          - ["You shouldn't have said that.", "No debiste decir eso."]
+          - ["You could have told me!", "¡Me lo hubieras dicho!"]
+          - ["You needn't have brought a gift, but thank you!", "No hacía falta que trajeras regalo, ¡pero gracias!"]
+        pregunta: {libro: 5}
+  - slug: ingles-cap-26-advanced-structures
+    materia: ingles
+    capitulo: 26
+    pdf: 2026-2027/ingles/34-estudiar-cap-26-advanced-structures.pdf
+    titulo: "Capítulo 26 · Estructuras avanzadas y escritura académica (ampliación C1)"
+    descripcion: Mezcla condicionales, da énfasis con la inversión y las oraciones hendidas, reporta opiniones con It is said that y escribe un ensayo de opinión. Basado en el capítulo 26 del libro.
+    ideas:
+      - "In case es «por si acaso», no «si»: Take an umbrella in case it rains."
+      - "Después de never o rarely al inicio, el verbo se voltea: Never have I seen such a mess."
+      - "What I need is... es «Lo que necesito es...»."
+      - "He is believed to live abroad es «se cree que vive en el extranjero»."
+      - "Despite va con sustantivo o -ing; although va con una oración completa."
+    partes:
+      - titulo: Condicionales mezclados
+        texto: |
+          Mezclan dos momentos:
+
+          - Algo del pasado con un resultado en el presente: **if + had + participio, would + verbo**. *If I had accepted that job, I would be living in London now.*
+          - Algo del presente con un resultado en el pasado: **if + pasado, would have + participio**. *If she weren't so shy, she would have spoken at the meeting.*
+        ejemplos:
+          - ["If I had accepted that job, I would be living in London now.", "Si hubiera aceptado ese trabajo, ahora estaría viviendo en Londres."]
+          - ["If she weren't so shy, she would have spoken at the meeting.", "Si no fuera tan tímida, habría hablado en la junta."]
+        pregunta: {libro: 0}
+      - titulo: Otras formas de decir if
+        texto: |
+          - **as long as** o **provided that**: siempre y cuando.
+          - **supposing**: suponiendo que.
+          - **otherwise**: si no, de lo contrario.
+          - **but for** + sustantivo: de no ser por.
+        ejemplos:
+          - ["We'll go, unless it rains.", "Vamos, a menos que llueva."]
+          - ["You can borrow it as long as you return it tomorrow.", "Te lo presto siempre y cuando me lo regreses mañana."]
+          - ["Supposing you lost your job, what would you do?", "Suponiendo que perdieras tu trabajo, ¿qué harías?"]
+          - ["Hurry up, otherwise we'll miss the train.", "Apúrate, si no vamos a perder el tren."]
+          - ["But for your help, I would have failed.", "De no ser por tu ayuda, habría reprobado."]
+        pregunta: {libro: 4}
+      - titulo: In case no es if
+        texto: |
+          **In case** es una precaución: "por si acaso". *Take an umbrella in case it rains* quiere decir que te lo lleves ahora, pase lo que pase.
+
+          *Take an umbrella if it rains* quiere decir que solo te lo lleves si llueve.
+        ejemplos:
+          - ["Take a jacket in case it gets cold.", "Llévate una chamarra por si hace frío."]
+          - ["Take an umbrella if it rains.", "Llévate un paraguas si llueve."]
+        pregunta: {libro: 3}
+      - titulo: La inversión
+        texto: |
+          En inglés formal, si la oración empieza con una expresión negativa o restrictiva (*never*, *rarely*, *not once*, *only*), el auxiliar va antes del sujeto, como en una pregunta. No cambia el sentido: le da fuerza y formalidad.
+        ejemplos:
+          - ["Never have I seen such a mess.", "Jamás había visto semejante desorden."]
+          - ["Rarely do we go out.", "Casi nunca salimos."]
+          - ["Not once did he apologize.", "Ni una sola vez se disculpó."]
+          - ["No sooner had she arrived than it started.", "Apenas había llegado cuando empezó."]
+          - ["Only with a ticket can you enter.", "Solo se puede entrar con boleto."]
+        pregunta: {libro: 1}
+      - titulo: Inversión sin if
+        texto: |
+          En textos formales se puede quitar el *if* y voltear el verbo: *Had I known* = *If I had known*.
+        ejemplos:
+          - ["Had I known, I would have come.", "De haberlo sabido, habría venido."]
+          - ["Should you need help, call us.", "Si necesita ayuda, llámenos."]
+          - ["Were it not for you, I'd be lost.", "Si no fuera por ti, estaría perdido."]
+        pregunta: {libro: 2}
+      - titulo: Oraciones hendidas
+        texto: |
+          Parten una idea en dos para poner el foco en lo importante. Son como "Fue Marie Curie quien..." o "Lo que necesito es...". Se usan mucho también al hablar.
+        ejemplos:
+          - ["It was Marie Curie who discovered radium.", "Fue Marie Curie quien descubrió el radio."]
+          - ["It's the cost that worries me, not the time.", "Lo que me preocupa es el costo, no el tiempo."]
+          - ["What I need is a long vacation.", "Lo que necesito son unas vacaciones largas."]
+          - ["All I want is some peace and quiet.", "Lo único que quiero es un poco de paz."]
+          - ["The reason I called is that I need help.", "Te llamé porque necesito ayuda."]
+      - titulo: Se dice que, se cree que
+        texto: |
+          En noticias y textos académicos se reporta lo que la gente cree sin decir quién:
+
+          - *It is said that the castle is haunted.*
+          - *The castle is said to be haunted.* Esta segunda forma es más elegante.
+
+          Para el pasado se usa **to have** + participio: *The fire is thought to have started at night.*
+        ejemplos:
+          - ["The castle is said to be haunted.", "Se dice que el castillo está embrujado."]
+          - ["He is believed to live abroad.", "Se cree que vive en el extranjero."]
+          - ["The fire is thought to have started at night.", "Se piensa que el incendio empezó de noche."]
+          - ["Prices are expected to rise.", "Se espera que suban los precios."]
+        pregunta: {libro: 5}
+      - titulo: Oraciones con participio
+        texto: |
+          Sirven para escribir más corto:
+
+          - con **-ing** (activa): *Feeling tired, I went to bed early.*
+          - con **participio** (pasiva): *Built in 1890, the bridge is still in use.*
+          - con **having** + participio (algo que pasó antes): *Having finished the report, she went home.*
+
+          El sujeto del participio tiene que ser el de la oración. "Walking down the street, the trees were beautiful" está mal: los árboles no caminaban.
+        ejemplos:
+          - ["Feeling tired, I went to bed early.", "Como estaba cansado, me acosté temprano."]
+          - ["The woman sitting next to me was a doctor.", "La mujer sentada junto a mí era doctora."]
+          - ["Built in 1890, the bridge is still in use.", "Construido en 1890, el puente sigue en uso."]
+          - ["Having finished the report, she went home.", "Después de terminar el informe, se fue a casa."]
+        pregunta: {libro: 8}
+      - titulo: Cómo se arma un ensayo de opinión
+        texto: |
+          - **Introducción**: algo que atrape, el contexto y tu tesis. *In this essay, I will argue that...*
+          - **Primer párrafo**: tu primer argumento con un ejemplo. *Firstly... For instance...*
+          - **Segundo párrafo**: otro argumento. *Furthermore...*
+          - **Contraargumento**: lo que diría alguien que no está de acuerdo. *Admittedly... However...*
+          - **Conclusión**: resumen y opinión final. *In conclusion...*
+        ejemplos:
+          - ["It is often argued that homework is unnecessary.", "Se suele decir que la tarea es innecesaria."]
+          - ["In this essay, I will argue that...", "En este ensayo argumentaré que..."]
+          - ["Admittedly, some people claim that...", "Hay que reconocer que algunos dicen que..."]
+          - ["All things considered,", "Considerando todo,"]
+      - titulo: Conectores
+        texto: |
+          Cada conector tiene una función: sumar, contrastar, dar causa, ejemplificar o concluir.
+        ejemplos:
+          - ["Furthermore, Moreover, In addition", "Además, Asimismo, Aparte"]
+          - ["However, Nevertheless, On the other hand", "Sin embargo, No obstante, Por otro lado"]
+          - ["Therefore, Consequently, As a result", "Por lo tanto, En consecuencia, Como resultado"]
+          - ["For instance, such as", "Por ejemplo, como"]
+          - ["It could be argued that, to some extent", "Podría decirse que, hasta cierto punto"]
+          - ["In conclusion, To sum up, Overall", "En conclusión, En resumen, En general"]
+        pregunta: {libro: 9}
+      - titulo: Despite y although
+        texto: |
+          - **despite** o **in spite of** + sustantivo o -ing: *Despite the rain, we went out.*
+          - **although** o **even though** + una oración completa: *Although it was raining, we went out.*
+
+          Nunca "despite of" ni "despite it was raining".
+        ejemplos:
+          - ["Despite the rain, we went out.", "A pesar de la lluvia, salimos."]
+          - ["Despite being tired, she continued.", "A pesar de estar cansada, siguió."]
+          - ["Although it was raining, we went out.", "Aunque estaba lloviendo, salimos."]
+        pregunta: {libro: 6}
+  - slug: ingles-cap-27-precision-grammar
+    materia: ingles
+    capitulo: 27
+    pdf: 2026-2027/ingles/35-estudiar-cap-27-precision-grammar.pdf
+    titulo: "Capítulo 27 · Mastery I: gramática de precisión (C2)"
+    descripcion: Usa el subjuntivo del inglés, el pasado irreal (It's high time we left), las respuestas cortas como So do I, la nominalización y el énfasis. Basado en el capítulo 27 del libro.
+    ideas:
+      - "Después de recommend o insist that, el verbo va en forma base: that he drink more water."
+      - "It's high time y I'd rather you van con pasado: I'd rather you didn't."
+      - "«Creo que sí» es I think so; «yo tampoco» es Neither do I."
+      - "El estilo nominal hace un texto más formal: the sharp rise in prices."
+      - "How dare you! es «¡cómo te atreves!»"
+    partes:
+      - titulo: El subjuntivo en inglés
+        texto: |
+          Después de verbos y adjetivos que piden, recomiendan o exigen algo (*insist*, *recommend*, *suggest*, *essential*, *vital*), el inglés formal usa el verbo en **forma base** con todas las personas: sin -s y sin cambiar de tiempo.
+
+          Aquí el inglés sí tiene un subjuntivo, muy parecido al español: "insistieron en que no saliera".
+        ejemplos:
+          - ["The doctor recommended that he take a week off.", "El doctor le recomendó tomarse una semana."]
+          - ["It is essential that every student be informed.", "Es fundamental que se informe a cada alumno."]
+          - ["They insisted that she not leave the room.", "Insistieron en que no saliera del cuarto."]
+        pregunta: {libro: 0}
+      - titulo: Frases fijas con subjuntivo
+        texto: |
+          Algunas expresiones conservan ese subjuntivo antiguo.
+        ejemplos:
+          - ["Come what may.", "Pase lo que pase."]
+          - ["Be that as it may.", "Sea como fuere."]
+          - ["If need be.", "Si hace falta."]
+          - ["So be it.", "Que así sea."]
+          - ["Suffice it to say...", "Baste decir..."]
+      - titulo: El pasado irreal
+        texto: |
+          Después de ciertas expresiones, un verbo en pasado habla de un presente que no es real o que deseas:
+
+          - **It's high time** + pasado: *It's high time we left.*
+          - **would rather** + otra persona + pasado: *I'd rather you didn't smoke here.*
+          - **as if** + pasado: *He talks as if he were the boss.*
+        ejemplos:
+          - ["It's high time we left.", "Ya es hora de que nos vayamos."]
+          - ["I'd rather you didn't smoke here.", "Preferiría que no fumaras aquí."]
+          - ["He talks as if he were the boss.", "Habla como si fuera el jefe."]
+          - ["He looked as if he had seen a ghost.", "Parecía que había visto un fantasma."]
+        pregunta: {libro: 1}
+      - titulo: Would rather
+        texto: |
+          - Mismo sujeto: **would rather** + verbo. *I'd rather stay home.*
+          - Otra persona: **would rather** + persona + pasado. *I'd rather you stayed home.*
+
+          Nunca "I'd rather you stay".
+        ejemplos:
+          - ["I'd rather stay home.", "Prefiero quedarme en casa."]
+          - ["I'd rather you stayed home.", "Preferiría que te quedaras en casa."]
+          - ["I'd rather you didn't tell anyone.", "Preferiría que no le dijeras a nadie."]
+        pregunta: {libro: 2}
+      - titulo: No repetir lo que ya se entiende
+        texto: |
+          En español decimos "creo que sí", "yo también", "yo tampoco". En inglés:
+
+          - **I think so**, **I hope not**.
+          - **So do I** (yo también), **Neither can I** (yo tampoco), con el auxiliar de la otra oración.
+        ejemplos:
+          - ["Will it rain? I hope not.", "¿Va a llover? Ojalá que no."]
+          - ["Is she coming? I think so.", "¿Va a venir? Creo que sí."]
+          - ["I love jazz. So do I.", "Me encanta el jazz. A mí también."]
+          - ["She can't swim. Neither can I.", "Ella no sabe nadar. Yo tampoco."]
+        pregunta: {libro: 3}
+      - titulo: Más formas de no repetir
+        texto: |
+          El auxiliar solo, **if so** e **if not**, o un *to* sin el verbo evitan repetir la idea.
+        ejemplos:
+          - ["I haven't finished, but Ana has.", "Yo no he terminado, pero Ana sí."]
+          - ["He said he'd call, and he did.", "Dijo que llamaría, y lo hizo."]
+          - ["Are you free? If so, call me. If not, never mind.", "¿Estás libre? Si sí, llámame. Si no, no importa."]
+          - ["I didn't want to go, but I had to.", "No quería ir, pero tuve que."]
+        pregunta: {libro: 4}
+      - titulo: Nominalización
+        texto: |
+          El inglés académico convierte acciones en sustantivos y el texto queda más denso y objetivo: *Prices rose sharply* se vuelve *the sharp rise in prices*.
+
+          Terminaciones comunes: **-tion** (decision), **-ment** (development), **-ance** (performance), **-ity** (ability), **-ness** (awareness).
+
+          Úsala con equilibrio: si abusas, el texto se vuelve pesado.
+        ejemplos:
+          - ["The sharp rise in prices caused concern.", "El fuerte aumento de precios causó preocupación."]
+          - ["The government's decision to close the factory...", "La decisión del gobierno de cerrar la fábrica..."]
+          - ["Due to population growth...", "Debido al crecimiento de la población..."]
+          - ["Analysis of the samples revealed...", "El análisis de las muestras reveló..."]
+        pregunta: {libro: 5}
+      - titulo: Dar énfasis
+        texto: |
+          - **do** enfático: *I do like your idea.*
+          - Mover algo al principio: *Strange as it may seem, I enjoyed it.*
+          - Intensificadores: *by far*, *whatsoever*, *the very*.
+          - Reflexivos: *The president himself attended.*
+        ejemplos:
+          - ["I do like your idea; I just think it's expensive.", "Sí me gusta tu idea; solo creo que es cara."]
+          - ["She did call you!", "¡Sí te llamó!"]
+          - ["Strange as it may seem, I enjoyed it.", "Por raro que parezca, lo disfruté."]
+          - ["It was by far the best option.", "Fue por mucho la mejor opción."]
+          - ["There is no evidence whatsoever.", "No hay ninguna prueba."]
+          - ["This is the very book I was looking for.", "Este es justo el libro que buscaba."]
+        pregunta: {libro: 8}
+      - titulo: Need y dare
+        texto: |
+          - **need** como verbo normal (*You don't need to come*) o, en inglés británico formal, como modal (*You needn't come*).
+          - **dare**: *How dare you!* es "¡cómo te atreves!". *I dare say* es "supongo".
+        ejemplos:
+          - ["You don't need to come.", "No hace falta que vengas."]
+          - ["You needn't come.", "No hace falta que vengas (formal)."]
+          - ["How dare you speak to me like that!", "¡Cómo te atreves a hablarme así!"]
+          - ["I don't dare tell him.", "No me atrevo a decirle."]
+        pregunta: {libro: 6}
+      - titulo: Be to
+        texto: |
+          **be to** + verbo sirve para planes oficiales, instrucciones y destino.
+        ejemplos:
+          - ["The summit is to take place in Geneva.", "La cumbre se celebrará en Ginebra."]
+          - ["You are to report to the manager.", "Debe presentarse con el gerente."]
+          - ["You are to hand in the form by Friday.", "Debe entregar el formulario antes del viernes."]
+          - ["He was never to see his homeland again.", "Nunca volvería a ver su tierra."]
+        pregunta: {libro: 7}
+  - slug: ingles-cap-28-style-register
+    materia: ingles
+    capitulo: 28
+    pdf: 2026-2027/ingles/36-estudiar-cap-28-style-register.pdf
+    titulo: "Capítulo 28 · Mastery II: estilo, registro y modismos (C2)"
+    descripcion: Ajusta tu inglés a la situación, usa las palabras que van juntas, entiende modismos y phrasal verbs con varios sentidos, y matiza tus afirmaciones. Basado en el capítulo 28 del libro.
+    ideas:
+      - "Las palabras de origen latino (commence, acquire) suenan muy formales en inglés; al platicar se usan phrasal verbs."
+      - "Make a decision, do research, heavy rain, pay attention: aprende las palabras en pareja."
+      - "Once in a blue moon es «muy rara vez»."
+      - "Thrifty y stingy dicen lo mismo, pero uno es elogio y el otro crítica."
+      - "En textos académicos, matizar (may, seem to, suggest) es rigor, no inseguridad."
+    partes:
+      - titulo: El registro
+        texto: |
+          La misma idea se dice distinto según la situación, de muy informal a formal.
+
+          Para quien habla español la trampa es al revés: las palabras de origen latino que nos suenan normales (*commence*, *acquire*) son muy formales en inglés. En la plática es mejor usar phrasal verbs.
+        ejemplos:
+          - ["kick off, start, commence", "empezar (informal, neutral, formal)"]
+          - ["wrap up, finish, conclude", "terminar"]
+          - ["give a hand, help, assist", "ayudar"]
+          - ["find out, discover, ascertain", "averiguar"]
+          - ["sort out, fix, resolve", "arreglar"]
+        pregunta: {libro: 3}
+      - titulo: Formal e informal
+        texto: |
+          - **Formal**: palabras largas de origen latino, voz pasiva, sustantivos en vez de verbos, sin contracciones y frases como *It is recommended that...*
+          - **Informal**: palabras cortas y phrasal verbs, contracciones, hablarle de *you* al lector, frases incompletas (*Sounds good!*) y muletillas como *anyway*, *so*, *well*.
+        ejemplos:
+          - ["It is recommended that students arrive early.", "Se recomienda que los alumnos lleguen temprano."]
+          - ["Sounds good! See you there.", "¡Va! Nos vemos allá."]
+          - ["Let's kick off the meeting.", "Arranquemos la junta."]
+        pregunta: {libro: 4}
+      - titulo: Palabras que van juntas
+        texto: |
+          Las **collocations** son palabras que siempre van juntas. Un hablante C2 suena natural más por ellas que por la gramática. Traducir palabra por palabra da cosas como "strong rain" o "put attention", que suenan raras.
+        ejemplos:
+          - ["make a decision, make an effort", "tomar una decisión, hacer un esfuerzo"]
+          - ["do research, do damage", "investigar, hacer daño"]
+          - ["heavy rain, strong coffee", "lluvia fuerte, café cargado"]
+          - ["take a risk, pay attention, keep a promise", "correr un riesgo, poner atención, cumplir una promesa"]
+          - ["highly unlikely, bitterly cold", "muy poco probable, un frío tremendo"]
+          - ["a round of applause, a stroke of luck", "un aplauso, un golpe de suerte"]
+        pregunta: {libro: 0}
+      - titulo: Cómo aprenderlas
+        texto: |
+          Nunca aprendas una palabra sola. Cuando encuentres un sustantivo nuevo, anota los verbos y adjetivos que van con él. Un diccionario de collocations es el mejor amigo de un alumno de C2.
+        ejemplos:
+          - ["make, reach, take a decision", "tomar una decisión"]
+          - ["a difficult decision, a final decision", "una decisión difícil, una decisión final"]
+          - ["catch a cold", "resfriarse"]
+        pregunta: {libro: 1}
+      - titulo: Modismos (1)
+        texto: |
+          Los modismos son frases cuyo sentido no sale de las palabras. Casi todos son informales: dan color a la plática, pero no van en un texto académico.
+        ejemplos:
+          - ["The ball is in your court.", "Ahora te toca a ti."]
+          - ["Don't bite off more than you can chew.", "No te comprometas con más de lo que puedes."]
+          - ["It was a blessing in disguise.", "No hay mal que por bien no venga."]
+          - ["Don't cut corners.", "No lo hagas al aventón."]
+          - ["You'll get the hang of it.", "Le vas a agarrar la onda."]
+          - ["You hit the nail on the head.", "Diste en el clavo."]
+        pregunta: {libro: 2}
+      - titulo: Modismos (2)
+        texto: |
+          Uno bien escogido suena natural; cinco en un párrafo suenan a libro de texto.
+        ejemplos:
+          - ["She let the cat out of the bag.", "Se le salió el secreto."]
+          - ["I go to the movies once in a blue moon.", "Voy al cine muy de vez en cuando."]
+          - ["Are you pulling my leg?", "¿Me estás tomando el pelo?"]
+          - ["This is just the tip of the iceberg.", "Esto es solo la punta del iceberg."]
+          - ["I'm a bit under the weather.", "Ando medio enfermo."]
+          - ["The exam was a piece of cake.", "El examen estuvo pan comido."]
+        pregunta: {libro: 5}
+      - titulo: Phrasal verbs con varios sentidos
+        texto: |
+          El contexto te dice cuál sentido es. **Pick up** puede ser recoger a alguien o aprender algo sin estudiarlo.
+        ejemplos:
+          - ["They put off the meeting.", "Pospusieron la junta."]
+          - ["Don't bring up politics.", "No saques el tema de la política."]
+          - ["She was brought up in Toronto.", "Creció en Toronto."]
+          - ["I came across an old photo.", "Me encontré una foto vieja."]
+          - ["She turned down the offer.", "Rechazó la oferta."]
+          - ["I'll pick you up at six.", "Paso por ti a las seis."]
+          - ["I picked up some Italian on my trip.", "Aprendí algo de italiano en mi viaje."]
+          - ["We carried out an experiment.", "Hicimos un experimento."]
+        pregunta: {libro: 8}
+      - titulo: Connotación
+        texto: |
+          Dos palabras pueden decir lo mismo y mostrar una actitud distinta: una positiva, una neutral y una negativa.
+        ejemplos:
+          - ["slim, thin, skinny", "esbelto, delgado, flaco"]
+          - ["thrifty, careful with money, stingy", "ahorrador, cuidadoso con el dinero, codo"]
+          - ["assertive, confident, pushy", "asertivo, seguro, encimoso"]
+          - ["curious, interested, nosy", "curioso, interesado, metiche"]
+          - ["determined, persistent, stubborn", "decidido, persistente, terco"]
+        pregunta: {libro: 7}
+      - titulo: Matizar
+        texto: |
+          En textos académicos y diplomáticos se evitan las afirmaciones absolutas. *This proves that social media causes anxiety* es demasiado fuerte. Mejor: *These findings suggest that social media may contribute to anxiety in some users.*
+
+          Matizar no es inseguridad: es rigor.
+        ejemplos:
+          - ["These findings suggest that...", "Estos resultados sugieren que..."]
+          - ["It could be argued that this is not entirely accurate.", "Podría decirse que esto no es del todo exacto."]
+          - ["Students tend to sleep less during exams.", "Los alumnos tienden a dormir menos en exámenes."]
+          - ["to some extent, in most cases", "hasta cierto punto, en la mayoría de los casos"]
+        pregunta: {libro: 9}
+      - titulo: Resumir y revisar
+        texto: |
+          Para resumir: lee dos veces, saca la idea principal de cada párrafo, dila con tus palabras, quita ejemplos y anécdotas, no opines y que mida un tercio del original o menos.
+
+          Para revisar tu texto: concordancia del verbo, artículos, preposiciones después de verbos, tiempos, collocations, registro parejo y palabras que se confunden.
+        ejemplos:
+          - ["The author argues that...", "El autor sostiene que..."]
+          - ["The number of students has grown.", "El número de alumnos ha crecido."]
+          - ["A number of students have left.", "Varios alumnos se han ido."]
+          - ["depend on, interested in, responsible for", "depender de, interesado en, responsable de"]
+          - ["affect, effect; lose, loose", "afectar, efecto; perder, flojo"]
