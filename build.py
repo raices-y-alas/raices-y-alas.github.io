@@ -4,7 +4,7 @@
 Uso: python3 build.py
 Requiere: pip install markdown pyyaml pillow (y, para minificar, npm install en herramientas/minificar)
 """
-import zlib
+import random
 import html
 import json
 import re
@@ -1445,19 +1445,26 @@ def construir_estudiar(datos):
     (SALIDA / "estudiar").mkdir(exist_ok=True)
     libro = {c["n"]: c for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])}
 
-    def revuelve_opciones(texto, opciones, correcta):
-        # En el libro la respuesta casi siempre es la b. Se cambia de lugar con una
-        # posición fija que sale del texto de la pregunta (igual en la página y en el PDF).
-        ops = list(opciones)
-        destino = zlib.crc32(texto.encode("utf-8")) % len(ops)
-        ops[correcta], ops[destino] = ops[destino], ops[correcta]
-        return ops, destino
+    def revuelve_opciones(cap, i):
+        # En el libro la respuesta casi siempre es la b. Se cambia de lugar para que en cada capítulo
+        # las correctas queden repartidas entre a, b, c y d (2 o 3 de cada una). El orden es fijo
+        # (sale del número de capítulo) y es el mismo en la página y en el PDF (leccion_tex.py).
+        qs = libro[cap]["preguntas"]
+        lugares = [j % 4 for j in range(len(qs))]
+        azar = random.Random(f"cap-{cap}")
+        azar.shuffle(lugares)
+        while any(lugares[j] == lugares[j + 1] == lugares[j + 2] for j in range(len(lugares) - 2)):
+            azar.shuffle(lugares)  # que no salga la misma letra tres veces seguidas
+        texto, opciones, correcta = qs[i][0], list(qs[i][1]), qs[i][2]
+        destino = lugares[i] % len(opciones)
+        opciones[correcta], opciones[destino] = opciones[destino], opciones[correcta]
+        return opciones, destino
 
     def pregunta_html(q, cap):
         # {libro: i} toma la pregunta i del capítulo del libro (contenido/libro-ingles.yaml).
         if "libro" in q:
             p = libro[cap]["preguntas"][q["libro"]]
-            ops, c = revuelve_opciones(p[0], p[1], p[2])
+            ops, c = revuelve_opciones(cap, q["libro"])
             q = {"p": p[0], "opciones": ops, "correcta": c, "explica": p[3]}
         ops = "".join(f'<button type="button" class="es-op" data-i="{j}">{esc(o)}</button>' for j, o in enumerate(q["opciones"]))
         return (f'<div class="es-op-caja" data-correcta="{int(q["correcta"])}"><p><strong>{esc(q["p"])}</strong></p><div class="es-ops">{ops}</div>'

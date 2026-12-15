@@ -228,3 +228,15 @@ html.ed .ed-bloque .ov-inicio { background: var(--tarjeta); border: 1px solid va
   html.ed .marca-lema { display: none; }
   html.ed .barra nav::after { display: none; }
 }
+
+/* Barra en celulares angostos (360 px o menos): que el botón Aa no se salga de la pantalla */
+@media (max-width: 759px) {
+  html.ed .barra { padding: .7rem .8rem; gap: .6rem; }
+  html.ed .barra nav { gap: .4rem; }
+}
+@media (max-width: 400px) {
+  html.ed .barra { padding: .6rem; gap: .4rem; }
+  html.ed .marca-nombre { font-size: .95rem; }
+  html.ed .menu-boton, html.ed .menu-icono { padding: .3rem .55rem; letter-spacing: .04em; }
+  html.ed .menu-boton .solo-cel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

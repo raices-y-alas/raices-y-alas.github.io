@@ -5,7 +5,7 @@ Uso: python3 herramientas/estudiar/leccion_tex.py <slug> > salida.tex
 Toma la clase de contenido/estudiar.yaml y, si tiene `capitulo`, la prueba de práctica de
 contenido/libro-ingles.yaml (sin respuestas: se revisan en la página). Compila con pdflatex, sin babel.
 """
-import zlib
+import random
 import re
 import sys
 from pathlib import Path
@@ -72,9 +72,15 @@ def main(slug):
     prueba = ""
     if cap and cap in libro:
         items = []
-        for q in libro[cap].get("preguntas", []):
+        qs = libro[cap].get("preguntas", [])
+        lugares = [j % 4 for j in range(len(qs))]  # igual que revuelve_opciones() en build.py
+        azar = random.Random(f"cap-{cap}")
+        azar.shuffle(lugares)
+        while any(lugares[j] == lugares[j + 1] == lugares[j + 2] for j in range(len(lugares) - 2)):
+            azar.shuffle(lugares)  # que no salga la misma letra tres veces seguidas
+        for k, q in enumerate(qs):
             opciones = list(q[1])
-            destino = zlib.crc32(q[0].encode("utf-8")) % len(opciones)  # igual que en build.py
+            destino = lugares[k] % len(opciones)
             opciones[q[2]], opciones[destino] = opciones[destino], opciones[q[2]]
             ops = " \\quad ".join(f"{chr(97 + j)}) {tex(o)}" for j, o in enumerate(opciones))
             items.append(rf"\item {tex(q[0])}\\ {ops}")
