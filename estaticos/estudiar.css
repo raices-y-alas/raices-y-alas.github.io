@@ -124,3 +124,15 @@ html.sin-anim .es-panel, html.sin-anim .es-clase.una-parte .es-parte.actual { an
 .es-prueba-total { font-weight: 800; margin: 1rem 0 0; }
 .es-clase.una-parte:not(.terminada) .es-prueba, .es-clase.una-parte:not(.terminada) .es-practica { display: none; }
 .es-repaso { font-weight: 700; }
+
+/* Clases agrupadas por curso y nivel (Inglés I · A1, Inglés II · A2...) */
+
+.es-grupo { grid-column: 1 / -1; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); margin-bottom: .6rem; }
+.es-grupo > summary { cursor: pointer; padding: .9rem 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; list-style-position: inside; }
+.es-grupo > summary small { color: var(--suave); }
+.es-grupo[open] > summary { border-bottom: 1px solid var(--linea); }
+.es-grupo-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .6rem; padding: .7rem; }
+.es-grupo > summary { list-style: none; }
+.es-grupo > summary::-webkit-details-marker { display: none; }
+.es-grupo > summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; line-height: 1; font-weight: 700; color: var(--acento); }
+.es-grupo[open] > summary::after { content: "−"; }

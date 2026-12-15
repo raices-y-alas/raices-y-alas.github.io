@@ -1386,6 +1386,22 @@ def construir_estudiar(datos):
 
     def lista_lecciones(materia, base):
         propias = [l for l in lecciones if l.get("materia") == materia]
+        if propias and any(l.get("capitulo") for l in propias):
+            # Con muchos capítulos, se agrupan por curso y nivel del libro (Inglés I · A1...) en bloques que se abren.
+            libro_caps = {c["n"]: c for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])}
+            grupos = {}
+            for l in propias:
+                c = libro_caps.get(l.get("capitulo"), {})
+                curso = re.sub(r"\s*\(ampliación\)", "", c.get("curso", "")) or "Otras clases"
+                clave = f'{curso} · {c["nivel"]}' if c.get("nivel") else curso
+                grupos.setdefault(clave, []).append(l)
+            bloques = []
+            for i, (clave, ls) in enumerate(grupos.items()):
+                caps = [l["capitulo"] for l in ls if l.get("capitulo")]
+                rango = f'capítulos {min(caps)} a {max(caps)}' if len(caps) > 1 else (f'capítulo {caps[0]}' if caps else f'{len(ls)} clases')
+                bloques.append(f'<details class="es-grupo"{" open" if i == 0 else ""}><summary><strong>{esc(clave)}</strong> <small>{rango}</small></summary>'
+                               f'<div class="es-grupo-lista">{"".join(tarjeta_leccion(l, base) for l in ls)}</div></details>')
+            return "".join(bloques)
         if propias:
             return "".join(tarjeta_leccion(l, base) for l in propias)
         return f'<p class="es-vacio">Muy pronto vas a encontrar aquí las clases de {esc(nombres.get(materia, ""))} en partes cortas.</p>'

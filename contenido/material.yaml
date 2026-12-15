@@ -360,3 +360,157 @@ clases:
   titulo: 'Warming Up: ordinales, preguntas y pronombres (guía de estudio, cap. 6)'
   orden: 13
   archivo: 2026-2027/ingles/14-estudiar-cap-06-warming-up.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'My City: lugares, direcciones, la hora y las fechas (guía de estudio, cap. 7)'
+  orden: 14
+  archivo: 2026-2027/ingles/15-estudiar-cap-07-my-city.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Time Out: tiempo libre, rutinas, gustos y can (guía de estudio, cap. 8)'
+  orden: 15
+  archivo: 2026-2027/ingles/16-estudiar-cap-08-time-out.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Special Days: el clima, el presente continuo y las celebraciones (guía de estudio, cap. 9)'
+  orden: 16
+  archivo: 2026-2027/ingles/17-estudiar-cap-09-special-days.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'In the Future: going to, comparativos y superlativos (guía de estudio, cap. 10)'
+  orden: 17
+  archivo: 2026-2027/ingles/18-estudiar-cap-10-in-the-future.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Hello Again: repaso para subir de nivel (guía de estudio, cap. 11)'
+  orden: 18
+  archivo: 2026-2027/ingles/19-estudiar-cap-11-hello-again.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'In the Beginning: el pasado simple, was y were (guía de estudio, cap. 12)'
+  orden: 19
+  archivo: 2026-2027/ingles/20-estudiar-cap-12-in-the-beginning.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'At School: preguntas en pasado, could, may y would (guía de estudio, cap. 13)'
+  orden: 20
+  archivo: 2026-2027/ingles/21-estudiar-cap-13-at-school.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'That''s Life: etapas de la vida, used to y could (guía de estudio, cap. 14)'
+  orden: 21
+  archivo: 2026-2027/ingles/22-estudiar-cap-14-thats-life.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Will, condicionales y relativos (ampliación B1) (guía de estudio, cap. 15)'
+  orden: 22
+  archivo: 2026-2027/ingles/23-estudiar-cap-15-will-conditionals.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Telling Stories: contar historias, peticiones y used to (guía de estudio, cap. 16)'
+  orden: 23
+  archivo: 2026-2027/ingles/24-estudiar-cap-16-telling-stories.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Habits: comida, compras, medidas y cuantificadores (guía de estudio, cap. 17)'
+  orden: 24
+  archivo: 2026-2027/ingles/25-estudiar-cap-17-habits.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Fact or Fiction?: crimen, misterio y el pasado continuo (guía de estudio, cap. 18)'
+  orden: 25
+  archivo: 2026-2027/ingles/26-estudiar-cap-18-fact-or-fiction.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Experiences: el presente perfecto (guía de estudio, cap. 19)'
+  orden: 26
+  archivo: 2026-2027/ingles/27-estudiar-cap-19-experiences.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Tiempos perfectos y voz pasiva (ampliación B2) (guía de estudio, cap. 20)'
+  orden: 27
+  archivo: 2026-2027/ingles/28-estudiar-cap-20-perfect-passive.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Situaciones imaginarias y estilo indirecto (ampliación B2) (guía de estudio, cap. 21)'
+  orden: 28
+  archivo: 2026-2027/ingles/29-estudiar-cap-21-hypothetical-reported.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Back to Basics, the C1 Way: preguntas indirectas y question tags (guía de estudio, cap. 22)'
+  orden: 29
+  archivo: 2026-2027/ingles/30-estudiar-cap-22-back-to-basics.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'That''s Me: familias, apariencia, mine y may (guía de estudio, cap. 23)'
+  orden: 30
+  archivo: 2026-2027/ingles/31-estudiar-cap-23-thats-me.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Science Matters: el espacio, look y todos los futuros (guía de estudio, cap. 24)'
+  orden: 31
+  archivo: 2026-2027/ingles/32-estudiar-cap-24-science-matters.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Problems and Solutions: el teléfono, la salud y los modales (guía de estudio, cap. 25)'
+  orden: 32
+  archivo: 2026-2027/ingles/33-estudiar-cap-25-problems-solutions.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Estructuras avanzadas y escritura académica (ampliación C1) (guía de estudio, cap. 26)'
+  orden: 33
+  archivo: 2026-2027/ingles/34-estudiar-cap-26-advanced-structures.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Mastery I: gramática de precisión (C2) (guía de estudio, cap. 27)'
+  orden: 34
+  archivo: 2026-2027/ingles/35-estudiar-cap-27-precision-grammar.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Mastery II: estilo, registro y modismos (C2) (guía de estudio, cap. 28)'
+  orden: 35
+  archivo: 2026-2027/ingles/36-estudiar-cap-28-style-register.pdf
