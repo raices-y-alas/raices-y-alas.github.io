@@ -1029,3 +1029,185 @@ lecciones:
           - ["delicious, healthy", "delicioso, saludable"]
           - ["soap, shampoo, toothpaste", "jabón, champú, pasta de dientes"]
           - ["toothbrush, towel", "cepillo de dientes, toalla"]
+  - slug: ingles-cap-06-warming-up
+    materia: ingles
+    capitulo: 6
+    pdf: 2026-2027/ingles/14-estudiar-cap-06-warming-up.pdf
+    titulo: "Capítulo 6 · Warming Up: ordinales, preguntas y pronombres"
+    descripcion: Di fechas y pisos con ordinales, pregunta con be, can y do, usa me, him y them sin confundirte y repasa el presente simple. Basado en el capítulo 6 del libro.
+    ideas:
+      - "Para las fechas el inglés usa ordinales: March 21st se lee March twenty-first."
+      - "Be, can y do no se mezclan: Do you like jazz?, nunca Are you like jazz?"
+      - "What do you do? pregunta a qué te dedicas, no qué estás haciendo."
+      - "El pronombre objeto va después del verbo: I call you (te llamo)."
+      - "Get up, take a shower y sit down no llevan myself."
+    partes:
+      - titulo: The first day of the new term
+        idioma: en
+        texto: |
+          **Ms. Park:** Welcome back, everybody! Let's start with introductions. Who wants to go first?
+
+          **Iván:** Me! My name's Iván. I'm seventeen and I live in Guadalupe. I can play the guitar and I love video games.
+
+          **Karla:** Hi everyone. This is my first year here. My birthday is on March twenty-first. I don't play any instruments, but I can draw.
+
+          **Ms. Park:** Welcome, Karla! Do you have any questions for us?
+
+          **Karla:** Yes. Where's the library? Is it on the second floor?
+        traduccion: "Ms. Park: ¡Bienvenidos de nuevo a todos! Empecemos con presentaciones. ¿Quién quiere ir primero? Iván: ¡Yo! Me llamo Iván. Tengo diecisiete años y vivo en Guadalupe. Sé tocar la guitarra y me encantan los videojuegos. Karla: Hola a todos. Es mi primer año aquí. Mi cumpleaños es el 21 de marzo. No toco ningún instrumento, pero sé dibujar. Ms. Park: ¡Bienvenida, Karla! ¿Tienes alguna pregunta para nosotros? Karla: Sí. ¿Dónde está la biblioteca? ¿Está en el segundo piso?"
+      - titulo: Los ordinales del 1 al 10
+        texto: |
+          Los ordinales dicen el lugar de algo en una fila: primero, segundo, tercero.
+
+          Los tres primeros son irregulares y hay que aprenderlos de memoria: **first**, **second** y **third**. Del cuarto en adelante casi todos se forman con el número más **-th**: *four* da *fourth* y *seven* da *seventh*.
+        ejemplos:
+          - ["first, second, third", "primero, segundo, tercero"]
+          - ["fourth, fifth, sixth", "cuarto, quinto, sexto"]
+          - ["seventh, eighth", "séptimo, octavo"]
+          - ["ninth, tenth", "noveno, décimo"]
+        pregunta: {libro: 0}
+      - titulo: Ortografía y abreviaturas
+        texto: |
+          Cuatro ordinales cambian al escribirse: **fifth** (no "fiveth"), **eighth** (una sola t), **ninth** (sin e) y **twelfth** (la v cambia a f).
+
+          Las decenas que terminan en -ty cambian a **-tieth**: *twenty* da *twentieth*. En los números compuestos solo cambia el último: *twenty-first*, *forty-third*.
+
+          Para abreviar se ponen las dos últimas letras del ordinal: 1st, 2nd, 3rd, 4th, 21st, 22nd.
+        ejemplos:
+          - ["twelfth", "duodécimo (12th)"]
+          - ["twentieth", "vigésimo (20th)"]
+          - ["twenty-first", "vigésimo primero (21st)"]
+          - ["twenty-second", "vigésimo segundo (22nd)"]
+          - ["thirtieth", "trigésimo (30th)"]
+        pregunta: {libro: 1}
+      - titulo: Fechas, pisos y lugares
+        texto: |
+          En español decimos "el 5 de mayo" con el número normal. En inglés las fechas van con ordinal: *May 5th*, que se lee *May fifth* o *the fifth of May*.
+
+          Los pisos y los lugares en una competencia también llevan ordinal. Un detalle: en Estados Unidos la planta baja es el **first floor** y en Reino Unido es el **ground floor**.
+        ejemplos:
+          - ["My birthday is on May fifth.", "Mi cumpleaños es el 5 de mayo."]
+          - ["The library is on the second floor.", "La biblioteca está en el segundo piso."]
+          - ["She's the first in her class.", "Es la primera de su grupo."]
+          - ["the twenty-first century", "el siglo XXI"]
+        pregunta: {libro: 2}
+      - titulo: El sonido th al final
+        texto: |
+          La th del final se pronuncia con la punta de la lengua entre los dientes, soplando, sin decir "t" ni "f".
+
+          En *fifth*, *sixth* y *twelfth* se juntan varias consonantes y cuesta trabajo. Dilas despacio varias veces y luego a velocidad normal.
+        ejemplos:
+          - ["fifth", "quinto"]
+          - ["sixth", "sexto"]
+          - ["twelfth", "duodécimo"]
+          - ["the fifth of May", "el 5 de mayo"]
+      - titulo: Tus datos personales
+        texto: |
+          Con estas preguntas puedes pedir y dar los datos de alguien. Para deletrear tu apellido repasa el alfabeto del capítulo 1.
+        ejemplos:
+          - ["What's your full name?", "¿Cuál es tu nombre completo?"]
+          - ["How do you spell your last name?", "¿Cómo se escribe tu apellido?"]
+          - ["What's your address? It's 25 Juárez Street.", "¿Cuál es tu dirección? Es calle Juárez 25."]
+          - ["When's your birthday? It's on March 21st.", "¿Cuándo es tu cumpleaños? El 21 de marzo."]
+          - ["What do you do in your free time?", "¿Qué haces en tu tiempo libre?"]
+          - ["What can you do? I can speak two languages.", "¿Qué sabes hacer? Hablo dos idiomas."]
+      - titulo: What do you do?
+        texto: |
+          Parece que significa "¿qué haces?", pero se usa para preguntar **a qué te dedicas**: tu trabajo o tu ocupación. Se contesta *I'm a student* o *I'm a nurse*.
+
+          Si quieres saber qué está haciendo alguien en este momento, la pregunta es **What are you doing?** La verás bien en el capítulo 9.
+        ejemplos:
+          - ["What do you do? I'm a student.", "¿A qué te dedicas? Soy estudiante."]
+          - ["What does your mother do? She's a teacher.", "¿A qué se dedica tu mamá? Es maestra."]
+          - ["What are you doing? I'm reading.", "¿Qué estás haciendo? Estoy leyendo."]
+        pregunta: {libro: 3}
+      - titulo: Be, can y do
+        texto: |
+          Para hacer preguntas en inglés necesitas un verbo ayudante al principio, y hay tres:
+
+          - **Be** para quién eres, cómo estás o dónde está algo: *Are you a student?*
+          - **Can** para habilidad o permiso: *Can you swim?*
+          - **Do** o **does** para todos los demás verbos: *Do you like jazz?*
+
+          No se mezclan. *Are you like jazz?* y *Do you can swim?* están mal.
+        ejemplos:
+          - ["Are you a student? Yes, I am.", "¿Eres estudiante? Sí."]
+          - ["Can you swim? Yes, I can.", "¿Sabes nadar? Sí."]
+          - ["Do you like jazz? Yes, I do.", "¿Te gusta el jazz? Sí."]
+          - ["Are you happy?", "¿Estás contento?"]
+        pregunta: {libro: 4}
+      - titulo: Las palabras para preguntar
+        texto: |
+          Con do, el orden es siempre el mismo: **palabra de pregunta + do/does + sujeto + verbo**. Por ejemplo: *Where does your father work?*
+
+          **Whose** pregunta de quién es algo y **which** sirve para elegir entre opciones.
+        ejemplos:
+          - ["What time do you get up?", "¿A qué hora te levantas?"]
+          - ["Where does she work?", "¿Dónde trabaja ella?"]
+          - ["Whose phone is this?", "¿De quién es este teléfono?"]
+          - ["Which color do you prefer?", "¿Qué color prefieres?"]
+          - ["Why do you study English?", "¿Por qué estudias inglés?"]
+          - ["How often do you exercise?", "¿Qué tan seguido haces ejercicio?"]
+          - ["How many classes do you have?", "¿Cuántas clases tienes?"]
+        pregunta: {libro: 5}
+      - titulo: Cuando who es el sujeto
+        texto: |
+          Hay una excepción. Si **who** o **what** es quien hace la acción, la pregunta no lleva do y el verbo lleva -s, como con *he* o *she*.
+
+          *Who lives here?* pregunta quién vive aquí. *Who does live here?* está mal.
+        ejemplos:
+          - ["Who lives here?", "¿Quién vive aquí?"]
+          - ["Who wants to go first?", "¿Quién quiere ir primero?"]
+          - ["What happens next?", "¿Qué pasa después?"]
+        pregunta: {libro: 7}
+      - titulo: Me, him, her, us, them
+        texto: |
+          El pronombre sujeto hace la acción (*I*, *he*, *she*). El pronombre objeto la recibe: **me**, **you**, **him**, **her**, **it**, **us**, **them**.
+
+          En español va antes del verbo (*te llamo*). En inglés va **después**: *I call you*. También va después de preposiciones: *with me* (conmigo), *for you* (para ti), *next to him* (junto a él).
+
+          No lo confundas con el posesivo: *She helps **me** with **my** homework.*
+        ejemplos:
+          - ["She helps me with my homework.", "Ella me ayuda con mi tarea."]
+          - ["I call you every day.", "Te llamo todos los días."]
+          - ["I know him. His name is Leo.", "Lo conozco. Se llama Leo."]
+          - ["Our teacher helps us.", "Nuestra maestra nos ayuda."]
+          - ["I visit them on Sundays.", "Los visito los domingos."]
+        pregunta: {libro: 6}
+      - titulo: It para las cosas y Me too
+        texto: |
+          En inglés las cosas no son masculinas ni femeninas. Una bolsa, un libro o una canción se cambian por **it**, y varias cosas por **them**.
+
+          Otra cosa: **Me too!** (¡yo también!) es correcto cuando hablas, aunque *me* sea pronombre objeto.
+        ejemplos:
+          - ["Where's my bag? I can't find it.", "¿Dónde está mi bolsa? No la encuentro."]
+          - ["I love this song. I listen to it a lot.", "Me encanta esta canción. La escucho mucho."]
+          - ["I like pizza. Me too!", "Me gusta la pizza. ¡A mí también!"]
+        pregunta: {libro: 9}
+      - titulo: Tu rutina sin myself
+        texto: |
+          Muchos verbos que en español llevan "me" o "se" no lo llevan en inglés: *me levanto* es **I get up**, *se baña* es **she takes a shower** y *nos sentamos* es **we sit down**.
+
+          Nunca digas "I get myself up".
+        ejemplos:
+          - ["I get up at seven.", "Me levanto a las siete."]
+          - ["She takes a shower.", "Ella se baña."]
+          - ["I get dressed and brush my teeth.", "Me visto y me lavo los dientes."]
+          - ["I take the bus to school.", "Tomo el camión a la escuela."]
+          - ["We go to bed at ten.", "Nos acostamos a las diez."]
+        pregunta: {libro: 8}
+      - titulo: El presente simple en un vistazo
+        texto: |
+          El presente simple se usa para hábitos, rutinas, gustos, horarios y cosas que siempre son ciertas.
+
+          - Afirmativo: *I work.* Con he, she o it se agrega -s: *She works.*
+          - Negativo: *I don't work. She doesn't work.*
+          - Pregunta: *Do you work? Does she work?*
+          - Respuesta corta: *Yes, I do. No, she doesn't.*
+
+          Después de *doesn't* o *does* el verbo ya no lleva -s: *She doesn't work*, no "she doesn't works".
+        ejemplos:
+          - ["She works in a hospital.", "Ella trabaja en un hospital."]
+          - ["He doesn't understand.", "Él no entiende."]
+          - ["Do you need help? Yes, I do.", "¿Necesitas ayuda? Sí."]
+          - ["Class starts at eight and finishes at two.", "La clase empieza a las ocho y termina a las dos."]
