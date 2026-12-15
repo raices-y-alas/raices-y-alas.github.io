@@ -90,6 +90,8 @@ def main(slug):
     return rf"""\documentclass[11pt]{{article}}
 \usepackage[utf8]{{inputenc}}
 \usepackage[T1]{{fontenc}}
+\DeclareUnicodeCharacter{{026A}}{{\textsc{{i}}}}
+\DeclareUnicodeCharacter{{2192}}{{\ensuremath{{\rightarrow}}}}
 \usepackage{{lmodern}}
 \usepackage[letterpaper,margin=2cm]{{geometry}}
 \usepackage[table]{{xcolor}}

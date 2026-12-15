@@ -388,3 +388,38 @@ clases:
   titulo: 'In the Future: going to, comparativos y superlativos (guía de estudio, cap. 10)'
   orden: 17
   archivo: 2026-2027/ingles/18-estudiar-cap-10-in-the-future.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Hello Again: repaso para subir de nivel (guía de estudio, cap. 11)'
+  orden: 18
+  archivo: 2026-2027/ingles/19-estudiar-cap-11-hello-again.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'In the Beginning: el pasado simple, was y were (guía de estudio, cap. 12)'
+  orden: 19
+  archivo: 2026-2027/ingles/20-estudiar-cap-12-in-the-beginning.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'At School: preguntas en pasado, could, may y would (guía de estudio, cap. 13)'
+  orden: 20
+  archivo: 2026-2027/ingles/21-estudiar-cap-13-at-school.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'That''s Life: etapas de la vida, used to y could (guía de estudio, cap. 14)'
+  orden: 21
+  archivo: 2026-2027/ingles/22-estudiar-cap-14-thats-life.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Will, condicionales y relativos (ampliación B1) (guía de estudio, cap. 15)'
+  orden: 22
+  archivo: 2026-2027/ingles/23-estudiar-cap-15-will-conditionals.pdf

@@ -1827,3 +1827,768 @@ lecciones:
           - ["expensive, more expensive, the most expensive", "caro, más caro, el más caro"]
           - ["bad, worse, the worst", "malo, peor, el peor"]
         pregunta: {libro: 3}
+  - slug: ingles-cap-11-hello-again
+    materia: ingles
+    capitulo: 11
+    pdf: 2026-2027/ingles/19-estudiar-cap-11-hello-again.pdf
+    titulo: "Capítulo 11 · Hello Again: repaso para subir de nivel"
+    descripcion: Platica más allá del saludo, repasa fechas y objetos personales, y evita los 10 errores más comunes de Inglés I y II. Basado en el capítulo 11 del libro.
+    ideas:
+      - "En inglés, después del saludo se espera una o dos frases más: eso es el small talk."
+      - "Con desconocidos habla del clima o del fin de semana, no de dinero, edad ni política."
+      - "One y ones evitan repetir: Which shoes? The black ones."
+      - "La edad va con be: I'm 17, nunca I have 17 years."
+      - "People es plural: People are nice."
+    partes:
+      - titulo: Back at school
+        idioma: en
+        texto: |
+          **Mr. Báez:** Good morning, class. How was your vacation?
+
+          **Renata:** It was great, thanks! How about you, Mr. Báez?
+
+          **Mr. Báez:** Very relaxing, thank you for asking. Today is September 3rd, the first day of a new term. Please take out your notebooks.
+
+          **Emilio:** Excuse me, can I borrow a pen? I can't find mine.
+
+          **Mr. Báez:** Sure. Here you are. Is this your phone on my desk?
+
+          **Emilio:** Oh, yes, it is! Sorry. Those are my headphones too.
+
+          **Mr. Báez:** No problem. Don't leave your things everywhere, please!
+        traduccion: "Profesor: Buenos días, grupo. ¿Qué tal sus vacaciones? Renata: ¡Muy bien, gracias! ¿Y usted, profesor? Profesor: Muy relajadas, gracias por preguntar. Hoy es 3 de septiembre, el primer día de un nuevo cuatrimestre. Por favor, saquen sus cuadernos. Emilio: Disculpe, ¿me presta una pluma? No encuentro la mía. Profesor: Claro. Aquí tienes. ¿Este es tu teléfono, el que está en mi escritorio? Emilio: ¡Ah, sí, es mío! Perdón. Esos también son mis audífonos. Profesor: No hay problema. ¡No dejes tus cosas por todas partes, por favor!"
+      - titulo: Más allá del saludo
+        texto: |
+          En el nivel B1 ya no basta con saludar: hay que seguir la plática un poco. A esa plática ligera se le llama **small talk**. Después del saludo se espera una o dos frases más.
+        ejemplos:
+          - ["Good morning. How are you today?", "Buenos días. ¿Cómo está hoy?"]
+          - ["Hey! How's it going? Pretty good, thanks. And you?", "¡Hola! ¿Cómo va todo? Bastante bien, gracias. ¿Y tú?"]
+          - ["It's a pleasure to meet you. Likewise.", "Es un placer conocerlo. Igualmente."]
+          - ["How was your weekend? Busy, as usual!", "¿Qué tal tu fin de semana? ¡Ocupado, como siempre!"]
+          - ["It was nice talking to you. Take care!", "Me dio gusto platicar contigo. ¡Cuídate!"]
+      - titulo: De qué platicar
+        texto: |
+          Temas seguros con alguien que no conoces bien: el clima, el fin de semana, los deportes, las series, la comida y los viajes.
+
+          Mejor evita el dinero, la edad, el peso, la religión y la política.
+        ejemplos:
+          - ["Nice weather today, isn't it?", "Qué buen clima hoy, ¿no?"]
+          - ["Did you watch the game?", "¿Viste el partido?"]
+          - ["Are you watching any good series?", "¿Estás viendo alguna serie buena?"]
+        pregunta: {libro: 4}
+      - titulo: Fechas y tiempo en un vistazo
+        texto: |
+          Repaso de los capítulos 6 y 7. En Estados Unidos la fecha va mes, día y año; en Reino Unido, día y mes con *the... of*.
+
+          Y recuerda la pirámide: **in** con meses, años y estaciones; **on** con días y fechas; **at** con horas.
+        ejemplos:
+          - ["October third, twenty twenty-six", "3 de octubre de 2026 (EE. UU.)"]
+          - ["the third of October", "el 3 de octubre (R. U.)"]
+          - ["in October, in 2026, in summer", "en octubre, en 2026, en verano"]
+          - ["on Monday, on May fifth", "el lunes, el 5 de mayo"]
+          - ["at nine o'clock, at night", "a las nueve, en la noche"]
+      - titulo: Tus cosas personales
+        texto: |
+          Fíjate que **headphones** y **sunglasses** van siempre en plural, como "lentes" en español: *My sunglasses are new.*
+        ejemplos:
+          - ["headphones, earbuds, charger", "audífonos, audífonos chicos, cargador"]
+          - ["wallet, ID card", "cartera, credencial"]
+          - ["keys, key chain", "llaves, llavero"]
+          - ["sunglasses, water bottle", "lentes de sol, botella de agua"]
+          - ["lunch box, USB drive", "lonchera, memoria USB"]
+      - titulo: Frases para la clase
+        texto: |
+          Si no oíste bien, la frase natural es **Sorry, I didn't catch that**: "perdón, no alcancé a oír".
+        ejemplos:
+          - ["Could you speak more slowly, please?", "¿Podría hablar más despacio, por favor?"]
+          - ["Sorry, I didn't catch that.", "Perdón, no alcancé a oír."]
+          - ["What's the difference between big and large?", "¿Cuál es la diferencia entre big y large?"]
+          - ["Can I ask a question?", "¿Puedo hacer una pregunta?"]
+          - ["Hand in your homework.", "Entreguen la tarea."]
+          - ["Put away your phones.", "Guarden sus celulares."]
+        pregunta: {libro: 5}
+      - titulo: To be en un vistazo
+        texto: |
+          *I am*, *you are*, *he/she/it is*, *we/they are*. Negativo con *isn't*, *aren't*, *I'm not*. En la respuesta corta afirmativa no hay contracción: *Yes, I am.*
+
+          Con **be** se dice la edad, el hambre, el frío y la sed: *I'm 17*, *I'm hungry*, *I'm cold*, *I'm thirsty*.
+        ejemplos:
+          - ["I'm seventeen years old.", "Tengo diecisiete años."]
+          - ["Are you hungry? Yes, I am.", "¿Tienes hambre? Sí."]
+          - ["It's very interesting.", "Es muy interesante."]
+        pregunta: {libro: 0}
+      - titulo: Imperativo y can
+        texto: |
+          El imperativo es el verbo sin sujeto (*Open your books*); para negar, *Don't*; para incluirte, *Let's*.
+
+          **Can** es igual para todos, sin *to* y sin *do*: *She can swim*, *Can I come in?*
+        ejemplos:
+          - ["Don't leave your things here.", "No dejes tus cosas aquí."]
+          - ["Let's start!", "¡Empecemos!"]
+          - ["Can I come in?", "¿Puedo pasar?"]
+          - ["I can't find my keys.", "No encuentro mis llaves."]
+      - titulo: Plurales
+        texto: |
+          La mayoría lleva **-s** (*books*), **-es** (*watches*), **-ies** (*cities*) o **-ves** (*knives*).
+
+          Los irregulares hay que saberlos: *men*, *women*, *children*, *feet*, *teeth*, *mice*. **People** ya es plural, así que va con *are*: *People are nice.*
+        ejemplos:
+          - ["two watches, three cities", "dos relojes, tres ciudades"]
+          - ["children, women, feet, teeth", "niños, mujeres, pies, dientes"]
+          - ["People are nice here.", "La gente aquí es amable."]
+        pregunta: {libro: 2}
+      - titulo: This, that, one y ones
+        texto: |
+          **This** y **these** para lo que está cerca; **that** y **those** para lo que está lejos.
+
+          Para no repetir la cosa se usa **one** (singular) u **ones** (plural): "el negro" es *the black one*; "los negros" son *the black ones*.
+        ejemplos:
+          - ["this phone, these keys", "este teléfono, estas llaves"]
+          - ["that building, those shoes", "ese edificio, esos zapatos"]
+          - ["Which phone? This one.", "¿Cuál teléfono? Este."]
+          - ["Which shoes? The black ones.", "¿Cuáles zapatos? Los negros."]
+        pregunta: {libro: 6}
+      - titulo: Los 10 errores más comunes (1)
+        texto: |
+          Estos errores vienen de traducir palabra por palabra del español. Lee primero la forma correcta en voz alta:
+
+          - "I have 17 years" → **I'm 17.**
+          - "Is very interesting" → **It's very interesting.** El sujeto siempre se dice.
+          - "She don't like it" → **She doesn't like it.**
+          - "People is nice" → **People are nice.**
+          - "I can to swim" → **I can swim.**
+        ejemplos:
+          - ["I'm seventeen.", "Tengo diecisiete años."]
+          - ["She doesn't like it.", "No le gusta."]
+          - ["I can swim.", "Sé nadar."]
+        pregunta: {libro: 1}
+      - titulo: Los 10 errores más comunes (2)
+        texto: |
+          - "There have two books" → **There are two books.**
+          - "Do you are tired?" → **Are you tired?**
+          - "He is more taller" → **He is taller.**
+          - "I enjoy to dance" → **I enjoy dancing.**
+          - "The my book" → **My book.**
+        ejemplos:
+          - ["There are two books on the table.", "Hay dos libros en la mesa."]
+          - ["Are you tired?", "¿Estás cansado?"]
+          - ["He is taller than me.", "Él es más alto que yo."]
+          - ["I enjoy dancing.", "Disfruto bailar."]
+        pregunta: {libro: 9}
+  - slug: ingles-cap-12-in-the-beginning
+    materia: ingles
+    capitulo: 12
+    pdf: 2026-2027/ingles/20-estudiar-cap-12-in-the-beginning.pdf
+    titulo: "Capítulo 12 · In the Beginning: el pasado simple, was y were"
+    descripcion: Cuenta lo que pasó con was, were y el pasado simple, pronuncia bien la -ed y escribe una biografía corta. Basado en el capítulo 12 del libro.
+    ideas:
+      - "Para cómo te sientes se usa -ed (I'm bored); para lo que lo causa, -ing (The movie is boring)."
+      - "Good como adverbio es well: He sings well."
+      - "«Había» es there was o there were, nunca there had."
+      - "La -ed solo suena como sílaba extra después de t o d: wanted, needed."
+      - "Ago va después del tiempo: two years ago."
+    partes:
+      - titulo: What did you do last night?
+        idioma: en
+        texto: |
+          **Carla:** Hi, Beto! You look tired. Were you out last night?
+
+          **Beto:** Yes, I was at a concert with my cousins. It was amazing!
+
+          **Carla:** Really? Where was it?
+
+          **Beto:** At the new arena downtown. There were thousands of people. We danced and sang all night.
+
+          **Carla:** Lucky you! I stayed home and watched a documentary about Frida Kahlo. She had a difficult life. She started painting after a terrible accident. I was really moved.
+        traduccion: "Carla: ¡Hola, Beto! Te ves cansado. ¿Saliste anoche? Beto: Sí, estuve en un concierto con mis primos. ¡Estuvo increíble! Carla: ¿En serio? ¿Dónde fue? Beto: En la arena nueva del centro. Había miles de personas. Bailamos y cantamos toda la noche. Carla: ¡Qué suerte! Yo me quedé en casa y vi un documental sobre Frida Kahlo. Tuvo una vida difícil. Empezó a pintar después de un accidente terrible. Me conmovió mucho."
+      - titulo: Lugares para divertirse
+        texto: |
+          "Antro" en inglés es **club**. Y en Reino Unido al cine le dicen *cinema*.
+        ejemplos:
+          - ["movie theater, theater", "cine, teatro"]
+          - ["concert hall, arena, stadium", "sala de conciertos, arena, estadio"]
+          - ["art gallery, club", "galería de arte, antro"]
+          - ["amusement park, water park", "parque de diversiones, parque acuático"]
+          - ["zoo, aquarium, fair", "zoológico, acuario, feria"]
+          - ["bowling alley", "boliche"]
+      - titulo: Bored o boring
+        texto: |
+          - Con **-ed** dices cómo se siente una persona: *I'm bored* (estoy aburrido).
+          - Con **-ing** dices qué causa ese sentimiento: *The movie is boring* (la película es aburrida).
+
+          Cuidado: *I'm boring* significa "soy aburrido". Para decir cómo te sientes usa siempre -ed.
+        ejemplos:
+          - ["I'm bored. The movie is boring.", "Estoy aburrido. La película es aburrida."]
+          - ["We were excited. The game was exciting.", "Estábamos emocionados. El partido estuvo emocionante."]
+          - ["I'm tired. The trip was tiring.", "Estoy cansado. El viaje fue cansado."]
+          - ["I'm confused. The instructions are confusing.", "Estoy confundido. Las instrucciones son confusas."]
+          - ["She felt embarrassed.", "Ella sintió vergüenza."]
+        pregunta: {libro: 0}
+      - titulo: Adverbios con -ly
+        texto: |
+          El adjetivo describe una cosa; el adverbio describe cómo se hace algo. La terminación **-ly** es como "-mente" en español: *quickly* es rápidamente.
+
+          - *happy* da *happily*; *gentle* da *gently*.
+          - Irregulares: **good** da **well**; *fast*, *hard* y *late* no cambian.
+        ejemplos:
+          - ["She's a careful driver. She drives carefully.", "Es una conductora cuidadosa. Maneja con cuidado."]
+          - ["He's a good singer. He sings well.", "Es buen cantante. Canta bien."]
+          - ["She runs fast.", "Ella corre rápido."]
+        pregunta: {libro: 7}
+      - titulo: Hard y hardly
+        texto: |
+          **Hard** puede ser adjetivo o adverbio: *He works hard* (trabaja duro). Pero **hardly** es otra palabra: significa "apenas" o "casi no".
+
+          Pasa lo mismo con **late** (tarde) y **lately** (últimamente).
+        ejemplos:
+          - ["He works hard.", "Él trabaja duro."]
+          - ["I hardly slept.", "Casi no dormí."]
+          - ["I arrived late.", "Llegué tarde."]
+          - ["I've been busy lately.", "He estado ocupado últimamente."]
+        pregunta: {libro: 9}
+      - titulo: Was y were
+        texto: |
+          Es el pasado de *to be*: **was** con *I*, *he*, *she*, *it*; **were** con *you*, *we*, *they*.
+
+          En español cambia según el caso (era, estaba, fui, estuve), pero en inglés siempre es *was* o *were*.
+        ejemplos:
+          - ["I was tired.", "Estaba cansado."]
+          - ["We weren't late.", "No llegamos tarde."]
+          - ["Were they at home? No, they weren't.", "¿Estaban en casa? No."]
+          - ["Where were you last night?", "¿Dónde estuviste anoche?"]
+          - ["Frida Kahlo was born in 1907.", "Frida Kahlo nació en 1907."]
+        pregunta: {libro: 8}
+      - titulo: There was y there were
+        texto: |
+          "Había" o "hubo" se dice **there was** con singular o con lo que no se cuenta, y **there were** con plural. Nunca "there had".
+        ejemplos:
+          - ["There was a big crowd.", "Había mucha gente."]
+          - ["There were thousands of people.", "Había miles de personas."]
+          - ["There wasn't any food.", "No había comida."]
+          - ["Were there any problems?", "¿Hubo algún problema?"]
+        pregunta: {libro: 6}
+      - titulo: Verbos regulares en pasado
+        texto: |
+          Buena noticia: en pasado no hay -s para *he* o *she*. Es igual para todos: *I worked*, *she worked*.
+
+          - Casi siempre se agrega **-ed**: *work* da *worked*.
+          - Si termina en -e, solo **-d**: *dance* da *danced*.
+          - Consonante + y cambia a **-ied**: *study* da *studied*.
+          - Consonante, vocal, consonante: se duplica: *stop* da *stopped*.
+        ejemplos:
+          - ["I worked all day.", "Trabajé todo el día."]
+          - ["She lived in Monterrey.", "Ella vivía en Monterrey."]
+          - ["We studied for the exam.", "Estudiamos para el examen."]
+          - ["The bus stopped.", "El camión se detuvo."]
+        pregunta: {libro: 1}
+      - titulo: Cómo suena la -ed
+        texto: |
+          La -ed tiene tres sonidos:
+
+          - Suena **t** después de p, k, s, sh, ch, f: *worked*, *stopped*, *watched*.
+          - Suena **d** después de los demás sonidos: *played*, *lived*, *called*.
+          - Solo después de **t** o **d** se agrega una sílaba: *wanted*, *needed*, *started*.
+
+          El error clásico es decir "work-ed" o "play-ed".
+        ejemplos:
+          - ["worked, stopped, watched", "trabajé, me detuve, vi"]
+          - ["played, lived, cleaned", "jugué, viví, limpié"]
+          - ["wanted, needed, decided", "quise, necesité, decidí"]
+        pregunta: {libro: 3}
+      - titulo: Verbos irregulares
+        texto: |
+          Muchos verbos comunes son irregulares y hay que aprenderlos de memoria. Ayuda agruparlos por cómo suenan:
+
+          - i cambia a a: *sing, sang*; *drink, drank*; *swim, swam*.
+          - Terminan en -ought: *buy, bought*; *think, thought*.
+          - No cambian: *put, put*; *cut, cut*.
+          - Terminan en -t: *sleep, slept*; *feel, felt*; *leave, left*.
+
+          Aprende cinco al día y repásalos en voz alta.
+        ejemplos:
+          - ["go, went; have, had; do, did", "ir; tener; hacer"]
+          - ["see, saw; come, came; get, got", "ver; venir; obtener"]
+          - ["eat, ate; buy, bought; think, thought", "comer; comprar; pensar"]
+          - ["sing, sang; drink, drank; swim, swam", "cantar; beber; nadar"]
+          - ["sleep, slept; feel, felt; leave, left", "dormir; sentir; irse"]
+        pregunta: {libro: 4}
+      - titulo: Cuándo pasó
+        texto: |
+          **Ago** es "hace" con tiempo, y va **después** del periodo: *two years ago*. Nunca "ago two years".
+        ejemplos:
+          - ["yesterday, last night", "ayer, anoche"]
+          - ["last week, last year", "la semana pasada, el año pasado"]
+          - ["two days ago, two years ago", "hace dos días, hace dos años"]
+          - ["when I was a child", "cuando era niño"]
+        pregunta: {libro: 5}
+      - titulo: Una biografía
+        idioma: en
+        texto: |
+          Frida Kahlo was a Mexican painter. She was born on July 6th, 1907, in Coyoacán, Mexico City. When she was six, she got polio. At eighteen, she had a terrible bus accident and spent months in bed. During that time, she started painting self-portraits. In 1929 she married the famous painter Diego Rivera. She died in 1954. Today, she is one of the most famous artists in the world.
+        traduccion: "Frida Kahlo fue una pintora mexicana. Nació el 6 de julio de 1907 en Coyoacán, Ciudad de México. A los seis años le dio polio. A los dieciocho tuvo un terrible accidente de camión y pasó meses en cama. En ese tiempo empezó a pintar autorretratos. En 1929 se casó con el famoso pintor Diego Rivera. Murió en 1954. Hoy es una de las artistas más famosas del mundo."
+      - titulo: Frases para escribir biografías
+        texto: |
+          "Nació" se dice **was born**, nunca "borned" ni "he born". Con estas frases puedes escribir la biografía de alguien de tu familia.
+        ejemplos:
+          - ["She was born in Zacatecas.", "Nació en Zacatecas."]
+          - ["He grew up in Fresnillo.", "Creció en Fresnillo."]
+          - ["She studied medicine.", "Estudió medicina."]
+          - ["They got married in 1995.", "Se casaron en 1995."]
+          - ["He became famous.", "Se hizo famoso."]
+          - ["She won a prize.", "Ganó un premio."]
+      - titulo: Animales
+        texto: |
+          Bonus del capítulo: animales salvajes y del mar. **Bat** es murciélago, igual que el bat de béisbol.
+        ejemplos:
+          - ["tiger, bear, wolf", "tigre, oso, lobo"]
+          - ["giraffe, zebra, deer", "jirafa, cebra, venado"]
+          - ["snake, crocodile, eagle", "serpiente, cocodrilo, águila"]
+          - ["whale, dolphin, shark, octopus", "ballena, delfín, tiburón, pulpo"]
+          - ["bat, bee, butterfly", "murciélago, abeja, mariposa"]
+  - slug: ingles-cap-13-at-school
+    materia: ingles
+    capitulo: 13
+    pdf: 2026-2027/ingles/21-estudiar-cap-13-at-school.pdf
+    titulo: "Capítulo 13 · At School: preguntas en pasado, could, may y would"
+    descripcion: Pregunta y niega en pasado con did, pide las cosas con más cortesía y propón planes con Let's, Why don't we y How about. Basado en el capítulo 13 del libro.
+    ideas:
+      - "Con did el verbo vuelve a su forma base: Did she go?, nunca did she went."
+      - "To be no usa did: Were you tired?"
+      - "Could y would suenan más corteses que can."
+      - "May sirve para pedir permiso formal (May I come in?) y para lo que puede pasar (It may rain)."
+      - "Después de How about va -ing: How about going to the beach?"
+    partes:
+      - titulo: Planning a fundraiser
+        idioma: en
+        texto: |
+          **Ms. Cruz:** Did you all read the e-mail about the school trip?
+
+          **Joel:** Yes, we did. But it's expensive. We didn't have enough money last year either.
+
+          **Ms. Cruz:** That's why we need a fundraiser. Any ideas?
+
+          **Lía:** Why don't we organize a bake sale? Last year the other group sold cupcakes and made a lot of money.
+
+          **Joel:** How about a soccer tournament? Students could pay to play.
+
+          **Ms. Cruz:** Great ideas! Could someone write a list of volunteers?
+
+          **Lía:** Sure, I'll do it. Let's start today!
+        traduccion: "Maestra: ¿Todos leyeron el correo sobre el viaje escolar? Joel: Sí. Pero es caro. El año pasado tampoco teníamos suficiente dinero. Maestra: Por eso necesitamos una actividad para recaudar fondos. ¿Alguna idea? Lía: ¿Por qué no organizamos una venta de pasteles? El año pasado el otro grupo vendió cupcakes y juntó mucho dinero. Joel: ¿Qué tal un torneo de futbol? Los alumnos podrían pagar para jugar. Maestra: ¡Muy buenas ideas! ¿Alguien podría hacer una lista de voluntarios? Lía: Claro, yo la hago. ¡Empecemos hoy!"
+      - titulo: Negar en pasado
+        texto: |
+          Para negar en pasado se usa **didn't** con todas las personas, y el verbo regresa a su forma base. La marca de pasado ya va en *didn't*, así que no se repite.
+
+          "Didn't went" está mal. Lo correcto es **didn't go**.
+        ejemplos:
+          - ["She didn't play soccer.", "Ella no jugó futbol."]
+          - ["I didn't go to the party.", "No fui a la fiesta."]
+          - ["We didn't have enough money.", "No teníamos suficiente dinero."]
+        pregunta: {libro: 1}
+      - titulo: Preguntar en pasado
+        texto: |
+          La pregunta empieza con **Did** + sujeto + verbo base: *Did she go?* Se contesta *Yes, she did* o *No, she didn't*.
+
+          Con palabra de pregunta: *Where did she go?*
+        ejemplos:
+          - ["Did you read the e-mail? Yes, we did.", "¿Leyeron el correo? Sí."]
+          - ["Did she go to the beach? No, she didn't.", "¿Fue a la playa? No."]
+          - ["What did you do last weekend?", "¿Qué hiciste el fin de semana pasado?"]
+          - ["Where did you go on vacation?", "¿A dónde fuiste de vacaciones?"]
+        pregunta: {libro: 0}
+      - titulo: Cuando no va did
+        texto: |
+          **To be** nunca lleva *did*: *Were you tired?*, no "Did you be tired?". Y para negar: *I wasn't at home*.
+
+          Tampoco va *did* cuando **who** o **what** es quien hace la acción: *Who won the game?*, *What happened?*
+        ejemplos:
+          - ["Were you tired?", "¿Estabas cansado?"]
+          - ["I wasn't at home.", "No estaba en casa."]
+          - ["Who won the game?", "¿Quién ganó el partido?"]
+          - ["What happened?", "¿Qué pasó?"]
+        pregunta: {libro: 2}
+      - titulo: Geografía
+        texto: |
+          "Cerro" se dice **hill**, como el Cerro de la Bufa: *La Bufa hill*.
+        ejemplos:
+          - ["mountain, volcano, hill", "montaña, volcán, cerro"]
+          - ["river, lake, waterfall", "río, lago, cascada"]
+          - ["ocean, sea, beach, island", "océano, mar, playa, isla"]
+          - ["desert, forest, jungle", "desierto, bosque, selva"]
+          - ["valley, canyon, cave", "valle, cañón, cueva"]
+      - titulo: The con nombres de lugares
+        texto: |
+          - Llevan **the** los océanos, mares, ríos, desiertos y cordilleras: *the Pacific*, *the Amazon*, *the Sahara*, *the Andes*.
+          - No llevan *the* las montañas sueltas, los lagos, los continentes y casi todos los países: *Mount Everest*, *Lake Chapala*, *Africa*, *Mexico*.
+
+          Excepciones: **the United States** y **the UK**.
+        ejemplos:
+          - ["the Pacific, the Amazon", "el Pacífico, el Amazonas"]
+          - ["Mount Everest, Lake Chapala", "el Everest, el lago de Chapala"]
+          - ["Mexico, the United States", "México, Estados Unidos"]
+        pregunta: {libro: 6}
+      - titulo: Deportes y colectas
+        texto: |
+          Para juntar dinero para algo se usa **raise money**. Una actividad para recaudar fondos es un **fundraiser**.
+        ejemplos:
+          - ["team, player, coach, fan", "equipo, jugador, entrenador, aficionado"]
+          - ["win, lose, tie", "ganar, perder, empatar"]
+          - ["referee, field, court", "árbitro, campo, cancha"]
+          - ["bake sale, car wash, raffle", "venta de pasteles, lavado de coches, rifa"]
+          - ["raise money, donate, volunteer", "recaudar dinero, donar, ser voluntario"]
+        pregunta: {libro: 8}
+      - titulo: Pedir algo con cortesía
+        texto: |
+          De lo más informal a lo más cortés:
+
+          - **Can you help me?** con amigos y familia.
+          - **Could you help me, please?** con maestros y desconocidos.
+          - **Would you help me, please?**
+          - **Would you mind helping me?** Es la más cortés y lleva -ing.
+
+          *Could* también sirve para proponer algo: *We could have a bake sale.*
+        ejemplos:
+          - ["Can you help me?", "¿Me ayudas?"]
+          - ["Could you help me, please?", "¿Me podría ayudar, por favor?"]
+          - ["Would you mind helping me?", "¿Le molestaría ayudarme?"]
+          - ["We could have a bake sale.", "Podríamos hacer una venta de pasteles."]
+        pregunta: {libro: 5}
+      - titulo: May
+        texto: |
+          **May** sirve para dos cosas:
+
+          - Pedir permiso de forma formal: *May I come in?* Se contesta *Yes, you may*, *Of course* o *Certainly*.
+          - Decir que algo puede pasar: *It may rain tomorrow* (puede que llueva mañana).
+        ejemplos:
+          - ["May I come in?", "¿Puedo pasar?"]
+          - ["May I ask a question? Of course.", "¿Puedo hacer una pregunta? Claro."]
+          - ["It may rain tomorrow.", "Puede que llueva mañana."]
+        pregunta: {libro: 7}
+      - titulo: Would
+        texto: |
+          **Would you like...?** ofrece algo: *Would you like some coffee?* Se contesta *Yes, please* o *No, thank you*.
+
+          No lo confundas con **Do you like...?**, que pregunta si algo te gusta en general.
+
+          **I'd like** (I would like) es la forma cortés de pedir: *I'd like a table for two.*
+        ejemplos:
+          - ["Would you like some coffee? Yes, please.", "¿Gustas un café? Sí, por favor."]
+          - ["Do you like coffee? Yes, I do.", "¿Te gusta el café? Sí."]
+          - ["I'd like a table for two.", "Quisiera una mesa para dos."]
+          - ["Would you close the door, please?", "¿Podría cerrar la puerta, por favor?"]
+        pregunta: {libro: 9}
+      - titulo: Proponer planes
+        texto: |
+          Fíjate en qué forma del verbo va después de cada una:
+
+          - **Let's** + verbo: *Let's go to the movies.*
+          - **Why don't we** + verbo: *Why don't we have a car wash?*
+          - **We could** + verbo: *We could organize a raffle.*
+          - **How about** o **What about** + verbo con **-ing**: *How about going to the beach?*
+        ejemplos:
+          - ["Let's go to the movies. Good idea!", "Vamos al cine. ¡Buena idea!"]
+          - ["Why don't we have a car wash? That sounds great.", "¿Por qué no hacemos un lavado de coches? Suena genial."]
+          - ["How about going to the beach? I'm not sure.", "¿Qué tal si vamos a la playa? No sé."]
+          - ["We could organize a raffle.", "Podríamos organizar una rifa."]
+        pregunta: {libro: 3}
+      - titulo: Vacaciones
+        texto: |
+          Repaso y palabras nuevas para contar un viaje. "Recuerdos" que compras en un viaje son **souvenirs**.
+        ejemplos:
+          - ["go sightseeing, go hiking", "hacer turismo, hacer senderismo"]
+          - ["go snorkeling, go on a tour", "hacer esnórquel, ir a un tour"]
+          - ["buy souvenirs, take photos", "comprar recuerdos, tomar fotos"]
+          - ["rent a car, stay in a hostel", "rentar un coche, quedarse en un hostal"]
+        pregunta: {libro: 4}
+  - slug: ingles-cap-14-thats-life
+    materia: ingles
+    capitulo: 14
+    pdf: 2026-2027/ingles/22-estudiar-cap-14-thats-life.pdf
+    titulo: "Capítulo 14 · That's Life: etapas de la vida, used to y could"
+    descripcion: Habla de las etapas de la vida y de los trabajos, cuenta cómo eran las cosas antes con used to y lo que sabías hacer con could. Basado en el capítulo 14 del libro.
+    ideas:
+      - "Get con adjetivo es «volverse» o «ponerse»: get married, get tired, get sick."
+      - "By car, by bus, pero on foot."
+      - "Presente simple para lo de ahora (I live); pasado para lo que ya terminó (I lived)."
+      - "Could es el pasado de can: I could swim when I was five."
+      - "Used to es un hábito que ya no pasa (I used to play). Para el presente se usa usually."
+    partes:
+      - titulo: Grandpa's stories
+        idioma: en
+        texto: |
+          **Sara:** Grandpa, what was your life like when you were a teenager?
+
+          **Grandpa:** Very different! We didn't use to have cell phones. We used to write letters.
+
+          **Sara:** Letters? How did you go to school?
+
+          **Grandpa:** On foot! It was five kilometers. In winter it was freezing, but we used to run to keep warm.
+
+          **Sara:** Could you swim when you were a kid?
+
+          **Grandpa:** Yes, I could. I learned in the river near our village. But I couldn't ride a bike until I was fifteen.
+
+          **Sara:** And what did you do for a living?
+
+          **Grandpa:** I became a truck driver. I drove all over the country for thirty years.
+        traduccion: "Sara: Abuelo, ¿cómo era tu vida cuando eras adolescente? Abuelo: ¡Muy diferente! No teníamos celulares. Escribíamos cartas. Sara: ¿Cartas? ¿Cómo ibas a la escuela? Abuelo: ¡A pie! Eran cinco kilómetros. En invierno hacía un frío tremendo, pero corríamos para calentarnos. Sara: ¿Sabías nadar cuando eras niño? Abuelo: Sí. Aprendí en el río cerca del pueblo. Pero no supe andar en bici hasta los quince. Sara: ¿Y a qué te dedicabas? Abuelo: Me hice trailero. Manejé por todo el país durante treinta años."
+      - titulo: Las etapas de la vida
+        texto: |
+          **Elderly** es una forma respetuosa de decir "de la tercera edad". También se usa **senior**.
+        ejemplos:
+          - ["baby, toddler, child", "bebé, niño pequeño, niño"]
+          - ["teenager, young adult", "adolescente, adulto joven"]
+          - ["middle-aged, elderly", "de mediana edad, de la tercera edad"]
+          - ["be born, grow up", "nacer, crecer"]
+          - ["graduate, fall in love", "graduarse, enamorarse"]
+          - ["retire, pass away", "jubilarse, fallecer"]
+      - titulo: El verbo get
+        texto: |
+          **Get** con un adjetivo significa "volverse" o "ponerse". Es de los verbos más útiles del inglés.
+        ejemplos:
+          - ["They got married last year.", "Se casaron el año pasado."]
+          - ["get engaged, get divorced", "comprometerse, divorciarse"]
+          - ["I get tired after school.", "Me canso después de la escuela."]
+          - ["She got sick.", "Se enfermó."]
+          - ["We all get old.", "Todos envejecemos."]
+        pregunta: {libro: 7}
+      - titulo: Trabajos
+        texto: |
+          Para preguntar a qué se dedica alguien también se dice **What do you do for a living?**
+        ejemplos:
+          - ["architect, scientist, journalist", "arquitecto, científico, periodista"]
+          - ["pharmacist, software developer, vet", "farmacéutico, desarrollador, veterinario"]
+          - ["pilot, flight attendant, truck driver", "piloto, sobrecargo, trailero"]
+          - ["electrician, plumber, hairdresser", "electricista, plomero, estilista"]
+          - ["What do you do for a living? I work as a nurse.", "¿A qué te dedicas? Trabajo de enfermera."]
+          - ["She got a promotion.", "Le dieron un ascenso."]
+      - titulo: Cómo te mueves
+        texto: |
+          Con transportes se usa **by** sin artículo: *by car*, *by bus*, *by plane*. Pero "a pie" es **on foot**.
+
+          Si hablas de un vehículo en particular cambia: *in my car*, *on the 800 bus*.
+        ejemplos:
+          - ["I go to work by bus.", "Voy al trabajo en camión."]
+          - ["I go to school on foot.", "Voy a la escuela a pie."]
+          - ["by car, by train, by plane", "en coche, en tren, en avión"]
+          - ["get on, get off, miss the bus", "subirse, bajarse, perder el camión"]
+        pregunta: {libro: 3}
+      - titulo: Clima y campamento
+        texto: |
+          **Drought** (sequía) es una palabra importante en Zacatecas. Se pronuncia "draut".
+        ejemplos:
+          - ["heat wave, thunderstorm", "ola de calor, tormenta eléctrica"]
+          - ["lightning, thunder", "relámpago, trueno"]
+          - ["hurricane, flood, drought", "huracán, inundación, sequía"]
+          - ["tent, sleeping bag, campfire", "casa de campaña, bolsa de dormir, fogata"]
+          - ["flashlight, backpack, compass", "linterna, mochila, brújula"]
+        pregunta: {libro: 8}
+      - titulo: Más verbos irregulares
+        texto: |
+          Agrúpalos para aprenderlos: *grow, grew*; *throw, threw*; *fly, flew* suenan parecido. *Bring, brought*; *catch, caught*; *teach, taught* terminan en -ought o -aught.
+        ejemplos:
+          - ["drive, drove; ride, rode", "manejar; montar"]
+          - ["fly, flew; fall, fell; grow, grew", "volar; caer; crecer"]
+          - ["bring, brought; catch, caught; teach, taught", "traer; atrapar; enseñar"]
+          - ["lose, lost; win, won; spend, spent", "perder; ganar; gastar"]
+          - ["break, broke; choose, chose; forget, forgot", "romper; elegir; olvidar"]
+        pregunta: {libro: 5}
+      - titulo: Presente o pasado
+        texto: |
+          - **Presente simple** para lo de ahora, los hábitos y los datos: *I live in Zacatecas.*
+          - **Pasado simple** para acciones que ya terminaron: *I lived in Puebla when I was a child.*
+
+          Fíjate en la marca: *does* y *doesn't* son de presente; *did* y *didn't* son de pasado.
+        ejemplos:
+          - ["I live in Zacatecas.", "Vivo en Zacatecas."]
+          - ["I lived in Puebla when I was a child.", "Viví en Puebla cuando era niño."]
+          - ["She works as a nurse. She worked as a waitress in 2020.", "Trabaja de enfermera. En 2020 trabajó de mesera."]
+          - ["Did you play soccer yesterday?", "¿Jugaste futbol ayer?"]
+      - titulo: Could en pasado
+        texto: |
+          **Could** es el pasado de *can* para lo que sabías o podías hacer. Es igual para todos y va con el verbo base.
+
+          Para algo que lograste una sola vez se usa **was able to** o **managed to**: *Everybody was able to escape.*
+        ejemplos:
+          - ["I could swim when I was five.", "Sabía nadar a los cinco años."]
+          - ["She couldn't speak English before university.", "No hablaba inglés antes de la universidad."]
+          - ["Could you read when you were four? No, I couldn't.", "¿Sabías leer a los cuatro? No."]
+          - ["The fire was big, but everybody was able to escape.", "El incendio fue grande, pero todos lograron escapar."]
+        pregunta: {libro: 6}
+      - titulo: Used to
+        texto: |
+          **Used to** + verbo habla de algo que hacías antes y ya no: "jugaba", "vivía", "solía".
+
+          Después de *did* o *didn't* se escribe **use to**, sin -d: *We didn't use to have phones.*
+        ejemplos:
+          - ["I used to play with dolls.", "Jugaba con muñecas."]
+          - ["We didn't use to have phones.", "No teníamos teléfonos."]
+          - ["Did you use to live here? Yes, I did.", "¿Vivías aquí? Sí."]
+          - ["We used to write letters.", "Escribíamos cartas."]
+        pregunta: {libro: 1}
+      - titulo: Used to, be used to y usually
+        texto: |
+          Se parecen, pero no son lo mismo:
+
+          - **used to** + verbo: algo que hacías antes. *I used to get up at 6* (ya no).
+          - **be used to** + -ing: estar acostumbrado. *I'm used to getting up early.*
+          - **usually**: lo que haces normalmente ahora. *I usually get up at 6.*
+
+          "Suelo" en presente se dice *I usually...*, nunca "I use to".
+        ejemplos:
+          - ["I used to get up at six.", "Me levantaba a las seis."]
+          - ["I'm used to getting up early.", "Estoy acostumbrado a levantarme temprano."]
+          - ["I usually get up at six.", "Normalmente me levanto a las seis."]
+        pregunta: {libro: 2}
+  - slug: ingles-cap-15-will-conditionals
+    materia: ingles
+    capitulo: 15
+    pdf: 2026-2027/ingles/23-estudiar-cap-15-will-conditionals.pdf
+    titulo: "Capítulo 15 · Will, condicionales y relativos (ampliación B1)"
+    descripcion: Usa will para decisiones y promesas, los condicionales cero y primero, who, which y where para unir ideas, y elige entre -ing y to. Basado en el capítulo 15 del libro.
+    ideas:
+      - "Will es una decisión del momento (I'll get it!); going to, un plan ya decidido."
+      - "Después de if no va will: If it rains, we won't go."
+      - "Who para personas, which para cosas, that para las dos, where para lugares y whose para «cuyo»."
+      - "Enjoy, finish y avoid van con -ing; want, decide y learn van con to."
+      - "Too va antes del adjetivo (too hot) y enough después (old enough)."
+    partes:
+      - titulo: A rainy Saturday
+        idioma: en
+        texto: |
+          **Leo:** It's raining. If it rains all day, we won't go to the beach.
+
+          **Marta:** Don't worry. I think it'll stop soon. The app that I use says it'll be sunny at noon.
+
+          **Leo:** OK. I'll make some sandwiches, then.
+
+          **Marta:** Great! I'll help you. Do you remember the restaurant where we ate last time?
+
+          **Leo:** The one which had amazing fish tacos? Yes! If we have time, we'll go there for dinner.
+
+          **Marta:** Perfect. I promise I won't forget my sunscreen this time!
+        traduccion: "Leo: Está lloviendo. Si llueve todo el día, no vamos a ir a la playa. Marta: No te preocupes. Creo que va a parar pronto. La app que uso dice que a mediodía estará soleado. Leo: Bueno. Entonces hago unos sándwiches. Marta: ¡Genial! Te ayudo. ¿Te acuerdas del restaurante donde comimos la última vez? Leo: ¿El que tenía unos tacos de pescado buenísimos? ¡Sí! Si nos da tiempo, vamos ahí a cenar. Marta: Perfecto. ¡Te prometo que esta vez no olvidaré el bloqueador!"
+      - titulo: El futuro con will
+        texto: |
+          **Will** (o *'ll*) + verbo, igual para todas las personas. Negativo: **won't**. Se usa para:
+
+          - Predicciones que son tu opinión: *I think it'll stop raining soon.*
+          - Decisiones que tomas en ese momento: *I'll get it!*
+          - Ofrecer ayuda: *I'll carry it for you.*
+          - Prometer: *I won't tell anyone.*
+        ejemplos:
+          - ["The phone is ringing. I'll get it!", "Está sonando el teléfono. ¡Yo contesto!"]
+          - ["That bag looks heavy. I'll carry it for you.", "Esa bolsa se ve pesada. Te la llevo."]
+          - ["I won't tell anyone. I promise.", "No le diré a nadie. Te lo prometo."]
+          - ["I think Mexico will win.", "Creo que México va a ganar."]
+          - ["Will you help me with this?", "¿Me ayudas con esto?"]
+        pregunta: {libro: 0}
+      - titulo: Will o going to
+        texto: |
+          - **Going to**: planes que ya decidiste antes de hablar, y predicciones cuando hay una señal. *Look at those clouds! It's going to rain.*
+          - **Will**: decisiones que tomas al momento y predicciones que son tu opinión (*I think...*, *probably...*). *I'll have the soup, please.*
+        ejemplos:
+          - ["I'm going to study medicine.", "Voy a estudiar medicina (ya lo decidí)."]
+          - ["I'll have the soup, please.", "Me da la sopa, por favor (lo decido ahora)."]
+          - ["Look at those clouds! It's going to rain.", "¡Mira esas nubes! Va a llover."]
+          - ["I think it'll be sunny tomorrow.", "Creo que mañana va a estar soleado."]
+        pregunta: {libro: 1}
+      - titulo: Condicional cero
+        texto: |
+          Sirve para cosas que siempre son ciertas. Va **if + presente, presente**. Aquí *if* significa "cuando" o "cada vez que".
+        ejemplos:
+          - ["If you heat water to 100 degrees, it boils.", "Si calientas el agua a 100 grados, hierve."]
+          - ["If you heat ice, it melts.", "Si calientas hielo, se derrite."]
+          - ["If I drink coffee at night, I can't sleep.", "Si tomo café en la noche, no puedo dormir."]
+        pregunta: {libro: 3}
+      - titulo: Primer condicional
+        texto: |
+          Sirve para algo que de verdad puede pasar en el futuro. Va **if + presente, will + verbo**.
+
+          Después de *if* no va *will*: "If it will rain" está mal. Igual que en español decimos "si llueve" y no "si lloverá".
+
+          El *if* puede ir primero (con coma) o después (sin coma).
+        ejemplos:
+          - ["If it rains, we won't go to the beach.", "Si llueve, no vamos a ir a la playa."]
+          - ["If you study, you'll pass the exam.", "Si estudias, vas a pasar el examen."]
+          - ["We won't go to the beach if it rains.", "No vamos a ir a la playa si llueve."]
+        pregunta: {libro: 2}
+      - titulo: Unless y as soon as
+        texto: |
+          **Unless** significa "a menos que" o "si no": *You won't pass unless you study* (no vas a pasar si no estudias).
+
+          **When** y **as soon as** también van con presente aunque hablen del futuro: *I'll call you as soon as I arrive.*
+        ejemplos:
+          - ["You won't pass unless you study.", "No vas a pasar a menos que estudies."]
+          - ["I'll call you as soon as I arrive.", "Te llamo en cuanto llegue."]
+          - ["When I finish, I'll help you.", "Cuando termine, te ayudo."]
+        pregunta: {libro: 7}
+      - titulo: Who, which y that
+        texto: |
+          El "que" del español tiene varias formas en inglés:
+
+          - **who** para personas: *The woman who lives next door is a doctor.*
+          - **which** para cosas y animales: *The app which I use is free.*
+          - **that** para personas o cosas, más informal: *The movie that we saw was great.*
+        ejemplos:
+          - ["The man who lives next door is a pilot.", "El señor que vive al lado es piloto."]
+          - ["The app which I use is free.", "La app que uso es gratis."]
+          - ["The movie that we saw was great.", "La película que vimos estuvo muy buena."]
+        pregunta: {libro: 4}
+      - titulo: Where y whose
+        texto: |
+          - **where** para lugares: *That's the restaurant where we ate.*
+          - **whose** es "cuyo" o "de quien": *He's the boy whose dog bit me.*
+        ejemplos:
+          - ["That's the restaurant where we ate.", "Ese es el restaurante donde comimos."]
+          - ["That's the girl whose father is a doctor.", "Esa es la chica cuyo papá es doctor."]
+          - ["He's the boy whose dog bit me.", "Es el niño cuyo perro me mordió."]
+        pregunta: {libro: 6}
+      - titulo: Cuándo se puede quitar el que
+        texto: |
+          Si el "que" es el **objeto** de la oración, se puede quitar: *The app (that) I use is free.* Si es el **sujeto**, no: *The man who lives here*, nunca "The man lives here...".
+
+          Tampoco repitas el pronombre como a veces pasa en español ("el chico que le di el libro"): **The boy who I gave the book to**.
+        ejemplos:
+          - ["The app I use is free.", "La app que uso es gratis."]
+          - ["The students who studied passed the exam.", "Los alumnos que estudiaron pasaron el examen."]
+          - ["The boy who I gave the book to is my cousin.", "El chico al que le di el libro es mi primo."]
+        pregunta: {libro: 5}
+      - titulo: Verbo + -ing o verbo + to
+        texto: |
+          Algunos verbos piden **-ing** después: *enjoy*, *finish*, *mind*, *avoid*, *keep*, *practice*, *suggest*, *miss*.
+
+          Otros piden **to** + verbo: *want*, *need*, *decide*, *hope*, *plan*, *learn*, *promise*, *would like*.
+
+          No hay regla fácil: apréndelos en frases completas.
+        ejemplos:
+          - ["I enjoy listening to music.", "Disfruto escuchar música."]
+          - ["She finished studying.", "Ella terminó de estudiar."]
+          - ["Keep trying!", "¡Sigue intentando!"]
+          - ["I decided to study medicine.", "Decidí estudiar medicina."]
+          - ["She learned to drive.", "Ella aprendió a manejar."]
+        pregunta: {libro: 8}
+      - titulo: Después de preposición, -ing
+        texto: |
+          En español después de una preposición va el infinitivo: "gracias por venir". En inglés va **-ing**: *Thanks for coming.*
+
+          Algunos verbos cambian de sentido: *I stopped smoking* es "dejé de fumar", pero *I stopped to smoke* es "me detuve para fumar".
+        ejemplos:
+          - ["Thanks for coming.", "Gracias por venir."]
+          - ["I'm good at drawing.", "Soy bueno para dibujar."]
+          - ["She left without saying goodbye.", "Se fue sin despedirse."]
+          - ["I'm interested in learning Japanese.", "Me interesa aprender japonés."]
+          - ["Remember to call your mom.", "Acuérdate de llamar a tu mamá."]
+        pregunta: {libro: 9}
+      - titulo: Too y enough
+        texto: |
+          - **too** + adjetivo es "demasiado" (algo de más): *This coffee is too hot to drink.*
+          - adjetivo + **enough** es "suficiente": *She's old enough to drive.*
+          - **enough** + sustantivo: *We don't have enough money.*
+
+          Fíjate en el orden: *too* va antes del adjetivo y *enough* después.
+        ejemplos:
+          - ["This coffee is too hot to drink.", "Este café está demasiado caliente para tomarlo."]
+          - ["She's old enough to drive.", "Ya tiene edad para manejar."]
+          - ["We don't have enough money.", "No tenemos suficiente dinero."]
+          - ["too much sugar, too many people", "demasiada azúcar, demasiada gente"]
