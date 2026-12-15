@@ -360,3 +360,31 @@ clases:
   titulo: 'Warming Up: ordinales, preguntas y pronombres (guía de estudio, cap. 6)'
   orden: 13
   archivo: 2026-2027/ingles/14-estudiar-cap-06-warming-up.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'My City: lugares, direcciones, la hora y las fechas (guía de estudio, cap. 7)'
+  orden: 14
+  archivo: 2026-2027/ingles/15-estudiar-cap-07-my-city.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Time Out: tiempo libre, rutinas, gustos y can (guía de estudio, cap. 8)'
+  orden: 15
+  archivo: 2026-2027/ingles/16-estudiar-cap-08-time-out.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'Special Days: el clima, el presente continuo y las celebraciones (guía de estudio, cap. 9)'
+  orden: 16
+  archivo: 2026-2027/ingles/17-estudiar-cap-09-special-days.pdf
+- ciclo: 2026-2027
+  materia: Inglés
+  nivel: Preparatoria
+  tipo: guia
+  titulo: 'In the Future: going to, comparativos y superlativos (guía de estudio, cap. 10)'
+  orden: 17
+  archivo: 2026-2027/ingles/18-estudiar-cap-10-in-the-future.pdf

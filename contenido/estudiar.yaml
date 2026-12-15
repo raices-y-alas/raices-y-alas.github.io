@@ -1211,3 +1211,619 @@ lecciones:
           - ["He doesn't understand.", "Él no entiende."]
           - ["Do you need help? Yes, I do.", "¿Necesitas ayuda? Sí."]
           - ["Class starts at eight and finishes at two.", "La clase empieza a las ocho y termina a las dos."]
+  - slug: ingles-cap-07-my-city
+    materia: ingles
+    capitulo: 7
+    pdf: 2026-2027/ingles/15-estudiar-cap-07-my-city.pdf
+    titulo: "Capítulo 7 · My City: lugares, direcciones, la hora y las fechas"
+    descripcion: Pide y da indicaciones, usa el imperativo, di la hora y las fechas y elige bien entre in, on y at. Basado en el capítulo 7 del libro.
+    ideas:
+      - "Las indicaciones van con on (on the left, on the corner) y los puntos exactos con at (at the traffic lights)."
+      - "El imperativo es el verbo solo: Turn left. Para negar: Don't turn right."
+      - "Wednesday se pronuncia «uéns-dei»: la primera d no suena."
+      - "En EE. UU. la fecha va mes/día/año: 05/06 es 6 de mayo."
+      - "At para la hora, on para días y fechas, in para meses, años y estaciones."
+    partes:
+      - titulo: Excuse me, where's the museum?
+        idioma: en
+        texto: |
+          **Tourist:** Excuse me. Can you help me? I'm looking for the history museum.
+
+          **Andrés:** Sure. Go straight on this street for two blocks. Then turn left at the traffic lights.
+
+          **Andrés:** The museum is on the right, across from the cathedral. You can't miss it!
+
+          **Tourist:** Great! What time does it open?
+
+          **Andrés:** At ten o'clock. But it's closed on Mondays.
+
+          **Tourist:** Oh, today is Tuesday. Perfect! Thank you very much.
+        traduccion: "Turista: Disculpe. ¿Me puede ayudar? Busco el museo de historia. Andrés: Claro. Siga derecho por esta calle dos cuadras. Luego dé vuelta a la izquierda en el semáforo. El museo está a la derecha, enfrente de la catedral. ¡No tiene pierde! Turista: ¡Excelente! ¿A qué hora abre? Andrés: A las diez. Pero cierra los lunes. Turista: Ah, hoy es martes. ¡Perfecto! Muchas gracias."
+      - titulo: Lugares de la ciudad
+        texto: |
+          Piensa en el camino de tu casa a la escuela y trata de nombrar en inglés los lugares por los que pasas.
+
+          Un **landmark** es un edificio o monumento que identifica a una ciudad, como el Cerro de la Bufa en Zacatecas o el Ángel de la Independencia en la Ciudad de México.
+        ejemplos:
+          - ["main square, city hall", "plaza principal, presidencia municipal"]
+          - ["cathedral, church, museum", "catedral, iglesia, museo"]
+          - ["bank, post office, drugstore", "banco, oficina de correos, farmacia"]
+          - ["supermarket, bakery, mall", "supermercado, panadería, centro comercial"]
+          - ["movie theater, stadium, park", "cine, estadio, parque"]
+          - ["bus station, gas station, police station", "central de autobuses, gasolinera, estación de policía"]
+      - titulo: Preguntar cómo llegar
+        texto: |
+          Empieza siempre con **Excuse me** para llamar la atención con cortesía. Después pregunta dónde está el lugar o cómo se llega.
+        ejemplos:
+          - ["Excuse me, where's the bank?", "Disculpe, ¿dónde está el banco?"]
+          - ["How do I get to the park?", "¿Cómo llego al parque?"]
+          - ["Is there a drugstore near here?", "¿Hay una farmacia cerca de aquí?"]
+          - ["Is it far?", "¿Está lejos?"]
+          - ["Can I walk there?", "¿Puedo ir caminando?"]
+        pregunta: {libro: 7}
+      - titulo: Dar indicaciones
+        texto: |
+          Fíjate en las preposiciones. Para los lados y las calles se usa **on**: *on the left*, *on the corner*, *on Main Street*. Para un punto exacto se usa **at**: *at the traffic lights*, *at the end of the street*.
+        ejemplos:
+          - ["Go straight ahead.", "Siga derecho."]
+          - ["Turn left at the traffic lights.", "Dé vuelta a la izquierda en el semáforo."]
+          - ["Take the second street on the right.", "Tome la segunda calle a la derecha."]
+          - ["Go past the church and cross the street.", "Pase la iglesia y cruce la calle."]
+          - ["It's on the corner, two blocks from here.", "Está en la esquina, a dos cuadras de aquí."]
+          - ["It's on your left, across from the cathedral.", "Está a su izquierda, enfrente de la catedral."]
+      - titulo: El imperativo
+        texto: |
+          Sirve para dar instrucciones, consejos y órdenes. Es el verbo solo, sin sujeto, y es igual para una persona o para varias.
+
+          - Negativo: **Don't** + verbo: *Don't be late!*
+          - Para incluirte: **Let's** + verbo: *Let's go!*
+          - Para suavizarlo, agrega **please**: *Please sit down.*
+        ejemplos:
+          - ["Open the door.", "Abre la puerta."]
+          - ["Be careful!", "¡Ten cuidado!"]
+          - ["Don't turn right.", "No des vuelta a la derecha."]
+          - ["Let's go to the park!", "¡Vamos al parque!"]
+          - ["Please sit down.", "Siéntate, por favor."]
+        pregunta: {libro: 4}
+      - titulo: See, look at y watch
+        texto: |
+          Las tres se traducen como "ver", pero no son iguales:
+
+          - **See** es ver sin proponértelo: *I can see the mountains.*
+          - **Look at** es mirar con atención: *Look at that building!*
+          - **Watch** es observar algo que se mueve durante un rato: *watch TV*, *watch a game*.
+        ejemplos:
+          - ["I can see the mountains from my window.", "Veo las montañas desde mi ventana."]
+          - ["Look at that building!", "¡Mira ese edificio!"]
+          - ["We watch a game every Sunday.", "Vemos un partido cada domingo."]
+          - ["Get off the bus at the next stop.", "Bájate del camión en la siguiente parada."]
+      - titulo: Días de la semana
+        texto: |
+          En inglés los días y los meses se escriben siempre con mayúscula.
+
+          **Wednesday** se pronuncia "uéns-dei": la primera d no suena. **Thursday** empieza con el sonido th, con la lengua entre los dientes.
+        ejemplos:
+          - ["Monday, Tuesday", "lunes, martes"]
+          - ["Wednesday", "miércoles"]
+          - ["Thursday, Friday", "jueves, viernes"]
+          - ["Saturday, Sunday", "sábado, domingo"]
+          - ["The museum is closed on Mondays.", "El museo cierra los lunes."]
+        pregunta: {libro: 5}
+      - titulo: Meses y estaciones
+        texto: |
+          Otoño tiene dos nombres: **fall** en Estados Unidos y **autumn** en Reino Unido.
+        ejemplos:
+          - ["January, February, March", "enero, febrero, marzo"]
+          - ["April, May, June", "abril, mayo, junio"]
+          - ["July, August, September", "julio, agosto, septiembre"]
+          - ["October, November, December", "octubre, noviembre, diciembre"]
+          - ["spring, summer, fall, winter", "primavera, verano, otoño, invierno"]
+        pregunta: {libro: 9}
+      - titulo: Cómo escribir las fechas
+        texto: |
+          En Estados Unidos la fecha va **mes/día/año**. En México y en Reino Unido va día/mes/año, igual que en español.
+
+          Por eso 05/06 en Estados Unidos es el 6 de mayo, y en México es el 5 de junio. Cuando leas una fecha en inglés, fíjate de dónde viene.
+        ejemplos:
+          - ["October twenty-third, twenty twenty-six", "23 de octubre de 2026 (EE. UU.: 10/23/2026)"]
+          - ["the twenty-third of October", "el 23 de octubre (R. U.: 23/10/2026)"]
+          - ["My birthday is on May sixth.", "Mi cumpleaños es el 6 de mayo."]
+        pregunta: {libro: 6}
+      - titulo: Decir la hora
+        texto: |
+          Hay dos formas. La digital es la más fácil: dices los números tal cual (*seven fifteen*). La tradicional usa **past** para los minutos después de la hora y **to** para los que faltan.
+
+          Para la mañana se usa **a.m.** y para la tarde y la noche **p.m.**
+        ejemplos:
+          - ["What time is it? It's seven o'clock.", "¿Qué hora es? Son las siete."]
+          - ["a quarter past seven, seven fifteen", "las siete y cuarto (7:15)"]
+          - ["half past seven, seven thirty", "las siete y media (7:30)"]
+          - ["a quarter to eight, seven forty-five", "un cuarto para las ocho (7:45)"]
+          - ["ten to eight", "diez para las ocho (7:50)"]
+          - ["What time does the bank open? At nine.", "¿A qué hora abre el banco? A las nueve."]
+        pregunta: {libro: 3}
+      - titulo: In, on y at con el tiempo
+        texto: |
+          Piensa en una pirámide que va de lo más grande a lo más exacto:
+
+          - **In** con meses, años, estaciones y partes del día: *in May*, *in 2026*, *in the morning*.
+          - **On** con días y fechas: *on Monday*, *on May 5th*.
+          - **At** con horas y momentos exactos: *at 7:00*, *at noon*.
+        ejemplos:
+          - ["I was born in 2010.", "Nací en 2010."]
+          - ["We have English on Monday.", "Tenemos inglés el lunes."]
+          - ["The class starts at eight o'clock.", "La clase empieza a las ocho."]
+          - ["in the summer, in the afternoon", "en verano, en la tarde"]
+        pregunta: {libro: 0}
+      - titulo: Excepciones de in, on y at
+        texto: |
+          Se dice **at night** (en la noche), pero *in the morning*, *in the afternoon* e *in the evening*.
+
+          El fin de semana es **on the weekend** en Estados Unidos y *at the weekend* en Reino Unido.
+
+          Con **today**, **tomorrow**, **yesterday**, **next week**, **last year** y **every day** no va preposición. No digas "on tomorrow".
+        ejemplos:
+          - ["I study at night.", "Estudio en la noche."]
+          - ["We play soccer on the weekend.", "Jugamos futbol el fin de semana."]
+          - ["See you tomorrow!", "¡Nos vemos mañana!"]
+          - ["I go to the gym every day.", "Voy al gimnasio todos los días."]
+        pregunta: {libro: 8}
+  - slug: ingles-cap-08-time-out
+    materia: ingles
+    capitulo: 8
+    pdf: 2026-2027/ingles/16-estudiar-cap-08-time-out.pdf
+    titulo: "Capítulo 8 · Time Out: tiempo libre, rutinas, gustos y can"
+    descripcion: Habla de tus pasatiempos y tu rutina, di qué te gusta con love, enjoy y hate, y usa can para lo que sabes hacer. Basado en el capítulo 8 del libro.
+    ideas:
+      - "Play con deportes de pelota, go con actividades en -ing y do con las demás: play soccer, go swimming, do yoga."
+      - "Do es para tareas (do homework) y make para crear algo (make the bed, make a cake)."
+      - "Después de like, love, enjoy y hate el verbo va en -ing: I enjoy reading."
+      - "Fun es divertido; funny es chistoso."
+      - "Can no lleva -s ni to: She can swim."
+    partes:
+      - titulo: What do you do on weekends?
+        idioma: en
+        texto: |
+          **Nadia:** What do you usually do on weekends?
+
+          **Hugo:** I love playing basketball with my friends. And on Sunday afternoons I practice the drums.
+
+          **Nadia:** The drums? Cool! Can you play any songs?
+
+          **Hugo:** Yes, I can play a few rock songs. What about you?
+
+          **Nadia:** I enjoy reading and drawing. It's relaxing. But I hate doing chores on Saturdays!
+
+          **Hugo:** Me too. I have to wash the dishes and clean my room. It's so boring.
+        traduccion: "Nadia: ¿Qué haces normalmente los fines de semana? Hugo: Me encanta jugar básquet con mis amigos. Y los domingos en la tarde practico la batería. Nadia: ¿La batería? ¡Qué padre! ¿Sabes tocar alguna canción? Hugo: Sí, sé tocar algunas canciones de rock. ¿Y tú? Nadia: Disfruto leer y dibujar. Es relajante. ¡Pero odio hacer los quehaceres los sábados! Hugo: Yo también. Tengo que lavar los trastes y limpiar mi cuarto. Es tan aburrido."
+      - titulo: Pasatiempos
+        texto: |
+          Escoge tres de estas actividades que sí hagas y dilas en voz alta empezando con *I like...*
+        ejemplos:
+          - ["play video games, watch series", "jugar videojuegos, ver series"]
+          - ["listen to music, read books", "escuchar música, leer libros"]
+          - ["draw, paint, dance, cook", "dibujar, pintar, bailar, cocinar"]
+          - ["go to the movies, go shopping", "ir al cine, ir de compras"]
+          - ["go out with friends, ride a bike", "salir con amigos, andar en bici"]
+          - ["take photos, chat online", "tomar fotos, chatear"]
+      - titulo: Play, go y do
+        texto: |
+          Con los deportes no se usa siempre el mismo verbo:
+
+          - **Play** con deportes de pelota y juegos: *play soccer*, *play chess*.
+          - **Go** con actividades que terminan en -ing: *go swimming*, *go running*.
+          - **Do** con actividades individuales sin pelota: *do yoga*, *do karate*.
+        ejemplos:
+          - ["She plays tennis.", "Ella juega tenis."]
+          - ["We go swimming on weekends.", "Vamos a nadar los fines de semana."]
+          - ["I do yoga on Mondays.", "Hago yoga los lunes."]
+          - ["They go camping in the summer.", "Van a acampar en el verano."]
+        pregunta: {libro: 0}
+      - titulo: Vacaciones e instrumentos
+        texto: |
+          Con los instrumentos se usa **play the** + instrumento: *She plays the piano*. Si se te olvida el *the*, suena raro.
+        ejemplos:
+          - ["go to the beach, go sightseeing", "ir a la playa, hacer turismo"]
+          - ["visit relatives, go hiking", "visitar a la familia, hacer senderismo"]
+          - ["the guitar, the piano, the drums", "la guitarra, el piano, la batería"]
+          - ["the flute, the trumpet, the keyboard", "la flauta, la trompeta, el teclado"]
+          - ["She plays the piano.", "Ella toca el piano."]
+        pregunta: {libro: 8}
+      - titulo: Tu rutina del día
+        texto: |
+          Una rutina se cuenta en presente simple y en orden. Usa *at* con la hora: *I get up at six thirty*.
+        ejemplos:
+          - ["I get up at six thirty.", "Me levanto a las seis y media."]
+          - ["I have breakfast at seven.", "Desayuno a las siete."]
+          - ["I go to school at seven thirty.", "Me voy a la escuela a las siete y media."]
+          - ["I have lunch at three.", "Como a las tres."]
+          - ["I do my homework and have dinner at eight.", "Hago la tarea y ceno a las ocho."]
+          - ["I go to bed at ten thirty.", "Me acuesto a las diez y media."]
+      - titulo: Los quehaceres
+        texto: |
+          Estas frases sirven para contar lo que haces en casa. Fíjate que "tender la cama" es **make the bed**.
+        ejemplos:
+          - ["make the bed, clean my room", "tender la cama, limpiar mi cuarto"]
+          - ["wash the dishes, do the laundry", "lavar los trastes, lavar la ropa"]
+          - ["sweep the floor, mop the floor", "barrer, trapear"]
+          - ["take out the trash", "sacar la basura"]
+          - ["feed the dog, water the plants", "darle de comer al perro, regar las plantas"]
+          - ["go grocery shopping", "hacer el súper"]
+        pregunta: {libro: 9}
+      - titulo: Do y make
+        texto: |
+          Las dos significan "hacer", pero no se cambian una por otra.
+
+          - **Do** para tareas y actividades: *do homework*, *do the dishes*, *do exercise*.
+          - **Make** cuando creas o produces algo: *make the bed*, *make breakfast*, *make a cake*.
+
+          También se dice *make a mistake* (equivocarse) y *make friends* (hacer amigos).
+        ejemplos:
+          - ["I do my homework after lunch.", "Hago la tarea después de comer."]
+          - ["She makes breakfast for her family.", "Ella hace el desayuno para su familia."]
+          - ["Don't worry, everybody makes mistakes.", "No te preocupes, todos se equivocan."]
+          - ["It's easy to make friends here.", "Aquí es fácil hacer amigos."]
+        pregunta: {libro: 6}
+      - titulo: Cada cuándo
+        texto: |
+          Estas expresiones van **al final** de la oración, no antes del verbo como *always* o *never*.
+        ejemplos:
+          - ["every day, every weekend", "todos los días, cada fin de semana"]
+          - ["once a week", "una vez a la semana"]
+          - ["twice a month", "dos veces al mes"]
+          - ["three times a year", "tres veces al año"]
+          - ["How often do you clean your room? Once a week.", "¿Cada cuándo limpias tu cuarto? Una vez a la semana."]
+      - titulo: En el trabajo
+        texto: |
+          Para hablar de un trabajo se usa **in** con lugares cerrados como una oficina y **at** con un lugar concreto: *at a hospital*, *at a bank*.
+        ejemplos:
+          - ["Where do you work? I work at a hospital.", "¿Dónde trabajas? Trabajo en un hospital."]
+          - ["I work in an office.", "Trabajo en una oficina."]
+          - ["I work from nine to five.", "Trabajo de nueve a cinco."]
+          - ["I work part-time.", "Trabajo medio tiempo."]
+          - ["I answer emails and go to meetings.", "Contesto correos y voy a juntas."]
+      - titulo: Lo que te gusta y lo que no
+        texto: |
+          De más a menos: **love** (encantar), **enjoy** (disfrutar), **like** (gustar), **don't mind** (no importar), **don't like** (no gustar), **can't stand** (no soportar) y **hate** (odiar).
+
+          Después de estos verbos, el siguiente va en **-ing**: *I love playing the guitar*. Con *like*, *love* y *hate* también vale *to*: *I like to read*. Con *enjoy* y *don't mind* solo -ing: *I enjoy dancing*, nunca "I enjoy to dance".
+        ejemplos:
+          - ["I love playing the guitar.", "Me encanta tocar la guitarra."]
+          - ["She enjoys reading.", "Ella disfruta leer."]
+          - ["I don't mind washing the dishes.", "No me molesta lavar los trastes."]
+          - ["We hate doing chores.", "Odiamos hacer quehaceres."]
+          - ["He can't stand waiting.", "Él no soporta esperar."]
+        pregunta: {libro: 4}
+      - titulo: Cómo se escribe el -ing
+        texto: |
+          - Casi siempre solo se agrega: *read* da *reading*.
+          - Si termina en -e, se quita la e: *dance* da *dancing*, *write* da *writing*.
+          - Si termina en consonante, vocal, consonante, se duplica la última: *swim* da *swimming*, *run* da *running*.
+          - Si termina en -ie, cambia a -ying: *lie* da *lying*.
+        ejemplos:
+          - ["reading, playing", "leyendo, jugando"]
+          - ["dancing, writing", "bailando, escribiendo"]
+          - ["swimming, running, shopping", "nadando, corriendo, comprando"]
+        pregunta: {libro: 5}
+      - titulo: Da tu opinión
+        texto: |
+          Estos adjetivos sirven para decir qué te parece una actividad. El -ing puede ser el sujeto de la oración: *Reading is relaxing* (leer es relajante).
+
+          Cuidado con **fun** y **funny**. *Fun* es divertido, algo que disfrutas: *The party was fun*. *Funny* es chistoso, que da risa. Si dices *The class is funny*, estás diciendo que la clase da risa.
+        ejemplos:
+          - ["fun, boring", "divertido, aburrido"]
+          - ["easy, difficult", "fácil, difícil"]
+          - ["relaxing, tiring", "relajante, cansado"]
+          - ["exciting, dangerous", "emocionante, peligroso"]
+          - ["Playing the drums is fun.", "Tocar la batería es divertido."]
+          - ["He's very funny.", "Él es muy chistoso."]
+        pregunta: {libro: 7}
+      - titulo: El verbo can
+        texto: |
+          **Can** es igual con todas las personas, nunca lleva -s y el verbo que sigue va sin *to*. Para preguntar o negar no necesita *do*.
+
+          Sirve para habilidad (*I can play the guitar*), posibilidad (*You can see the mountains from here*), permiso (*Can I go to the restroom?*) y para pedir algo (*Can you help me?*).
+
+          "Sé nadar" se dice **I can swim**, no "I know swim".
+        ejemplos:
+          - ["She can swim.", "Ella sabe nadar."]
+          - ["I can't play the piano.", "No sé tocar el piano."]
+          - ["Can you swim? Yes, I can.", "¿Sabes nadar? Sí."]
+          - ["What languages can you speak?", "¿Qué idiomas hablas?"]
+          - ["Can I go to the restroom?", "¿Puedo ir al baño?"]
+        pregunta: {libro: 3}
+      - titulo: Can y can't se oyen distinto
+        texto: |
+          En una oración afirmativa, **can** suena débil, casi "ken": *I can swim*. En la negativa, **can't** suena fuerte y largo. Esa diferencia te ayuda a distinguirlas, porque muchas veces la t del final casi no se oye.
+        ejemplos:
+          - ["I can swim.", "Sé nadar."]
+          - ["I can't swim.", "No sé nadar."]
+          - ["He can dance, but he can't sing.", "Él sabe bailar, pero no sabe cantar."]
+  - slug: ingles-cap-09-special-days
+    materia: ingles
+    capitulo: 9
+    pdf: 2026-2027/ingles/17-estudiar-cap-09-special-days.pdf
+    titulo: "Capítulo 9 · Special Days: el clima, el presente continuo y las celebraciones"
+    descripcion: Habla del clima, di lo que está pasando ahora, cuenta tus planes y felicita a alguien en su día. Basado en el capítulo 9 del libro.
+    ideas:
+      - "Para el clima se usa it y be: It's hot (hace calor), nunca it makes heat."
+      - "Lo que pasa ahora va en presente continuo: What are you doing? I'm studying."
+      - "Want, like, know y understand casi nunca van en -ing: I want a pizza."
+      - "Un plan ya organizado también va en continuo: I'm meeting Sara at five."
+      - "Why pregunta y because responde. Congratulations no es para cumpleaños."
+    partes:
+      - titulo: A video call on Christmas Eve
+        idioma: en
+        texto: |
+          **Lisa:** Hi, Pablo! Merry Christmas! What are you doing?
+
+          **Pablo:** Merry Christmas, Lisa! I'm helping my mom in the kitchen. We're making tamales and ponche.
+
+          **Lisa:** That sounds delicious! Here in Chicago it's snowing a lot. It's really cold.
+
+          **Pablo:** Wow! In Zacatecas it's sunny, but it's cold too. Why are you wearing a hat inside?
+
+          **Lisa:** Because it's a Christmas hat, silly! We always wear them on Christmas Eve.
+
+          **Pablo:** Ha ha! What are you doing tomorrow?
+
+          **Lisa:** We're visiting my grandparents. We usually open presents there.
+        traduccion: "Lisa: ¡Hola, Pablo! ¡Feliz Navidad! ¿Qué estás haciendo? Pablo: ¡Feliz Navidad, Lisa! Estoy ayudando a mi mamá en la cocina. Estamos haciendo tamales y ponche. Lisa: ¡Se oye delicioso! Aquí en Chicago está nevando mucho. Hace mucho frío. Pablo: ¡Guau! En Zacatecas está soleado, pero también hace frío. ¿Por qué traes gorro adentro? Lisa: ¡Porque es un gorro navideño, tontito! Siempre los usamos en Nochebuena. Pablo: ¡Jaja! ¿Qué vas a hacer mañana? Lisa: Vamos a visitar a mis abuelos. Normalmente abrimos los regalos allá."
+      - titulo: El clima
+        texto: |
+          Muchas palabras del clima salen de un sustantivo al que se le agrega -y: *sun* da *sunny*, *cloud* da *cloudy*, *fog* da *foggy*.
+        ejemplos:
+          - ["It's sunny.", "Está soleado."]
+          - ["It's cloudy.", "Está nublado."]
+          - ["It's raining.", "Está lloviendo."]
+          - ["It's windy.", "Hace viento."]
+          - ["hot, warm, cool, cold, freezing", "caluroso, templado, fresco, frío, helado"]
+          - ["foggy, stormy", "con niebla, con tormenta"]
+        pregunta: {libro: 9}
+      - titulo: Hace calor, tengo frío
+        texto: |
+          En español el clima va con "hacer": hace calor, hace frío. En inglés va con **it** y **be**: *It's hot*. Nunca digas "it makes heat".
+
+          Con las personas también se usa *be*: *I'm cold* es "tengo frío".
+        ejemplos:
+          - ["What's the weather like today?", "¿Cómo está el clima hoy?"]
+          - ["It's hot. It's twenty-five degrees.", "Hace calor. Estamos a veinticinco grados."]
+          - ["I'm cold.", "Tengo frío."]
+          - ["Are you hot?", "¿Tienes calor?"]
+        pregunta: {libro: 0}
+      - titulo: El presente continuo
+        texto: |
+          Se forma con **be + verbo con -ing**: *I'm working*, *She's working*, *They're working*.
+
+          - Negativo: *I'm not working*, *She isn't working*.
+          - Pregunta: *Are you working?* Respuesta corta: *Yes, I am.*
+
+          El -ing se escribe igual que en el capítulo 8: *dancing*, *swimming*, *running*.
+        ejemplos:
+          - ["I'm studying.", "Estoy estudiando."]
+          - ["She isn't working today.", "Ella no está trabajando hoy."]
+          - ["Are they playing? Yes, they are.", "¿Están jugando? Sí."]
+          - ["Where is he going?", "¿A dónde va él?"]
+      - titulo: ¿Qué haces? en inglés
+        texto: |
+          En español decimos "¿qué haces?" para preguntar lo que alguien hace en este momento. En inglés, si es ahora mismo, hay que usar el continuo: **What are you doing?**
+
+          También se usa para algo temporal (*I'm living with my aunt this month*) y para la ropa que traes puesta (*I'm wearing jeans*).
+        ejemplos:
+          - ["What are you doing? I'm studying.", "¿Qué haces? Estoy estudiando."]
+          - ["What are you wearing?", "¿Qué traes puesto?"]
+          - ["I'm wearing jeans and a sweater.", "Traigo jeans y un suéter."]
+          - ["I'm living with my aunt this month.", "Este mes estoy viviendo con mi tía."]
+        pregunta: {libro: 3}
+      - titulo: Simple o continuo
+        texto: |
+          - **Presente simple** para hábitos y cosas que siempre pasan. Palabras que lo acompañan: *every day*, *usually*, *always*.
+          - **Presente continuo** para lo que pasa ahora o es temporal. Palabras que lo acompañan: *now*, *right now*, *today*, *Look!*, *Listen!*
+        ejemplos:
+          - ["I usually wear a uniform. Today I'm wearing jeans.", "Normalmente uso uniforme. Hoy traigo jeans."]
+          - ["It snows a lot in Canada.", "En Canadá nieva mucho."]
+          - ["Look! It's snowing.", "¡Mira! Está nevando."]
+          - ["She works in a bank, but she's working from home this week.", "Trabaja en un banco, pero esta semana trabaja desde casa."]
+        pregunta: {libro: 1}
+      - titulo: Verbos que no van en -ing
+        texto: |
+          Los verbos que hablan de un estado y no de una acción casi nunca van en continuo: **like**, **love**, **hate**, **want**, **need**, **know**, **understand**, **believe**, **remember**.
+
+          Se dice *I want a pizza now*, no "I'm wanting a pizza".
+        ejemplos:
+          - ["I want a pizza now.", "Ahora quiero una pizza."]
+          - ["I understand.", "Entiendo."]
+          - ["Do you know the answer?", "¿Sabes la respuesta?"]
+          - ["She needs help right now.", "Ella necesita ayuda ahora mismo."]
+        pregunta: {libro: 4}
+      - titulo: Planes ya organizados
+        texto: |
+          Cuando ya quedaste en algo (hay hora, lugar o boletos), el presente continuo habla del futuro. Siempre lleva una expresión de tiempo: *tomorrow*, *on Friday*, *this weekend*.
+        ejemplos:
+          - ["We're visiting my grandparents tomorrow.", "Mañana vamos a visitar a mis abuelos."]
+          - ["I'm meeting Sara at five o'clock.", "Quedé de verme con Sara a las cinco."]
+          - ["What are you doing this weekend?", "¿Qué vas a hacer este fin de semana?"]
+          - ["They're flying to Cancún on Friday.", "Vuelan a Cancún el viernes."]
+        pregunta: {libro: 7}
+      - titulo: Fiestas y tradiciones
+        texto: |
+          **Thanksgiving**, el cuarto jueves de noviembre, es para muchas familias de Estados Unidos la fiesta más importante del año. Se reúnen, comen pavo y pastel de calabaza, y cada quien dice por qué está agradecido.
+        ejemplos:
+          - ["New Year's Eve: fireworks and resolutions", "Fin de año: fuegos artificiales y propósitos"]
+          - ["Valentine's Day: cards, flowers and chocolates", "San Valentín: tarjetas, flores y chocolates"]
+          - ["Halloween: costumes and pumpkins", "Halloween: disfraces y calabazas"]
+          - ["Thanksgiving: turkey dinner with the family", "Día de Acción de Gracias: cena de pavo en familia"]
+          - ["Day of the Dead: altars, marigolds and sugar skulls", "Día de Muertos: altares, cempasúchil y calaveritas de azúcar"]
+        pregunta: {libro: 8}
+      - titulo: Cumpleaños y buenos deseos
+        texto: |
+          En español "felicidades" sirve para un cumpleaños o para un logro. En inglés no: en un cumpleaños se dice **Happy birthday!** y **Congratulations!** es para logros, como una graduación, una boda o un trabajo nuevo.
+        ejemplos:
+          - ["make a wish, blow out the candles", "pedir un deseo, soplar las velas"]
+          - ["Happy birthday!", "¡Feliz cumpleaños!"]
+          - ["Congratulations on your graduation!", "¡Felicidades por tu graduación!"]
+          - ["Good luck! Get well soon!", "¡Buena suerte! ¡Que te mejores!"]
+          - ["Have a safe trip!", "¡Buen viaje!"]
+          - ["Merry Christmas and Happy New Year!", "¡Feliz Navidad y feliz Año Nuevo!"]
+        pregunta: {libro: 5}
+      - titulo: Why y because
+        texto: |
+          En español "por qué" y "porque" se parecen. En inglés son dos palabras distintas: **why** para preguntar y **because** para responder.
+
+          Antes de un sustantivo se usa **because of**: *The game is canceled because of the rain.*
+        ejemplos:
+          - ["Why are you wearing a hat? Because it's cold.", "¿Por qué traes gorro? Porque hace frío."]
+          - ["Why do you like Halloween? Because I love costumes.", "¿Por qué te gusta Halloween? Porque me encantan los disfraces."]
+          - ["The game is canceled because of the rain.", "El partido se canceló por la lluvia."]
+        pregunta: {libro: 6}
+  - slug: ingles-cap-10-in-the-future
+    materia: ingles
+    capitulo: 10
+    pdf: 2026-2027/ingles/18-estudiar-cap-10-in-the-future.pdf
+    titulo: "Capítulo 10 · In the Future: going to, comparativos y superlativos"
+    descripcion: Cuenta tus planes con going to, compara lugares y personas con -er y more, y di cuál es el mejor con the best. Basado en el capítulo 10 del libro.
+    ideas:
+      - "Going to es para planes (I'm going to study medicine) y para lo que ya se ve venir (It's going to rain)."
+      - "Adjetivos cortos con -er (bigger), largos con more (more expensive). Nunca los dos: more bigger está mal."
+      - "El «que» de las comparaciones es than: taller than me."
+      - "Good, better, the best. Bad, worse, the worst."
+      - "As... as es «tan... como»: I'm as tall as you."
+    partes:
+      - titulo: After high school
+        idioma: en
+        texto: |
+          **Tania:** What are you going to do after high school?
+
+          **Omar:** I'm going to study engineering in Monterrey. It's bigger than Zacatecas and the university is one of the best in the country.
+
+          **Tania:** Cool! But Monterrey is hotter and more expensive.
+
+          **Omar:** I know. I'm going to get a part-time job. And you?
+
+          **Tania:** I'm not going to leave Zacatecas. I'm going to study medicine here. It's the most interesting career for me.
+
+          **Omar:** Medicine is the hardest career! You're going to study a lot.
+
+          **Tania:** Yes, but I'm as hard-working as my mom. She's a doctor too!
+        traduccion: "Tania: ¿Qué vas a hacer después de la prepa? Omar: Voy a estudiar ingeniería en Monterrey. Es más grande que Zacatecas y la universidad es una de las mejores del país. Tania: ¡Qué bien! Pero Monterrey es más caluroso y más caro. Omar: Ya sé. Voy a conseguir un trabajo de medio tiempo. ¿Y tú? Tania: Yo no me voy a ir de Zacatecas. Voy a estudiar medicina aquí. Es la carrera más interesante para mí. Omar: ¡Medicina es la carrera más difícil! Vas a estudiar un montón. Tania: Sí, pero soy tan trabajadora como mi mamá. ¡Ella también es doctora!"
+      - titulo: Planes y metas
+        texto: |
+          Piensa en dos cosas que quieres hacer cuando termines la prepa. Estas frases te sirven para decirlas.
+        ejemplos:
+          - ["finish high school", "terminar la prepa"]
+          - ["go to college, get a job", "ir a la universidad, conseguir trabajo"]
+          - ["learn to drive, save money", "aprender a manejar, ahorrar dinero"]
+          - ["travel abroad", "viajar al extranjero"]
+          - ["move to another city", "mudarse a otra ciudad"]
+          - ["start a business", "poner un negocio"]
+      - titulo: Cuándo en el futuro
+        texto: |
+          Estas expresiones van con los planes. Igual que *today* y *tomorrow*, **next week** y **next year** no llevan preposición: no digas "in next year".
+        ejemplos:
+          - ["tonight, tomorrow", "esta noche, mañana"]
+          - ["the day after tomorrow", "pasado mañana"]
+          - ["next week, next month, next year", "la próxima semana, el próximo mes, el próximo año"]
+          - ["this weekend, this summer", "este fin de semana, este verano"]
+          - ["in two years, someday", "en dos años, algún día"]
+      - titulo: Going to
+        texto: |
+          Se forma con **be + going to + verbo**: *I'm going to study*, *She's going to study*.
+
+          - Negativo: *I'm not going to study*, *She isn't going to study*.
+          - Pregunta: *Are you going to study?* Respuesta corta: *Yes, I am.*
+        ejemplos:
+          - ["I'm going to study medicine.", "Voy a estudiar medicina."]
+          - ["She isn't going to leave Zacatecas.", "Ella no se va a ir de Zacatecas."]
+          - ["What are you going to do after high school?", "¿Qué vas a hacer después de la prepa?"]
+          - ["Are you going to get a job? Yes, I am.", "¿Vas a conseguir trabajo? Sí."]
+        pregunta: {libro: 0}
+      - titulo: Planes y lo que se ve venir
+        texto: |
+          Going to sirve para dos cosas:
+
+          - Planes e intenciones: *I'm going to study medicine.*
+          - Predicciones cuando ya hay una señal: *Look at those clouds! It's going to rain.*
+
+          Con el verbo *go* se puede decir *I'm going to go to the beach*, pero suena más natural el continuo: *I'm going to the beach tomorrow*.
+        ejemplos:
+          - ["Look at those clouds! It's going to rain.", "¡Mira esas nubes! Va a llover."]
+          - ["Be careful! You're going to fall.", "¡Cuidado! Te vas a caer."]
+          - ["I'm going to the beach tomorrow.", "Mañana voy a la playa."]
+        pregunta: {libro: 7}
+      - titulo: Gonna
+        texto: |
+          Cuando se habla rápido, *going to* suena como **gonna**: *I'm gonna study*. Lo vas a oír en canciones y películas todo el tiempo.
+
+          Puedes decirlo con tus amigos, pero no lo escribas en un texto formal ni en un examen.
+        ejemplos:
+          - ["I'm gonna call you later.", "Te voy a llamar al rato."]
+          - ["I'm going to call you later.", "Te voy a llamar al rato (forma escrita)."]
+        pregunta: {libro: 9}
+      - titulo: Comparar con -er
+        texto: |
+          Para comparar se usa el adjetivo comparativo + **than**:
+
+          - Una sílaba: se agrega **-er**: *tall* da *taller*. Si ya termina en -e, solo **-r**: *nice* da *nicer*.
+          - Si termina en consonante, vocal, consonante, se duplica la última letra: *big* da *bigger*, *hot* da *hotter*.
+          - Dos sílabas que terminan en -y: la y cambia a **-ier**: *happy* da *happier*.
+        ejemplos:
+          - ["Monterrey is bigger than Zacatecas.", "Monterrey es más grande que Zacatecas."]
+          - ["She's taller than me.", "Ella es más alta que yo."]
+          - ["Monterrey is hotter in summer.", "Monterrey es más caluroso en verano."]
+          - ["This test is easier than the last one.", "Este examen es más fácil que el anterior."]
+        pregunta: {libro: 1}
+      - titulo: Comparar con more
+        texto: |
+          Los adjetivos de dos sílabas o más usan **more** + adjetivo: *more expensive*, *more interesting*.
+
+          Nunca se usan las dos formas juntas. "More bigger", "more better" y "more easier" están mal. Y el "que" es **than**, no *that*.
+        ejemplos:
+          - ["Monterrey is more expensive than Zacatecas.", "Monterrey es más caro que Zacatecas."]
+          - ["Medicine is more difficult than law.", "Medicina es más difícil que derecho."]
+          - ["This book is more interesting than the movie.", "Este libro es más interesante que la película."]
+        pregunta: {libro: 4}
+      - titulo: Good, bad y far
+        texto: |
+          Algunos adjetivos cambian por completo. Hay que aprenderlos de memoria:
+
+          - **good**, better, the best
+          - **bad**, worse, the worst
+          - **far**, farther, the farthest
+        ejemplos:
+          - ["My grades are better this year.", "Mis calificaciones son mejores este año."]
+          - ["The traffic is worse in the morning.", "El tráfico está peor en la mañana."]
+          - ["It's the best university in the country.", "Es la mejor universidad del país."]
+          - ["That was the worst movie of the year.", "Esa fue la peor película del año."]
+        pregunta: {libro: 2}
+      - titulo: Tan... como y menos... que
+        texto: |
+          - Igualdad: **as** + adjetivo + **as**: *I'm as hard-working as my mom.*
+          - Para decir que no son iguales: **not as... as**: *Zacatecas isn't as hot as Monterrey.*
+          - **Less** + adjetivo + **than** también existe, pero con adjetivos cortos suena mejor *not as... as*: *I'm not as tall as you.*
+        ejemplos:
+          - ["I'm as hard-working as my mom.", "Soy tan trabajadora como mi mamá."]
+          - ["Zacatecas isn't as hot as Monterrey.", "Zacatecas no es tan caluroso como Monterrey."]
+          - ["This phone is less expensive than that one.", "Este teléfono es menos caro que ese."]
+          - ["I'm not as tall as you.", "No soy tan alto como tú."]
+      - titulo: El más de todos
+        texto: |
+          El superlativo sigue las mismas reglas, pero con **the** y **-est** o **the most**: *the tallest*, *the biggest*, *the happiest*, *the most expensive*.
+
+          Con lugares y grupos se usa **in**: *the biggest city in Mexico*. En los demás casos, **of**: *the youngest of the three brothers*.
+        ejemplos:
+          - ["Mexico City is the biggest city in Mexico.", "La Ciudad de México es la ciudad más grande de México."]
+          - ["He's the youngest of the three brothers.", "Es el menor de los tres hermanos."]
+          - ["It's the most interesting career for me.", "Es la carrera más interesante para mí."]
+          - ["Mount Everest is the highest mountain in the world.", "El Everest es la montaña más alta del mundo."]
+          - ["The blue whale is the biggest animal.", "La ballena azul es el animal más grande."]
+        pregunta: {libro: 6}
+      - titulo: Repasa las tres formas
+        texto: |
+          Di en voz alta cada fila completa: adjetivo, comparativo y superlativo.
+        ejemplos:
+          - ["tall, taller, the tallest", "alto, más alto, el más alto"]
+          - ["big, bigger, the biggest", "grande, más grande, el más grande"]
+          - ["happy, happier, the happiest", "feliz, más feliz, el más feliz"]
+          - ["expensive, more expensive, the most expensive", "caro, más caro, el más caro"]
+          - ["bad, worse, the worst", "malo, peor, el peor"]
+        pregunta: {libro: 3}
