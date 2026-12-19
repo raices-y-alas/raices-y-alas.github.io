@@ -1,0 +1,132 @@
+# Phrasal verb y modismo del día (juegos.html#frase y caja en la portada).
+# Rotan solos cada día (hora del centro de México): cada día sale el siguiente de cada lista.
+# Para agregar, sumar entradas al final (no cambiar el orden de las que ya están, para no mover los días).
+#
+# phrasal: v = phrasal verb, es = significado, ej = ejemplo con la partícula entre [corchetes]
+#          (el mini reto la quita para completar), tr = traducción del ejemplo, n = nivel del libro.
+# modismos: m = modismo, es = qué significa, eq = cómo lo diríamos en español (opcional),
+#           ej = ejemplo con la palabra clave entre [corchetes], tr = traducción, d = 3 palabras que NO van.
+
+phrasal:
+  - {v: "wake up", es: "despertarse", ej: "I usually wake [up] at six.", tr: "Normalmente me despierto a las seis.", n: "A1"}
+  - {v: "get up", es: "levantarse de la cama", ej: "She gets [up] early on Mondays.", tr: "Ella se levanta temprano los lunes.", n: "A1"}
+  - {v: "turn on", es: "encender", ej: "Can you turn [on] the light, please?", tr: "¿Puedes encender la luz, por favor?", n: "A1"}
+  - {v: "turn off", es: "apagar", ej: "Turn [off] your phone during the exam.", tr: "Apaga tu celular durante el examen.", n: "A1"}
+  - {v: "put on", es: "ponerse (ropa)", ej: "Put [on] your jacket; it's cold outside.", tr: "Ponte la chamarra; hace frío afuera.", n: "A1"}
+  - {v: "take off", es: "quitarse (ropa) o despegar", ej: "Take [off] your shoes before you come in.", tr: "Quítate los zapatos antes de entrar.", n: "A2"}
+  - {v: "sit down", es: "sentarse", ej: "Please sit [down] and open your books.", tr: "Siéntense, por favor, y abran sus libros.", n: "A1"}
+  - {v: "stand up", es: "ponerse de pie", ej: "Stand [up] when you finish the activity.", tr: "Ponte de pie cuando termines la actividad.", n: "A1"}
+  - {v: "look for", es: "buscar algo que perdiste", ej: "I'm looking [for] my keys.", tr: "Estoy buscando mis llaves.", n: "A2"}
+  - {v: "look after", es: "cuidar a alguien", ej: "My grandma looks [after] my little brother.", tr: "Mi abuela cuida a mi hermanito.", n: "A2"}
+  - {v: "give up", es: "rendirse o dejar un hábito", ej: "Don't give [up]; you're almost there.", tr: "No te rindas; ya casi llegas.", n: "A2"}
+  - {v: "find out", es: "averiguar o enterarse", ej: "I found [out] the answer on the internet.", tr: "Averigüé la respuesta en internet.", n: "A2"}
+  - {v: "come back", es: "regresar", ej: "Come [back] before dinner.", tr: "Regresa antes de la cena.", n: "A2"}
+  - {v: "go out", es: "salir a divertirse", ej: "We go [out] with our friends on Fridays.", tr: "Salimos con nuestros amigos los viernes.", n: "A2"}
+  - {v: "pick up", es: "recoger (a alguien o algo)", ej: "My dad picks me [up] after school.", tr: "Mi papá me recoge después de la escuela.", n: "A2"}
+  - {v: "throw away", es: "tirar a la basura", ej: "Don't throw [away] plastic bottles; recycle them.", tr: "No tires las botellas de plástico; recíclalas.", n: "A2"}
+  - {v: "fill in", es: "llenar (un formulario)", ej: "Fill [in] the form with your full name.", tr: "Llena el formulario con tu nombre completo.", n: "A2"}
+  - {v: "write down", es: "anotar", ej: "Write [down] the new words in your notebook.", tr: "Anota las palabras nuevas en tu libreta.", n: "A2"}
+  - {v: "hurry up", es: "darse prisa", ej: "Hurry [up]! The bus is leaving.", tr: "¡Apúrate! El camión ya se va.", n: "A2"}
+  - {v: "grow up", es: "crecer (hacerse adulto)", ej: "I grew [up] in Zacatecas.", tr: "Crecí en Zacatecas.", n: "A2"}
+  - {v: "hand in", es: "entregar (una tarea)", ej: "Hand [in] your essays on Friday.", tr: "Entreguen sus ensayos el viernes.", n: "A2"}
+  - {v: "give back", es: "devolver", ej: "Give [back] my pencil when you finish.", tr: "Devuélveme mi lápiz cuando termines.", n: "A2"}
+  - {v: "look up", es: "buscar en el diccionario o en internet", ej: "Look [up] the word in the dictionary.", tr: "Busca la palabra en el diccionario.", n: "B1"}
+  - {v: "run out of", es: "quedarse sin algo", ej: "We ran [out] of water during the hike.", tr: "Nos quedamos sin agua durante la caminata.", n: "B1"}
+  - {v: "get along", es: "llevarse bien", ej: "I get [along] with all my classmates.", tr: "Me llevo bien con todos mis compañeros.", n: "B1"}
+  - {v: "put off", es: "posponer", ej: "Don't put [off] your homework until Sunday night.", tr: "No dejes tu tarea para el domingo en la noche.", n: "B1"}
+  - {v: "carry on", es: "continuar", ej: "Carry [on] reading, please.", tr: "Sigan leyendo, por favor.", n: "B1"}
+  - {v: "figure out", es: "descifrar o entender algo", ej: "I can't figure [out] this problem.", tr: "No logro entender este problema.", n: "B1"}
+  - {v: "set up", es: "instalar u organizar", ej: "We set [up] the experiment in the lab.", tr: "Montamos el experimento en el laboratorio.", n: "B1"}
+  - {v: "break down", es: "descomponerse (una máquina)", ej: "The bus broke [down] on the highway.", tr: "El camión se descompuso en la carretera.", n: "B1"}
+  - {v: "show up", es: "llegar o aparecer", ej: "He showed [up] late to the exam.", tr: "Llegó tarde al examen.", n: "B1"}
+  - {v: "turn down", es: "rechazar o bajar el volumen", ej: "She turned [down] the job offer.", tr: "Ella rechazó la oferta de trabajo.", n: "B1"}
+  - {v: "come up with", es: "idear, ocurrírsele algo", ej: "She came [up] with a great idea for the project.", tr: "A ella se le ocurrió una gran idea para el proyecto.", n: "B1"}
+  - {v: "look forward to", es: "esperar algo con ganas", ej: "I'm looking [forward] to the holidays.", tr: "Espero con ganas las vacaciones.", n: "B1"}
+  - {v: "get over", es: "superar (una enfermedad o una tristeza)", ej: "It took me a week to get [over] the flu.", tr: "Me tardé una semana en recuperarme de la gripa.", n: "B1"}
+  - {v: "work out", es: "hacer ejercicio o resolver", ej: "I work [out] three times a week.", tr: "Hago ejercicio tres veces por semana.", n: "B1"}
+  - {v: "cut down on", es: "consumir menos de algo", ej: "We should cut [down] on sugar.", tr: "Deberíamos comer menos azúcar.", n: "B1"}
+  - {v: "call off", es: "cancelar", ej: "They called [off] the game because of the rain.", tr: "Cancelaron el partido por la lluvia.", n: "B1"}
+  - {v: "deal with", es: "lidiar con algo", ej: "I have to deal [with] a lot of homework this week.", tr: "Esta semana tengo que lidiar con mucha tarea.", n: "B1"}
+  - {v: "go over", es: "repasar", ej: "Let's go [over] the vocabulary before the test.", tr: "Repasemos el vocabulario antes del examen.", n: "B1"}
+  - {v: "count on", es: "contar con alguien", ej: "You can always count [on] me.", tr: "Siempre puedes contar conmigo.", n: "B1"}
+  - {v: "break up", es: "terminar una relación", ej: "They broke [up] last month.", tr: "Terminaron el mes pasado.", n: "B1"}
+  - {v: "catch up", es: "ponerse al corriente", ej: "I missed two classes, so I need to catch [up].", tr: "Falté a dos clases, así que necesito ponerme al corriente.", n: "B1"}
+  - {v: "point out", es: "señalar, hacer notar", ej: "The teacher pointed [out] my mistakes.", tr: "El maestro me señaló mis errores.", n: "B2"}
+  - {v: "bring up", es: "sacar un tema o criar", ej: "Don't bring [up] that topic at dinner.", tr: "No saques ese tema en la cena.", n: "B2"}
+  - {v: "make up", es: "inventar (una excusa o una historia)", ej: "He made [up] an excuse for being late.", tr: "Inventó una excusa por llegar tarde.", n: "B2"}
+  - {v: "keep up with", es: "seguir el ritmo", ej: "It's hard to keep [up] with so many classes.", tr: "Es difícil seguir el ritmo con tantas clases.", n: "B2"}
+  - {v: "run into", es: "encontrarse a alguien por casualidad", ej: "I ran [into] my old teacher at the market.", tr: "Me encontré a mi antiguo maestro en el mercado.", n: "B2"}
+  - {v: "get by", es: "arreglárselas", ej: "I get [by] with my basic French.", tr: "Me las arreglo con mi francés básico.", n: "B2"}
+  - {v: "back up", es: "respaldar o hacer una copia de seguridad", ej: "Always back [up] your files.", tr: "Siempre respalda tus archivos.", n: "B2"}
+  - {v: "take after", es: "parecerse a un familiar", ej: "She takes [after] her mother.", tr: "Ella se parece a su mamá.", n: "B2"}
+  - {v: "put up with", es: "aguantar, tolerar", ej: "I can't put [up] with that noise anymore.", tr: "Ya no aguanto ese ruido.", n: "B2"}
+  - {v: "turn out", es: "resultar", ej: "The test turned [out] to be easy.", tr: "El examen resultó ser fácil.", n: "B2"}
+  - {v: "drop out", es: "abandonar los estudios", ej: "He dropped [out] of school but went back later.", tr: "Dejó la escuela, pero después regresó.", n: "B2"}
+  - {v: "sort out", es: "resolver u ordenar", ej: "We need to sort [out] this problem today.", tr: "Tenemos que resolver este problema hoy.", n: "B2"}
+  - {v: "come across", es: "toparse con algo por casualidad", ej: "I came [across] an interesting article about bats.", tr: "Me topé con un artículo interesante sobre murciélagos.", n: "B2"}
+  - {v: "set off", es: "salir de viaje", ej: "We set [off] at dawn to climb the mountain.", tr: "Salimos al amanecer para subir la montaña.", n: "B2"}
+  - {v: "rule out", es: "descartar", ej: "The doctor ruled [out] a broken bone.", tr: "La doctora descartó un hueso roto.", n: "C1"}
+  - {v: "bring about", es: "provocar, causar un cambio", ej: "Technology has brought [about] many changes in education.", tr: "La tecnología ha provocado muchos cambios en la educación.", n: "C1"}
+  - {v: "phase out", es: "eliminar poco a poco", ej: "The city will phase [out] plastic bags.", tr: "La ciudad eliminará poco a poco las bolsas de plástico.", n: "C1"}
+
+modismos:
+  - {m: "a piece of cake", es: "algo muy fácil", eq: "Pan comido.", ej: "The test was a piece of [cake].", tr: "El examen estuvo pan comido.", d: [bread, pie, candy]}
+  - {m: "break the ice", es: "romper el hielo al empezar a platicar", eq: "Romper el hielo.", ej: "He told a joke to break the [ice].", tr: "Contó un chiste para romper el hielo.", d: [glass, door, rules]}
+  - {m: "hit the books", es: "ponerse a estudiar en serio", eq: "Clavarse a estudiar.", ej: "I have to hit the [books] tonight.", tr: "Hoy en la noche me tengo que clavar a estudiar.", d: [notes, desk, pages]}
+  - {m: "under the weather", es: "sentirse un poco enfermo", eq: "Andar malito.", ej: "I'm feeling a bit under the [weather] today.", tr: "Hoy ando un poco malito.", d: [rain, clouds, sun]}
+  - {m: "cost an arm and a leg", es: "costar muchísimo dinero", eq: "Costar un ojo de la cara.", ej: "That phone cost an arm and a [leg].", tr: "Ese celular costó un ojo de la cara.", d: [hand, foot, head]}
+  - {m: "once in a blue moon", es: "muy de vez en cuando", eq: "De uvas a peras.", ej: "We eat pizza once in a blue [moon].", tr: "Comemos pizza de uvas a peras.", d: [sky, star, sun]}
+  - {m: "it's raining cats and dogs", es: "está lloviendo muchísimo", eq: "Llueve a cántaros.", ej: "Take an umbrella; it's raining cats and [dogs].", tr: "Llévate un paraguas; está lloviendo a cántaros.", d: [birds, mice, cows]}
+  - {m: "let the cat out of the bag", es: "contar un secreto sin querer", eq: "Írsele la lengua.", ej: "Who let the [cat] out of the bag about the party?", tr: "¿A quién se le fue la lengua sobre la fiesta?", d: [dog, bird, rat]}
+  - {m: "hit the sack", es: "irse a dormir", eq: "Irse a la cama.", ej: "I'm exhausted; I'm going to hit the [sack].", tr: "Estoy agotado; ya me voy a dormir.", d: [pillow, floor, box]}
+  - {m: "the ball is in your court", es: "ahora te toca a ti decidir", eq: "La pelota está en tu cancha.", ej: "I made my offer; the ball is in your [court].", tr: "Ya hice mi oferta; ahora te toca a ti.", d: [hands, field, house]}
+  - {m: "bite off more than you can chew", es: "querer hacer más de lo que puedes", eq: "El que mucho abarca poco aprieta.", ej: "Don't bite off more than you can [chew].", tr: "No abarques más de lo que puedes.", d: [eat, hold, carry]}
+  - {m: "a blessing in disguise", es: "algo malo que al final resulta bueno", eq: "No hay mal que por bien no venga.", ej: "Missing the bus was a blessing in [disguise].", tr: "Perder el camión fue un mal que trajo un bien.", d: [secret, costume, mask]}
+  - {m: "call it a day", es: "dar por terminado el trabajo del día", eq: "Ya estuvo por hoy.", ej: "We've worked enough. Let's call it a [day].", tr: "Ya trabajamos bastante. Ya estuvo por hoy.", d: [night, week, break]}
+  - {m: "get out of hand", es: "salirse de control", eq: "Salirse de control.", ej: "The party got out of [hand].", tr: "La fiesta se salió de control.", d: [foot, head, place]}
+  - {m: "on the same page", es: "estar de acuerdo o entender lo mismo", eq: "Estar en la misma sintonía.", ej: "Let's make sure we're all on the same [page].", tr: "Asegurémonos de que todos estemos en la misma sintonía.", d: [book, line, side]}
+  - {m: "cut corners", es: "hacer algo a la carrera o mal para ahorrar tiempo o dinero", eq: "Hacerlo al ahí se va.", ej: "Don't cut [corners] on your science project.", tr: "No hagas tu proyecto de ciencias al ahí se va.", d: [edges, lines, paper]}
+  - {m: "when pigs fly", es: "nunca", eq: "Cuando las ranas críen pelo.", ej: "He'll clean his room when [pigs] fly.", tr: "Va a limpiar su cuarto cuando las ranas críen pelo.", d: [cows, fish, dogs]}
+  - {m: "break a leg", es: "¡mucha suerte! (antes de presentarse)", eq: "¡Mucha suerte!", ej: "Break a [leg] in your presentation!", tr: "¡Mucha suerte en tu exposición!", d: [arm, foot, hand]}
+  - {m: "spill the beans", es: "contar un secreto", eq: "Soltar la sopa.", ej: "Come on, spill the [beans]!", tr: "¡Ándale, suelta la sopa!", d: [rice, milk, soup]}
+  - {m: "hang in there", es: "aguanta, no te rindas", eq: "Échale ganas.", ej: "Hang in [there]; the semester is almost over.", tr: "Échale ganas; el semestre ya casi termina.", d: [here, on, up]}
+  - {m: "better late than never", es: "es mejor hacerlo tarde que no hacerlo", eq: "Más vale tarde que nunca.", ej: "You finished it! Better late than [never].", tr: "¡Lo terminaste! Más vale tarde que nunca.", d: [ever, sorry, soon]}
+  - {m: "in hot water", es: "estar en problemas", eq: "Estar en aprietos.", ej: "He's in hot [water] with his parents.", tr: "Está en aprietos con sus papás.", d: [soup, coffee, oil]}
+  - {m: "hit the road", es: "ponerse en camino, irse", eq: "Agarrar camino.", ej: "It's getting late; let's hit the [road].", tr: "Ya se hace tarde; vámonos.", d: [street, bus, way]}
+  - {m: "keep an eye on", es: "vigilar algo un momento", eq: "Echarle un ojo a algo.", ej: "Can you keep an [eye] on my backpack?", tr: "¿Le echas un ojo a mi mochila?", d: [ear, hand, look]}
+  - {m: "learn by heart", es: "aprender de memoria", eq: "Aprender de memoria.", ej: "We learned the poem by [heart].", tr: "Nos aprendimos el poema de memoria.", d: [mind, head, memory]}
+  - {m: "miss the boat", es: "perder una oportunidad", eq: "Írsele el tren.", ej: "Apply now or you'll miss the [boat].", tr: "Inscríbete ya o se te va a ir el tren.", d: [plane, car, ride]}
+  - {m: "no pain no gain", es: "sin esfuerzo no hay resultados", eq: "El que quiera azul celeste, que le cueste.", ej: "Training is hard, but no pain, no [gain].", tr: "Entrenar es duro, pero el que quiera azul celeste, que le cueste.", d: [win, game, fun]}
+  - {m: "on cloud nine", es: "estar feliz, feliz", eq: "Estar en las nubes de felicidad.", ej: "She was on cloud [nine] after the results.", tr: "Estaba feliz de la vida después de los resultados.", d: [seven, ten, one]}
+  - {m: "pull someone's leg", es: "bromear con alguien, hacerle creer algo falso", eq: "Tomarle el pelo a alguien.", ej: "Relax, I'm just pulling your [leg].", tr: "Tranquilo, nomás te estoy tomando el pelo.", d: [arm, hair, hand]}
+  - {m: "see eye to eye", es: "estar de acuerdo", eq: "Estar de acuerdo.", ej: "My brother and I don't see eye to [eye].", tr: "Mi hermano y yo no nos ponemos de acuerdo.", d: [face, head, mind]}
+  - {m: "sleep on it", es: "pensarlo con calma antes de decidir", eq: "Consultarlo con la almohada.", ej: "I'll [sleep] on it and tell you tomorrow.", tr: "Lo voy a consultar con la almohada y mañana te digo.", d: [think, rest, wait]}
+  - {m: "the last straw", es: "lo último que se aguanta antes de enojarse", eq: "La gota que derramó el vaso.", ej: "Being late again was the last [straw].", tr: "Llegar tarde otra vez fue la gota que derramó el vaso.", d: [drop, step, time]}
+  - {m: "time flies", es: "el tiempo pasa muy rápido", eq: "El tiempo vuela.", ej: "Time [flies] when you're having fun.", tr: "El tiempo vuela cuando te diviertes.", d: [runs, goes, walks]}
+  - {m: "up in the air", es: "todavía sin decidir", eq: "Estar en el aire.", ej: "Our trip is still up in the [air].", tr: "Nuestro viaje todavía está en el aire.", d: [sky, clouds, wind]}
+  - {m: "a dime a dozen", es: "algo muy común, que hay por montones", eq: "Los hay por montones.", ej: "Cheap phones are a dime a [dozen].", tr: "Celulares baratos hay por montones.", d: [day, piece, pack]}
+  - {m: "actions speak louder than words", es: "lo que haces vale más que lo que dices", eq: "Obras son amores y no buenas razones.", ej: "Actions speak louder than [words].", tr: "Obras son amores y no buenas razones.", d: [voices, people, ideas]}
+  - {m: "beat around the bush", es: "no ir al grano", eq: "Andarse por las ramas.", ej: "Stop beating around the [bush] and tell me.", tr: "Deja de andarte por las ramas y dime.", d: [tree, house, garden]}
+  - {m: "burn the midnight oil", es: "desvelarse trabajando o estudiando", eq: "Quemarse las pestañas.", ej: "I burned the midnight [oil] before the exam.", tr: "Me quemé las pestañas antes del examen.", d: [candle, fire, lamp]}
+  - {m: "get cold feet", es: "echarse para atrás por nervios", eq: "Rajarse.", ej: "He got cold [feet] before his speech.", tr: "Se rajó antes de su discurso.", d: [hands, ears, toes]}
+  - {m: "go the extra mile", es: "esforzarse más de lo que te piden", eq: "Dar el extra.", ej: "Our teacher always goes the extra [mile].", tr: "Nuestro maestro siempre da el extra.", d: [step, meter, way]}
+  - {m: "hit the nail on the head", es: "acertar por completo", eq: "Dar en el clavo.", ej: "You hit the nail on the [head] with that answer.", tr: "Diste en el clavo con esa respuesta.", d: [top, point, side]}
+  - {m: "in the same boat", es: "estar en la misma situación", eq: "Estar en las mismas.", ej: "Don't worry, we're all in the same [boat].", tr: "No te preocupes, todos estamos en las mismas.", d: [car, ship, bus]}
+  - {m: "kill two birds with one stone", es: "lograr dos cosas con una sola acción", eq: "Matar dos pájaros de un tiro.", ej: "Let's kill two birds with one [stone].", tr: "Matemos dos pájaros de un tiro.", d: [rock, shot, hand]}
+  - {m: "face the music", es: "aceptar las consecuencias", eq: "Dar la cara.", ej: "You broke it; now you have to face the [music].", tr: "Tú lo rompiste; ahora te toca dar la cara.", d: [sound, song, truth]}
+  - {m: "make ends meet", es: "alcanzar con el dinero que se tiene", eq: "Llegar a fin de mes.", ej: "Many families work hard to make ends [meet].", tr: "Muchas familias trabajan duro para llegar a fin de mes.", d: [match, join, end]}
+  - {m: "out of the blue", es: "de repente, sin aviso", eq: "De la nada.", ej: "She called me out of the [blue].", tr: "Me llamó de la nada.", d: [sky, sea, night]}
+  - {m: "sit on the fence", es: "no decidirse por ningún lado", eq: "Nadar entre dos aguas.", ej: "You can't sit on the [fence] forever.", tr: "No puedes nadar entre dos aguas para siempre.", d: [wall, chair, line]}
+  - {m: "take it with a grain of salt", es: "no creerse algo del todo", eq: "Tomarlo con pinzas.", ej: "Take that rumor with a grain of [salt].", tr: "Toma ese chisme con pinzas.", d: [sugar, sand, rice]}
+  - {m: "the early bird catches the worm", es: "al que llega primero le va mejor", eq: "Al que madruga, Dios lo ayuda.", ej: "The early bird catches the [worm].", tr: "Al que madruga, Dios lo ayuda.", d: [fish, fly, seed]}
+  - {m: "a storm in a teacup", es: "mucho alboroto por algo sin importancia", eq: "Mucho ruido y pocas nueces.", ej: "The argument was just a storm in a [teacup].", tr: "La discusión fue mucho ruido y pocas nueces.", d: [glass, bottle, bowl]}
+  - {m: "back to square one", es: "volver a empezar desde el principio", eq: "Volver a empezar de cero.", ej: "The experiment failed, so we're back to square [one].", tr: "El experimento falló, así que hay que empezar de cero.", d: [zero, two, first]}
+  - {m: "easier said than done", es: "decirlo es fácil; hacerlo, no", eq: "Del dicho al hecho hay mucho trecho.", ej: "Waking up at five is easier said than [done].", tr: "Despertarse a las cinco: del dicho al hecho hay mucho trecho.", d: [made, told, seen]}
+  - {m: "get the hang of it", es: "agarrarle el modo a algo", eq: "Agarrarle la onda.", ej: "You'll get the [hang] of it with practice.", tr: "Con práctica le vas a agarrar la onda.", d: [hold, catch, grip]}
+  - {m: "by the skin of your teeth", es: "lograr algo apenas, por muy poco", eq: "Por un pelito.", ej: "I passed the exam by the skin of my [teeth].", tr: "Pasé el examen por un pelito.", d: [nails, lips, bones]}
+  - {m: "bite the bullet", es: "hacer por fin algo difícil que venías evitando", eq: "Armarse de valor.", ej: "I bit the [bullet] and went to the dentist.", tr: "Me armé de valor y fui al dentista.", d: [apple, pill, coin]}
+  - {m: "every cloud has a silver lining", es: "todo lo malo tiene un lado bueno", eq: "Todo tiene su lado bueno.", ej: "Every cloud has a silver [lining].", tr: "Todo tiene su lado bueno.", d: [edge, line, light]}
+  - {m: "the tip of the iceberg", es: "solo una pequeña parte de un problema más grande", eq: "La punta del iceberg.", ej: "Plastic on the beach is just the tip of the [iceberg].", tr: "El plástico en la playa es solo la punta del iceberg.", d: [mountain, island, glacier]}
+  - {m: "throw in the towel", es: "rendirse", eq: "Tirar la toalla.", ej: "Don't throw in the [towel] yet.", tr: "Todavía no tires la toalla.", d: [shirt, sponge, bag]}
+  - {m: "a drop in the ocean", es: "muy poco comparado con lo que se necesita", eq: "Una gota en el mar.", ej: "One tree is a drop in the [ocean], but it helps.", tr: "Un árbol es una gota en el mar, pero ayuda.", d: [river, glass, lake]}
+  - {m: "go green", es: "cambiar a hábitos que cuidan el ambiente", eq: "Volverse ecológico.", ej: "Our school decided to go [green].", tr: "Nuestra escuela decidió volverse ecológica.", d: [blue, natural, fresh]}

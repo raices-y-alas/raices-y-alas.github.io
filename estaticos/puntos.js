@@ -23,6 +23,7 @@
     escuadron: ["Escuadrón del saber", 3, "Derribar los 7 muros en difícil", ""],
     ruleta: ["Ruleta del saber", 3, "Juntar todas las semillas en difícil (1 jugador)", ""],
     dictado: ["Dictado en inglés", 3, "85 % o más en un texto largo", ""],
+    frase: ["Phrasal verb del día", 1, "6 de 6 en el mini reto en difícil", "+1 con racha de 7 días"],
     repaso: ["Examen de nivel de inglés", 2, "Aprobar B1 (2 puntos) o B2, C1 y C2 (3)", ""],
     // El quinto dato es el máximo del cupón (los demás juegos dan hasta 3). Lo decidió el docente.
     tablero: ["Raíces en Juego", 5, "Ganar en difícil contra la computadora o contra 2 personas o más", "", 5]
