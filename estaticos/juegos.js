@@ -204,15 +204,15 @@
       var visto = false, tick = function () { if (hora.isConnected) visto = true; else if (visto) return clearInterval(id); var d = new Date(); hora.textContent = "Hora actual: " + dosD(d.getHours()) + ":" + dosD(d.getMinutes()) + ":" + dosD(d.getSeconds()); };
       var id = setInterval(tick, 1000); tick();
       caja.appendChild(el("p", "constancia-codigo", "Código: " + window.RANube.codigo(n, juego, resultado, t)));
-      if (!registrado) { registrado = true; maratonMarca(); registraJuego(juego, materiaN, resultado, window.RANube.codigo(n, juego, resultado, t), n, t, op.cupon); }
+      if (!registrado) { registrado = true; if (!op.ajeno) { maratonMarca(); registraJuego(juego, materiaN, resultado, window.RANube.codigo(n, juego, resultado, t), n, t, op.cupon); } }
       // Cupón de puntos (solo una vez por constancia) si el juego se ganó en difícil. Ver puntos.js.
-      if (!cuponHecho && P) { cuponHecho = true; nodoCupon = P.cupon(op.cupon, juego); }
+      if (!cuponHecho && P && !op.ajeno) { cuponHecho = true; nodoCupon = P.cupon(op.cupon, juego); }
       if (nodoCupon) caja.appendChild(nodoCupon);
       var c = claseActiva(), est = el("p", "constancia-dato");
       caja.appendChild(est);
       if (c && !enviado) {
         enviado = true; est.textContent = "Enviando a la clase " + c.c + "…";
-        window.RANube.clase.enviar(c.c, Object.assign({ n: n, j: juego, m: materiaN || "", r: resultado, p: puntos == null ? null : puntos, t: t, k: window.RANube.codigo(n, juego, resultado, t) }, equipo.e != null ? { e: equipo.e } : {}))
+        window.RANube.clase.enviar(c.c, Object.assign({}, op.extra || {}, { n: n, j: juego, m: materiaN || "", r: resultado, p: puntos == null ? null : puntos, t: t, k: window.RANube.codigo(n, juego, resultado, t) }, equipo.e != null ? { e: equipo.e } : {}))
           .then(function () { est.textContent = "✓ Registrado en la clase " + c.c; est.className = "constancia-dato ok"; logro("clase"); })
           .catch(function () { est.textContent = "No se pudo enviar a la clase. Enséñale esta pantalla a tu maestro."; est.className = "constancia-dato mal"; });
       } else if (c) { est.textContent = "✓ Registrado en la clase " + c.c; est.className = "constancia-dato ok"; }
@@ -270,6 +270,8 @@
     palabra: function (m) { palEstado.materia = m; },
     papa: function (m) { papaEstado.materia = m; }
   };
+  // Otros datos de la actividad del docente (p. ej. la conversación de Conversa en equipo): fijaExtra[juego](actividad).
+  var fijaExtra = {};
   var fijaNivel = {
     memorama: function (n) { memoEstado.nivel = n; },
     sopa: function (n) { sopaEstado.nivel = n; },
@@ -571,6 +573,7 @@
     (a.tipo === "maraton" ? a.juegos : [a.juego]).forEach(function (j) {
       if (a.materia && fijaMateria[j]) fijaMateria[j](a.materia);
       if (a.nivel && fijaNivel[j]) fijaNivel[j](a.nivel);
+      if (fijaExtra[j]) fijaExtra[j](a);
     });
     if (nueva) aviso(a.tipo === "maraton" ? "🏃 ¡Empieza el maratón!" : "📌 Tu maestro eligió " + nombreJuego(a.juego) + (a.materia ? " de " + a.materia : ""));
     if (location.hash.slice(1).split("/")[0] === a.juego) ruta(); else location.hash = a.juego;
@@ -1645,7 +1648,7 @@
   }
   var cerrarCartas = null;
   // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
-  var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, chipsNivel: chipsNivel, cuaderno: function (l) { if (P) P.anota(l); },
+  var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, fijaExtra: fijaExtra, chipsNivel: chipsNivel, cuaderno: function (l) { if (P) P.anota(l); },
     fresca: fresca, marca: marca, cola: colaFresca, saca: saca, bancoIngles: bancoIngles, aviso: aviso, dice: dice };
   // Cuenta opcional de alumno, cupones y racha diaria (estaticos/puntos.js).
   P = window.RAPuntos ? window.RAPuntos({ el: el, lee: lee, guarda: guarda, aviso: aviso, cabecera: cabecera, panel: panel, efecto: efecto, libro: LIBRO.map(function (c) { return [c.n, c.titulo]; }), MATERIAS: MATERIAS }) : null;
@@ -1656,6 +1659,8 @@
   if (window.RAJuegosTablero) window.RAJuegosTablero(herramientas);
   // Muro de pronunciación (estaticos/juegos-muro.js).
   if (window.RAJuegosMuro) window.RAJuegosMuro(herramientas);
+  // Conversa en equipo: diálogos y rondas de pronunciación por turnos (estaticos/juegos-conversa.js).
+  if (window.RAJuegosConversa) window.RAJuegosConversa(herramientas);
   // Phrasal verb y modismo del día (estaticos/frase-dia.js).
   if (window.RAFraseDia) window.RAFraseDia(herramientas);
   function ruta() {

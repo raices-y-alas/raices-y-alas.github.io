@@ -112,6 +112,8 @@
         lista.forEach(function (a) { chips.appendChild(el("span", "chip", a.n + " · " + a.c)); });
         cuerpo.appendChild(chips);
       }
+      var conv = conversaciones(s);
+      if (conv.length) cuerpo.appendChild(cajaConversaciones(conv));
       if (!res.length) { cuerpo.appendChild(el("p", "nota-reco", "Todavía no llega ningún resultado.")); return; }
       var tabla = el("table", "tabla-clase"), th = el("tr");
       ["Hora", "Alumno", "Juego", "Resultado", "Código"].forEach(function (h) { th.appendChild(el("th", null, h)); });
@@ -129,12 +131,47 @@
     });
   }
 
+  // ---------- Conversa en equipo: avance en vivo (alumnos/<uid>/cv) y resultados (resultados con cv) por equipo ----------
+  function conversaciones(s) {
+    var eq = {};
+    Object.keys(s.alumnos || {}).forEach(function (u) {
+      var v = (s.alumnos[u] || {}).cv; if (!v || !v.sa || Date.now() - v.t > 6 * 36e5) return;
+      var e = eq[v.sa]; if (!e || v.t > e.t) eq[v.sa] = Object.assign({ m: (e && e.m) || {} }, v);
+    });
+    Object.keys(s.resultados || {}).forEach(function (k) {
+      var r = s.resultados[k], v = r.cv; if (!v || !v.sa) return;
+      var e = eq[v.sa] = eq[v.sa] || { sa: v.sa, ti: v.ti, eq: (v.eq || []).join(", "), t: r.t, m: {} };
+      e.f = 1; e.p = v.pe; e.ti = v.ti; e.t = Math.max(e.t || 0, r.t); e.m[r.n] = { p: r.p, l: v.l, sv: v.sv };
+      if (v.eq && v.eq.join) e.eq = v.eq.join(", ");
+    });
+    return Object.keys(eq).map(function (k) { return eq[k]; }).sort(function (a, b) { return (a.f || 0) - (b.f || 0) || b.t - a.t; });
+  }
+  function cajaConversaciones(conv) {
+    var caja = el("div", "profe-conv");
+    caja.appendChild(el("h2", null, "👥 Conversaciones en equipo"));
+    caja.appendChild(el("p", "nota-reco", "Cada línea que dicen se califica con el reconocimiento de voz. «Sin voz» = el celular no reconocía voz y calificó el equipo."));
+    var tabla = el("table", "tabla-clase"), th = el("tr");
+    ["Equipo", "Actividad", "Avance", "Equipo %", "Cada quien"].forEach(function (h) { th.appendChild(el("th", null, h)); });
+    tabla.appendChild(th);
+    conv.forEach(function (e) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, e.eq || "?"));
+      tr.appendChild(el("td", null, e.ti || ""));
+      tr.appendChild(el("td", null, e.f ? "✓ Terminó " + hora(e.t) : "🎤 En curso: " + (e.i || 0) + (e.tot ? " de ~" + e.tot : "") + " líneas (" + hora(e.t) + ")"));
+      tr.appendChild(el("td", null, e.p == null ? "—" : e.p + " %"));
+      tr.appendChild(el("td", null, Object.keys(e.m || {}).map(function (n) { var m = e.m[n]; return n + ": " + m.p + " %" + (m.sv ? " (" + m.sv + " sin voz)" : ""); }).join(" · ") || "—"));
+      tabla.appendChild(tr);
+    });
+    var env = el("div", "tabla-envoltura"); env.appendChild(tabla); caja.appendChild(env);
+    return caja;
+  }
+
   // Botón que pide confirmar con un segundo toque (sin ventanas emergentes).
   // Modo profe: el docente elige un juego (y una materia) y se abre solo en el celular de los alumnos de la clase.
   var JUEGOS = [
     ["reto", "🎯 Reto de la semana"], ["ruleta", "🎡 Ruleta del saber", 1], ["gallina", "🐔 Gallina al otro lado", 1], ["escuadron", "🚀 Escuadrón del saber", 1], ["defensa", "🌎 Defensa de la Tierra", 1], ["pesca", "🎣 Pesca de conceptos", 1], ["liebre", "🐇 Corre, liebre", 1], ["tablero", "🎲 Raíces en Juego", 1], ["memorama", "🧠 Memorama", 1], ["palabra", "🔐 Palabra secreta", 1], ["sopa", "🔤 Sopa de letras", 1],
     ["repaso", "📚 Repaso de inglés"], ["ahorcado", "🌱 Ahorcado científico", 1], ["vof", "⚡ Verdadero o falso relámpago", 1], ["papa", "💣 Papa caliente", 1], ["clasifica", "👆 Clasifica rápido"], ["ecuacion", "⚖️ Balancea la ecuación"],
-    ["ordena", "🧩 Ordena la oración"], ["escribe", "✍️ Escribe en inglés"], ["dictado", "🎧 Dictado en inglés"], ["pronuncia", "🎤 Pronuncia"], ["muro", "🧱 Muro de pronunciación"], ["habla", "🗣️ Habla y gana"], ["frase", "💬 Phrasal verb del día"]
+    ["ordena", "🧩 Ordena la oración"], ["escribe", "✍️ Escribe en inglés"], ["dictado", "🎧 Dictado en inglés"], ["pronuncia", "🎤 Pronuncia"], ["muro", "🧱 Muro de pronunciación"], ["conversa", "👥 Conversa en equipo"], ["habla", "🗣️ Habla y gana"], ["frase", "💬 Phrasal verb del día"]
   ];
   var MATERIAS = ["Desarrollo Sustentable", "Química", "Ecología y medio ambiente", "Inglés"];
   function cajaActividad(c) {
@@ -173,11 +210,20 @@
     });
     var lc = el("label", "nota-reco", "📖 Capítulo del libro de inglés");
     var capSolo = el("button", "boton-claro", "📖 Solo fijar el capítulo");
+    // Conversa en equipo: qué conversación usan los equipos (o ronda de pronunciación con el capítulo elegido).
+    var SITS = window.CONVERSA_SITS || [];
+    var ss = el("select"); ss.setAttribute("aria-label", "Conversación");
+    var os0 = el("option", null, "Que cada equipo elija"); os0.value = ""; ss.appendChild(os0);
+    var gs = null, ogs = null;
+    SITS.forEach(function (x) { if (x[2] !== gs) { gs = x[2]; ogs = el("optgroup"); ogs.label = "Conversación · " + x[2]; ss.appendChild(ogs); } var o = el("option", null, x[1]); o.value = x[0]; ogs.appendChild(o); });
+    var osr = el("option", null, "🎤 Ronda de pronunciación con el capítulo elegido"); osr.value = "ronda"; ss.appendChild(osr);
+    var ls = el("label", "nota-reco", "👥 Conversación de los equipos");
+    caja.appendChild(ls); caja.appendChild(ss);
     if (CAPS.length) { caja.appendChild(lc); caja.appendChild(sc); }
     var capNum = function () { return sc.value ? +sc.value : 0; };
     var nombreCap = function (n) { var x = CAPS.filter(function (y) { return y[0] === +n; })[0]; return x ? "Capítulo " + x[0] + " · " + x[1] : ""; };
     var conMateria = function () { var j = JUEGOS.filter(function (x) { return x[0] === sj.value; })[0]; return !!(j && j[2]); };
-    sj.onchange = function () { sm.hidden = lm.hidden = !esMaraton && !conMateria(); };
+    sj.onchange = function () { sm.hidden = lm.hidden = !esMaraton && !conMateria(); ss.hidden = ls.hidden = esMaraton || sj.value !== "conversa"; };
     sj.onchange();
     var ponModo = function (m) { esMaraton = m; bMar.classList.toggle("activo", m); bUno.classList.toggle("activo", !m); mar.hidden = !m; sj.hidden = m; sj.onchange(); env.textContent = m ? "🏃 Empezar maratón" : "📌 Enviar a todos"; };
     bUno.onclick = function () { ponModo(false); }; bMar.onclick = function () { ponModo(true); };
@@ -193,6 +239,11 @@
         datos = { tipo: "maraton", juego: "maraton", juegos: js, min: +smin.value, materia: conM ? (capNum() ? "Inglés" : sm.value) : "", nivel: sn.value, t: Date.now() };
       }
       if (capNum()) datos.cap = capNum();
+      if (!esMaraton && sj.value === "conversa") {
+        if (ss.value === "ronda" && !capNum()) { msg.textContent = "Para la ronda de pronunciación elige un capítulo del libro."; msg.className = "quiz-explica mal"; return; }
+        if (ss.value) datos.sit = ss.value;
+        datos.materia = "";
+      }
       env.disabled = true;
       N.clase.actividad(c, datos)
         .then(function () { env.disabled = false; msg.textContent = "Listo. Ya les aparece a tus alumnos."; msg.className = "quiz-explica ok"; })
@@ -215,7 +266,8 @@
         if (a && a.tipo === "capitulo") { actual.textContent = "Ahora: juego libre con el 📖 " + nombreCap(a.cap) + " (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
         if (a && a.tipo === "maraton") { actual.textContent = "Ahora: 🏃 Maratón de " + a.juegos.length + " juegos, " + a.min + " minutos" + cap + " (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
         var j = a && JUEGOS.filter(function (x) { return x[0] === a.juego; })[0];
-        actual.textContent = j ? "Ahora juegan: " + j[1] + (a.materia ? " · " + a.materia : "") + (a.nivel ? " · " + { facil: "Fácil", medio: "Medio", dificil: "Difícil" }[a.nivel] : "") + cap + " (desde las " + hora(a.t) + ")" : "Ahora: juego libre.";
+        var sitN = a && a.sit ? (a.sit === "ronda" ? "🎤 Ronda de pronunciación" : ((SITS.filter(function (x) { return x[0] === a.sit; })[0] || [])[1] || "")) : "";
+        actual.textContent = j ? "Ahora juegan: " + j[1] + (sitN ? " · " + sitN : "") + (a.materia ? " · " + a.materia : "") + (a.nivel ? " · " + { facil: "Fácil", medio: "Medio", dificil: "Difícil" }[a.nivel] : "") + cap + " (desde las " + hora(a.t) + ")" : "Ahora: juego libre.";
         lib.hidden = !j;
       }
     };
@@ -386,6 +438,20 @@
       res.forEach(function (r) { var k = sinAcento(r.n); var a = alumnos[k] = alumnos[k] || { n: r.n, c: 0, u: 0 }; a.c++; a.u = Math.max(a.u, r.t); });
       var lista = Object.keys(alumnos).map(function (k) { return alumnos[k]; }).sort(function (a, b) { return b.c - a.c || a.u - b.u; });
       if (indiv) lista = rankingIndividual(s);
+      var convG = conversaciones(s);
+      if (convG.length) {
+        var cv = el("div", "grande-caja grande-conv");
+        cv.appendChild(el("h2", null, "👥 Conversaciones en equipo"));
+        var olc = el("ol", "grande-ranking");
+        convG.slice().sort(function (a, b) { return (b.f || 0) - (a.f || 0) || (b.p || 0) - (a.p || 0); }).slice(0, 8).forEach(function (e, i) {
+          var li = el("li", e.f && i < 3 ? "podio p" + i : "");
+          li.appendChild(el("span", "pos", e.f ? (["🥇", "🥈", "🥉"][i] || String(i + 1)) : "🎤"));
+          li.appendChild(el("span", "nom", e.eq + (e.f ? "" : " · hablando…")));
+          li.appendChild(el("span", "num", e.f ? e.p + " %" : (e.i || 0) + "/" + (e.tot || "?")));
+          olc.appendChild(li);
+        });
+        cv.appendChild(olc); cuerpo.appendChild(cv);
+      }
       var cols = el("div", "grande-cols");
       var rk = el("div", "grande-caja");
       rk.appendChild(el("h2", null, indiv ? "🏆 Torneo individual" : "🏆 Juegos terminados"));
