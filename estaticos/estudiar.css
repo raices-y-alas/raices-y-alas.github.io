@@ -137,5 +137,82 @@ html.sin-anim .es-panel, html.sin-anim .es-clase.una-parte .es-parte.actual { an
 .es-grupo > summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; line-height: 1; font-weight: 700; color: var(--acento); }
 .es-grupo[open] > summary::after { content: "−"; }
 
+/* Guía de gramática (estudiar/gramatica.html) */
+.gr-filtros { display: grid; gap: .6rem; margin: 1rem 0; position: sticky; top: 0; z-index: 5; padding: .6rem 0; background: var(--fondo); }
+.gr-buscar input { width: 100%; font: inherit; padding: .65rem .8rem; min-height: 44px; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); color: var(--tinta); }
+.gr-niveles, .tj-fila { display: flex; flex-wrap: wrap; gap: .4rem; }
+.gr-nivel, .tj-fila button {
+  font: inherit; font-weight: 700; font-size: .9rem; padding: .45rem .9rem; min-height: 44px; cursor: pointer;
+  border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); border-radius: var(--radio);
+}
+.gr-nivel[aria-pressed="true"], .tj-fila button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.tj-fila button:disabled { opacity: .45; cursor: default; }
+.tj-fila small { font-weight: 400; opacity: .8; margin-left: .2rem; }
+.gr-indice { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .35rem; }
+.gr-indice a { display: flex; gap: .5rem; align-items: baseline; padding: .45rem .6rem; border-radius: var(--radio); background: var(--tinte); color: var(--tinta); text-decoration: none; }
+.gr-indice a:hover { text-decoration: underline; }
+.gr-etq { display: inline-block; min-width: 2.2em; text-align: center; font-size: .72rem; font-weight: 800; letter-spacing: .05em; padding: .12rem .4rem; border-radius: 99px; background: var(--acento); color: var(--sobre-acento); }
+.gr-tema { margin: 1.4rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); scroll-margin-top: 9rem; }
+.gr-tema h2 { margin: .3rem 0 .4rem; }
+.gr-tema h3 { font-size: 1rem; margin: 1rem 0 .4rem; }
+.gr-cabeza { margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .85rem; color: var(--suave); }
+.gr-caps a { margin-left: .2rem; }
+.gr-idea { font-size: 1.05rem; font-weight: 700; margin: .2rem 0 .6rem; padding: .6rem .8rem; border-left: 4px solid var(--acento); background: var(--tinte); border-radius: 0 var(--radio) var(--radio) 0; }
+.gr-tabla-caja { overflow-x: auto; }
+.gr-formula { border-collapse: collapse; width: 100%; }
+.gr-formula th, .gr-formula td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.gr-formula th { width: 34%; font-size: .9rem; color: var(--suave); }
+.gr-formula td { font-weight: 700; }
+.gr-errores { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.gr-errores li { display: grid; gap: .1rem; padding: .5rem .7rem; border-radius: var(--radio); background: var(--tinte); }
+.gr-mal { color: #c92a2a; text-decoration: line-through; text-decoration-thickness: 1px; }
+.gr-bien { color: #2b8a3e; font-weight: 700; }
+html.oscuro .gr-mal { color: #ff8787; } html.oscuro .gr-bien { color: #8ce99a; }
+.gr-errores small { color: var(--suave); }
+.gr-prueba { margin-top: 1rem; padding: .7rem .9rem; border-radius: var(--radio); border: 1px dashed var(--acento); }
+.gr-prueba summary { cursor: pointer; font-weight: 800; }
+.gr-prueba .es-op-caja:first-of-type { margin-top: .8rem; }
+.gr-arriba { margin: .8rem 0 0; font-size: .85rem; }
+
+/* Tarjetas de repaso (estudiar/tarjetas.html) */
+.tj-elige { display: grid; gap: .3rem; font-weight: 700; max-width: 520px; }
+.tj-elige select { font: inherit; padding: .6rem .7rem; min-height: 44px; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); color: var(--tinta); }
+.tj-tema { color: var(--suave); margin: .4rem 0 .8rem; }
+.tj-fila { margin: .5rem 0; }
+.tj-progreso { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0 .6rem; font-size: .9rem; }
+.tj-barra { flex: 1 1 160px; height: 10px; border-radius: 99px; background: var(--tinte); overflow: hidden; }
+.tj-barra span { display: block; height: 100%; background: #2b8a3e; transition: width .3s; }
+.tj-zona { margin: .6rem 0 1rem; }
+.tj-carta {
+  display: grid; place-items: center; min-height: 230px; max-width: 520px; margin: 0 auto; padding: 1.4rem; cursor: pointer; text-align: center;
+  border: 2px solid var(--linea); border-radius: calc(var(--radio) + 4px); background: var(--tarjeta); box-shadow: 0 6px 18px rgba(0,0,0,.07);
+  -webkit-user-select: none; user-select: none;
+}
+.tj-carta:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.tj-carta.volteada { border-color: var(--acento); background: var(--tinte); }
+html.anima .tj-carta.volteada .tj-atras { animation: es-entra .25s ease-out; }
+.tj-cara { display: grid; gap: .4rem; justify-items: center; }
+.tj-emoji { font-size: 3rem; line-height: 1; }
+.tj-palabra { margin: 0; font-size: clamp(1.5rem, 6vw, 2.2rem); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.tj-frase .tj-palabra { font-size: clamp(1.1rem, 4.5vw, 1.5rem); }
+.tj-extra { margin: 0; font-size: 1.05rem; color: var(--suave); }
+.tj-pista { margin: .4rem 0 0; font-size: .8rem; color: var(--suave); }
+.tj-oir { display: flex; justify-content: center; margin: .7rem 0; }
+.tj-botones { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 520px; margin: .6rem auto; }
+.tj-botones[hidden] { display: none; }
+.tj-botones button { font: inherit; font-weight: 800; min-height: 52px; border-radius: var(--radio); cursor: pointer; border: 2px solid; }
+.tj-otra { background: var(--tarjeta); color: #b35c00; border-color: #e8890c !important; }
+.tj-sabe { background: #2b8a3e; color: #fff; border-color: #2b8a3e !important; }
+.tj-quedan { text-align: center; font-size: .85rem; color: var(--suave); }
+.tj-lista-caja { overflow-x: auto; }
+.tj-lista { border-collapse: collapse; width: 100%; }
+.tj-lista th, .tj-lista td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--linea); vertical-align: middle; }
+.tj-lista th { font-size: .8rem; color: var(--suave); }
+.tj-lista .es-di { width: 36px; height: 36px; }
+.tj-en { font-weight: 700; }
+.tj-ya td { background: var(--fondo-verde); }
+.tj-cara[hidden] { display: none; }
+.tj-elige select, .gr-buscar input { box-sizing: border-box; width: 100%; max-width: 100%; }
+@media (max-width: 600px) { .gr-filtros { position: static; } }
 /* Enlace a Técnicas de estudio en la cabecera */
 .es-tecnicas { max-width: 520px; margin-top: .6rem; }

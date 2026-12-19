@@ -43,6 +43,9 @@ modos:
     texto: Oye las explicaciones y practica tu oído. Sirve si te cansas de leer.
     recursos:
       ingles:
+        - titulo: Listas de vocabulario con audio
+          texto: Todas las palabras, verbos y frases de cada capítulo del libro. Toca 🔊 para oír cada una.
+          enlace: estudiar/tarjetas.html#lista
         - titulo: Situaciones en inglés
           texto: Platica con una persona que te habla en voz alta (restaurante, doctor, entrevista…) y respóndele.
           enlace: situaciones.html
@@ -67,6 +70,9 @@ modos:
     texto: Clases en partes cortas, con botón Escuchar y barra de avance.
     recursos:
       ingles:
+        - titulo: Guía de gramática
+          texto: Los 29 temas de gramática del A1 al C2, con fórmula, ejemplos con audio y errores comunes.
+          enlace: estudiar/gramatica.html
         - titulo: Cuentos en inglés
           texto: Historias cortas del A1 al C2 donde tú eliges qué pasa, con audio y vocabulario.
           enlace: cuentos.html
@@ -79,6 +85,12 @@ modos:
     texto: Ejercicios para hacer a mano o en el celular, paso a paso.
     recursos:
       ingles:
+        - titulo: Tarjetas de repaso
+          texto: Voltea la tarjeta, piensa la respuesta y repasa solo las que aún no te sabes.
+          enlace: estudiar/tarjetas.html
+        - titulo: Cuadernillos de práctica (PDF)
+          texto: Uno por capítulo, para imprimir o resolver en tu libreta, con respuestas al final.
+          enlace: material.html#clases
         - titulo: Situaciones en inglés
           texto: Diálogos de la vida real del A1 al B2. Respondes tocando, hablando o escribiendo.
           enlace: situaciones.html
@@ -121,6 +133,9 @@ modos:
     texto: Preguntas para saber cuánto dominas un tema.
     recursos:
       ingles:
+        - titulo: Mini pruebas de gramática
+          texto: Tres preguntas por tema, sin reloj, con la explicación de cada respuesta.
+          enlace: estudiar/gramatica.html
         - titulo: Examen de nivel A1–C2
           texto: Descubre tu nivel de inglés. También hay repaso de verbos.
           enlace: juegos.html#repaso
