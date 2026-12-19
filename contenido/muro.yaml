@@ -1,0 +1,197 @@
+# Muro de pronunciación (juegos.html#muro, lógica en estaticos/juegos-muro.js).
+# Además de las oraciones de cada capítulo del libro de inglés (libro-ingles.yaml), el muro tiene
+# "sonidos difíciles": grupos de frases que practican los sonidos que más trabajo cuestan
+# a quien habla español. Cada grupo lleva:
+#   id, titulo, emoji, nivel (A1 a C2, solo orientativo)
+#   ayuda: cómo se hace el sonido (en español, corto)
+#   ojo: palabras o letras que se marcan en la frase (opcional, separadas por |)
+#   frases: [inglés, español]
+# Para agregar material, sumar frases o grupos nuevos.
+sonidos:
+- id: th
+  titulo: "El sonido TH"
+  emoji: "👅"
+  nivel: A1
+  ayuda: "Pon la punta de la lengua entre los dientes y sopla. En think, three y thank no vibra la garganta; en this, that y mother sí vibra. No lo cambies por t, d, s ni f."
+  ojo: "th"
+  frases:
+  - ["Thank you", "Gracias"]
+  - ["I think so", "Creo que sí"]
+  - ["This is my brother", "Este es mi hermano"]
+  - ["Three thin books", "Tres libros delgados"]
+  - ["Those are their things", "Esas son sus cosas"]
+  - ["My mother and father", "Mi mamá y mi papá"]
+  - ["The weather is better on Thursday", "El clima está mejor el jueves"]
+  - ["I thought about the theory", "Pensé en la teoría"]
+- id: ed
+  titulo: "Pasado con -ed"
+  emoji: "⏮️"
+  nivel: A2
+  ayuda: "La -ed casi nunca suena como «ed». Después de p, k, s, sh, ch y f suena como /t/ (walked = «wokt»). Después de sonidos que vibran suena como /d/ (played = «pleid»). Solo después de t o d se agrega una sílaba: /id/ (wanted, needed)."
+  ojo: "ed$"
+  frases:
+  - ["I walked to school", "Caminé a la escuela"]
+  - ["She played soccer", "Ella jugó futbol"]
+  - ["We wanted pizza", "Queríamos pizza"]
+  - ["He watched a movie", "Él vio una película"]
+  - ["They needed help", "Ellos necesitaban ayuda"]
+  - ["I finished my homework", "Terminé mi tarea"]
+  - ["She opened the window", "Ella abrió la ventana"]
+  - ["We visited our grandparents", "Visitamos a nuestros abuelos"]
+- id: ii
+  titulo: "I corta e I larga"
+  emoji: "🐑"
+  nivel: A1
+  ayuda: "En ship, sit y live la i es corta y relajada, casi entre i y e. En sheep, seat y leave es una i larga y tensa, con los labios estirados. Si las dices igual, cambia el significado."
+  frases:
+  - ["Ship and sheep", "Barco y oveja"]
+  - ["Please sit in this seat", "Por favor siéntate en este asiento"]
+  - ["I live here, I don't want to leave", "Vivo aquí, no me quiero ir"]
+  - ["Fill it with milk", "Llénalo de leche"]
+  - ["Eat the green beans", "Cómete los ejotes"]
+  - ["This is a big hill", "Esta es una colina grande"]
+  - ["We need three keys", "Necesitamos tres llaves"]
+  - ["His little sister is sick", "Su hermanita está enferma"]
+- id: bv
+  titulo: "B y V"
+  emoji: "💋"
+  nivel: A1
+  ayuda: "En inglés la b y la v suenan distinto. Para la b junta los dos labios. Para la v apoya los dientes de arriba en el labio de abajo y deja que vibre."
+  ojo: "v"
+  frases:
+  - ["Very good", "Muy bien"]
+  - ["I have a van", "Tengo una camioneta"]
+  - ["Best vacation ever", "Las mejores vacaciones"]
+  - ["Seven brave boys", "Siete niños valientes"]
+  - ["I love living in a village", "Me encanta vivir en un pueblo"]
+  - ["The bus is very busy", "El camión va muy lleno"]
+  - ["Vegetables are very healthy", "Las verduras son muy sanas"]
+  - ["We visited a volcano", "Visitamos un volcán"]
+- id: shch
+  titulo: "SH y CH"
+  emoji: "🤫"
+  nivel: A2
+  ayuda: "SH es un sonido suave y largo, como cuando pides silencio: shhh. CH empieza con un golpe, como en «chico». Ship es barco, chip es papita."
+  ojo: "sh|ch"
+  frases:
+  - ["She sells shoes", "Ella vende zapatos"]
+  - ["Choose a cheap chair", "Escoge una silla barata"]
+  - ["Wash your hands", "Lávate las manos"]
+  - ["Fish and chips", "Pescado con papas"]
+  - ["The children share their lunch", "Los niños comparten su almuerzo"]
+  - ["Check the shopping list", "Revisa la lista de compras"]
+  - ["I watch the ocean from the beach", "Veo el océano desde la playa"]
+  - ["Chocolate shake, please", "Una malteada de chocolate, por favor"]
+- id: s
+  titulo: "S al inicio"
+  emoji: "🐍"
+  nivel: A1
+  ayuda: "En español decimos «escuela», pero en inglés school empieza directo con s, sin e. Empieza con un sss largo y luego la siguiente letra: sss-chool, sss-pain."
+  frases:
+  - ["I go to school", "Voy a la escuela"]
+  - ["Speak slowly, please", "Habla despacio, por favor"]
+  - ["Spanish and English", "Español e inglés"]
+  - ["The stars are small", "Las estrellas son pequeñas"]
+  - ["Stop at the street", "Detente en la calle"]
+  - ["A special student", "Un estudiante especial"]
+  - ["Snow in Scotland", "Nieve en Escocia"]
+  - ["Study science every Sunday", "Estudia ciencias cada domingo"]
+- id: finales
+  titulo: "Consonantes finales"
+  emoji: "🔚"
+  nivel: A2
+  ayuda: "En inglés muchas palabras terminan en consonante y hay que decirla: works, books, cats, helped. Si la comes, cambia el significado (cat y cats). No agregues una e al final."
+  frases:
+  - ["She works in a bank", "Ella trabaja en un banco"]
+  - ["Two black cats", "Dos gatos negros"]
+  - ["He likes old books", "Le gustan los libros viejos"]
+  - ["It costs fifty cents", "Cuesta cincuenta centavos"]
+  - ["My friends text me", "Mis amigos me mandan mensajes"]
+  - ["The desk is next to the lamp", "El escritorio está junto a la lámpara"]
+  - ["He asks good questions", "Él hace buenas preguntas"]
+  - ["Six months ago", "Hace seis meses"]
+- id: h
+  titulo: "La H que sí suena"
+  emoji: "💨"
+  nivel: A1
+  ayuda: "En inglés la h casi siempre suena: es un soplo suave, como cuando empañas un vidrio. Es más suave que la j del español. Hay pocas excepciones: hour, honest y honor."
+  ojo: "^h"
+  frases:
+  - ["Hello, how are you", "Hola, ¿cómo estás?"]
+  - ["He has a happy horse", "Él tiene un caballo feliz"]
+  - ["Help me with my homework", "Ayúdame con mi tarea"]
+  - ["I'm hungry and hot", "Tengo hambre y calor"]
+  - ["Her house is on the hill", "Su casa está en la colina"]
+  - ["We waited an hour", "Esperamos una hora"]
+  - ["Be honest with your friends", "Sé honesto con tus amigos"]
+  - ["Have a nice holiday", "Que tengas buenas vacaciones"]
+- id: jy
+  titulo: "J y Y"
+  emoji: "🧃"
+  nivel: A2
+  ayuda: "La j del inglés suena como «dy», como en «yo» dicho con fuerza: juice, job. La y del inglés es suave, como la i de «hielo»: yes, yellow. Jet y yet son palabras diferentes."
+  frases:
+  - ["Yes, I enjoy my job", "Sí, disfruto mi trabajo"]
+  - ["Orange juice, please", "Jugo de naranja, por favor"]
+  - ["A yellow jacket", "Una chamarra amarilla"]
+  - ["Just a joke", "Solo es una broma"]
+  - ["You are young", "Eres joven"]
+  - ["January and June", "Enero y junio"]
+  - ["Your journey starts today", "Tu viaje empieza hoy"]
+  - ["I haven't finished yet", "Todavía no termino"]
+- id: mudas
+  titulo: "Letras mudas"
+  emoji: "🤐"
+  nivel: B1
+  ayuda: "Algunas letras se escriben pero no se dicen: la k de know, la w de write, la b de climb, la l de walk, la gh de night. Lee la frase en español primero y luego escucha el modelo."
+  frases:
+  - ["I know the answer", "Sé la respuesta"]
+  - ["Write your name", "Escribe tu nombre"]
+  - ["Listen to the song", "Escucha la canción"]
+  - ["We climb the mountain", "Escalamos la montaña"]
+  - ["Talk and walk", "Habla y camina"]
+  - ["Good night", "Buenas noches"]
+  - ["Half an hour", "Media hora"]
+  - ["Wednesday is my favorite day", "El miércoles es mi día favorito"]
+- id: debiles
+  titulo: "Palabras débiles"
+  emoji: "🌬️"
+  nivel: B1
+  ayuda: "Las palabras pequeñas (to, a, of, and, for, can) se dicen rápido y suaves, con una vocal relajada parecida a «e»: a cup of tea suena «a cap-ev-tí». Pon la fuerza en las palabras importantes."
+  frases:
+  - ["A cup of tea", "Una taza de té"]
+  - ["I want to go", "Quiero ir"]
+  - ["Bread and butter", "Pan con mantequilla"]
+  - ["This is for you", "Esto es para ti"]
+  - ["I can swim", "Sé nadar"]
+  - ["Some of them are here", "Algunos de ellos están aquí"]
+  - ["What are you doing", "¿Qué estás haciendo?"]
+  - ["I have to leave at five", "Me tengo que ir a las cinco"]
+- id: unir
+  titulo: "Unir palabras"
+  emoji: "🔗"
+  nivel: B2
+  ayuda: "Al hablar rápido, la consonante del final de una palabra se une con la vocal de la siguiente: turn it off suena «tur-ni-tof». Practica primero despacio y luego más rápido, sin pausas."
+  frases:
+  - ["Turn it off", "Apágalo"]
+  - ["Pick it up", "Recógelo"]
+  - ["Not at all", "Para nada"]
+  - ["An apple a day", "Una manzana al día"]
+  - ["Come on in", "Pásale"]
+  - ["Check it out", "Míralo"]
+  - ["Get out of here", "Sal de aquí"]
+  - ["Did you eat yet", "¿Ya comiste?"]
+- id: acento
+  titulo: "Sílaba fuerte"
+  emoji: "📢"
+  nivel: B2
+  ayuda: "Cada palabra larga tiene una sílaba más fuerte. En PHO-to-graph es la primera, en pho-TO-gra-pher la segunda y en pho-to-GRA-phic la tercera. La sílaba fuerte se dice más alta y más larga."
+  frases:
+  - ["Photograph, photographer, photographic", "Fotografía, fotógrafo, fotográfico"]
+  - ["I need a comfortable chair", "Necesito una silla cómoda"]
+  - ["The vegetables are interesting", "Las verduras son interesantes"]
+  - ["Economy and economic growth", "Economía y crecimiento económico"]
+  - ["Develop a development plan", "Desarrollar un plan de desarrollo"]
+  - ["Chocolate is my favorite dessert", "El chocolate es mi postre favorito"]
+  - ["We record a record", "Grabamos un disco"]
+  - ["Temperature and environment", "Temperatura y medio ambiente"]
