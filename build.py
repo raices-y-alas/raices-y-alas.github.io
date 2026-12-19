@@ -1665,7 +1665,6 @@ def construir_cuentos(cuentos):
         encoding="utf-8")
 
 
-def construir_buscar(trabajos, material, noticias, convs, cuentos=()):
 RESPALDO = {"alto": ("Mucha evidencia", "tc-alto"), "medio": ("Buena evidencia", "tc-medio"), "apoyo": ("Te ayuda a organizarte", "tc-apoyo")}
 
 
@@ -1763,7 +1762,7 @@ def construir_tecnicas(datos):
         encoding="utf-8")
 
 
-def construir_buscar(trabajos, material, noticias, convs):
+def construir_buscar(trabajos, material, noticias, convs, cuentos=()):
     idx = []
     for c in cuentos:
         idx.append({"t": c["titulo"], "c": f"Cuento en inglés · {c['nivel']}", "d": c["resumen"], "u": f"cuentos.html#{c['slug']}",
