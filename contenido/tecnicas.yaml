@@ -1,0 +1,272 @@
+# Página «Técnicas de estudio» (tecnicas.html). La arma build.py con construir_tecnicas(); la lógica está en
+# estaticos/tecnicas.js y el estilo en estaticos/tecnicas.css.
+# perfiles: formas de estudiar según gustos y hábitos (NO son estilos de aprendizaje visual/auditivo/kinestésico,
+#   que no tienen respaldo). Cada uno lleva tecnicas (las que van con él, en orden) y reto (una que no suele usar).
+# test: frases que el alumno califica (0 casi nunca, 1 a veces, 2 casi siempre); perfil = id del perfil que suma.
+#   El resultado se guarda solo en el teléfono (ra-tecnicas).
+# tecnicas: id, emoji, nombre, frase, respaldo (alto | medio | apoyo), que, porque, pasos, ejemplo, cuidado,
+#   tiempo y enlace opcional {texto, url} a algo del sitio.
+# sesion: receta de una sesión de estudio corta. mitos: creencias comunes y lo que dice la evidencia.
+
+perfiles:
+  - id: planificador
+    emoji: "📅"
+    nombre: Planificador
+    lema: Te gusta saber qué toca y cuándo.
+    texto: Te sientes bien cuando tienes un plan, una lista o un horario. Sabes empezar con tiempo y no dejas todo para el final. Tu fuerza es la constancia, y las técnicas que mejor te quedan son las que se reparten en varios días.
+    tecnicas: [espaciado, bloques, recuperacion]
+    reto: intercalado
+    reto_texto: A veces el plan se vuelve rígido y estudias un tema a la vez durante horas. Mezclar temas te va a costar al principio, pero te prepara para el examen, donde todo viene revuelto.
+  - id: practicante
+    emoji: "✍️"
+    nombre: Aprendes haciendo
+    lema: Prefieres resolver que leer.
+    texto: Te aburre leer mucha teoría y aprendes de verdad cuando haces ejercicios, juegas o contestas preguntas. Esa costumbre es muy buena, porque ponerte a prueba es de lo que más sirve para recordar.
+    tecnicas: [recuperacion, intercalado, resueltos]
+    reto: elaboracion
+    reto_texto: Como vas rápido, a veces contestas bien sin saber por qué. Detente de vez en cuando a explicarte la razón de una respuesta; así no se te olvida cuando la pregunta cambia un poco.
+  - id: explicador
+    emoji: "🗣️"
+    nombre: Aprendes explicando
+    lema: Entiendes mejor cuando lo platicas.
+    texto: Te sirve estudiar con alguien, contar lo que aprendiste o ayudar a un compañero. Al explicar en voz alta te das cuenta de lo que ya entiendes y de lo que todavía no.
+    tecnicas: [feynman, elaboracion, recuperacion]
+    reto: espaciado
+    reto_texto: Platicar el tema una vez se siente suficiente, pero en una semana se olvida. Repasa lo mismo en días distintos, aunque sea solo.
+  - id: curioso
+    emoji: "🔎"
+    nombre: Buscas el porqué
+    lema: No te basta con memorizar.
+    texto: Te gusta entender cómo funcionan las cosas y relacionarlas con tu vida. Recuerdas mejor cuando un tema tiene sentido y le encuentras ejemplos.
+    tecnicas: [elaboracion, ejemplos, feynman]
+    reto: recuperacion
+    reto_texto: Entender un tema no es lo mismo que poder recordarlo el día del examen. Cierra el cuaderno y comprueba qué puedes decir sin verlo.
+  - id: organizador
+    emoji: "🗺️"
+    nombre: Ordenas en esquemas
+    lema: Te ayuda ver cómo se conectan las ideas.
+    texto: Te gusta hacer cuadros, mapas, tablas o dibujos para acomodar un tema. Ver las ideas juntas te da claridad. Esa forma de organizar sirve mucho si el esquema lo armas tú y de memoria.
+    tecnicas: [doble, cornell, recuperacion]
+    reto: intercalado
+    reto_texto: Un esquema muy bonito puede quitarte tiempo de práctica. Después de hacerlo, resuelve ejercicios de varios temas mezclados.
+
+test:
+  - frase: Antes de un examen hago una lista de lo que tengo que estudiar.
+    perfil: planificador
+  - frase: Prefiero contestar ejercicios que leer la teoría.
+    perfil: practicante
+  - frase: Cuando entiendo algo, me dan ganas de contárselo a alguien.
+    perfil: explicador
+  - frase: Me pregunto por qué las cosas son como son.
+    perfil: curioso
+  - frase: Hago cuadros, tablas o mapas para acomodar un tema.
+    perfil: organizador
+  - frase: Me gusta estudiar a la misma hora y en el mismo lugar.
+    perfil: planificador
+  - frase: Aprendo más jugando o haciendo quizzes que escuchando una explicación.
+    perfil: practicante
+  - frase: Estudiar con un compañero me sirve más que estudiar solo.
+    perfil: explicador
+  - frase: Recuerdo mejor un tema si lo relaciono con algo de mi vida.
+    perfil: curioso
+  - frase: Un dibujo o un diagrama me aclara más que un párrafo largo.
+    perfil: organizador
+  - frase: Me gusta empezar a estudiar varios días antes.
+    perfil: planificador
+  - frase: Cuando me equivoco en un ejercicio, quiero intentar otro enseguida.
+    perfil: practicante
+  - frase: Si un compañero no entiende algo, me gusta explicárselo.
+    perfil: explicador
+  - frase: Busco ejemplos o videos extra cuando un tema me interesa.
+    perfil: curioso
+  - frase: Mis apuntes tienen colores, flechas o recuadros para separar ideas.
+    perfil: organizador
+
+tecnicas:
+  - id: recuperacion
+    emoji: "🧠"
+    nombre: Ponte a prueba
+    frase: Sacar la información de tu memoria es lo que la hace durar.
+    respaldo: alto
+    que: En lugar de volver a leer, cierras el cuaderno y tratas de recordar. Puedes contestar preguntas, hacer tarjetas o escribir todo lo que te acuerdes en una hoja en blanco.
+    porque: Cada vez que tu cerebro busca un dato y lo encuentra, el camino hacia ese dato se hace más fuerte. Releer se siente cómodo porque el texto te suena conocido, pero eso no quiere decir que lo vayas a recordar.
+    pasos:
+      - Lee el tema una sola vez, con atención, unos 10 minutos.
+      - Cierra el cuaderno y escribe en una hoja todo lo que recuerdes.
+      - Abre el cuaderno y compara. Marca lo que olvidaste.
+      - En tu siguiente sesión empieza justo por lo que olvidaste.
+    ejemplo: "Inglés: tapa la columna del pasado en tu lista de verbos y escribe go → went, eat → ate… Luego destapa y revisa."
+    cuidado: Siempre revisa tus respuestas. Si recuerdas algo mal y no lo corriges, se te queda mal.
+    tiempo: 15 a 20 minutos
+    enlace: {texto: Hacer el reto de la semana, url: "juegos.html#reto"}
+  - id: espaciado
+    emoji: "📆"
+    nombre: Repasa en días distintos
+    frase: Poco a poco, varios días, gana a mucho en una noche.
+    respaldo: alto
+    que: Repartes el estudio de un tema en sesiones cortas separadas por días, en vez de estudiarlo todo de golpe la noche anterior.
+    porque: Olvidar un poco entre una sesión y otra obliga a tu memoria a esforzarse al recordar, y ese esfuerzo es lo que la vuelve firme. Lo que se estudia de golpe se va casi igual de rápido.
+    pasos:
+      - Estudia el tema hoy.
+      - Repásalo mañana, ya sin leer primero; empieza tratando de recordar.
+      - Vuelve a repasarlo a los 3 días y otra vez a la semana.
+      - Si algo ya lo sabes muy bien, deja pasar más días; si se te olvidó, repásalo antes.
+    ejemplo: "Inglés: vocabulario nuevo el lunes, repaso el martes, el jueves y el lunes siguiente. Cinco minutos cada vez bastan."
+    cuidado: No dejes pasar tanto tiempo que olvides todo. Al principio repasa seguido y después cada vez más separado.
+    tiempo: 5 a 15 minutos por repaso
+    enlace: {texto: Usar el repaso espaciado de Juegos, url: "juegos.html#repasa"}
+  - id: intercalado
+    emoji: "🔀"
+    nombre: Mezcla temas
+    frase: Revuelve los ejercicios como en el examen.
+    respaldo: medio
+    que: Cuando practicas, alternas temas o tipos de ejercicio en lugar de hacer diez iguales seguidos.
+    porque: Si haces muchos ejercicios iguales, repites el mismo paso sin pensar. Al mezclar, primero tienes que decidir qué tipo de problema es, y eso es lo que pide un examen.
+    pasos:
+      - Estudia cada tema por separado la primera vez.
+      - Después junta ejercicios de dos o tres temas.
+      - Revuélvelos y antes de contestar cada uno di de qué tema es.
+    ejemplo: "Inglés: en vez de 10 oraciones en presente simple y luego 10 en pasado, mezcla presente, pasado y futuro y decide cuál va en cada una."
+    cuidado: Mezclar se siente más difícil y parece que avanzas menos. Es normal; aprendes más aunque no lo sientas.
+    tiempo: Sin tiempo extra, solo cambia el orden
+    enlace: {texto: Jugar la Ruleta del saber, url: "juegos.html#ruleta"}
+  - id: elaboracion
+    emoji: "❓"
+    nombre: Pregúntate por qué
+    frase: Explicarte la razón conecta lo nuevo con lo que ya sabes.
+    respaldo: medio
+    que: A cada dato o regla le haces la pregunta «¿por qué?» o «¿cómo?» y tratas de contestarla con tus palabras.
+    porque: Al buscar la razón unes la idea nueva con cosas que ya conoces. Mientras más conexiones tiene un recuerdo, más fácil es encontrarlo después.
+    pasos:
+      - Escoge una regla o dato del tema.
+      - Pregúntate por qué es así o cuándo se usa.
+      - Contesta sin ver. Si no sabes, búscalo y vuelve a explicarlo.
+    ejemplo: "Inglés: ¿por qué decimos «she works» con s pero «I work» sin s? Porque en presente simple la tercera persona (he, she, it) lleva -s."
+    cuidado: Si no sabes nada del tema, no inventes. Primero aprende lo básico y luego pregúntate por qué.
+    tiempo: 5 minutos extra en cada sesión
+  - id: feynman
+    emoji: "👩‍🏫"
+    nombre: Explícalo fácil
+    frase: Si no lo puedes explicar con palabras sencillas, aún no lo entiendes.
+    respaldo: medio
+    que: Explicas el tema como si se lo contaras a alguien de primaria, en voz alta o por escrito, sin leer.
+    porque: Al explicar notas enseguida dónde te trabas. Esos huecos son justo lo que tienes que volver a estudiar. Enseñar a otros también ayuda a recordar.
+    pasos:
+      - Escribe arriba de una hoja el nombre del tema.
+      - Explícalo con palabras sencillas, como para un niño.
+      - Donde te trabes o uses palabras que no entiendes, regresa al cuaderno.
+      - Vuelve a explicarlo, ahora más corto y con un ejemplo.
+    ejemplo: "Inglés: explícale a tu hermano cuándo se usa «there is» y cuándo «there are», con objetos de tu casa."
+    cuidado: Si nada más lees en voz alta, no cuenta. Tiene que salir de tu memoria.
+    tiempo: 10 minutos
+  - id: doble
+    emoji: "🖼️"
+    nombre: Palabras y dibujos
+    frase: Junta la explicación con un dibujo, una línea del tiempo o un esquema.
+    respaldo: medio
+    que: Acompañas lo que estudias con una imagen sencilla hecha por ti, una tabla o una línea del tiempo, y la relacionas con las palabras.
+    porque: Así guardas la idea de dos formas, con palabras y con imagen. Si una falla, la otra te ayuda a recordar. Le sirve a todos, no solo a quien «es visual».
+    pasos:
+      - Lee una parte del tema.
+      - Haz un dibujo o esquema rápido que la represente. No tiene que ser bonito.
+      - Explica el dibujo con tus palabras.
+      - Después trata de volver a dibujarlo de memoria.
+    ejemplo: "Inglés: dibuja una línea del tiempo con «ayer», «ahora» y «mañana» y pon un verbo en pasado, presente y futuro en cada punto."
+    cuidado: No pierdas tiempo decorando. Lo que ayuda es pensar qué dibujar, no los colores.
+    tiempo: 10 minutos
+    enlace: {texto: Jugar memorama con imágenes, url: "juegos.html#memorama"}
+  - id: ejemplos
+    emoji: "🌮"
+    nombre: Busca ejemplos reales
+    frase: Una idea se entiende mejor cuando la ves en algo concreto.
+    respaldo: medio
+    que: Para cada concepto buscas dos o tres ejemplos de tu vida diaria y te fijas en qué tienen en común.
+    porque: Las ideas abstractas se olvidan fácil. Los ejemplos concretos les dan un lugar donde agarrarse, y compararlos te ayuda a ver la regla general.
+    pasos:
+      - Lee la definición o la regla.
+      - Escribe dos o tres ejemplos de tu vida.
+      - Compara los ejemplos y di qué tienen en común.
+    ejemplo: "Inglés: para el presente continuo escribe lo que hace tu familia ahora mismo: «My mom is cooking», «My brother is playing»."
+    cuidado: Usa más de un ejemplo. Con uno solo puedes quedarte con un detalle que no es parte de la regla.
+    tiempo: 5 a 10 minutos
+  - id: resueltos
+    emoji: "🧩"
+    nombre: Aprende de un ejercicio resuelto
+    frase: Primero ve cómo se hace, luego hazlo tú.
+    respaldo: medio
+    que: Estudias un ejercicio ya resuelto paso por paso, te explicas cada paso y después resuelves uno parecido sin ayuda.
+    porque: Cuando un tema es nuevo, tratar de resolverlo solo puede abrumarte. Un ejemplo resuelto te muestra el camino, y luego practicas hasta hacerlo sin él.
+    pasos:
+      - Busca un ejercicio resuelto del tema (en tu libro o tus apuntes).
+      - Lee cada paso y explica por qué se hizo.
+      - Tápalo y resuelve uno parecido.
+      - Compara con el resuelto y corrige.
+    ejemplo: "Inglés: mira cómo una oración afirmativa se vuelve pregunta («You like pizza» → «Do you like pizza?») y luego haz lo mismo con cinco oraciones tuyas."
+    cuidado: Si solo lees el ejemplo y no haces uno tú, no aprendes el procedimiento.
+    tiempo: 10 a 15 minutos
+    enlace: {texto: Leer una clase en partes cortas, url: "estudiar.html#como"}
+  - id: cornell
+    emoji: "📝"
+    nombre: Apuntes con preguntas
+    frase: Deja tus apuntes listos para ponerte a prueba.
+    respaldo: apoyo
+    que: Divides la hoja en tres partes. A la derecha tomas los apuntes, a la izquierda escribes preguntas sobre ellos y abajo un resumen de dos o tres líneas.
+    porque: La columna de preguntas convierte tus apuntes en un examen de práctica. Solo tapas la derecha y tratas de contestar.
+    pasos:
+      - Traza una línea vertical a 6 cm del borde izquierdo y otra horizontal a 5 cm del final.
+      - En clase, apunta a la derecha con frases cortas.
+      - El mismo día, escribe a la izquierda una pregunta por cada idea.
+      - Abajo resume la clase en dos o tres líneas.
+      - Para repasar, tapa la derecha y contesta las preguntas.
+    ejemplo: "Inglés: pregunta a la izquierda «¿Cuándo uso a y cuándo an?» y a la derecha la regla con ejemplos (a dog, an apple)."
+    cuidado: El método sirve si usas la columna de preguntas para ponerte a prueba. Si solo la llenas, se queda en apuntes bonitos.
+    tiempo: 5 minutos después de clase
+  - id: bloques
+    emoji: "⏱️"
+    nombre: Bloques con descanso
+    frase: Ratos cortos con toda tu atención y luego una pausa.
+    respaldo: apoyo
+    que: Estudias 25 minutos sin celular y descansas 5. Después de cuatro bloques tomas un descanso más largo.
+    porque: Empezar es lo más difícil, y 25 minutos se sienten posibles. Las pausas cortas te ayudan a regresar con energía. Esta técnica te ayuda a sentarte a estudiar; dentro del bloque usa las otras.
+    pasos:
+      - Decide qué vas a hacer en el bloque (por ejemplo, 20 verbos).
+      - Pon el celular lejos o en silencio y un reloj de 25 minutos.
+      - Trabaja solo en eso hasta que suene.
+      - Descansa 5 minutos: párate, toma agua, estírate.
+    ejemplo: "Inglés: bloque 1, tarjetas de vocabulario; bloque 2, cinco oraciones nuevas con esas palabras."
+    cuidado: Si en el descanso abres redes sociales, cuesta mucho regresar. Mejor descansa lejos de la pantalla.
+    tiempo: 25 + 5 minutos
+
+sesion:
+  - minutos: 1
+    paso: Escribe tu meta de hoy en una línea. Por ejemplo, «aprender 10 verbos irregulares».
+  - minutos: 3
+    paso: Sin ver nada, escribe lo que recuerdes de la última vez que estudiaste.
+  - minutos: 12
+    paso: Estudia lo nuevo preguntándote por qué y buscando ejemplos.
+  - minutos: 6
+    paso: Cierra el cuaderno y ponte a prueba. Revisa y corrige.
+  - minutos: 3
+    paso: Anota qué se te olvidó y cuándo lo vas a repasar (mañana o en 3 días).
+
+mitos:
+  - mito: Leer el tema varias veces es la mejor forma de aprenderlo.
+    realidad: Releer hace que el texto te suene conocido y por eso parece que ya lo sabes. Si cierras el cuaderno y tratas de explicarlo, vas a ver cuánto se quedó de verdad. Una lectura y después ponerte a prueba funciona mucho mejor.
+  - mito: Subrayar todo me ayuda a estudiar.
+    realidad: Subrayar puede servir para ubicar ideas, pero no te hace recordarlas. Cuando todo está pintado, nada destaca. Mejor convierte lo subrayado en preguntas.
+  - mito: Soy visual (o auditivo, o kinestésico) y solo aprendo de esa forma.
+    realidad: Es normal tener gustos, pero los estudios no han encontrado que aprendas más cuando te enseñan solo de tu forma favorita. Lo que ayuda es combinar palabras e imágenes y ponerte a prueba, sin importar tu preferencia.
+  - mito: Desvelarme estudiando la noche antes es lo que más sirve.
+    realidad: Dormir es parte de aprender, porque mientras duermes tu cerebro acomoda lo que estudiaste. Estudiar de golpe y sin dormir te deja cansado y se olvida rápido.
+  - mito: Puedo estudiar y estar en el celular al mismo tiempo.
+    realidad: "Tu atención no se reparte: brinca de una cosa a otra y cada brinco cuesta. Media hora sin celular rinde más que dos horas con notificaciones."
+
+fuentes:
+  - texto: "Dunlosky, J. y otros (2013). Improving students' learning with effective learning techniques. Psychological Science in the Public Interest, 14(1)."
+    url: https://doi.org/10.1177/1529100612453266
+  - texto: "Roediger, H. L. y Karpicke, J. D. (2006). Test-enhanced learning. Psychological Science, 17(3)."
+    url: https://doi.org/10.1111/j.1467-9280.2006.01693.x
+  - texto: "Cepeda, N. J. y otros (2006). Distributed practice in verbal recall tasks. Psychological Bulletin, 132(3)."
+    url: https://doi.org/10.1037/0033-2909.132.3.354
+  - texto: "Pashler, H. y otros (2008). Learning styles: Concepts and evidence. Psychological Science in the Public Interest, 9(3)."
+    url: https://doi.org/10.1111/j.1539-6053.2009.01038.x

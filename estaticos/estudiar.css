@@ -136,3 +136,6 @@ html.sin-anim .es-panel, html.sin-anim .es-clase.una-parte .es-parte.actual { an
 .es-grupo > summary::-webkit-details-marker { display: none; }
 .es-grupo > summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; line-height: 1; font-weight: 700; color: var(--acento); }
 .es-grupo[open] > summary::after { content: "−"; }
+
+/* Enlace a Técnicas de estudio en la cabecera */
+.es-tecnicas { max-width: 520px; margin-top: .6rem; }
