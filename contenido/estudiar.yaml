@@ -54,6 +54,9 @@ modos:
           texto: Lee en voz alta y el celular te dice si se entendió (funciona en Chrome).
           enlace: juegos.html#pronuncia
           juego_ingles: true
+        - titulo: Cuentos en inglés
+          texto: Escucha cada escena del cuento y decide qué pasa. Tiene modo lento.
+          enlace: cuentos.html
         - titulo: Habla y gana
           texto: Ves una imagen y dices la palabra en inglés.
           enlace: juegos.html#habla
@@ -64,6 +67,9 @@ modos:
     texto: Clases en partes cortas, con botón Escuchar y barra de avance.
     recursos:
       ingles:
+        - titulo: Cuentos en inglés
+          texto: Historias cortas del A1 al C2 donde tú eliges qué pasa, con audio y vocabulario.
+          enlace: cuentos.html
         - titulo: Libro de inglés A1–C2
           texto: El libro completo de la clase, en PDF.
           enlace: material.html#libros
