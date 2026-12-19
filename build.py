@@ -271,6 +271,7 @@ MENU = [
     ("Aprende", [
         ("estudiar.html", "🧠", "Estudiar", "Aprende a tu manera"),
         ("situaciones.html", "🗣️", "Situaciones en inglés", "Habla como en la vida real"),
+        ("tecnicas.html", "💡", "Técnicas de estudio", "Descubre cómo estudias mejor"),
         ("juegos.html", "🎮", "Juegos", "Repasa jugando desde el celular"),
         ("material.html", "📚", "Material", "Libros, apuntes y guías"),
         ("glosario.html", "🔤", "Glosario", "Palabras de ciencia explicadas"),
@@ -863,6 +864,7 @@ JUEGO_DIA = [
     ("carrera", "🏎️", "Carrera de autos", "Responde bien para avanzar; tres seguidas dan turbo."),
     ("liebre", "🐇", "Corre, liebre", "Carrera libre: responde para que tus poderes duren el doble."),
     ("tablero", "🎲", "Raíces en Juego", "Compra lugares, construye y contesta retos en el tablero."),
+    ("muro", "🧱", "Muro de pronunciación", "Escucha la frase, grábate y compara tu voz con el modelo."),
 ]
 SCRIPT_JUEGO_DIA = "<script>(function(){var J=" + json.dumps([list(x) for x in JUEGO_DIA], ensure_ascii=False) + ";var d=Math.floor((Date.now()-216e5)/864e5),j=J[((d%J.length)+J.length)%J.length];var c=document.getElementById('juego-dia');if(c){c.querySelector('.jd-ico').textContent=j[1];c.querySelector('.jd-nombre').textContent=j[2];c.querySelector('.jd-desc').textContent=j[3];c.querySelector('a').href=c.dataset.base+'#'+j[0];c.hidden=false;}var t=document.querySelector('.juego-tile.juego-'+j[0]);if(t){t.classList.add('es-dia');var b=document.createElement('span');b.className='badge-dia';b.textContent='Juego del día';t.appendChild(b);}})();</script>"
 
@@ -875,9 +877,26 @@ def juego_dia_html(base):
 </div>"""
 
 
+def frase_dia_inicio():
+    """Caja de la portada con el phrasal verb y el modismo del día (contenido/frases.yaml); rota sola cada día.
+    La lista empieza el 19/12/2026 (día 20806, igual que INICIO en frase-dia.js)."""
+    f = cargar_yaml("frases.yaml", {})
+    pv = [[x["v"], x["es"]] for x in f.get("phrasal", [])]
+    mo = [[x["m"], x["es"]] for x in f.get("modismos", [])]
+    if not pv or not mo:
+        return ""
+    datos = json.dumps([pv, mo], ensure_ascii=False, separators=(",", ":"))
+    return f"""<a id="frase-dia" class="frase-dia-inicio" href="juegos.html#frase" hidden>
+  <span class="fdi-ico" aria-hidden="true">💬</span>
+  <span class="fdi-txt"><span class="conv-tema">Inglés · Phrasal verb del día</span><strong class="fdi-pv"></strong><span class="fdi-mo"></span></span>
+  <span class="fdi-ir">Mini reto <span aria-hidden="true">→</span></span>
+</a>
+<script>(function(){{var F={datos},d=Math.floor((Date.now()-216e5)/864e5)-20806,a=F[0][((d%F[0].length)+F[0].length)%F[0].length],b=F[1][((d%F[1].length)+F[1].length)%F[1].length],c=document.getElementById('frase-dia');c.querySelector('.fdi-pv').textContent=a[0]+' = '+a[1];c.querySelector('.fdi-mo').textContent='Modismo: «'+b[0]+'» ('+b[1]+')';c.hidden=false;}})();</script>"""
+
+
 def juegos_inicio():
     return """<section class="juegos-inicio">
-  """ + juego_dia_html("juegos.html") + """
+  """ + juego_dia_html("juegos.html") + frase_dia_inicio() + """
   <div class="juegos-texto">
     <p class="conv-tema">🎯 Reto de la semana</p>
     <h2 id="reto-titulo">Pon a prueba lo que sabes</h2>
@@ -974,11 +993,14 @@ def construir_juegos(datos):
     datos["libro"] = libro_ingles()
     datos["banco"] = preguntas_ingles()
     datos["tablero"] = cargar_yaml('tablero.yaml', {})
+    datos["muro"] = cargar_yaml('muro.yaml', {}).get("sonidos", [])
+    datos["frases"] = cargar_yaml('frases.yaml', {})
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
     tiles = [
         ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
+        ("frase", "💬", "Phrasal verb y modismo del día", "Uno nuevo de cada uno cada día, con audio, ejemplo y un mini reto de 6 preguntas."),
         ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 y repaso de verbos regulares e irregulares. Con constancia."),
         ("ruleta", "🎡", "Ruleta del saber", "Elige la temática, gira la ruleta y junta todas las semillas. Solo o contra otra persona."),
         ("gallina", "🐔", "Gallina al otro lado", "Responde bien y la gallina cruza una calle más hasta llegar a la granja."),
@@ -994,6 +1016,7 @@ def construir_juegos(datos):
         ("sopa", "🔤", "Sopa de letras", "Encuentra 8 palabras escondidas de cada materia."),
         ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
         ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
+        ("muro", "🧱", "Muro de pronunciación", "Escucha la frase modelo, grábate y compara tu voz. Frases de cada capítulo del libro y de los sonidos que más cuestan."),
         ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
         ("cartas", "🃏", "Reacción en cadena", "Juego de cartas de 2 a 8 jugadores, cada quien en su celular."),
         ("papa", "💣", "Papa caliente", "Escribe una palabra con la letra antes de que explote la bomba. Solo, pasando el celular o cada quien en el suyo."),
@@ -1022,6 +1045,8 @@ def construir_juegos(datos):
 <link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
 <link rel="stylesheet" href="juegos-arcade.css?v={version('juegos-arcade.css')}"><script src="juegos-arcade.js?v={version('juegos-arcade.js')}"></script>
 <link rel="stylesheet" href="juegos-tablero.css?v={version('juegos-tablero.css')}"><script src="juegos-tablero.js?v={version('juegos-tablero.js')}"></script>
+<link rel="stylesheet" href="juegos-muro.css?v={version('juegos-muro.css')}"><script src="juegos-muro.js?v={version('juegos-muro.js')}"></script>
+<link rel="stylesheet" href="frase-dia.css?v={version('frase-dia.css')}"><script src="frase-dia.js?v={version('frase-dia.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False, separators=(",", ":"))};</script>
 {SCRIPT_JUEGO_DIA}
@@ -1435,6 +1460,7 @@ def construir_estudiar(datos):
   <div class="es-herramientas">
     <button type="button" class="es-boton-facil" data-facil aria-pressed="false">🔤 Lectura fácil</button>
   </div>
+  <a class="es-recurso es-tecnicas" href="{{base}}tecnicas.html"><strong>💡 Técnicas de estudio</strong><small>Descubre tu forma de estudiar y aprende técnicas que te ayudan a recordar más.</small><span aria-hidden="true">→</span></a>
   {('<div class="es-guia">' + guia + '</div>') if guia else ''}
 </section>
 <section class="es-paso" id="materia">
@@ -1601,6 +1627,103 @@ def construir_situaciones(datos):
         encoding="utf-8")
 
 
+RESPALDO = {"alto": ("Mucha evidencia", "tc-alto"), "medio": ("Buena evidencia", "tc-medio"), "apoyo": ("Te ayuda a organizarte", "tc-apoyo")}
+
+
+def construir_tecnicas(datos):
+    """Página «Técnicas de estudio»: test de 15 frases sobre gustos y hábitos (perfiles, no estilos VAK),
+    técnicas con respaldo, receta de sesión con reloj, mitos y fuentes. Lógica en estaticos/tecnicas.js;
+    lo del alumno se guarda solo en su teléfono (ra-tecnicas)."""
+    if not datos:
+        return
+    tecnicas = datos.get("tecnicas", [])
+    nom = {t["id"]: t for t in tecnicas}
+    perfiles = datos.get("perfiles", [])
+    test = datos.get("test", [])
+    css = f'<link rel="stylesheet" href="tecnicas.css?v={version("tecnicas.css")}">'
+    js = f'<script src="tecnicas.js?v={version("tecnicas.js")}" defer></script>'
+    datos_js = {
+        "perfiles": [{k: p.get(k) for k in ("id", "emoji", "nombre", "lema", "texto", "tecnicas", "reto", "reto_texto")} for p in perfiles],
+        "tecnicas": {t["id"]: {"emoji": t["emoji"], "nombre": t["nombre"], "frase": t["frase"]} for t in tecnicas},
+        "sesion": datos.get("sesion", []),
+    }
+    script_datos = "<script>window.TECNICAS=" + json.dumps(datos_js, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script>"
+
+    ops = "".join(f'<button type="button" class="ov-op" data-v="{v}" aria-pressed="false">{t}</button>' for v, t in ((2, "Casi siempre"), (1, "A veces"), (0, "Casi nunca")))
+    frases = "".join(
+        f'<div class="ov-pregunta tc-frase" data-perfil="{esc(f["perfil"])}"><p><span class="ov-num">{i}</span>{esc(f["frase"])}</p><div class="ov-ops">{ops}</div></div>'
+        for i, f in enumerate(test, 1))
+
+    tarjetas = []
+    for t in tecnicas:
+        resp, clase = RESPALDO.get(t.get("respaldo", "medio"), RESPALDO["medio"])
+        pasos = "".join(f"<li>{esc(x)}</li>" for x in t.get("pasos", []))
+        enlace = ""
+        if t.get("enlace"):
+            enlace = f'<a class="tc-enlace" href="{esc(t["enlace"]["url"])}">{esc(t["enlace"]["texto"])} <span aria-hidden="true">→</span></a>'
+        tarjetas.append(f"""<details class="tc-tecnica" id="t-{esc(t['id'])}" data-id="{esc(t['id'])}">
+  <summary><span class="tc-emoji" aria-hidden="true">{t['emoji']}</span><span class="tc-titulo"><strong>{esc(t['nombre'])}</strong><small>{esc(t['frase'])}</small><span class="tc-etqs"><span class="tc-resp {clase}">{resp}</span><span class="tc-tuya" hidden>Va contigo</span><span class="tc-probada" hidden>✓ Ya la probaste</span></span></span></summary>
+  <div class="tc-cuerpo">
+    <h3>¿Qué es?</h3><p>{esc(t['que'])}</p>
+    <h3>¿Por qué funciona?</h3><p>{esc(t['porque'])}</p>
+    <h3>Cómo hacerlo</h3><ol class="tc-pasos">{pasos}</ol>
+    <p class="tc-ejemplo"><strong>Ejemplo.</strong> {esc(t['ejemplo'])}</p>
+    <p class="tc-cuidado"><strong>Ojo:</strong> {esc(t['cuidado'])}</p>
+    <p class="tc-tiempo">⏱️ {esc(t['tiempo'])}</p>
+    <div class="tc-acciones">{enlace}<button type="button" class="tc-probe" data-id="{esc(t['id'])}" aria-pressed="false">Ya la probé</button></div>
+  </div>
+</details>""")
+
+    sesion = "".join(f'<li data-min="{s["minutos"]}"><span class="tc-min">{s["minutos"]} min</span><span>{esc(s["paso"])}</span></li>' for s in datos.get("sesion", []))
+    total_min = sum(s["minutos"] for s in datos.get("sesion", []))
+    mitos = "".join(f'<details class="tc-mito"><summary><span class="tc-x" aria-hidden="true">✗</span>{esc(m["mito"])}</summary><p><strong>Lo que se sabe:</strong> {esc(m["realidad"])}</p></details>' for m in datos.get("mitos", []))
+    fuentes = "".join(f'<li>{esc(f["texto"])} <a href="{esc(f["url"])}" rel="noopener">{esc(f["url"].replace("https://", ""))}</a></li>' for f in datos.get("fuentes", []))
+    perfiles_lista = "".join(f'<li><span aria-hidden="true">{p["emoji"]}</span> <strong>{esc(p["nombre"])}</strong>: {esc(p["lema"])}</li>' for p in perfiles)
+
+    contenido = f"""{css}<section class="autor tc-cabeza">
+  <h1>Técnicas de estudio</h1>
+  <p>Estudiar más horas no siempre sirve. Lo que cuenta es <em>cómo</em> estudias. Aquí descubres tu forma de estudiar y aprendes técnicas que, según la investigación, ayudan a entender y a recordar por más tiempo.</p>
+  <div class="chips tc-saltos"><a class="chip" href="#test">🧭 Tu forma de estudiar</a><a class="chip" href="#tecnicas">💡 Técnicas</a><a class="chip" href="#sesion">⏱️ Sesión de {total_min} min</a><a class="chip" href="#mitos">🤔 Mitos</a></div>
+  <p class="tc-contador" id="tc-contador" hidden></p>
+</section>
+<section id="test" class="ov-caja tc-test">
+  <h2>🧭 ¿Cómo estudias tú?</h2>
+  <p class="nota-reco">Contesta las {len(test)} frases pensando en cómo estudias de verdad, no en cómo deberías. Te toma unos 3 minutos y nadie más ve tus respuestas.</p>
+  <div id="tc-frases">{frases}</div>
+  <p id="tc-faltan" class="nota-reco" aria-live="polite">Te faltan {len(test)} de {len(test)}.</p>
+  <div id="tc-resultado" class="tc-resultado" aria-live="polite" hidden></div>
+  <details class="tc-perfiles"><summary>Las cinco formas de estudiar</summary><ul>{perfiles_lista}</ul>
+  <p class="nota-reco">Casi nadie es de una sola forma. Tu resultado dice qué te gusta y qué ya haces bien, no cómo aprende tu cerebro. Las técnicas de abajo le sirven a todos.</p></details>
+</section>
+<section id="tecnicas" class="tc-seccion">
+  <h2>💡 Técnicas que sí funcionan</h2>
+  <p class="nota-reco">Toca una técnica para ver cómo se hace. Las de <span class="tc-resp tc-alto">Mucha evidencia</span> son las que más ayudan en casi cualquier materia; empieza por ellas.</p>
+  <div class="tc-lista">{"".join(tarjetas)}</div>
+</section>
+<section id="sesion" class="ov-caja tc-sesion">
+  <h2>⏱️ Una sesión de {total_min} minutos</h2>
+  <p class="nota-reco">Junta varias técnicas en un solo rato. Sirve para cualquier materia. Si quieres, el reloj te va guiando paso por paso.</p>
+  <ol class="tc-receta" id="tc-receta">{sesion}</ol>
+  <div class="tc-reloj" id="tc-reloj" hidden><p class="tc-reloj-paso" id="tc-reloj-paso"></p><p class="tc-reloj-tiempo" id="tc-reloj-tiempo" aria-live="off">0:00</p></div>
+  <div class="tc-acciones"><button type="button" class="boton" id="tc-empezar">▶ Empezar sesión</button><button type="button" class="boton-claro" id="tc-siguiente" hidden>Siguiente paso</button><button type="button" class="boton-claro" id="tc-parar" hidden>Terminar</button></div>
+</section>
+<section id="mitos" class="tc-seccion">
+  <h2>🤔 Mitos sobre estudiar</h2>
+  <p class="nota-reco">Muchas costumbres se sienten útiles pero ayudan poco. Toca cada una para ver qué se sabe.</p>
+  <div class="tc-mitos">{mitos}</div>
+</section>
+<section class="tc-seccion tc-siguen">
+  <h2>¿Y ahora?</h2>
+  <p>Escoge una técnica y pruébala esta semana con Inglés. Cuando la hayas usado, márcala con «Ya la probé».</p>
+  <div class="chips"><a class="chip" href="estudiar.html">🧠 Ir a Estudiar</a><a class="chip" href="juegos.html#repasa">🔁 Repaso espaciado</a><a class="chip" href="juegos.html#cuaderno">📒 Cuaderno de errores</a></div>
+  <details class="tc-fuentes"><summary>¿De dónde sale esto?</summary><ul>{fuentes}</ul></details>
+</section>
+{script_datos}{js}"""
+    (SALIDA / "tecnicas.html").write_text(
+        pagina("Técnicas de estudio", contenido, "", "Descubre tu forma de estudiar y aprende técnicas con respaldo científico: ponerte a prueba, repasar en días distintos, mezclar temas, explicar fácil y más."),
+        encoding="utf-8")
+
+
 def construir_buscar(trabajos, material, noticias, convs):
     idx = []
     for t in trabajos:
@@ -1662,6 +1785,7 @@ def construir_buscar(trabajos, material, noticias, convs):
 ED_ICONOS = {
     "trabajos": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
     "estudiar": '<path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.4 12 6z"/><path d="M12 6v14.5"/>',
+    "tecnicas": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.3-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
     "juegos": '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" fill="currentColor" stroke="none" opacity=".9"/>',
     "material": '<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
     "glosario": '<path d="M12 2c.6 5 1.9 8.4 10 10-8.1 1.6-9.4 5-10 10-.6-5-1.9-8.4-10-10 8.1-1.6 9.4-5 10-10z"/>',
@@ -1671,6 +1795,7 @@ ED_ICONOS = {
 ED_EXPLORA = [
     ("trabajos", "trabajos.html", "Trabajos", "de alumnos"),
     ("estudiar", "estudiar.html", "Estudiar", "a tu manera"),
+    ("tecnicas", "tecnicas.html", "Técnicas", "de estudio"),
     ("juegos", "juegos.html", "Juegos", "para repasar"),
     ("material", "material.html", "Material", "didáctico"),
     ("glosario", "glosario.html", "Glosario", "científico"),
@@ -2032,7 +2157,7 @@ def construir_sw():
     """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet.
     Los JS y CSS se guardan con la misma dirección que piden las páginas (?v=huella) para no bajarlos dos veces.
     No se guardan de antemano firebase.js (solo para salas y cuentas, que necesitan internet) ni clase.js (panel del docente)."""
-    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "situaciones.html", "glosario.html", "sin-conexion.html"]
+    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "tecnicas.html", "situaciones.html", "glosario.html", "sin-conexion.html"]
     archivos = ["favicon.svg", "manifest.webmanifest"]
     archivos += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
     for f in sorted(SALIDA.iterdir()):
@@ -2130,6 +2255,7 @@ def main():
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
     construir_estudiar(cargar_yaml('estudiar.yaml', {}))
     construir_situaciones(cargar_yaml('situaciones.yaml', {}))
+    construir_tecnicas(cargar_yaml('tecnicas.yaml', {}))
     construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
