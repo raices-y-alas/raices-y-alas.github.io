@@ -875,9 +875,26 @@ def juego_dia_html(base):
 </div>"""
 
 
+def frase_dia_inicio():
+    """Caja de la portada con el phrasal verb y el modismo del día (contenido/frases.yaml); rota sola cada día.
+    La lista empieza el 19/12/2026 (día 20806, igual que INICIO en frase-dia.js)."""
+    f = cargar_yaml("frases.yaml", {})
+    pv = [[x["v"], x["es"]] for x in f.get("phrasal", [])]
+    mo = [[x["m"], x["es"]] for x in f.get("modismos", [])]
+    if not pv or not mo:
+        return ""
+    datos = json.dumps([pv, mo], ensure_ascii=False, separators=(",", ":"))
+    return f"""<a id="frase-dia" class="frase-dia-inicio" href="juegos.html#frase" hidden>
+  <span class="fdi-ico" aria-hidden="true">💬</span>
+  <span class="fdi-txt"><span class="conv-tema">Inglés · Phrasal verb del día</span><strong class="fdi-pv"></strong><span class="fdi-mo"></span></span>
+  <span class="fdi-ir">Mini reto <span aria-hidden="true">→</span></span>
+</a>
+<script>(function(){{var F={datos},d=Math.floor((Date.now()-216e5)/864e5)-20806,a=F[0][((d%F[0].length)+F[0].length)%F[0].length],b=F[1][((d%F[1].length)+F[1].length)%F[1].length],c=document.getElementById('frase-dia');c.querySelector('.fdi-pv').textContent=a[0]+' = '+a[1];c.querySelector('.fdi-mo').textContent='Modismo: «'+b[0]+'» ('+b[1]+')';c.hidden=false;}})();</script>"""
+
+
 def juegos_inicio():
     return """<section class="juegos-inicio">
-  """ + juego_dia_html("juegos.html") + """
+  """ + juego_dia_html("juegos.html") + frase_dia_inicio() + """
   <div class="juegos-texto">
     <p class="conv-tema">🎯 Reto de la semana</p>
     <h2 id="reto-titulo">Pon a prueba lo que sabes</h2>
@@ -974,11 +991,13 @@ def construir_juegos(datos):
     datos["libro"] = libro_ingles()
     datos["banco"] = preguntas_ingles()
     datos["tablero"] = cargar_yaml('tablero.yaml', {})
+    datos["frases"] = cargar_yaml('frases.yaml', {})
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
     tiles = [
         ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
+        ("frase", "💬", "Phrasal verb y modismo del día", "Uno nuevo de cada uno cada día, con audio, ejemplo y un mini reto de 6 preguntas."),
         ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 y repaso de verbos regulares e irregulares. Con constancia."),
         ("ruleta", "🎡", "Ruleta del saber", "Elige la temática, gira la ruleta y junta todas las semillas. Solo o contra otra persona."),
         ("gallina", "🐔", "Gallina al otro lado", "Responde bien y la gallina cruza una calle más hasta llegar a la granja."),
@@ -1022,6 +1041,7 @@ def construir_juegos(datos):
 <link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
 <link rel="stylesheet" href="juegos-arcade.css?v={version('juegos-arcade.css')}"><script src="juegos-arcade.js?v={version('juegos-arcade.js')}"></script>
 <link rel="stylesheet" href="juegos-tablero.css?v={version('juegos-tablero.css')}"><script src="juegos-tablero.js?v={version('juegos-tablero.js')}"></script>
+<link rel="stylesheet" href="frase-dia.css?v={version('frase-dia.css')}"><script src="frase-dia.js?v={version('frase-dia.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False, separators=(",", ":"))};</script>
 {SCRIPT_JUEGO_DIA}

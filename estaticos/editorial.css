@@ -243,3 +243,5 @@ html.ed .ed-bloque .ov-inicio { background: var(--tarjeta); border: 1px solid va
   html.ed .menu-boton, html.ed .menu-icono { padding: .3rem .55rem; letter-spacing: .04em; }
   html.ed .menu-boton .solo-cel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+html.ed .juegos-inicio .frase-dia-inicio { background: color-mix(in srgb, var(--fondo) 10%, transparent); border: 1px solid color-mix(in srgb, var(--fondo) 25%, transparent); border-radius: var(--radio); }
+html.ed .frase-dia-inicio .fdi-ir { color: var(--naranja); }
