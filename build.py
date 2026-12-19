@@ -271,6 +271,7 @@ MENU = [
     ("Aprende", [
         ("estudiar.html", "🧠", "Estudiar", "Aprende a tu manera"),
         ("juegos.html", "🎮", "Juegos", "Repasa jugando desde el celular"),
+        ("laboratorio.html", "🧪", "Laboratorio", "Experimenta sin peligro"),
         ("material.html", "📚", "Material", "Libros, apuntes y guías"),
         ("glosario.html", "🔤", "Glosario", "Palabras de ciencia explicadas"),
     ]),
@@ -1560,6 +1561,44 @@ def construir_estudiar(datos):
             pagina(l["titulo"], cuerpo.replace("{base}", "../"), "../", l.get("descripcion", "")), encoding="utf-8")
 
 
+def construir_laboratorio(datos):
+    """Laboratorio virtual: menú de experimentos y un simulador por ancla (laboratorio.html#gases).
+    Datos en contenido/laboratorio.yaml; lógica en estaticos/laboratorio.js."""
+    exps = datos.get("experimentos") or []
+    if not exps:
+        return
+    tarjetas = "".join(
+        f'<a class="lab-tarjeta" href="#{esc(e["id"])}"><span class="lab-ico" aria-hidden="true">{e["emoji"]}</span>'
+        f'<strong>{esc(e["nombre"])}</strong><small>{esc(e["texto"])}</small><span class="lab-num">{i:02d}</span></a>'
+        for i, e in enumerate(exps, 1))
+    secciones = "".join(
+        f'<section class="lab-exp" id="lab-{esc(e["id"])}" data-exp="{esc(e["id"])}" hidden>'
+        f'<a class="lab-volver" href="#">← Todos los experimentos</a>'
+        f'<h2>{e["emoji"]} {esc(e["nombre"])}</h2><p>{esc(e["texto"])}</p>'
+        f'<div class="lab-zona"></div><div class="lab-misiones"></div></section>'
+        for e in exps)
+    datos_js = {k: datos.get(k) for k in ("sustancias", "reacciones", "flama", "densidad", "gases", "misiones")}
+    script = "<script>window.LAB=" + json.dumps(datos_js, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script>"
+    n_reac = len(datos.get("reacciones") or [])
+    contenido = f"""<link rel="stylesheet" href="laboratorio.css?v={version("laboratorio.css")}">
+<section class="autor lab-cabeza">
+  <h1>Laboratorio</h1>
+  <p>Tu laboratorio de bolsillo. Mezcla sustancias, calienta gases hasta que revienten, neutraliza ácidos gota a gota y descubre por qué unas cosas flotan y otras se hunden. Antes de cada experimento, predice qué va a pasar y luego compruébalo.</p>
+  <p class="lab-seguridad"><span aria-hidden="true">🥽</span><span><b>Todo es simulado.</b> Aquí puedes hacer lo que en la vida real sería peligroso, como echar sodio al agua o mezclar cloro con vinagre. No lo repitas en casa: los avisos de cada reacción te dicen por qué.</span></p>
+</section>
+<div id="lab-menu">
+  <div class="lab-menu">{tarjetas}</div>
+  <p class="nota-reco" id="lab-cuenta"></p>
+  <p class="nota-reco">En la Mesa de mezclas hay {n_reac} reacciones escondidas y 4 indicadores de pH. Tus descubrimientos se guardan solo en este celular.</p>
+</div>
+{secciones}
+{script}<script src="laboratorio.js?v={version("laboratorio.js")}" defer></script>"""
+    (SALIDA / "laboratorio.html").write_text(
+        pagina("Laboratorio virtual", contenido, "",
+               "Laboratorio virtual para experimentar desde el celular: mezclas y reacciones químicas, gases a presión, pH, ensayo a la flama, densidad y cambios de estado."),
+        encoding="utf-8")
+
+
 def construir_buscar(trabajos, material, noticias, convs):
     idx = []
     for t in trabajos:
@@ -1624,6 +1663,7 @@ ED_ICONOS = {
     "juegos": '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" fill="currentColor" stroke="none" opacity=".9"/>',
     "material": '<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
     "glosario": '<path d="M12 2c.6 5 1.9 8.4 10 10-8.1 1.6-9.4 5-10 10-.6-5-1.9-8.4-10-10 8.1-1.6 9.4-5 10-10z"/>',
+    "laboratorio": '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
     "orientacion": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
     "convocatorias": '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 }
@@ -1631,6 +1671,7 @@ ED_EXPLORA = [
     ("trabajos", "trabajos.html", "Trabajos", "de alumnos"),
     ("estudiar", "estudiar.html", "Estudiar", "a tu manera"),
     ("juegos", "juegos.html", "Juegos", "para repasar"),
+    ("laboratorio", "laboratorio.html", "Laboratorio", "virtual"),
     ("material", "material.html", "Material", "didáctico"),
     ("glosario", "glosario.html", "Glosario", "científico"),
     ("orientacion", "orientacion.html", "Orientación", "vocacional"),
@@ -1991,7 +2032,7 @@ def construir_sw():
     """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet.
     Los JS y CSS se guardan con la misma dirección que piden las páginas (?v=huella) para no bajarlos dos veces.
     No se guardan de antemano firebase.js (solo para salas y cuentas, que necesitan internet) ni clase.js (panel del docente)."""
-    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "glosario.html", "sin-conexion.html"]
+    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "laboratorio.html", "glosario.html", "sin-conexion.html"]
     archivos = ["favicon.svg", "manifest.webmanifest"]
     archivos += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
     for f in sorted(SALIDA.iterdir()):
@@ -2088,6 +2129,7 @@ def main():
     construir_creditos()
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
     construir_estudiar(cargar_yaml('estudiar.yaml', {}))
+    construir_laboratorio(cargar_yaml('laboratorio.yaml', {}))
     construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
