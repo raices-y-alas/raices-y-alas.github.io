@@ -214,3 +214,5 @@ html.anima .tj-carta.volteada .tj-atras { animation: es-entra .25s ease-out; }
 .tj-cara[hidden] { display: none; }
 .tj-elige select, .gr-buscar input { box-sizing: border-box; width: 100%; max-width: 100%; }
 @media (max-width: 600px) { .gr-filtros { position: static; } }
+/* Enlace a Técnicas de estudio en la cabecera */
+.es-tecnicas { max-width: 520px; margin-top: .6rem; }

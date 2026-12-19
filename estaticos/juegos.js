@@ -632,6 +632,7 @@
   // ---------- Insignias y rachas (se guardan en el teléfono) ----------
   var INSIGNIAS = [
     ["primer", "🌱", "Primer juego", "Terminaste tu primer juego."],
+    ["muro", "🧱", "Buena pronunciación", "Sacaste 90 % o más en el Muro de pronunciación."],
     ["diez", "⭐", "Diez juegos", "Terminaste 10 juegos."],
     ["cincuenta", "🏆", "Cincuenta juegos", "Terminaste 50 juegos."],
     ["racha3", "🔥", "Tres días seguidos", "Jugaste 3 días seguidos."],
@@ -1645,7 +1646,7 @@
   var cerrarCartas = null;
   // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
   var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, chipsNivel: chipsNivel, cuaderno: function (l) { if (P) P.anota(l); },
-    fresca: fresca, marca: marca, cola: colaFresca, saca: saca, bancoIngles: bancoIngles, aviso: aviso };
+    fresca: fresca, marca: marca, cola: colaFresca, saca: saca, bancoIngles: bancoIngles, aviso: aviso, dice: dice };
   // Cuenta opcional de alumno, cupones y racha diaria (estaticos/puntos.js).
   P = window.RAPuntos ? window.RAPuntos({ el: el, lee: lee, guarda: guarda, aviso: aviso, cabecera: cabecera, panel: panel, efecto: efecto, libro: LIBRO.map(function (c) { return [c.n, c.titulo]; }), MATERIAS: MATERIAS }) : null;
   if (window.RAJuegosExtra) window.RAJuegosExtra(herramientas);
@@ -1653,6 +1654,10 @@
   if (window.RAJuegosArcade) window.RAJuegosArcade(herramientas);
   // Juego de tablero Raíces en Juego (estaticos/juegos-tablero.js).
   if (window.RAJuegosTablero) window.RAJuegosTablero(herramientas);
+  // Muro de pronunciación (estaticos/juegos-muro.js).
+  if (window.RAJuegosMuro) window.RAJuegosMuro(herramientas);
+  // Phrasal verb y modismo del día (estaticos/frase-dia.js).
+  if (window.RAFraseDia) window.RAFraseDia(herramientas);
   function ruta() {
     var partes = location.hash.slice(1).split("/"), h = partes[0];
     var menu = $("#menu-juegos");
