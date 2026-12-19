@@ -7,6 +7,11 @@
 }
 .si-filtros button[aria-pressed="true"], .si-switch[aria-pressed="true"], .si-chip[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
 .si-switch[aria-pressed="false"] { opacity: .75; }
+.si-filtros-tema { align-items: center; }
+.si-filtros-tema select { font: inherit; font-weight: 600; min-height: 40px; padding: .4rem .7rem; max-width: 100%; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); border-radius: var(--radio); }
+.si-filtros-tema .boton-claro { min-height: 40px; }
+.si-cuenta { color: var(--suave); font-size: .9rem; font-weight: 600; }
+.si-tarjeta small b { color: var(--tinta); }
 
 .si-nivel-bloque { margin: 1.6rem 0; }
 .si-nivel-bloque h2 { display: flex; align-items: baseline; gap: .6rem; }

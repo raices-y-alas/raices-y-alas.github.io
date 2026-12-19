@@ -1,0 +1,415 @@
+# Situaciones en inglés · Compras (formato explicado en escuela.txt)
+
+## papeleria | A1 | 📐 | Compra útiles escolares | En una papelería
+papel: Necesitas un cuaderno y una regla para mañana.
+meta: Pide lo que necesitas, pregunta el precio y paga.
+con: Clerk | 👩 | f
+vocab: notebook = cuaderno; ruler = regla; eraser = goma; price = precio; change = cambio
+> Hi! What do you need? | ¡Hola! ¿Qué necesitas? | Pide un cuaderno.
++ I need a notebook, please. | Necesito un cuaderno, por favor. | Claro y amable. | a notebook please; can i have a notebook
+~ Notebook. | Cuaderno. | Agrega «I need…» o «please».
+- I need a nap. | Necesito una siesta. | Pide lo que vienes a comprar.
+> Lines or squares? | ¿De rayas o de cuadros? | Pide de cuadros.
++ Squares, please. | De cuadros, por favor. | Eliges con cortesía. | squares; with squares please
+~ Square. | Cuadro. | En plural: «squares».
+- Circles. | Círculos. | Solo hay de rayas o de cuadros.
+> Here you go. Anything else? | Aquí tienes. ¿Algo más? | Pide una regla también.
++ Yes, a ruler, please. | Sí, una regla, por favor. | Agregas lo que falta. | and a ruler please; i also need a ruler
+~ Ruler too. | Regla también. | Se entiende. Mejor: «A ruler, please».
+- Yes, a ruler of the world. | Sí, un gobernante del mundo. | «Ruler» aquí es la regla para medir.
+> That's thirty-two pesos. | Son treinta y dos pesos. | Paga con un billete de cincuenta.
++ Here's fifty. | Aquí hay cincuenta. | Natural al pagar. | here you go fifty pesos; here are fifty pesos
+~ Fifty money. | Cincuenta dinero. | Di «Here's fifty».
+- Thirty-two is my age. | Treinta y dos es mi edad. | Es el precio. Paga.
+> And here's your change. Have a good day! | Y aquí está tu cambio. ¡Buen día!
+
+## mercado-fruta | A1 | 🍎 | Compra fruta en el mercado | En un puesto del mercado
+papel: Vas al mercado por fruta para la semana.
+meta: Pide manzanas, pregunta por los plátanos y paga.
+con: Don Pepe | 👴 | m
+vocab: apples = manzanas; bananas = plátanos; kilo = kilo; fresh = fresco; bag = bolsa
+> Good morning! Fresh fruit today! | ¡Buenos días! ¡Fruta fresca hoy! | Pide un kilo de manzanas.
++ One kilo of apples, please. | Un kilo de manzanas, por favor. | Cantidad y producto. | a kilo of apples please; i'd like one kilo of apples
+~ Apples. | Manzanas. | Di cuánto quieres.
+- One kilo of people. | Un kilo de gente. | Pide fruta.
+> Red or green? | ¿Rojas o verdes? | Elige rojas.
++ Red ones, please. | Rojas, por favor. | «Ones» evita repetir «apples». | red please; the red ones
+~ Red. | Rojas. | Bien. Agrega «please».
+- Yellow. | Amarillas. | Elige entre rojas o verdes.
+> Here they are. Something else? | Aquí están. ¿Algo más? | Pregunta si tiene plátanos.
++ Do you have bananas? | ¿Tiene plátanos? | Pregunta correcta con «Do you have». | do you sell bananas; are there bananas
+~ Bananas? | ¿Plátanos? | Se entiende. Completa la pregunta.
+- I have bananas. | Yo tengo plátanos. | Pregunta si ÉL tiene.
+> Yes! Very sweet. Half a kilo? | ¡Sí! Muy dulces. ¿Medio kilo? | Di que sí y pregunta cuánto es todo.
++ Yes, please. How much is everything? | Sí, por favor. ¿Cuánto es todo? | Aceptas y preguntas el total. | yes how much is it all; yes please how much
+~ Yes. Money? | Sí. ¿Dinero? | Pregunta: «How much is everything?».
+- No, half a banana. | No, medio plátano. | Pide medio kilo.
+> Fifty-five pesos, please. Thank you! | Cincuenta y cinco pesos, por favor. ¡Gracias!
+
+## talla-camiseta | A1 | 👕 | Compra una camiseta | En una tienda de ropa
+papel: Quieres comprar una camiseta azul.
+meta: Pide tu talla, pregunta dónde está el probador y di si te queda.
+con: Sales assistant | 🧑 | m
+vocab: T-shirt = camiseta; size = talla; medium = mediana; fitting room = probador; fit = quedar
+> Hello! Can I help you? | ¡Hola! ¿Le ayudo? | Di que buscas una camiseta azul.
++ Yes, I'm looking for a blue T-shirt. | Sí, busco una camiseta azul. | En inglés el color va antes. | i want a blue t-shirt; do you have blue t-shirts
+~ T-shirt blue. | Camiseta azul (orden del español). | En inglés: «a blue T-shirt».
+- I'm blue today. | Hoy estoy triste. | «Blue» puede ser triste, pero aquí buscas ropa.
+> What size? | ¿Qué talla? | Pide mediana.
++ Medium, please. | Mediana, por favor. | Respuesta corta y cortés. | size medium; medium
+~ Middle. | En medio. | La talla se dice «medium».
+- Two kilos. | Dos kilos. | La talla no se mide en kilos.
+> Here you are. | Aquí tiene. | Pregunta dónde está el probador.
++ Where is the fitting room? | ¿Dónde está el probador? | Pregunta con el vocabulario correcto. | where can i try it on; where's the fitting room
+~ Where try? | ¿Dónde probar? | Usa «fitting room».
+- Where is the kitchen? | ¿Dónde está la cocina? | Quieres probarte la ropa.
+> At the back, on the left. How does it fit? | Al fondo a la izquierda. ¿Cómo te queda? | Di que te queda perfecto y te la llevas.
++ It fits perfectly. I'll take it! | Me queda perfecto. ¡Me la llevo! | «I'll take it» = me lo llevo. | it fits great i'll take it; perfect i'll buy it
+~ Good. I buy. | Bien. Compro. | Mejor: «It fits. I'll take it».
+- It fits the dog. | Le queda al perro. | Habla de cómo te queda a ti.
+> Great! Please pay at the front. | ¡Genial! Paga en la entrada, por favor.
+
+## recuerdo-viaje | A1 | 🧸 | Compra un recuerdo | En una tienda de recuerdos de un museo
+papel: Quieres llevarle un recuerdo a tu hermana.
+meta: Pide ver un llavero, pregunta el precio y pide una bolsa de regalo.
+con: Shop clerk | 👩 | f
+vocab: souvenir = recuerdo; key chain = llavero; gift = regalo; cute = bonito; bag = bolsa
+> Hi! Looking for a souvenir? | ¡Hola! ¿Buscas un recuerdo? | Di que sí, para tu hermana.
++ Yes, for my sister. | Sí, para mi hermana. | Corto y claro. | yes it's for my sister; yes a gift for my sister
+~ Yes, sister. | Sí, hermana. | Agrega «for my».
+- No, I'm looking for my sister. | No, busco a mi hermana. | Quieres un regalo para ella.
+> How about a key chain? | ¿Qué tal un llavero? | Pide ver el del dinosaurio.
++ Can I see the dinosaur one? | ¿Puedo ver el del dinosaurio? | «The dinosaur one» = el del dinosaurio. | can i see the dinosaur key chain; the dinosaur one please
+~ Dinosaur. | Dinosaurio. | Arma la petición: «Can I see…?».
+- I am a dinosaur. | Soy un dinosaurio. | Pide ver el llavero.
+> Here. It's very cute, right? | Toma. Está muy bonito, ¿verdad? | Pregunta cuánto cuesta.
++ Yes! How much is it? | ¡Sí! ¿Cuánto cuesta? | Pregunta de precio natural. | how much does it cost; yes how much
+~ Cost? | ¿Costo? | Completa: «How much is it?».
+- How old is it? | ¿Cuántos años tiene? | Pregunta el precio.
+> Sixty pesos. | Sesenta pesos. | Llévatelo y pide bolsa de regalo.
++ I'll take it. Can I have a gift bag? | Me lo llevo. ¿Me da una bolsa de regalo? | Dos ideas en una respuesta. | i'll take it with a gift bag please; ok can you put it in a gift bag
+~ OK, bag. | Ok, bolsa. | Di «I'll take it» y pide la bolsa con cortesía.
+- I'll take the store. | Me llevo la tienda. | Solo el llavero.
+> Of course! Your sister will love it. | ¡Claro! A tu hermana le va a encantar.
+
+## regatear-mercado | A2 | 🧺 | Pide un descuento | En un tianguis
+papel: Te gusta una mochila, pero está un poco cara.
+meta: Pregunta el precio, pide descuento con amabilidad y cierra el trato.
+con: Vendor | 🧔 | m
+vocab: backpack = mochila; discount = descuento; expensive = caro; deal = trato; cash = efectivo
+> This backpack is very good quality. | Esta mochila es de muy buena calidad. | Pregunta cuánto cuesta.
++ How much is this backpack? | ¿Cuánto cuesta esta mochila? | Pregunta directa. | how much does it cost; how much is it
+~ Price backpack? | ¿Precio mochila? | Usa «How much is…?».
+- I have a backpack. | Tengo una mochila. | Entonces no vendrías a comprar. Pregunta el precio.
+> It's four hundred pesos. | Cuesta cuatrocientos pesos. | Di que está un poco cara y pide descuento.
++ It's a bit expensive. Can you give me a discount? | Está un poco cara. ¿Me hace un descuento? | Pides con cortesía, sin ofender. | can you do a better price; is there a discount
+~ Very expensive! | ¡Muy cara! | Suena brusco. Agrega la petición de descuento.
+- Four hundred is cheap, I'll pay six hundred. | Cuatrocientos es barato, le pago seiscientos. | ¡Estás subiendo el precio!
+> Hmm, how much do you want to pay? | Mmm, ¿cuánto quieres pagar? | Ofrece trescientos.
++ How about three hundred? | ¿Qué tal trescientos? | «How about…?» propone. | i can pay three hundred; three hundred
+~ Three hundred, OK? | Trescientos, ¿ok? | Se entiende. «How about…?» suena mejor.
+- Nothing. | Nada. | Ofrece una cifra real.
+> Three hundred and fifty, final price. | Trescientos cincuenta, último precio. | Acepta y paga en efectivo.
++ Deal! I'll pay in cash. | ¡Trato hecho! Pago en efectivo. | «Deal» cierra un acuerdo. | ok deal; it's a deal here's the cash
+~ Yes, OK. | Sí, ok. | Se entiende. Prueba «Deal!».
+- Three hundred and ten. | Trescientos diez. | Dijo precio final. Acepta o retírate con amabilidad.
+> Thank you! Enjoy your new backpack. | ¡Gracias! Disfruta tu mochila nueva.
+
+## supermercado-pasillo | A2 | 🛒 | Busca algo en el súper | En un supermercado grande
+papel: No encuentras el arroz ni la leche sin lactosa.
+meta: Pregunta dónde está cada cosa y pregunta si hay ofertas.
+con: Employee | 👨 | m
+vocab: aisle = pasillo; rice = arroz; lactose-free = deslactosada; dairy = lácteos; on sale = en oferta
+> Hi, are you finding everything OK? | Hola, ¿encuentra todo bien? | Pregunta dónde está el arroz.
++ Not really. Where can I find the rice? | No mucho. ¿Dónde encuentro el arroz? | Pregunta educada. | where is the rice; excuse me where's the rice
+~ Rice where? | ¿Arroz dónde? | Usa «Where can I find…?».
+- Yes, I found my friend. | Sí, encontré a mi amigo. | Pregunta por lo que buscas.
+> Aisle seven, next to the pasta. | Pasillo siete, junto a la pasta. | Pregunta ahora por la leche deslactosada.
++ Thanks. And the lactose-free milk? | Gracias. ¿Y la leche deslactosada? | «And…?» continúa la pregunta. | where is the lactose free milk; do you have lactose free milk
+~ Milk no lactose. | Leche no lactosa. | Se dice «lactose-free milk».
+- I'm lactose. | Soy lactosa. | Pregunta dónde está la leche.
+> In the dairy section, at the back. | En lácteos, al fondo. | Pregunta si hay ofertas hoy.
++ Is anything on sale today? | ¿Hay algo en oferta hoy? | «On sale» = en oferta. | are there any sales today; any discounts today
+~ Discount today? | ¿Descuento hoy? | Se entiende. Mejor: «Is anything on sale?».
+- Is the store for sale? | ¿Se vende la tienda? | Preguntas por ofertas, no por la tienda.
+> Yes, cereal is two for one. | Sí, el cereal está al dos por uno. | Agradece y di que vas a aprovecharlo.
++ Great, I'll get some. Thanks for your help! | ¡Qué bien, llevaré! Gracias por tu ayuda. | Cierras con gratitud. | awesome thank you; thanks i'll check it out
+~ OK. | Ok. | Agradece.
+- I hate cereal. | Odio el cereal. | Puedes no comprarlo, pero agradece.
+> You're welcome. Have a nice day! | De nada. ¡Buen día!
+
+## regalo-mama | A2 | 🎁 | Elige un regalo para tu mamá | En una tienda de regalos
+papel: Es el cumpleaños de tu mamá y tienes poco dinero.
+meta: Explica para quién es, di tu presupuesto y elige algo.
+con: Shopkeeper | 👩 | f
+vocab: gift = regalo; budget = presupuesto; scarf = bufanda; candle = vela; wrap = envolver
+> Hello! Looking for something special? | ¡Hola! ¿Buscas algo especial? | Di que buscas un regalo para tu mamá.
++ Yes, a birthday gift for my mom. | Sí, un regalo de cumpleaños para mi mamá. | Das el motivo y la persona. | i need a gift for my mom's birthday; a present for my mom
+~ Gift mom. | Regalo mamá. | Completa: «a gift for my mom».
+- Something special for me. | Algo especial para mí. | Es para tu mamá.
+> How much do you want to spend? | ¿Cuánto quieres gastar? | Di que máximo trescientos pesos.
++ Three hundred pesos at most. | Máximo trescientos pesos. | «At most» marca el límite. | no more than three hundred; up to three hundred pesos
+~ Three hundred maybe. | Trescientos tal vez. | Sé más claro con «at most».
+- All my money and more. | Todo mi dinero y más. | Di una cantidad.
+> We have scarves and scented candles in that price. | Tenemos bufandas y velas aromáticas en ese precio. | Pregunta qué es más popular.
++ Which one is more popular? | ¿Cuál es más popular? | Comparativo correcto. | which is more popular; what do people buy more
+~ Popular one? | ¿El popular? | Usa «Which one is more popular?».
+- I'm popular. | Yo soy popular. | Pregunta por el regalo.
+> The lavender candle sells a lot. | La vela de lavanda se vende mucho. | Llévatela y pide que la envuelvan.
++ I'll take it. Could you wrap it, please? | Me la llevo. ¿Me la envuelve, por favor? | Compras y pides algo con cortesía. | can you gift wrap it please; i'll buy it please wrap it
+~ Wrap. | Envolver. | Haz la petición completa.
+- Can I eat it? | ¿Me la puedo comer? | Es una vela.
+> Sure! Your mom is lucky. | ¡Claro! Tu mamá tiene suerte.
+
+## zapatos-cambio | A2 | 👟 | Pide otra talla de tenis | En una zapatería
+papel: Te probaste unos tenis y te quedan chicos.
+meta: Pide una talla más grande, pregunta por otro color y decide.
+con: Clerk | 🧑 | m
+vocab: sneakers = tenis; tight = apretado; bigger = más grande; color = color; comfortable = cómodo
+> How do they feel? | ¿Cómo se sienten? | Di que te quedan apretados.
++ They're a little tight. | Me quedan un poco apretados. | Describes el problema. | they feel tight; they're too small
+~ Small shoe. | Zapato chico. | Usa «They're a little tight».
+- They feel happy. | Se sienten felices. | Habla de cómo te quedan.
+> Do you want a bigger size? | ¿Quieres una talla más grande? | Pide medio número más.
++ Yes, half a size bigger, please. | Sí, medio número más, por favor. | Precisión útil. | yes a bigger size please; yes one size bigger
+~ Bigger yes. | Más grande sí. | Se entiende. Hazlo completo.
+- No, smaller. | No, más chicos. | Si ya te aprietan, necesitas más grande.
+> Here you go. Better? | Aquí tienes. ¿Mejor? | Di que sí y pregunta si los hay en negro.
++ Much better! Do you have them in black? | ¡Mucho mejor! ¿Los tiene en negro? | «Them» se refiere a los tenis. | yes do you have black ones; better are there black ones
+~ Good. Black? | Bien. ¿Negro? | Completa la pregunta.
+- I don't like shoes. | No me gustan los zapatos. | Estás comprando tenis.
+> Only in white or gray, sorry. | Solo en blanco o gris, perdón. | Elige los grises.
++ That's OK. I'll take the gray ones. | Está bien. Me llevo los grises. | Decides con «I'll take». | the gray ones please; gray is fine
+~ Gray. | Gris. | Di «I'll take the gray ones».
+- Then paint them black. | Entonces píntelos de negro. | No es opción. Elige uno de los colores.
+> Great choice! They're very comfortable. | ¡Buena elección! Son muy cómodos.
+
+## comparar-celulares | B1 | 📱 | Compara dos celulares | En una tienda de electrónica
+papel: Quieres un celular nuevo y dudas entre dos modelos.
+meta: Pregunta las diferencias, explica para qué lo usas y decide según tu presupuesto.
+con: Salesperson | 👩‍💼 | f
+vocab: battery = batería; storage = almacenamiento; camera = cámara; budget = presupuesto; worth it = vale la pena
+> These are our two best-selling phones. Any questions? | Estos son nuestros dos celulares más vendidos. ¿Alguna pregunta? | Pregunta cuál es la diferencia principal.
++ What's the main difference between them? | ¿Cuál es la diferencia principal entre ellos? | Pregunta precisa. | how are they different; what's the difference
+~ Difference? | ¿Diferencia? | Completa la pregunta.
+- Which one is cheaper to eat? | ¿Cuál es más barato de comer? | No se comen. Pregunta las diferencias.
+> This one has a better camera, and that one has a longer battery. | Este tiene mejor cámara y aquel batería más duradera. | Di que lo usas sobre todo para estudiar y escuchar música todo el día.
++ I mostly use it for studying and listening to music all day. | Lo uso sobre todo para estudiar y oír música todo el día. | Explicas tu uso para que te aconseje. | i use it all day for music and school; mostly for music and homework
+~ Music, school. | Música, escuela. | Arma la oración para explicar tu uso.
+- I don't use phones. | No uso celulares. | Entonces no comprarías uno.
+> Then the long battery one is better for you. It's a bit more expensive. | Entonces te conviene el de batería larga. Es un poco más caro. | Pregunta cuánto más cuesta.
++ How much more does it cost? | ¿Cuánto más cuesta? | Pregunta por la diferencia de precio. | what's the price difference; how much more is it
+~ More money? | ¿Más dinero? | Usa «How much more…?».
+- Then give it to me for free. | Entonces démelo gratis. | Pregunta la diferencia.
+> About five hundred pesos more. | Unos quinientos pesos más. | Di que vale la pena y que lo compras.
++ I think it's worth it. I'll take that one. | Creo que vale la pena. Me llevo ese. | «Worth it» justifica la decisión. | it's worth it i'll buy it; ok i'll take the one with the better battery
+~ OK, that one. | Ok, ese. | Se entiende. Explica por qué.
+- Five hundred is my whole life. | Quinientos es toda mi vida. | Exagerado. Decide.
+> Good choice. Would you like a case with it? | Buena elección. ¿Quiere una funda?
+
+## compra-en-linea | B1 | 📦 | Tu paquete no llegó | Por chat, con una tienda en línea
+papel: Compraste unos audífonos hace dos semanas y no han llegado.
+meta: Da tu número de pedido, explica el problema y pide una solución.
+con: Online agent | 🎧 | m
+vocab: order number = número de pedido; tracking = rastreo; delayed = retrasado; replacement = reemplazo; refund = reembolso
+> Hello! How can I help you today? | ¡Hola! ¿En qué le ayudo hoy? | Explica que tu pedido no ha llegado.
++ Hi, my order hasn't arrived and it's been two weeks. | Hola, mi pedido no ha llegado y ya pasaron dos semanas. | Present perfect para algo que sigue. | my package hasn't arrived after two weeks; i'm still waiting for my order
+~ My order no arrive. | Mi pedido no llega. | Usa «hasn't arrived».
+- I want to buy more things. | Quiero comprar más cosas. | Primero resuelve tu problema.
+> I'm sorry. Can you give me your order number? | Lo siento. ¿Me da su número de pedido? | Da el número: 4-5-8-2.
++ Sure, it's four, five, eight, two. | Claro, es cuatro, cinco, ocho, dos. | Los números se dicen uno por uno. | it's four five eight two; four five eight two
+~ Number is many. | El número es muchos. | Da los dígitos.
+- I don't have numbers. | No tengo números. | Lo necesitan para buscar.
+> I see it. The package was delayed at the warehouse. | Ya lo veo. El paquete se retrasó en el almacén. | Pregunta cuándo va a llegar.
++ When will it arrive? | ¿Cuándo va a llegar? | Pregunta en futuro. | when can i expect it; how long will it take now
+~ Arrive when? | ¿Llega cuándo? | Usa «When will it arrive?».
+- Then keep it. | Entonces quédenselo. | Lo pagaste. Pregunta cuándo llega.
+> It may take ten more days. Would you prefer a refund? | Puede tardar diez días más. ¿Prefiere un reembolso? | Pide que te manden uno nuevo por envío rápido.
++ I'd rather have a replacement with express shipping. | Prefiero un reemplazo con envío rápido. | «I'd rather» + preferencia concreta. | can you send a new one with fast shipping; i want a replacement sent express
+~ New one fast. | Uno nuevo rápido. | Se entiende. Usa «replacement».
+- I'd rather wait ten years. | Prefiero esperar diez años. | No tiene sentido. Elige una solución.
+> Done. Your replacement will arrive in two days. | Listo. Su reemplazo llegará en dos días.
+
+## bici-usada | B1 | 🚲 | Compra una bici usada | En la casa de un vendedor
+papel: Viste un anuncio de una bicicleta usada y fuiste a verla.
+meta: Pregunta por su estado, pide probarla, negocia el precio y cierra el trato.
+con: Seller | 🧔 | m
+vocab: used = usada; brakes = frenos; scratch = rayón; test ride = prueba; negotiate = negociar
+> Here's the bike from the ad. | Aquí está la bici del anuncio. | Pregunta cuánto tiempo la usó.
++ How long have you had it? | ¿Cuánto tiempo la ha tenido? | Present perfect con «how long». | how old is the bike; how long did you use it
+~ Bike old? | ¿Bici vieja? | Pregunta «How long have you had it?».
+- How long is the bike? | ¿Qué tan larga es la bici? | Pregunta por el tiempo de uso.
+> About two years. The brakes are new. | Unos dos años. Los frenos son nuevos. | Pide dar una vuelta para probarla.
++ Can I take it for a test ride? | ¿Puedo dar una vuelta de prueba? | Pedir probar antes de comprar es lo sensato. | can i try it; may i ride it around the block
+~ I try. | Yo pruebo. | Pídelo como pregunta.
+- Can I take it home now? | ¿Me la llevo ya? | Primero pruébala.
+> Sure, go around the block. | Claro, da la vuelta a la cuadra. | Di que va bien, pero tiene unos rayones, y ofrece menos dinero.
++ It rides well, but it has some scratches. Would you take 1,500? | Anda bien, pero tiene rayones. ¿La dejaría en 1,500? | Das un motivo antes de ofrecer. | it's nice but there are scratches can you do 1500; would you accept 1500 because of the scratches
+~ 1,500, OK? | 1,500, ¿ok? | Se entiende. Justifica la oferta.
+- It's perfect, I'll pay double. | Está perfecta, pago el doble. | No negocias a tu favor.
+> The ad says 1,800. I can do 1,650. | El anuncio dice 1,800. Te la dejo en 1,650. | Acepta y pregunta si incluye el candado.
++ OK, 1,650 if you include the lock. | Va, 1,650 si incluye el candado. | Cierras negociando un extra. | deal if the lock is included; ok does that include the lock
+~ OK, 1,650. | Ok, 1,650. | Aceptas, pero podrías pedir un extra.
+- No, 500. | No, 500. | Ofertas muy bajas rompen la negociación.
+> Fine, the lock is yours too. It's a deal! | Está bien, el candado también. ¡Trato hecho!
+
+## lentes-optica | B1 | 👓 | Elige tus lentes | En una óptica
+papel: Necesitas lentes nuevos y la vendedora te enseña armazones.
+meta: Explica qué estilo quieres, pregunta por el antirreflejante y cuándo estarán listos.
+con: Optician | 👩‍⚕️ | f
+vocab: frames = armazones; lenses = micas; anti-glare = antirreflejante; screen = pantalla; ready = listo
+> Here's your prescription. Do you have a style in mind? | Aquí está tu receta. ¿Tienes un estilo en mente? | Di que quieres armazones ligeros y negros.
++ I'd like light black frames. | Quisiera armazones ligeros y negros. | Adjetivos antes del sustantivo. | something light and black; black frames that are light
+~ Frames black light. | Armazones negros ligeros. | En inglés: «light black frames».
+- I'd like to see better. | Quisiera ver mejor. | Eso ya lo hacen los lentes. Di el estilo.
+> These are very popular. Do you use screens a lot? | Estos son muy populares. ¿Usas mucho pantallas? | Di que sí, unas seis horas al día.
++ Yes, about six hours a day. | Sí, unas seis horas al día. | Respuesta con dato concreto. | yes a lot about six hours; around six hours every day
+~ Yes, much. | Sí, mucho. | «Much» no va así; di las horas.
+- No, I only watch TV, phone, and computer. | No, solo veo tele, celular y compu. | ¡Eso es mucha pantalla!
+> Then I recommend anti-glare lenses. | Entonces te recomiendo antirreflejante. | Pregunta cuánto cuesta extra.
++ How much extra does it cost? | ¿Cuánto cuesta extra? | Pregunta por el costo adicional. | is it more expensive; how much more is the anti-glare
+~ More expensive? | ¿Más caro? | Pregunta cuánto.
+- Anti-glare is a monster? | ¿El antirreflejante es un monstruo? | Es un tratamiento de las micas.
+> Two hundred pesos more. | Doscientos pesos más. | Acepta y pregunta cuándo estarán listos.
++ OK, let's add it. When will they be ready? | Va, agréguelo. ¿Cuándo estarán listos? | Aceptas y preguntas la fecha. | fine add it when can i pick them up; ok when will they be ready
+~ OK. Ready? | Ok. ¿Listos? | Completa la pregunta.
+- Never mind, I'll see blurry. | Olvídelo, veré borroso. | Mejor decide algo útil.
+> They'll be ready on Friday. | Estarán listos el viernes.
+
+## garantia-laptop | B2 | 💻 | Reclama la garantía | En el centro de servicio de una tienda
+papel: Tu laptop dejó de encender a los seis meses de comprarla.
+meta: Explica la falla, presenta la garantía, rechaza un cobro injusto y pide plazo de reparación.
+con: Technician | 🧑‍🔧 | m
+vocab: warranty = garantía; receipt = recibo; turn on = encender; repair = reparación; liquid damage = daño por líquido
+> What seems to be the problem? | ¿Cuál parece ser el problema? | Explica que dejó de encender sin razón.
++ It suddenly stopped turning on, and nothing happened to it. | De repente dejó de encender y no le pasó nada. | Describes la falla y aclaras que no la dañaste. | it won't turn on anymore; it stopped working out of nowhere
+~ Laptop dead. | Laptop muerta. | Muy coloquial. Describe la falla.
+- It's too heavy. | Pesa mucho. | No es la falla.
+> Is it still under warranty? | ¿Sigue en garantía? | Di que sí, tiene un año y traes el recibo.
++ Yes, it has a one-year warranty. Here's the receipt. | Sí, tiene un año de garantía. Aquí está el recibo. | Respuesta completa con prueba. | yes i bought it six months ago here's the receipt; yes and i have the receipt
+~ Yes, receipt. | Sí, recibo. | Completa la información.
+- I lost everything, but trust me. | Perdí todo, pero confíe. | Mejor presenta el recibo.
+> I see a small stain. Liquid damage isn't covered. | Veo una mancha pequeña. El daño por líquido no está cubierto. | Responde que nunca se mojó y pide que lo revisen bien.
++ It has never been near liquid. Could you run a proper diagnosis first? | Nunca ha estado cerca de líquidos. ¿Podría hacer un diagnóstico bien primero? | Defiendes tu caso con respeto. | i never spilled anything on it please check it properly; it never got wet please run a diagnosis
+~ No liquid. | No líquido. | Explica y pide diagnóstico.
+- Then I'll pay whatever you want. | Entonces pago lo que quiera. | No aceptes sin revisar.
+> Fair enough. We'll run a full diagnosis. | Me parece justo. Haremos un diagnóstico completo. | Pregunta cuánto tiempo tardará la reparación.
++ How long will the repair take? | ¿Cuánto tardará la reparación? | Pregunta clave para organizarte. | when will it be ready; how long does the repair usually take
+~ Time? | ¿Tiempo? | Formula completa la pregunta.
+- I need it in five minutes. | La necesito en cinco minutos. | No es realista.
+> Usually five business days. We'll call you. | Normalmente cinco días hábiles. Le llamamos.
+
+## compra-sustentable | B2 | ♻️ | Pregunta antes de comprar | En una tienda de ropa
+papel: Quieres comprar ropa que no dañe el medio ambiente.
+meta: Pregunta de qué está hecha, cómo la producen, si reciben ropa usada y decide.
+con: Store manager | 👩‍💼 | f
+vocab: organic cotton = algodón orgánico; recycled = reciclado; fair wages = salario justo; produced = producido; take back = recibir de vuelta
+> Hi! These jackets just arrived. | ¡Hola! Estas chamarras acaban de llegar. | Pregunta de qué material están hechas.
++ What are they made of? | ¿De qué están hechas? | «Made of» pregunta por el material. | what material are they made of; what's the material
+~ Material? | ¿Material? | Usa «What are they made of?».
+- Who made you? | ¿Quién te hizo? | Pregunta por las chamarras.
+> Recycled polyester and organic cotton. | Poliéster reciclado y algodón orgánico. | Pregunta si los trabajadores reciben un salario justo.
++ Do you know if the workers are paid fair wages? | ¿Sabe si a los trabajadores les pagan un salario justo? | Pregunta ética con cortesía. | are the workers paid fairly; are they produced with fair wages
+~ Workers OK? | ¿Trabajadores ok? | Sé más preciso.
+- Do workers like jackets? | ¿A los trabajadores les gustan las chamarras? | Pregunta por sus condiciones.
+> Yes, our factory is certified. You can scan this code to check. | Sí, nuestra fábrica está certificada. Puede escanear este código. | Pregunta si reciben ropa usada para reciclar.
++ Great. Do you take back old clothes for recycling? | Genial. ¿Reciben ropa vieja para reciclar? | «Take back» = recibir de vuelta. | can i bring old clothes to recycle; do you accept used clothes
+~ Old clothes? | ¿Ropa vieja? | Completa la pregunta.
+- Can I throw my clothes here? | ¿Puedo tirar mi ropa aquí? | No es tirar, es reciclar.
+> We do, and you get a ten percent discount. | Sí, y le damos diez por ciento de descuento. | Di que traerás ropa y te llevas la chamarra.
++ Perfect, I'll bring some next time. I'll take this jacket. | Perfecto, traeré la próxima vez. Me llevo esta chamarra. | Cierras con acción concreta. | great i'll take the jacket; then i'll buy it and bring clothes later
+~ OK, jacket. | Ok, chamarra. | Expresa tu decisión completa.
+- I'll buy ten to throw away. | Compro diez para tirarlas. | Contradice todo lo que preguntaste.
+> Wonderful. Thanks for shopping responsibly! | Excelente. ¡Gracias por comprar con responsabilidad!
+
+## publicidad-enganosa | B2 | 📢 | Reclama por una oferta falsa | En la caja de una tienda
+papel: El cartel dice 50 % de descuento, pero en la caja te cobran el precio completo.
+meta: Señala la diferencia, muestra la prueba, pide hablar con el gerente si hace falta y obtén el precio.
+con: Cashier | 🧑 | m
+vocab: sign = cartel; full price = precio completo; manager = gerente; honor = respetar (un precio); photo = foto
+> That'll be 800 pesos. | Son 800 pesos. | Señala que el cartel decía 50 % de descuento.
++ Excuse me, the sign said it was fifty percent off. | Disculpe, el cartel decía cincuenta por ciento de descuento. | Señalas con cortesía. | the sign says half price; it's supposed to be fifty percent off
+~ Price wrong. | Precio mal. | Explica por qué está mal.
+- 800? That's fine. | ¿800? Está bien. | Entonces pagarías de más.
+> Hmm, I don't see a discount in the system. | Mmm, no veo descuento en el sistema. | Enséñale la foto que tomaste del cartel.
++ I took a photo of the sign. Here it is. | Tomé una foto del cartel. Aquí está. | Presentas prueba. | here's a picture of the sign; i have a photo of it
+~ Look phone. | Mira teléfono. | Explica qué le enseñas.
+- Your system is lying. | Su sistema miente. | Sin acusar. Muestra la prueba.
+> You're right, but I can't change it myself. | Tiene razón, pero yo no lo puedo cambiar. | Pide hablar con el gerente amablemente.
++ Could I speak to the manager, please? | ¿Podría hablar con el gerente, por favor? | Pides escalar con cortesía. | can you call the manager; may i talk to the manager
+~ Manager now. | Gerente ya. | Suena exigente. Pídelo con cortesía.
+- Then I'll just take it. | Entonces me lo llevo y ya. | No sin pagar.
+> The manager says we'll honor the price on the sign. | El gerente dice que respetamos el precio del cartel. | Agradece y sugiere corregir el sistema.
++ Thank you. You might want to update the system for other customers. | Gracias. Tal vez convenga actualizar el sistema para otros clientes. | Agradeces y sugieres con tacto. | thanks please fix it for others; thank you maybe update the price in the system
+~ Thanks. | Gracias. | Bien, pero podrías sugerir corregirlo.
+- Finally! That took forever. | ¡Por fin! Tardaron una eternidad. | Grosero. Agradece.
+> Good point. Your total is 400 pesos. | Buen punto. Su total es de 400 pesos.
+
+## electrodomestico | B2 | 🧺 | Compra una lavadora para tu familia | En una tienda departamental
+papel: Ayudas a tu familia a elegir una lavadora que ahorre agua y luz.
+meta: Explica las necesidades, pregunta por consumo, pide plan de pagos y confirma la entrega.
+con: Sales rep | 🧑‍💼 | m
+vocab: washing machine = lavadora; energy-efficient = ahorradora; installments = pagos/mensualidades; interest = intereses; delivery = entrega
+> Welcome! Are you looking for a washing machine? | ¡Bienvenido! ¿Busca una lavadora? | Di que sí, para una familia de cinco que quiere ahorrar agua.
++ Yes, for a family of five, and we want to save water. | Sí, para una familia de cinco, y queremos ahorrar agua. | Das contexto útil. | yes something big that saves water; yes for five people and water efficient
+~ Yes, five people. | Sí, cinco personas. | Agrega lo del agua.
+- I'm looking for a washing elephant. | Busco un elefante lavador. | Busca una lavadora.
+> This model uses forty percent less water and is energy-efficient. | Este modelo usa cuarenta por ciento menos agua y ahorra luz. | Pregunta cuánto cuesta y si hay pagos sin intereses.
++ How much is it, and do you offer interest-free installments? | ¿Cuánto cuesta y ofrecen meses sin intereses? | Dos preguntas en una. | what's the price can we pay monthly without interest; is there a payment plan without interest
+~ Price and months? | ¿Precio y meses? | Sé más claro.
+- Can I pay with water? | ¿Puedo pagar con agua? | Pregunta el precio.
+> It's 9,000 pesos, or twelve payments of 750 with no interest. | Son 9,000 pesos, o doce pagos de 750 sin intereses. | Di que eligen los doce pagos.
++ We'll go with the twelve payments, then. | Entonces nos vamos con los doce pagos. | «Go with» = elegir. | twelve payments please; let's do the twelve monthly payments
+~ Twelve. | Doce. | Completa la decisión.
+- We'll pay in twelve years. | Pagaremos en doce años. | Son doce pagos, no años.
+> Excellent. Delivery is free. Would Saturday work? | Excelente. La entrega es gratis. ¿Les queda el sábado? | Di que sí, en la mañana, y pregunta si incluye instalación.
++ Saturday morning works. Is installation included? | El sábado en la mañana nos queda. ¿Incluye instalación? | Confirmas y preguntas lo que falta. | saturday morning is good does it include installation; yes saturday morning will installation be included
+~ Saturday. Install? | Sábado. ¿Instalar? | Completa las ideas.
+- Saturday is my day off. | El sábado descanso. | Entonces puedes recibirla. Confirma.
+> Yes, our technicians will install it. Thank you for your purchase! | Sí, nuestros técnicos la instalan. ¡Gracias por su compra!
+
+## tarjeta-rechazada | A2 | 💳 | Tu tarjeta no pasa | En la caja de una librería
+papel: Vas a pagar un libro y tu tarjeta es rechazada.
+meta: Pide que lo intenten otra vez, ofrece pagar en efectivo y pide el recibo.
+con: Cashier | 👩 | f
+vocab: card = tarjeta; declined = rechazada; try again = intentar otra vez; cash = efectivo; receipt = recibo
+> I'm sorry, your card was declined. | Lo siento, su tarjeta fue rechazada. | Pide que lo intente otra vez.
++ Oh no. Could you try again, please? | Ay, no. ¿Podría intentarlo otra vez, por favor? | Reaccionas y pides con cortesía. | can you try one more time; please try again
+~ Again. | Otra vez. | Suena a orden. Pídelo con «Could you…?».
+- That's impossible, your machine is broken. | Imposible, su máquina está rota. | Primero pide que lo intente de nuevo.
+> I tried again. It still doesn't work. | Lo intenté otra vez. Sigue sin pasar. | Ofrece pagar en efectivo.
++ No problem, I'll pay in cash. | No hay problema, pago en efectivo. | Solución rápida. | i can pay cash; ok i'll pay with cash
+~ Cash OK? | ¿Efectivo ok? | Se entiende. Mejor: «I'll pay in cash».
+- Then I'll take the book for free. | Entonces me lo llevo gratis. | Ofrece otra forma de pago.
+> That's 180 pesos. | Son 180 pesos. | Entrega 200 y espera el cambio.
++ Here's two hundred. | Aquí tiene doscientos. | Natural al pagar. | here you go two hundred; two hundred here
+~ Two hundred money. | Doscientos dinero. | Di «Here's two hundred».
+- I have 180 friends. | Tengo 180 amigos. | Es el precio del libro.
+> Here's your change. Do you need a receipt? | Aquí está su cambio. ¿Necesita recibo? | Di que sí, por favor.
++ Yes, please. | Sí, por favor. | Corto y cortés. | yes i need the receipt; yes thank you
+~ Yes. | Sí. | Agrega «please».
+- No, I need a recipe. | No, necesito una receta. | «Recipe» es receta de cocina. Aquí es «receipt».
+> Here you go. Enjoy your book! | Aquí tiene. ¡Disfrute su libro!
+
+## apartar-producto | B1 | 🎸 | Aparta una guitarra | En una tienda de música
+papel: Quieres una guitarra, pero no te alcanza el dinero hoy.
+meta: Pregunta si la pueden apartar, cuánto debes dejar, por cuánto tiempo y confirma.
+con: Store owner | 🧔 | m
+vocab: guitar = guitarra; put on hold = apartar; deposit = anticipo; weeks = semanas; pick up = recoger
+> That guitar sounds amazing, right? | Esa guitarra suena increíble, ¿verdad? | Di que te encanta, pero hoy no te alcanza.
++ I love it, but I can't afford it today. | Me encanta, pero hoy no me alcanza. | «Afford» = poder pagar. | i love it but i don't have enough money today; it's great but i can't pay for it today
+~ No money today. | No dinero hoy. | Usa «I can't afford it today».
+- It sounds terrible. | Suena horrible. | Entonces no la querrías.
+> We can put it on hold for you. | Te la podemos apartar. | Pregunta cuánto tienes que dejar de anticipo.
++ How much is the deposit? | ¿De cuánto es el anticipo? | Pregunta precisa. | how much do i need to leave; how much do i pay now
+~ Money now? | ¿Dinero ahora? | Usa «deposit».
+- Can you hold me? | ¿Me puede abrazar? | Pregunta por el anticipo.
+> Twenty percent, so 600 pesos. | El veinte por ciento, o sea 600 pesos. | Pregunta por cuánto tiempo la apartan.
++ OK. How long can you keep it for me? | Va. ¿Por cuánto tiempo me la guardan? | Pregunta con «how long». | for how many weeks; how long will you hold it
+~ Time? | ¿Tiempo? | Completa la pregunta.
+- Keep it forever. | Guárdela para siempre. | Pregunta el plazo real.
+> Up to four weeks. | Hasta cuatro semanas. | Deja el anticipo y di que regresas en tres semanas.
++ Great. Here's the deposit. I'll be back in three weeks. | Genial. Aquí está el anticipo. Regreso en tres semanas. | Confirmas con fecha. | here's 600 i'll pick it up in three weeks; perfect i'll come back in three weeks
+~ OK, three weeks. | Ok, tres semanas. | Entrega el anticipo y confirma.
+- I'll be back in two months. | Regreso en dos meses. | El plazo es de cuatro semanas.
+> Perfect. Here's your receipt. See you soon! | Perfecto. Aquí está tu recibo. ¡Nos vemos pronto!

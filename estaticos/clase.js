@@ -214,8 +214,19 @@
     var SITS = window.CONVERSA_SITS || [];
     var ss = el("select"); ss.setAttribute("aria-label", "Conversación");
     var os0 = el("option", null, "Que cada equipo elija"); os0.value = ""; ss.appendChild(os0);
+    // Al azar: cada equipo sortea la suya (de todas o de una temática); o una conversación fija para todos.
+    var TEMAS_C = window.CONVERSA_TEMAS || [];
+    var osa = el("option", null, "🎲 Una al azar para cada equipo (de las " + SITS.length + ")"); osa.value = "azar"; ss.appendChild(osa);
+    if (TEMAS_C.length) {
+      var ogt = el("optgroup"); ogt.label = "🎲 Al azar de una temática";
+      TEMAS_C.forEach(function (x) { var n = SITS.filter(function (y) { return y[3] === x[0]; }).length; var o = el("option", null, x[1] + " (" + n + ")"); o.value = "tema:" + x[0]; ogt.appendChild(o); });
+      ss.appendChild(ogt);
+    }
     var gs = null, ogs = null;
-    SITS.forEach(function (x) { if (x[2] !== gs) { gs = x[2]; ogs = el("optgroup"); ogs.label = "Conversación · " + x[2]; ss.appendChild(ogs); } var o = el("option", null, x[1]); o.value = x[0]; ogs.appendChild(o); });
+    SITS.forEach(function (x) {
+      if (x[3] !== gs) { gs = x[3]; ogs = el("optgroup"); ogs.label = "La misma para todos · " + ((TEMAS_C.filter(function (y) { return y[0] === x[3]; })[0] || [0, x[3]])[1]); ss.appendChild(ogs); }
+      var o = el("option", null, x[1] + " (" + x[2] + ")"); o.value = x[0]; ogs.appendChild(o);
+    });
     var osr = el("option", null, "🎤 Ronda de pronunciación con el capítulo elegido"); osr.value = "ronda"; ss.appendChild(osr);
     var ls = el("label", "nota-reco", "👥 Conversación de los equipos");
     caja.appendChild(ls); caja.appendChild(ss);
@@ -266,7 +277,9 @@
         if (a && a.tipo === "capitulo") { actual.textContent = "Ahora: juego libre con el 📖 " + nombreCap(a.cap) + " (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
         if (a && a.tipo === "maraton") { actual.textContent = "Ahora: 🏃 Maratón de " + a.juegos.length + " juegos, " + a.min + " minutos" + cap + " (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
         var j = a && JUEGOS.filter(function (x) { return x[0] === a.juego; })[0];
-        var sitN = a && a.sit ? (a.sit === "ronda" ? "🎤 Ronda de pronunciación" : ((SITS.filter(function (x) { return x[0] === a.sit; })[0] || [])[1] || "")) : "";
+        var sitN = a && a.sit ? (a.sit === "ronda" ? "🎤 Ronda de pronunciación" : a.sit === "azar" ? "🎲 Una al azar para cada equipo"
+          : /^tema:/.test(a.sit) ? "🎲 Al azar de " + ((TEMAS_C.filter(function (x) { return "tema:" + x[0] === a.sit; })[0] || [])[1] || "una temática")
+          : ((SITS.filter(function (x) { return x[0] === a.sit; })[0] || [])[1] || "")) : "";
         actual.textContent = j ? "Ahora juegan: " + j[1] + (sitN ? " · " + sitN : "") + (a.materia ? " · " + a.materia : "") + (a.nivel ? " · " + { facil: "Fácil", medio: "Medio", dificil: "Difícil" }[a.nivel] : "") + cap + " (desde las " + hora(a.t) + ")" : "Ahora: juego libre.";
         lib.hidden = !j;
       }

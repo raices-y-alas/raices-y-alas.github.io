@@ -1,0 +1,465 @@
+# Situaciones en inglés · Servicios y tecnología (formato explicado en escuela.txt)
+
+## corte-pelo | A1 | 💇 | Córtate el pelo | En una peluquería
+papel: Quieres un corte sencillo, no muy corto.
+meta: Pide el corte, di cómo lo quieres y pregunta el precio.
+con: Barber | 💈 | m
+vocab: haircut = corte; short = corto; sides = lados; top = arriba; how much = cuánto
+> Hi! Haircut today? | ¡Hola! ¿Corte hoy? | Di que sí, por favor.
++ Yes, please. | Sí, por favor. | Cortés. | yes a haircut please; yes i'd like a haircut
+~ Yes. | Sí. | Agrega «please».
+- No, I want a pizza. | No, quiero pizza. | Es una peluquería.
+> How do you want it? | ¿Cómo lo quiere? | Corto a los lados y un poco largo arriba.
++ Short on the sides and a little longer on top. | Corto a los lados y un poco más largo arriba. | Descripción clara. | short sides and longer on top; shorter on the sides please
+~ Short. | Corto. | Di dónde.
+- Bald, please. | Pelón, por favor. | No es lo que quieres.
+> Like this? | ¿Así? | Di que perfecto.
++ Yes, that's perfect. | Sí, así está perfecto. | Confirmas. | perfect thanks; yes like that
+~ OK. | Ok. | Confirma.
+- No, more hair. | No, más pelo. | No se puede poner más.
+> All done! | ¡Listo! | Pregunta cuánto es.
++ Thanks! How much is it? | ¡Gracias! ¿Cuánto es? | Agradeces y preguntas. | how much do i owe you; thank you how much
+~ How much? | ¿Cuánto? | Agradece también.
+- Is it free? | ¿Es gratis? | Pregunta el precio.
+> One hundred pesos. | Cien pesos.
+
+## lavanderia | A1 | 🧺 | Usa la lavandería | En una lavandería de autoservicio
+papel: Es tu primera vez en una lavandería.
+meta: Pregunta cómo funciona la máquina, cuánto cuesta y cuánto tarda.
+con: Attendant | 👩 | f
+vocab: washing machine = lavadora; dryer = secadora; coins = monedas; soap = jabón; minutes = minutos
+> Hi! Can I help you? | ¡Hola! ¿Te ayudo? | Pregunta cómo se usa la lavadora.
++ Yes, how do I use the washing machine? | Sí, ¿cómo uso la lavadora? | Pregunta clara. | how does the washing machine work; can you show me how to use it
+~ Machine? | ¿Máquina? | Arma la pregunta.
+- Can you wash me? | ¿Me lava a mí? | Pregunta por la máquina.
+> Put in the clothes and the soap, then the coins. | Mete la ropa y el jabón, luego las monedas. | Pregunta cuánto cuesta.
++ How much does it cost? | ¿Cuánto cuesta? | Correcto. | how much is one wash; how much is it
+~ Cost? | ¿Cuesta? | Completa.
+- How much soap do you eat? | ¿Cuánto jabón come? | Pregunta el precio.
+> Thirty pesos for the washer. | Treinta pesos la lavadora. | Pregunta cuánto tarda.
++ How long does it take? | ¿Cuánto tarda? | Pregunta útil. | how many minutes; how long is the wash
+~ Long? | ¿Largo? | Arma la pregunta.
+- How tall is it? | ¿Qué tan alta es? | Pregunta el tiempo.
+> About forty minutes. | Unos cuarenta minutos. | Agradece.
++ Great, thank you! | ¡Genial, gracias! | Cierre. | thanks a lot; thank you
+~ OK. | Ok. | Agradece.
+- Too long. | Mucho. | Agradece.
+> You're welcome! | ¡De nada!
+
+## celular-saldo | A1 | 📱 | Recarga saldo al celular | En una tienda de celulares
+papel: Tu celular se quedó sin saldo.
+meta: Pide una recarga, da tu número y paga.
+con: Clerk | 🧑 | m
+vocab: top-up = recarga; credit = saldo; phone number = número; pesos = pesos; done = listo
+> Hi! What do you need? | ¡Hola! ¿Qué necesitas? | Pide una recarga de cien pesos.
++ A one-hundred-peso top-up, please. | Una recarga de cien pesos, por favor. | Petición precisa. | i need a top up of one hundred pesos; can i get a hundred pesos credit
+~ Top-up. | Recarga. | Di de cuánto.
+- A new phone for free. | Un celular nuevo gratis. | Pide la recarga.
+> What's your phone number? | ¿Cuál es tu número? | Dicta 492 123 4567.
++ It's four nine two, one two three, four five six seven. | Es 492 123 4567. | Dictado claro. | 492 123 4567; four nine two one two three four five six seven
+~ 492... | 492... | Dicta todo.
+- I don't remember. | No me acuerdo. | Dale tu número.
+> Done. That's one hundred pesos. | Listo. Son cien pesos. | Paga.
++ Here you go. | Aquí tiene. | Natural. | here you are; here's one hundred
+~ Money. | Dinero. | Di «Here you go».
+- Can I pay tomorrow? | ¿Pago mañana? | Paga ahora.
+> Thanks! You'll get a message. | ¡Gracias! Te llega un mensaje. | Agradece.
++ Thank you very much! | ¡Muchas gracias! | Cortés. | thanks; thank you
+~ OK. | Ok. | Agradece.
+- What message? I'm scared. | ¿Qué mensaje? Tengo miedo. | Es normal.
+> Have a good day! | ¡Buen día!
+
+## cafe-internet | A1 | 🖨️ | Imprime tu tarea | En un café internet
+papel: Necesitas imprimir tu tarea a color.
+meta: Pide imprimir, di cuántas hojas y pregunta el precio.
+con: Shop assistant | 👩 | f
+vocab: print = imprimir; color = a color; black and white = blanco y negro; pages = hojas; USB = memoria
+> Hello! Can I help you? | ¡Hola! ¿Te ayudo? | Di que quieres imprimir tu tarea.
++ Yes, I need to print my homework. | Sí, necesito imprimir mi tarea. | Claro. | i'd like to print my homework; i need to print something
+~ Print. | Imprimir. | Arma la oración.
+- I need to paint. | Necesito pintar. | Quieres imprimir.
+> Is it on a USB? | ¿Está en una memoria? | Di que no, en tu correo.
++ No, it's in my email. | No, está en mi correo. | Respuesta útil. | no i have it in my email; it's in my email
+~ Email. | Correo. | Arma la oración.
+- No, it's in my head. | No, está en mi cabeza. | Di dónde está el archivo.
+> OK. Color or black and white? | Va. ¿A color o blanco y negro? | A color, cinco hojas.
++ Color, please. Five pages. | A color, por favor. Cinco hojas. | Das todo lo que necesita. | five pages in color; in color five pages please
+~ Color. | Color. | Di cuántas hojas.
+- Rainbow, please. | Arcoíris, por favor. | A color.
+> Ten pesos per page. | Diez pesos por hoja. | Di que serían cincuenta y paga.
++ So that's fifty pesos. Here you go. | Entonces son cincuenta. Aquí tiene. | Calculas y pagas. | fifty pesos here you are; ok fifty here you go
+~ Fifty. | Cincuenta. | Paga también.
+- That's five pesos. | Son cinco pesos. | Revisa la cuenta.
+> Thank you! Here are your pages. | ¡Gracias! Aquí están tus hojas.
+
+## taller-bici | A1 | 🔧 | Lleva tu bici al taller | En un taller de bicicletas
+papel: Tu bici tiene una llanta ponchada.
+meta: Explica el problema, pregunta el precio y cuándo está lista.
+con: Mechanic | 🧑‍🔧 | m
+vocab: flat tire = llanta ponchada; fix = arreglar; ready = lista; today = hoy; brakes = frenos
+> Hi! What's wrong with your bike? | ¡Hola! ¿Qué tiene tu bici? | Di que tiene una llanta ponchada.
++ It has a flat tire. | Tiene una llanta ponchada. | Vocabulario exacto. | the tire is flat; i have a flat tire
+~ Tire bad. | Llanta mal. | Usa «flat tire».
+- It's sad. | Está triste. | Explica el problema.
+> I can fix it. | Lo puedo arreglar. | Pregunta cuánto cuesta.
++ How much is it? | ¿Cuánto cuesta? | Correcto. | how much will it be; how much does it cost
+~ How much? | ¿Cuánto? | Completa.
+- How old are you? | ¿Cuántos años tiene? | Pregunta el precio.
+> Sixty pesos. | Sesenta pesos. | Pregunta cuándo está lista.
++ When will it be ready? | ¿Cuándo está lista? | Futuro con «will». | when can i pick it up; is it ready today
+~ Ready? | ¿Lista? | Arma la pregunta.
+- Can I ride it now? | ¿La puedo usar ya? | Pregunta cuándo.
+> In one hour. | En una hora. | Pide que revise también los frenos.
++ Can you check the brakes too? | ¿Puede revisar los frenos también? | Petición útil. | please check the brakes as well; could you look at the brakes
+~ Brakes. | Frenos. | Pide completo.
+- Can you paint it pink? | ¿La pinta de rosa? | Pide revisar frenos.
+> Sure, no extra charge. | Claro, sin costo extra.
+
+## contrasena-olvidada | A2 | 🔐 | Olvidaste tu contraseña | En el centro de cómputo de la escuela
+papel: No puedes entrar a la plataforma de la escuela.
+meta: Explica el problema, da tu matrícula y crea una nueva contraseña segura.
+con: IT assistant | 👨‍💻 | m
+vocab: password = contraseña; log in = entrar; student ID = matrícula; reset = restablecer; secure = seguro
+> Hi. What's the problem? | Hola. ¿Cuál es el problema? | Di que olvidaste tu contraseña.
++ I forgot my password and I can't log in. | Olvidé mi contraseña y no puedo entrar. | Problema claro. | i can't log in i forgot my password; i forgot my password
+~ Password. | Contraseña. | Arma la oración.
+- I forgot my computer. | Olvidé mi computadora. | Fue la contraseña.
+> What's your student ID? | ¿Cuál es tu matrícula? | Dicta 2026-0458.
++ It's two oh two six, oh four five eight. | Es 2026-0458. | Dictado claro. | 20260458; my student id is 2026 0458
+~ 2026. | 2026. | Dicta todo.
+- My ID is my face. | Mi matrícula es mi cara. | Da el número.
+> OK. I reset it. Now make a new password. | Va. La restablecí. Crea una nueva. | Pregunta qué debe tener.
++ What does it need to have? | ¿Qué debe tener? | Pregunta útil. | are there any rules for the password; what are the requirements
+~ Rules? | ¿Reglas? | Arma la pregunta.
+- Can it be 1234? | ¿Puede ser 1234? | Muy insegura.
+> At least eight characters, a number and a symbol. | Mínimo ocho caracteres, un número y un símbolo. | Di que ya la creaste y agradece.
++ Done! It works now. Thank you. | ¡Listo! Ya funciona. Gracias. | Confirmas. | it's working now thanks; done thank you
+~ OK. | Ok. | Confirma y agradece.
+- I'll write it on the wall. | La escribo en la pared. | No la compartas.
+> Great. Don't share it with anyone! | Bien. ¡No la compartas con nadie!
+
+## tecnico-internet | A2 | 📶 | No hay internet en casa | Llamas a tu compañía de internet
+papel: Desde ayer no hay internet en tu casa.
+meta: Explica el problema, di qué ya intentaste y pide una visita.
+con: Support agent | 👩‍💻 | f
+vocab: internet = internet; modem = módem; restart = reiniciar; light = foco; technician = técnico
+> Thank you for calling. How can I help? | Gracias por llamar. ¿En qué le ayudo? | Di que no tienes internet desde ayer.
++ I haven't had internet since yesterday. | No tengo internet desde ayer. | Presente perfecto con «since». | my internet stopped working yesterday; there's no internet since yesterday
+~ No internet. | No internet. | Agrega desde cuándo.
+- My internet is too fast. | Mi internet es muy rápido. | Explica el problema.
+> Did you restart the modem? | ¿Reinició el módem? | Di que sí, dos veces.
++ Yes, I restarted it twice. | Sí, lo reinicié dos veces. | Pasado regular. | yes two times; i've already restarted it twice
+~ Yes. | Sí. | Di cuántas veces.
+- What's a modem? | ¿Qué es un módem? | Sí lo reiniciaste.
+> What color is the light? | ¿De qué color es el foco? | Di que rojo.
++ It's red. | Es rojo. | Dato útil. | the light is red; red
+~ Red. | Rojo. | Bien.
+- It's my favorite color. | Es mi color favorito. | Di qué color.
+> Then we need to send a technician. | Entonces mandamos un técnico. | Pregunta cuándo puede ir.
++ When can the technician come? | ¿Cuándo puede venir el técnico? | Pregunta clave. | what day can he come; when will the technician arrive
+~ When? | ¿Cuándo? | Completa.
+- Can he come yesterday? | ¿Puede venir ayer? | Imposible.
+> Tomorrow between nine and one. | Mañana entre nueve y una.
+
+## devolver-pedido-app | A2 | 📦 | Tu pedido llegó incompleto | Por chat de voz con una app de entregas
+papel: Pediste comida y falta una bebida.
+meta: Explica qué falta, da tu número de pedido y acepta la solución.
+con: Support | 🧑‍💻 | m
+vocab: order = pedido; missing = falta; drink = bebida; refund = reembolso; credit = crédito
+> Hi! How can I help with your order? | ¡Hola! ¿Cómo le ayudo con su pedido? | Di que falta una bebida.
++ My order arrived, but a drink is missing. | Llegó mi pedido, pero falta una bebida. | «Is missing» = falta. | one drink is missing from my order; there's a drink missing
+~ No drink. | No bebida. | Usa «missing».
+- My drink is happy. | Mi bebida está feliz. | Di qué falta.
+> I'm sorry. What's your order number? | Lo siento. ¿Número de pedido? | 5-8-3-2.
++ It's 5-8-3-2. | Es 5-8-3-2. | Dato claro. | 5832; order number 5832
+~ 58... | 58... | Dicta todo.
+- I ate the number. | Me comí el número. | Da el número.
+> Which drink was it? | ¿Qué bebida era? | Una limonada grande.
++ A large lemonade. | Una limonada grande. | Preciso. | a big lemonade; it was a large lemonade
+~ Lemonade. | Limonada. | Agrega el tamaño.
+- All of them. | Todas. | Solo faltó una.
+> We'll refund 45 pesos to your card. | Le reembolsamos 45 pesos a su tarjeta. | Acepta y agradece.
++ That's fine, thank you. | Está bien, gracias. | Cierre. | ok thanks for your help; great thank you
+~ OK. | Ok. | Agradece.
+- I want a hundred. | Quiero cien. | Es lo justo.
+> Sorry again. Enjoy your meal! | Disculpe de nuevo. ¡Buen provecho!
+
+## banco-cuenta | A2 | 💳 | Abre una cuenta de banco | En una sucursal bancaria
+papel: Tienes 18 años y quieres abrir tu primera cuenta.
+meta: Di qué quieres, pregunta requisitos y si hay comisión.
+con: Bank teller | 👩‍💼 | f
+vocab: account = cuenta; open = abrir; requirements = requisitos; fee = comisión; debit card = tarjeta de débito
+> Good morning. How can I help? | Buenos días. ¿En qué le ayudo? | Di que quieres abrir una cuenta.
++ I'd like to open a bank account. | Quisiera abrir una cuenta de banco. | Frase exacta. | i want to open an account; i'd like to open a savings account
+~ Account. | Cuenta. | Arma la oración.
+- I'd like to open the bank. | Quiero abrir el banco. | Una cuenta.
+> Sure. Is it your first account? | Claro. ¿Es su primera cuenta? | Di que sí y pregunta requisitos.
++ Yes. What do I need? | Sí. ¿Qué necesito? | Directo. | yes what are the requirements; yes what documents do i need
+~ Yes. | Sí. | Pregunta requisitos.
+- No, I have a thousand. | No, tengo mil. | Es la primera.
+> Your ID and proof of address. | Su INE y comprobante de domicilio. | Pregunta si cobran comisión.
++ Is there a monthly fee? | ¿Cobran comisión mensual? | Pregunta importante. | do you charge a fee; are there any monthly fees
+~ Fee? | ¿Comisión? | Completa.
+- Is there free candy? | ¿Hay dulces gratis? | Pregunta por comisiones.
+> No fee for students. You also get a debit card. | Sin comisión para estudiantes. Y le damos tarjeta de débito. | Di que perfecto y entrega tus documentos.
++ Perfect. Here are my documents. | Perfecto. Aquí están mis documentos. | Acción clara. | great here's my id and proof of address; perfect here you go
+~ OK. | Ok. | Entrega los documentos.
+- I'll come back with my mom. | Vengo con mi mamá. | Ya tienes 18.
+> Thank you. This will take ten minutes. | Gracias. Tarda diez minutos.
+
+## reparar-celular | A2 | 🔨 | Repara la pantalla de tu celular | En un local de reparaciones
+papel: Se te cayó el celular y la pantalla se rompió.
+meta: Explica qué pasó, pregunta precio y tiempo, y pide que no borren tus datos.
+con: Technician | 👨‍🔧 | m
+vocab: screen = pantalla; cracked = estrellada; dropped = se me cayó; replace = cambiar; data = datos
+> Hi. What happened? | Hola. ¿Qué pasó? | Di que se te cayó y la pantalla se estrelló.
++ I dropped it and the screen cracked. | Se me cayó y se estrelló la pantalla. | Pasados correctos. | i dropped my phone and cracked the screen; the screen broke when i dropped it
+~ Screen broken. | Pantalla rota. | Explica qué pasó.
+- It jumped. | Saltó. | Explica.
+> I can replace the screen. | Puedo cambiar la pantalla. | Pregunta cuánto cuesta.
++ How much would that be? | ¿Cuánto sería? | Condicional cortés. | how much does it cost; what's the price
+~ Price? | ¿Precio? | Completa.
+- Can I have it free? | ¿Gratis? | Pregunta el precio.
+> Nine hundred pesos. It's ready in two hours. | Novecientos. Queda en dos horas. | Pregunta si vas a perder tus fotos.
++ Will I lose my photos? | ¿Voy a perder mis fotos? | Preocupación válida. | will my data be deleted; are my photos safe
+~ Photos? | ¿Fotos? | Arma la pregunta.
+- Will you look at my photos? | ¿Va a ver mis fotos? | Pregunta si se pierden.
+> No, your data stays safe. | No, sus datos quedan seguros. | Acepta.
++ Great, please go ahead. | Genial, adelante. | Aceptas. | ok please do it; perfect go ahead
+~ OK. | Ok. | Acepta claramente.
+- I'll fix it with tape. | Lo arreglo con cinta. | Acepta la reparación.
+> See you in two hours. | Nos vemos en dos horas.
+
+## estafa-telefono | B1 | 🚫 | Detecta una llamada falsa | Contestas una llamada sospechosa
+papel: Te llaman diciendo que ganaste un premio y piden tus datos.
+meta: Haz preguntas, no des datos y termina la llamada con firmeza.
+con: Caller | 🕴️ | m
+vocab: prize = premio; scam = estafa; bank details = datos bancarios; suspicious = sospechoso; hang up = colgar
+> Congratulations! You've won a new phone! | ¡Felicidades! ¡Ganó un celular nuevo! | Pregunta de qué empresa llaman.
++ Really? Which company are you calling from? | ¿En serio? ¿De qué empresa llama? | Verificas. | who are you calling from; what company is this
+~ Company? | ¿Empresa? | Arma la pregunta.
+- Wow! Send it now! | ¡Guau! ¡Mándelo ya! | Desconfía primero.
+> From PrizeWorld. We just need your card number for shipping. | De PrizeWorld. Solo necesitamos su número de tarjeta para el envío. | Di que no das datos bancarios por teléfono.
++ I don't give my bank details over the phone. | No doy mis datos bancarios por teléfono. | Regla de oro. | i never share card numbers on the phone; sorry i don't give that information by phone
+~ No card. | No tarjeta. | Arma la oración.
+- Sure, it's 4152... | Claro, es 4152... | ¡Nunca!
+> It's only for shipping. It's safe. | Es solo para el envío. Es seguro. | Di que suena sospechoso.
++ That sounds suspicious. A real prize doesn't need my card. | Suena sospechoso. Un premio real no necesita mi tarjeta. | Argumento claro. | that sounds like a scam; real prizes don't ask for card numbers
+~ Weird. | Raro. | Explica por qué.
+- OK, you convinced me. | Va, me convenció. | Es una estafa.
+> Your prize will expire in five minutes! | ¡Su premio vence en cinco minutos! | Termina la llamada con firmeza.
++ I'm not interested. Goodbye. | No me interesa. Adiós. | Firme y corto. | no thank you i'm hanging up; i'm not interested bye
+~ Bye. | Adiós. | Di que no te interesa.
+- Wait, let me get my card. | Espere, voy por mi tarjeta. | ¡No!
+> But... | Pero...
+
+## comprar-laptop-especificaciones | B1 | 💻 | Elige una laptop para la escuela | En una tienda de tecnología
+papel: Necesitas una laptop para estudiar programación, con presupuesto limitado.
+meta: Explica para qué la quieres, tu presupuesto y compara dos modelos.
+con: Sales assistant | 👨‍💼 | m
+vocab: budget = presupuesto; memory = memoria RAM; storage = almacenamiento; battery life = duración de batería; worth it = vale la pena
+> Hi! Looking for a laptop? | ¡Hola! ¿Busca laptop? | Di que sí, para programar.
++ Yes, I need one for programming classes. | Sí, necesito una para clases de programación. | Explicas el uso. | yes for my programming classes; i need a laptop to learn programming
+~ Programming. | Programación. | Arma la oración.
+- Yes, for my cat. | Sí, para mi gato. | Explica tu uso.
+> What's your budget? | ¿Cuál es su presupuesto? | Unos 12,000 pesos.
++ About twelve thousand pesos. | Unos doce mil pesos. | Cifra clara. | around 12,000; my budget is about twelve thousand
+~ Twelve. | Doce. | Di «thousand pesos».
+- Unlimited. | Ilimitado. | Sé realista.
+> This one has 8 GB of RAM; that one has 16 but costs 14,000. | Esta tiene 8 GB de RAM; aquella 16 pero cuesta 14,000. | Pregunta si 8 GB es suficiente para programar.
++ Is 8 GB enough for programming? | ¿8 GB es suficiente para programar? | Pregunta clave. | will 8 gigs be enough for coding; is eight gigabytes enough
+~ 8 OK? | ¿8 ok? | Arma la pregunta.
+- Is 8 GB a color? | ¿8 GB es un color? | Pregunta si alcanza.
+> For school, yes. For big projects, 16 is better. | Para la escuela, sí. Para proyectos grandes, mejor 16. | Pregunta por la batería de la primera.
++ How long does the battery last on the first one? | ¿Cuánto dura la batería de la primera? | Comparas otro factor. | what's the battery life of the cheaper one; how many hours does the battery last
+~ Battery? | ¿Batería? | Pregunta completa.
+- Does it come with a battery charger for my car? | ¿Trae cargador para el carro? | Pregunta la duración.
+> About ten hours. | Unas diez horas. | Decide la de 8 GB por precio y batería.
++ Then I'll take the first one. It fits my budget and the battery is great. | Entonces me llevo la primera. Entra en mi presupuesto y la batería es buena. | Decisión razonada. | i'll get the 8 gb one it's in my budget; the first one please good battery and price
+~ First one. | La primera. | Di por qué.
+- I'll take both. | Me llevo las dos. | Tienes presupuesto limitado.
+> Good choice. Let me get one from the back. | Buena elección. Le traigo una de atrás.
+
+## suscripcion-cancelar | B1 | 📺 | Cancela una suscripción | Por chat de voz con una plataforma de streaming
+papel: Te cobran una suscripción que ya no usas.
+meta: Pide cancelar, rechaza la oferta y confirma que no habrá más cobros.
+con: Agent | 👩‍💻 | f
+vocab: subscription = suscripción; cancel = cancelar; charge = cobro; discount = descuento; confirmation = confirmación
+> Hi! How can I help you today? | ¡Hola! ¿En qué le ayudo? | Di que quieres cancelar tu suscripción.
++ I'd like to cancel my subscription, please. | Quisiera cancelar mi suscripción, por favor. | Directo y cortés. | i want to cancel my subscription; please cancel my membership
+~ Cancel. | Cancelar. | Arma la oración.
+- I'd like more movies. | Quiero más películas. | Quieres cancelar.
+> I'm sorry to hear that. May I ask why? | Lamento oír eso. ¿Puedo preguntar por qué? | Di que ya no la usas.
++ I don't use it anymore. | Ya no la uso. | «Anymore» = ya no. | i'm not using it these days; i don't watch it anymore
+~ No use. | No uso. | Arma la oración.
+- Because you're annoying. | Porque usted es molesta. | Da una razón neutral.
+> We can offer you 50% off for three months. | Le ofrecemos 50 % de descuento tres meses. | Rechaza con amabilidad.
++ Thanks, but I'd still like to cancel. | Gracias, pero aun así quiero cancelar. | Firme y cortés. | no thank you i want to cancel anyway; thanks but please cancel it
+~ No. | No. | Agradece y confirma.
+- OK, I'll keep it. | Va, me quedo. | No la usas.
+> Done. Your subscription ends today. | Listo. Su suscripción termina hoy. | Pregunta si te cobrarán algo más.
++ Will I be charged anything else? | ¿Me van a cobrar algo más? | Voz pasiva útil. | will there be any more charges; are there any other charges
+~ More money? | ¿Más dinero? | Arma la pregunta.
+- Will you pay me? | ¿Me pagan? | Pregunta por cobros.
+> No. You'll get a confirmation email. | No. Le llegará un correo de confirmación.
+
+## mensaje-error-computadora | B1 | 🖥️ | Pide ayuda con un error | En el laboratorio de cómputo, con un compañero que sabe
+papel: Tu computadora muestra un error y no puedes guardar tu trabajo.
+meta: Describe el error, di qué estabas haciendo y sigue la solución.
+con: Diego | 🧑‍💻 | m
+vocab: error message = mensaje de error; save = guardar; full = lleno; storage = espacio; delete = borrar
+> What's up? | ¿Qué onda? | Di que te sale un error al guardar.
++ I get an error message when I try to save my work. | Me sale un error cuando intento guardar mi trabajo. | Describes con precisión. | there's an error when i save; it shows an error every time i save
+~ Error. | Error. | Di cuándo sale.
+- My computer hates me. | Mi compu me odia. | Describe el error.
+> What does it say? | ¿Qué dice? | Di que dice que el disco está lleno.
++ It says the disk is full. | Dice que el disco está lleno. | Lees el mensaje. | the message says disk full; it says there's no storage left
+~ Full. | Lleno. | Arma la oración.
+- It says hello. | Dice hola. | Lee el mensaje real.
+> What were you doing before? | ¿Qué hacías antes? | Di que descargaste unos videos para un proyecto.
++ I downloaded some videos for a project. | Descargué unos videos para un proyecto. | Contexto útil. | i was downloading videos for my project; i downloaded a lot of videos
+~ Videos. | Videos. | Arma la oración.
+- Nothing, I promise. | Nada, lo juro. | Sé honesto.
+> That's it. Delete the ones you don't need, or move them to a USB. | Eso es. Borra los que no necesites o pásalos a una memoria. | Di que los pasas a tu memoria.
++ I'll move them to my USB so I don't lose them. | Los paso a mi memoria para no perderlos. | Solución segura. | i'll copy them to my usb then delete them; good idea i'll move them to my usb
+~ USB. | Memoria. | Arma la oración.
+- I'll delete my project instead. | Mejor borro mi proyecto. | ¡No!
+> Good idea. Then try saving again. | Buena idea. Luego intenta guardar otra vez.
+
+## reclamo-garantia-celular | B2 | 📄 | Reclama una garantía | En un centro de servicio
+papel: Tu celular de ocho meses se apaga solo y tiene garantía de un año.
+meta: Explica el fallo, presenta pruebas, rechaza un cobro injusto y pide reparación sin costo.
+con: Service agent | 👨‍💼 | m
+vocab: warranty = garantía; defect = defecto; shut down = apagarse; liquid damage = daño por líquido; escalate = escalar
+> What seems to be the problem? | ¿Cuál parece ser el problema? | Explica que se apaga solo y tiene ocho meses.
++ It keeps shutting down on its own, and it's only eight months old. | Se apaga solo seguido y solo tiene ocho meses. | «Keeps + -ing» = no deja de. | it turns off by itself and it's eight months old; it shuts down randomly and it's under a year
+~ It turns off. | Se apaga. | Agrega cuánto tiempo tiene.
+- It's old and boring. | Está viejo y aburrido. | Describe el fallo.
+> Do you have the receipt? | ¿Tiene el recibo? | Muéstralo y menciona la garantía.
++ Yes, here's the receipt. It's still under warranty. | Sí, aquí está el recibo. Sigue en garantía. | Pruebas claras. | here's the receipt it's under warranty; yes and the warranty is valid for a year
+~ Receipt. | Recibo. | Menciona la garantía.
+- No, but trust me. | No, pero créame. | Muestra el recibo.
+> Our technician says there's some liquid damage, so there's a fee. | El técnico dice que hay daño por líquido, así que hay cobro. | Di que nunca se mojó y pide ver la evidencia.
++ It's never been wet. Could you show me the evidence? | Nunca se ha mojado. ¿Me puede mostrar la evidencia? | Firme y razonable. | that's not possible it never got wet can i see the proof; i disagree please show me where
+~ No water. | No agua. | Pide la evidencia.
+- Fine, I'll pay. | Va, pago. | Defiende tu caso.
+> The sensor is a bit pink... | El sensor está un poco rosa... | Pide que lo revise un supervisor.
++ That's not conclusive. I'd like a supervisor to review it, please. | Eso no es concluyente. Quiero que lo revise un supervisor. | Escalas con respeto. | can i speak to a supervisor about this; i'd like to escalate this please
+~ Boss. | Jefe. | Pide al supervisor con cortesía.
+- You're lying. | Está mintiendo. | Mejor escalar.
+> One moment, I'll get my supervisor. | Un momento, llamo a mi supervisor.
+
+## privacidad-redes | B2 | 🛡️ | Habla de privacidad en redes | Con tu hermano menor, en la sala
+papel: Tu hermano de 13 años publica todo en redes, incluso su ubicación.
+meta: Explícale el riesgo sin regañarlo, da ejemplos y acuerden reglas.
+con: Beto | 👦 | m
+vocab: privacy = privacidad; location = ubicación; strangers = desconocidos; settings = configuración; private account = cuenta privada
+> Look, I just posted a video from the park! | ¡Mira, acabo de subir un video del parque! | Pregunta si puso la ubicación.
++ Cool! Did you tag the location? | ¡Qué padre! ¿Pusiste la ubicación? | Empiezas sin regañar. | nice video did you add the location; cool is the location on
+~ Location? | ¿Ubicación? | Arma la pregunta.
+- Delete it right now! | ¡Bórralo ya! | Muy brusco.
+> Yeah, everyone does it. | Sí, todos lo hacen. | Explica que desconocidos pueden saber dónde estás.
++ The thing is, strangers can see exactly where you are. | Lo que pasa es que desconocidos pueden ver justo dónde estás. | Explicas el riesgo. | anyone can know where you are right now; strangers can find out where you hang out
+~ Dangerous. | Peligroso. | Explica por qué.
+- You're going to get kidnapped. | Te van a secuestrar. | Asusta sin explicar.
+> But my account is just for friends... | Pero mi cuenta es solo para amigos... | Pregunta si es privada.
++ Is it actually private? Let's check the settings together. | ¿De verdad es privada? Revisemos la configuración juntos. | Propones algo práctico. | let's look at your privacy settings; are you sure let's check together
+~ Check. | Revisa. | Propón revisarlo juntos.
+- I don't believe you. | No te creo. | Ayúdale a verificar.
+> Oh... it's public. | Ah... es pública. | Propón dos reglas: cuenta privada y ubicación después de irte.
++ Let's make it private, and only post the location after you leave. | Hazla privada y pon la ubicación solo cuando ya te fuiste. | Reglas concretas. | make it private and share places later; private account and post the location after
+~ Private. | Privada. | Agrega otra regla.
+- Just stop using the internet. | Deja el internet. | Poco realista.
+> OK, that makes sense. Thanks. | Va, tiene sentido. Gracias.
+
+## ia-tarea-debate | B2 | 🤖 | Debate sobre usar IA en las tareas | En un círculo de debate de la escuela
+papel: Debaten si se debe permitir la inteligencia artificial en las tareas.
+meta: Da tu postura con matices, responde un contraargumento y propone reglas.
+con: Debate partner | 👩‍🎓 | f
+vocab: artificial intelligence = inteligencia artificial; cheating = hacer trampa; tool = herramienta; critical thinking = pensamiento crítico; guidelines = lineamientos
+> I think AI should be banned from homework. It's just cheating. | Creo que hay que prohibir la IA en las tareas. Es hacer trampa. | Di que depende de cómo se use.
++ I see your point, but it depends on how it's used. | Entiendo tu punto, pero depende de cómo se use. | Matizas con respeto. | i understand but it depends on the use; that's fair but it depends how students use it
+~ Not always. | No siempre. | Explica.
+- You're wrong. | Estás mal. | Reconoce su punto primero.
+> How is it not cheating? | ¿Cómo no va a ser trampa? | Di que como herramienta puede explicar temas difíciles.
++ As a tool, it can explain difficult topics, like a tutor would. | Como herramienta puede explicar temas difíciles, como un tutor. | Comparación clara. | it can work like a tutor explaining hard things; used as a tool it helps you understand
+~ It helps. | Ayuda. | Explica cómo.
+- It does my homework so I can play. | Me hace la tarea y juego. | Eso sí es trampa.
+> But students will stop thinking for themselves. | Pero los alumnos dejarán de pensar por sí mismos. | Reconoce el riesgo y di que por eso se necesitan reglas.
++ That's a real risk, which is why we need clear guidelines. | Es un riesgo real; por eso necesitamos lineamientos claros. | Aceptas y propones. | you're right that's why we need rules; that's a risk so there should be guidelines
+~ Rules. | Reglas. | Reconoce el riesgo.
+- That's not my problem. | No es mi problema. | Responde el argumento.
+> What kind of guidelines? | ¿Qué tipo de lineamientos? | Propón decir cuándo se usó y explicar la respuesta en clase.
++ Students should say when they used it and be able to explain their answers in class. | Que digan cuándo la usaron y puedan explicar sus respuestas en clase. | Reglas concretas. | declare ai use and explain your work orally; say if you used ai and defend your answer
+~ Say it. | Decirlo. | Explica las reglas.
+- No rules, total freedom. | Sin reglas, libertad total. | Contradice lo que dijiste.
+> That's actually a fair middle ground. | La verdad es un punto medio justo.
+
+## brecha-digital | B2 | 🌐 | Propón un proyecto contra la brecha digital | En una reunión con la directora de la escuela
+papel: Muchos alumnos no tienen internet en casa y propones una solución.
+meta: Plantea el problema con datos, propone un plan y responde sobre costos.
+con: Principal | 👩‍🏫 | f
+vocab: digital divide = brecha digital; access = acceso; donate = donar; lab = laboratorio; sponsor = patrocinador
+> You wanted to discuss a project? | ¿Querías platicar un proyecto? | Di que un tercio del grupo no tiene internet en casa.
++ Yes. About a third of our class doesn't have internet at home. | Sí. Como un tercio del grupo no tiene internet en casa. | Problema con dato. | a third of us don't have internet at home; around one in three students has no internet
+~ No internet. | Sin internet. | Da el dato.
+- Yes, I want more holidays. | Sí, quiero más vacaciones. | Presenta el proyecto.
+> That's a serious problem. What do you propose? | Es un problema serio. ¿Qué propones? | Abrir el laboratorio de cómputo dos tardes por semana.
++ Opening the computer lab two afternoons a week, with student volunteers. | Abrir el laboratorio dos tardes a la semana con alumnos voluntarios. | Plan concreto. | open the lab twice a week after school with volunteers; keep the computer lab open two afternoons
+~ Open lab. | Abrir laboratorio. | Explica cuándo y quién.
+- Buy everyone a phone. | Comprar celular a todos. | Poco realista.
+> Who would supervise and pay the electricity? | ¿Quién supervisaría y pagaría la luz? | Di que un profesor voluntario y buscar un patrocinador local.
++ A volunteer teacher could supervise, and we could look for a local sponsor. | Un profe voluntario podría supervisar y buscaríamos un patrocinador local. | Respondes las dos dudas. | a teacher volunteer and a local business sponsor; we can ask a business to sponsor it
+~ Teacher. | Profesor. | Responde también los costos.
+- Nobody, it's free. | Nadie, es gratis. | Nada es gratis.
+> I like it. How would we measure success? | Me gusta. ¿Cómo mediríamos el éxito? | Propón contar asistencia y tareas entregadas.
++ We could track attendance and homework submission rates. | Podríamos medir asistencia y entrega de tareas. | Indicadores claros. | by counting attendance and homework delivered; tracking how many students come and turn in homework
+~ Count. | Contar. | Di qué contarías.
+- If people are happy. | Si la gente está feliz. | Muy vago.
+> Write it up and I'll present it to the parents' committee. | Escríbelo y lo presento al comité de padres.
+
+## centro-reciclaje-electronico | B2 | ♻️ | Pregunta cómo reciclar aparatos viejos | En un centro de acopio de electrónicos
+papel: Tienes un celular, cargadores y una laptop vieja.
+meta: Pregunta qué aceptan, cómo protegen tus datos y qué pasa con los materiales.
+con: Recycling worker | 🧑‍🏭 | m
+vocab: e-waste = basura electrónica; accept = aceptar; wipe = borrar; materials = materiales; recover = recuperar
+> Hi! Dropping off e-waste? | ¡Hola! ¿Viene a dejar electrónicos? | Pregunta si aceptan celulares, cargadores y laptops.
++ Yes. Do you accept phones, chargers and laptops? | Sí. ¿Aceptan celulares, cargadores y laptops? | Pregunta completa. | can i leave a phone chargers and a laptop; do you take laptops and phones
+~ Phone OK? | ¿Celular ok? | Pregunta por todo.
+- Do you accept homework? | ¿Aceptan tareas? | Pregunta por los aparatos.
+> Yes, all of them. | Sí, todo. | Pregunta qué pasa con tus datos de la laptop.
++ What happens to the data on my laptop? | ¿Qué pasa con los datos de mi laptop? | Preocupación válida. | how do you protect my data; is my information deleted
+~ My data? | ¿Mis datos? | Arma la pregunta.
+- Will you post my photos? | ¿Van a publicar mis fotos? | Pregunta por el borrado.
+> We wipe all hard drives, but we recommend you do it too. | Borramos los discos, pero recomendamos que usted lo haga también. | Di que ya la restauraste de fábrica.
++ I've already reset it to factory settings. | Ya la restauré de fábrica. | Muestras precaución. | i already did a factory reset; i reset it before coming
+~ Reset. | Restaurada. | Arma la oración.
+- I don't care about my data. | No me importan mis datos. | Mejor cuidarlos.
+> Perfect. | Perfecto. | Pregunta qué hacen con los materiales.
++ What do you do with the materials afterward? | ¿Qué hacen con los materiales después? | Curiosidad útil. | what happens to the metals and plastic; how are the materials recycled
+~ After? | ¿Después? | Pregunta completa.
+- Do you throw them in the river? | ¿Los tiran al río? | Pregunta en serio.
+> We recover metals like copper and gold, and the plastic is recycled. | Recuperamos metales como cobre y oro, y el plástico se recicla.
+
+## tienda-cerrada-app | B1 | 🍔 | Tu pedido se canceló | Llamas a un restaurante por un pedido de app
+papel: Tu pedido se canceló, pero ya te cobraron.
+meta: Explica el problema, da datos y pide que te devuelvan el dinero.
+con: Restaurant manager | 👩‍🍳 | f
+vocab: canceled = cancelado; charged = cobrado; refund = reembolso; bank statement = estado de cuenta; business days = días hábiles
+> Burger Hub, how can I help? | Burger Hub, ¿en qué le ayudo? | Di que te cancelaron el pedido pero sí te cobraron.
++ My order was canceled, but I was still charged. | Cancelaron mi pedido, pero sí me cobraron. | Voz pasiva útil. | they canceled my order but charged my card; my order got canceled and i paid anyway
+~ Cancel, money. | Cancelar, dinero. | Arma la oración.
+- I want more burgers. | Quiero más hamburguesas. | Explica el problema.
+> I'm sorry. When did you order? | Lo siento. ¿Cuándo pidió? | Hace una hora, a las siete.
++ About an hour ago, at seven. | Hace como una hora, a las siete. | Precisión. | at seven an hour ago; around seven o'clock
+~ Seven. | Siete. | Agrega «ago».
+- Tomorrow. | Mañana. | Ya pasó.
+> The kitchen closed early tonight. That's why. | La cocina cerró temprano. Por eso. | Pide el reembolso.
++ I understand. How can I get a refund? | Entiendo. ¿Cómo obtengo el reembolso? | Calma y acción. | ok how do i get my money back; i see can you refund me
+~ Money back? | ¿Dinero de regreso? | Usa «refund».
+- That's your problem. | Ese es su problema. | Pide la solución.
+> We'll process it today. It takes three to five business days. | Lo procesamos hoy. Tarda de tres a cinco días hábiles. | Pide un número de folio.
++ Could I have a reference number, just in case? | ¿Me da un número de folio, por si acaso? | Prudente. | can you give me a confirmation number; what's the reference number please
+~ Number? | ¿Número? | Pregunta completa.
+- I'll call every day. | Llamo diario. | Pide un folio.
+> Of course. It's BH-2207. | Claro. Es BH-2207.

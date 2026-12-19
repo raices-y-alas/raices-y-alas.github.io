@@ -1,0 +1,438 @@
+# Situaciones en inglés · Viajes y transporte (formato explicado en escuela.txt)
+
+## boleto-autobus | A1 | 🚌 | Compra un boleto de autobús | En la central de autobuses
+papel: Quieres ir a Guadalajara mañana.
+meta: Pide un boleto, di la hora y elige asiento.
+con: Ticket agent | 👩‍💼 | f
+vocab: ticket = boleto; one-way = sencillo; round trip = redondo; seat = asiento; window = ventanilla
+> Next, please! Where are you going? | ¡Siguiente, por favor! ¿A dónde va? | Di que a Guadalajara.
++ To Guadalajara, please. | A Guadalajara, por favor. | Destino claro. | one ticket to guadalajara please; i'm going to guadalajara
+~ Guadalajara. | Guadalajara. | Agrega «To… please».
+- I'm going home now. | Me voy a casa ahora. | Te pregunta tu destino del boleto.
+> One-way or round trip? | ¿Sencillo o redondo? | Pide redondo.
++ Round trip, please. | Redondo, por favor. | Vocabulario exacto. | a round trip ticket; round trip
+~ Two ways. | Dos caminos. | Se dice «round trip».
+- A round pizza. | Una pizza redonda. | Elige el tipo de boleto.
+> What time? Nine or eleven a.m.? | ¿A qué hora? ¿Nueve u once de la mañana? | Elige las nueve.
++ Nine a.m., please. | A las nueve, por favor. | Hora clara. | at nine please; the nine o'clock bus
+~ Nine. | Nueve. | Bien. Agrega «please».
+- Nine years. | Nueve años. | Te pregunta la hora.
+> Window or aisle seat? | ¿Ventanilla o pasillo? | Elige ventanilla.
++ Window, please. | Ventanilla, por favor. | Eliges con cortesía. | a window seat please; window
+~ Window yes. | Ventana sí. | Di «Window, please».
+- I want to open the window. | Quiero abrir la ventana. | Elige el asiento.
+> Here's your ticket. Have a good trip! | Aquí está su boleto. ¡Buen viaje!
+
+## taxi-destino | A1 | 🚕 | Toma un taxi | En la calle, en una ciudad nueva
+papel: Necesitas ir al museo de la ciudad.
+meta: Di a dónde vas, pregunta cuánto cuesta y paga.
+con: Taxi driver | 🧔 | m
+vocab: taxi = taxi; museum = museo; how much = cuánto; far = lejos; keep the change = quédese con el cambio
+> Hi! Where to? | ¡Hola! ¿A dónde? | Di que al museo de la ciudad.
++ To the city museum, please. | Al museo de la ciudad, por favor. | Destino y cortesía. | the city museum please; can you take me to the city museum
+~ Museum. | Museo. | Agrega «To the… please».
+- I'm from Mexico. | Soy de México. | Te pregunta a dónde vas.
+> OK! Get in. | ¡Va! Súbete. | Pregunta cuánto cuesta.
++ How much is it? | ¿Cuánto cuesta? | Mejor saberlo antes. | how much will it cost; how much to the museum
+~ Money? | ¿Dinero? | Pregunta: «How much is it?».
+- How old is the taxi? | ¿Qué edad tiene el taxi? | Pregunta el precio.
+> About eighty pesos. | Como ochenta pesos. | Pregunta si está lejos.
++ Is it far? | ¿Está lejos? | Pregunta simple y correcta. | is it far from here; how far is it
+~ Far? | ¿Lejos? | Completa: «Is it far?».
+- Is it fat? | ¿Está gordo? | «Far» es lejos.
+> No, fifteen minutes. ... Here we are! | No, quince minutos. ... ¡Ya llegamos! | Paga con cien y di que se quede con el cambio.
++ Here's one hundred. Keep the change. | Aquí tiene cien. Quédese con el cambio. | Expresión fija y amable. | keep the change thank you; here you go keep the change
+~ Money here. | Dinero aquí. | Di «Here's one hundred».
+- Change the car. | Cambie el coche. | «Change» aquí es el cambio de dinero.
+> Thank you! Enjoy the museum! | ¡Gracias! ¡Disfrute el museo!
+
+## metro-tarjeta | A1 | 🚇 | Recarga tu tarjeta del metro | En una estación del metro
+papel: Tu tarjeta del metro no tiene saldo.
+meta: Pide recargar, di cuánto y pregunta qué línea te lleva al centro.
+con: Station worker | 👨 | m
+vocab: card = tarjeta; top up = recargar; line = línea; downtown = centro; platform = andén
+> Hello. Can I help you? | Hola. ¿Le ayudo? | Di que quieres recargar tu tarjeta.
++ Yes, I want to top up my card. | Sí, quiero recargar mi tarjeta. | «Top up» = recargar. | i'd like to top up my card; can i put money on my card
+~ Card money. | Tarjeta dinero. | Usa «top up my card».
+- I want a new train. | Quiero un tren nuevo. | Quieres recargar.
+> How much? | ¿Cuánto? | Di cincuenta pesos.
++ Fifty pesos, please. | Cincuenta pesos, por favor. | Cantidad clara. | fifty please; fifty pesos
+~ Fifty. | Cincuenta. | Agrega «please».
+- Fifteen stations. | Quince estaciones. | Te pregunta cuánto dinero.
+> Done. Anything else? | Listo. ¿Algo más? | Pregunta qué línea va al centro.
++ Which line goes downtown? | ¿Qué línea va al centro? | «Which line» pregunta por una opción. | what line goes to downtown; how do i get downtown
+~ Downtown line? | ¿Línea centro? | Arma la pregunta con «Which».
+- I live downtown. | Vivo en el centro. | Pregunta por la línea.
+> Line two, the blue one. Platform B. | Línea dos, la azul. Andén B. | Agradece y repite el andén.
++ Thanks! Platform B. | ¡Gracias! Andén B. | Repetir ayuda a recordar. | thank you platform b; thanks line two platform b
+~ OK. | Ok. | Agradece.
+- Blue is my favorite color. | El azul es mi color favorito. | Agradece la información.
+> You're welcome. Have a nice day! | De nada. ¡Buen día!
+
+## estacion-tren | A1 | 🚆 | Encuentra tu tren | En una estación de tren
+papel: Tienes un boleto, pero no sabes en qué andén sale tu tren.
+meta: Pregunta el andén, la hora de salida y dónde comprar agua.
+con: Guard | 👮‍♀️ | f
+vocab: train = tren; platform = andén; leave = salir; ticket = boleto; shop = tienda
+> Good morning. Do you need help? | Buenos días. ¿Necesita ayuda? | Pregunta de qué andén sale el tren a Querétaro.
++ Yes. Which platform is the train to Querétaro? | Sí. ¿De qué andén sale el tren a Querétaro? | Pregunta clara. | where is the train to queretaro; which platform for queretaro
+~ Train Querétaro? | ¿Tren Querétaro? | Arma la pregunta completa.
+- Yes, I need a hug. | Sí, necesito un abrazo. | Pregunta por tu tren.
+> Platform four. | Andén cuatro. | Pregunta a qué hora sale.
++ What time does it leave? | ¿A qué hora sale? | «Leave» = salir un transporte. | when does it leave; what time is the train
+~ What time it go? | ¿A qué hora va? | Usa «What time does it leave?».
+- What time is it in Japan? | ¿Qué hora es en Japón? | Pregunta por tu tren.
+> At ten fifteen. You have twenty minutes. | A las diez y cuarto. Tiene veinte minutos. | Pregunta dónde puedes comprar agua.
++ Where can I buy some water? | ¿Dónde puedo comprar agua? | Pregunta útil. | is there a shop here; where can i get water
+~ Water where? | ¿Agua dónde? | Usa «Where can I buy…?».
+- I'm water. | Soy agua. | Pregunta dónde comprar.
+> There's a shop next to platform four. | Hay una tienda junto al andén cuatro. | Agradece.
++ Perfect, thank you very much! | ¡Perfecto, muchas gracias! | Cierre amable. | thanks a lot; great thank you
+~ OK. | Ok. | Agradece.
+- I don't like shops. | No me gustan las tiendas. | Agradece la ayuda.
+> You're welcome. Have a good trip! | De nada. ¡Buen viaje!
+
+## equipaje-perdido | A2 | 🧳 | Tu maleta no llegó | En el mostrador de equipaje del aeropuerto
+papel: Tu maleta no salió en la banda.
+meta: Reporta la maleta, descríbela y da tu teléfono.
+con: Airline agent | 👩‍✈️ | f
+vocab: suitcase = maleta; baggage claim = recogida de equipaje; describe = describir; wheels = ruedas; phone number = teléfono
+> Hello. How can I help you? | Hola. ¿En qué le ayudo? | Di que tu maleta no llegó.
++ My suitcase didn't arrive. | Mi maleta no llegó. | Pasado negativo correcto. | my bag didn't come out; i can't find my suitcase
+~ Suitcase no come. | Maleta no viene. | Usa «didn't arrive».
+- My suitcase is happy. | Mi maleta está feliz. | Reporta que no llegó.
+> I'm sorry. What does it look like? | Lo siento. ¿Cómo es? | Descríbela: grande, roja y con ruedas.
++ It's a big red suitcase with wheels. | Es una maleta grande y roja con ruedas. | Adjetivos en orden natural. | big and red with wheels; a large red suitcase with wheels
+~ Red, big. | Roja, grande. | Arma la descripción completa.
+- It looks like my mom. | Se parece a mi mamá. | Describe la maleta.
+> Does it have a name tag? | ¿Tiene etiqueta con nombre? | Di que sí, con tu nombre.
++ Yes, it has my name on it. | Sí, tiene mi nombre. | Respuesta clara. | yes it has a tag with my name; yes there's a name tag
+~ Yes name. | Sí nombre. | Completa la oración.
+- My name is Suitcase. | Me llamo Maleta. | Responde sobre la etiqueta.
+> Good. What's your phone number? | Bien. ¿Cuál es su teléfono? | Da tu número.
++ It's four, nine, two, five, five, five, one, two, three, four. | Es 492 555 1234. | Números uno por uno, claro. | four nine two five five five one two three four; my number is 492 555 1234
+~ Many numbers. | Muchos números. | Dicta tu número.
+- I don't have a phone, call my suitcase. | No tengo teléfono, llame a mi maleta. | Da un número real.
+> Thank you. We'll call you when we find it. | Gracias. Le llamamos cuando la encontremos.
+
+## renta-bicicleta | A2 | 🚴 | Renta una bicicleta | En un puesto de renta de bicis en la playa
+papel: Quieres pasear en bici una hora.
+meta: Pregunta el precio, pide un casco y pregunta a qué hora debes regresar.
+con: Bike rental | 🧑 | m
+vocab: rent = rentar; hour = hora; helmet = casco; lock = candado; return = regresar
+> Hi! Want to rent a bike? | ¡Hola! ¿Quieres rentar una bici? | Di que sí, por una hora.
++ Yes, for one hour, please. | Sí, por una hora, por favor. | Duración clara. | yes one hour please; i'd like a bike for one hour
+~ One hour. | Una hora. | Agrega «Yes… please».
+- Yes, for one year. | Sí, por un año. | Quieres una hora.
+> It's one hundred pesos per hour. | Son cien pesos la hora. | Pregunta si incluye casco.
++ Does it include a helmet? | ¿Incluye casco? | Pregunta de seguridad. | is a helmet included; do i get a helmet
+~ Helmet? | ¿Casco? | Completa la pregunta.
+- Does it include lunch? | ¿Incluye comida? | Pregunta por el casco.
+> Yes, and a lock too. | Sí, y también un candado. | Pregunta a qué hora debes regresar.
++ What time do I need to return it? | ¿A qué hora la tengo que regresar? | Pregunta con «need to». | when do i have to bring it back; what time should i return it
+~ Return when? | ¿Regresar cuándo? | Arma la pregunta.
+- What time is lunch? | ¿A qué hora es la comida? | Pregunta cuándo regresas la bici.
+> At four o'clock. Don't be late! | A las cuatro. ¡No llegues tarde! | Di que regresas a tiempo y paga.
++ I'll be back on time. Here's the money. | Regreso a tiempo. Aquí está el dinero. | Prometes y pagas. | i'll be on time here you go; ok i'll be back at four
+~ OK four. | Ok cuatro. | Se entiende. Hazlo completo.
+- I'm always late. | Siempre llego tarde. | No ayuda. Promete puntualidad.
+> Enjoy the ride! | ¡Disfruta el paseo!
+
+## pedir-direccion-turista | A2 | 🗺️ | Ayuda a un turista perdido | En la plaza principal de tu ciudad
+papel: Un turista te pide ayuda para llegar a la catedral.
+meta: Explica el camino, dile cuánto tarda y recomiéndale algo.
+con: Tourist | 🧑‍🦰 | m
+vocab: cathedral = catedral; straight = derecho; turn = dar vuelta; block = cuadra; walk = caminar
+> Excuse me, how do I get to the cathedral? | Disculpa, ¿cómo llego a la catedral? | Dile que siga derecho dos cuadras.
++ Go straight for two blocks. | Siga derecho dos cuadras. | Instrucción clara con «Go straight». | walk straight two blocks; go straight two blocks
+~ Straight two. | Derecho dos. | Agrega «blocks».
+- I don't know the cathedral, I live here. | No conozco la catedral, vivo aquí. | Ayúdale con el camino.
+> Two blocks. And then? | Dos cuadras. ¿Y luego? | Dile que dé vuelta a la izquierda.
++ Then turn left. It's on your right. | Luego vuelta a la izquierda. Está a su derecha. | Pasos completos. | then turn left and it's on the right; turn left you'll see it on the right
+~ Left. | Izquierda. | Agrega «turn» y dónde queda.
+- Then turn around and go home. | Luego dé la vuelta y váyase a casa. | Lo estás perdiendo.
+> Is it far? | ¿Está lejos? | Dile que son cinco minutos caminando.
++ No, it's about five minutes on foot. | No, son como cinco minutos a pie. | «On foot» = a pie. | five minutes walking; about a five minute walk
+~ Five minutes. | Cinco minutos. | Agrega «on foot» o «walking».
+- Yes, five hours. | Sí, cinco horas. | Exageras. Son cinco minutos.
+> Thanks! Anything else I should see? | ¡Gracias! ¿Algo más que deba ver? | Recomienda el teleférico.
++ You should try the cable car. The view is amazing! | Debería subirse al teleférico. ¡La vista es increíble! | Recomendación con «should». | the cable car has a great view; don't miss the cable car
+~ Cable car good. | Teleférico bueno. | Usa «You should try…».
+- Nothing, the city is boring. | Nada, la ciudad es aburrida. | Recomienda algo bonito.
+> Great tip! Thank you so much. | ¡Buen consejo! Muchas gracias.
+
+## asiento-avion | A2 | 💺 | Cambia de asiento en el avión | Dentro del avión, antes de despegar
+papel: Te separaron de tu hermano en el vuelo.
+meta: Pide con amabilidad a otro pasajero cambiar de asiento y agradece.
+con: Passenger | 👩 | f
+vocab: seat = asiento; swap = cambiar; brother = hermano; aisle = pasillo; window = ventanilla
+> Hi. Is everything OK? | Hola. ¿Todo bien? | Explica que tu hermano está sentado junto a ella.
++ Hi, my brother is sitting next to you. | Hola, mi hermano está sentado junto a usted. | Contexto antes de pedir. | my little brother is sitting next to you; that's my brother next to you
+~ Brother there. | Hermano ahí. | Arma la oración.
+- Hi, can I sit on you? | Hola, ¿me puedo sentar en usted? | Pide cambiar de asiento.
+> Oh, really? | ¿Ah, sí? | Pregunta si cambiaría de asiento contigo.
++ Would you mind swapping seats with me? | ¿Le molestaría cambiar de asiento conmigo? | «Would you mind…?» es muy cortés. | could we switch seats please; would you change seats with me
+~ Change seat, please. | Cambiar asiento, por favor. | Se entiende. «Would you mind…?» suena mejor.
+- Move, please. | Muévase, por favor. | Muy directo. Pídelo con cortesía.
+> Where is your seat? | ¿Dónde está su asiento? | Di que es el 14C, de pasillo.
++ It's 14C, an aisle seat. | Es el 14C, de pasillo. | Das número y tipo. | fourteen c on the aisle; it's an aisle seat fourteen c
+~ Fourteen. | Catorce. | Da el asiento completo.
+- It's at home. | Está en casa. | Da el número de tu asiento.
+> Sure, I like aisle seats. | Claro, me gustan los de pasillo. | Agradece mucho.
++ Thank you so much! That's very kind. | ¡Muchas gracias! Es muy amable. | Agradecimiento cálido. | thanks a lot you're very kind; thank you so much
+~ Thanks. | Gracias. | Puedes agradecer más.
+- Finally. | Por fin. | Suena grosero.
+> No problem. Have a good flight! | No hay problema. ¡Buen vuelo!
+
+## vuelo-retrasado | B1 | ⏰ | Tu vuelo se retrasa | En la sala de espera del aeropuerto
+papel: Tu vuelo se retrasó tres horas y pierdes tu conexión.
+meta: Explica el problema, pide otro vuelo y pregunta si te dan comida.
+con: Gate agent | 👨‍✈️ | m
+vocab: delayed = retrasado; connection = conexión; rebook = cambiar de vuelo; voucher = vale; boarding pass = pase de abordar
+> Next passenger, please. | Siguiente pasajero. | Explica que el retraso te hará perder tu conexión.
++ My flight is delayed and I'll miss my connection to Chicago. | Mi vuelo se retrasó y voy a perder mi conexión a Chicago. | Explicas causa y efecto. | because of the delay i'll miss my connecting flight; i'm going to miss my connection
+~ Flight late, connection bad. | Vuelo tarde, conexión mal. | Usa «I'll miss my connection».
+- I love waiting. | Me encanta esperar. | Explica tu problema.
+> Let me see... I can rebook you on the next flight at nine p.m. | Déjeme ver... Lo puedo pasar al siguiente vuelo a las nueve de la noche. | Pregunta si hay uno más temprano.
++ Is there anything earlier? | ¿Hay algo más temprano? | Comparativo útil. | is there an earlier flight; anything before nine
+~ More early? | ¿Más temprano? | Se dice «earlier».
+- Is there anything later? | ¿Hay algo más tarde? | Quieres llegar antes.
+> I'm afraid not. Nine p.m. is the earliest. | Me temo que no. Las nueve es lo más temprano. | Acepta y pregunta si dan vale de comida.
++ OK, I'll take it. Do you provide meal vouchers? | Va, lo tomo. ¿Dan vales de comida? | Aceptas y pides lo que te corresponde. | ok and can i get a food voucher; fine is there a meal voucher
+~ OK. Food free? | Ok. ¿Comida gratis? | Usa «meal voucher».
+- I'll take the plane home. | Me llevo el avión a casa. | Acepta el vuelo y pregunta por comida.
+> Yes, here's a voucher for twenty dollars. | Sí, aquí tiene un vale de veinte dólares. | Agradece y pide tu nuevo pase de abordar.
++ Thanks. Could I have my new boarding pass, please? | Gracias. ¿Me da mi nuevo pase de abordar? | Cierras lo necesario. | thank you can i get the new boarding pass; thanks and my boarding pass please
+~ Pass, please. | Pase, por favor. | Di «boarding pass».
+- Twenty dollars is nothing. | Veinte dólares no es nada. | Agradece.
+> Here you go. Sorry for the inconvenience. | Aquí tiene. Disculpe las molestias.
+
+## renta-auto | B1 | 🚗 | Renta un auto | En una agencia de renta de autos
+papel: Tu familia necesita un auto para un viaje de tres días.
+meta: Pide un auto, pregunta por el seguro, el combustible y dónde devolverlo.
+con: Agent | 👩‍💼 | f
+vocab: rental = renta; insurance = seguro; full tank = tanque lleno; drop off = entregar; mileage = kilometraje
+> Hello! Do you have a reservation? | ¡Hola! ¿Tiene reservación? | Di que no, pero quieres un auto por tres días.
++ No, but I'd like a car for three days. | No, pero quisiera un auto por tres días. | Claro y completo. | no but i need a car for three days; i don't have one but i want to rent a car for three days
+~ No. Car three days. | No. Auto tres días. | Arma la oración.
+- Yes, at a restaurant. | Sí, en un restaurante. | No es esa reservación.
+> We have a compact car. Would you like insurance? | Tenemos un compacto. ¿Quiere seguro? | Pregunta qué cubre el seguro.
++ What does the insurance cover? | ¿Qué cubre el seguro? | Preguntar antes de pagar es sensato. | what's included in the insurance; what does it cover
+~ Insurance what? | ¿Seguro qué? | Formula bien la pregunta.
+- I'm a good driver, so no questions. | Manejo bien, así que sin preguntas. | Mejor pregunta qué cubre.
+> It covers accidents and theft. It's twenty dollars a day. | Cubre accidentes y robo. Son veinte dólares al día. | Acepta y pregunta por el tanque de gasolina.
++ I'll take it. Does the car come with a full tank? | Lo tomo. ¿El auto viene con tanque lleno? | Aceptas y aclaras el combustible. | ok and is the tank full; i'll take the insurance is the tank full
+~ OK. Gas? | Ok. ¿Gasolina? | Arma la pregunta.
+- I'll take the theft. | Me llevo el robo. | Acepta el seguro, no el robo.
+> Yes, and please return it full. | Sí, y por favor regréselo lleno. | Pregunta si puedes entregarlo en el aeropuerto.
++ Can I drop it off at the airport? | ¿Lo puedo entregar en el aeropuerto? | «Drop off» = entregar. | can i return it at the airport; is it possible to drop it off at the airport
+~ Airport return? | ¿Aeropuerto regresar? | Usa «drop it off».
+- Can I keep it? | ¿Me lo puedo quedar? | Es renta.
+> Yes, there's no extra charge. Here are the keys. | Sí, sin costo extra. Aquí están las llaves.
+
+## aduana | B1 | 🛂 | Pasa por la aduana | En migración de un aeropuerto en Estados Unidos
+papel: Llegas de vacaciones a visitar a tus tíos.
+meta: Responde el motivo del viaje, cuánto tiempo te quedas, dónde y qué traes.
+con: Officer | 👮 | m
+vocab: purpose = motivo; stay = quedarse; declare = declarar; relatives = familiares; souvenirs = recuerdos
+> Passport, please. What's the purpose of your visit? | Pasaporte, por favor. ¿Cuál es el motivo de su visita? | Di que vienes de vacaciones a ver a tus tíos.
++ I'm here on vacation to visit my aunt and uncle. | Vengo de vacaciones a visitar a mis tíos. | Respuesta clara y honesta. | vacation visiting family; tourism i'm visiting my relatives
+~ Vacation, family. | Vacaciones, familia. | Arma la oración.
+- To get a new passport. | Para sacar un pasaporte nuevo. | Di el motivo real del viaje.
+> How long will you stay? | ¿Cuánto tiempo se quedará? | Dos semanas.
++ Two weeks. | Dos semanas. | Breve y exacto. | for two weeks; i'll stay for two weeks
+~ Two week. | Dos semana. | Plural: «weeks».
+- Forever. | Para siempre. | Respuesta preocupante. Di el tiempo real.
+> Where will you be staying? | ¿Dónde se va a hospedar? | En casa de tus tíos en Houston.
++ At my aunt and uncle's house in Houston. | En casa de mis tíos en Houston. | Posesivo compuesto correcto. | at my relatives' house in houston; with my aunt and uncle in houston
+~ Houston. | Houston. | Di en casa de quién.
+- In a tent at the airport. | En una tienda de campaña en el aeropuerto. | Da tu hospedaje real.
+> Do you have anything to declare? | ¿Trae algo que declarar? | Di que solo recuerdos y nada de comida.
++ No, just some souvenirs. No food. | No, solo unos recuerdos. Nada de comida. | Respuesta precisa. | nothing to declare only gifts; just souvenirs
+~ No. | No. | Está bien, pero aclarar ayuda.
+- Yes, I declare I'm hungry. | Sí, declaro que tengo hambre. | Habla de lo que traes.
+> All right. Welcome to the United States. | Muy bien. Bienvenido a Estados Unidos.
+
+## tour-reserva | B1 | 🏛️ | Reserva un recorrido | En la oficina de turismo
+papel: Quieres un recorrido por la ciudad para mañana con tu familia.
+meta: Pregunta horarios, duración, qué incluye y reserva para cuatro.
+con: Tourism agent | 🧑‍💼 | m
+vocab: tour = recorrido; guide = guía; include = incluir; entrance fee = entrada; book = reservar
+> Good morning! Interested in a tour? | ¡Buenos días! ¿Le interesa un recorrido? | Pregunta qué recorridos hay mañana.
++ Yes. What tours do you have tomorrow? | Sí. ¿Qué recorridos tienen mañana? | Pregunta directa. | yes what tours are there tomorrow; which tours are available tomorrow
+~ Tour tomorrow? | ¿Recorrido mañana? | Arma la pregunta.
+- No, I'm a tour. | No, soy un recorrido. | Pregunta por los recorridos.
+> There's a historic center tour at ten and a night tour at seven. | Hay recorrido del centro a las diez y nocturno a las siete. | Pregunta cuánto dura el de las diez.
++ How long is the morning tour? | ¿Cuánto dura el de la mañana? | Pregunta por duración. | how long does the ten o'clock tour take; how many hours is it
+~ Long morning? | ¿Largo mañana? | Usa «How long is…?».
+- How tall is the guide? | ¿Qué tan alto es el guía? | Pregunta por la duración.
+> About three hours, with a bilingual guide. | Unas tres horas, con guía bilingüe. | Pregunta si incluye las entradas a los museos.
++ Does it include museum entrance fees? | ¿Incluye las entradas a los museos? | Precisión útil. | are museum tickets included; does the price include the museums
+~ Museums free? | ¿Museos gratis? | Pregunta si están incluidas.
+- Does it include a nap? | ¿Incluye siesta? | Pregunta por las entradas.
+> Yes, two museums are included. | Sí, incluye dos museos. | Reserva para cuatro personas.
++ Great. I'd like to book it for four people. | Genial. Quiero reservar para cuatro personas. | «Book» = reservar. | please book four people; four people please
+~ Four people. | Cuatro personas. | Di que quieres reservar.
+- I'll book the guide for my house. | Reservo al guía para mi casa. | Reserva el recorrido.
+> Done! Meet at the main square at ten. | ¡Listo! Los vemos en la plaza principal a las diez.
+
+## conexion-perdida | B1 | 🔁 | Perdiste el autobús | En una terminal de autobuses de noche
+papel: Tu autobús se fue sin ti porque llegaste cinco minutos tarde.
+meta: Explica qué pasó, pregunta si puedes usar tu boleto en otro y cuándo sale.
+con: Terminal clerk | 👩 | f
+vocab: miss = perder (transporte); exchange = cambiar; fee = cargo; next = siguiente; overnight = nocturno
+> Good evening. What can I do for you? | Buenas noches. ¿En qué le ayudo? | Explica que perdiste tu autobús.
++ I just missed my bus to Monterrey. | Acabo de perder mi autobús a Monterrey. | «Just» = acabar de. | my bus to monterrey just left; i missed the bus to monterrey
+~ Bus gone. | Autobús ido. | Usa «I missed my bus».
+- I lost my bus somewhere. | Perdí mi autobús en algún lado. | «Miss» es perderlo por no llegar.
+> I'm sorry. Do you have your ticket? | Lo siento. ¿Tiene su boleto? | Di que sí y pregunta si puedes cambiarlo.
++ Yes. Can I exchange it for the next bus? | Sí. ¿Lo puedo cambiar por el siguiente autobús? | Pregunta concreta. | can i change it for another bus; can i use it on the next one
+~ Change ticket? | ¿Cambiar boleto? | Completa la pregunta.
+- Yes, but I'll keep it as a souvenir. | Sí, pero me lo quedo de recuerdo. | Pregunta si lo puedes cambiar.
+> Yes, but there's a fee of one hundred pesos. | Sí, pero hay un cargo de cien pesos. | Acepta y pregunta cuándo sale el siguiente.
++ That's fine. When does the next one leave? | Está bien. ¿Cuándo sale el siguiente? | Aceptas y preguntas. | ok what time is the next bus; fine when's the next one
+~ OK. Next? | Ok. ¿Siguiente? | Pregunta completa.
+- I won't pay, it's your fault. | No pago, es su culpa. | Llegaste tarde tú.
+> There's an overnight bus at eleven thirty. | Hay uno nocturno a las once y media. | Acepta ese autobús.
++ Perfect, I'll take the eleven thirty. | Perfecto, tomo el de las once y media. | Confirmas tu decisión. | ok the eleven thirty please; i'll take that one
+~ OK. | Ok. | Confirma cuál tomas.
+- Isn't there one at eleven twenty-nine? | ¿No hay uno a las once veintinueve? | Acepta el horario.
+> Here's your new ticket. Please be on time! | Aquí está su nuevo boleto. ¡Llegue a tiempo!
+
+## vuelo-sobrevendido | B2 | ✈️ | Te ofrecen ceder tu asiento | En la puerta de embarque
+papel: El vuelo está sobrevendido y la aerolínea busca voluntarios.
+meta: Pregunta qué compensación dan, negocia hotel y comida, y decide.
+con: Gate agent | 👩‍✈️ | f
+vocab: overbooked = sobrevendido; compensation = compensación; volunteer = voluntario; voucher = vale; accommodation = hospedaje
+> We're looking for volunteers to take a later flight. | Buscamos voluntarios para tomar un vuelo más tarde. | Pregunta qué compensación ofrecen.
++ What kind of compensation are you offering? | ¿Qué tipo de compensación ofrecen? | Pregunta clave antes de decidir. | what do i get if i volunteer; what's the compensation
+~ What I get? | ¿Qué recibo? | Usa «What compensation…?».
+- I'd like to volunteer at a hospital. | Quiero ser voluntario en un hospital. | Aquí es ceder tu asiento.
+> A two-hundred-dollar travel voucher and a seat tomorrow morning. | Un vale de viaje de doscientos dólares y un asiento mañana temprano. | Pregunta si incluyen hotel y comidas.
++ Would that include a hotel and meals tonight? | ¿Eso incluiría hotel y comidas esta noche? | Negocias lo necesario con cortesía. | do you cover the hotel and food; is accommodation included
+~ Hotel? | ¿Hotel? | Pregunta completa.
+- I'll sleep on the floor, no problem. | Duermo en el piso, no hay problema. | Pide lo que te corresponde.
+> Yes, hotel and dinner are included. | Sí, hotel y cena incluidos. | Pregunta si el vale tiene fecha de vencimiento.
++ Does the voucher have an expiration date? | ¿El vale tiene fecha de vencimiento? | Verificas la letra pequeña. | when does the voucher expire; how long is the voucher valid
+~ Voucher expire? | ¿Vale vencer? | Arma la pregunta.
+- Can I eat the voucher? | ¿Me puedo comer el vale? | Pregunta su vigencia.
+> It's valid for one year. | Es válido por un año. | Acepta como voluntario.
++ In that case, I'll volunteer. | En ese caso, me ofrezco. | Decides con claridad. | ok i'll do it; sounds good count me in
+~ OK. | Ok. | Di claramente que aceptas.
+- Never mind, I was joking. | Olvídelo, era broma. | Ya negociaste; decide en serio.
+> Thank you! Please wait at the counter for your documents. | ¡Gracias! Espere en el mostrador sus documentos.
+
+## mochilero-hostal-viaje | B2 | 🎒 | Planea una ruta con otro viajero | En el área común de un hostal
+papel: Conoces a una viajera que va a la misma región que tú.
+meta: Compartan planes, propón viajar juntos, divide gastos y acuerden la salida.
+con: Hannah | 👩‍🦰 | f
+vocab: itinerary = itinerario; split costs = dividir gastos; shared ride = viaje compartido; ruins = ruinas; depart = salir
+> So, where are you heading next? | ¿Y a dónde vas después? | Di que vas a las ruinas de Palenque.
++ I'm heading to the Palenque ruins, probably on Thursday. | Voy a las ruinas de Palenque, probablemente el jueves. | «Heading to» = dirigirse a. | i'm going to palenque on thursday; next i'm visiting the palenque ruins
+~ Palenque. | Palenque. | Responde con oración completa.
+- Heading to bed. | A dormir. | Te pregunta por tu viaje.
+> No way! Me too. How are you getting there? | ¡No puede ser! Yo también. ¿Cómo vas a llegar? | Propón compartir un taxi o auto.
++ Maybe we could share a ride and split the cost. | Podríamos compartir viaje y dividir el costo. | Propuesta práctica con «could». | we could share a car and split costs; why don't we share a taxi
+~ Together car. | Juntos auto. | Arma la propuesta.
+- I'm walking, it's only 800 kilometers. | Voy caminando, son solo 800 km. | Propón algo razonable.
+> That's a great idea. It's about 1,200 pesos for a driver. | Gran idea. Son unos 1,200 pesos con chofer. | Di que serían 600 cada quien y que te parece bien.
++ So 600 each. That sounds fair to me. | Entonces 600 cada quien. Me parece justo. | Calculas y aceptas. | that's 600 each sounds good; six hundred each works for me
+~ 600. | 600. | Explica que es por persona y que aceptas.
+- You pay 1,000, I pay 200. | Tú pagas 1,000, yo 200. | No es justo.
+> Perfect. What time should we leave? | Perfecto. ¿A qué hora salimos? | Propón salir a las siete para evitar el calor.
++ Let's leave at seven to avoid the heat. | Salgamos a las siete para evitar el calor. | Propuesta con razón. | how about seven before it gets hot; seven a m to avoid the heat
+~ Seven. | Siete. | Agrega por qué.
+- Let's leave at noon when it's hottest. | Salgamos al mediodía, cuando hace más calor. | Elige una hora mejor.
+> Deal. See you at the reception at seven! | Trato. ¡Nos vemos en recepción a las siete!
+
+## tren-clase | B2 | 🚄 | Pide un cambio de vagón | En un tren de larga distancia
+papel: Tu asiento está roto y el vagón es muy ruidoso; necesitas estudiar.
+meta: Explica el problema, pide cambio de asiento y negocia sin pagar extra.
+con: Conductor | 👨‍✈️ | m
+vocab: carriage = vagón; broken = roto; quiet car = vagón silencioso; upgrade = mejora de clase; extra charge = cargo extra
+> Tickets, please. | Boletos, por favor. | Entrega tu boleto y explica que tu asiento está roto.
++ Here you go. By the way, my seat is broken; it won't recline. | Aquí tiene. Por cierto, mi asiento está roto; no se reclina. | Explicas el problema concreto. | here's my ticket and my seat is broken; my seat won't recline
+~ Seat bad. | Asiento malo. | Describe la falla.
+- I don't have a ticket, but I have a seat. | No tengo boleto, pero sí asiento. | Entrega el boleto.
+> I'm sorry about that. Is there anything else? | Lo siento. ¿Algo más? | Di que también necesitas silencio para estudiar.
++ Also, I need to study, and this carriage is quite noisy. | Además necesito estudiar y este vagón es bastante ruidoso. | Das otra razón válida. | i need a quiet place to study; it's very loud and i have to study
+~ Noise. | Ruido. | Explica la situación completa.
+- Tell everyone to shut up. | Dígale a todos que se callen. | Pide una solución razonable.
+> There's a quiet car, but it's first class. | Hay un vagón silencioso, pero es de primera clase. | Pregunta si te podrían cambiar sin costo por el asiento roto.
++ Given the broken seat, could you move me there at no extra charge? | Dado el asiento roto, ¿me podría pasar ahí sin cargo extra? | Negocias con un argumento. | since my seat is broken can i move without paying more; could i upgrade for free because of the broken seat
+~ Free? | ¿Gratis? | Da tu argumento.
+- I'll pay whatever, I'm rich. | Pago lo que sea, soy rico. | No negocias.
+> That seems reasonable. Follow me, please. | Parece razonable. Sígame, por favor. | Agradece su ayuda.
++ Thank you, I really appreciate it. | Gracias, de verdad lo aprecio. | Agradecimiento formal. | thanks a lot i appreciate it; thank you that's very kind
+~ OK. | Ok. | Agradece.
+- About time. | Ya era hora. | Grosero.
+> My pleasure. Enjoy the quiet! | Con gusto. ¡Disfrute el silencio!
+
+## viaje-compartido-error | B2 | 📲 | El conductor te espera en otro lado | Por teléfono, con un conductor de app
+papel: Pediste un auto por app, pero el conductor está en la entrada equivocada.
+meta: Explica dónde estás, da una referencia, propón una solución y confirma.
+con: Driver | 🧑‍✈️ | m
+vocab: pickup = recoger; entrance = entrada; landmark = referencia; across from = enfrente de; meet = verse
+> Hi, I'm here at the pickup point, but I don't see you. | Hola, ya estoy en el punto, pero no te veo. | Explica que estás en la entrada norte, no en la principal.
++ I'm at the north entrance, not the main one. | Estoy en la entrada norte, no en la principal. | Aclaras con precisión. | i'm at the north gate not the main entrance; i'm waiting at the north entrance
+~ I'm in north. | Estoy en norte. | Di «north entrance».
+- I'm in my house. | Estoy en mi casa. | Di dónde esperas.
+> Hmm, I'm not sure where that is. | Mmm, no sé dónde es eso. | Da una referencia: enfrente de una farmacia verde.
++ It's across from a big green pharmacy. | Es enfrente de una farmacia verde grande. | Referencia útil con «across from». | there's a green pharmacy across the street; across from the green pharmacy
+~ Pharmacy green. | Farmacia verde. | Explica dónde está respecto a ti.
+- It's near something. | Está cerca de algo. | Muy vago.
+> There's a lot of traffic. It might take ten minutes. | Hay mucho tráfico. Podría tardar diez minutos. | Propón caminar tú a la esquina donde él puede parar.
++ I can walk to the corner where you can stop easily. | Puedo caminar a la esquina donde puedas parar fácil. | Solución que ahorra tiempo. | i'll walk to the corner to meet you; should i walk to the corner
+~ I walk. | Camino. | Explica a dónde.
+- Then just cancel, it's your fault. | Entonces cancela, es tu culpa. | Busca solución.
+> That works. I'm in a white car, plate RKT-218. | Funciona. Voy en un auto blanco, placas RKT-218. | Confirma y di qué traes puesto.
++ Got it. I'm wearing a red jacket. | Entendido. Traigo chamarra roja. | Confirmas y te identificas. | ok i'm in a red jacket; perfect look for a red jacket
+~ OK, red. | Ok, rojo. | Di qué traes de rojo.
+- I'm wearing invisible clothes. | Traigo ropa invisible. | Ayúdale a encontrarte.
+> Perfect. See you in two minutes. | Perfecto. Nos vemos en dos minutos.
+
+## ferry-isla | B2 | ⛴️ | Compra boletos del ferry | En el muelle, antes de ir a una isla
+papel: Vas con tus amigos a la isla y hay mal clima.
+meta: Pregunta por el estado del mar, horarios de regreso y políticas de reembolso.
+con: Ferry clerk | 👩 | f
+vocab: ferry = ferry; rough sea = mar picado; schedule = horario; refund policy = política de reembolso; cancel = cancelar
+> Hi! How many tickets? | ¡Hola! ¿Cuántos boletos? | Antes de comprar, pregunta si el ferry saldrá con este clima.
++ Before we buy, will the ferry run in this weather? | Antes de comprar, ¿saldrá el ferry con este clima? | Pregunta prudente. | is the ferry leaving with this weather; will it sail today
+~ Weather OK? | ¿Clima ok? | Pregunta si va a salir.
+- Five hundred. | Quinientos. | Primero pregunta por el clima.
+> Yes, but the sea might be rough. | Sí, pero el mar podría estar picado. | Pregunta a qué hora es el último ferry de regreso.
++ What time is the last ferry back? | ¿A qué hora es el último ferry de regreso? | Información clave. | when's the last return ferry; what time does the last one come back
+~ Last back? | ¿Último regreso? | Arma la pregunta completa.
+- What time is the first ferry to the moon? | ¿A qué hora sale el primero a la luna? | Pregunta por el regreso.
+> At six p.m. | A las seis de la tarde. | Pregunta qué pasa si cancelan por el clima.
++ What happens if it gets canceled because of the weather? | ¿Qué pasa si lo cancelan por el clima? | Preguntas por la política. | do we get a refund if it's canceled; what's your refund policy for bad weather
+~ Cancel, money? | ¿Cancelar, dinero? | Usa «refund».
+- Can I drive the ferry? | ¿Puedo manejar el ferry? | Pregunta por la cancelación.
+> You'd get a full refund or a ticket for another day. | Les daríamos reembolso completo o boleto para otro día. | Compra cuatro boletos redondos.
++ Great, four round-trip tickets, please. | Genial, cuatro boletos redondos, por favor. | Decides con todos los datos. | four round trip tickets please; we'll take four round trips
+~ Four. | Cuatro. | Di qué tipo de boleto.
+- Four one-way, we'll swim back. | Cuatro sencillos, regresamos nadando. | Peligroso. Pide redondos.
+> Here you are. Hold on tight on the way! | Aquí tienen. ¡Agárrense bien en el camino!
+
+## gasolinera-viaje | A2 | ⛽ | Para en la gasolinera | En una gasolinera en carretera
+papel: Vas de viaje en auto con tu familia y paran a cargar gasolina.
+meta: Pide llenar el tanque, pregunta por el baño y paga con tarjeta.
+con: Attendant | 👨‍🔧 | m
+vocab: fill up = llenar; tank = tanque; restroom = baño; card = tarjeta; receipt = recibo
+> Hi! How much gas? | ¡Hola! ¿Cuánta gasolina? | Pide que llene el tanque.
++ Fill it up, please. | Lleno, por favor. | Expresión exacta. | fill up the tank please; a full tank please
+~ All gas. | Toda gasolina. | Se dice «Fill it up».
+- One gas, please. | Una gasolina, por favor. | Pide tanque lleno.
+> Sure. Anything else? | Claro. ¿Algo más? | Pregunta dónde está el baño.
++ Where's the restroom, please? | ¿Dónde está el baño, por favor? | «Restroom» es lo común en lugares públicos. | is there a restroom here; where are the bathrooms
+~ Bathroom? | ¿Baño? | Pregunta completa.
+- Where's the bedroom? | ¿Dónde está la recámara? | Buscas el baño.
+> Behind the store. | Atrás de la tienda. | Pregunta si aceptan tarjeta.
++ Can I pay by card? | ¿Puedo pagar con tarjeta? | «By card» = con tarjeta. | do you accept cards; can i use my card
+~ Card OK? | ¿Tarjeta ok? | Arma la pregunta.
+- Can I pay with a smile? | ¿Puedo pagar con una sonrisa? | Pregunta por la tarjeta.
+> Yes. That's eight hundred pesos. | Sí. Son ochocientos pesos. | Paga y pide el recibo.
++ Here you go. Can I have a receipt? | Aquí tiene. ¿Me da el recibo? | Pides comprobante con cortesía. | here's my card and a receipt please; receipt please
+~ Receipt. | Recibo. | Agrega «Can I have…?».
+- Keep the receipt, I don't trust you. | Quédese el recibo, no confío en usted. | Grosero.
+> Here's your receipt. Drive safely! | Aquí está su recibo. ¡Maneje con cuidado!

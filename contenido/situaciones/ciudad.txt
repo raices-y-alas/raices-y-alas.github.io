@@ -1,0 +1,438 @@
+# Situaciones en inglés · La ciudad y direcciones (formato explicado en escuela.txt)
+
+## donde-banco | A1 | 🏦 | Busca un banco | En la calle, preguntas a una persona
+papel: Necesitas un cajero automático.
+meta: Pregunta dónde hay un banco, si está cerca y agradece.
+con: Woman | 👩 | f
+vocab: bank = banco; ATM = cajero; near = cerca; corner = esquina; next to = junto a
+> Hi. Can I help you? | Hola. ¿Te ayudo? | Pregunta si hay un banco cerca.
++ Yes, is there a bank near here? | Sí, ¿hay un banco cerca? | «Is there…?» para preguntar si existe. | is there an atm near here; where's the nearest bank
+~ Bank? | ¿Banco? | Arma la pregunta.
+- Yes, I'm a bank. | Sí, soy un banco. | Pregunta por el banco.
+> Yes, on the corner. | Sí, en la esquina. | Pregunta qué esquina.
++ Which corner? | ¿Cuál esquina? | Precisas. | which corner please; what corner
+~ Corner? | ¿Esquina? | Usa «Which».
+- What color is the corner? | ¿De qué color es la esquina? | Pregunta cuál.
+> That one, next to the pharmacy. | Esa, junto a la farmacia. | Pregunta si tiene cajero.
++ Does it have an ATM? | ¿Tiene cajero? | Pregunta útil. | is there an atm; does the bank have a cash machine
+~ ATM? | ¿Cajero? | Arma la pregunta.
+- Does it have a pool? | ¿Tiene alberca? | Pregunta por el cajero.
+> Yes, outside. | Sí, afuera. | Agradece.
++ Thank you very much! | ¡Muchas gracias! | Cierre amable. | thanks a lot; thank you
+~ OK. | Ok. | Agradece.
+- Bye. | Adiós. | Agradece primero.
+> You're welcome! | ¡De nada!
+
+## parada-autobus | A1 | 🚏 | Pregunta por el camión | En una parada de autobús
+papel: Quieres ir al centro comercial en camión.
+meta: Pregunta qué camión va, cuánto cuesta y dónde bajar.
+con: Young man | 🧑 | m
+vocab: bus = camión; mall = centro comercial; fare = pasaje; get off = bajarse; stop = parada
+> Hi. | Hola. | Pregunta qué camión va al centro comercial.
++ Hi. Which bus goes to the mall? | Hola. ¿Qué camión va al centro comercial? | Pregunta clara. | what bus goes to the mall; which bus do i take to the mall
+~ Bus mall? | ¿Camión centro comercial? | Arma la pregunta.
+- Hi, is this a bus? | Hola, ¿esto es un camión? | Pregunta cuál va.
+> The number twelve. | El número doce. | Pregunta cuánto cuesta.
++ How much is the fare? | ¿Cuánto es el pasaje? | «Fare» = pasaje. | how much does it cost; how much is the bus
+~ How much? | ¿Cuánto? | Completa la pregunta.
+- How old is the bus? | ¿Qué edad tiene el camión? | Pregunta el precio.
+> Twelve pesos. | Doce pesos. | Pregunta dónde te bajas.
++ Where do I get off? | ¿Dónde me bajo? | «Get off» = bajarse. | which stop do i get off at; where should i get off
+~ Where stop? | ¿Dónde parada? | Usa «get off».
+- Where do I get on the roof? | ¿Dónde me subo al techo? | Pregunta dónde bajarte.
+> At the last stop. | En la última parada. | Agradece.
++ Great, thanks a lot! | ¡Genial, muchas gracias! | Cierre amable. | thank you; thanks
+~ OK. | Ok. | Agradece.
+- That's too far. | Está muy lejos. | Agradece.
+> No problem. Here it comes! | ¡De nada! ¡Ahí viene!
+
+## parque-cercano | A1 | 🌳 | Busca un parque | Con un vecino, afuera de tu casa nueva
+papel: Te mudaste y quieres saber si hay un parque cerca para correr.
+meta: Pregunta por el parque, cómo llegar y si es seguro.
+con: Neighbor | 👴 | m
+vocab: park = parque; run = correr; safe = seguro; street = calle; straight = derecho
+> Hello! You're new here, right? | ¡Hola! Eres nuevo aquí, ¿verdad? | Di que sí y pregunta si hay un parque cerca.
++ Yes! Is there a park near here? | ¡Sí! ¿Hay un parque cerca? | Respondes y preguntas. | yes i am is there a park nearby; yes where's the nearest park
+~ Yes. Park? | Sí. ¿Parque? | Arma la pregunta.
+- No, I'm old here. | No, soy viejo aquí. | Responde y pregunta.
+> Yes, Hidalgo Park. | Sí, el parque Hidalgo. | Pregunta cómo llegar.
++ How do I get there? | ¿Cómo llego? | Frase clave. | how can i get there; which way is it
+~ How go? | ¿Cómo ir? | Usa «How do I get there?».
+- How do I get old? | ¿Cómo me hago viejo? | Pregunta el camino.
+> Go straight on this street for three blocks. | Sigue derecho por esta calle tres cuadras. | Pregunta si es seguro para correr.
++ Is it safe for running? | ¿Es seguro para correr? | Pregunta útil. | is it safe to run there; is it a safe park
+~ Safe? | ¿Seguro? | Completa.
+- Is it safe for swimming? | ¿Es seguro para nadar? | Quieres correr.
+> Yes, very safe in the morning. | Sí, muy seguro en la mañana. | Agradece y preséntate.
++ Thank you! I'm Sofía, by the way. | ¡Gracias! Por cierto, soy Sofía. | Cierre amable con presentación. | thanks my name is sofia; thank you nice to meet you i'm sofia
+~ Thanks. | Gracias. | Preséntate también.
+- I don't need neighbors. | No necesito vecinos. | Sé amable.
+> Nice to meet you, Sofía. I'm Don Luis. | Mucho gusto, Sofía. Soy don Luis.
+
+## mapa-museo | A1 | 🖼️ | Pregunta en el museo | En la entrada de un museo
+papel: Visitas un museo de ciencias con tu grupo.
+meta: Pregunta el precio, dónde están los dinosaurios y el baño.
+con: Museum guide | 👩‍🏫 | f
+vocab: ticket = boleto; student = estudiante; dinosaurs = dinosaurios; upstairs = arriba; downstairs = abajo
+> Welcome to the Science Museum! | ¡Bienvenidos al Museo de Ciencias! | Pregunta cuánto cuesta el boleto de estudiante.
++ How much is a student ticket? | ¿Cuánto cuesta el boleto de estudiante? | Pregunta precisa. | how much for students; what's the price for a student ticket
+~ Ticket? | ¿Boleto? | Pregunta el precio.
+- How much is a dinosaur? | ¿Cuánto cuesta un dinosaurio? | Pregunta por el boleto.
+> It's free with your student ID. | Es gratis con tu credencial. | Pregunta dónde están los dinosaurios.
++ Great! Where are the dinosaurs? | ¡Genial! ¿Dónde están los dinosaurios? | Natural. | where can we see the dinosaurs; where's the dinosaur room
+~ Dinosaurs? | ¿Dinosaurios? | Arma la pregunta.
+- Are the dinosaurs alive? | ¿Están vivos? | Pregunta dónde están.
+> Upstairs, on the second floor. | Arriba, en el segundo piso. | Pregunta dónde está el baño.
++ And where's the bathroom? | ¿Y dónde está el baño? | Pregunta útil. | where is the restroom; where are the bathrooms
+~ Bathroom? | ¿Baño? | Completa la pregunta.
+- Where's my bed? | ¿Dónde está mi cama? | Pregunta por el baño.
+> Downstairs, next to the café. | Abajo, junto a la cafetería. | Agradece.
++ Thank you so much! | ¡Muchas gracias! | Cierre. | thanks; thank you very much
+~ OK. | Ok. | Agradece.
+- Too many stairs. | Muchas escaleras. | Agradece.
+> Enjoy the museum! | ¡Disfruten el museo!
+
+## perdido-centro | A2 | 🧭 | Estás perdido en el centro | En una calle del centro histórico
+papel: Te separaste de tu grupo y no sabes dónde está la plaza de armas.
+meta: Explica que estás perdido, pide indicaciones y confirma el camino.
+con: Police officer | 👮‍♀️ | f
+vocab: lost = perdido; square = plaza; cross = cruzar; traffic light = semáforo; opposite = enfrente
+> Hello. Are you OK? | Hola. ¿Estás bien? | Di que estás perdido.
++ I'm lost. I'm looking for the main square. | Estoy perdido. Busco la plaza principal. | Explicas y dices qué buscas. | i think i'm lost where is the main square; i'm lost can you help me find the main square
+~ Lost. | Perdido. | Di qué buscas.
+- I'm the main square. | Soy la plaza principal. | Di que estás perdido.
+> Don't worry. Cross the street at the traffic light. | No te preocupes. Cruza la calle en el semáforo. | Pregunta qué haces después.
++ And then? | ¿Y luego? | Breve y natural. | what do i do next; and after that
+~ After? | ¿Después? | Usa «And then?».
+- And then I sleep? | ¿Y luego duermo? | Pregunta el siguiente paso.
+> Walk two blocks. The square is opposite the cathedral. | Camina dos cuadras. La plaza está enfrente de la catedral. | Repite para confirmar.
++ So, cross at the light, two blocks, opposite the cathedral. | Entonces cruzo en el semáforo, dos cuadras y enfrente de la catedral. | Confirmas todo. | cross two blocks and it's in front of the cathedral; ok at the light then two blocks
+~ Two blocks. | Dos cuadras. | Repite todo.
+- Behind the cathedral? | ¿Detrás de la catedral? | Es enfrente.
+> Exactly. | Exacto. | Agradece.
++ Thank you so much for your help! | ¡Muchas gracias por su ayuda! | Agradeces bien. | thanks for helping me; thank you very much
+~ Thanks. | Gracias. | Agrega «for your help».
+- I knew that. | Ya lo sabía. | Agradece.
+> You're welcome. Be careful! | De nada. ¡Cuídate!
+
+## biblioteca-publica | A2 | 📚 | Saca tu credencial de biblioteca | En la biblioteca pública
+papel: Quieres sacar libros de la biblioteca de tu ciudad.
+meta: Pide la credencial, da tus datos y pregunta cuántos libros puedes llevar.
+con: Librarian | 👨‍🏫 | m
+vocab: library card = credencial de biblioteca; proof of address = comprobante de domicilio; borrow = pedir prestado; return = devolver; due = vence
+> Hello. How can I help? | Hola. ¿En qué te ayudo? | Di que quieres sacar una credencial de biblioteca.
++ I'd like to get a library card. | Quisiera sacar una credencial de biblioteca. | Frase exacta. | can i get a library card; i want a library card please
+~ Card. | Credencial. | Di «library card».
+- I'd like to buy the library. | Quiero comprar la biblioteca. | Pide la credencial.
+> Sure. Do you have proof of address? | Claro. ¿Traes comprobante de domicilio? | Di que sí, un recibo de luz.
++ Yes, here's an electricity bill. | Sí, aquí tiene un recibo de luz. | Das lo que pide. | yes this electricity bill; yes i have a light bill
+~ Yes. | Sí. | Entrega el documento.
+- No, but I know where I live. | No, pero sé dónde vivo. | Entrega el recibo.
+> Perfect. Here's your card. | Perfecto. Aquí está tu credencial. | Pregunta cuántos libros puedes pedir.
++ How many books can I borrow? | ¿Cuántos libros puedo pedir prestados? | «Borrow» = pedir prestado. | how many books can i take; what's the limit for books
+~ Books? | ¿Libros? | Arma la pregunta.
+- How many books can I lend? | ¿Cuántos libros puedo prestar? | «Borrow», no «lend».
+> Up to five, for two weeks. | Hasta cinco, por dos semanas. | Pregunta qué pasa si lo devuelves tarde.
++ What if I return them late? | ¿Y si los devuelvo tarde? | Pregunta prudente. | is there a fine for late books; what happens if i'm late
+~ Late? | ¿Tarde? | Pregunta completa.
+- I'll never return them. | Nunca los voy a devolver. | No.
+> There's a small fine of two pesos a day. | Hay una pequeña multa de dos pesos al día.
+
+## farmacia-24h | A2 | 🌙 | Busca algo abierto en la noche | Por teléfono con un amigo que conoce la ciudad
+papel: Son las once de la noche y necesitas una farmacia abierta.
+meta: Pregunta qué hay abierto, cómo llegar y cuánto se hace caminando.
+con: Mateo | 🧑 | m
+vocab: open = abierto; 24 hours = 24 horas; avenue = avenida; walk = caminar; dark = oscuro
+> Hey, what's up? | Oye, ¿qué onda? | Pregunta si conoce una farmacia abierta a esta hora.
++ Do you know a pharmacy that's open now? | ¿Conoces una farmacia abierta ahorita? | Pregunta clara. | is there a pharmacy open at this time; do you know any open pharmacy
+~ Pharmacy open? | ¿Farmacia abierta? | Arma la pregunta.
+- Do you know a party now? | ¿Conoces una fiesta? | Buscas farmacia.
+> Yes, there's a 24-hour one on Reforma Avenue. | Sí, hay una de 24 horas en Av. Reforma. | Pregunta cómo llegar desde la escuela.
++ How do I get there from the school? | ¿Cómo llego desde la escuela? | Pregunta con punto de partida. | how can i get there from school; which way from the school
+~ How go? | ¿Cómo ir? | Completa.
+- Can you bring it to me? | ¿Me la traes? | Pregunta el camino.
+> Walk down Juárez and turn right at the gas station. | Baja por Juárez y da vuelta a la derecha en la gasolinera. | Pregunta cuánto tiempo caminando.
++ How long does it take on foot? | ¿Cuánto se hace a pie? | Pregunta precisa. | how long is the walk; how many minutes walking
+~ Long? | ¿Largo? | Arma la pregunta.
+- How long is the pharmacy? | ¿Qué tan larga es la farmacia? | Pregunta el tiempo.
+> About ten minutes. The street is well lit. | Como diez minutos. La calle está bien iluminada. | Agradece.
++ Great, thanks! I'll go now. | ¡Genial, gracias! Ya voy. | Cierre. | thanks a lot i'm going now; thank you
+~ OK. | Ok. | Agradece.
+- Too far, never mind. | Muy lejos, olvídalo. | Lo necesitas.
+> Text me when you get home. | Mándame mensaje cuando llegues a casa.
+
+## mercado-domingo | A2 | 🧺 | Recomienda el tianguis | Con un turista en la calle
+papel: Un turista pregunta qué puede hacer el domingo en tu ciudad.
+meta: Recomienda el tianguis, di dónde y a qué hora, y qué comprar.
+con: Tourist | 👱‍♀️ | f
+vocab: market = mercado; recommend = recomendar; handicrafts = artesanías; early = temprano; crowded = lleno
+> Hi! What can I do here on Sunday? | ¡Hola! ¿Qué puedo hacer aquí el domingo? | Recomienda el tianguis.
++ I recommend the Sunday market. | Le recomiendo el tianguis del domingo. | Recomendación clara. | you should go to the sunday market; the sunday market is great
+~ Market. | Mercado. | Arma la recomendación.
+- Sleep all day. | Dormir todo el día. | Recomienda algo.
+> Sounds fun! Where is it? | ¡Suena divertido! ¿Dónde es? | En la Avenida Hidalgo.
++ It's on Hidalgo Avenue. | Es en la Avenida Hidalgo. | «On» + calle. | on hidalgo avenue; it's on hidalgo
+~ Hidalgo. | Hidalgo. | Arma la oración.
+- It's in my house. | Es en mi casa. | Di dónde es.
+> What time should I go? | ¿A qué hora debo ir? | Temprano, porque se llena.
++ Go early, because it gets crowded. | Vaya temprano porque se llena. | Das razón. | early it's crowded later; go before ten it gets crowded
+~ Early. | Temprano. | Agrega por qué.
+- At midnight. | A medianoche. | Ya está cerrado.
+> What should I buy there? | ¿Qué debo comprar ahí? | Artesanías y fruta fresca.
++ Handicrafts and fresh fruit. | Artesanías y fruta fresca. | Recomendación concreta. | try the handicrafts and the fresh fruit; buy handicrafts and fruit
+~ Fruit. | Fruta. | Agrega otra cosa.
+- Nothing, it's ugly. | Nada, es feo. | Recomienda algo.
+> Thanks for the tip! | ¡Gracias por el consejo!
+
+## reportar-bache | B1 | 🕳️ | Reporta un bache | Por teléfono, con el municipio
+papel: Hay un bache enorme en tu calle que ya dañó varios autos.
+meta: Describe el problema, la ubicación, por qué es urgente y pide número de reporte.
+con: City hall | 👩‍💼 | f
+vocab: pothole = bache; report = reporte; damage = dañar; urgent = urgente; reference number = número de reporte
+> Public Works, how can I help? | Obras Públicas, ¿en qué le ayudo? | Di que quieres reportar un bache.
++ I'd like to report a pothole on my street. | Quiero reportar un bache en mi calle. | Propósito claro. | i want to report a big pothole; there's a pothole on my street
+~ Hole street. | Hoyo calle. | Usa «pothole».
+- I'd like to report my neighbor. | Quiero reportar a mi vecino. | Es el bache.
+> Where exactly is it? | ¿Dónde está exactamente? | Calle Morelos 45, frente a la tienda.
++ On Morelos Street, number forty-five, in front of the store. | En calle Morelos 45, frente a la tienda. | Ubicación precisa. | morelos forty five across from the store; in front of the store at morelos 45
+~ Morelos. | Morelos. | Da número y referencia.
+- Somewhere in the city. | En algún lado de la ciudad. | Da la ubicación exacta.
+> How big is it? | ¿Qué tan grande es? | Di que es enorme y ya dañó varios autos.
++ It's huge, and it has already damaged several cars. | Es enorme y ya dañó varios autos. | Presente perfecto para resultado. | it's very big and has damaged some cars; really big two cars got flat tires
+~ Big. | Grande. | Di qué daños ha hecho.
+- Big enough for a pool party. | Para una fiesta de alberca. | Responde en serio.
+> I see. We'll send a crew this week. | Ya veo. Mandamos cuadrilla esta semana. | Pide número de reporte.
++ Could I have a reference number, please? | ¿Me da un número de reporte? | Para dar seguimiento. | can you give me a report number; what's the reference number
+~ Number? | ¿Número? | Pregunta completa.
+- I'll call every hour. | Llamo cada hora. | Pide el número.
+> Sure, it's 8-4-1-7. | Claro, es 8-4-1-7.
+
+## voluntario-limpieza | B1 | 🧹 | Organiza una limpieza del barrio | En una junta de vecinos
+papel: Propones limpiar el parque del barrio un sábado.
+meta: Presenta la idea, responde dudas y consigue voluntarios.
+con: Mrs. Lee | 👩‍🦳 | f
+vocab: clean-up = limpieza; volunteers = voluntarios; gloves = guantes; trash bags = bolsas de basura; sign up = apuntarse
+> Does anyone have a proposal? | ¿Alguien tiene una propuesta? | Propón limpiar el parque el sábado.
++ I'd like to propose a park clean-up next Saturday. | Propongo una limpieza del parque el próximo sábado. | Propuesta formal. | what if we clean the park on saturday; i propose cleaning the park this saturday
+~ Clean park. | Limpiar parque. | Arma la propuesta.
+- I propose a nap. | Propongo una siesta. | Propón la limpieza.
+> Good idea. But who's going to bring the supplies? | Buena idea. ¿Pero quién trae el material? | Di que pedirás guantes y bolsas al municipio.
++ I can ask the city for gloves and trash bags. | Puedo pedirle al municipio guantes y bolsas. | Ofreces solución. | i'll ask city hall for gloves and bags; the city can give us gloves and bags
+~ Gloves, bags. | Guantes, bolsas. | Explica quién los consigue.
+- Everyone brings their own trash. | Cada quien trae su basura. | Al revés.
+> And what time would it be? | ¿Y a qué hora sería? | De nueve a doce, antes del calor.
++ From nine to twelve, before it gets too hot. | De nueve a doce, antes de que haga mucho calor. | Horario con razón. | nine to noon before the heat; from nine until twelve
+~ Nine. | Nueve. | Da el horario completo.
+- At three, in the hottest sun. | A las tres, con el sol más fuerte. | Mal horario.
+> Sounds good. How do people sign up? | Suena bien. ¿Cómo se apuntan? | Di que pasarás una hoja.
++ I'll pass around a sign-up sheet right now. | Paso ahorita una hoja para apuntarse. | Acción inmediata. | here's a sheet to sign up; i'll pass a list now
+~ Paper. | Papel. | Explica la hoja.
+- Nobody needs to sign up. | Nadie se tiene que apuntar. | Necesitas saber quién va.
+> Perfect. Put me down first! | ¡Perfecto! ¡Apúntame primero!
+
+## departamento-renta | B1 | 🏢 | Pregunta por un departamento | Por teléfono, por un anuncio de renta
+papel: Buscas un departamento pequeño cerca de la universidad.
+meta: Pregunta precio, qué incluye, la zona y pide una visita.
+con: Landlord | 🧔 | m
+vocab: rent = renta; utilities = servicios; deposit = depósito; neighborhood = colonia; viewing = visita
+> Hello? | ¿Bueno? | Di que llamas por el anuncio del departamento.
++ Hi, I'm calling about the apartment for rent. | Hola, llamo por el departamento en renta. | Inicio estándar. | hello i saw your ad for the apartment; i'm calling about the apartment
+~ Apartment. | Departamento. | Arma la oración.
+- Hi, I'm calling about my pizza. | Hola, llamo por mi pizza. | Es el anuncio.
+> Yes, it's still available. | Sí, sigue disponible. | Pregunta cuánto es la renta y si incluye servicios.
++ How much is the rent, and does it include utilities? | ¿Cuánto es la renta y incluye servicios? | Dos preguntas útiles. | what's the rent are utilities included; how much and are bills included
+~ How much? | ¿Cuánto? | Pregunta también por servicios.
+- Can I live there for free? | ¿Puedo vivir gratis? | Pregunta el precio.
+> Four thousand, water included. Electricity is separate. | Cuatro mil, con agua. La luz es aparte. | Pregunta cómo es la colonia.
++ What's the neighborhood like? | ¿Cómo es la colonia? | «What's… like?» pide descripción. | is it a safe neighborhood; what is the area like
+~ Neighborhood? | ¿Colonia? | Usa «What's… like?».
+- Does the neighborhood like me? | ¿Le caigo bien a la colonia? | Pregunta cómo es.
+> Quiet and safe, ten minutes from the university. | Tranquila y segura, a diez minutos de la universidad. | Pide verlo.
++ Could I come and see it this week? | ¿Podría ir a verlo esta semana? | Pides visita. | can i schedule a viewing; when can i see it
+~ See it? | ¿Verlo? | Arma la pregunta.
+- I'll rent it without seeing it. | Lo rento sin verlo. | Mejor verlo.
+> Sure. How about Thursday at five? | Claro. ¿Qué tal el jueves a las cinco?
+
+## transporte-publico-opinion | B1 | 🚌 | Opina sobre el transporte de tu ciudad | En una encuesta en la calle
+papel: Una encuestadora pregunta qué opinas del transporte público.
+meta: Di cómo te mueves, qué funciona, qué no, y propone una mejora.
+con: Surveyor | 👩‍💼 | f
+vocab: commute = trayecto diario; reliable = confiable; crowded = lleno; route = ruta; improve = mejorar
+> Hi! Do you have two minutes for a survey? | ¡Hola! ¿Tienes dos minutos para una encuesta? | Di que sí.
++ Sure, go ahead. | Claro, adelante. | Natural. | yes of course; sure no problem
+~ Yes. | Sí. | Bien.
+- No, I hate surveys, but OK. | No, odio las encuestas, pero va. | Suena raro.
+> How do you usually get to school? | ¿Cómo sueles llegar a la escuela? | En camión, unos cuarenta minutos.
++ I usually take the bus. It takes about forty minutes. | Normalmente en camión. Tarda unos cuarenta minutos. | Presente simple de hábito. | by bus around forty minutes; i take the bus it takes forty minutes
+~ Bus. | Camión. | Agrega cuánto tarda.
+- I fly. | Vuelo. | Responde en serio.
+> What do you think about the service? | ¿Qué opinas del servicio? | Barato, pero lleno y poco confiable.
++ It's cheap, but it's crowded and not very reliable. | Es barato, pero va lleno y no es muy confiable. | Opinión equilibrada. | affordable but crowded and often late; cheap but too crowded and unreliable
+~ Bad. | Malo. | Da detalles.
+- It's perfect, like a spaceship. | Es perfecto, como nave espacial. | Opina en serio.
+> What would you improve? | ¿Qué mejorarías? | Más camiones en hora pico y una app con horarios.
++ More buses at rush hour and an app with real-time schedules. | Más camiones en hora pico y una app con horarios en tiempo real. | Propuestas concretas. | more buses in rush hour and a schedule app; add buses at peak times and real time info
+~ More buses. | Más camiones. | Agrega otra idea.
+- Nothing, cancel all buses. | Nada, quiten todos los camiones. | No es mejora.
+> Great ideas. Thanks for your time! | Buenas ideas. ¡Gracias por tu tiempo!
+
+## ruido-vecinos | B1 | 🎶 | Pide a tu vecino que baje el volumen | En la puerta del vecino, de noche
+papel: Mañana tienes examen y tu vecino tiene música muy fuerte.
+meta: Preséntate, explica la situación con amabilidad y lleguen a un acuerdo.
+con: Neighbor | 🧑‍🦰 | m
+vocab: turn down = bajar el volumen; loud = fuerte; exam = examen; until = hasta; appreciate = agradecer
+> Oh, hi! Can I help you? | ¡Ah, hola! ¿Te ayudo? | Preséntate como el vecino de al lado.
++ Hi, I'm your next-door neighbor, Carlos. | Hola, soy tu vecino de al lado, Carlos. | Te presentas primero. | hello i live next door i'm carlos; hi i'm carlos from next door
+~ Neighbor. | Vecino. | Preséntate completo.
+- Hi, turn it off now! | ¡Hola, apágala ya! | Empieza con amabilidad.
+> Nice to meet you. | Mucho gusto. | Explica que mañana tienes examen y la música está fuerte.
++ Sorry to bother you, but I have an exam tomorrow and the music is a bit loud. | Perdón por molestar, pero mañana tengo examen y la música está algo fuerte. | Suavizas con «a bit». | i have an exam tomorrow could you turn it down; sorry the music is quite loud and i need to study
+~ Music loud. | Música fuerte. | Explica por qué te afecta.
+- Your music is horrible. | Tu música es horrible. | Critica el gusto, no el volumen.
+> Oh, sorry! It's my birthday party. | ¡Ay, perdón! Es mi fiesta de cumpleaños. | Felicítalo y pide que la baje un poco.
++ Happy birthday! Could you turn it down a little? | ¡Feliz cumpleaños! ¿La podrías bajar un poco? | Amable y concreto. | congrats could you lower it a bit; happy birthday would you mind turning it down
+~ Down, please. | Bájale, por favor. | Felicítalo antes.
+- Birthdays are stupid. | Los cumpleaños son tontos. | Sé amable.
+> Sure. We'll stop at eleven, OK? | Claro. Terminamos a las once, ¿va? | Acepta y agradece.
++ That's perfect. I really appreciate it. | Perfecto. Te lo agradezco mucho. | Cierre cordial. | great thanks a lot; thank you i appreciate it
+~ OK. | Ok. | Agradece.
+- Ten-thirty or I call the police. | Diez y media o llamo a la policía. | Ya cedió.
+> No problem. Good luck on your exam! | No hay problema. ¡Suerte en tu examen!
+
+## planeacion-urbana | B2 | 🏙️ | Debate sobre una ciclovía | En una consulta pública del municipio
+papel: El municipio propone una ciclovía en una avenida y hay opiniones divididas.
+meta: Da tu postura con razones, responde una objeción y propone un punto medio.
+con: Mr. Grant | 👨‍💼 | m
+vocab: bike lane = ciclovía; traffic = tráfico; parking = estacionamiento; emissions = emisiones; compromise = punto medio
+> Shop owners worry the bike lane will remove parking. What's your view? | A los comerciantes les preocupa perder estacionamiento. ¿Cuál es tu postura? | Di que apoyas la ciclovía por seguridad y contaminación.
++ I support it, because it would make cycling safer and reduce emissions. | La apoyo porque haría más seguro andar en bici y reduciría emisiones. | Postura con dos razones. | i'm in favor because it's safer and less polluting; i support it for safety and the environment
+~ I like bikes. | Me gustan las bicis. | Da razones concretas.
+- I don't care about the city. | No me importa la ciudad. | Participa con una postura.
+> But won't shops lose customers without parking? | ¿Pero no perderán clientes sin estacionamiento? | Responde que estudios muestran que los ciclistas compran más seguido.
++ Actually, studies show cyclists tend to shop locally more often. | De hecho, hay estudios que muestran que los ciclistas compran en el barrio más seguido. | Respondes con evidencia. | research suggests cyclists visit local shops more; cyclists often spend more in local stores
+~ Bikes buy too. | Bicis compran también. | Da la evidencia.
+- Shops don't matter. | Los negocios no importan. | Descalificas una preocupación real.
+> Interesting. But deliveries still need space. | Interesante. Pero las entregas necesitan espacio. | Propón zonas de carga en horarios fijos.
++ Then we could add loading zones with fixed delivery hours. | Entonces podríamos poner zonas de carga con horarios fijos. | Punto medio práctico. | what about loading zones at certain times; we could have delivery zones in the mornings
+~ Delivery zone. | Zona entrega. | Explica la propuesta.
+- Deliveries can use the bike lane. | Que usen la ciclovía. | Pone en riesgo a ciclistas.
+> That's a reasonable compromise. Anything else? | Es un punto medio razonable. ¿Algo más? | Sugiere una prueba piloto de seis meses.
++ Maybe a six-month pilot, so we can measure the results. | Quizá una prueba piloto de seis meses para medir resultados. | Propuesta basada en datos. | we could try it for six months and evaluate; a pilot program first to see the effects
+~ Try it. | Probarla. | Di cuánto tiempo.
+- Build it everywhere tomorrow. | Constrúyanla en todos lados mañana. | Poco realista.
+> Great idea. I'll include it in the report. | Gran idea. La incluyo en el reporte.
+
+## patrimonio-historico | B2 | 🏛️ | Defiende un edificio histórico | En una reunión con una constructora
+papel: Quieren demoler un edificio antiguo del centro para hacer estacionamiento.
+meta: Expresa tu preocupación, argumenta su valor y propone alternativas.
+con: Developer | 👔 | m
+vocab: demolish = demoler; heritage = patrimonio; restore = restaurar; tourism = turismo; alternative = alternativa
+> We plan to demolish the old building and build a parking lot. | Planeamos demoler el edificio antiguo y hacer un estacionamiento. | Expresa tu preocupación con respeto.
++ I'm concerned about that. That building is part of our heritage. | Me preocupa. Ese edificio es parte de nuestro patrimonio. | Firme y respetuoso. | i'm worried because it's a historic building; with respect that building is part of our history
+~ No demolish. | No demoler. | Explica tu preocupación.
+- You're destroying everything, you monsters. | Destruyen todo, monstruos. | Insultar cierra el diálogo.
+> But it's old and nobody uses it. | Pero es viejo y nadie lo usa. | Argumenta que restaurado atraería turismo.
++ If it were restored, it could attract tourism and new businesses. | Si lo restauraran, podría atraer turismo y negocios. | Segundo condicional útil. | restored it could bring tourists and businesses; a restoration could attract visitors
+~ Tourists come. | Turistas vienen. | Explica la idea completa.
+- Old things are always better. | Lo viejo siempre es mejor. | Argumento débil.
+> Restoring it is expensive. | Restaurarlo es caro. | Menciona apoyos de gobierno y fundaciones.
++ There are government grants and foundations that fund restorations. | Hay apoyos del gobierno y fundaciones que financian restauraciones. | Respondes la objeción. | you could apply for heritage grants; some foundations pay for restorations
+~ Money from government. | Dinero del gobierno. | Usa «grants».
+- Then pay it yourselves. | Entonces páguenlo ustedes. | Ofrece una alternativa real.
+> And where would the parking go? | ¿Y dónde iría el estacionamiento? | Propón un terreno vacío a dos cuadras.
++ There's an empty lot two blocks away that could work. | Hay un terreno vacío a dos cuadras que podría servir. | Alternativa concreta. | what about the empty lot nearby; the vacant lot two blocks away
+~ Other place. | Otro lugar. | Di cuál.
+- Nobody needs parking. | Nadie necesita estacionamiento. | Reconoce la necesidad.
+> We'll consider it. Can you send us your proposal in writing? | Lo consideraremos. ¿Nos manda su propuesta por escrito?
+
+## guia-turistas | B2 | 🗣️ | Da un recorrido corto | Frente a la catedral, con un grupo de turistas
+papel: Eres guía voluntario y presentas un lugar de tu ciudad.
+meta: Da la bienvenida, cuenta un dato histórico, responde una pregunta y recomienda algo.
+con: Tourist | 🧑‍🦳 | m
+vocab: built = construido; century = siglo; facade = fachada; carved = tallado; pink stone = cantera rosa
+> So, what's this building? | ¿Y qué es este edificio? | Di que es la catedral y que se construyó en el siglo XVIII.
++ This is the cathedral. It was built in the eighteenth century. | Es la catedral. Se construyó en el siglo XVIII. | Voz pasiva natural. | this cathedral was built in the 1700s; it's the cathedral built in the eighteenth century
+~ Cathedral, old. | Catedral, vieja. | Da el dato del siglo.
+- It's a mall. | Es un centro comercial. | Es la catedral.
+> It's beautiful. What's it made of? | Es hermosa. ¿De qué está hecha? | Di que de cantera rosa tallada a mano.
++ It's made of pink stone, carved by hand. | Está hecha de cantera rosa tallada a mano. | Descripción precisa. | it's hand carved pink stone; pink stone that was carved by hand
+~ Pink stone. | Piedra rosa. | Agrega que es tallada.
+- Chocolate. | Chocolate. | Responde en serio.
+> How long did it take to build? | ¿Cuánto tardaron en construirla? | Casi cincuenta años.
++ Almost fifty years. | Casi cincuenta años. | Dato claro. | it took nearly fifty years; about fifty years
+~ Fifty. | Cincuenta. | Agrega «years».
+- One afternoon. | Una tarde. | Imposible.
+> Amazing! What else should we see nearby? | ¡Increíble! ¿Qué más vemos cerca? | Recomienda el teleférico y el mercado.
++ You shouldn't miss the cable car and the old market next door. | No se pierdan el teleférico ni el mercado antiguo de al lado. | Recomendación natural. | i'd recommend the cable car and the market; don't miss the cable car and the market
+~ Cable car. | Teleférico. | Agrega otra recomendación.
+- Nothing, go home. | Nada, váyanse. | Recomienda algo.
+> Thank you! You're a great guide. | ¡Gracias! Eres un gran guía.
+
+## mudanza-nueva-ciudad | B2 | 📦 | Pide consejos para mudarte | Con una colega que vive en la ciudad a la que te mudas
+papel: Te mudas a Monterrey por estudios y no conoces a nadie.
+meta: Explica tu situación, pregunta por zonas, costos y cómo hacer amigos.
+con: Paula | 👩‍💼 | f
+vocab: move = mudarse; neighborhood = colonia; affordable = accesible; commute = trayecto; meet people = conocer gente
+> I heard you're moving here! | ¡Supe que te mudas aquí! | Confirma y di que necesitas consejos.
++ Yes! I'm moving for university, and I could really use some advice. | ¡Sí! Me mudo por la universidad y me vendrían bien unos consejos. | «Could use» = me vendría bien. | yes for school any advice would help; yes i'm moving and i need some tips
+~ Yes. Help. | Sí. Ayuda. | Arma la oración.
+- Yes, but I know everything already. | Sí, pero ya sé todo. | Pide consejos.
+> Sure. Where's your university? | Claro. ¿Dónde está tu universidad? | Al sur, cerca del Tec.
++ In the south, near the Tec. | Al sur, cerca del Tec. | Ubicación clara. | it's in the south close to the tec; south side by the tec
+~ South. | Sur. | Agrega referencia.
+- On the moon. | En la luna. | Responde en serio.
+> Then look in neighborhoods nearby; the commute can be awful. | Entonces busca colonias cerca; el trayecto puede ser horrible. | Pregunta cuáles son accesibles.
++ Which neighborhoods are affordable for students? | ¿Qué colonias son accesibles para estudiantes? | Pregunta específica. | where can students find cheap rent; which areas are affordable
+~ Cheap where? | ¿Barato dónde? | Usa «affordable».
+- Which one has a palace? | ¿Cuál tiene palacio? | Pregunta por accesibles.
+> Try Roma Sur or Tecnológico. Many students share houses there. | Busca en Roma Sur o Tecnológico. Muchos comparten casa. | Pregunta cómo conocer gente.
++ And how can I meet people when I get there? | ¿Y cómo conozco gente cuando llegue? | Pregunta abierta. | any tips for making friends; how do people meet new friends there
+~ Friends? | ¿Amigos? | Arma la pregunta.
+- I don't need friends. | No necesito amigos. | Pregunta en serio.
+> Join a club at school, and come to my running group on Sundays! | ¡Únete a un club y ven a mi grupo de correr los domingos!
+
+## permiso-evento-calle | B2 | 🎉 | Pide permiso para un evento en la calle | En la oficina del municipio
+papel: Tu escuela quiere cerrar una calle un sábado para una feria de ciencias.
+meta: Explica el evento, responde dudas de seguridad y pregunta por los trámites.
+con: Permits officer | 👩‍⚖️ | f
+vocab: permit = permiso; close = cerrar; street fair = feria en la calle; safety = seguridad; requirements = requisitos
+> How can I help you? | ¿En qué le ayudo? | Di que quieren un permiso para cerrar una calle por una feria de ciencias.
++ We'd like a permit to close a street for a school science fair. | Queremos un permiso para cerrar una calle por una feria de ciencias escolar. | Propósito claro. | we need permission to close a street for a science fair; our school wants to hold a science fair on the street
+~ Permit street. | Permiso calle. | Arma la oración.
+- We want to close the city. | Queremos cerrar la ciudad. | Solo una calle.
+> Which street and when? | ¿Qué calle y cuándo? | Calle Allende, el sábado 14, de nueve a dos.
++ Allende Street, on Saturday the 14th, from nine to two. | Calle Allende, el sábado 14, de nueve a dos. | Datos precisos. | allende on saturday the fourteenth nine to two; allende street saturday from nine until two
+~ Saturday. | Sábado. | Da calle, fecha y hora.
+- Every day forever. | Todos los días para siempre. | Da fechas reales.
+> How will you handle safety and traffic? | ¿Cómo manejarán la seguridad y el tráfico? | Di que tendrán vallas, voluntarios y un desvío señalado.
++ We'll have barriers, adult volunteers and a marked detour. | Tendremos vallas, voluntarios adultos y un desvío señalado. | Plan concreto. | there will be barriers volunteers and signs for the detour; barriers adult volunteers and a detour route
+~ Volunteers. | Voluntarios. | Explica el plan completo.
+- Cars can just drive slowly. | Los autos que pasen despacio. | Inseguro.
+> Good. What else do you need to know? | Bien. ¿Qué más necesita saber? | Pregunta qué requisitos y cuánto tarda el trámite.
++ What are the requirements, and how long does it take? | ¿Cuáles son los requisitos y cuánto tarda? | Dos preguntas clave. | what documents do we need and how long is the process; requirements and processing time please
+~ Papers? | ¿Papeles? | Pregunta requisitos y tiempo.
+- Can you approve it right now? | ¿Lo aprueba ahorita? | Pregunta el proceso.
+> A letter from the school and a map. It takes about ten days. | Una carta de la escuela y un mapa. Tarda unos diez días.
+
+## correo-paquete | A2 | 📮 | Manda un paquete | En la oficina de correos
+papel: Quieres mandar un regalo a tu prima en Estados Unidos.
+meta: Di qué quieres mandar y a dónde, elige el envío y pregunta cuándo llega.
+con: Postal clerk | 👨‍💼 | m
+vocab: package = paquete; send = mandar; express = exprés; regular = normal; arrive = llegar
+> Next! What can I do for you? | ¡Siguiente! ¿Qué le hago? | Di que quieres mandar este paquete a Texas.
++ I'd like to send this package to Texas. | Quiero mandar este paquete a Texas. | Claro. | i want to mail this package to texas; i need to send this to texas
+~ Package Texas. | Paquete Texas. | Arma la oración.
+- I'd like to send myself to Texas. | Quiero mandarme a mí a Texas. | El paquete.
+> Regular or express? | ¿Normal o exprés? | Pregunta cuál es la diferencia de precio.
++ What's the difference in price? | ¿Cuál es la diferencia de precio? | Preguntas antes de elegir. | how much is each one; how much more is express
+~ Price? | ¿Precio? | Arma la pregunta.
+- Express, I love trains. | Exprés, me encantan los trenes. | Pregunta el precio.
+> Regular is 300 pesos and express is 700. | Normal 300 y exprés 700. | Elige normal.
++ Regular, please. | Normal, por favor. | Decides. | the regular one please; i'll take regular
+~ Regular. | Normal. | Agrega «please».
+- Both, please. | Los dos, por favor. | Elige uno.
+> OK. Anything else? | Va. ¿Algo más? | Pregunta cuándo llega.
++ When will it arrive? | ¿Cuándo llega? | Futuro con «will». | how long will it take to arrive; when does it get there
+~ Arrive? | ¿Llega? | Completa la pregunta.
+- Will it arrive yesterday? | ¿Llega ayer? | Imposible.
+> In about two weeks. | En unas dos semanas.

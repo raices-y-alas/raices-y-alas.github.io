@@ -1,0 +1,419 @@
+# Situaciones en inglés · Comida y restaurantes (formato explicado en escuela.txt)
+
+## heladeria | A1 | 🍦 | Compra un helado | En una heladería
+papel: Tienes antojo de un helado después de clases.
+meta: Pide un sabor, elige cono o vaso y paga.
+con: Kim | 👩 | f
+vocab: ice cream = helado; flavor = sabor; cone = cono; cup = vaso; scoop = bola
+> Hi! What flavor would you like? | ¡Hola! ¿Qué sabor quieres? | Pide uno de chocolate.
++ Chocolate, please. | De chocolate, por favor. | Corto, claro y amable. | i'd like chocolate please; one chocolate please
+~ I want chocolate. | Quiero chocolate. | Se entiende. Suena más amable con «please».
+- I'm cold. | Tengo frío. | Te pregunta el sabor.
+> One scoop or two? | ¿Una bola o dos? | Pide dos bolas.
++ Two scoops, please. | Dos bolas, por favor. | Respuesta exacta. | two please; two scoops
+~ Two scoop. | Dos bola. | Casi: en plural es «scoops».
+- Two dollars. | Dos dólares. | Te pregunta cuántas bolas, no el precio.
+> In a cone or a cup? | ¿En cono o en vaso? | Elige cono.
++ In a cone, please. | En cono, por favor. | Eliges con cortesía. | a cone please; cone please
+~ Cone. | Cono. | Se entiende. Agrega «please».
+- Yes. | Sí. | Era una pregunta de opción: cono o vaso.
+> That's three dollars. | Son tres dólares. | Paga y agradece.
++ Here you go. Thank you! | Aquí tiene. ¡Gracias! | Natural al pagar. | here you are thanks; here's three dollars thank you
+~ Money. | Dinero. | Suena brusco. Di «Here you go».
+- That's too cheap. | Está muy barato. | No hace falta. Paga y agradece.
+> Thanks! Enjoy your ice cream! | ¡Gracias! ¡Disfruta tu helado!
+
+## panaderia | A1 | 🥐 | Compra pan en la panadería | En una panadería por la mañana
+papel: Tu mamá te mandó por pan para el desayuno.
+meta: Pide el pan, di cuántas piezas y pregunta el precio.
+con: Mr. Baker | 👨‍🍳 | m
+vocab: bread = pan; roll = bolillo; croissant = cuernito; how much = cuánto cuesta; bag = bolsa
+> Good morning! What can I get you? | ¡Buenos días! ¿Qué te doy? | Pide bolillos.
++ Good morning. I'd like some rolls, please. | Buenos días. Quisiera unos bolillos, por favor. | Saludas y pides con «I'd like». | some rolls please; i want some rolls please
+~ Rolls. | Bolillos. | Se entiende. Saluda y usa «I'd like».
+- I'm fine. | Estoy bien. | Te pregunta qué quieres comprar.
+> How many? | ¿Cuántos? | Pide seis.
++ Six, please. | Seis, por favor. | Respuesta exacta. | six rolls please; i'll take six
+~ Six roll. | Seis bolillo. | En plural: «six rolls».
+- Many. | Muchos. | Di un número exacto.
+> Anything else? | ¿Algo más? | Pide también dos cuernitos.
++ Yes, two croissants too. | Sí, también dos cuernitos. | «Too» agrega algo más. | and two croissants please; two croissants please
+~ Croissant. | Cuernito. | Di cuántos y en plural.
+- No, I'm hungry. | No, tengo hambre. | Si quieres algo más, pídelo.
+> Here you go. | Aquí tienes. | Pregunta cuánto es.
++ How much is it? | ¿Cuánto es? | La forma más común de preguntar el precio. | how much is that; how much do i owe you
+~ How much? | ¿Cuánto? | Se entiende. Completa: «How much is it?».
+- How old is it? | ¿Qué edad tiene? | «Old» es edad. Pregunta el precio con «How much».
+> It's forty pesos. Have a nice day! | Son cuarenta pesos. ¡Que tengas buen día!
+
+## puesto-tacos | A1 | 🌮 | Pide tacos en un puesto | En un puesto de tacos en la calle
+papel: Un turista te pide ayuda y tú pides tacos para los dos en inglés.
+meta: Pide los tacos, elige salsa y una bebida.
+con: Taco man | 👨‍🍳 | m
+vocab: taco = taco; spicy = picante; mild = suave; onion = cebolla; soda = refresco
+> Hello, my friend! How many tacos? | ¡Hola, amigo! ¿Cuántos tacos? | Pide cuatro tacos al pastor.
++ Four tacos al pastor, please. | Cuatro tacos al pastor, por favor. | Número, tipo y cortesía. | four pastor tacos please; four tacos please
+~ Tacos. | Tacos. | Di cuántos y de qué.
+- I'm four. | Soy cuatro. | Te pregunta cuántos tacos.
+> With onion and cilantro? | ¿Con cebolla y cilantro? | Dile que sí, con todo.
++ Yes, with everything. | Sí, con todo. | Expresión natural. | yes please; yes with onion and cilantro
+~ Yes everything. | Sí todo. | Casi: «with everything».
+- No, with my friend. | No, con mi amigo. | Te pregunta por la cebolla y el cilantro.
+> Spicy or mild salsa? | ¿Salsa picante o suave? | Pide la suave.
++ Mild, please. | Suave, por favor. | Eliges claro. | the mild one please; mild salsa please
+~ Not spicy. | No picante. | Se entiende. La palabra es «mild».
+- Salsa dancing? | ¿Baile de salsa? | Aquí salsa es la de los tacos.
+> Something to drink? | ¿Algo de tomar? | Pide dos refrescos.
++ Two sodas, please. | Dos refrescos, por favor. | Cantidad y bebida. | two sodas please; can i have two sodas
+~ Soda. | Refresco. | Di cuántos.
+- Something to eat. | Algo de comer. | Te pregunta por la bebida.
+> Coming right up! | ¡Enseguida!
+
+## comedor-escolar | A1 | 🍱 | En la fila del comedor | En el comedor de la escuela
+papel: Estás en la fila del comedor y la cocinera te pregunta qué quieres.
+meta: Elige el plato, el agua y pide una cuchara.
+con: Mrs. Ruiz | 👩‍🍳 | f
+vocab: rice = arroz; chicken = pollo; soup = sopa; water = agua; spoon = cuchara
+> Hi, honey. Chicken or soup today? | Hola, corazón. ¿Pollo o sopa hoy? | Elige pollo.
++ Chicken, please. | Pollo, por favor. | Eliges con cortesía. | the chicken please; i'd like chicken please
+~ Chicken. | Pollo. | Bien, pero agrega «please».
+- Yes, please. | Sí, por favor. | Es pregunta de opción. Elige uno.
+> With rice? | ¿Con arroz? | Di que sí, por favor.
++ Yes, please. | Sí, por favor. | Corto y amable. | yes with rice please; yes thank you
+~ Rice yes. | Arroz sí. | Se entiende. Mejor: «Yes, please».
+- I'm Rice. | Soy Arroz. | Te pregunta si quieres arroz.
+> What do you want to drink? | ¿Qué quieres tomar? | Pide agua de jamaica.
++ Hibiscus water, please. | Agua de jamaica, por favor. | Pides la bebida con cortesía. | i'd like hibiscus water please; water please
+~ Water. | Agua. | Se entiende. Agrega «please».
+- I want to eat. | Quiero comer. | Te pregunta qué quieres tomar.
+> Here's your tray. | Aquí está tu charola. | Pide una cuchara porque no hay.
++ Can I have a spoon, please? | ¿Me da una cuchara, por favor? | «Can I have…?» pide algo con cortesía. | could i have a spoon please; a spoon please
+~ Spoon. | Cuchara. | Suena brusco. Usa «Can I have…?».
+- I have a tray. | Tengo una charola. | Te falta la cuchara. Pídela.
+> Oh, sorry! Here you are. Enjoy your lunch! | ¡Ay, perdón! Aquí tienes. ¡Buen provecho!
+
+## pizza-telefono | A2 | 🍕 | Pide una pizza por teléfono | Por teléfono, desde tu casa
+papel: Quieres pedir una pizza a domicilio para tu familia.
+meta: Pide tamaño e ingredientes, da tu dirección y pregunta cuánto tarda.
+con: Pizza Planet | 🧑‍🍳 | m
+vocab: delivery = entrega a domicilio; large = grande; topping = ingrediente; address = dirección; how long = cuánto tiempo
+> Pizza Planet, how can I help you? | Pizza Planet, ¿en qué le ayudo? | Di que quieres pedir una pizza a domicilio.
++ Hi, I'd like to order a pizza for delivery. | Hola, quiero pedir una pizza a domicilio. | Explicas lo que quieres desde el inicio. | i want to order a pizza for delivery; i'd like a pizza delivered please
+~ Pizza, please. | Pizza, por favor. | Se entiende. Di que es para entrega.
+- How are you? | ¿Cómo estás? | Ve al grano: quieres pedir una pizza.
+> Sure. What size and toppings? | Claro. ¿De qué tamaño e ingredientes? | Pide una grande de pepperoni con champiñones.
++ A large pepperoni pizza with mushrooms, please. | Una grande de pepperoni con champiñones, por favor. | Tamaño e ingredientes en orden. | large with pepperoni and mushrooms; a large one with pepperoni and mushrooms please
+~ Big pizza pepperoni. | Pizza grande pepperoni. | Se entiende. Usa «large» y orden natural.
+- A small house, please. | Una casa chica, por favor. | No pides casas. Di tamaño e ingredientes.
+> Got it. What's the address? | Entendido. ¿Cuál es la dirección? | Da tu dirección: calle Juárez 25.
++ It's 25 Juárez Street. | Es la calle Juárez 25. | En inglés el número va antes de la calle. | twenty five juarez street; my address is 25 juarez street
+~ Juárez Street. | Calle Juárez. | Te falta el número.
+- I don't know. | No sé. | Necesitan tu dirección para llevarla.
+> Perfect. Your total is two hundred and fifty pesos. | Perfecto. Su total es de doscientos cincuenta pesos. | Pregunta cuánto tiempo tarda.
++ How long will it take? | ¿Cuánto tiempo va a tardar? | Pregunta natural sobre el tiempo de entrega. | how long does it take; when will it arrive
+~ Time? | ¿Tiempo? | Muy corto. Pregunta: «How long will it take?».
+- How long is the pizza? | ¿Qué tan larga es la pizza? | Pregunta por el tiempo, no por el tamaño.
+> About thirty minutes. Thanks for your order! | Como treinta minutos. ¡Gracias por su pedido!
+
+## alergia-restaurante | A2 | 🥜 | Avisa de una alergia | En un restaurante con tu familia
+papel: Eres alérgico al cacahuate y quieres pedir un platillo seguro.
+meta: Avisa de tu alergia, pregunta por un platillo y pide una opción sin cacahuate.
+con: Waiter | 🧑‍💼 | m
+vocab: allergic = alérgico; peanuts = cacahuates; dish = platillo; ingredients = ingredientes; safe = seguro
+> Are you ready to order? | ¿Listo para ordenar? | Primero avisa que eres alérgico al cacahuate.
++ Yes, but first, I'm allergic to peanuts. | Sí, pero antes: soy alérgico al cacahuate. | Avisar antes de pedir es lo correcto. | i'm allergic to peanuts; before i order i have a peanut allergy
+~ Peanuts bad for me. | Cacahuates malos para mí. | Se entiende. Usa «I'm allergic to peanuts».
+- I love peanuts! | ¡Me encantan los cacahuates! | Peligroso decir eso si eres alérgico.
+> Thanks for telling me. What would you like? | Gracias por avisarme. ¿Qué le gustaría? | Pregunta si el pollo con mole tiene cacahuate.
++ Does the chicken with mole have peanuts? | ¿El pollo con mole tiene cacahuate? | Pregunta con «Does… have…?». | is there peanut in the mole; does the mole have peanuts
+~ Mole peanuts? | ¿Mole cacahuates? | Se entiende. Arma la pregunta con «Does».
+- I want the chicken with peanuts. | Quiero el pollo con cacahuate. | ¡Eres alérgico! Pregunta si lo trae.
+> Yes, the mole has peanuts. I'm sorry. | Sí, el mole lleva cacahuate. Lo siento. | Pregunta qué platillo es seguro para ti.
++ What do you recommend that's safe for me? | ¿Qué me recomienda que sea seguro para mí? | Pides recomendación pensando en tu alergia. | which dish is safe; what can i eat without peanuts
+~ Other food. | Otra comida. | Se entiende. Pide una recomendación.
+- Then I'll have it anyway. | Entonces lo pido de todos modos. | No te arriesgues. Pide otra opción.
+> The grilled fish is a good choice. No peanuts at all. | El pescado a la parrilla es buena opción. Nada de cacahuate. | Pide el pescado.
++ Great, I'll have the grilled fish, please. | Genial, el pescado a la parrilla, por favor. | «I'll have» es la forma de ordenar. | i'll take the fish please; the grilled fish please
+~ Fish. | Pescado. | Se entiende. Usa «I'll have the fish».
+- I don't like grilled things. | No me gustan las cosas a la parrilla. | Te recomendó algo seguro. Acéptalo.
+> Excellent. I'll tell the chef about your allergy. | Excelente. Le aviso al chef de su alergia.
+
+## jugueria | A2 | 🥤 | Pide un licuado | En un puesto de jugos en el mercado
+papel: Quieres un licuado para el desayuno.
+meta: Pide un licuado, cambia un ingrediente y pide que sea para llevar.
+con: Rosa | 👩 | f
+vocab: smoothie = licuado; banana = plátano; strawberry = fresa; sugar = azúcar; to go = para llevar
+> Good morning! What would you like? | ¡Buenos días! ¿Qué te sirvo? | Pide un licuado de plátano.
++ A banana smoothie, please. | Un licuado de plátano, por favor. | Directo y cortés. | i'd like a banana smoothie; can i have a banana smoothie
+~ Banana, please. | Plátano, por favor. | Di que es licuado.
+- A banana phone. | Un teléfono plátano. | Pide un licuado.
+> With milk or with water? | ¿Con leche o con agua? | Elige leche.
++ With milk, please. | Con leche, por favor. | Eliges claro. | milk please; with milk
+~ Milk. | Leche. | Bien. Agrega «please».
+- Without me. | Sin mí. | No tiene sentido. Elige leche o agua.
+> It comes with sugar. Is that OK? | Lleva azúcar. ¿Está bien? | Pide que sea sin azúcar.
++ No sugar, please. | Sin azúcar, por favor. | Pides un cambio con cortesía. | without sugar please; can you make it without sugar
+~ Sugar no. | Azúcar no. | Orden más natural: «No sugar, please».
+- Yes, three spoons. | Sí, tres cucharadas. | Querías sin azúcar.
+> For here or to go? | ¿Para tomar aquí o para llevar? | Pídelo para llevar.
++ To go, please. | Para llevar, por favor. | Expresión fija. | to go; it's to go please
+~ For go. | Para ir. | La expresión es «to go».
+- I'm not going. | No me voy. | Elige: aquí o para llevar.
+> Here you go. That's thirty-five pesos. | Aquí tienes. Son treinta y cinco pesos.
+
+## mesero-equivocado | A2 | 🍝 | Te traen otro platillo | En un restaurante
+papel: Pediste espagueti, pero el mesero te trajo una hamburguesa.
+meta: Explica el error con amabilidad y pide tu platillo.
+con: Waitress | 👩‍💼 | f
+vocab: order = pedido; mistake = error; spaghetti = espagueti; burger = hamburguesa; wait = esperar
+> Here's your burger. Enjoy! | Aquí está su hamburguesa. ¡Disfrute! | Dile con amabilidad que tú no pediste eso.
++ Excuse me, I think this isn't my order. | Disculpe, creo que esto no es lo que pedí. | Señalas el error con cortesía. | sorry this isn't what i ordered; excuse me this is not my order
+~ No burger. | No hamburguesa. | Se entiende. Suaviza con «Excuse me…».
+- Thanks, it looks great! | ¡Gracias, se ve muy bien! | Pero no es lo que pediste.
+> Oh! What did you order? | ¡Ah! ¿Qué pidió? | Di que pediste espagueti.
++ I ordered the spaghetti. | Pedí el espagueti. | Pasado correcto de «order». | i asked for the spaghetti; i ordered spaghetti
+~ I order spaghetti. | Pido espagueti. | Usa pasado: «I ordered».
+- I want a pizza now. | Ahora quiero una pizza. | Pide lo que habías ordenado.
+> I'm so sorry. It will take ten more minutes. Is that OK? | Lo siento mucho. Tardará diez minutos más. ¿Está bien? | Dile que no hay problema, que esperas.
++ No problem, I can wait. | No hay problema, puedo esperar. | Respuesta amable y comprensiva. | that's ok i'll wait; sure no problem
+~ OK wait. | Ok esperar. | Se entiende. Mejor: «I can wait».
+- No, it's not OK, I'm leaving! | ¡No, no está bien, me voy! | Exagerado. Diez minutos es poco.
+> Thank you for your patience. Can I bring you something meanwhile? | Gracias por su paciencia. ¿Le traigo algo mientras? | Pide un poco de pan.
++ Some bread would be nice, thanks. | Un poco de pan estaría bien, gracias. | Pides con suavidad. | can i have some bread please; bread please
+~ Bread. | Pan. | Agrega cortesía.
+- Bring me the burger too. | Tráigame también la hamburguesa. | No era tuya.
+> Of course. Right away! | Claro. ¡Enseguida!
+
+## receta-amigo | A2 | 🍳 | Cocina con un amigo | En la cocina de tu casa
+papel: Tu amigo y tú preparan hot cakes, pero él no sabe cocinar.
+meta: Explica los ingredientes, los pasos y advierte que la sartén está caliente.
+con: Ben | 🧑 | m
+vocab: flour = harina; egg = huevo; mix = mezclar; pan = sartén; flip = voltear
+> I've never made pancakes. What do we need? | Nunca he hecho hot cakes. ¿Qué necesitamos? | Di que necesitan harina, leche y un huevo.
++ We need flour, milk, and one egg. | Necesitamos harina, leche y un huevo. | Lista clara de ingredientes. | flour milk and an egg; we need flour milk and eggs
+~ Flour, milk, egg. | Harina, leche, huevo. | Se entiende. Arma la oración con «We need».
+- We need a car. | Necesitamos un coche. | Habla de los ingredientes.
+> OK. What do I do first? | Bien. ¿Qué hago primero? | Dile que mezcle todo en un tazón.
++ First, mix everything in a bowl. | Primero, mezcla todo en un tazón. | «First» ordena los pasos. | mix everything in a bowl; first mix it all together
+~ Mix. | Mezcla. | Se entiende. Di dónde: «in a bowl».
+- First, eat the egg. | Primero, cómete el huevo. | ¡El huevo va en la mezcla!
+> Done! Now what? | ¡Listo! ¿Y ahora? | Dile que ponga un poco en la sartén y que tenga cuidado porque está caliente.
++ Put some in the pan. Be careful, it's hot! | Pon un poco en la sartén. ¡Cuidado, está caliente! | Instrucción y advertencia. | pour some in the pan careful it's hot; be careful the pan is hot
+~ Pan hot. | Sartén caliente. | Se entiende. Usa «Be careful, it's hot!».
+- Touch the pan to check. | Toca la sartén para ver. | ¡Se va a quemar! Adviértele.
+> When do I flip it? | ¿Cuándo le doy la vuelta? | Dile que cuando vea burbujas.
++ When you see bubbles on top. | Cuando veas burbujas arriba. | Respuesta precisa. | flip it when you see bubbles; when there are bubbles
+~ Bubbles. | Burbujas. | Completa: «When you see bubbles».
+- Never. | Nunca. | Se quemaría. Di cuándo voltearlo.
+> Wow, it looks perfect! You're a great teacher. | ¡Guau, se ve perfecto! Eres buen maestro.
+
+## reservar-mesa | B1 | 📞 | Reserva una mesa | Por teléfono, a un restaurante
+papel: Quieres celebrar el cumpleaños de tu mamá en un restaurante el sábado.
+meta: Reserva para seis personas, pide una mesa en la terraza y avisa que es cumpleaños.
+con: Host | 👩‍💼 | f
+vocab: reservation = reservación; table for = mesa para; terrace = terraza; available = disponible; celebrate = celebrar
+> Good afternoon, La Terraza. How may I help you? | Buenas tardes, La Terraza. ¿En qué le puedo ayudar? | Di que quieres reservar para el sábado.
++ Hi, I'd like to make a reservation for Saturday. | Hola, quisiera hacer una reservación para el sábado. | Fórmula estándar para reservar. | i want to book a table for saturday; i'd like to reserve a table for saturday
+~ Reservation Saturday. | Reservación sábado. | Se entiende. Usa «I'd like to make a reservation».
+- Is it Saturday today? | ¿Hoy es sábado? | Quieres reservar, no saber el día.
+> Of course. For how many people and at what time? | Claro. ¿Para cuántas personas y a qué hora? | Para seis personas a las siete de la noche.
++ For six people at seven p.m., please. | Para seis personas a las siete de la noche, por favor. | Das los dos datos que pidió. | six people at seven; a table for six at seven pm
+~ Six, seven. | Seis, siete. | Confuso. Di «six people at seven p.m.».
+- Seven people at six. | Siete personas a las seis. | Invertiste los números. Revisa.
+> We have a table available. Inside or on the terrace? | Hay una mesa disponible. ¿Adentro o en la terraza? | Pide la terraza si es posible.
++ On the terrace, if possible. | En la terraza, si es posible. | «If possible» suaviza la petición. | the terrace please; we'd prefer the terrace
+~ Terrace. | Terraza. | Agrega «please» o «if possible».
+- Both. | Las dos. | Elige una.
+> Done. Is it a special occasion? | Listo. ¿Es una ocasión especial? | Di que es el cumpleaños de tu mamá.
++ Yes, it's my mom's birthday. Could you bring a small cake? | Sí, es el cumpleaños de mi mamá. ¿Podrían traer un pastelito? | Informas y pides algo especial con cortesía. | yes it's my mother's birthday; it's my mom's birthday
+~ Birthday mom. | Cumpleaños mamá. | Se entiende. Usa el posesivo: «my mom's birthday».
+- No, just a normal dinner. | No, una cena normal. | Sí es especial: es su cumpleaños.
+> How lovely! We'll prepare a little surprise. See you on Saturday. | ¡Qué bonito! Les preparamos una sorpresa. Los vemos el sábado.
+
+## dividir-cuenta | B1 | 🧾 | Dividan la cuenta | En una cafetería con amigos
+papel: Comiste con dos amigos y llega la cuenta.
+meta: Propón cómo pagar, aclara lo que pediste y calcula la propina.
+con: Lily | 👩 | f
+vocab: bill = cuenta; split = dividir; tip = propina; each = cada uno; owe = deber
+> Here's the bill. How should we pay? | Aquí está la cuenta. ¿Cómo pagamos? | Propón que cada quien pague lo suyo.
++ How about each of us pays for what we ordered? | ¿Qué tal si cada quien paga lo que pidió? | Propuesta justa y clara. | let's each pay for our own food; why don't we pay separately
+~ Pay separate. | Pagar separado. | Se entiende. Usa «Let's pay separately».
+- You pay everything. | Tú paga todo. | Injusto. Propón algo equitativo.
+> Good idea. What did you have? | Buena idea. ¿Qué pediste tú? | Di que pediste un sándwich y un café.
++ I had a sandwich and a coffee. | Comí un sándwich y un café. | «I had» es natural para comida. | i ordered a sandwich and a coffee; a sandwich and a coffee
+~ Sandwich, coffee. | Sándwich, café. | Arma la oración: «I had a…».
+- I have a dog. | Tengo un perro. | Te pregunta qué comiste.
+> That's 120 pesos for you. And the tip? | Te toca 120 pesos. ¿Y la propina? | Propón dejar el diez por ciento cada uno.
++ Let's leave ten percent each. | Dejemos el diez por ciento cada uno. | «Let's» propone algo grupal. | ten percent each; let's each leave ten percent
+~ Tip ten. | Propina diez. | No queda claro si son pesos o porcentaje.
+- Tips are for waiters only. | Las propinas son solo para meseros. | Justo por eso hay que dejarla.
+> So you pay 132. Can you pay with card? | Entonces pagas 132. ¿Puedes con tarjeta? | Di que prefieres pagar en efectivo.
++ I'd rather pay in cash. | Prefiero pagar en efectivo. | «I'd rather» expresa preferencia. | i'll pay cash; i prefer to pay in cash
+~ Cash. | Efectivo. | Se entiende. Usa «I'd rather pay in cash».
+- I have no money. | No tengo dinero. | Entonces no podrías pagar tu parte.
+> Perfect, that makes it easier. | Perfecto, así es más fácil.
+
+## comida-casa-amigo | B1 | 🍲 | Come en casa de un amigo | En el comedor de la familia de tu amigo
+papel: La mamá de tu amigo extranjero te invitó a cenar un platillo que no conoces.
+meta: Agradece la invitación, pregunta qué es, da tu opinión con tacto y ofrece ayudar.
+con: Mrs. Wilson | 👩 | f
+vocab: casserole = guisado al horno; taste = probar; delicious = delicioso; recipe = receta; dishes = trastes
+> Welcome! I hope you're hungry. | ¡Bienvenido! Espero que tengas hambre. | Agradece la invitación.
++ Thank you for inviting me! It smells delicious. | ¡Gracias por invitarme! Huele delicioso. | Agradeces y halagas. | thanks for having me; thank you for the invitation
+~ Yes, hungry. | Sí, hambre. | Se entiende. Agradece la invitación.
+- Not really, I ate before. | No mucho, comí antes. | Puede sonar grosero. Agradece.
+> This is a tuna casserole. Have you tried it before? | Es un guisado de atún. ¿Lo has probado? | Di que no, pero que quieres probarlo.
++ No, I haven't, but I'd love to try it. | No, pero me encantaría probarlo. | Present perfect + entusiasmo. | no but i want to try it; never but i'd like to try
+~ No. | No. | Muy corto. Agrega que quieres probarlo.
+- Tuna? Gross. | ¿Atún? Guácala. | Muy grosero con quien cocinó.
+> What do you think? | ¿Qué te parece? | Di que está muy rico y pregunta qué lleva.
++ It's really tasty! What's in it? | ¡Está muy rico! ¿Qué lleva? | Opinión amable y curiosidad. | it's delicious what's in it; it's great what ingredients does it have
+~ Good. | Bueno. | Se entiende. Muestra más interés.
+- It needs more salt. Much more. | Le falta sal. Mucha más. | Crítica directa. Sé amable.
+> Tuna, pasta, cheese, and peas. I can give you the recipe. | Atún, pasta, queso y chícharos. Te puedo dar la receta. | Acepta y ofrece ayudar con los trastes.
++ I'd love that. Can I help you with the dishes? | Me encantaría. ¿Le ayudo con los trastes? | Aceptas y ofreces ayuda: muy educado. | yes please can i help wash the dishes; thank you let me help with the dishes
+~ OK. Dishes? | Ok. ¿Trastes? | Confuso. Ofrece ayudar completo.
+- No, I don't cook. | No, yo no cocino. | Aceptar la receta no te obliga a cocinar. Sé amable.
+> How kind! You're welcome here anytime. | ¡Qué amable! Eres bienvenido cuando quieras.
+
+## cafeteria-personalizada | B1 | ☕ | Personaliza tu bebida | En una cafetería de moda
+papel: Quieres una bebida fría, pero con cambios.
+meta: Pide la bebida, cambia la leche, pide menos hielo y da tu nombre.
+con: Barista | 🧑‍🍳 | m
+vocab: iced = frío; oat milk = leche de avena; less ice = menos hielo; size = tamaño; name = nombre
+> Hi there! What can I get started for you? | ¡Hola! ¿Qué te preparo? | Pide un latte frío mediano.
++ Can I get a medium iced latte, please? | ¿Me das un latte frío mediano, por favor? | Orden natural: tamaño, frío, bebida. | a medium iced latte please; i'd like a medium iced latte
+~ Latte cold medium. | Latte frío mediano. | Orden en inglés: «medium iced latte».
+- Can I get a job? | ¿Me das trabajo? | Pide tu bebida.
+> Sure. Regular milk? | Claro. ¿Leche normal? | Pide leche de avena.
++ Could I have oat milk instead? | ¿Podría ser con leche de avena? | «Instead» cambia una opción. | oat milk please; can you make it with oat milk
+~ No, oat. | No, avena. | Di «oat milk instead».
+- Yes, regular people. | Sí, gente normal. | Te pregunta por la leche.
+> No problem. Anything else? | Sin problema. ¿Algo más? | Pide poco hielo.
++ Yes, light ice, please. | Sí, poco hielo, por favor. | «Light ice» es la expresión usual. | less ice please; not too much ice please
+~ Ice little. | Hielo poco. | Se entiende. Di «light ice» o «less ice».
+- More coffee than coffee. | Más café que café. | No tiene sentido. Pide menos hielo.
+> Got it. Can I get a name for the order? | Va. ¿Me das un nombre para el pedido? | Di tu nombre.
++ It's Mariana. | Es Mariana. | Respuesta natural. | mariana; my name is mariana
+~ Mariana is name. | Mariana es nombre. | Basta con «It's Mariana».
+- No, it's a secret. | No, es secreto. | Lo necesitan para llamarte.
+> Thanks, Mariana! It'll be ready in a few minutes. | ¡Gracias, Mariana! Estará listo en unos minutos.
+
+## pedido-tarde | B1 | 🛵 | Tu pedido llegó tarde y frío | Por teléfono, con la app de comida
+papel: Tu comida tardó una hora y llegó fría.
+meta: Explica el problema, pide una solución y acepta un reembolso parcial.
+con: Support | 🎧 | f
+vocab: late = tarde; cold = frío; refund = reembolso; voucher = cupón; complaint = queja
+> Hello, you're speaking with Emma from customer support. | Hola, habla Emma de atención al cliente. | Explica que tu pedido llegó una hora tarde.
++ Hi, my order arrived an hour late. | Hola, mi pedido llegó con una hora de retraso. | Explicas el problema con precisión. | my food arrived one hour late; my order came an hour late
+~ Food late. | Comida tarde. | Se entiende. Da detalles.
+- Hi Emma, how's the weather? | Hola Emma, ¿qué tal el clima? | Ve al motivo de tu llamada.
+> I'm sorry to hear that. Was there anything else? | Lamento escuchar eso. ¿Hubo algo más? | Di que además llegó fría.
++ Yes, and the food was completely cold. | Sí, y la comida llegó totalmente fría. | «Completely» enfatiza el problema. | it was also cold; and it was cold
+~ Cold too. | Frío también. | Se entiende. Arma la oración.
+- No, everything was perfect. | No, todo perfecto. | ¡Llegó fría! Dilo.
+> I apologize. We can offer a voucher or a partial refund. | Le pido disculpas. Podemos dar un cupón o reembolso parcial. | Pide el reembolso parcial.
++ I'd prefer the partial refund, please. | Prefiero el reembolso parcial, por favor. | Eliges con cortesía. | the refund please; i'll take the partial refund
+~ Money back. | Dinero de vuelta. | Se entiende. Usa «refund».
+- I want both and a free car. | Quiero los dos y un coche gratis. | Exagerado. Elige una opción.
+> Done. You'll see it in three to five days. | Listo. Lo verá en tres a cinco días. | Agradece y pide que la próxima vez llegue a tiempo.
++ Thank you. I hope the next one arrives on time. | Gracias. Espero que el siguiente llegue a tiempo. | Cierras amable pero claro. | thanks for your help; thank you i hope it doesn't happen again
+~ OK. | Ok. | Agrega agradecimiento.
+- Five days is too long, forget it. | Cinco días es mucho, olvídalo. | Ya obtuviste una solución. Agradece.
+> We'll make sure of it. Have a good evening! | Nos aseguraremos. ¡Buena noche!
+
+## opciones-vegetarianas | B2 | 🥗 | Pide opciones vegetarianas | En un restaurante de cortes
+papel: Eres vegetariano y tus amigos eligieron un restaurante de carnes.
+meta: Explica tu dieta, pregunta si pueden adaptar un platillo y verifica los ingredientes.
+con: Server | 🧑‍💼 | m
+vocab: vegetarian = vegetariano; adapt = adaptar; broth = caldo; side dish = guarnición; substitute = sustituir
+> Have you decided? Our steaks are excellent. | ¿Ya decidieron? Nuestros cortes son excelentes. | Explica que eres vegetariano y preguntas qué opciones hay.
++ I'm vegetarian. What options do you have without meat? | Soy vegetariano. ¿Qué opciones tienen sin carne? | Explicas y preguntas en una respuesta. | i don't eat meat what can i order; do you have vegetarian options
+~ No meat for me. | Sin carne para mí. | Se entiende. Pregunta por las opciones.
+- I'll have the biggest steak. | Quiero el corte más grande. | Eres vegetariano.
+> We have a mushroom risotto, but it's made with chicken broth. | Tenemos un risotto de champiñones, pero lleva caldo de pollo. | Pregunta si lo pueden hacer con caldo de verduras.
++ Could the chef make it with vegetable broth instead? | ¿El chef podría hacerlo con caldo de verduras en su lugar? | Petición cortés con «Could… instead?». | can you use vegetable broth; is it possible to make it with vegetable broth
+~ Change the chicken. | Cambien el pollo. | Muy vago. Pide el sustituto concreto.
+- Chicken broth is fine, it's just water. | El caldo de pollo está bien, solo es agua. | No es vegetariano.
+> Let me check... Yes, the chef can do that. | Déjeme ver... Sí, el chef puede. | Pregunta si las guarniciones son vegetarianas.
++ Great. Are the side dishes vegetarian too? | Genial. ¿Las guarniciones también son vegetarianas? | Verificas todo el plato. | what about the sides; are the sides meat free
+~ And sides? | ¿Y guarniciones? | Se entiende. Pregunta si son vegetarianas.
+- I don't care about the sides. | No me importan las guarniciones. | Podrían llevar tocino. Pregunta.
+> The potatoes are cooked with bacon, but the salad is fine. | Las papas llevan tocino, pero la ensalada está bien. | Pide sustituir las papas por ensalada.
++ Then I'd like to substitute the potatoes for a salad. | Entonces quisiera cambiar las papas por ensalada. | Pides el cambio con formalidad. | can i have salad instead of potatoes; salad instead of potatoes please
+~ Salad, no potatoes. | Ensalada, sin papas. | Se entiende. Hazlo más amable.
+- Just remove the bacon from the potatoes. | Solo quiten el tocino de las papas. | Ya están cocinadas con él. Elige otra guarnición.
+> Perfect. One vegetarian risotto with salad. Thanks for letting us know. | Perfecto. Un risotto vegetariano con ensalada. Gracias por avisarnos.
+
+## chef-critica | B2 | 👨‍🍳 | Da tu opinión al chef | En un restaurante, al final de la cena
+papel: El chef sale a preguntarte por la comida. El postre te encantó, pero la sopa estaba muy salada.
+meta: Elogia lo bueno, menciona el problema con tacto y sugiere una mejora.
+con: Chef Laurent | 👨‍🍳 | m
+vocab: dessert = postre; salty = salado; balance = equilibrio; suggestion = sugerencia; honest = honesto
+> Good evening. How was everything tonight? | Buenas noches. ¿Qué tal todo esta noche? | Empieza con lo que más te gustó: el postre.
++ The dessert was outstanding. Honestly, the best I've had. | El postre estuvo extraordinario. Honestamente, el mejor que he probado. | Elogio concreto y sincero. | the dessert was amazing; i loved the dessert
+~ Good. | Bien. | Muy vago. Elogia algo concreto.
+- The soup was terrible. | La sopa estuvo horrible. | Empieza por lo positivo; luego, con tacto, lo demás.
+> Thank you! And the soup? | ¡Gracias! ¿Y la sopa? | Menciona con tacto que estaba un poco salada.
++ The flavor was great, but it was a bit too salty for me. | El sabor era muy bueno, pero un poco salada para mí. | «A bit… for me» suaviza la crítica. | it was a little salty for my taste; tasty but a bit salty
+~ Salty. | Salada. | Directo pero brusco. Suaviza.
+- I couldn't eat it, it was horrible. | No me la pude comer, era horrible. | Sin tacto. Suaviza y sé justo.
+> I appreciate your honesty. What would you change? | Agradezco su honestidad. ¿Qué cambiaría? | Sugiere servirla con limón o con menos sal.
++ Maybe a little less salt, or a squeeze of lime to balance it. | Tal vez un poco menos de sal, o un chorrito de limón para equilibrar. | Sugerencia concreta y constructiva. | perhaps less salt and some lime; a bit less salt would balance it
+~ Less salt. | Menos sal. | Bien. Explica un poco más.
+- Change the chef. | Cambie de chef. | Grosero. Da una sugerencia útil.
+> That's a good idea. We'll try it. Would you come back? | Buena idea. Lo intentaremos. ¿Regresaría? | Di que sí, sobre todo por el postre.
++ Definitely, especially for that dessert. | Definitivamente, sobre todo por ese postre. | Cierras positivo. | absolutely for the dessert; for sure i'll come back
+~ Maybe. | Tal vez. | Suena tibio después de un elogio. Sé más claro.
+- Only if it's free. | Solo si es gratis. | Poco amable.
+> Then I'll save you a slice. Thank you for coming! | Entonces le guardo una rebanada. ¡Gracias por venir!
+
+## food-truck-negocio | B2 | 🚚 | Pide un permiso para tu food truck | En la oficina de un festival gastronómico
+papel: Tienes un food truck de tacos y quieres participar en un festival.
+meta: Presenta tu negocio, pregunta los requisitos, aclara el costo y confirma tu registro.
+con: Ms. Hayes | 👩‍💼 | f
+vocab: vendor = vendedor; stand = puesto; requirements = requisitos; fee = cuota; health permit = permiso sanitario
+> Welcome. Are you interested in joining the food festival? | Bienvenido. ¿Le interesa participar en el festival? | Presenta tu food truck de tacos.
++ Yes, I run a taco food truck and I'd love to take part. | Sí, tengo un food truck de tacos y me encantaría participar. | «Run» = manejar un negocio. | yes i have a taco truck and i'd like to join; i own a taco truck and want to participate
+~ Yes, tacos truck. | Sí, camión tacos. | Se entiende. Presenta tu negocio completo.
+- I'm interested in eating there. | Me interesa comer ahí. | Vienes como vendedor.
+> Great. What kind of tacos do you sell? | Genial. ¿Qué tacos vende? | Di que vendes tacos tradicionales y opciones veganas.
++ We sell traditional tacos and a few vegan options. | Vendemos tacos tradicionales y algunas opciones veganas. | Describes tu oferta, incluida la diferencia. | traditional and vegan tacos; we have traditional tacos and vegan ones
+~ Many tacos. | Muchos tacos. | Muy vago. Da detalles.
+- The cheapest ones. | Los más baratos. | No describe tu producto.
+> Vegan options are popular. What do you want to know? | Las opciones veganas son populares. ¿Qué le gustaría saber? | Pregunta qué requisitos hay.
++ What are the requirements for vendors? | ¿Cuáles son los requisitos para vendedores? | Pregunta formal y directa. | what do i need to participate; what documents do i need
+~ What need? | ¿Qué necesitar? | Usa «What are the requirements?».
+- Do I need to cook? | ¿Necesito cocinar? | Obvio que sí. Pregunta por requisitos.
+> You need a health permit and a fire extinguisher. The fee is 1,500 pesos. | Necesita permiso sanitario y extintor. La cuota es de 1,500 pesos. | Pregunta si la cuota incluye la electricidad.
++ Does the fee include electricity? | ¿La cuota incluye la electricidad? | Pregunta precisa antes de pagar. | is electricity included in the fee; does that include electricity
+~ Electricity? | ¿Electricidad? | Muy corto. Pregunta si está incluida.
+- 1,500 is a robbery. | 1,500 es un robo. | Negocia con respeto o pregunta qué incluye.
+> Yes, electricity and one table are included. | Sí, incluye electricidad y una mesa. | Confirma que te registras.
++ Perfect, I'd like to register, then. | Perfecto, entonces quiero registrarme. | Confirmas la decisión. | great sign me up; ok i'll register
+~ OK, yes. | Ok, sí. | Di claramente que te registras.
+- I'll think about it for a year. | Lo pienso un año. | El festival no espera tanto.
+> Wonderful. Fill out this form, and welcome to the festival! | Excelente. Llene este formulario, ¡y bienvenido al festival!
+
+## propina-servicio | B2 | 💵 | El cobro no cuadra | En un restaurante, al pagar
+papel: La cuenta trae un cargo de servicio que no esperabas y además un platillo que no pediste.
+meta: Pregunta por el cargo, señala el error y pide una cuenta corregida.
+con: Manager | 🧑‍💼 | m
+vocab: service charge = cargo por servicio; charge = cobro; itemized = desglosada; corrected = corregida; policy = política
+> Is everything all right with your bill? | ¿Todo bien con su cuenta? | Pregunta qué es el cargo por servicio.
++ Could you explain this service charge? I didn't expect it. | ¿Me explica este cargo por servicio? No lo esperaba. | Preguntas sin acusar. | what is this service charge; i don't understand this charge
+~ What's this? | ¿Qué es esto? | Muy vago. Señala el cargo.
+- You're stealing from me. | Me está robando. | Acusas sin preguntar primero.
+> It's our policy for groups of six or more. | Es nuestra política para grupos de seis o más. | Señala que eran solo cuatro.
++ I see, but there were only four of us. | Entiendo, pero éramos solo cuatro. | Corriges el dato con calma. | but we were only four people; we're a group of four though
+~ We are four. | Somos cuatro. | Se entiende. Hazlo en pasado y con «only».
+- Policies are stupid. | Las políticas son tontas. | Grosero. Da el dato que importa.
+> Oh, you're right. My apologies. | Ah, tiene razón. Una disculpa. | Menciona también el platillo que no pidieron.
++ Also, we didn't order the nachos on the list. | Además, no pedimos los nachos que aparecen. | Señalas el segundo error. | and the nachos aren't ours; we never ordered nachos
+~ And nachos no. | Y nachos no. | Se entiende. Explica que no los pidieron.
+- And the nachos were great. | Y los nachos estaban buenos. | ¡No los pidieron!
+> I'm very sorry about that. | Lo lamento mucho. | Pide una cuenta corregida y desglosada.
++ Could you bring us a corrected, itemized bill, please? | ¿Nos trae una cuenta corregida y desglosada, por favor? | Petición clara y precisa. | can we have a new bill please; please bring a corrected bill
+~ New bill. | Cuenta nueva. | Se entiende. Hazlo cortés.
+- Just give it to us for free. | Mejor dénnosla gratis. | Exagerado. Pide la corrección.
+> Right away. And dessert is on the house today. | Enseguida. Y hoy el postre va por cuenta de la casa.

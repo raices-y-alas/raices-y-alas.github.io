@@ -1,0 +1,448 @@
+# Situaciones en inglés · Escuela y amigos
+# Formato compacto (lo lee build.py con cargar_situaciones(); la temática es el nombre del archivo):
+#   ## id | nivel (A1 A2 B1 B2) | emoji | Título | Lugar
+#   papel: quién eres tú          meta: qué debes lograr
+#   con: nombre | emoji | f o m (voz de la otra persona)
+#   vocab: inglés = español; inglés = español; ...
+#   > lo que dice la otra persona | traducción | pista (idea en español de lo que conviene responder)
+#   + respuesta natural (ok 2) | traducción | por qué está bien | otras formas que valen; separadas; con punto y coma
+#   ~ respuesta que se entiende pero se puede decir mejor (ok 1) | traducción | qué mejorar
+#   - respuesta que no va aquí (ok 0) | traducción | pista sin dar la respuesta
+#   El último «>» sin opciones es el cierre de la otra persona.
+
+## prestar-lapiz | A1 | ✏️ | Pide un lápiz prestado | En el salón de clases
+papel: Olvidaste tu lápiz y el examen empieza en un minuto.
+meta: Pide un lápiz prestado, da las gracias y promete devolverlo.
+con: Leo | 👦 | m
+vocab: pencil = lápiz; borrow = pedir prestado; of course = claro; give back = devolver; test = examen
+> Hey, are you OK? You look worried. | Oye, ¿estás bien? Te ves preocupado. | Dile que olvidaste tu lápiz.
++ I forgot my pencil. | Olvidé mi lápiz. | Claro y directo: así explicas el problema. | i forgot my pencil at home; i don't have a pencil
+~ No pencil. | No lápiz. | Se entiende, pero arma la oración: «I forgot my pencil».
+- I'm fourteen. | Tengo catorce. | No te preguntó tu edad. Te pregunta qué te pasa.
+> Oh no! The test starts now. | ¡Ay, no! El examen ya empieza. | Pregúntale si te puede prestar uno.
++ Can I borrow a pencil, please? | ¿Me prestas un lápiz, por favor? | «Can I borrow…?» es la forma natural de pedir prestado. | can i borrow your pencil please; can you lend me a pencil
+~ Give me a pencil. | Dame un lápiz. | Se entiende, pero suena a orden. Usa «Can I borrow…, please?».
+- I like pencils. | Me gustan los lápices. | Eso no pide nada. Necesitas pedirle uno prestado.
+> Of course. Here you go. | Claro. Aquí tienes. | Dale las gracias.
++ Thank you so much! | ¡Muchas gracias! | Agradecer con «so much» suena cálido. | thanks a lot; thank you very much
+~ OK. | Ok. | Se entiende, pero falta agradecer: «Thank you!».
+- You're welcome. | De nada. | Eso se dice cuando TE agradecen. Aquí tú debes agradecer.
+> No problem. Good luck on the test! | De nada. ¡Suerte en el examen! | Dile que se lo devuelves después de la clase.
++ Thanks! I'll give it back after class. | ¡Gracias! Te lo devuelvo después de la clase. | Prometes devolverlo: muy amable. | i'll give it back after the test; i'll return it after class
+~ I give back later. | Yo devuelvo después. | Se entiende. Mejor: «I'll give it back later».
+- Good luck to you too, I'm keeping it. | Suerte a ti también, me lo quedo. | ¡Era prestado! Dile que se lo vas a devolver.
+> Perfect. Now, let's focus! | Perfecto. ¡Ahora, a concentrarnos!
+
+## horario-clases | A1 | 🕘 | Pregunta por el horario | En el pasillo de la escuela
+papel: Eres nuevo y no sabes qué clase sigue.
+meta: Pregunta qué clase sigue, a qué hora y en qué salón.
+con: Sara | 👧 | f
+vocab: schedule = horario; next = siguiente; classroom = salón; floor = piso; late = tarde
+> Hi! You're new, right? | ¡Hola! Eres nuevo, ¿verdad? | Dile que sí y pregúntale qué clase sigue.
++ Yes, I am. What class is next? | Sí. ¿Qué clase sigue? | Respondes y preguntas lo que necesitas. | yes what's the next class; yes i'm new what class is next
+~ Yes. Class? | Sí. ¿Clase? | Se entiende, pero completa la pregunta: «What class is next?».
+- No, I'm old. | No, soy viejo. | «New» aquí significa nuevo en la escuela. Contesta si eres nuevo.
+> Next is English with Mr. Brown. | Sigue Inglés con el profe Brown. | Pregunta a qué hora empieza.
++ What time does it start? | ¿A qué hora empieza? | Pregunta correcta con «does». | what time is it; when does it start
+~ What time start? | ¿Qué hora empieza? | Falta «does»: «What time does it start?».
+- I don't like English. | No me gusta el inglés. | Te sirve más saber la hora. Pregunta cuándo empieza.
+> At ten o'clock. In five minutes! | A las diez. ¡En cinco minutos! | Pregunta en qué salón es.
++ Which classroom is it in? | ¿En qué salón es? | «Which classroom» pregunta por un salón concreto. | where is the classroom; what classroom is it
+~ Where class? | ¿Dónde clase? | Se entiende. Mejor: «Where is the classroom?».
+- Five minutes is a lot. | Cinco minutos es mucho. | No te ayuda a llegar. Pregunta dónde está el salón.
+> Room twelve, on the second floor. Come with me! | Salón doce, en el segundo piso. ¡Vente conmigo! | Acepta y dale las gracias.
++ Great, thank you! Let's go. | ¡Genial, gracias! Vamos. | Aceptas con amabilidad. | thanks let's go; ok thank you
+~ Go. | Ve. | Suena a orden. Mejor: «Great, let's go!».
+- No, thank you. I'm hungry. | No, gracias. Tengo hambre. | Si no vas, llegarás tarde. Acepta su ayuda.
+> You're welcome. Let's run, we're almost late! | De nada. ¡Corramos, casi llegamos tarde!
+
+## club-escolar | A1 | ⚽ | Únete a un club | En el patio de la escuela
+papel: Ves un cartel del club de futbol y quieres unirte.
+meta: Di que quieres unirte, cuándo puedes ir y qué necesitas llevar.
+con: Coach Mike | 🧑‍🏫 | m
+vocab: club = club; join = unirse; practice = entrenamiento; Tuesday = martes; sneakers = tenis
+> Hello! Are you interested in the soccer club? | ¡Hola! ¿Te interesa el club de futbol? | Dile que sí, que quieres unirte.
++ Yes! I want to join the club. | ¡Sí! Quiero unirme al club. | Claro y con entusiasmo. | yes i'd like to join; yes i want to join
+~ Yes, soccer. | Sí, futbol. | Se entiende. Mejor completa: «I want to join the club».
+- I'm interested in pizza. | Me interesa la pizza. | Te preguntó por el club de futbol.
+> Great! Practice is on Tuesdays and Thursdays at four. | ¡Genial! El entrenamiento es martes y jueves a las cuatro. | Di que puedes ir esos días.
++ Perfect, I can come on those days. | Perfecto, puedo venir esos días. | Confirmas que puedes. | i can come on tuesdays and thursdays; that's perfect for me
+~ Tuesday OK. | Martes bien. | Se entiende. Mejor: «Tuesday is OK for me».
+- I'm four years old. | Tengo cuatro años. | «At four» es la hora. Dile si puedes ir.
+> Do you have soccer shoes? | ¿Tienes zapatos de futbol? | Dile que no, que solo tienes tenis.
++ No, I only have sneakers. | No, solo tengo tenis. | Respuesta honesta y completa. | no only sneakers; no i have sneakers
+~ No shoes. | No zapatos. | Parece que no tienes zapatos. Mejor: «I only have sneakers».
+- Yes, I have a cat. | Sí, tengo un gato. | No es sobre mascotas. Habla de tus zapatos.
+> That's fine for now. What's your name? | Por ahora está bien. ¿Cómo te llamas? | Di tu nombre.
++ My name is Carlos. | Me llamo Carlos. | Así se presenta uno. | i'm carlos; my name's carlos
+~ Carlos me. | Carlos yo. | Se entiende. Mejor: «I'm Carlos».
+- I'm fine, thanks. | Estoy bien, gracias. | Eso responde «How are you?». Te preguntó tu nombre.
+> Welcome to the team, Carlos! See you on Tuesday. | ¡Bienvenido al equipo, Carlos! Nos vemos el martes.
+
+## tarea-olvidada | A2 | 📓 | Olvidaste la tarea | En el salón, antes de la clase
+papel: Tu maestra pide la tarea y la dejaste en casa.
+meta: Discúlpate, explica qué pasó y ofrece una solución.
+con: Ms. Rivera | 👩‍🏫 | f
+vocab: homework = tarea; leave = dejar; apologize = disculparse; tomorrow = mañana; send = enviar
+> Good morning. Can I have your homework, please? | Buenos días. ¿Me das tu tarea, por favor? | Discúlpate y di que la dejaste en casa.
++ I'm sorry, I left it at home. | Lo siento, la dejé en casa. | Disculpa y explicación en una oración. | sorry i left my homework at home; i'm sorry i forgot it at home
+~ Homework in house. | Tarea en casa. | Se entiende. Usa el pasado: «I left it at home».
+- Yes, here you are. | Sí, aquí tiene. | ¡Pero no la tienes! Explícale qué pasó.
+> Did you finish it? | ¿La terminaste? | Dile que sí, que la terminaste anoche.
++ Yes, I finished it last night. | Sí, la terminé anoche. | Pasado correcto: «finished». | yes i did it last night; yes i did
+~ Yes, I finish it. | Sí, la termino. | Usa pasado: «I finished it».
+- I will finish it next year. | La terminaré el próximo año. | Eso suena a que no la hiciste. Di cuándo la terminaste.
+> OK. What can you do? | Bien. ¿Qué puedes hacer? | Ofrece traerla mañana o mandar una foto.
++ Can I send you a photo of it today? | ¿Le puedo mandar una foto hoy? | Ofreces una solución concreta y cortés. | can i bring it tomorrow; i can bring it tomorrow
+~ Photo today. | Foto hoy. | Se entiende. Hazlo pregunta cortés: «Can I send you a photo?».
+- Nothing. | Nada. | Suena a que no te importa. Ofrece una solución.
+> Yes, send it before five p.m. and bring the paper tomorrow. | Sí, mándala antes de las cinco y trae la hoja mañana. | Agradece y promete hacerlo.
++ Thank you, I'll do that. It won't happen again. | Gracias, así lo haré. No volverá a pasar. | Agradeces y prometes: excelente. | thank you i will; thanks i'll send it today
+~ OK, thanks. | Ok, gracias. | Está bien, pero puedes prometer: «It won't happen again».
+- Five p.m. is too early. | Las cinco es muy temprano. | Ella ya te ayudó. Agradece.
+> Good. I appreciate your honesty. | Bien. Aprecio tu honestidad.
+
+## proyecto-equipo | A2 | 🧩 | Organiza un proyecto en equipo | En la biblioteca de la escuela
+papel: Tienes que hacer un cartel sobre el agua con una compañera.
+meta: Elijan el tema, repartan el trabajo y acuerden cuándo verse.
+con: Nina | 👧 | f
+vocab: poster = cartel; topic = tema; split = repartir; research = investigar; draw = dibujar
+> So, what topic do you want for our poster? | Bueno, ¿qué tema quieres para nuestro cartel? | Propón un tema: cómo ahorrar agua.
++ How about saving water at home? | ¿Qué tal ahorrar agua en casa? | «How about…?» sirve para proponer. | what about saving water; let's do saving water
+~ Water save. | Agua ahorrar. | Se entiende. Mejor: «How about saving water?».
+- I don't have a topic. I have a pencil. | No tengo tema. Tengo un lápiz. | Propón un tema para el cartel.
+> I love it! How should we split the work? | ¡Me encanta! ¿Cómo repartimos el trabajo? | Di que tú investigas y ella dibuja.
++ I can do the research and you can draw. | Yo investigo y tú dibujas. | Repartes con claridad. | i'll do the research and you draw; you draw and i research
+~ Me research, you draw. | Yo investigar, tú dibujar. | Se entiende. Usa «I can do… and you can…».
+- I don't like work. | No me gusta trabajar. | Así no avanza el proyecto. Propón cómo repartirlo.
+> Good idea. When can we meet again? | Buena idea. ¿Cuándo nos vemos otra vez? | Propón el jueves después de clases.
++ Can we meet on Thursday after school? | ¿Nos vemos el jueves después de clases? | Propuesta clara con día y momento. | how about thursday after school; let's meet on thursday
+~ Thursday. | Jueves. | Se entiende. Mejor completa: «Can we meet on Thursday?».
+- We met last week. | Nos vimos la semana pasada. | Te pregunta por la próxima vez. Propón un día.
+> Thursday works. Should we meet here in the library? | El jueves me queda. ¿Nos vemos aquí en la biblioteca? | Acepta y despídete.
++ Sure, see you on Thursday! | ¡Claro, nos vemos el jueves! | Aceptas y cierras bien. | yes see you there; sounds good see you thursday
+~ Yes library. | Sí biblioteca. | Se entiende. Mejor: «Sure, see you there!».
+- No, I live here. | No, vivo aquí. | No vives en la biblioteca. Acepta o propón otro lugar.
+> Great, it's a plan. Bye! | Genial, quedamos así. ¡Adiós!
+
+## examen-reprobado | A2 | 📉 | Habla con tu maestro de un examen | En la sala de maestros
+papel: Sacaste baja calificación en el examen de matemáticas.
+meta: Pregunta qué hiciste mal y cómo puedes mejorar.
+con: Mr. Ortiz | 👨‍🏫 | m
+vocab: grade = calificación; mistake = error; improve = mejorar; extra work = trabajo extra; practice = practicar
+> Hi. Do you want to talk about your test? | Hola. ¿Quieres hablar de tu examen? | Dile que sí, que te preocupa tu calificación.
++ Yes, I'm worried about my grade. | Sí, me preocupa mi calificación. | Explicas lo que sientes con claridad. | yes i'm worried about my test; yes please i'm worried
+~ Yes, grade bad. | Sí, calificación mala. | Se entiende. Mejor: «I'm worried about my grade».
+- No, I want to talk about soccer. | No, quiero hablar de futbol. | Viniste por el examen. Di qué te preocupa.
+> I understand. Most of your mistakes were in fractions. | Entiendo. Casi todos tus errores fueron en fracciones. | Pregunta cómo puedes mejorar.
++ How can I improve? | ¿Cómo puedo mejorar? | Pregunta directa y útil. | what can i do to improve; how can i get better
+~ Improve how? | ¿Mejorar cómo? | Se entiende. Mejor: «How can I improve?».
+- Fractions are easy. | Las fracciones son fáciles. | Si fueran fáciles no habría errores. Pide consejo.
+> Practice ten exercises every day. I can give you a worksheet. | Practica diez ejercicios diario. Te puedo dar una hoja. | Acepta la hoja y pregunta si hay trabajo extra.
++ Yes, please. Can I do extra work for points? | Sí, por favor. ¿Puedo hacer trabajo extra para puntos? | Aceptas y preguntas por puntos con cortesía. | yes please is there extra work; yes please can i get extra points
+~ Give me points. | Deme puntos. | Suena a exigencia. Pregunta: «Can I do extra work?».
+- No, thanks. I don't need it. | No, gracias. No la necesito. | Sí la necesitas para mejorar.
+> Yes. Bring the worksheet on Monday and I'll add two points. | Sí. Trae la hoja el lunes y te sumo dos puntos. | Agradece y di que lo vas a hacer.
++ Thank you! I'll bring it on Monday. | ¡Gracias! La traigo el lunes. | Agradeces y te comprometes. | thanks i'll do it; thank you i'll bring it monday
+~ Monday OK. | Lunes ok. | Se entiende. Agrega «Thank you».
+- Monday is my birthday. | El lunes es mi cumpleaños. | No importa aquí. Agradece y confirma.
+> You can do it. I believe in you. | Tú puedes. Confío en ti.
+
+## companero-triste | A2 | 💬 | Anima a un amigo triste | En la cafetería de la escuela
+papel: Tu amigo está callado y triste a la hora del recreo.
+meta: Pregúntale qué le pasa, escúchalo y ofrece ayuda.
+con: Tom | 🧑 | m
+vocab: sad = triste; upset = molesto; listen = escuchar; help = ayudar; cheer up = animarse
+> Hi. | Hola. | Pregúntale si está bien.
++ Are you OK? You look sad. | ¿Estás bien? Te ves triste. | Notas su estado y preguntas con cuidado. | are you ok; what's wrong
+~ You sad? | ¿Tú triste? | Falta el verbo: «Are you sad?».
+- Give me your fries. | Dame tus papas. | No es momento. Pregúntale cómo está.
+> Not really. I didn't make the basketball team. | No mucho. No quedé en el equipo de basquetbol. | Dile que lo sientes.
++ Oh, I'm sorry. That's hard. | Ay, lo siento. Eso está difícil. | Muestras empatía. | i'm so sorry; oh no i'm sorry
+~ Bad. | Mal. | Se entiende, pero suena frío. Di «I'm sorry».
+- Good, basketball is boring. | Qué bueno, el basquetbol es aburrido. | Eso lo haría sentir peor. Muestra empatía.
+> I practiced a lot, you know? | Practiqué mucho, ¿sabes? | Dile que puede intentarlo otra vez el próximo año.
++ You can try again next year. | Puedes intentarlo otra vez el próximo año. | Das esperanza. | you can try again; there's always next year
+~ Next year try. | Próximo año intenta. | Se entiende. Mejor: «You can try again next year».
+- You practiced too much. | Practicaste demasiado. | No es culpa de practicar. Anímalo.
+> Maybe. Do you think I should keep practicing? | Tal vez. ¿Crees que siga practicando? | Dile que sí y ofrécete a practicar con él.
++ Yes! I can practice with you after school. | ¡Sí! Puedo practicar contigo después de clases. | Ofreces ayuda concreta. | yes let's practice together; yes i can help you practice
+~ Yes, practice. | Sí, practica. | Se entiende. Ofrece ayuda: «I can practice with you».
+- No, quit basketball. | No, deja el basquetbol. | Te pidió ánimo. Anímalo a seguir.
+> Really? Thanks. You're a good friend. | ¿De verdad? Gracias. Eres un buen amigo.
+
+## compartir-apuntes | A2 | 📝 | Pide los apuntes de la clase | En el pasillo, al día siguiente
+papel: Faltaste ayer porque estabas enfermo.
+meta: Pregunta qué vieron, pide los apuntes y averigua si hay tarea.
+con: Ana | 👩 | f
+vocab: notes = apuntes; miss = faltar; sick = enfermo; copy = copiar; due = para entregar
+> Hey! Where were you yesterday? | ¡Oye! ¿Dónde estabas ayer? | Dile que estabas enfermo.
++ I was sick at home. | Estaba enfermo en casa. | Pasado de «be»: «I was». | i was sick; i was at home sick
+~ I am sick yesterday. | Estoy enfermo ayer. | Usa pasado: «I was sick».
+- I'm at school. | Estoy en la escuela. | Te pregunta por ayer, no por hoy.
+> Oh, I hope you feel better now. | Ay, espero que ya te sientas mejor. | Agradece y pregunta qué vieron en clase.
++ Thanks. What did we learn in class? | Gracias. ¿Qué vimos en clase? | Pregunta en pasado con «did». | thanks what did i miss; what did you do in class
+~ What learn class? | ¿Qué aprender clase? | Falta «did»: «What did we learn?».
+- I learned nothing. | No aprendí nada. | Tú no fuiste. Pregúntale a ella.
+> We saw the past tense. I have my notes here. | Vimos el pasado. Aquí traigo mis apuntes. | Pide que te los preste para copiarlos.
++ Can I copy your notes, please? | ¿Puedo copiar tus apuntes, por favor? | Petición cortés. | can i borrow your notes please; could you lend me your notes
+~ Notes, please. | Apuntes, por favor. | Se entiende. Mejor: «Can I copy your notes?».
+- I don't need notes. | No necesito apuntes. | Sí los necesitas: faltaste.
+> Sure. But give them back tomorrow. | Claro. Pero devuélvemelos mañana. | Promete devolverlos y pregunta si hay tarea.
++ I will. Is there any homework? | Lo haré. ¿Hay tarea? | Prometes y preguntas en una sola respuesta. | ok is there homework; i promise do we have homework
+~ OK. Homework? | Ok. ¿Tarea? | Se entiende. Mejor: «Is there any homework?».
+- Tomorrow is Saturday. | Mañana es sábado. | Promete devolverlos y pregunta por la tarea.
+> Yes, page forty. It's due on Friday. | Sí, la página cuarenta. Es para el viernes.
+
+## eleccion-jefe-grupo | B1 | 🗳️ | Convence para votar por ti | En el salón, durante el receso
+papel: Eres candidato a jefe de grupo y una compañera duda en votar por ti.
+meta: Explica por qué quieres el puesto, da una propuesta y responde su duda.
+con: Lucía | 👩 | f
+vocab: vote = votar; class president = jefe de grupo; proposal = propuesta; responsible = responsable; promise = prometer
+> I heard you want to be class president. Why? | Supe que quieres ser jefe de grupo. ¿Por qué? | Di que quieres ayudar a que el grupo se organice mejor.
++ I want to help our group get more organized. | Quiero ayudar a que nuestro grupo se organice más. | Das un motivo que beneficia a todos. | because i want to help our class; i want to help everyone get organized
+~ Because I like to be boss. | Porque me gusta ser jefe. | Suena a que buscas mandar. Habla de ayudar al grupo.
+- Because my mom said so. | Porque mi mamá lo dijo. | No convence. Da un motivo tuyo que ayude al grupo.
+> OK, but what would you actually do? | Bueno, pero ¿qué harías realmente? | Propón un grupo de chat para avisos y tareas.
++ I'd create a group chat for homework and announcements. | Haría un chat de grupo para tareas y avisos. | «I'd» + verbo: propuesta clara. | i would make a group chat for homework; i'd start a chat for homework and news
+~ I make a chat. | Yo hago un chat. | Usa condicional: «I'd create a chat».
+- I'd cancel all the exams. | Cancelaría todos los exámenes. | No está en tus manos. Propón algo que sí puedas hacer.
+> That sounds useful. But last year's president never did anything. | Suena útil. Pero el jefe del año pasado nunca hizo nada. | Prométele que tú sí vas a cumplir y que puede revisar tu trabajo.
++ I promise I'll do it, and you can check my progress every month. | Te prometo que lo haré y puedes revisar mi avance cada mes. | Prometes y das una forma de comprobarlo. | i promise i will and you can check on me; i'll keep my promises you'll see
+~ I'm different. | Yo soy diferente. | Se entiende, pero convence más si das algo concreto.
+- That's his problem. | Ese es su problema. | Ella duda de ti. Dale una razón para confiar.
+> Fair enough. When is the vote? | Me parece justo. ¿Cuándo es la votación? | Dile que es el viernes y pídele su voto.
++ It's on Friday. I hope I can count on your vote! | Es el viernes. ¡Espero contar con tu voto! | Cierras pidiendo el voto con amabilidad. | it's on friday can i count on you; on friday please vote for me
+~ Friday. Vote me. | Viernes. Vota yo. | Se entiende. Mejor: «Please vote for me on Friday».
+- I don't know when. | No sé cuándo. | Debes saberlo: eres candidato. Di el día.
+> You've got my vote. Good luck! | Tienes mi voto. ¡Suerte!
+
+## trabajo-copiado | B1 | ⚖️ | Un amigo quiere copiar tu tarea | En el pasillo, antes de clase
+papel: Tu amigo quiere copiar tu ensayo completo.
+meta: Dile que no de forma amable, explica por qué y ofrécele otra ayuda.
+con: Marcos | 🧑 | m
+vocab: essay = ensayo; copy = copiar; cheat = hacer trampa; explain = explicar; deadline = fecha límite
+> Hey, can I copy your essay? I didn't have time. | Oye, ¿me dejas copiar tu ensayo? No tuve tiempo. | Dile que no, con amabilidad.
++ Sorry, I can't let you copy it. | Perdón, no puedo dejar que lo copies. | Dices que no sin ser grosero. | sorry i can't; i'm sorry but no
+~ No. | No. | Es claro, pero suena seco. Suaviza: «Sorry, I can't».
+- Sure, take it! | ¡Claro, tómalo! | Eso los mete en problemas a los dos. Di que no con amabilidad.
+> Come on! Why not? Nobody will notice. | ¡Ándale! ¿Por qué no? Nadie se va a dar cuenta. | Explica que el maestro se daría cuenta y los dos reprobarían.
++ The teacher would notice, and we'd both fail. | El maestro se daría cuenta y reprobaríamos los dos. | Explicas la consecuencia con condicional. | we could both get a zero; the teacher will notice and we'll both fail
+~ Teacher see. | Maestro ver. | Se entiende. Mejor: «The teacher would notice».
+- Because I don't like you. | Porque no me caes bien. | Es tu amigo. Explica el riesgo real.
+> Yeah, you're right. But I really don't know what to write. | Sí, tienes razón. Pero de verdad no sé qué escribir. | Ofrécele explicarle tus ideas para que escriba el suyo.
++ I can explain my ideas, and you can write your own essay. | Te explico mis ideas y tú escribes tu propio ensayo. | Ayudas sin hacer trampa. | i can help you plan it; let me explain how i did it
+~ I help you. | Yo te ayudo. | Bien, pero di cómo: «I can explain my ideas».
+- Then don't write anything. | Entonces no escribas nada. | No le ayuda. Ofrécele otra forma de ayuda.
+> That would help. Do you have time at lunch? | Eso me ayudaría. ¿Tienes tiempo en el almuerzo? | Dile que sí, que lo ven en la biblioteca.
++ Sure, let's meet in the library at lunch. | Claro, veámonos en la biblioteca en el almuerzo. | Propones lugar y momento. | yes let's meet at lunch; sure see you in the library
+~ Yes, lunch. | Sí, almuerzo. | Se entiende. Agrega dónde se ven.
+- I never eat lunch. | Nunca almuerzo. | No es sobre comer. Acepta ayudarle en ese rato.
+> Thanks, man. You're a real friend. | Gracias. Eres un amigo de verdad.
+
+## clase-en-linea | B1 | 💻 | Problemas en la clase en línea | En una videollamada de clase
+papel: Tu micrófono falló y no pudiste presentar tu exposición.
+meta: Explica el problema técnico y pide presentar en otro momento.
+con: Ms. Clarke | 👩‍🏫 | f
+vocab: presentation = exposición; microphone = micrófono; connection = conexión; reschedule = reprogramar; slides = diapositivas
+> We couldn't hear you during your presentation. What happened? | No te escuchamos durante tu exposición. ¿Qué pasó? | Explica que tu micrófono dejó de funcionar.
++ I'm sorry, my microphone stopped working. | Perdón, mi micrófono dejó de funcionar. | Explicación clara en pasado. | sorry my mic wasn't working; my microphone didn't work
+~ Microphone broke. | Micrófono rompió. | Se entiende. Mejor: «My microphone stopped working».
+- I was presenting very well. | Estaba exponiendo muy bien. | Nadie te oyó. Explica qué falló.
+> I see. Have you fixed it now? | Ya veo. ¿Ya lo arreglaste? | Dile que sí, que ahora usas los audífonos.
++ Yes, I'm using my headphones now. Can you hear me? | Sí, ahora uso mis audífonos. ¿Me escucha? | Confirmas y compruebas el audio. | yes i fixed it can you hear me; yes it's working now
+~ Yes. Headphones. | Sí. Audífonos. | Se entiende. Arma la oración: «I'm using my headphones now».
+- No, I don't have a microphone. | No, no tengo micrófono. | Entonces no podrías hablar ahora. Di que ya lo resolviste.
+> Yes, I can hear you clearly. | Sí, te escucho claro. | Pregunta si puedes presentar ahora o en la próxima clase.
++ Could I present now or in the next class? | ¿Podría presentar ahora o en la próxima clase? | Ofreces dos opciones con cortesía. | can i do my presentation now; could i present next class
+~ I present again. | Yo presento otra vez. | Se entiende. Pídelo: «Could I present again?».
+- I don't want to present. | No quiero presentar. | Es tu calificación. Pide otra oportunidad.
+> Let's do it now. Please share your slides. | Hagámoslo ahora. Comparte tus diapositivas, por favor. | Di que ya las compartes y empieza a presentar.
++ Sure, I'm sharing them now. Let me begin. | Claro, ya las comparto. Empiezo. | Confirmas y arrancas. | ok sharing my screen now; sure here they are
+~ OK slides. | Ok diapositivas. | Se entiende. Mejor: «Sure, I'm sharing them now».
+- My slides are at home. | Mis diapositivas están en casa. | Estás en casa. Compártelas.
+> Perfect. Everyone, please listen. | Perfecto. Todos, escuchen por favor.
+
+## orientacion-carrera | B1 | 🧭 | Habla de tu futuro | En la oficina de orientación
+papel: La orientadora te pregunta qué quieres estudiar.
+meta: Explica qué te gusta, tu duda entre dos carreras y pide consejo.
+con: Mrs. Patel | 👩‍💼 | f
+vocab: career = carrera; major = carrera universitaria; skills = habilidades; advice = consejo; option = opción
+> So, have you thought about what you want to study? | ¿Ya pensaste qué quieres estudiar? | Di que dudas entre biología y medicina.
++ I'm deciding between biology and medicine. | Estoy entre biología y medicina. | «Deciding between» expresa la duda. | i'm not sure biology or medicine; i can't decide between biology and medicine
+~ Biology or medicine, I don't know. | Biología o medicina, no sé. | Se entiende. Mejor: «I'm deciding between…».
+- I study every day. | Estudio todos los días. | Te pregunta qué carrera quieres.
+> Both are great. What do you enjoy most? | Las dos son buenas. ¿Qué disfrutas más? | Di que te gusta investigar en la naturaleza.
++ I really enjoy doing research in nature. | Disfruto mucho investigar en la naturaleza. | Hablas de lo que te gusta con detalle. | i love nature and research; i enjoy working outdoors with plants and animals
+~ I like nature. | Me gusta la naturaleza. | Bien, pero da más detalle: ¿qué haces?
+- I enjoy sleeping. | Disfruto dormir. | No ayuda a elegir carrera.
+> Then biology might fit you. But you seem unsure. | Entonces biología podría quedarte. Pero se te ve dudoso. | Explica que te preocupa encontrar trabajo.
++ I'm worried about finding a job after I graduate. | Me preocupa encontrar trabajo al graduarme. | Expresas tu preocupación con claridad. | i'm afraid i won't find a job; i'm worried about jobs in biology
+~ Job problem. | Problema trabajo. | Se entiende. Mejor: «I'm worried about finding a job».
+- I'm not unsure. | No estoy inseguro. | Ella nota tu duda. Explica qué te preocupa.
+> Biologists work in labs, parks, schools, and companies. | Los biólogos trabajan en laboratorios, parques, escuelas y empresas. | Pídele información sobre universidades.
++ That helps. Could you give me information about universities? | Eso ayuda. ¿Me podría dar información de universidades? | Agradeces y pides el siguiente paso. | can you recommend some universities; do you have information about universities
+~ Universities, please. | Universidades, por favor. | Se entiende. Pídelo completo y cortés.
+- I don't like parks. | No me gustan los parques. | Hay muchas otras opciones. Pide información.
+> Of course. Come back on Monday and we'll look at options together. | Claro. Vuelve el lunes y vemos opciones juntos.
+
+## debate-uniforme | B2 | 🎓 | Debate sobre el uniforme | En la clase de inglés, en un debate
+papel: Defiendes que el uniforme escolar debería ser opcional.
+meta: Presenta tu postura, da un argumento, responde a la objeción y concluye.
+con: Ethan | 🧑 | m
+vocab: uniform = uniforme; optional = opcional; argue = argumentar; however = sin embargo; express = expresar
+> Our team thinks uniforms should be mandatory. What's your position? | Nuestro equipo cree que el uniforme debe ser obligatorio. ¿Cuál es su postura? | Di que creen que debería ser opcional.
++ We believe uniforms should be optional. | Creemos que el uniforme debería ser opcional. | Postura clara con «should». | we think uniforms should be optional; in our opinion uniforms should be optional
+~ Uniforms no. | Uniformes no. | Se entiende. Formula tu postura completa.
+- We believe in uniforms too. | Nosotros también creemos en los uniformes. | Eso es lo contrario de tu postura.
+> Why? Uniforms make everyone equal. | ¿Por qué? El uniforme hace a todos iguales. | Argumenta que la ropa permite a los alumnos expresar quiénes son.
++ Clothing lets students express who they are. | La ropa permite a los alumnos expresar quiénes son. | Argumento claro y respetuoso. | students should be able to express themselves; clothes are a way to express your identity
+~ Clothes are cool. | La ropa está padre. | Es opinión débil. Da una razón: la expresión personal.
+- Uniforms are ugly, period. | Los uniformes son feos, y ya. | Eso no es argumento. Explica por qué importa elegir.
+> But some students might feel pressure to buy expensive clothes. | Pero algunos podrían sentir presión de comprar ropa cara. | Reconoce el punto y propón un código de vestimenta sencillo.
++ That's a fair point, however a simple dress code could solve that. | Es un buen punto; sin embargo, un código de vestimenta sencillo lo resolvería. | Reconoces la objeción y la respondes. | that's true but a simple dress code would help; good point but we could have a basic dress code
+~ No, that's not true. | No, eso no es cierto. | Negar sin argumento debilita tu postura. Reconoce y responde.
+- Then they should buy cheap clothes, whatever. | Que compren ropa barata, y ya. | Suena despectivo. Ofrece una solución respetuosa.
+> Interesting. Do you have a final statement? | Interesante. ¿Tienen una conclusión? | Concluye: libertad con reglas básicas es lo mejor.
++ In conclusion, freedom with basic rules is the best balance. | En conclusión, libertad con reglas básicas es el mejor equilibrio. | Conclusión que resume tu postura. | to conclude freedom with basic rules is best; in short freedom plus simple rules works best
+~ That's all. | Es todo. | Te falta resumir tu postura.
+- We changed our mind. | Cambiamos de opinión. | En un debate defiendes tu postura hasta el final.
+> Thank you. That was a strong argument. | Gracias. Fue un argumento sólido.
+
+## mediar-conflicto | B2 | 🤝 | Media entre dos compañeros | En el patio, después de una discusión
+papel: Dos amigos discutieron por un proyecto. Uno de ellos viene a hablar contigo.
+meta: Escucha, muestra que lo entiendes, sugiere hablar y ofrécete a mediar.
+con: Daniel | 🧑 | m
+vocab: argue = discutir; blame = culpar; point of view = punto de vista; misunderstanding = malentendido; calm down = calmarse
+> I'm so angry at Paula. She says I didn't do my part of the project! | ¡Estoy muy enojado con Paula! ¡Dice que no hice mi parte del proyecto! | Pídele que te cuente qué pasó con calma.
++ Calm down. Tell me what happened from the beginning. | Cálmate. Cuéntame qué pasó desde el principio. | Lo calmas y lo invitas a explicar. | ok tell me what happened; take a breath and tell me what happened
+~ Why angry? | ¿Por qué enojado? | Se entiende. Mejor: «Tell me what happened».
+- Paula is always right. | Paula siempre tiene razón. | Tomas partido sin escuchar. Primero escucha.
+> I sent her my part on Sunday night, but she says it arrived too late. | Le mandé mi parte el domingo en la noche, pero dice que llegó muy tarde. | Muestra que entiendes por qué está frustrado.
++ I can see why you're frustrated, you did send it. | Entiendo por qué estás frustrado, sí la mandaste. | Validas su sentimiento. | i understand why you're upset; that sounds frustrating
+~ OK. | Ok. | Suena indiferente. Muestra que lo entiendes.
+- Sunday night is a terrible time. | El domingo en la noche es pésimo horario. | Juzgas en lugar de escuchar.
+> Exactly! But she won't even talk to me now. | ¡Exacto! Pero ahora ni me habla. | Sugiere que pudo ser un malentendido sobre la fecha límite.
++ Maybe it was a misunderstanding about the deadline. | Tal vez fue un malentendido sobre la fecha límite. | Propones otra forma de verlo sin culpar. | maybe you understood the deadline differently; it could be a misunderstanding about the date
+~ Maybe she's confused. | Tal vez ella está confundida. | Suena a culparla. Habla de un malentendido entre los dos.
+- She's just lazy. | Ella es floja. | Eso empeora el conflicto.
+> Hmm, maybe. She probably wanted it on Saturday. | Mmm, tal vez. A lo mejor lo quería el sábado. | Ofrécete a estar presente cuando hablen.
++ Would it help if I joined you when you talk to her? | ¿Te ayudaría si los acompaño cuando hablen? | Ofreces mediar con una pregunta cortés. | i can be there when you talk; do you want me to come with you to talk to her
+~ I go with you. | Yo voy contigo. | Se entiende. Ofrécelo como pregunta: «Would it help if…?».
+- Just forget her. | Olvídala. | Son compañeros de proyecto. Ayúdalos a hablar.
+> Yes, that would really help. Thanks for listening. | Sí, eso ayudaría mucho. Gracias por escucharme.
+
+## presentacion-oral | B2 | 🎤 | Prepara a una amiga para exponer | En el salón vacío, antes de la exposición
+papel: Tu amiga está muy nerviosa por su exposición en inglés.
+meta: Calma sus nervios, dale un consejo práctico y una frase para empezar.
+con: Valeria | 👩 | f
+vocab: nervous = nerviosa; audience = público; breathe = respirar; eye contact = contacto visual; confident = segura
+> I can't do this. My hands are shaking and I'll forget everything. | No puedo. Me tiemblan las manos y se me va a olvidar todo. | Dile que es normal ponerse nerviosa.
++ It's completely normal to feel nervous before presenting. | Es completamente normal ponerse nerviosa antes de exponer. | Normalizas lo que siente. | everybody gets nervous; it's normal to be nervous
+~ Don't be nervous. | No estés nerviosa. | Decirle eso no ayuda mucho. Dile que es normal.
+- Yes, you'll probably forget everything. | Sí, probablemente se te olvide todo. | La pones más nerviosa. Tranquilízala.
+> Really? Everyone else looks so calm. | ¿En serio? Todos los demás se ven muy tranquilos. | Dile que muchos lo esconden y que respire profundo.
++ Most people just hide it. Try taking a few deep breaths. | La mayoría lo esconde. Intenta respirar profundo unas veces. | Das perspectiva y un consejo práctico. | they're nervous too take a deep breath; breathe slowly it really helps
+~ Breathe. | Respira. | Bien, pero suena a orden. Explícalo un poco.
+- Because they studied more than you. | Porque estudiaron más que tú. | Eso la desanima.
+> OK... breathing. What if I forget my first line? | Ok... respirando. ¿Y si se me olvida cómo empezar? | Sugiere que escriba la primera frase en una tarjeta.
++ Write your first sentence on a card, just in case. | Escribe tu primera frase en una tarjeta, por si acaso. | Solución concreta y sencilla. | keep a card with your first line; you can write the first sentence on a card
+~ Read it. | Léelo. | Muy vago. Explica qué escribir y dónde.
+- Then say nothing. | Entonces no digas nada. | No le ayuda. Dale una solución.
+> Good idea. How should I start? | Buena idea. ¿Cómo empiezo? | Sugiérele: «Good morning, today I'm going to talk about…».
++ Start with "Good morning, today I'm going to talk about…" | Empieza con «Buenos días, hoy voy a hablar de…». | Le das una frase lista para usar. | say good morning today i'm going to talk about; just say good morning and your topic
+~ Say hello. | Saluda. | Sí, pero dale la frase completa para empezar.
+- Start with a joke about the teacher. | Empieza con un chiste del maestro. | Arriesgado. Dale un inicio seguro.
+> "Good morning, today I'm going to talk about…" I can do that! Thank you. | «Buenos días, hoy voy a hablar de…» ¡Eso sí puedo! Gracias.
+
+## intercambio-estudiantil | B2 | 🌎 | Recibe a una estudiante de intercambio | En la entrada de la escuela
+papel: Vas a guiar a una estudiante de intercambio de Canadá en su primer día.
+meta: Dale la bienvenida, explica cómo funciona la escuela, recomienda algo y ofrece tu contacto.
+con: Chloe | 👱‍♀️ | f
+vocab: exchange student = estudiante de intercambio; break = receso; schedule = horario; recommend = recomendar; reach = contactar
+> Hi! I'm Chloe, the exchange student from Canada. | ¡Hola! Soy Chloe, la estudiante de intercambio de Canadá. | Dale la bienvenida y preséntate como su guía.
++ Welcome! I'm Andrés, and I'll be your guide today. | ¡Bienvenida! Soy Andrés y hoy seré tu guía. | Bienvenida cálida y te presentas. | welcome i'm your guide today; hi welcome i'll show you around
+~ Hello, I guide. | Hola, yo guía. | Se entiende. Mejor: «I'll be your guide today».
+- Canada is very cold. | Canadá es muy frío. | Primero dale la bienvenida.
+> Thanks! How is the school day organized here? | ¡Gracias! ¿Cómo se organiza el día aquí? | Explica que hay seis clases y un receso a las once.
++ We have six classes, with a thirty-minute break at eleven. | Tenemos seis clases, con un receso de treinta minutos a las once. | Información clara y ordenada. | there are six classes and a break at eleven; six classes and a break at eleven
+~ Six class, break eleven. | Seis clase, receso once. | Se entiende. Arma la oración completa.
+- It's very organized, don't worry. | Está muy organizado, no te preocupes. | No responde la pregunta. Explica el horario.
+> Great. Is there anything I shouldn't miss? | Genial. ¿Hay algo que no me deba perder? | Recomienda probar los tacos de la cafetería y el club de ciencias.
++ You should definitely try the cafeteria tacos and join the science club. | Definitivamente prueba los tacos de la cafetería y únete al club de ciencias. | «You should definitely» recomienda con entusiasmo. | you have to try the tacos; i recommend the science club and the tacos
+~ Tacos good. | Tacos buenos. | Se entiende. Recomienda con «You should try…».
+- You shouldn't miss the exams. | No te pierdas los exámenes. | Ja, pero recomienda algo que disfrute.
+> Sounds amazing! What if I get lost? | ¡Suena increíble! ¿Y si me pierdo? | Ofrécele tu número para que te escriba cuando quiera.
++ Here's my number. Feel free to text me anytime. | Aquí está mi número. Escríbeme cuando quieras. | Ofreces ayuda concreta y amable. | you can text me anytime here's my number; take my number and message me
+~ Call me. | Llámame. | Se entiende. Dale tu número y ofrécelo con amabilidad.
+- You won't get lost. | No te vas a perder. | No le das una solución. Ofrécele tu contacto.
+> You're so kind. I think I'm going to love it here! | Eres muy amable. ¡Creo que me va a encantar estar aquí!
+
+## presentate-clase | A1 | 🙋 | Preséntate frente al grupo | En el salón, el primer día
+papel: La maestra te pide que te presentes ante el grupo.
+meta: Di tu nombre, tu edad, lo que te gusta y despídete.
+con: Ms. Green | 👩‍🏫 | f
+vocab: introduce = presentar; years old = años; hobby = pasatiempo; music = música; thank you = gracias
+> Please introduce yourself. What's your name? | Por favor preséntate. ¿Cómo te llamas? | Di tu nombre.
++ Hello, everyone. My name is Diego. | Hola a todos. Me llamo Diego. | Saludas al grupo y dices tu nombre. | hi everyone i'm diego; my name is diego
+~ Diego. | Diego. | Se entiende. Mejor completa: «My name is Diego».
+- I'm from the window. | Soy de la ventana. | No tiene sentido. Di tu nombre.
+> Nice to meet you, Diego. How old are you? | Mucho gusto, Diego. ¿Cuántos años tienes? | Di tu edad.
++ I'm fifteen years old. | Tengo quince años. | En inglés la edad va con «I'm». | i am fifteen; i'm fifteen
+~ I have fifteen years. | Tengo quince años (traducido palabra por palabra). | En inglés no se usa «have»: «I'm fifteen».
+- I'm tall. | Soy alto. | Te pregunta tu edad.
+> And what do you like to do? | ¿Y qué te gusta hacer? | Di que te gusta la música y jugar futbol.
++ I like music and playing soccer. | Me gusta la música y jugar futbol. | Dos gustos bien conectados con «and». | i like music and soccer; i love music and soccer
+~ Music, soccer. | Música, futbol. | Se entiende. Arma la oración: «I like music and soccer».
+- I like Monday. | Me gusta el lunes. | Habla de lo que te gusta hacer.
+> Very good! Anything else? | ¡Muy bien! ¿Algo más? | Di que te da gusto estar en el grupo.
++ I'm happy to be in this class. Thank you! | Me da gusto estar en esta clase. ¡Gracias! | Cierras con una frase amable. | i'm happy to be here thank you; that's all thank you
+~ No. | No. | Es válido, pero cierra con algo amable.
+- Can I go home? | ¿Me puedo ir a casa? | No es momento. Cierra tu presentación.
+> Welcome to the class, Diego! | ¡Bienvenido a la clase, Diego!
+
+## biblioteca-libro | A2 | 📚 | Busca un libro en la biblioteca | En la biblioteca de la escuela
+papel: Necesitas un libro sobre volcanes para una tarea.
+meta: Pide el libro, pregunta por cuánto tiempo te lo prestan y sácalo con tu credencial.
+con: Mr. Lee | 🧑‍💼 | m
+vocab: librarian = bibliotecario; volcano = volcán; shelf = estante; due date = fecha de entrega; student ID = credencial
+> Hello. Can I help you? | Hola. ¿Te ayudo? | Di que buscas un libro sobre volcanes.
++ Yes, I'm looking for a book about volcanoes. | Sí, busco un libro sobre volcanes. | «Looking for» = buscar. | i need a book about volcanoes; do you have books about volcanoes
+~ Volcano book. | Libro volcán. | Se entiende. Mejor: «I'm looking for a book about volcanoes».
+- I'm looking for my friend. | Busco a mi amigo. | Estás en la biblioteca por un libro.
+> They're on shelf C, in the science section. | Están en el estante C, en la sección de ciencias. | Pregunta cuántos días te lo prestan.
++ How long can I borrow it? | ¿Por cuánto tiempo me lo prestan? | Pregunta correcta con «How long». | for how many days can i borrow it; how many days can i keep it
+~ How many day? | ¿Cuántos día? | Casi: «How many days can I keep it?».
+- I don't like science. | No me gusta la ciencia. | Necesitas el libro para tu tarea.
+> For two weeks. Do you have your student ID? | Dos semanas. ¿Traes tu credencial? | Dile que sí y dásela.
++ Yes, here it is. | Sí, aquí está. | Respuesta natural al entregar algo. | yes here you are; here it is
+~ Yes, take. | Sí, toma. | Suena brusco. Mejor: «Here it is».
+- No, I have a book. | No, tengo un libro. | Te pidió la credencial, no un libro.
+> Thank you. The due date is March tenth. | Gracias. La fecha de entrega es el diez de marzo. | Agradece y repite la fecha para no olvidarla.
++ Thanks. March tenth, got it. | Gracias. El diez de marzo, entendido. | Repetir la fecha muestra que entendiste. | thank you march tenth; thanks i'll bring it back on march tenth
+~ OK March. | Ok marzo. | Se entiende. Repite la fecha completa.
+- I'll bring it next year. | Lo traigo el próximo año. | ¡Es préstamo de dos semanas!
+> You're welcome. Enjoy the book! | De nada. ¡Disfruta el libro!
+
+## permiso-excursion | B1 | 🚌 | Pide permiso para la excursión | En casa, con tu papá
+papel: La escuela organiza una excursión al museo y necesitas que tu papá firme el permiso.
+meta: Explica la excursión, responde sus dudas sobre costo y seguridad, y consigue la firma.
+con: Dad | 👨 | m
+vocab: field trip = excursión; permission slip = permiso; sign = firmar; cost = costo; chaperone = acompañante
+> What's that paper you're holding? | ¿Qué es ese papel que traes? | Dile que es un permiso para una excursión al museo.
++ It's a permission slip for a field trip to the museum. | Es un permiso para una excursión al museo. | Explicas con el vocabulario correcto. | it's a permission form for a school trip; it's for a trip to the museum
+~ Paper for museum. | Papel para museo. | Se entiende. Mejor: «It's a permission slip for a field trip».
+- It's my homework from last year. | Es mi tarea del año pasado. | No es eso. Explica qué es el papel.
+> A museum? How much does it cost? | ¿Un museo? ¿Cuánto cuesta? | Di que cuesta doscientos pesos e incluye el transporte.
++ It costs two hundred pesos, and the bus is included. | Cuesta doscientos pesos y el autobús está incluido. | Das el precio y lo que incluye. | two hundred pesos including the bus; it's two hundred pesos with transport
+~ Two hundred. | Doscientos. | Se entiende. Agrega qué incluye.
+- It's free if you sign. | Es gratis si firmas. | No es cierto. Di el costo real.
+> Who's going to take care of you all? | ¿Quién los va a cuidar? | Explica que van tres maestros y dos papás.
++ Three teachers and two parents are going as chaperones. | Van tres maestros y dos papás como acompañantes. | Respuesta concreta que da seguridad. | three teachers and two parents will be there; there will be three teachers and two parents
+~ Teachers go. | Maestros van. | Se entiende. Di cuántos y quién más va.
+- Nobody, we're old enough. | Nadie, ya estamos grandes. | Eso lo preocuparía más. Di quién los cuida.
+> OK, that sounds safe. When do you need it signed? | Bien, suena seguro. ¿Para cuándo lo necesitas firmado? | Di que para mañana y agradécele.
++ By tomorrow, please. Thanks, Dad! | Para mañana, por favor. ¡Gracias, papá! | Das la fecha y agradeces. | i need it by tomorrow thank you; tomorrow please thanks
+~ Tomorrow. | Mañana. | Se entiende. Agrega «please» y agradece.
+- Next month is fine. | El próximo mes está bien. | La excursión no espera. Di para cuándo.
+> Pass me a pen. Have fun at the museum! | Pásame una pluma. ¡Diviértete en el museo!

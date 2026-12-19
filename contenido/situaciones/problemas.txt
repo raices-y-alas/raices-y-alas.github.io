@@ -1,0 +1,461 @@
+# Situaciones en inglés · Problemas y emergencias (formato explicado en escuela.txt)
+
+## perdi-mochila | A1 | 🎒 | Perdiste tu mochila | En la oficina de la escuela
+papel: No encuentras tu mochila después del recreo.
+meta: Explica qué perdiste, descríbela y di dónde la viste por última vez.
+con: Secretary | 👩‍💼 | f
+vocab: lost = perdí; backpack = mochila; blue = azul; last = última vez; found = encontrado
+> Hi. Can I help you? | Hola. ¿Te ayudo? | Di que perdiste tu mochila.
++ I lost my backpack. | Perdí mi mochila. | Pasado irregular. | i can't find my backpack; i lost my bag
+~ Backpack. | Mochila. | Arma la oración.
+- I lost my teacher. | Perdí a mi maestro. | La mochila.
+> What does it look like? | ¿Cómo es? | Azul con un llavero de gato.
++ It's blue, with a cat keychain. | Es azul, con un llavero de gato. | Descripción clara. | a blue backpack with a cat keychain; blue with a little cat on it
+~ Blue. | Azul. | Agrega un detalle.
+- It's invisible. | Es invisible. | Descríbela.
+> Where did you last see it? | ¿Dónde la viste por última vez? | En la cancha, en el recreo.
++ On the basketball court, at recess. | En la cancha, en el recreo. | Lugar y momento. | at the court during recess; i left it on the court at break
+~ Court. | Cancha. | Agrega cuándo.
+- In my dreams. | En mis sueños. | Responde en serio.
+> Wait... Is this it? | Espera... ¿Es esta? | ¡Sí! Agradece.
++ Yes, that's it! Thank you so much! | ¡Sí, es esa! ¡Muchas gracias! | Alivio y gratitud. | yes that's mine thanks; that's it thank you
+~ Yes. | Sí. | Agradece.
+- No, mine is better. | No, la mía es mejor. | Sí es.
+> Be careful next time! | ¡Cuídala la próxima!
+
+## celular-sin-bateria | A1 | 🔋 | Pide prestado un cargador | En una cafetería
+papel: Tu celular está por apagarse y necesitas llamar a tu mamá.
+meta: Pide un cargador, pregunta dónde hay enchufe y agradece.
+con: Waiter | 🧑‍🍳 | m
+vocab: battery = batería; charger = cargador; outlet = enchufe; borrow = prestar; dead = descargado
+> Hi! Anything else? | ¡Hola! ¿Algo más? | Di que tu celular casi no tiene batería.
++ My phone is almost dead. | Mi celular ya casi no tiene batería. | «Dead» = descargado. | my battery is almost dead; my phone is dying
+~ Phone battery. | Celular batería. | Arma la oración.
+- My phone is sad. | Mi celular está triste. | Explica.
+> Oh no. | Oh, no. | Pregunta si te presta un cargador.
++ Can I borrow a charger, please? | ¿Me presta un cargador? | «Borrow» = pedir prestado. | could i borrow a charger; do you have a charger i can use
+~ Charger. | Cargador. | Arma la pregunta.
+- Can I have your phone? | ¿Me da su celular? | Pide cargador.
+> Sure. Here you go. | Claro. Aquí tiene. | Pregunta dónde hay enchufe.
++ Where's an outlet? | ¿Dónde hay un enchufe? | Pregunta útil. | is there an outlet here; where can i plug it in
+~ Plug? | ¿Enchufe? | Completa.
+- Where's the TV? | ¿Dónde está la tele? | Pregunta el enchufe.
+> Next to that table. | Junto a esa mesa. | Agradece.
++ Thank you, you're very kind! | ¡Gracias, es muy amable! | Cierre cálido. | thanks a lot; thank you so much
+~ Thanks. | Gracias. | Bien.
+- Finally. | Por fin. | Grosero.
+> No problem! | ¡No hay de qué!
+
+## llamar-emergencia-fuego | A1 | 🔥 | Reporta un incendio | Llamas a emergencias
+papel: Ves humo saliendo de una casa en tu calle.
+meta: Reporta el incendio, da la dirección y di si hay personas adentro.
+con: Operator | 👩‍💻 | f
+vocab: fire = incendio; smoke = humo; address = dirección; inside = adentro; firefighters = bomberos
+> 911, what's your emergency? | 911, ¿cuál es su emergencia? | Di que hay un incendio en una casa.
++ There's a fire in a house! | ¡Hay un incendio en una casa! | Directo. | a house is on fire; there's a house fire
+~ Fire! | ¡Fuego! | Di dónde.
+- I'm hungry. | Tengo hambre. | Es emergencia.
+> What's the address? | ¿Cuál es la dirección? | Calle Pino 12.
++ Twelve Pino Street. | Calle Pino número 12. | Dirección clara. | pino street number twelve; it's 12 pino street
+~ Pino. | Pino. | Agrega el número.
+- I don't know my city. | No conozco mi ciudad. | Da la dirección.
+> Is anyone inside? | ¿Hay alguien adentro? | Di que no sabes.
++ I don't know. | No sé. | Honesto. | i'm not sure; i don't know if anyone is inside
+~ Maybe. | Quizá. | Di «I don't know».
+- Yes, a hundred people. | Sí, cien personas. | No inventes.
+> Firefighters are coming. Stay away from the house. | Ya van los bomberos. Aléjese de la casa. | Di que está bien.
++ OK, I'm staying away. | Va, me alejo. | Confirmas. | ok i'll stay back; understood
+~ OK. | Ok. | Confirma.
+- I'll go inside to look. | Entro a ver. | ¡Peligroso!
+> Good. Help is on the way. | Bien. Ya va la ayuda.
+
+## puerta-cerrada | A1 | 🚪 | Te quedaste afuera de tu casa | Por teléfono con tu papá
+papel: Olvidaste las llaves y no hay nadie en casa.
+meta: Explica el problema, pregunta cuándo llega y di dónde lo esperarás.
+con: Dad | 👨 | m
+vocab: locked out = quedarse afuera; keys = llaves; inside = adentro; wait = esperar; neighbor = vecina
+> Hello? | ¿Bueno? | Di que te quedaste afuera.
++ Dad, I'm locked out of the house. | Papá, me quedé afuera de la casa. | Expresión exacta. | i'm locked out; dad i forgot my keys and i'm outside
+~ No keys. | Sin llaves. | Arma la oración.
+- Dad, I'm inside. | Papá, estoy adentro. | Estás afuera.
+> Oh no! Where are your keys? | ¡Ay, no! ¿Y tus llaves? | Di que están adentro.
++ They're inside, on my desk. | Están adentro, en mi escritorio. | Respuesta clara. | i left them inside; on my desk inside
+~ Inside. | Adentro. | Completa.
+- In space. | En el espacio. | Responde en serio.
+> I get home at six. | Llego a las seis. | Di que lo esperas con la vecina.
++ OK. I'll wait at Mrs. López's house. | Va. Te espero en casa de la señora López. | Lugar seguro. | i'll wait at the neighbor's house; i'll stay with mrs lopez
+~ Neighbor. | Vecina. | Arma la oración.
+- I'll wait on the roof. | Espero en el techo. | Peligroso.
+> Good idea. Tell her thanks. | Buena idea. Dale las gracias. | Despídete.
++ I will. See you at six! | Sí. ¡Nos vemos a las seis! | Natural. | ok see you later; i will bye
+~ Bye. | Adiós. | Bien.
+- Hurry or I'm leaving. | Apúrate o me voy. | Sé amable.
+> See you! | ¡Nos vemos!
+
+## autobus-equivocado | A1 | 🚌 | Te subiste al camión equivocado | Dentro de un camión, con el chofer
+papel: Te das cuenta de que este camión no va a tu escuela.
+meta: Pregunta si va a tu escuela, dónde bajarte y qué camión tomar.
+con: Bus driver | 🧔 | m
+vocab: wrong bus = camión equivocado; go to = ir a; get off = bajarse; take = tomar; corner = esquina
+> Next stop! | ¡Siguiente parada! | Pregunta si este camión va a la Escuela Juárez.
++ Excuse me, does this bus go to Juárez School? | Disculpe, ¿este camión va a la Escuela Juárez? | Pregunta clara. | does this bus go to juarez school; excuse me is this the bus to juarez school
+~ Juárez School? | ¿Escuela Juárez? | Arma la pregunta.
+- Excuse me, is this a train? | ¿Esto es un tren? | Pregunta la ruta.
+> No, sorry. | No, lo siento. | Pregunta dónde te bajas.
++ Where should I get off? | ¿Dónde me bajo? | Correcto. | where do i get off; which stop should i take
+~ Off? | ¿Bajar? | Arma la pregunta.
+- Can I stay forever? | ¿Me quedo para siempre? | Bájate.
+> At the next corner. | En la siguiente esquina. | Pregunta qué camión tomar.
++ Which bus do I take there? | ¿Qué camión tomo ahí? | Pregunta útil. | what bus should i take; which bus goes to the school
+~ Bus? | ¿Camión? | Completa.
+- Can you drive me? | ¿Me lleva? | Pregunta el camión.
+> The number 8. | El número 8. | Agradece.
++ Thank you very much! | ¡Muchas gracias! | Cierre. | thanks; thank you
+~ OK. | Ok. | Agradece.
+- I hate buses. | Odio los camiones. | Agradece.
+> Good luck! | ¡Suerte!
+
+## robo-celular | A2 | 🚨 | Reporta un robo | En una estación de policía
+papel: Te robaron el celular en el mercado.
+meta: Explica qué pasó, cuándo y dónde, y describe el celular.
+con: Officer | 👮 | m
+vocab: stolen = robado; market = mercado; report = reporte; describe = describir; case = funda
+> How can I help you? | ¿En qué le ayudo? | Di que te robaron el celular.
++ Someone stole my phone. | Alguien me robó el celular. | Pasado de «steal». | my phone was stolen; someone took my phone
+~ Phone gone. | Celular se fue. | Usa «stole».
+- I stole a phone. | Robé un celular. | Al revés.
+> When and where did it happen? | ¿Cuándo y dónde pasó? | Hace una hora, en el mercado.
++ About an hour ago, at the market. | Hace como una hora, en el mercado. | Cuándo y dónde. | an hour ago in the market; at the market an hour ago
+~ Market. | Mercado. | Agrega cuándo.
+- Tomorrow, at school. | Mañana, en la escuela. | Ya pasó.
+> Can you describe the phone? | ¿Puede describir el celular? | Negro, con funda roja.
++ It's black, with a red case. | Es negro, con funda roja. | Descripción. | a black phone with a red case; black with a red cover
+~ Black. | Negro. | Agrega la funda.
+- It's a phone. | Es un celular. | Descríbelo.
+> Did you see the person? | ¿Vio a la persona? | Di que no, fue muy rápido.
++ No, it happened very fast. | No, pasó muy rápido. | Respuesta honesta. | no it was too fast; i didn't see them it was fast
+~ No. | No. | Explica.
+- Yes, it was you. | Sí, fue usted. | No acuses.
+> OK. Let's fill out the report. | Va. Llenemos el reporte.
+
+## inundacion-casa | A2 | 💧 | Se inundó el baño | Por teléfono con un plomero
+papel: Se rompió un tubo y sale mucha agua en tu baño.
+meta: Explica la emergencia, di qué hiciste y pide que venga rápido.
+con: Plumber | 🧑‍🔧 | m
+vocab: pipe = tubo; leak = fuga; flood = inundar; turn off = cerrar; water valve = llave de paso
+> Fast Plumbing, hello. | Plomería Rápida, bueno. | Di que un tubo se rompió y hay agua por todos lados.
++ A pipe broke and there's water everywhere! | ¡Se rompió un tubo y hay agua por todos lados! | Urgente y claro. | a pipe burst and the bathroom is flooding; there's a big leak in my bathroom
+~ Water! | ¡Agua! | Explica qué pasó.
+- I want a bath. | Quiero un baño. | Es emergencia.
+> Did you turn off the main water valve? | ¿Cerró la llave de paso? | Di que sí, ya la cerraste.
++ Yes, I turned it off. | Sí, ya la cerré. | Pasado. | yes i already closed it; i turned off the main valve
+~ Yes. | Sí. | Completa.
+- What's a valve? | ¿Qué es eso? | Ya la cerraste.
+> Good. What's your address? | Bien. ¿Su dirección? | Av. Hidalgo 230.
++ It's 230 Hidalgo Avenue. | Av. Hidalgo 230. | Dirección clara. | hidalgo avenue 230; 230 hidalgo
+~ Hidalgo. | Hidalgo. | Agrega número.
+- Near here. | Cerca. | Da la dirección.
+> I can be there in an hour. | Puedo llegar en una hora. | Pregunta si puede llegar antes.
++ Could you come any sooner? It's an emergency. | ¿Podría llegar antes? Es urgente. | Petición justificada. | can you come sooner please; is there any way you can come faster
+~ Faster? | ¿Más rápido? | Explica por qué.
+- Come in five seconds. | Venga en cinco segundos. | Pide algo razonable.
+> I'll try for thirty minutes. | Intento en treinta minutos.
+
+## tormenta-luz | A2 | ⛈️ | Se fue la luz en la tormenta | Por teléfono, con tu abuela que vive sola
+papel: Hay tormenta y se fue la luz en el barrio.
+meta: Pregunta si está bien, dale consejos y ofrece ir a verla.
+con: Grandma | 👵 | f
+vocab: power outage = apagón; flashlight = linterna; candles = velas; safe = segura; stay = quedarse
+> Hello? It's so dark here! | ¿Bueno? ¡Está muy oscuro! | Pregunta si está bien.
++ Grandma, are you OK? | Abuela, ¿estás bien? | Pregunta directa. | are you alright grandma; grandma is everything ok
+~ OK? | ¿Bien? | Arma la pregunta.
+- Turn on the light! | ¡Prende la luz! | No hay luz.
+> Yes, but there's no power. | Sí, pero no hay luz. | Pregunta si tiene linterna.
++ Do you have a flashlight? | ¿Tienes una linterna? | Pregunta útil. | is there a flashlight at home; do you have a torch
+~ Light? | ¿Luz? | Usa «flashlight».
+- Do you have a TV? | ¿Tienes tele? | Sin luz no sirve.
+> Yes, in the kitchen. | Sí, en la cocina. | Dile que no use velas cerca de cortinas.
++ Use the flashlight, and don't put candles near the curtains. | Usa la linterna y no pongas velas cerca de las cortinas. | Consejo de seguridad. | be careful with candles; use the flashlight not candles near curtains
+~ Careful. | Cuidado. | Da un consejo concreto.
+- Light a big fire. | Prende una fogata. | ¡Peligroso!
+> OK, dear. | Va, mijo. | Ofrece ir a verla.
++ Do you want me to come over? | ¿Quieres que vaya? | Ofrecimiento. | should i come to your house; i can come over if you want
+~ I go? | ¿Voy? | Arma la pregunta.
+- Bye, good luck. | Adiós, suerte. | Ofrece ayuda.
+> Yes, that would be nice. | Sí, estaría bien.
+
+## pasaporte-perdido | A2 | 🛂 | Perdiste tu pasaporte | En un consulado de México en el extranjero
+papel: Perdiste tu pasaporte durante un viaje escolar.
+meta: Explica qué pasó, responde preguntas y pregunta qué documentos necesitas.
+con: Consular officer | 👩‍⚖️ | f
+vocab: passport = pasaporte; lost = perdí; replace = reponer; police report = denuncia; photo = foto
+> Good morning. How can I help? | Buenos días. ¿En qué le ayudo? | Di que perdiste tu pasaporte.
++ I lost my passport. | Perdí mi pasaporte. | Claro. | my passport is lost; i've lost my passport
+~ Passport. | Pasaporte. | Arma la oración.
+- I lost my vacation. | Perdí mis vacaciones. | El pasaporte.
+> When did you notice? | ¿Cuándo se dio cuenta? | Ayer en la noche, en el hotel.
++ Last night, at the hotel. | Anoche, en el hotel. | Cuándo y dónde. | yesterday night at the hotel; last night when i got to the hotel
+~ Night. | Noche. | Agrega dónde.
+- Next week. | La próxima semana. | Ya pasó.
+> Did you file a police report? | ¿Hizo denuncia en la policía? | Di que sí, aquí está.
++ Yes, here's the police report. | Sí, aquí está la denuncia. | Entregas el papel. | yes i have it here; yes this is the report
+~ Yes. | Sí. | Entrégala.
+- No, police are scary. | No, me da miedo la policía. | Es necesaria.
+> Good. | Bien. | Pregunta qué más necesitas.
++ What else do I need? | ¿Qué más necesito? | Pregunta clave. | what other documents do i need; what else should i bring
+~ More? | ¿Más? | Arma la pregunta.
+- Can I go home without it? | ¿Me voy sin él? | Pregunta los requisitos.
+> Your birth certificate, an ID and two photos. | Acta de nacimiento, una identificación y dos fotos.
+
+## mascota-perdida | A2 | 🐕 | Busca a tu perro perdido | En la calle, con una vecina
+papel: Tu perro se escapó esta mañana.
+meta: Pregunta si lo ha visto, descríbelo y deja tu número.
+con: Neighbor | 👩‍🦳 | f
+vocab: escape = escaparse; seen = visto; brown = café; collar = collar; call = llamar
+> Hi! You look worried. | ¡Hola! Te ves preocupado. | Di que tu perro se escapó.
++ My dog escaped this morning. | Mi perro se escapó en la mañana. | Pasado regular. | my dog ran away this morning; i lost my dog this morning
+~ Dog. | Perro. | Arma la oración.
+- My dog is at home. | Mi perro está en casa. | Se escapó.
+> Oh no! What does he look like? | ¡Ay, no! ¿Cómo es? | Mediano, café, con collar rojo.
++ He's medium-sized and brown, with a red collar. | Es mediano, café, con collar rojo. | Descripción completa. | a medium brown dog with a red collar; brown with a red collar
+~ Brown. | Café. | Agrega detalles.
+- He's a cat. | Es un gato. | Es perro.
+> Hmm, I haven't seen him. | Mmm, no lo he visto. | Pide que te llame si lo ve.
++ Could you call me if you see him? | ¿Me llama si lo ve? | Petición. | please call me if you find him; can you call me if you see him
+~ Call me. | Llámeme. | Agrega «if you see him».
+- OK, bye. | Va, adiós. | Pide ayuda.
+> Of course. What's your number? | Claro. ¿Tu número? | Dale tu número.
++ It's 492 555 7788. Thank you! | Es 492 555 7788. ¡Gracias! | Dato + gracias. | 492 555 7788 thanks; my number is 492 555 7788
+~ 492... | 492... | Dicta todo.
+- I don't have one. | No tengo. | Da tu número.
+> I'll keep an eye out. | Estaré al pendiente.
+
+## accidente-bici | B1 | 🚲 | Choque menor en bici | En la calle, con un conductor
+papel: Un auto te rozó en tu bici. No estás herido, pero la bici se dañó.
+meta: Di cómo estás, describe el daño, intercambien datos y acuerden qué hacer.
+con: Driver | 🧑 | m
+vocab: hit = golpear; hurt = herido; damaged = dañado; wheel = rueda; exchange information = intercambiar datos
+> Oh my gosh! Are you OK? | ¡Dios mío! ¿Estás bien? | Di que estás bien, pero la rueda se dobló.
++ I'm OK, but my front wheel is bent. | Estoy bien, pero se dobló la rueda de enfrente. | Claro. | i'm not hurt but the wheel is bent; i'm fine but my bike is damaged
+~ OK. Bike bad. | Bien. Bici mal. | Describe el daño.
+- I'm dead. | Estoy muerto. | Exageras.
+> I'm so sorry, I didn't see you. | Lo siento mucho, no te vi. | Dile que necesitas que pague la reparación.
++ I understand, but I'd like you to cover the repair. | Entiendo, pero quisiera que cubriera la reparación. | Petición firme y cortés. | could you pay for the repair; i'd appreciate it if you paid for the wheel
+~ You pay. | Usted paga. | Suaviza la petición.
+- You're a terrible driver. | Maneja horrible. | No insultes.
+> Sure. How much do you think? | Claro. ¿Cuánto crees? | Di que no sabes, que la llevarás al taller.
++ I'm not sure. I'll take it to a shop and send you the receipt. | No sé. La llevo al taller y le mando el recibo. | Plan justo. | i'll get a quote and send it to you; let me check at a repair shop first
+~ Shop. | Taller. | Explica el plan.
+- A thousand dollars. | Mil dólares. | Exagerado.
+> That's fair. | Es justo. | Pide intercambiar datos.
++ Can we exchange phone numbers and take a photo of your plate? | ¿Intercambiamos teléfonos y tomo foto de su placa? | Prudente. | let's exchange information; can i have your number and plate
+~ Number. | Número. | Pide también la placa.
+- Just give me money now. | Deme dinero ya. | Mejor con recibo.
+> Of course. Here's my card. | Claro. Aquí está mi tarjeta.
+
+## sismo-escuela | B1 | 🌎 | Durante un simulacro de sismo | En el patio de la escuela, con un alumno de intercambio
+papel: Hay un simulacro de sismo y un compañero de intercambio no sabe qué hacer.
+meta: Explica qué está pasando, dale instrucciones y tranquilízalo.
+con: Jake | 🧑‍🦱 | m
+vocab: earthquake drill = simulacro de sismo; alarm = alarma; meeting point = punto de reunión; stay calm = mantener la calma; don't run = no correr
+> What's that alarm? What's happening? | ¿Qué es esa alarma? ¿Qué pasa? | Di que es un simulacro de sismo.
++ It's an earthquake drill. Don't worry. | Es un simulacro de sismo. No te preocupes. | Explicas y calmas. | it's just an earthquake drill; don't worry it's an earthquake practice
+~ Earthquake. | Sismo. | Di que es simulacro.
+- It's the end of the world! | ¡Es el fin del mundo! | Asustas.
+> What do we do? | ¿Qué hacemos? | Dile que salga caminando sin correr.
++ Walk out calmly. Don't run or push. | Sal caminando con calma. No corras ni empujes. | Instrucciones claras. | walk don't run; leave calmly without running
+~ Walk. | Camina. | Agrega «don't run».
+- Run as fast as you can! | ¡Corre lo más rápido! | Al revés.
+> Where do we go? | ¿A dónde vamos? | Al punto de reunión en el patio, junto al árbol.
++ To the meeting point in the yard, next to the big tree. | Al punto de reunión en el patio, junto al árbol grande. | Lugar claro. | the meeting point by the big tree; go to the yard near the tree
+~ Tree. | Árbol. | Explica.
+- Home. | A casa. | Al punto de reunión.
+> Do you have these drills often? | ¿Hacen esto seguido? | Di que sí, porque en México hay sismos.
++ Yes, a few times a year, because earthquakes are common in Mexico. | Sí, varias veces al año, porque en México hay muchos sismos. | Explicación cultural. | several times a year earthquakes are common here; yes we have them often in mexico
+~ Yes. | Sí. | Explica por qué.
+- No, never. | No, nunca. | Sí son frecuentes.
+> That makes sense. Thanks for helping me! | Tiene sentido. ¡Gracias por ayudarme!
+
+## olvidaste-examen | B1 | 📆 | Olvidaste un examen | En el salón, con el profesor después de clase
+papel: Faltaste a un examen porque te confundiste de fecha.
+meta: Asume tu error, explica sin excusas y pide una oportunidad.
+con: Mr. Brooks | 👨‍🏫 | m
+vocab: mix up = confundir; make up = reponer; responsibility = responsabilidad; opportunity = oportunidad; penalty = penalización
+> You missed the exam yesterday. | Faltaste al examen ayer. | Reconoce el error.
++ I know. I'm sorry, it was my mistake. | Lo sé. Perdón, fue mi error. | Asumes responsabilidad. | i'm sorry that was my fault; yes i made a mistake
+~ Sorry. | Perdón. | Asume el error.
+- It's not my fault. | No es mi culpa. | Asume.
+> What happened? | ¿Qué pasó? | Explica que te confundiste de fecha.
++ I mixed up the dates. I thought it was next week. | Me confundí de fecha. Pensé que era la otra semana. | «Mix up». | i got the date wrong; i confused the date i thought it was next week
+~ Wrong date. | Fecha mal. | Explica.
+- My dog ate my calendar. | Mi perro se comió el calendario. | Excusa absurda.
+> That's not a good reason. | No es buena razón. | Di que lo sabes y pide reponerlo.
++ I understand. Is there any way I could make it up? | Entiendo. ¿Habría forma de reponerlo? | Petición cortés. | could i take it another day; is there any chance i can make it up
+~ Again? | ¿Otra vez? | Arma la pregunta.
+- You have to let me. | Tiene que dejarme. | Pide, no exijas.
+> You can take it Friday, but with a ten percent penalty. | Puedes hacerlo el viernes, pero con 10 % menos. | Acepta y agradece.
++ That's fair. Thank you for the opportunity. | Es justo. Gracias por la oportunidad. | Aceptas con madurez. | ok thank you i appreciate it; that's fair thanks
+~ OK. | Ok. | Agradece.
+- Ten percent? That's unfair. | ¿10 %? Injusto. | Es razonable.
+> See you Friday. Write it in your calendar this time! | Nos vemos el viernes. ¡Anótalo esta vez!
+
+## intoxicacion-comida | B1 | 🤢 | Te cayó mal la comida | En la recepción del hotel, de noche
+papel: Estás de viaje y algo que comiste te cayó mal.
+meta: Explica los síntomas, pide ayuda y pregunta por un doctor.
+con: Night receptionist | 🧑‍💼 | m
+vocab: food poisoning = intoxicación; throw up = vomitar; dizzy = mareado; doctor on call = médico de guardia; pharmacy = farmacia
+> Good evening. Are you OK? You look pale. | Buenas noches. ¿Está bien? Se ve pálido. | Di que crees que te cayó mal la comida.
++ I think I have food poisoning. | Creo que me intoxiqué con la comida. | Vocabulario exacto. | i think something i ate made me sick; i might have food poisoning
+~ Sick. | Enfermo. | Explica.
+- I'm just tired of you. | Estoy cansado de usted. | Grosero.
+> What are your symptoms? | ¿Qué síntomas tiene? | Vomitaste dos veces y estás mareado.
++ I've thrown up twice and I feel dizzy. | Vomité dos veces y estoy mareado. | Presente perfecto. | i vomited twice and i'm dizzy; i've been sick twice and feel dizzy
+~ Dizzy. | Mareado. | Agrega otro síntoma.
+- I feel great. | Me siento genial. | No es cierto.
+> Do you want me to call the doctor on call? | ¿Llamo al médico de guardia? | Di que sí, por favor.
++ Yes, please. Thank you. | Sí, por favor. Gracias. | Aceptas. | yes please call the doctor; please do
+~ Yes. | Sí. | Agrega «please».
+- No, I'll wait until tomorrow. | No, espero a mañana. | Mejor atención ya.
+> He'll be here in twenty minutes. Can I bring you anything? | Llega en veinte minutos. ¿Le llevo algo? | Pide agua o suero.
++ Some water or an electrolyte drink, if you have one. | Agua o suero, si tiene. | Petición útil. | water please or something with electrolytes; could i have some water
+~ Water. | Agua. | Completa.
+- A hamburger. | Una hamburguesa. | Mala idea.
+> Right away. | Enseguida.
+
+## auto-descompuesto | B1 | 🚗 | El auto se descompuso | En la carretera, por teléfono con una grúa
+papel: El auto de tu familia se descompuso en la carretera.
+meta: Explica la falla, da la ubicación y pregunta tiempo y costo.
+con: Tow service | 👨‍🔧 | m
+vocab: broke down = se descompuso; tow truck = grúa; highway = carretera; kilometer marker = kilómetro; engine = motor
+> Roadside assistance, how can I help? | Asistencia vial, ¿en qué le ayudo? | Di que el auto se descompuso.
++ Our car broke down on the highway. | Se nos descompuso el auto en la carretera. | «Break down». | our car stopped working on the highway; we broke down on the highway
+~ Car stop. | Auto parar. | Usa «broke down».
+- Our car is tired. | El auto está cansado. | Explica.
+> What happened exactly? | ¿Qué pasó exactamente? | Hizo un ruido y salió humo del motor.
++ It made a strange noise, and then smoke came out of the engine. | Hizo un ruido raro y luego salió humo del motor. | Secuencia clara. | there was a noise and smoke from the engine; smoke started coming from the engine
+~ Smoke. | Humo. | Describe.
+- It started singing. | Empezó a cantar. | Describe en serio.
+> Where are you? | ¿Dónde están? | Carretera a Fresnillo, kilómetro 45.
++ On the highway to Fresnillo, at kilometer 45. | Carretera a Fresnillo, kilómetro 45. | Ubicación precisa. | kilometer 45 on the fresnillo highway; highway to fresnillo km 45
+~ Fresnillo. | Fresnillo. | Agrega el kilómetro.
+- On a road. | En un camino. | Precisa.
+> A tow truck can be there in forty minutes. | Una grúa llega en cuarenta minutos. | Pregunta cuánto cuesta.
++ How much will the tow cost? | ¿Cuánto costará la grúa? | Pregunta útil. | what's the price for towing; how much does it cost
+~ Price? | ¿Precio? | Completa.
+- Can you send a helicopter? | ¿Mandan helicóptero? | Exagerado.
+> It's covered by your insurance. | Lo cubre su seguro.
+
+## acoso-escolar | B2 | 🛑 | Reporta acoso escolar | En la oficina de la orientadora
+papel: Ves que un compañero es molestado todos los días y decides reportarlo.
+meta: Describe lo que viste con hechos, pide confidencialidad y pregunta qué harán.
+con: Counselor | 👩‍🏫 | f
+vocab: bullying = acoso; witness = ser testigo; confidential = confidencial; evidence = evidencia; follow up = dar seguimiento
+> Come in. What would you like to talk about? | Pasa. ¿De qué quieres hablar? | Di que quieres reportar acoso a un compañero.
++ I'd like to report something. I think a classmate is being bullied. | Quiero reportar algo. Creo que están acosando a un compañero. | Voz pasiva continua. | i want to report bullying; i think someone in my class is being bullied
+~ Bullying. | Acoso. | Explica.
+- Nothing, I'm bored. | Nada, me aburro. | Es importante.
+> Thank you for coming. What have you seen? | Gracias por venir. ¿Qué has visto? | Describe los hechos: le quitan su comida y se burlan.
++ Every day at recess, two boys take his lunch and make fun of him. | Diario en el recreo, dos chicos le quitan la comida y se burlan de él. | Hechos concretos. | they take his food and laugh at him every day; two students bully him at recess
+~ They are mean. | Son malos. | Describe hechos.
+- He deserves it. | Se lo merece. | Nadie lo merece.
+> That's serious. Do you have any evidence? | Es grave. ¿Tienes evidencia? | Di que otros lo vieron y hay mensajes en un grupo.
++ Other students have seen it, and there are messages in a group chat. | Otros lo han visto y hay mensajes en un chat. | Evidencia. | others witnessed it and there are chat messages; there are screenshots from a group chat
+~ Messages. | Mensajes. | Explica.
+- No, just believe me. | No, créame. | Ayuda a la investigación.
+> We'll take care of it. | Nos encargamos. | Pide que tu nombre sea confidencial.
++ Could you keep my name confidential? I'm worried about them. | ¿Mi nombre puede quedar en confidencialidad? Me preocupan ellos. | Petición válida. | please keep it anonymous; can this stay confidential
+~ Secret. | Secreto. | Usa «confidential».
+- Tell everyone it was me. | Diga que fui yo. | Protégete.
+> Of course. I'll follow up with you next week. | Claro. Te doy seguimiento la próxima semana.
+
+## estafa-renta | B2 | 🏚️ | Detecta un fraude de renta | Por teléfono con un supuesto arrendador
+papel: Un «arrendador» te pide depósito sin dejarte ver el departamento.
+meta: Pide ver el lugar, cuestiona el pago y protégete sin dar dinero.
+con: "Landlord" | 🕴️ | m
+vocab: deposit = depósito; viewing = visita; wire transfer = transferencia; contract = contrato; suspicious = sospechoso
+> The apartment is yours. Just send the deposit today. | El depa es tuyo. Manda el depósito hoy. | Di que primero quieres verlo.
++ I'd like to see the apartment before sending any money. | Quiero ver el departamento antes de mandar dinero. | Regla básica. | i need to visit it first; can i see it before paying
+~ See first. | Ver primero. | Arma la oración.
+- OK, sending now. | Va, ya lo mando. | ¡Cuidado!
+> I'm out of the country. I can't show it. | Estoy fuera del país. No te lo puedo enseñar. | Pregunta si un amigo o agente puede mostrarlo.
++ Could a friend or an agent show it to me instead? | ¿Un amigo o un agente me lo podría enseñar? | Alternativa razonable. | can someone else show me; is there an agent who can open it
+~ Friend? | ¿Amigo? | Arma la pregunta.
+- Then I'll break in. | Entonces me meto. | ¡No!
+> No, but many people want it. You must decide now. | No, pero mucha gente lo quiere. Decide ya. | Señala que la presión es sospechosa.
++ Pressure to pay quickly is a common sign of a scam. | Presionar para pagar rápido es señal común de fraude. | Lo señalas con calma. | this sounds like a scam; rushing me to pay is suspicious
+~ Weird. | Raro. | Explica por qué.
+- You're right, I'll pay. | Tiene razón, pago. | Es fraude.
+> It's not a scam! Just trust me. | ¡No es fraude! Confía. | Termina sin dar datos.
++ I'm sorry, but I won't send money without a viewing and a contract. Goodbye. | Lo siento, pero no mando dinero sin visita y contrato. Adiós. | Firme y seguro. | no viewing no money goodbye; i'm not paying without seeing it bye
+~ No. Bye. | No. Adiós. | Explica tus condiciones.
+- OK, what's your bank? | Va, ¿cuál es su banco? | ¡No!
+> Fine. | Como quieras.
+
+## evacuacion-volcan | B2 | 🌋 | Organiza una evacuación | En un albergue, con una voluntaria de Protección Civil
+papel: Por actividad volcánica evacúan tu pueblo y llegas con tu familia al albergue.
+meta: Registra a tu familia, informa necesidades especiales y pregunta por noticias.
+con: Volunteer | 🦺 | f
+vocab: shelter = albergue; evacuate = evacuar; register = registrar; medication = medicamento; update = actualización
+> Welcome. We need to register your family. | Bienvenidos. Necesitamos registrar a su familia. | Di que son cinco personas.
++ There are five of us: my parents, my two sisters and me. | Somos cinco: mis papás, mis dos hermanas y yo. | Información completa. | five people parents two sisters and me; we're five in total
+~ Five. | Cinco. | Di quiénes.
+- Just me, forget them. | Solo yo. | Registra a todos.
+> Does anyone have special needs? | ¿Alguien necesita atención especial? | Tu papá es diabético y necesita insulina.
++ My father has diabetes and needs insulin. | Mi papá es diabético y necesita insulina. | Dato vital. | my dad is diabetic he needs insulin; yes my father needs insulin
+~ Father sick. | Papá enfermo. | Sé específico.
+- No, we're all superheroes. | No, somos superhéroes. | Informa.
+> We have a medical team. Does he have his medication? | Tenemos equipo médico. ¿Trae su medicamento? | Di que solo para dos días.
++ Only enough for two days. | Solo para dos días. | Precisión útil. | just for two days; he has two days of insulin
+~ Two days. | Dos días. | Bien.
+- He doesn't need it. | No la necesita. | Sí la necesita.
+> I'll tell the doctors. | Les aviso a los doctores. | Pregunta cuándo habrá noticias del volcán.
++ When will we get updates about the volcano? | ¿Cuándo nos darán noticias del volcán? | Pregunta clave. | how will we know what's happening with the volcano; will there be updates
+~ News? | ¿Noticias? | Arma la pregunta.
+- Can we go home now? | ¿Ya nos vamos? | Aún no es seguro.
+> Every morning at eight, at the main table. | Cada mañana a las ocho, en la mesa principal.
+
+## hackeo-cuenta | B2 | 🔓 | Te hackearon la cuenta | Con tu prima que estudia sistemas, por videollamada
+papel: Tu cuenta de redes publicó mensajes raros y no puedes entrar.
+meta: Explica qué pasó, sigue los pasos para recuperarla y aprende a prevenirlo.
+con: Cousin Dani | 👩‍💻 | f
+vocab: hacked = hackeado; recover = recuperar; two-factor = doble factor; link = enlace; suspicious = sospechoso
+> What's wrong? You sounded worried. | ¿Qué pasa? Sonabas preocupado. | Di que te hackearon y publicaron mensajes raros.
++ I think my account was hacked. It posted weird messages, and I can't log in. | Creo que me hackearon. Publicó mensajes raros y no puedo entrar. | Explicación completa. | my account got hacked and i can't get in; someone hacked my account and posted spam
+~ Hacked. | Hackeado. | Explica qué pasó.
+- My phone is crazy. | Mi celular está loco. | Explica.
+> Did you click any strange link recently? | ¿Le diste clic a un enlace raro? | Di que sí, uno de un «premio».
++ Actually, yes. I clicked a link about a prize yesterday. | De hecho, sí. Ayer abrí un enlace de un premio. | Honesto. | yes a prize link yesterday; i opened a link that said i won something
+~ Yes. | Sí. | Explica cuál.
+- No, never. | No, nunca. | Sé honesto.
+> That's probably it. Use the "forgot password" option with your email. | Seguro fue eso. Usa «olvidé mi contraseña» con tu correo. | Di que ya entraste y cambiaste la contraseña.
++ It worked. I'm in, and I've changed my password. | Funcionó. Ya entré y cambié la contraseña. | Confirmas. | i got in and changed the password; ok i'm back in password changed
+~ OK. | Ok. | Confirma.
+- It didn't, bye. | No funcionó, adiós. | Sí funcionó.
+> Great. Now turn on two-factor authentication. | Genial. Ahora activa la verificación en dos pasos. | Pregunta cómo evitar que pase otra vez.
++ Done. What else can I do so it doesn't happen again? | Listo. ¿Qué más hago para que no vuelva a pasar? | Pregunta de prevención. | how can i prevent this; any other tips to stay safe
+~ More? | ¿Más? | Arma la pregunta.
+- Nothing will happen again. | Ya no pasará. | Aprende.
+> Never open prize links, and use different passwords for each account. | Nunca abras enlaces de premios y usa contraseñas distintas.
+
+## inundacion-colonia | B2 | 🌊 | Pide ayuda por una inundación | Por teléfono con Protección Civil
+papel: Llovió mucho y la calle de tu colonia se inundó; hay una señora mayor atrapada.
+meta: Describe la situación, prioriza a la persona en riesgo y sigue instrucciones.
+con: Civil protection | 👨‍🚒 | m
+vocab: flooded = inundado; trapped = atrapado; elderly = adulta mayor; water level = nivel del agua; rescue = rescate
+> Civil Protection, go ahead. | Protección Civil, adelante. | Di que tu calle se inundó y una señora mayor está atrapada.
++ Our street is flooded, and an elderly woman is trapped in her house. | Se inundó la calle y una señora mayor está atrapada en su casa. | Prioridad clara. | there's flooding and an old lady can't get out; an elderly woman is trapped by the flood
+~ Water. Lady. | Agua. Señora. | Explica completo.
+- It's raining, that's all. | Está lloviendo, es todo. | Hay alguien en riesgo.
+> How high is the water? | ¿Qué tan alta está el agua? | Hasta las rodillas y subiendo.
++ It's up to our knees and still rising. | Nos llega a las rodillas y sigue subiendo. | Dato preciso. | knee high and rising; it's at knee level and going up
+~ Knees. | Rodillas. | Di si sube.
+- To the moon. | Hasta la luna. | Precisa.
+> What's the address? | ¿La dirección? | Calle Arroyo 18, colonia Centro.
++ Eighteen Arroyo Street, in the Centro neighborhood. | Calle Arroyo 18, colonia Centro. | Ubicación. | arroyo 18 centro; it's 18 arroyo street centro
+~ Arroyo. | Arroyo. | Agrega número y colonia.
+- I don't remember. | No me acuerdo. | Da la dirección.
+> A rescue team is on its way. Don't enter the water. | Va en camino un equipo. No entren al agua. | Confirma y di que la estás tranquilizando desde la ventana.
++ Understood. I'll stay out and keep talking to her from the window. | Entendido. No entro y sigo hablándole desde la ventana. | Sigues instrucciones. | ok i'll stay out of the water and keep her calm; got it i'll talk to her from outside
+~ OK. | Ok. | Confirma.
+- I'll swim to her. | Voy nadando. | ¡Peligroso!
+> Perfect. Stay on the line. | Perfecto. No cuelgue.

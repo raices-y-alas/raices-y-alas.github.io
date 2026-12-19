@@ -70,3 +70,6 @@ html.sin-anim .conv-eq-mic.escuchando { animation: none; }
 html.ed .conv-eq-op, html.ed .conv-eq-zona, html.ed .conv-eq-j, html.ed .conv-eq-burbuja, html.ed .conv-eq-opcion { border-radius: 2px; }
 .conv-eq select { font: inherit; padding: .55rem .6rem; border: 1px solid var(--cv-borde); border-radius: 8px; background: var(--tarjeta, #fff); color: inherit; }
 html.ed .conv-eq select { border-radius: 2px; }
+/* Temática y «Al azar» al elegir la conversación */
+.conv-eq-temas { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .6rem 0 .2rem; }
+.conv-eq-temas .conv-eq-sel { flex: 1 1 14rem; margin: 0; }

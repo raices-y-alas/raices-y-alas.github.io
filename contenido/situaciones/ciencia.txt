@@ -1,0 +1,461 @@
+# Situaciones en inglés · Ciencia y medio ambiente (formato explicado en escuela.txt)
+
+## separar-basura | A1 | 🗑️ | Separa la basura | En la cocina de la escuela, con un compañero
+papel: Hoy les toca separar la basura del salón.
+meta: Di dónde va cada cosa: plástico, papel y orgánico.
+con: Mia | 👧 | f
+vocab: plastic = plástico; paper = papel; organic = orgánico; bin = bote; bottle = botella
+> Where does this bottle go? | ¿Dónde va esta botella? | En el bote de plástico.
++ In the plastic bin. | En el bote de plástico. | Correcto. | it goes in the plastic bin; plastic bin
+~ Plastic. | Plástico. | Agrega «bin».
+- In the paper bin. | En el de papel. | Es plástico.
+> And this banana peel? | ¿Y esta cáscara de plátano? | En el orgánico.
++ In the organic bin. | En el bote de orgánico. | Correcto. | organic; it goes in the organic bin
+~ Organic. | Orgánico. | Completa.
+- In the plastic bin. | En el de plástico. | Es orgánico.
+> And this old notebook? | ¿Y este cuaderno viejo? | En el de papel.
++ In the paper bin. | En el de papel. | Correcto. | paper bin; it goes with the paper
+~ Paper. | Papel. | Completa.
+- I'll keep it. | Me lo quedo. | Va al papel.
+> Great job! | ¡Buen trabajo! | Di que es fácil y que lo hagan diario.
++ It's easy. Let's do it every day! | Es fácil. ¡Hagámoslo diario! | Propuesta positiva. | let's do this every day; it's easy we can do it daily
+~ Easy. | Fácil. | Agrega algo más.
+- Never again. | Nunca más. | Motiva.
+> Yes! | ¡Sí!
+
+## planta-salon | A1 | 🌱 | Cuida la planta del salón | En el salón, con la maestra
+papel: Te toca cuidar la planta del salón esta semana.
+meta: Pregunta cuánta agua, dónde ponerla y cada cuándo regarla.
+con: Teacher | 👩‍🏫 | f
+vocab: plant = planta; water = regar; sun = sol; window = ventana; twice = dos veces
+> You're in charge of the plant this week. | Esta semana cuidas la planta. | Pregunta cuánta agua necesita.
++ How much water does it need? | ¿Cuánta agua necesita? | «How much» para incontables. | how much water should i give it; how much water
+~ Water? | ¿Agua? | Arma la pregunta.
+- How many waters? | ¿Cuántas aguas? | Usa «How much».
+> One small glass. | Un vasito. | Pregunta cada cuándo.
++ How often? | ¿Cada cuándo? | Pregunta corta y correcta. | how often should i water it; how many times a week
+~ When? | ¿Cuándo? | Usa «How often».
+- How old is it? | ¿Qué edad tiene? | Pregunta la frecuencia.
+> Twice a week. | Dos veces por semana. | Pregunta dónde la pones.
++ Where should I put it? | ¿Dónde la pongo? | Correcto. | where does it go; should i put it by the window
+~ Where? | ¿Dónde? | Completa.
+- Can I take it home forever? | ¿Me la llevo para siempre? | Pregunta dónde.
+> Next to the window. It needs sun. | Junto a la ventana. Necesita sol. | Di que la cuidarás bien.
++ OK, I'll take good care of it! | ¡Va, la voy a cuidar bien! | Compromiso. | i'll look after it; ok i'll take care of it
+~ OK. | Ok. | Comprométete.
+- It's just a plant. | Es solo una planta. | Cuídala.
+> Thank you! | ¡Gracias!
+
+## clima-hoy | A1 | 🌦️ | Habla del clima | En la parada del camión, con un compañero
+papel: Hace frío y nublado en la mañana.
+meta: Comenta el clima, di qué te pusiste y habla del pronóstico.
+con: Leo | 🧒 | m
+vocab: cold = frío; cloudy = nublado; jacket = chamarra; rain = llover; forecast = pronóstico
+> Brr! It's so cold today. | ¡Brr! Hace mucho frío hoy. | Di que sí y que está nublado.
++ Yes, and it's very cloudy. | Sí, y está muy nublado. | Agregas info. | yeah and it's cloudy; it's cold and cloudy
+~ Cloudy. | Nublado. | Arma la oración.
+- It's very hot. | Hace mucho calor. | Hace frío.
+> Do you have a jacket? | ¿Traes chamarra? | Di que sí, una muy gruesa.
++ Yes, a very warm one. | Sí, una muy calientita. | «One» evita repetir. | yes a thick jacket; yeah a warm one
+~ Yes. | Sí. | Describe.
+- No, I like to freeze. | No, me gusta congelarme. | Responde en serio.
+> Is it going to rain? | ¿Va a llover? | Di que el pronóstico dice que sí, en la tarde.
++ The forecast says it'll rain this afternoon. | El pronóstico dice que llueve en la tarde. | Información. | yes in the afternoon; the forecast says rain later
+~ Rain later. | Lluvia luego. | Arma la oración.
+- It'll snow pizza. | Va a nevar pizza. | Responde en serio.
+> I don't have an umbrella! | ¡No traigo paraguas! | Ofrece compartir el tuyo.
++ We can share mine. | Compartimos el mío. | Amable. | you can use mine with me; let's share my umbrella
+~ Mine. | El mío. | Arma la oración.
+- Too bad. | Ni modo. | Ofrece ayuda.
+> Thanks! | ¡Gracias!
+
+## animal-favorito-zoologico | A1 | 🦒 | Visita el zoológico | En el zoológico, con una guía
+papel: Visitas el zoológico con tu grupo.
+meta: Pregunta qué come la jirafa, de dónde es y cuánto mide.
+con: Zookeeper | 👩‍🌾 | f
+vocab: giraffe = jirafa; eat = comer; leaves = hojas; Africa = África; tall = alto
+> This is our giraffe, Lola. | Ella es nuestra jirafa, Lola. | Pregunta qué come.
++ What does she eat? | ¿Qué come? | Presente simple. | what does the giraffe eat; what does lola eat
+~ Eat? | ¿Come? | Arma la pregunta.
+- What does she drink at parties? | ¿Qué toma en las fiestas? | Pregunta qué come.
+> Leaves from trees. | Hojas de árboles. | Pregunta de dónde es.
++ Where is she from? | ¿De dónde es? | Correcto. | where do giraffes come from; where's she from
+~ From? | ¿De? | Completa.
+- Is she from Zacatecas? | ¿Es de Zacatecas? | Pregunta de dónde.
+> From Africa. | De África. | Pregunta qué tan alta es.
++ How tall is she? | ¿Qué tan alta es? | «How tall». | how tall is the giraffe; what's her height
+~ Tall? | ¿Alta? | Completa.
+- How old is Africa? | ¿Qué edad tiene África? | Pregunta su altura.
+> About five meters! | ¡Como cinco metros! | Reacciona con asombro.
++ Wow, that's really tall! | ¡Guau, qué alta! | Reacción natural. | wow amazing; that's so tall
+~ Wow. | Guau. | Completa.
+- That's short. | Es bajita. | Es altísima.
+> Yes! Let's see the elephants now. | ¡Sí! Ahora veamos los elefantes.
+
+## ahorro-agua-casa | A2 | 🚿 | Ahorra agua en casa | En tu casa, con tu hermano
+papel: En tu colonia hay poca agua y quieres que tu familia la cuide.
+meta: Explica el problema y da tres consejos para ahorrar.
+con: Brother | 👦 | m
+vocab: save = ahorrar; shower = regadera; tap = llave; minutes = minutos; bucket = cubeta
+> Why are you so worried about water? | ¿Por qué te preocupa tanto el agua? | Explica que en la colonia hay poca.
++ Because there isn't much water in our neighborhood. | Porque hay poca agua en la colonia. | «There isn't much». | we don't have much water here; water is scarce in our neighborhood
+~ Little water. | Poca agua. | Arma la oración.
+- Because water is boring. | Porque el agua aburre. | Explica.
+> What can we do? | ¿Qué podemos hacer? | Bañarse en cinco minutos.
++ We can take five-minute showers. | Bañarnos en cinco minutos. | Consejo concreto. | short showers five minutes; shower in five minutes
+~ Short shower. | Baño corto. | Arma la idea.
+- Never shower. | No bañarnos. | Exagerado.
+> OK. What else? | Va. ¿Qué más? | Cerrar la llave al lavarse los dientes.
++ Turn off the tap while you brush your teeth. | Cerrar la llave al lavarte los dientes. | Consejo útil. | close the tap when brushing teeth; don't leave the water running
+~ Tap off. | Llave cerrada. | Arma la oración.
+- Don't brush your teeth. | No te laves los dientes. | No.
+> And? | ¿Y? | Juntar el agua fría de la regadera en una cubeta.
++ Collect the cold shower water in a bucket for the plants. | Juntar el agua fría de la regadera en una cubeta para las plantas. | Reutilizar. | use a bucket to save shower water; save the cold water in a bucket
+~ Bucket. | Cubeta. | Explica para qué.
+- Drink the shower water. | Tomarse el agua. | No.
+> Good ideas! I'll try. | ¡Buenas ideas! Voy a intentar.
+
+## proyecto-huerto | A2 | 🥕 | Propón un huerto escolar | En la junta del salón
+papel: Quieres hacer un huerto en un espacio vacío de la escuela.
+meta: Propón la idea, di qué sembrar y quién lo cuida.
+con: Class president | 🧑 | m
+vocab: garden = huerto; plant = sembrar; tomatoes = jitomates; herbs = hierbas; take turns = turnarse
+> Any ideas for our class project? | ¿Ideas para el proyecto? | Propón un huerto.
++ Let's make a school garden. | Hagamos un huerto escolar. | Propuesta clara. | what about a school garden; we could make a garden
+~ Garden. | Huerto. | Arma la propuesta.
+- Let's make a party. | Hagamos fiesta. | Propón el huerto.
+> Where? | ¿Dónde? | En el espacio vacío junto a la cancha.
++ In the empty space next to the court. | En el espacio vacío junto a la cancha. | Lugar claro. | next to the basketball court; the empty area by the court
+~ Court. | Cancha. | Arma la oración.
+- On the roof of the principal's car. | En el techo del carro del director. | Lugar real.
+> What can we plant? | ¿Qué sembramos? | Jitomates, lechuga y hierbas.
++ Tomatoes, lettuce and some herbs. | Jitomates, lechuga y unas hierbas. | Lista concreta. | tomatoes lettuce and herbs; we can plant tomatoes and herbs
+~ Tomatoes. | Jitomates. | Agrega más.
+- Pizza trees. | Árboles de pizza. | No existen.
+> Who will take care of it? | ¿Quién lo cuida? | Propón turnarse por equipos.
++ We can take turns in teams, one team each week. | Nos turnamos por equipos, uno por semana. | Organización. | each team takes a week; teams can take turns every week
+~ Teams. | Equipos. | Explica.
+- The teacher. | La maestra. | Organícense ustedes.
+> I love it. Let's vote! | Me encanta. ¡Votemos!
+
+## laboratorio-reglas | A2 | 🥽 | Reglas del laboratorio | En el laboratorio, con un alumno nuevo
+papel: Un compañero nuevo no conoce las reglas del laboratorio.
+meta: Explícale tres reglas de seguridad.
+con: New student | 🧑‍🦱 | m
+vocab: goggles = lentes de seguridad; gloves = guantes; touch = tocar; smell = oler; wash = lavar
+> Can I touch these chemicals? | ¿Puedo tocar estas sustancias? | Dile que no sin guantes.
++ No, not without gloves. | No, sin guantes no. | Regla clara. | no you need gloves first; don't touch them without gloves
+~ No. | No. | Explica.
+- Sure, taste them too. | Claro, pruébalas. | ¡Peligroso!
+> What else? | ¿Qué más? | Siempre usar lentes de seguridad.
++ Always wear safety goggles. | Siempre usa lentes de seguridad. | Imperativo. | you have to wear goggles; always put on your goggles
+~ Goggles. | Lentes. | Arma la regla.
+- Wear sunglasses. | Usa lentes de sol. | De seguridad.
+> Can I smell this one? | ¿Puedo oler esta? | Dile que no la huela directo.
++ Don't smell it directly. Wave the air toward you. | No la huelas directo. Abanica el aire hacia ti. | Técnica correcta. | never smell chemicals directly; waft it don't sniff it
+~ No smell. | No oler. | Explica cómo.
+- Put your nose in it. | Mete la nariz. | ¡No!
+> OK. Anything else? | Va. ¿Algo más? | Lavarse las manos al terminar.
++ Wash your hands when you finish. | Lávate las manos al terminar. | Regla final. | wash your hands at the end; always wash your hands after
+~ Wash. | Lavar. | Completa.
+- Eat your lunch here. | Come aquí. | No se come en el laboratorio.
+> Thanks! That's helpful. | ¡Gracias! Me sirve.
+
+## eclipse-observar | A2 | 🌒 | Observa un eclipse | En el patio, con una amiga
+papel: Hoy hay un eclipse parcial de sol.
+meta: Explica qué es, cómo verlo seguro y a qué hora es.
+con: Zoe | 👧 | f
+vocab: eclipse = eclipse; moon = luna; sun = sol; special glasses = lentes especiales; dangerous = peligroso
+> What's an eclipse? | ¿Qué es un eclipse? | Di que la luna pasa enfrente del sol.
++ It's when the moon passes in front of the sun. | Es cuando la luna pasa enfrente del sol. | Explicación simple. | the moon moves in front of the sun; the moon covers part of the sun
+~ Moon, sun. | Luna, sol. | Arma la oración.
+- It's when the sun goes to sleep. | Cuando el sol duerme. | Explica bien.
+> Cool! Can I look at it? | ¡Qué padre! ¿Lo puedo ver? | Dile que solo con lentes especiales.
++ Only with special glasses. It's dangerous for your eyes. | Solo con lentes especiales. Es peligroso para los ojos. | Seguridad. | you need special glasses it can hurt your eyes; never look directly without special glasses
+~ Glasses. | Lentes. | Explica por qué.
+- Yes, look directly. | Sí, mira directo. | ¡Peligroso!
+> Can I use sunglasses? | ¿Sirven lentes de sol? | Dile que no.
++ No, sunglasses aren't safe for this. | No, los lentes de sol no sirven. | Correcto. | no sunglasses don't protect you; no they're not enough
+~ No. | No. | Explica.
+- Yes, two pairs. | Sí, dos pares. | No es seguro.
+> What time is it? | ¿A qué hora es? | A las doce y media.
++ At twelve thirty. | A las doce y media. | Hora clara. | at 12:30; it starts at half past twelve
+~ Twelve. | Doce. | Agrega la media.
+- At midnight. | A medianoche. | Es de día.
+> Let's watch it together! | ¡Veámoslo juntas!
+
+## reciclaje-centro | A2 | ♻️ | Pregunta en el centro de reciclaje | En un centro de reciclaje
+papel: Llevas botellas y latas para reciclar.
+meta: Pregunta qué aceptan, si pagan y cómo deben ir.
+con: Worker | 👷 | m
+vocab: cans = latas; bottles = botellas; glass = vidrio; clean = limpio; per kilo = por kilo
+> Hi! What do you have? | ¡Hola! ¿Qué trae? | Di que botellas de plástico y latas.
++ Plastic bottles and cans. | Botellas de plástico y latas. | Claro. | i have bottles and cans; some plastic bottles and aluminum cans
+~ Bottles. | Botellas. | Agrega latas.
+- My old homework. | Mi tarea vieja. | Di lo que traes.
+> Great. We take both. | Bien. Aceptamos ambas. | Pregunta si aceptan vidrio.
++ Do you take glass too? | ¿También aceptan vidrio? | Pregunta útil. | do you accept glass; what about glass
+~ Glass? | ¿Vidrio? | Completa.
+- Do you take dogs? | ¿Aceptan perros? | Pregunta por vidrio.
+> Yes, but on Saturdays. | Sí, pero los sábados. | Pregunta si pagan por las latas.
++ Do you pay for the cans? | ¿Pagan por las latas? | Pregunta clara. | is there any money for cans; do you pay for aluminum
+~ Money? | ¿Dinero? | Arma la pregunta.
+- Can you pay me a million? | ¿Me paga un millón? | Pregunta normal.
+> Yes, twenty pesos per kilo. They must be clean. | Sí, veinte pesos el kilo. Deben venir limpias. | Di que las lavarás la próxima vez.
++ OK, I'll wash them next time. | Va, la próxima las lavo. | Compromiso. | i'll bring them clean next time; got it clean next time
+~ OK. | Ok. | Comprométete.
+- Washing is boring. | Lavar aburre. | Coopera.
+> Thanks for recycling! | ¡Gracias por reciclar!
+
+## feria-ciencias-juez | B1 | 🔬 | Explica tu experimento al jurado | En una feria de ciencias
+papel: Tu proyecto mide cuánta agua ahorra un sistema de riego por goteo.
+meta: Explica la pregunta, el método, los resultados y una mejora.
+con: Judge | 🧑‍🔬 | f
+vocab: hypothesis = hipótesis; method = método; drip irrigation = riego por goteo; results = resultados; improve = mejorar
+> Tell me about your project. | Cuéntame tu proyecto. | Di tu pregunta de investigación.
++ We wanted to know how much water drip irrigation saves compared to normal watering. | Queríamos saber cuánta agua ahorra el riego por goteo comparado con el normal. | Pregunta clara. | how much water does drip irrigation save; our question is how much water drip irrigation saves
+~ Water save. | Ahorrar agua. | Plantea la pregunta.
+- It's a project about stuff. | Es de cosas. | Sé específico.
+> How did you test it? | ¿Cómo lo probaron? | Dos grupos de plantas durante un mes, midiendo el agua.
++ We grew two groups of plants for a month and measured the water each one used. | Cultivamos dos grupos de plantas un mes y medimos el agua de cada uno. | Método. | two groups of plants for a month measuring water; we compared two groups for one month
+~ Two groups. | Dos grupos. | Explica el método.
+- We guessed. | Adivinamos. | Explica el método.
+> And the results? | ¿Y los resultados? | El goteo usó 40 % menos agua y las plantas crecieron igual.
++ Drip irrigation used forty percent less water, and the plants grew the same. | El goteo usó 40 % menos agua y crecieron igual. | Datos. | 40 percent less water with similar growth; it saved 40 percent and growth was the same
+~ Less water. | Menos agua. | Da la cifra.
+- The plants died. | Se murieron. | Da tus resultados reales.
+> What would you improve? | ¿Qué mejorarían? | Probar con más plantas y más tiempo.
++ We'd use more plants and test for a longer time. | Usaríamos más plantas y probaríamos más tiempo. | Mejora metodológica. | a bigger sample and a longer test; more plants and more weeks
+~ More. | Más. | Explica.
+- Nothing, it's perfect. | Nada, es perfecto. | Siempre se puede mejorar.
+> Excellent work. | Excelente trabajo.
+
+## campana-plastico | B1 | 🛍️ | Organiza una campaña contra el plástico | En una junta del club de ecología
+papel: Quieren reducir el plástico de un solo uso en la cafetería.
+meta: Propón la campaña, define acciones y responde una objeción.
+con: Club member | 👩 | f
+vocab: single-use = de un solo uso; campaign = campaña; reusable = reutilizable; straw = popote; poster = cartel
+> What should our next campaign be? | ¿Cuál será la próxima campaña? | Propón reducir el plástico de un solo uso.
++ Let's reduce single-use plastic in the cafeteria. | Reduzcamos el plástico de un solo uso en la cafetería. | Propuesta. | a campaign against single use plastic; reduce plastic in the cafeteria
+~ No plastic. | No plástico. | Arma la propuesta.
+- Let's sell more chips. | Vendamos más papitas. | Propón algo ecológico.
+> How? | ¿Cómo? | Carteles y pedir a la cafetería que quite popotes.
++ We can make posters and ask the cafeteria to stop giving straws. | Hacer carteles y pedir que dejen de dar popotes. | Acciones concretas. | posters and no more straws; we could put up posters and remove straws
+~ Posters. | Carteles. | Agrega otra acción.
+- Yell at people. | Gritarle a la gente. | Mejor convencer.
+> But some students need straws. | Pero algunos necesitan popote. | Di que se darán solo si los piden.
++ Good point. They could give them only to people who ask. | Buen punto. Que solo los den a quien los pida. | Respondes la objeción. | only on request; they can still give straws if someone asks
+~ Only ask. | Solo pedir. | Explica.
+- Too bad for them. | Ni modo. | Sé inclusivo.
+> And what about cups? | ¿Y los vasos? | Propón descuento a quien traiga su termo.
++ Students who bring a reusable bottle could get a small discount. | Quien traiga termo tendría un pequeño descuento. | Incentivo. | a discount for reusable bottles; bring your own bottle and pay less
+~ Discount. | Descuento. | Explica.
+- Ban drinks. | Prohibir bebidas. | Exagerado.
+> Great plan! Let's present it to the principal. | ¡Gran plan! Presentémoslo al director.
+
+## observar-estrellas | B1 | 🔭 | Noche de observación astronómica | En un campo fuera de la ciudad, con un astrónomo aficionado
+papel: Asistes a una noche de observación de estrellas.
+meta: Pregunta por qué se ven mejor aquí, qué es un punto brillante y cómo usar el telescopio.
+con: Astronomer | 🧑‍🚀 | m
+vocab: light pollution = contaminación lumínica; planet = planeta; telescope = telescopio; focus = enfocar; constellation = constelación
+> Look up! Amazing, right? | ¡Mira arriba! Increíble, ¿no? | Pregunta por qué se ven más estrellas aquí.
++ Why can we see so many more stars here? | ¿Por qué se ven tantas estrellas aquí? | Pregunta de causa. | why are there more stars here; why do we see more stars outside the city
+~ More stars? | ¿Más estrellas? | Arma la pregunta.
+- Did you turn on the stars? | ¿Prendió las estrellas? | Pregunta en serio.
+> There's less light pollution away from the city. | Hay menos contaminación lumínica fuera de la ciudad. | Pregunta qué es ese punto brillante que no parpadea.
++ What's that bright dot that doesn't twinkle? | ¿Qué es ese punto brillante que no parpadea? | Observación precisa. | is that bright light a planet; what's that bright point
+~ Bright thing? | ¿Cosa brillante? | Describe mejor.
+- Is that a plane full of aliens? | ¿Es un avión con aliens? | Pregunta en serio.
+> That's Jupiter. Planets don't twinkle like stars. | Es Júpiter. Los planetas no parpadean. | Pregunta cómo usar el telescopio.
++ Could you show me how to use the telescope? | ¿Me enseña a usar el telescopio? | Petición. | how do i use the telescope; can you show me the telescope
+~ Telescope? | ¿Telescopio? | Arma la petición.
+- Can I take it home? | ¿Me lo llevo? | Pide que te enseñe.
+> Look here and turn this knob to focus. | Mira aquí y gira esta perilla para enfocar. | Describe lo que ves: cuatro puntitos junto al planeta.
++ I can see four tiny dots next to it! | ¡Veo cuatro puntitos junto a él! | Observación. | there are four little dots near jupiter; i see four small dots
+~ Dots. | Puntos. | Describe.
+- I see my house. | Veo mi casa. | Mira el cielo.
+> Those are its moons. Galileo saw them in 1610! | Son sus lunas. ¡Galileo las vio en 1610!
+
+## noticia-falsa-ciencia | B1 | 📰 | Desmiente una noticia falsa | En el chat de voz de tu familia
+papel: Tu tío comparte un video que dice que el limón cura todas las enfermedades.
+meta: Responde con respeto, explica cómo verificar y comparte una fuente confiable.
+con: Uncle Beto | 🧔 | m
+vocab: fake news = noticia falsa; source = fuente; evidence = evidencia; check = verificar; reliable = confiable
+> Did you see my video? Lemon cures everything! | ¿Vieron mi video? ¡El limón cura todo! | Agradece y di que hay que tener cuidado con esos videos.
++ Thanks for sharing, but we should be careful with videos like that. | Gracias por compartir, pero hay que tener cuidado con esos videos. | Respetuoso. | thanks but i'm not sure it's true; we should check videos like that first
+~ Not true. | No es cierto. | Sé más amable.
+- That's stupid. | Qué tontería. | Ofende.
+> Why? It has a lot of views. | ¿Por qué? Tiene muchas vistas. | Di que muchas vistas no significa que sea cierto.
++ Lots of views doesn't mean it's true. It needs scientific evidence. | Muchas vistas no significa que sea cierto. Necesita evidencia científica. | Argumento clave. | popular isn't the same as true; views are not evidence
+~ Views no. | Vistas no. | Explica.
+- You're right, it's true. | Tienes razón. | Desmiéntelo.
+> So how do I know? | ¿Entonces cómo sé? | Di que revise quién lo dice y si hay estudios.
++ Check who made it and whether doctors or studies support it. | Revisa quién lo hizo y si lo respaldan médicos o estudios. | Método de verificación. | look at the source and look for studies; see who says it and if science supports it
+~ Check. | Revisa. | Explica cómo.
+- Ask the lemon. | Pregúntale al limón. | Explica en serio.
+> Hmm. Do you have a good source? | Mmm. ¿Tienes una fuente buena? | Ofrece mandar un artículo de la Secretaría de Salud.
++ I'll send you an article from the Ministry of Health. | Te mando un artículo de la Secretaría de Salud. | Fuente confiable. | i'll share an official health article; let me send you something from a reliable source
+~ Article. | Artículo. | Di de dónde.
+- Just trust me. | Confía en mí. | Da una fuente.
+> OK, send it. Thanks. | Va, mándalo. Gracias.
+
+## energia-solar-casa | B1 | ☀️ | Convence a tu familia de usar energía solar | En la mesa, con tus papás
+papel: Quieres que tu familia ponga un calentador solar.
+meta: Explica el beneficio, responde la duda del costo y propón investigar opciones.
+con: Dad | 👨 | m
+vocab: solar water heater = calentador solar; gas = gas; save = ahorrar; cost = costo; sunny = soleado
+> A solar water heater? Why? | ¿Un calentador solar? ¿Por qué? | Di que ahorraríamos gas.
++ We'd save a lot on gas every month. | Ahorraríamos mucho gas cada mes. | Condicional. | it would save us money on gas; we'd spend less on gas
+~ Save gas. | Ahorrar gas. | Arma la oración.
+- Because it's cool. | Porque está padre. | Da una razón concreta.
+> But it's expensive. | Pero es caro. | Di que se paga solo en unos dos años.
++ It is, but it pays for itself in about two years. | Sí, pero se paga solo en unos dos años. | Argumento económico. | it pays off in two years; we'd recover the cost in around two years
+~ Two years. | Dos años. | Explica.
+- Money doesn't matter. | El dinero no importa. | Sí importa.
+> Does it work here? | ¿Funciona aquí? | Di que Zacatecas es muy soleado.
++ Definitely. Zacatecas gets a lot of sun all year. | Claro. En Zacatecas hay mucho sol todo el año. | Dato local. | yes we have sun most of the year; zacatecas is very sunny
+~ Sun. | Sol. | Arma la oración.
+- Only in summer. | Solo en verano. | Hay sol todo el año.
+> Hmm. I'm not sure yet. | Mmm. No estoy seguro. | Propón buscar precios juntos.
++ Why don't we compare a few prices this weekend? | ¿Por qué no comparamos precios este fin? | Propuesta sin presión. | let's look at prices together; we could check some options this weekend
+~ Prices. | Precios. | Propón completo.
+- Buy it tomorrow. | Cómpralo mañana. | Sin presionar.
+> OK, that's a good idea. | Va, buena idea.
+
+## cambio-climatico-debate | B2 | 🌡️ | Debate sobre el cambio climático | En una mesa de debate escolar
+papel: Tu oponente dice que las acciones individuales no sirven contra el cambio climático.
+meta: Reconoce lo válido, argumenta con datos y propone una postura equilibrada.
+con: Opponent | 🧑‍🎓 | m
+vocab: emissions = emisiones; individual = individual; systemic = sistémico; policy = política pública; collective = colectivo
+> Individual actions are pointless. Big companies cause most emissions. | Las acciones individuales no sirven. Las empresas causan la mayoría de emisiones. | Reconoce que las empresas tienen gran responsabilidad.
++ You're right that companies are responsible for a large share of emissions. | Tienes razón en que las empresas generan gran parte de las emisiones. | Reconoces lo válido. | i agree companies produce most emissions; that's true companies have a big role
+~ Yes companies. | Sí empresas. | Reconoce bien.
+- That's a lie. | Es mentira. | Tiene parte de razón.
+> So why bother recycling? | ¿Entonces para qué reciclar? | Di que las acciones individuales cambian normas y demanda.
++ Because individual choices shift social norms and market demand. | Porque las decisiones individuales cambian normas sociales y la demanda. | Argumento de fondo. | personal choices influence what companies sell; habits change culture and demand
+~ It helps. | Ayuda. | Explica cómo.
+- Recycling is fun. | Reciclar divierte. | Da un argumento.
+> But it's too slow. | Pero es muy lento. | Di que por eso también se necesita política pública.
++ That's why we also need strong public policy, not just personal effort. | Por eso también necesitamos políticas públicas fuertes, no solo esfuerzo personal. | Postura equilibrada. | we need laws as well as personal action; both policy and individuals matter
+~ Laws. | Leyes. | Explica.
+- Then let's do nothing. | Entonces nada. | No es la conclusión.
+> So what's your conclusion? | ¿Cuál es tu conclusión? | Concluye que son complementarias.
++ Individual and collective action aren't opposites; they work together. | La acción individual y colectiva no son opuestas; se complementan. | Cierre sólido. | we need both they complement each other; it's not one or the other
+~ Both. | Ambas. | Explica.
+- I win. | Gano yo. | Concluye.
+> A fair conclusion. | Una conclusión justa.
+
+## entrevista-cientifica | B2 | 🧪 | Entrevista a una científica | En un laboratorio de la universidad, para el periódico escolar
+papel: Entrevistas a una bióloga que estudia los murciélagos de Zacatecas.
+meta: Pregunta por su investigación, su importancia, un reto y un consejo para jóvenes.
+con: Dr. Morales | 👩‍🔬 | f
+vocab: research = investigación; bats = murciélagos; pollinate = polinizar; challenge = reto; field work = trabajo de campo
+> Hi! Ask me anything. | ¡Hola! Pregunta lo que quieras. | Pregunta qué investiga.
++ What does your research focus on? | ¿En qué se enfoca su investigación? | Pregunta formal. | what do you study; what is your research about
+~ Research? | ¿Investigación? | Arma la pregunta.
+- How much do you earn? | ¿Cuánto gana? | Pregunta por su trabajo.
+> I study bats that pollinate agave plants. | Estudio murciélagos que polinizan agaves. | Pregunta por qué es importante.
++ Why is that important for people here? | ¿Por qué es importante para la gente de aquí? | Conectas con la comunidad. | why does it matter; how does it affect our region
+~ Important? | ¿Importante? | Arma la pregunta.
+- Aren't bats scary? | ¿No dan miedo? | Pregunta por su importancia.
+> Without bats, there would be fewer agaves, and that affects ecosystems and the economy. | Sin murciélagos habría menos agaves, y eso afecta ecosistemas y economía. | Pregunta por el mayor reto.
++ What's the biggest challenge in your field work? | ¿Cuál es el mayor reto en su trabajo de campo? | Pregunta profunda. | what's the hardest part of your work; what challenges do you face
+~ Hard? | ¿Difícil? | Arma la pregunta.
+- Do you sleep in caves? | ¿Duerme en cuevas? | Pregunta por retos.
+> Working at night in remote caves, and getting funding. | Trabajar de noche en cuevas lejanas y conseguir fondos. | Pide un consejo para jóvenes que quieren ser científicos.
++ What advice would you give young people who want to be scientists? | ¿Qué consejo daría a jóvenes que quieren ser científicos? | Cierre clásico. | any advice for students who like science; what would you tell young future scientists
+~ Advice? | ¿Consejo? | Arma la pregunta.
+- Is science boring? | ¿La ciencia aburre? | Pide consejo.
+> Stay curious, ask questions, and don't be afraid to fail. | Sigan curiosos, pregunten y no teman equivocarse.
+
+## especie-invasora | B2 | 🐟 | Habla de una especie invasora | En una presa, con un guardabosques
+papel: Haces una visita de campo y ves un pez que no es de la zona.
+meta: Pregunta qué es, por qué es problema y qué se puede hacer.
+con: Ranger | 👨‍🌾 | m
+vocab: invasive species = especie invasora; native = nativo; compete = competir; ecosystem = ecosistema; release = liberar
+> See that fish? That's a tilapia. | ¿Ves ese pez? Es una tilapia. | Pregunta si es nativa de aquí.
++ Is it native to this area? | ¿Es nativa de esta zona? | Pregunta precisa. | is it from here originally; is tilapia native here
+~ From here? | ¿De aquí? | Usa «native».
+- Can I eat it now? | ¿Me lo como? | Pregunta si es nativa.
+> No, it's an invasive species from Africa. | No, es invasora, de África. | Pregunta por qué es un problema.
++ Why is that a problem for the ecosystem? | ¿Por qué es un problema para el ecosistema? | Pregunta de causa. | how does it hurt the ecosystem; why are invasive species bad
+~ Problem? | ¿Problema? | Arma la pregunta.
+- It looks nice though. | Se ve bonita. | Pregunta el problema.
+> It competes with native fish for food and space. | Compite con peces nativos por comida y espacio. | Pregunta cómo llegó.
++ How did it get here? | ¿Cómo llegó aquí? | Pregunta útil. | how was it introduced; how did it arrive
+~ How come? | ¿Cómo vino? | Arma la pregunta.
+- Did it swim from Africa? | ¿Nadó desde África? | Pregunta en serio.
+> People released it for fish farming decades ago. | La gente la liberó para cultivo hace décadas. | Pregunta qué pueden hacer los ciudadanos.
++ What can ordinary people do to help? | ¿Qué puede hacer la gente común para ayudar? | Enfoque práctico. | how can we help; what can citizens do about it
+~ Help? | ¿Ayudar? | Arma la pregunta.
+- Nothing, right? | Nada, ¿verdad? | Sí se puede hacer algo.
+> Never release pets or fish into nature, and report new species you see. | Nunca liberar mascotas o peces y reportar especies nuevas.
+
+## vacunas-mitos | B2 | 💉 | Responde dudas sobre una vacuna | En el patio, con un compañero que tiene miedo
+papel: Tu compañero cree que una vacuna es peligrosa por un video que vio.
+meta: Escucha su miedo, explica con datos sencillos y sugiere preguntar al médico.
+con: Iker | 🧑 | m
+vocab: side effects = efectos secundarios; rare = raro; immune system = sistema inmune; trial = ensayo; trustworthy = confiable
+> I'm not getting the vaccine. I saw a video saying it's dangerous. | No me voy a vacunar. Vi un video que dice que es peligrosa. | Valida su miedo.
++ I get why you're worried. That kind of video can be scary. | Entiendo por qué te preocupas. Esos videos asustan. | Validas sin juzgar. | it makes sense you're scared; i understand those videos are scary
+~ OK. | Ok. | Valida su sentimiento.
+- That's dumb. | Qué tonto. | No lo juzgues.
+> So you think it's safe? | ¿Entonces crees que es segura? | Explica que pasa por ensayos con miles de personas.
++ Vaccines are tested in trials with thousands of people before they're approved. | Las vacunas se prueban en ensayos con miles de personas antes de aprobarse. | Dato sencillo. | they test them on thousands of people first; there are big trials before approval
+~ Tested. | Probadas. | Explica.
+- Yes, because I said so. | Sí, porque lo digo yo. | Da razones.
+> But what about side effects? | ¿Y los efectos secundarios? | Di que la mayoría son leves y los graves son muy raros.
++ Most are mild, like a sore arm, and serious ones are very rare. | La mayoría son leves, como brazo adolorido, y los graves son muy raros. | Balanceado. | usually just a sore arm serious effects are rare; mild effects mostly
+~ Little. | Poco. | Explica.
+- There are none at all. | No hay ninguno. | Sí hay, leves.
+> I'm still not sure. | Sigo sin estar seguro. | Sugiere preguntar al médico.
++ Why don't you ask the school doctor? She can answer your questions. | ¿Por qué no le preguntas a la doctora? Puede resolver tus dudas. | Remites a fuente confiable. | talk to a doctor you trust; ask the school doctor about it
+~ Doctor. | Doctor. | Arma la sugerencia.
+- Fine, don't get it. | Pues no te la pongas. | Sugiere informarse.
+> OK, I'll ask her tomorrow. | Va, mañana le pregunto.
+
+## museo-ciencia-guia | B2 | 🦕 | Guía en un museo de ciencias | En la sala de fósiles de un museo
+papel: Eres guía voluntario y un visitante pregunta por un fósil.
+meta: Explica qué es, cómo se formó, cómo se sabe su edad y responde una duda.
+con: Visitor | 🧑‍🦳 | m
+vocab: fossil = fósil; formed = se formó; sediment = sedimento; dating = datación; extinct = extinto
+> What is this? | ¿Qué es esto? | Di que es un fósil de amonita.
++ This is an ammonite fossil, a sea creature related to octopuses. | Es un fósil de amonita, un animal marino pariente del pulpo. | Explicación clara. | it's an ammonite a sea animal like an octopus; this fossil is an ammonite
+~ Fossil. | Fósil. | Di cuál.
+- It's a cinnamon roll. | Es un rol de canela. | Explica en serio.
+> How did it become a rock? | ¿Cómo se volvió piedra? | Explica que quedó cubierto de sedimento y los minerales lo reemplazaron.
++ It was buried in sediment, and over time minerals replaced its shell. | Quedó enterrado en sedimento y con el tiempo los minerales reemplazaron su concha. | Voz pasiva. | sediment covered it and minerals replaced the shell; it got buried and slowly turned into stone
+~ Buried. | Enterrado. | Explica el proceso.
+- Magic. | Magia. | Explica.
+> How do you know how old it is? | ¿Cómo saben qué edad tiene? | Por la datación de las capas de roca.
++ Scientists date the rock layers around it. | Los científicos fechan las capas de roca que lo rodean. | Explicación correcta. | by dating the rocks around it; we use the layers of rock to date it
+~ Rocks. | Rocas. | Explica.
+- They ask it. | Le preguntan. | Explica.
+> Are there ammonites today? | ¿Hay amonitas hoy? | Di que no, se extinguieron con los dinosaurios.
++ No, they went extinct around the same time as the dinosaurs. | No, se extinguieron más o menos con los dinosaurios. | Dato correcto. | no they died out with the dinosaurs; they're extinct
+~ No. | No. | Explica.
+- Yes, in my pool. | Sí, en mi alberca. | Están extintas.
+> Fascinating. Thank you! | Fascinante. ¡Gracias!
+
+## mina-agua-comunidad | B2 | ⛏️ | Asamblea sobre el agua y una mina | En una asamblea comunitaria
+papel: Una mina quiere usar agua de un pozo de tu comunidad.
+meta: Expón tu preocupación con datos, pregunta por estudios y propón condiciones.
+con: Company representative | 👔 | m
+vocab: well = pozo; aquifer = acuífero; environmental impact = impacto ambiental; monitoring = monitoreo; independent = independiente
+> The mine will bring jobs to the community. | La mina traerá empleos a la comunidad. | Reconoce los empleos y plantea tu preocupación por el agua.
++ Jobs are important, but we're worried about our water supply. | Los empleos importan, pero nos preocupa el agua. | Equilibrado. | we need jobs but water is our concern; jobs matter but what about our water
+~ Water. | Agua. | Reconoce y explica.
+- We don't want jobs. | No queremos empleos. | Sí importan.
+> We'll use only a small amount. | Usaremos poca. | Di que el acuífero ya está sobreexplotado.
++ The aquifer is already overexploited, according to CONAGUA. | El acuífero ya está sobreexplotado, según CONAGUA. | Dato con fuente. | official data says the aquifer is overused; the aquifer is already in deficit
+~ Little water. | Poca agua. | Da el dato.
+- You're lying. | Miente. | Usa datos.
+> We have studies that show minimal impact. | Tenemos estudios de impacto mínimo. | Pide que sean públicos e independientes.
++ Could those studies be made public and reviewed by independent experts? | ¿Esos estudios podrían ser públicos y revisados por expertos independientes? | Petición razonable. | can independent scientists review them; please make the studies public
+~ Show us. | Enséñenlos. | Pide revisión independiente.
+- We don't read studies. | No leemos estudios. | Pídelos.
+> That's possible. | Es posible. | Propón monitoreo del pozo con la comunidad.
++ We also propose community monitoring of the well levels, with results every month. | También proponemos monitorear el pozo con la comunidad y resultados cada mes. | Condición concreta. | monthly monitoring with the community; we want to check the well every month
+~ Monitor. | Monitorear. | Explica.
+- Close the mine now. | Cierren ya. | Propón condiciones.
+> We'll take these proposals to the company. | Llevaremos estas propuestas a la empresa.
