@@ -864,6 +864,7 @@ JUEGO_DIA = [
     ("carrera", "🏎️", "Carrera de autos", "Responde bien para avanzar; tres seguidas dan turbo."),
     ("liebre", "🐇", "Corre, liebre", "Carrera libre: responde para que tus poderes duren el doble."),
     ("tablero", "🎲", "Raíces en Juego", "Compra lugares, construye y contesta retos en el tablero."),
+    ("muro", "🧱", "Muro de pronunciación", "Escucha la frase, grábate y compara tu voz con el modelo."),
 ]
 SCRIPT_JUEGO_DIA = "<script>(function(){var J=" + json.dumps([list(x) for x in JUEGO_DIA], ensure_ascii=False) + ";var d=Math.floor((Date.now()-216e5)/864e5),j=J[((d%J.length)+J.length)%J.length];var c=document.getElementById('juego-dia');if(c){c.querySelector('.jd-ico').textContent=j[1];c.querySelector('.jd-nombre').textContent=j[2];c.querySelector('.jd-desc').textContent=j[3];c.querySelector('a').href=c.dataset.base+'#'+j[0];c.hidden=false;}var t=document.querySelector('.juego-tile.juego-'+j[0]);if(t){t.classList.add('es-dia');var b=document.createElement('span');b.className='badge-dia';b.textContent='Juego del día';t.appendChild(b);}})();</script>"
 
@@ -992,6 +993,7 @@ def construir_juegos(datos):
     datos["libro"] = libro_ingles()
     datos["banco"] = preguntas_ingles()
     datos["tablero"] = cargar_yaml('tablero.yaml', {})
+    datos["muro"] = cargar_yaml('muro.yaml', {}).get("sonidos", [])
     datos["frases"] = cargar_yaml('frases.yaml', {})
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
@@ -1014,6 +1016,7 @@ def construir_juegos(datos):
         ("sopa", "🔤", "Sopa de letras", "Encuentra 8 palabras escondidas de cada materia."),
         ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
         ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
+        ("muro", "🧱", "Muro de pronunciación", "Escucha la frase modelo, grábate y compara tu voz. Frases de cada capítulo del libro y de los sonidos que más cuestan."),
         ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
         ("cartas", "🃏", "Reacción en cadena", "Juego de cartas de 2 a 8 jugadores, cada quien en su celular."),
         ("papa", "💣", "Papa caliente", "Escribe una palabra con la letra antes de que explote la bomba. Solo, pasando el celular o cada quien en el suyo."),
@@ -1042,6 +1045,7 @@ def construir_juegos(datos):
 <link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
 <link rel="stylesheet" href="juegos-arcade.css?v={version('juegos-arcade.css')}"><script src="juegos-arcade.js?v={version('juegos-arcade.js')}"></script>
 <link rel="stylesheet" href="juegos-tablero.css?v={version('juegos-tablero.css')}"><script src="juegos-tablero.js?v={version('juegos-tablero.js')}"></script>
+<link rel="stylesheet" href="juegos-muro.css?v={version('juegos-muro.css')}"><script src="juegos-muro.js?v={version('juegos-muro.js')}"></script>
 <link rel="stylesheet" href="frase-dia.css?v={version('frase-dia.css')}"><script src="frase-dia.js?v={version('frase-dia.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False, separators=(",", ":"))};</script>

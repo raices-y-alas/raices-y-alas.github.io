@@ -632,6 +632,7 @@
   // ---------- Insignias y rachas (se guardan en el teléfono) ----------
   var INSIGNIAS = [
     ["primer", "🌱", "Primer juego", "Terminaste tu primer juego."],
+    ["muro", "🧱", "Buena pronunciación", "Sacaste 90 % o más en el Muro de pronunciación."],
     ["diez", "⭐", "Diez juegos", "Terminaste 10 juegos."],
     ["cincuenta", "🏆", "Cincuenta juegos", "Terminaste 50 juegos."],
     ["racha3", "🔥", "Tres días seguidos", "Jugaste 3 días seguidos."],
@@ -1653,6 +1654,8 @@
   if (window.RAJuegosArcade) window.RAJuegosArcade(herramientas);
   // Juego de tablero Raíces en Juego (estaticos/juegos-tablero.js).
   if (window.RAJuegosTablero) window.RAJuegosTablero(herramientas);
+  // Muro de pronunciación (estaticos/juegos-muro.js).
+  if (window.RAJuegosMuro) window.RAJuegosMuro(herramientas);
   // Phrasal verb y modismo del día (estaticos/frase-dia.js).
   if (window.RAFraseDia) window.RAFraseDia(herramientas);
   function ruta() {
