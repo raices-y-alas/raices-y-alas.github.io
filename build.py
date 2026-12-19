@@ -270,8 +270,10 @@ MENU = [
     ]),
     ("Aprende", [
         ("estudiar.html", "🧠", "Estudiar", "Aprende a tu manera"),
+        ("cuentos.html", "📖", "Cuentos en inglés", "Historias donde tú eliges"),
         ("tecnicas.html", "💡", "Técnicas de estudio", "Descubre cómo estudias mejor"),
         ("juegos.html", "🎮", "Juegos", "Repasa jugando desde el celular"),
+        ("laboratorio.html", "🧪", "Laboratorio", "Experimenta sin peligro"),
         ("material.html", "📚", "Material", "Libros, apuntes y guías"),
         ("glosario.html", "🔤", "Glosario", "Palabras de ciencia explicadas"),
     ]),
@@ -1717,6 +1719,88 @@ def construir_estudiar_extra(estudiar):
         (SALIDA / "estudiar" / "tarjetas.html").write_text(
             pagina("Tarjetas de repaso de inglés", cuerpo, "../", "Tarjetas de repaso y listas con audio del vocabulario, los verbos y las frases de los 28 capítulos del libro de inglés."),
             encoding="utf-8")
+NIVEL_CURSO = {"A1": "Inglés I", "A2": "Inglés II", "B1": "Inglés III", "B2": "Inglés IV", "C1": "Inglés V", "C2": "Mastery"}
+
+
+def cargar_cuentos():
+    """Cuentos interactivos en inglés (contenido/cuentos.yaml). Revisa que cada opción lleve a una escena que exista
+    y reparte la respuesta correcta de las preguntas entre a, b, c y d (orden fijo, sale del slug)."""
+    cuentos = cargar_yaml("cuentos.yaml", {}).get("cuentos", [])
+    lecciones = {l["capitulo"]: l["slug"] for l in cargar_yaml("estudiar.yaml", {}).get("lecciones", []) or [] if l.get("capitulo")}
+    salida = []
+    for c in cuentos:
+        esc_ = c["escenas"]
+        for k, s in esc_.items():
+            for o in s.get("opciones", []):
+                if o[1] not in esc_:
+                    raise SystemExit(f"cuentos.yaml: en «{c['slug']}», la opción «{o[0]}» lleva a «{o[1]}», que no existe.")
+            if not s.get("opciones") and s.get("final") not in ("bueno", "regular", "sorpresa"):
+                raise SystemExit(f"cuentos.yaml: la escena «{k}» de «{c['slug']}» no tiene opciones ni final.")
+        azar = random.Random("cuento-" + c["slug"])
+        preguntas = []
+        lugares = list(range(4)); azar.shuffle(lugares)
+        for i, (p, ops, bien, expl) in enumerate(c.get("preguntas", [])):
+            ops = list(ops); destino = lugares[i % 4] % len(ops)
+            ops[bien], ops[destino] = ops[destino], ops[bien]
+            preguntas.append({"p": p, "o": ops, "c": destino, "e": expl})
+        escenas = {}
+        for k, s in esc_.items():
+            e = {"t": s["texto"].strip(), "es": s.get("es", "").strip()}
+            if s.get("opciones"):
+                e["o"] = [[o[0], o[1], o[2] if len(o) > 2 else ""] for o in s["opciones"]]
+            else:
+                e["f"] = s["final"]; e["ti"] = s.get("titulo", "")
+            escenas[k] = e
+        salida.append({
+            "slug": c["slug"], "titulo": c["titulo"], "titulo_es": c.get("titulo_es", ""), "nivel": c["nivel"],
+            "curso": NIVEL_CURSO.get(c["nivel"], ""), "cap": c.get("capitulo"), "leccion": lecciones.get(c.get("capitulo"), ""),
+            "emoji": c.get("emoji", "📖"), "resumen": c.get("resumen", ""), "vocab": c.get("vocab", []),
+            "preguntas": preguntas, "inicio": next(iter(esc_)), "escenas": escenas,
+            "finales": sum(1 for s in esc_.values() if not s.get("opciones")),
+        })
+    return salida
+
+
+def construir_cuentos(cuentos):
+    """Cuentos interactivos en inglés: el alumno elige qué pasa. Todo se arma en el navegador (estaticos/cuentos.js)."""
+    if not cuentos:
+        return
+    niveles = [n for n in NIVEL_CURSO if any(c["nivel"] == n for c in cuentos)]
+    chips = '<button type="button" class="cu-chip" data-nivel="" aria-pressed="true">Todos</button>' + "".join(
+        f'<button type="button" class="cu-chip" data-nivel="{n}" aria-pressed="false">{n}</button>' for n in niveles)
+    bloques = []
+    for n in niveles:
+        tarjetas = "".join(
+            f'<a class="cu-tarjeta" href="#{c["slug"]}" data-slug="{c["slug"]}">'
+            f'<span class="cu-emoji" aria-hidden="true">{c["emoji"]}</span>'
+            f'<span class="cu-etq">{n} · {esc(c["curso"])}</span>'
+            f'<strong lang="en">{esc(c["titulo"])}</strong><em>{esc(c["titulo_es"])}</em>'
+            f'<small>{esc(c["resumen"])}</small>'
+            f'<span class="cu-avance" data-total="{c["finales"]}">{c["finales"]} finales por descubrir</span></a>'
+            for c in cuentos if c["nivel"] == n)
+        bloques.append(f'<section class="cu-bloque" data-nivel="{n}"><h2><span class="cu-nivel">{n}</span> {esc(NIVEL_CURSO[n])}</h2><div class="cu-grid">{tarjetas}</div></section>')
+    datos = json.dumps(cuentos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    palabras = {v[0].lower() for c in cuentos for v in c["vocab"]}
+    audios = json.dumps({k: v for k, v in audios_ingles().items() if k in palabras}, ensure_ascii=False, separators=(",", ":"))
+    contenido = f"""<link rel="stylesheet" href="cuentos.css?v={version('cuentos.css')}">
+<div id="cu-inicio">
+<section class="autor cu-cabeza">
+  <h1>Cuentos en inglés</h1>
+  <p>Historias cortas donde tú decides qué pasa. Lee en inglés, escucha cada escena, toca las palabras marcadas para ver qué significan y busca todos los finales. Hay cuentos para cada nivel, del A1 al C2, y cada uno va con un capítulo del libro de inglés.</p>
+  <div class="cu-chips" role="group" aria-label="Filtrar por nivel">{chips}</div>
+</section>
+{"".join(bloques)}
+</div>
+<article id="cu-lector" class="cu-lector" hidden></article>
+<div id="cu-globo" class="cu-globo" role="dialog" aria-label="Significado" hidden></div>
+<script>window.CUENTOS={datos};window.AUDIOS={audios};</script>
+<script src="voz.js?v={version('voz.js')}" defer></script>
+<script src="cuentos.js?v={version('cuentos.js')}" defer></script>"""
+    (SALIDA / "cuentos.html").write_text(
+        pagina("Cuentos en inglés", contenido, "", "Cuentos interactivos en inglés del A1 al C2: tú eliges qué pasa, escuchas cada escena y aprendes vocabulario con traducción."),
+        encoding="utf-8")
+
+
 RESPALDO = {"alto": ("Mucha evidencia", "tc-alto"), "medio": ("Buena evidencia", "tc-medio"), "apoyo": ("Te ayuda a organizarte", "tc-apoyo")}
 
 
@@ -1814,8 +1898,49 @@ def construir_tecnicas(datos):
         encoding="utf-8")
 
 
-def construir_buscar(trabajos, material, noticias, convs):
+def construir_laboratorio(datos):
+    """Laboratorio virtual: menú de experimentos y un simulador por ancla (laboratorio.html#gases).
+    Datos en contenido/laboratorio.yaml; lógica en estaticos/laboratorio.js."""
+    exps = datos.get("experimentos") or []
+    if not exps:
+        return
+    tarjetas = "".join(
+        f'<a class="lab-tarjeta" href="#{esc(e["id"])}"><span class="lab-ico" aria-hidden="true">{e["emoji"]}</span>'
+        f'<strong>{esc(e["nombre"])}</strong><small>{esc(e["texto"])}</small><span class="lab-num">{i:02d}</span></a>'
+        for i, e in enumerate(exps, 1))
+    secciones = "".join(
+        f'<section class="lab-exp" id="lab-{esc(e["id"])}" data-exp="{esc(e["id"])}" hidden>'
+        f'<a class="lab-volver" href="#">← Todos los experimentos</a>'
+        f'<h2>{e["emoji"]} {esc(e["nombre"])}</h2><p>{esc(e["texto"])}</p>'
+        f'<div class="lab-zona"></div><div class="lab-misiones"></div></section>'
+        for e in exps)
+    datos_js = {k: datos.get(k) for k in ("sustancias", "reacciones", "flama", "densidad", "gases", "misiones")}
+    script = "<script>window.LAB=" + json.dumps(datos_js, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script>"
+    n_reac = len(datos.get("reacciones") or [])
+    contenido = f"""<link rel="stylesheet" href="laboratorio.css?v={version("laboratorio.css")}">
+<section class="autor lab-cabeza">
+  <h1>Laboratorio</h1>
+  <p>Tu laboratorio de bolsillo. Mezcla sustancias, calienta gases hasta que revienten, neutraliza ácidos gota a gota y descubre por qué unas cosas flotan y otras se hunden. Antes de cada experimento, predice qué va a pasar y luego compruébalo.</p>
+  <p class="lab-seguridad"><span aria-hidden="true">🥽</span><span><b>Todo es simulado.</b> Aquí puedes hacer lo que en la vida real sería peligroso, como echar sodio al agua o mezclar cloro con vinagre. No lo repitas en casa: los avisos de cada reacción te dicen por qué.</span></p>
+</section>
+<div id="lab-menu">
+  <div class="lab-menu">{tarjetas}</div>
+  <p class="nota-reco" id="lab-cuenta"></p>
+  <p class="nota-reco">En la Mesa de mezclas hay {n_reac} reacciones escondidas y 4 indicadores de pH. Tus descubrimientos se guardan solo en este celular.</p>
+</div>
+{secciones}
+{script}<script src="laboratorio.js?v={version("laboratorio.js")}" defer></script>"""
+    (SALIDA / "laboratorio.html").write_text(
+        pagina("Laboratorio virtual", contenido, "",
+               "Laboratorio virtual para experimentar desde el celular: mezclas y reacciones químicas, gases a presión, pH, ensayo a la flama, densidad y cambios de estado."),
+        encoding="utf-8")
+
+
+def construir_buscar(trabajos, material, noticias, convs, cuentos=()):
     idx = []
+    for c in cuentos:
+        idx.append({"t": c["titulo"], "c": f"Cuento en inglés · {c['nivel']}", "d": c["resumen"], "u": f"cuentos.html#{c['slug']}",
+                    "x": c["titulo_es"] + " " + " ".join(v[0] for v in c["vocab"])})
     for t in trabajos:
         idx.append({"t": t["titulo"], "c": "Trabajo · " + TIPOS[t["tipo"]],
                     "d": t["resumen"], "u": f"trabajos/{t['slug']}.html",
@@ -1879,6 +2004,7 @@ ED_ICONOS = {
     "juegos": '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" fill="currentColor" stroke="none" opacity=".9"/>',
     "material": '<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
     "glosario": '<path d="M12 2c.6 5 1.9 8.4 10 10-8.1 1.6-9.4 5-10 10-.6-5-1.9-8.4-10-10 8.1-1.6 9.4-5 10-10z"/>',
+    "laboratorio": '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
     "orientacion": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
     "convocatorias": '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 }
@@ -1887,6 +2013,7 @@ ED_EXPLORA = [
     ("estudiar", "estudiar.html", "Estudiar", "a tu manera"),
     ("tecnicas", "tecnicas.html", "Técnicas", "de estudio"),
     ("juegos", "juegos.html", "Juegos", "para repasar"),
+    ("laboratorio", "laboratorio.html", "Laboratorio", "virtual"),
     ("material", "material.html", "Material", "didáctico"),
     ("glosario", "glosario.html", "Glosario", "científico"),
     ("orientacion", "orientacion.html", "Orientación", "vocacional"),
@@ -2247,7 +2374,7 @@ def construir_sw():
     """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet.
     Los JS y CSS se guardan con la misma dirección que piden las páginas (?v=huella) para no bajarlos dos veces.
     No se guardan de antemano firebase.js (solo para salas y cuentas, que necesitan internet) ni clase.js (panel del docente)."""
-    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "tecnicas.html", "glosario.html", "sin-conexion.html"]
+    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "cuentos.html", "tecnicas.html", "laboratorio.html", "glosario.html", "sin-conexion.html"]
     archivos = ["favicon.svg", "manifest.webmanifest"]
     archivos += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
     for f in sorted(SALIDA.iterdir()):
@@ -2345,10 +2472,13 @@ def main():
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
     construir_estudiar(cargar_yaml('estudiar.yaml', {}))
     construir_estudiar_extra(cargar_yaml('estudiar.yaml', {}))
+    cuentos = cargar_cuentos()
+    construir_cuentos(cuentos)
     construir_tecnicas(cargar_yaml('tecnicas.yaml', {}))
+    construir_laboratorio(cargar_yaml('laboratorio.yaml', {}))
     construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_clase()
-    construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)
+    construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs, cuentos)
     construir_app()
     finalizar_seo()
     construir_sw()
