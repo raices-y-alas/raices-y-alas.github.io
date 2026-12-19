@@ -46,6 +46,9 @@ modos:
         - titulo: Listas de vocabulario con audio
           texto: Todas las palabras, verbos y frases de cada capítulo del libro. Toca 🔊 para oír cada una.
           enlace: estudiar/tarjetas.html#lista
+        - titulo: Situaciones en inglés
+          texto: Platica con una persona que te habla en voz alta (restaurante, doctor, entrevista…) y respóndele.
+          enlace: situaciones.html
         - titulo: Dictado en inglés
           texto: Escucha frases y escríbelas. Puedes oírlas completas o frase por frase.
           enlace: juegos.html#dictado
@@ -88,6 +91,9 @@ modos:
         - titulo: Cuadernillos de práctica (PDF)
           texto: Uno por capítulo, para imprimir o resolver en tu libreta, con respuestas al final.
           enlace: material.html#clases
+        - titulo: Situaciones en inglés
+          texto: Diálogos de la vida real del A1 al B2. Respondes tocando, hablando o escribiendo.
+          enlace: situaciones.html
         - titulo: Escribe en inglés
           texto: Ves una imagen y escribes la palabra.
           enlace: juegos.html#escribe

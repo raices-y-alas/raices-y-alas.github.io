@@ -270,6 +270,7 @@ MENU = [
     ]),
     ("Aprende", [
         ("estudiar.html", "🧠", "Estudiar", "Aprende a tu manera"),
+        ("situaciones.html", "🗣️", "Situaciones en inglés", "Habla como en la vida real"),
         ("cuentos.html", "📖", "Cuentos en inglés", "Historias donde tú eliges"),
         ("tecnicas.html", "💡", "Técnicas de estudio", "Descubre cómo estudias mejor"),
         ("juegos.html", "🎮", "Juegos", "Repasa jugando desde el celular"),
@@ -1719,6 +1720,46 @@ def construir_estudiar_extra(estudiar):
         (SALIDA / "estudiar" / "tarjetas.html").write_text(
             pagina("Tarjetas de repaso de inglés", cuerpo, "../", "Tarjetas de repaso y listas con audio del vocabulario, los verbos y las frases de los 28 capítulos del libro de inglés."),
             encoding="utf-8")
+NIVELES_SITUACIONES = {"A1": "Para empezar", "A2": "Básico", "B1": "Intermedio", "B2": "Avanzado"}
+
+
+def construir_situaciones(datos):
+    """Simulador «Situaciones en inglés»: diálogos de la vida real (pedir comida, entrevistas, direcciones…)
+    por nivel, con voz del navegador, micrófono y opción de tocar o escribir. Datos en contenido/situaciones.yaml;
+    lógica en estaticos/situaciones.js (todo se guarda solo en el teléfono, en ra-situaciones)."""
+    lista = datos.get("situaciones") or []
+    if not lista:
+        return
+    bloques = []
+    for nivel, nombre in NIVELES_SITUACIONES.items():
+        propias = [s for s in lista if s.get("nivel") == nivel]
+        if not propias:
+            continue
+        tarjetas = "".join(
+            f'<a class="si-tarjeta" href="#{esc(s["id"])}" data-id="{esc(s["id"])}" data-nivel="{nivel}">'
+            f'<span class="si-emoji" aria-hidden="true">{s.get("emoji", "")}</span><strong>{esc(s["titulo"])}</strong>'
+            f'<small>{esc(s.get("lugar", ""))} · {sum(1 for p in s["pasos"] if p.get("op"))} respuestas</small>'
+            f'<span class="si-logro" hidden></span></a>' for s in propias)
+        bloques.append(f'<section class="si-nivel-bloque" data-nivel="{nivel}"><h2>{nivel} <small>{nombre}</small></h2><div class="si-grid">{tarjetas}</div></section>')
+    filtros = '<button type="button" data-filtro-nivel="todos" aria-pressed="true">Todos</button>' + "".join(
+        f'<button type="button" data-filtro-nivel="{n}" aria-pressed="false">{n}</button>' for n in NIVELES_SITUACIONES if any(s.get("nivel") == n for s in lista))
+    datos_js = json.dumps({"lista": lista}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    contenido = f"""<link rel="stylesheet" href="situaciones.css?v={version("situaciones.css")}">
+<section class="autor si-cabeza" id="si-cabeza">
+  <h1>Situaciones en inglés</h1>
+  <p>Practica el inglés que se usa en la vida real: pedir comida, preguntar cómo llegar, ir al doctor o presentarte en una entrevista. La otra persona te habla en voz alta y tú respondes con tu voz, tocando una opción o escribiendo. Empieza en A1 y sube cuando te salga con 3 estrellas.</p>
+  <div class="si-filtros" role="group" aria-label="Filtrar por nivel">{filtros}</div>
+</section>
+<div id="si-lista">{"".join(bloques)}</div>
+<section id="si-sim" class="si-sim" hidden aria-label="Simulación"></section>
+<noscript><p>Para practicar necesitas activar JavaScript.</p></noscript>
+<script>window.SITUACIONES={datos_js};</script>
+<script src="situaciones.js?v={version("situaciones.js")}" defer></script>"""
+    (SALIDA / "situaciones.html").write_text(
+        pagina("Situaciones en inglés", contenido, "", f"Simulador de {len(lista)} situaciones reales en inglés, del nivel A1 al B2: pide comida, pregunta direcciones o preséntate en una entrevista hablando con tu voz."),
+        encoding="utf-8")
+
+
 NIVEL_CURSO = {"A1": "Inglés I", "A2": "Inglés II", "B1": "Inglés III", "B2": "Inglés IV", "C1": "Inglés V", "C2": "Mastery"}
 
 
@@ -2374,7 +2415,7 @@ def construir_sw():
     """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet.
     Los JS y CSS se guardan con la misma dirección que piden las páginas (?v=huella) para no bajarlos dos veces.
     No se guardan de antemano firebase.js (solo para salas y cuentas, que necesitan internet) ni clase.js (panel del docente)."""
-    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "cuentos.html", "tecnicas.html", "laboratorio.html", "glosario.html", "sin-conexion.html"]
+    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "cuentos.html", "situaciones.html", "tecnicas.html", "laboratorio.html", "glosario.html", "sin-conexion.html"]
     archivos = ["favicon.svg", "manifest.webmanifest"]
     archivos += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
     for f in sorted(SALIDA.iterdir()):
@@ -2472,6 +2513,7 @@ def main():
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
     construir_estudiar(cargar_yaml('estudiar.yaml', {}))
     construir_estudiar_extra(cargar_yaml('estudiar.yaml', {}))
+    construir_situaciones(cargar_yaml('situaciones.yaml', {}))
     cuentos = cargar_cuentos()
     construir_cuentos(cuentos)
     construir_tecnicas(cargar_yaml('tecnicas.yaml', {}))
