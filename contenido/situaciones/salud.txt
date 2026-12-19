@@ -1,0 +1,442 @@
+# Situaciones en inglés · Salud (formato explicado en escuela.txt)
+
+## farmacia-dolor | A1 | 💊 | Compra medicina en la farmacia | En una farmacia
+papel: Te duele la cabeza y necesitas algo para el dolor.
+meta: Di qué te duele, pregunta cómo tomarla y paga.
+con: Pharmacist | 👩‍⚕️ | f
+vocab: headache = dolor de cabeza; pill = pastilla; take = tomar; every = cada; hours = horas
+> Hello. Can I help you? | Hola. ¿Le ayudo? | Di que te duele la cabeza.
++ Yes, I have a headache. | Sí, me duele la cabeza. | En inglés se dice «I have a headache». | i've got a headache; i have a bad headache
+~ Head hurt. | Cabeza duele. | Usa «I have a headache».
+- I have a head. | Tengo una cabeza. | Di que te duele.
+> Try these pills. | Pruebe estas pastillas. | Pregunta cuántas tomar.
++ How many should I take? | ¿Cuántas debo tomar? | Pregunta útil. | how many do i take; how many pills
+~ How many? | ¿Cuántas? | Completa la pregunta.
+- How much is my head? | ¿Cuánto cuesta mi cabeza? | Pregunta la dosis.
+> One every eight hours, with food. | Una cada ocho horas, con comida. | Repite para confirmar.
++ One every eight hours, with food. OK. | Una cada ocho horas, con comida. Va. | Repetir evita errores. | ok one every eight hours; one pill every eight hours with food
+~ OK. | Ok. | Repite la indicación.
+- Eight pills every hour. | Ocho pastillas cada hora. | ¡Peligroso! Al revés.
+> That's right. Forty-five pesos. | Así es. Cuarenta y cinco pesos. | Paga y agradece.
++ Here you go. Thank you! | Aquí tiene. ¡Gracias! | Cierre amable. | here's fifty thanks; thank you here you are
+~ Money. | Dinero. | Di «Here you go».
+- Too expensive, bye. | Muy caro, adiós. | Paga.
+> Feel better soon! | ¡Que se mejore!
+
+## enfermeria-escuela | A1 | 🤒 | Ve a la enfermería | En la enfermería de la escuela
+papel: Te sientes mal en clase y vas a la enfermería.
+meta: Di cómo te sientes, desde cuándo y pide llamar a tu mamá.
+con: School nurse | 👨‍⚕️ | m
+vocab: sick = enfermo; stomachache = dolor de estómago; since = desde; call = llamar; lie down = acostarse
+> Hi. What's wrong? | Hola. ¿Qué tienes? | Di que te sientes mal y te duele el estómago.
++ I feel sick. I have a stomachache. | Me siento mal. Me duele el estómago. | Muy claro. | i don't feel well my stomach hurts; i feel sick and my stomach hurts
+~ Stomach. | Estómago. | Arma la oración.
+- I feel happy. | Me siento feliz. | Dile que te sientes mal.
+> Since when? | ¿Desde cuándo? | Desde el recreo.
++ Since recess. | Desde el recreo. | «Since» + momento. | since break time; since recess this morning
+~ Recess. | Recreo. | Agrega «since».
+- Since 2010. | Desde 2010. | Exageras.
+> Lie down here for a moment. | Acuéstate aquí un momento. | Pregunta si puede llamar a tu mamá.
++ Can you call my mom, please? | ¿Puede llamar a mi mamá, por favor? | Petición cortés. | could you call my mother please; please call my mom
+~ Mom, call. | Mamá, llamar. | Arma la pregunta.
+- Can you call a pizza? | ¿Puede llamar una pizza? | Pide que llame a tu mamá.
+> Sure. What's her number? | Claro. ¿Cuál es su número? | Di que está en tu credencial.
++ It's on my student ID. | Está en mi credencial. | Solución práctica. | it's on my school id; you can find it on my id card
+~ ID. | Credencial. | Completa la oración.
+- She doesn't have a phone. | No tiene teléfono. | Ayúdale a contactarla.
+> OK. Rest now. I'll call her. | Va. Descansa. Yo le llamo.
+
+## cita-dentista | A1 | 🦷 | Haz una cita con el dentista | Por teléfono, en un consultorio dental
+papel: Te duele una muela y quieres una cita.
+meta: Pide cita, di qué te pasa, elige día y da tu nombre.
+con: Receptionist | 👩‍💼 | f
+vocab: appointment = cita; tooth = diente; toothache = dolor de muela; tomorrow = mañana; available = disponible
+> Smile Dental, good morning. | Smile Dental, buenos días. | Pide una cita.
++ Hi, I'd like to make an appointment. | Hola, quiero hacer una cita. | Frase exacta. | hello i need an appointment; i want to make an appointment please
+~ Appointment. | Cita. | Arma la oración.
+- Hi, I'd like a date. | Hola, quiero una cita romántica. | «Appointment» es cita médica.
+> What's the problem? | ¿Cuál es el problema? | Di que te duele una muela.
++ I have a toothache. | Me duele una muela. | Vocabulario exacto. | my tooth hurts; i've got a toothache
+~ Tooth bad. | Diente mal. | Usa «toothache».
+- I have a tooth. | Tengo un diente. | Di que te duele.
+> We have tomorrow at four. | Tenemos mañana a las cuatro. | Acepta.
++ Tomorrow at four is perfect. | Mañana a las cuatro es perfecto. | Confirmas. | four tomorrow works; yes tomorrow at four please
+~ OK. | Ok. | Confirma la hora.
+- Next year is better. | El próximo año es mejor. | Te duele; acepta pronto.
+> Can I have your name? | ¿Su nombre? | Da tu nombre.
++ It's Valeria Torres. | Valeria Torres. | Claro. | my name is valeria torres; valeria torres
+~ Valeria. | Valeria. | Agrega tu apellido.
+- My tooth's name is Pepe. | Mi diente se llama Pepe. | Da tu nombre.
+> See you tomorrow, Valeria. | Nos vemos mañana, Valeria.
+
+## gripa-amigo | A1 | 🤧 | Tu amigo tiene gripa | Por mensaje de voz con un amigo
+papel: Tu amigo faltó a la escuela porque tiene gripa.
+meta: Pregunta cómo está, dale un consejo y ofrécele la tarea.
+con: Leo | 🧒 | m
+vocab: cold = gripa; fever = fiebre; rest = descansar; tea = té; homework = tarea
+> Hi... I'm sick. | Hola... estoy enfermo. | Pregunta qué tiene.
++ Oh no! What's wrong? | ¡Oh, no! ¿Qué tienes? | Muestras interés. | oh no what happened; are you ok what do you have
+~ Sick why? | ¿Enfermo por qué? | Usa «What's wrong?».
+- Cool! | ¡Qué padre! | No es buena noticia.
+> I have a cold and a fever. | Tengo gripa y fiebre. | Dile que descanse y tome té.
++ You should rest and drink some tea. | Deberías descansar y tomar té. | Consejo con «should». | rest and drink hot tea; you need to rest and drink tea
+~ Rest. | Descansa. | Agrega otro consejo.
+- You should run a marathon. | Deberías correr un maratón. | Mal consejo.
+> Thanks. What about homework? | Gracias. ¿Y la tarea? | Ofrece mandarle la tarea.
++ Don't worry, I can send it to you. | No te preocupes, te la mando. | Ofrecimiento amable. | i'll send you the homework; don't worry i'll send it
+~ I send. | Yo mando. | Arma la oración.
+- No homework for sick people. | No hay tarea para enfermos. | Ofrécele ayuda.
+> You're the best! | ¡Eres el mejor! | Despídete deseándole que se mejore.
++ Get well soon! | ¡Que te mejores! | Expresión fija. | feel better soon; get better soon
+~ Bye. | Adiós. | Desea que se mejore.
+- See you never. | Nos vemos nunca. | Despídete bien.
+> Thanks! Bye! | ¡Gracias! ¡Adiós!
+
+## gimnasio-lesion | A1 | 🏋️ | Te lastimaste en educación física | En la cancha, con el profesor
+papel: Te torciste el tobillo jugando fútbol.
+meta: Di qué pasó, dónde te duele y pide hielo.
+con: Coach | 🧑‍🏫 | m
+vocab: ankle = tobillo; hurt = lastimar; fall = caer; ice = hielo; walk = caminar
+> Are you OK? What happened? | ¿Estás bien? ¿Qué pasó? | Di que te caíste.
++ I fell and hurt my ankle. | Me caí y me lastimé el tobillo. | Pasados irregulares correctos. | i fell down and hurt my ankle; i hurt my ankle when i fell
+~ I fall. | Me caigo. | En pasado: «I fell».
+- I won the game. | Gané el partido. | Te pregunta qué pasó.
+> Which ankle? | ¿Cuál tobillo? | El derecho.
++ The right one. | El derecho. | «One» evita repetir. | my right ankle; the right ankle
+~ Right. | Derecho. | Completa: «The right one».
+- The blue one. | El azul. | Di izquierdo o derecho.
+> Can you walk? | ¿Puedes caminar? | Di que un poco, pero duele.
++ A little, but it hurts. | Un poco, pero duele. | Respuesta precisa. | yes but it hurts a lot; a bit but it's painful
+~ Hurts. | Duele. | Responde si puedes caminar.
+- I can fly. | Puedo volar. | Responde en serio.
+> Sit down here. | Siéntate aquí. | Pide hielo.
++ Can I have some ice, please? | ¿Me da hielo, por favor? | Petición cortés. | could i get some ice; do you have ice please
+~ Ice. | Hielo. | Pídelo completo.
+- Can I have ice cream? | ¿Me da un helado? | «Ice», no helado.
+> Sure. Keep your foot up. | Claro. Mantén el pie en alto.
+
+## sintomas-doctor | A2 | 🩺 | Describe tus síntomas | En el consultorio médico
+papel: Tienes tos y dolor de garganta desde hace tres días.
+meta: Describe síntomas, di cuánto tiempo, responde si tienes fiebre y alergias.
+con: Doctor Kim | 👩‍⚕️ | f
+vocab: cough = tos; sore throat = dolor de garganta; for three days = desde hace tres días; allergic = alérgico; prescription = receta
+> Hello. What brings you here today? | Hola. ¿Qué lo trae hoy? | Di que tienes tos y te duele la garganta.
++ I have a cough and a sore throat. | Tengo tos y me duele la garganta. | Vocabulario exacto. | i've got a cough and my throat hurts; i have a sore throat and a cough
+~ Cough, throat. | Tos, garganta. | Arma la oración.
+- I have a cow. | Tengo una vaca. | «Cough» = tos.
+> How long have you had it? | ¿Desde cuándo? | Tres días.
++ For three days. | Desde hace tres días. | «For» + tiempo. | about three days; i've had it for three days
+~ Three days. | Tres días. | Agrega «for».
+- Since three days. | Desde tres días. | Se dice «for three days».
+> Do you have a fever? | ¿Tiene fiebre? | Di que un poco anoche.
++ A little last night. | Un poco anoche. | Respuesta precisa. | yes a bit last night; a slight fever last night
+~ Yes. | Sí. | Da más detalle.
+- I have a fever for dancing. | Tengo fiebre de baile. | Habla de tu salud.
+> Are you allergic to any medicine? | ¿Es alérgico a algún medicamento? | Di que a la penicilina.
++ Yes, I'm allergic to penicillin. | Sí, soy alérgico a la penicilina. | Dato importante. | yes penicillin; i'm allergic to penicillin
+~ Penicillin. | Penicilina. | Completa: «I'm allergic to…».
+- I'm allergic to doctors. | Soy alérgico a los doctores. | Responde en serio.
+> Thanks. I'll give you a prescription without penicillin. | Gracias. Le doy una receta sin penicilina.
+
+## urgencias-mano | A2 | 🩹 | Te cortaste cocinando | En la sala de urgencias
+papel: Te cortaste la mano picando verdura.
+meta: Explica qué pasó, cuándo, si sangra y si tienes vacuna del tétanos.
+con: Nurse | 👨‍⚕️ | m
+vocab: cut = cortar; knife = cuchillo; bleeding = sangrando; tetanus shot = vacuna del tétanos; bandage = venda
+> What happened to your hand? | ¿Qué le pasó en la mano? | Di que te cortaste con un cuchillo.
++ I cut it with a knife while I was cooking. | Me corté con un cuchillo mientras cocinaba. | Pasado continuo para el contexto. | i cut my hand with a knife cooking; i was cooking and i cut myself
+~ Knife cut. | Cuchillo corte. | Arma la oración.
+- My hand is hungry. | Mi mano tiene hambre. | Explica qué pasó.
+> When did it happen? | ¿Cuándo pasó? | Hace una hora.
++ About an hour ago. | Hace como una hora. | «Ago» = hace. | an hour ago; one hour ago
+~ One hour. | Una hora. | Agrega «ago».
+- In an hour. | En una hora. | Eso es futuro.
+> Is it still bleeding? | ¿Todavía sangra? | Di que un poco.
++ Yes, a little. | Sí, un poco. | Breve y claro. | a little bit yes; it's still bleeding a little
+~ Little. | Poco. | Di «Yes, a little».
+- No, it's singing. | No, está cantando. | Responde en serio.
+> When was your last tetanus shot? | ¿Cuándo fue su última vacuna del tétanos? | Di que no te acuerdas, quizá hace cinco años.
++ I'm not sure. Maybe five years ago. | No estoy seguro. Quizá hace cinco años. | Honesto y útil. | i don't remember maybe five years; about five years ago i think
+~ Don't know. | No sé. | Da una idea aproximada.
+- I've never been shot. | Nunca me han disparado. | «Shot» aquí es vacuna.
+> OK. I'll clean it and put a bandage on. | Va. La limpio y le pongo una venda.
+
+## comprar-lentes | A2 | 👓 | Examen de la vista | En una óptica
+papel: No ves bien el pizarrón y vas a revisar tu vista.
+meta: Explica el problema, lee la tabla y elige armazón.
+con: Optometrist | 👩‍🔬 | f
+vocab: blurry = borroso; board = pizarrón; read = leer; line = renglón; frames = armazón
+> Hi! What's the problem with your eyes? | ¡Hola! ¿Qué problema tienes con los ojos? | Di que no ves bien el pizarrón.
++ I can't see the board clearly. | No veo bien el pizarrón. | «Clearly» precisa. | the board looks blurry; i can't read the board
+~ Board no. | Pizarrón no. | Arma la oración.
+- I can see the future. | Veo el futuro. | Habla de tu vista.
+> Can you read the third line? | ¿Puedes leer el tercer renglón? | Di que se ve borroso.
++ No, it's blurry. | No, se ve borroso. | Vocabulario exacto. | not really it's blurry; it looks blurry
+~ No. | No. | Explica cómo se ve.
+- It's beautiful. | Está bonito. | Di si lo ves.
+> And now, with these lenses? | ¿Y ahora, con estos lentes? | Di que mucho mejor y lee E-F-P.
++ Much better! E, F, P. | ¡Mucho mejor! E, F, P. | Comparas y lees. | yes much better e f p; that's clear e f p
+~ Better. | Mejor. | Lee las letras.
+- Worse, I see two of you. | Peor, la veo doble. | Mejoraste.
+> Great. Choose your frames. | Genial. Elige tu armazón. | Pide unos negros y ligeros.
++ I'd like black ones, light and simple. | Quisiera unos negros, ligeros y sencillos. | Describes bien. | some black light frames please; black and light please
+~ Black. | Negros. | Agrega más detalle.
+- I'd like invisible ones. | Quiero unos invisibles. | Elige algo real.
+> Good choice. They'll be ready on Friday. | Buena elección. Estarán listos el viernes.
+
+## nutriologa | B1 | 🥗 | Consulta con la nutrióloga | En un consultorio de nutrición
+papel: Quieres comer mejor porque te cansas mucho en la escuela.
+meta: Explica tus hábitos, responde con honestidad y acepta un plan.
+con: Nutritionist | 👩‍⚕️ | f
+vocab: habits = hábitos; skip = saltarse; junk food = comida chatarra; energy = energía; portion = porción
+> So, how can I help you today? | ¿Y en qué te ayudo hoy? | Di que te cansas mucho y quieres comer mejor.
++ I get tired easily and I'd like to eat better. | Me canso fácil y quisiera comer mejor. | Objetivo claro. | i feel tired all the time and want to improve my diet; i want healthier habits because i'm always tired
+~ Tired. Eat better. | Cansado. Comer mejor. | Arma la oración.
+- I'd like to eat more candy. | Quiero comer más dulces. | Ese no es el objetivo.
+> Do you usually have breakfast? | ¿Sueles desayunar? | Di que a veces te lo saltas por las prisas.
++ Not always. Sometimes I skip it because I'm in a hurry. | No siempre. A veces me lo salto por las prisas. | «Skip» = saltarse. | sometimes i skip breakfast; i often skip it because i'm late
+~ Sometimes no. | A veces no. | Explica por qué.
+- I eat breakfast at midnight. | Desayuno a medianoche. | Responde en serio.
+> And how often do you eat junk food? | ¿Y qué tan seguido comes chatarra? | Di que casi diario en la escuela.
++ Almost every day at school, to be honest. | Casi diario en la escuela, la verdad. | Honestidad ayuda al plan. | honestly almost every day; nearly every day at school
+~ Every day. | Diario. | Agrega dónde.
+- Never, I only eat salads. | Nunca, solo ensaladas. | Sé honesto.
+> Let's start small: a quick breakfast and fruit instead of chips. | Empecemos poco a poco: un desayuno rápido y fruta en vez de papitas. | Acepta y pregunta qué desayuno rápido recomienda.
++ That sounds doable. What quick breakfast do you recommend? | Suena posible. ¿Qué desayuno rápido recomienda? | Aceptas y profundizas. | ok what's a fast healthy breakfast; i can do that any quick breakfast ideas
+~ OK. Breakfast? | Ok. ¿Desayuno? | Pregunta completa.
+- I can't live without chips. | No puedo vivir sin papitas. | Intenta el cambio.
+> Oatmeal with fruit, or a sandwich with egg. | Avena con fruta, o un sándwich con huevo.
+
+## vacuna-campana | B1 | 💉 | Pregunta por una vacuna | En un centro de salud
+papel: Hay campaña de vacunación y quieres saber si te toca.
+meta: Pregunta para quién es, si tiene efectos y qué documentos necesitas.
+con: Health worker | 🧑‍⚕️ | m
+vocab: vaccine = vacuna; side effects = efectos secundarios; sore arm = brazo adolorido; ID = identificación; record = cartilla
+> Good morning. Are you here for the vaccine? | Buenos días. ¿Viene por la vacuna? | Pregunta si es para adolescentes.
++ Yes. Is it available for teenagers? | Sí. ¿Está disponible para adolescentes? | Pregunta precisa. | can teenagers get it; is it for people my age
+~ Teens OK? | ¿Adolescentes ok? | Pregunta completa.
+- No, I'm here for a haircut. | No, vengo a cortarme el pelo. | Es un centro de salud.
+> Yes, for anyone over twelve. | Sí, para mayores de doce. | Pregunta si tiene efectos secundarios.
++ Does it have any side effects? | ¿Tiene efectos secundarios? | Pregunta responsable. | are there side effects; what side effects does it have
+~ Effects? | ¿Efectos? | Usa «side effects».
+- Will I get superpowers? | ¿Me dará superpoderes? | Pregunta en serio.
+> Maybe a sore arm or a little tiredness for a day. | Quizá brazo adolorido o algo de cansancio un día. | Pregunta qué documentos necesitas.
++ What documents do I need to bring? | ¿Qué documentos necesito traer? | Organizado. | do i need any documents; what do i have to bring
+~ Papers? | ¿Papeles? | Usa «documents».
+- Do I need to bring my dog? | ¿Necesito traer a mi perro? | Pregunta por documentos.
+> Your ID or birth certificate and your vaccination record. | Tu identificación o acta y tu cartilla de vacunación. | Di que vas por ellos y regresas.
++ OK, I'll go get them and come back this afternoon. | Va, voy por ellos y regreso en la tarde. | Plan claro. | i'll bring them this afternoon; i'll come back later with them
+~ I come back. | Regreso. | Di cuándo.
+- I'll come back next year. | Regreso el próximo año. | La campaña es ahora.
+> Perfect. We're open until six. | Perfecto. Estamos abiertos hasta las seis.
+
+## ansiedad-examen | B1 | 😟 | Habla con la orientadora | En la oficina de orientación de la escuela
+papel: Te sientes muy nervioso antes de los exámenes y no duermes bien.
+meta: Describe cómo te sientes, cuándo pasa y acepta probar una estrategia.
+con: Counselor | 👩‍🏫 | f
+vocab: anxious = ansioso; nervous = nervioso; breathe = respirar; sleep = dormir; strategy = estrategia
+> Hi, come in. How are you feeling? | Hola, pasa. ¿Cómo te sientes? | Di que estás muy nervioso por los exámenes.
++ I've been feeling really anxious about my exams. | Me he sentido muy ansioso por los exámenes. | Presente perfecto continuo natural. | i'm very nervous about exams lately; exams are making me really anxious
+~ Exams, nervous. | Exámenes, nervioso. | Arma la oración.
+- I feel like pizza. | Se me antoja pizza. | Habla de cómo te sientes.
+> When does it happen? | ¿Cuándo te pasa? | Di que la noche antes y no puedes dormir.
++ Mostly the night before. I can't fall asleep. | Sobre todo la noche anterior. No puedo dormir. | «Fall asleep» = quedarse dormido. | the night before i can't sleep; usually the night before an exam
+~ Night. No sleep. | Noche. No dormir. | Arma la respuesta.
+- Every morning at breakfast. | Cada mañana en el desayuno. | No es lo que te pasa.
+> That's very common. Have you tried any breathing exercises? | Es muy común. ¿Has probado ejercicios de respiración? | Di que no, pero te gustaría aprender.
++ No, but I'd like to learn. | No, pero me gustaría aprender. | Abierto a la ayuda. | not yet but i'd like to try; no can you teach me
+~ No. | No. | Muestra interés.
+- No, breathing is for weak people. | No, respirar es de débiles. | Acepta ayuda.
+> Breathe in for four seconds, hold for four, out for four. | Inhala cuatro segundos, sostén cuatro, exhala cuatro. | Di que lo vas a practicar esta noche.
++ I'll practice it tonight. Thank you for listening. | Lo practico hoy en la noche. Gracias por escucharme. | Compromiso y gratitud. | i'll try it tonight thanks; thanks i'll do it before bed
+~ OK. | Ok. | Comprométete.
+- I'll hold my breath all night. | Aguanto la respiración toda la noche. | No es así.
+> You're welcome. Come back anytime. | De nada. Regresa cuando quieras.
+
+## seguro-medico | B1 | 🏥 | Llama al seguro médico | Por teléfono, con una aseguradora
+papel: Estás de intercambio y necesitas saber si tu seguro cubre una consulta.
+meta: Da tu número de póliza, pregunta qué cubre y cómo pedir reembolso.
+con: Insurance agent | 👨‍💼 | m
+vocab: policy number = número de póliza; cover = cubrir; reimbursement = reembolso; receipt = recibo; claim = reclamación
+> Thank you for calling. How can I help? | Gracias por llamar. ¿En qué le ayudo? | Di que quieres saber si tu seguro cubre una consulta.
++ I'd like to know if my insurance covers a doctor's visit. | Quisiera saber si mi seguro cubre una consulta. | Pregunta indirecta formal. | does my insurance cover a visit to the doctor; i want to check if a doctor visit is covered
+~ Insurance doctor? | ¿Seguro doctor? | Arma la pregunta.
+- I'd like to cancel my life. | Quiero cancelar mi vida. | Pregunta por la cobertura.
+> Sure. What's your policy number? | Claro. ¿Su número de póliza? | Da el número: 58-213.
++ It's five eight, two one three. | Es cinco ocho, dos uno tres. | Dictado claro. | five eight two one three; my policy number is 58213
+~ 58... | 58... | Dicta todo el número.
+- I don't have a policy, I have a passport. | No tengo póliza, tengo pasaporte. | Da tu número.
+> Yes, visits are covered, but you pay first. | Sí, las consultas se cubren, pero usted paga primero. | Pregunta cómo pedir el reembolso.
++ How do I get reimbursed? | ¿Cómo pido el reembolso? | Pregunta clave. | how does the reimbursement work; how can i get my money back
+~ Money back? | ¿Dinero de regreso? | Usa «reimbursed».
+- Can you pay me now? | ¿Me paga ahora? | Pregunta el proceso.
+> Send us the receipt and a claim form online. | Mándenos el recibo y un formulario en línea. | Pregunta en cuántos días te pagan.
++ How long does it take to get the money? | ¿Cuánto tarda el pago? | Pregunta útil. | how many days does it take; when will i receive the money
+~ How long? | ¿Cuánto tiempo? | Completa la pregunta.
+- I want it in one minute. | Lo quiero en un minuto. | Pregunta, no exijas.
+> Usually about ten business days. | Normalmente unos diez días hábiles.
+
+## donar-sangre | B1 | 🩸 | Quieres donar sangre | En un banco de sangre
+papel: Tu tía necesita donadores y quieres ayudar.
+meta: Di que quieres donar, responde requisitos y pregunta cuánto dura.
+con: Technician | 👩‍🔬 | f
+vocab: donate = donar; blood = sangre; weigh = pesar; tattoo = tatuaje; recover = recuperarse
+> Hi! How can I help you? | ¡Hola! ¿En qué le ayudo? | Di que quieres donar sangre para tu tía.
++ I'd like to donate blood for my aunt. | Quiero donar sangre para mi tía. | Propósito claro. | i want to give blood for my aunt; i'm here to donate blood for my aunt
+~ Blood aunt. | Sangre tía. | Arma la oración.
+- I'd like to buy blood. | Quiero comprar sangre. | Vienes a donar.
+> How old are you, and how much do you weigh? | ¿Cuántos años tienes y cuánto pesas? | Dieciocho años y sesenta kilos.
++ I'm eighteen and I weigh sixty kilos. | Tengo dieciocho y peso sesenta kilos. | «Weigh» es verbo. | eighteen years old sixty kilos; i'm 18 and weigh 60 kg
+~ Eighteen, sixty. | Dieciocho, sesenta. | Arma la respuesta.
+- I'm sixty and weigh eighteen. | Tengo sesenta y peso dieciocho. | Al revés.
+> Have you gotten a tattoo in the last year? | ¿Te tatuaste en el último año? | Di que no, nunca.
++ No, I've never had a tattoo. | No, nunca me he tatuado. | Presente perfecto con «never». | no never; no i don't have any tattoos
+~ No. | No. | Bien. Completa.
+- Yes, yesterday. | Sí, ayer. | Si fuera cierto, no podrías donar hoy.
+> Great. You can donate today. | Genial. Puedes donar hoy. | Pregunta cuánto tiempo toma.
++ How long does it take? | ¿Cuánto tarda? | Pregunta útil. | how long will it take; how much time does it take
+~ Time? | ¿Tiempo? | Completa la pregunta.
+- Will it hurt a lot? I'm leaving. | ¿Dolerá mucho? Me voy. | Sé valiente; pregunta el tiempo.
+> About forty minutes, including a snack. | Unos cuarenta minutos, con un refrigerio.
+
+## segunda-opinion | B2 | 🧑‍⚕️ | Pide una segunda opinión | En el consultorio de un especialista
+papel: A tu papá le recomendaron una cirugía y quieren otra opinión.
+meta: Explica la situación, pregunta por alternativas y riesgos y pide tiempo para decidir.
+con: Dr. Patel | 👨‍⚕️ | m
+vocab: surgery = cirugía; second opinion = segunda opinión; alternative = alternativa; risk = riesgo; recovery = recuperación
+> Hello. What brings you here today? | Hola. ¿Qué los trae hoy? | Explica que otro doctor recomendó cirugía y buscan segunda opinión.
++ Another doctor recommended surgery for my dad, and we'd like a second opinion. | Otro doctor le recomendó cirugía a mi papá y queremos una segunda opinión. | Contexto claro. | we want a second opinion about my father's surgery; my dad was told he needs surgery and we want another opinion
+~ Surgery, second opinion. | Cirugía, segunda opinión. | Arma la oración.
+- My dad wants surgery for fun. | Mi papá quiere cirugía por gusto. | Explica la situación real.
+> I see. I've reviewed his scans. | Ya veo. Revisé sus estudios. | Pregunta si hay alternativas a la cirugía.
++ Are there any alternatives to surgery? | ¿Hay alternativas a la cirugía? | Pregunta clave. | is surgery the only option; could he avoid surgery
+~ Other way? | ¿Otra forma? | Usa «alternatives».
+- Can he just ignore it? | ¿Puede ignorarlo? | Pregunta por alternativas reales.
+> Physical therapy could work, but it takes months. | La terapia física podría funcionar, pero tarda meses. | Pregunta por los riesgos de cada opción.
++ What are the risks of each option? | ¿Cuáles son los riesgos de cada opción? | Comparas para decidir. | what are the risks of surgery versus therapy; how risky is each one
+~ Risks? | ¿Riesgos? | Pregunta por cada opción.
+- Which one is cheaper? Only that matters. | ¿Cuál es más barata? Solo eso importa. | La salud importa más.
+> Surgery has a faster recovery but some risk of infection. Therapy is safer but slower. | La cirugía es más rápida pero con riesgo de infección. La terapia es más segura pero lenta. | Agradece y pide tiempo para decidir en familia.
++ Thank you. We'd like some time to discuss it as a family. | Gracias. Queremos tiempo para platicarlo en familia. | Decisión responsable. | thanks we need to talk about it at home; we'll think about it and let you know
+~ We think. | Pensamos. | Arma la oración.
+- Just do the surgery now. | Hágale la cirugía ya. | No es tu decisión sola.
+> Of course. Call me when you've decided. | Claro. Llámenme cuando decidan.
+
+## salud-mental-amigo | B2 | 🫂 | Apoya a un amigo que está mal | Sentados en una banca del parque
+papel: Tu amiga ha estado muy triste y aislada.
+meta: Abre la conversación con cuidado, escucha, valida y sugiere buscar ayuda.
+con: Maya | 👩 | f
+vocab: lately = últimamente; overwhelmed = abrumado; there for you = contar contigo; professional help = ayuda profesional; counselor = orientador
+> Hey. | Hola. | Dile con cuidado que la has notado distinta últimamente.
++ Hey, I've noticed you seem a bit down lately. Is everything OK? | Oye, te he notado un poco decaída últimamente. ¿Todo bien? | Abres con cuidado, sin presionar. | you haven't seemed yourself lately are you ok; i've been worried about you are you alright
+~ You sad? | ¿Estás triste? | Abre con más tacto.
+- Why are you so boring lately? | ¿Por qué estás tan aburrida? | Juzga en vez de apoyar.
+> Not really. I just feel overwhelmed with everything. | No mucho. Me siento abrumada con todo. | Valida lo que siente y dile que estás para ella.
++ That sounds really hard. I'm here for you. | Eso suena muy difícil. Aquí estoy para ti. | Validar es lo más importante. | i'm sorry that sounds tough i'm here for you; that must be hard i'm here if you need me
+~ OK. | Ok. | Muestra empatía.
+- Everybody feels that. Get over it. | Todos se sienten así. Supéralo. | Minimiza lo que siente.
+> Thanks... I don't even know where to start. | Gracias... ni sé por dónde empezar. | Invítala a contarte con calma.
++ You don't have to explain everything. Just tell me what's on your mind. | No tienes que explicar todo. Solo cuéntame lo que traes. | Bajas la presión. | take your time i'm listening; you can start with whatever you want
+~ Tell me. | Cuéntame. | Suaviza la invitación.
+- Start from the beginning, quickly. | Empieza del principio, rápido. | No la presiones.
+> It's school, my family... I can't sleep. | La escuela, mi familia... no puedo dormir. | Sugiere hablar con la orientadora y ofrece acompañarla.
++ Maybe talking to the school counselor could help. I can go with you if you want. | Quizá hablar con la orientadora ayude. Te acompaño si quieres. | Sugieres ayuda y acompañas. | would you consider seeing the counselor i'll come with you; i could go with you to talk to someone
+~ Counselor. | Orientadora. | Ofrece acompañarla.
+- Just sleep more. | Solo duerme más. | Consejo simplista.
+> Would you really come with me? | ¿De verdad me acompañarías? | Dile que claro.
++ Of course. Whenever you're ready. | Claro. Cuando estés lista. | Apoyo sin presión. | absolutely just tell me when; of course we can go tomorrow if you want
+~ Yes. | Sí. | Agrega algo cálido.
+- Only if it's quick. | Solo si es rápido. | No condiciones tu apoyo.
+> Thank you. That means a lot. | Gracias. Significa mucho.
+
+## receta-equivocada | B2 | ⚠️ | La farmacia se equivocó | En el mostrador de una farmacia
+papel: Al llegar a casa viste que te dieron una dosis distinta a la de tu receta.
+meta: Explica el error con pruebas, pide que lo corrijan y que lo revisen.
+con: Pharmacist | 👨‍⚕️ | m
+vocab: dosage = dosis; prescription = receta; milligrams = miligramos; mix-up = confusión; double-check = verificar
+> Hi again. Is there a problem? | Hola de nuevo. ¿Hay algún problema? | Explica que la dosis no coincide con tu receta.
++ Yes. The dosage on the box doesn't match my prescription. | Sí. La dosis de la caja no coincide con mi receta. | Problema preciso. | i think there's a mistake the dose is different from my prescription; the box says a different dose
+~ Box wrong. | Caja mal. | Explica qué no coincide.
+- No, I just love pharmacies. | No, me encantan las farmacias. | Explica el problema.
+> Let me see. | Déjeme ver. | Explica: la receta dice 250 mg y la caja 500 mg.
++ The prescription says 250 milligrams, but this box is 500. | La receta dice 250 miligramos, pero esta caja es de 500. | Das los datos exactos. | it should be 250 mg not 500; my doctor prescribed 250 and you gave me 500
+~ 250, 500. | 250, 500. | Arma la oración.
+- It says take a nap. | Dice que tome una siesta. | Lee la dosis.
+> You're right. I'm very sorry for the mix-up. | Tiene razón. Disculpe mucho la confusión. | Pide que te lo cambien.
++ Could you exchange it for the correct one, please? | ¿Me la podría cambiar por la correcta? | Petición directa y cortés. | can i get the right dosage please; please change it for the 250 mg
+~ Change. | Cambiar. | Pide completo.
+- Just give me two of the 250. | Deme dos de 250. | Sigue la receta.
+> Of course. Here you go. | Claro. Aquí tiene. | Pide que revisen bien la próxima vez, con amabilidad.
++ Thanks. Please double-check next time; it could be dangerous. | Gracias. Por favor verifíquenlo la próxima vez; puede ser peligroso. | Firme pero respetuoso. | thank you please be careful next time; thanks it's important to double check
+~ Be careful. | Cuidado. | Explica por qué.
+- I'll sue you all. | Los voy a demandar. | Ya lo arreglaron; sé razonable.
+> Absolutely. Thank you for letting us know. | Por supuesto. Gracias por avisarnos.
+
+## primeros-auxilios | B2 | 🆘 | Ayuda en una emergencia | En la calle, alguien se desmayó
+papel: Un señor se desmaya en la calle y llamas a emergencias.
+meta: Da la ubicación, describe el estado de la persona y sigue instrucciones.
+con: Dispatcher | 👩‍💻 | f
+vocab: emergency = emergencia; faint = desmayarse; breathing = respirando; conscious = consciente; ambulance = ambulancia
+> 911, what's your emergency? | 911, ¿cuál es su emergencia? | Di que un hombre se desmayó en la calle.
++ A man just fainted on the street. | Un hombre se acaba de desmayar en la calle. | Breve y claro. | a man collapsed in the street; someone fainted on the sidewalk
+~ Man fall. | Hombre cae. | Usa «fainted».
+- I'm bored. | Estoy aburrido. | Es una emergencia.
+> What's the address? | ¿Cuál es la dirección? | Di Avenida Juárez y calle Hidalgo, frente al banco.
++ Juárez Avenue and Hidalgo Street, in front of the bank. | Avenida Juárez y calle Hidalgo, frente al banco. | Ubicación con referencia. | at juarez and hidalgo across from the bank; corner of juarez and hidalgo by the bank
+~ Juárez. | Juárez. | Da la esquina y una referencia.
+- Somewhere downtown. | Por el centro. | Necesitan la ubicación exacta.
+> Is he breathing? | ¿Está respirando? | Di que sí, pero no responde.
++ Yes, he's breathing, but he's not responding. | Sí, respira, pero no responde. | Información vital. | he's breathing but unconscious; yes but he doesn't answer
+~ Breathing. | Respira. | Di también si responde.
+- I don't want to check. | No quiero revisar. | Ayuda a revisarlo.
+> Turn him on his side and stay with him. The ambulance is on its way. | Póngalo de lado y quédese con él. La ambulancia va en camino. | Confirma que lo hiciste.
++ OK, I've turned him on his side. I'm staying with him. | Listo, ya lo puse de lado. Me quedo con él. | Confirmas acción. | done he's on his side i'll stay here; ok i turned him i'm here
+~ OK. | Ok. | Confirma qué hiciste.
+- I'll give him water. | Le doy agua. | No: no se da nada a alguien inconsciente.
+> Good job. Stay on the line until they arrive. | Bien hecho. No cuelgue hasta que lleguen.
+
+## lentes-contacto | A2 | 👁️ | Pide consejo en el oculista | En una óptica, con lentes de contacto nuevos
+papel: Usas lentes de contacto por primera vez y te pican los ojos.
+meta: Explica qué sientes, cuánto tiempo los usaste y pregunta cómo cuidarlos.
+con: Optician | 🧑‍⚕️ | m
+vocab: contact lenses = lentes de contacto; itchy = comezón; red = rojo; solution = solución; take out = quitar
+> Hi. How are the new contact lenses? | Hola. ¿Cómo van los lentes de contacto? | Di que te pican y tienes los ojos rojos.
++ My eyes are itchy and red. | Me pican los ojos y los tengo rojos. | Adjetivos precisos. | they make my eyes itchy and red; my eyes feel itchy and look red
+~ Eyes bad. | Ojos mal. | Usa «itchy» y «red».
+- My eyes are blue. | Mis ojos son azules. | Describe el problema.
+> How many hours did you wear them? | ¿Cuántas horas los usaste? | Diez horas.
++ About ten hours. | Como diez horas. | Respuesta clara. | around ten hours; i wore them for ten hours
+~ Ten. | Diez. | Agrega «hours».
+- Ten days, I sleep with them. | Diez días, duermo con ellos. | No es así.
+> That's too long at first. Start with four hours. | Es demasiado al principio. Empieza con cuatro horas. | Pregunta cómo limpiarlos.
++ How should I clean them? | ¿Cómo los debo limpiar? | Pregunta útil. | what's the best way to clean them; how do i clean them
+~ Clean? | ¿Limpiar? | Arma la pregunta.
+- With water from the tap? | ¿Con agua de la llave? | No se debe.
+> Only with this solution, never with water. | Solo con esta solución, nunca con agua. | Agradece y repite el consejo.
++ Got it: only solution and four hours at first. Thanks! | Entendido: solo solución y cuatro horas al principio. ¡Gracias! | Resumes. | ok solution only and four hours thanks; thanks i'll use the solution
+~ Thanks. | Gracias. | Repite el consejo.
+- I'll use soda. | Usaré refresco. | Solo solución.
+> Exactly. Take care of your eyes! | Exacto. ¡Cuida tus ojos!
+
+## habitos-sueno | B2 | 😴 | Habla de tus hábitos de sueño | En una consulta con el médico de la escuela
+papel: Duermes poco por usar el celular de noche y te cuesta concentrarte.
+meta: Reconoce el hábito, explica cómo te afecta y comprométete a un cambio realista.
+con: Dr. Ruiz | 👨‍⚕️ | m
+vocab: screen time = tiempo de pantalla; concentrate = concentrarse; routine = rutina; realistic = realista; habit = hábito
+> How many hours do you usually sleep? | ¿Cuántas horas duermes normalmente? | Di que unas cinco, porque te quedas en el celular.
++ About five, because I stay up on my phone. | Unas cinco, porque me desvelo con el celular. | «Stay up» = desvelarse. | around five hours i'm on my phone late; maybe five because i use my phone at night
+~ Five. | Cinco. | Explica por qué.
+- Twelve, I'm a cat. | Doce, soy un gato. | Responde en serio.
+> And how does that affect you during the day? | ¿Y cómo te afecta en el día? | Di que te cuesta concentrarte en clase.
++ I find it hard to concentrate in class. | Me cuesta concentrarme en clase. | «Find it hard to» es muy natural. | it's hard for me to focus in class; i can't concentrate at school
+~ No concentrate. | No concentro. | Usa «I find it hard to…».
+- It doesn't affect me at all. | No me afecta nada. | Sé honesto.
+> What do you think you could change? | ¿Qué crees que podrías cambiar? | Propón dejar el celular fuera del cuarto a las diez.
++ I could leave my phone outside my room at ten. | Podría dejar el celular fuera del cuarto a las diez. | Cambio concreto. | maybe put my phone away at ten; i'll stop using my phone at ten
+~ Less phone. | Menos celular. | Propón algo concreto.
+- I could buy a bigger phone. | Podría comprar un celular más grande. | No ayuda.
+> That's realistic. And in the morning? | Es realista. ¿Y en la mañana? | Di que pondrás un despertador de verdad, no el celular.
++ I'll use a real alarm clock instead of my phone. | Usaré un despertador de verdad en vez del celular. | Solución completa. | i'll get an alarm clock so i don't need my phone; a normal alarm clock instead of the phone
+~ Alarm. | Despertador. | Explica la idea.
+- I'll just not wake up. | Simplemente no me despierto. | Propón algo útil.
+> Great plan. Let's check how you feel in two weeks. | Buen plan. Revisemos cómo te sientes en dos semanas.

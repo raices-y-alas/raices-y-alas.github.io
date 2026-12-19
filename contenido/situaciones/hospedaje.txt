@@ -1,0 +1,438 @@
+# Situaciones en inglés · Hospedaje (formato explicado en escuela.txt)
+
+## llegada-hostal | A1 | 🛏️ | Llega a un hostal | En la recepción de un hostal
+papel: Llegas a un hostal y tienes una cama reservada.
+meta: Saluda, da tu nombre, di cuántas noches y pregunta por el wifi.
+con: Receptionist | 🧑 | m
+vocab: reservation = reservación; night = noche; bed = cama; key = llave; password = contraseña
+> Hi! Welcome. Do you have a reservation? | ¡Hola! Bienvenido. ¿Tiene reservación? | Di que sí y tu nombre.
++ Yes, my name is Diego Ruiz. | Sí, me llamo Diego Ruiz. | Respuesta completa. | yes it's under diego ruiz; yes i'm diego ruiz
+~ Yes. Diego. | Sí. Diego. | Da tu nombre completo.
+- Yes, I'm tired. | Sí, estoy cansado. | Te pregunta por la reservación.
+> For how many nights? | ¿Por cuántas noches? | Tres noches.
++ For three nights. | Por tres noches. | Exacto. | three nights please; i'm staying three nights
+~ Three. | Tres. | Agrega «nights».
+- Three o'clock. | Las tres. | Te pregunta noches.
+> Here's your key. Bed number twelve. | Aquí está su llave. Cama doce. | Pregunta por la contraseña del wifi.
++ What's the wifi password? | ¿Cuál es la contraseña del wifi? | Pregunta directa. | can i have the wifi password; what is the password for the wifi
+~ Wifi? | ¿Wifi? | Pregunta por la contraseña.
+- What's your name? | ¿Cómo se llama? | Pregunta por el wifi.
+> It's on the card: hostal2026. | Está en la tarjeta: hostal2026. | Agradece.
++ Thank you very much! | ¡Muchas gracias! | Cierre amable. | thanks a lot; thank you
+~ OK. | Ok. | Agradece.
+- I don't like cards. | No me gustan las tarjetas. | Agradece.
+> You're welcome. Enjoy your stay! | De nada. ¡Disfrute su estancia!
+
+## pedir-toalla | A1 | 🧺 | Pide toallas | Llamas a recepción desde tu cuarto de hotel
+papel: En tu cuarto no hay toallas ni jabón.
+meta: Di tu número de cuarto, pide toallas y jabón y agradece.
+con: Front desk | 👩‍💼 | f
+vocab: towel = toalla; soap = jabón; room = cuarto; extra = adicional; right away = enseguida
+> Front desk, good evening. | Recepción, buenas noches. | Di tu número de cuarto: 305.
++ Hi, this is room 305. | Hola, habla el cuarto 305. | Así te identificas por teléfono. | hello i'm in room 305; hi room three oh five
+~ Room 305. | Cuarto 305. | Agrega un saludo.
+- Hi, I'm 305 years old. | Hola, tengo 305 años. | Di tu cuarto.
+> How can I help you? | ¿En qué le ayudo? | Di que no hay toallas.
++ There are no towels in my room. | No hay toallas en mi cuarto. | «There are no» para plural. | i don't have any towels; my room has no towels
+~ No towels. | No toallas. | Arma la oración.
+- There are no towers. | No hay torres. | «Towels» = toallas.
+> Oh, I'm sorry! I'll send some. | ¡Ay, lo siento! Le mando unas. | Pide también jabón.
++ Could you send some soap too? | ¿Podría mandar jabón también? | Petición cortés. | and some soap please; i also need soap
+~ Soap. | Jabón. | Pídelo con «Could you…?».
+- Could you send some soup? | ¿Podría mandar sopa? | «Soap», no «soup».
+> Of course, right away. | Claro, enseguida. | Agradece.
++ Thank you so much. | Muchas gracias. | Cortés. | thanks a lot; thank you very much
+~ OK bye. | Ok adiós. | Agradece antes.
+- Finally. | Por fin. | Grosero.
+> You're welcome. Good night! | De nada. ¡Buenas noches!
+
+## desayuno-hotel | A1 | 🥞 | Pregunta por el desayuno | En la recepción del hotel
+papel: Quieres saber a qué hora y dónde es el desayuno.
+meta: Pregunta horario, lugar y si está incluido.
+con: Receptionist | 👨‍💼 | m
+vocab: breakfast = desayuno; included = incluido; floor = piso; from... to = de... a; restaurant = restaurante
+> Good evening! Can I help you? | ¡Buenas noches! ¿Le ayudo? | Pregunta a qué hora es el desayuno.
++ What time is breakfast? | ¿A qué hora es el desayuno? | Pregunta clara. | when is breakfast; what time is breakfast served
+~ Breakfast time? | ¿Desayuno hora? | Usa «What time is…?».
+- What time is it? | ¿Qué hora es? | Pregunta por el desayuno.
+> From seven to ten. | De siete a diez. | Pregunta dónde es.
++ Where is it? | ¿Dónde es? | Breve y correcto. | where's the breakfast; where do we eat breakfast
+~ Where? | ¿Dónde? | Completa la pregunta.
+- Who is it? | ¿Quién es? | Pregunta el lugar.
+> In the restaurant on the first floor. | En el restaurante del primer piso. | Pregunta si está incluido.
++ Is it included? | ¿Está incluido? | Pregunta útil. | is breakfast included; is it free with the room
+~ Free? | ¿Gratis? | Usa «included».
+- Is it delicious? | ¿Está rico? | Pregunta si está incluido.
+> Yes, it's included in your room. | Sí, viene incluido con su cuarto. | Agradece y despídete.
++ Great, thanks! Good night. | ¡Genial, gracias! Buenas noches. | Cierre cálido. | perfect thank you good night; thanks see you tomorrow
+~ Thanks. | Gracias. | Bien. Puedes despedirte.
+- I'm not hungry. | No tengo hambre. | Agradece.
+> Good night! | ¡Buenas noches!
+
+## cuarto-ruidoso | A2 | 🔊 | Tu cuarto es muy ruidoso | En la recepción del hotel
+papel: Tu cuarto da a la calle y no puedes dormir por el ruido.
+meta: Explica el problema, pide otro cuarto y acepta la solución.
+con: Receptionist | 👩 | f
+vocab: noisy = ruidoso; street = calle; quiet = tranquilo; change = cambiar; upstairs = arriba
+> Good morning. Is everything OK? | Buenos días. ¿Todo bien? | Di que tu cuarto es muy ruidoso.
++ Not really. My room is very noisy. | No mucho. Mi cuarto es muy ruidoso. | Explicas con calma. | my room is too noisy; actually my room is really loud
+~ Room noise. | Cuarto ruido. | Usa el adjetivo «noisy».
+- Yes, everything is perfect. | Sí, todo perfecto. | Tienes un problema; dilo.
+> Oh no. What's the problem? | Oh, no. ¿Cuál es el problema? | Di que da a la calle y no dormiste.
++ It faces the street and I couldn't sleep. | Da a la calle y no pude dormir. | Causa y consecuencia. | it's next to the street and i didn't sleep; there's traffic all night and i couldn't sleep
+~ Street. No sleep. | Calle. No dormir. | Arma la oración.
+- I slept like a baby. | Dormí como bebé. | Contradices tu queja.
+> I'm sorry. Would you like to change rooms? | Lo siento. ¿Quiere cambiar de cuarto? | Di que sí, uno más tranquilo.
++ Yes, please. A quieter one, if possible. | Sí, por favor. Uno más tranquilo, si se puede. | Comparativo correcto. | yes a quiet room please; yes something quieter
+~ Yes, quiet. | Sí, tranquilo. | Usa «quieter».
+- Yes, a noisier one. | Sí, uno más ruidoso. | Al revés.
+> I have one on the fifth floor, facing the garden. | Tengo uno en el quinto piso, con vista al jardín. | Acepta y agradece.
++ That sounds perfect. Thank you! | Suena perfecto. ¡Gracias! | Aceptas con gusto. | perfect i'll take it; great thank you so much
+~ OK. | Ok. | Agradece.
+- I hate gardens. | Odio los jardines. | Acepta la solución.
+> Here's your new key. Sleep well! | Aquí está su nueva llave. ¡Que descanse!
+
+## salida-tarde | A2 | 🕐 | Pide salir más tarde | En la recepción el último día
+papel: Tu autobús sale en la tarde y quieres quedarte más en el cuarto.
+meta: Pregunta la hora de salida, pide salir tarde y pregunta si guardan maletas.
+con: Front desk | 🧑‍💼 | m
+vocab: check-out = salida; late = tarde; extra charge = cargo extra; store = guardar; luggage = equipaje
+> Hello! Can I help you? | ¡Hola! ¿Le ayudo? | Pregunta a qué hora es la salida.
++ What time is check-out? | ¿A qué hora es la salida? | Vocabulario de hotel. | when is check out; what time do i have to check out
+~ Exit time? | ¿Hora de salir? | Se dice «check-out».
+- What time is lunch? | ¿A qué hora es la comida? | Pregunta por la salida.
+> At twelve noon. | A las doce del día. | Pregunta si puedes salir a las tres.
++ Could I check out at three instead? | ¿Podría salir a las tres mejor? | Petición cortés con «instead». | can i have a late check out at three; is late check out at three possible
+~ Three OK? | ¿Tres ok? | Arma la pregunta.
+- I'll leave whenever I want. | Me voy cuando quiera. | Pídelo con cortesía.
+> Yes, but there's an extra charge of two hundred pesos. | Sí, pero hay cargo extra de doscientos. | Di que no, gracias, y pregunta si guardan maletas.
++ No, thanks. Can you store my luggage until three? | No, gracias. ¿Me guardan las maletas hasta las tres? | Alternativa inteligente. | could i leave my bags here until three; can you keep my luggage
+~ Bags here? | ¿Maletas aquí? | Completa la pregunta.
+- Can you store me? | ¿Me puede guardar a mí? | Las maletas.
+> Of course, it's free. | Claro, es gratis. | Agradece.
++ Perfect, thank you! | ¡Perfecto, gracias! | Cierre. | great thanks; thank you very much
+~ OK. | Ok. | Agradece.
+- Free is suspicious. | Gratis es sospechoso. | Agradece.
+> You're welcome. Here's your ticket for the bags. | De nada. Aquí está el ticket de sus maletas.
+
+## campamento | A2 | ⛺ | Llega a un campamento | En la entrada de un campamento en el bosque
+papel: Vas a acampar con tus amigos un fin de semana.
+meta: Pide un lugar para tu tienda, pregunta por el agua y las reglas de fogatas.
+con: Ranger | 👩‍🌾 | f
+vocab: campsite = lugar para acampar; tent = tienda de campaña; drinking water = agua potable; campfire = fogata; allowed = permitido
+> Welcome to Pine Valley! How can I help? | ¡Bienvenidos a Pine Valley! ¿En qué les ayudo? | Pide un lugar para dos tiendas.
++ We need a campsite for two tents, please. | Necesitamos un lugar para dos tiendas, por favor. | Claro. | do you have a campsite for two tents; a spot for two tents please
+~ Two tents. | Dos tiendas. | Completa la oración.
+- We need a hotel. | Necesitamos un hotel. | Es un campamento.
+> Sure, site number eight, near the river. | Claro, lugar ocho, junto al río. | Pregunta dónde hay agua potable.
++ Where can we get drinking water? | ¿Dónde hay agua potable? | «Drinking water» = potable. | is there drinking water here; where's the drinking water
+~ Water? | ¿Agua? | Especifica «drinking».
+- Can we drink the river? | ¿Nos podemos tomar el río? | Peligroso. Pregunta por agua potable.
+> There's a tap next to the bathrooms. | Hay una llave junto a los baños. | Pregunta si se permiten fogatas.
++ Are campfires allowed? | ¿Se permiten fogatas? | Pregunta por reglas. | can we make a campfire; are we allowed to have a fire
+~ Fire OK? | ¿Fuego ok? | Usa «allowed».
+- Can we burn the forest? | ¿Podemos quemar el bosque? | Nunca.
+> Only in the fire rings, and put them out before you sleep. | Solo en los círculos de piedra, y apáguenlas antes de dormir. | Promete cumplir.
++ Got it. We'll be careful. | Entendido. Tendremos cuidado. | Prometes. | ok we'll put it out; understood we'll be careful
+~ OK. | Ok. | Promete cuidar.
+- We'll sleep next to the fire. | Dormimos junto al fuego. | Inseguro.
+> Great. Enjoy your weekend! | Muy bien. ¡Disfruten su fin de semana!
+
+## airbnb-llaves | A2 | 🔑 | No encuentras las llaves | Por teléfono, afuera de un departamento rentado
+papel: Rentaste un departamento y no encuentras la caja de llaves.
+meta: Explica el problema, sigue las instrucciones del anfitrión y confirma.
+con: Host | 🧔 | m
+vocab: lockbox = caja de llaves; code = código; gate = reja; next to = junto a; open = abrir
+> Hello? | ¿Bueno? | Saluda y di que llegaste pero no encuentras las llaves.
++ Hi, I'm here, but I can't find the keys. | Hola, ya llegué, pero no encuentro las llaves. | Claro y breve. | hello i've arrived but i can't find the key; hi i can't find the lockbox
+~ Keys no. | Llaves no. | Usa «I can't find».
+- Hi, I lost my house. | Hola, perdí mi casa. | Explica lo de las llaves.
+> They're in a small lockbox next to the gate. | Están en una cajita junto a la reja. | Di que ya la ves y pide el código.
++ Oh, I see it. What's the code? | Ah, ya la veo. ¿Cuál es el código? | Avanzas. | found it what's the code; i see it can you give me the code
+~ Code? | ¿Código? | Pregunta completa.
+- I see a cat. | Veo un gato. | Busca la caja.
+> It's 4-7-2-1. | Es 4-7-2-1. | Repite el código para confirmar.
++ 4-7-2-1, right? | 4-7-2-1, ¿verdad? | Confirmar evita errores. | so four seven two one; four seven two one correct
+~ OK. | Ok. | Mejor repítelo.
+- 1-2-7-4? | ¿1-2-7-4? | Lo dijiste al revés.
+> That's right. | Así es. | Di que ya abriste y agradece.
++ It worked! Thank you so much. | ¡Funcionó! Muchas gracias. | Cierras bien. | it's open thanks a lot; got it thank you
+~ Open. | Abierto. | Agradece.
+- It didn't work, bye. | No funcionó, adiós. | Sí funcionó.
+> Great! Welcome and enjoy your stay. | ¡Genial! Bienvenido y disfrute su estancia.
+
+## reservar-hotel-telefono | A2 | ☎️ | Reserva un cuarto por teléfono | Llamas a un hotel
+papel: Quieres un cuarto doble para el próximo fin de semana.
+meta: Pide el cuarto, da las fechas, pregunta el precio y da tu nombre.
+con: Hotel clerk | 👩‍💼 | f
+vocab: double room = cuarto doble; available = disponible; per night = por noche; Friday = viernes; book = reservar
+> Hotel Sol, good afternoon. | Hotel Sol, buenas tardes. | Di que quieres reservar un cuarto doble.
++ Hi, I'd like to book a double room. | Hola, quiero reservar un cuarto doble. | «I'd like to» es cortés. | hello i want to reserve a double room; i'd like a double room please
+~ Room double. | Cuarto doble. | Usa «I'd like to book…».
+- Hi, I'd like a double pizza. | Hola, quiero una pizza doble. | Es un hotel.
+> For which dates? | ¿Para qué fechas? | Del viernes al domingo.
++ From Friday to Sunday. | Del viernes al domingo. | Fechas claras. | friday to sunday; this friday until sunday
+~ Weekend. | Fin de semana. | Di los días exactos.
+- From Monday to forever. | Del lunes a siempre. | Da fechas reales.
+> We have one available. | Tenemos uno disponible. | Pregunta cuánto cuesta por noche.
++ How much is it per night? | ¿Cuánto cuesta por noche? | Pregunta precisa. | what's the price per night; how much per night
+~ Price? | ¿Precio? | Agrega «per night».
+- How old is the hotel? | ¿Qué edad tiene el hotel? | Pregunta el precio.
+> Nine hundred pesos. Can I have your name? | Novecientos pesos. ¿Me da su nombre? | Da tu nombre y deletréalo.
++ It's Laura Gómez. G-O-M-E-Z. | Laura Gómez. G-O-M-E-Z. | Deletrear ayuda por teléfono. | laura gomez g o m e z; my name is laura gomez
+~ Laura. | Laura. | Da nombre y apellido.
+- I don't have a name. | No tengo nombre. | Da tu nombre.
+> Thank you, Ms. Gómez. Your room is booked. | Gracias, señora Gómez. Su cuarto está reservado.
+
+## cargo-error-hotel | B1 | 🧾 | Hay un cargo de más | En la recepción al hacer check-out
+papel: En tu cuenta aparece un cargo del minibar que no usaste.
+meta: Señala el error, explica, pide que lo quiten y revisa el total.
+con: Cashier | 👨‍💼 | m
+vocab: bill = cuenta; charge = cargo; minibar = minibar; remove = quitar; total = total
+> Here's your bill. Please check it. | Aquí está su cuenta. Revísela, por favor. | Di que hay un cargo que no reconoces.
++ There's a charge I don't recognize. | Hay un cargo que no reconozco. | Señalas con calma. | i think there's a mistake on my bill; there's a charge here i don't understand
+~ Bad charge. | Cargo malo. | Usa «I don't recognize».
+- It's perfect, I'll pay double. | Está perfecto, pago doble. | Revisa bien.
+> Which one? | ¿Cuál? | Di que es el del minibar.
++ The minibar charge. I didn't use the minibar. | El del minibar. No usé el minibar. | Das evidencia. | the minibar i didn't take anything from it; this minibar charge i never opened it
+~ Minibar no. | Minibar no. | Arma la explicación.
+- I ate everything in the minibar. | Me comí todo del minibar. | Entonces sí lo usaste.
+> Let me check... Housekeeping says two sodas are missing. | Déjeme ver... Limpieza dice que faltan dos refrescos. | Explica que ya no estaban cuando llegaste.
++ They were already missing when I arrived. | Ya no estaban cuando llegué. | Pasado continuo natural. | they weren't there when i checked in; it was already empty when i arrived
+~ No sodas before. | No refrescos antes. | Usa «already missing».
+- I gave them to my dog. | Se los di a mi perro. | Lo estás admitiendo.
+> I see. I'll remove the charge. | Ya veo. Quito el cargo. | Agradece y pregunta el nuevo total.
++ Thank you. What's the new total? | Gracias. ¿Cuál es el nuevo total? | Verificas. | thanks how much is it now; thank you what's the total now
+~ Total? | ¿Total? | Agradece y pregunta.
+- Remove everything else too. | Quite todo lo demás también. | Abusas.
+> It's 2,700 pesos. Sorry for the mistake. | Son 2,700 pesos. Disculpe el error.
+
+## mascota-hotel | B1 | 🐶 | Pregunta si aceptan mascotas | Por teléfono, con un hotel
+papel: Vas a viajar con tu perro y buscas hotel.
+meta: Pregunta si aceptan mascotas, las condiciones y el costo.
+con: Reservations | 🧑‍💼 | f
+vocab: pet-friendly = acepta mascotas; fee = cuota; deposit = depósito; leash = correa; size = tamaño
+> Reservations, how can I help you? | Reservaciones, ¿en qué le ayudo? | Pregunta si el hotel acepta mascotas.
++ Hi, is your hotel pet-friendly? | Hola, ¿su hotel acepta mascotas? | Vocabulario exacto. | do you accept pets; are pets allowed at your hotel
+~ Dogs OK? | ¿Perros ok? | Usa «pet-friendly» o «allowed».
+- Hi, do you have pet food? | Hola, ¿tienen comida de mascota? | Pregunta si aceptan mascotas.
+> Yes, we accept small and medium dogs. How big is yours? | Sí, aceptamos perros chicos y medianos. ¿Qué tan grande es el suyo? | Di que es mediano, de unos quince kilos.
++ He's medium-sized, about fifteen kilos. | Es mediano, unos quince kilos. | Descripción precisa. | he's a medium dog around fifteen kilos; medium about fifteen kilograms
+~ Medium. | Mediano. | Agrega el peso.
+- He's as big as a horse. | Es tan grande como un caballo. | Exageras.
+> That's fine. There's a fee of 300 pesos per night. | Está bien. Hay una cuota de 300 pesos por noche. | Pregunta si hay reglas especiales.
++ Are there any rules I should know about? | ¿Hay reglas que deba saber? | Pregunta prudente. | what are the rules for pets; anything i should know
+~ Rules? | ¿Reglas? | Arma la pregunta.
+- Can he sleep in the pool? | ¿Puede dormir en la alberca? | Pregunta por las reglas.
+> He must be on a leash in common areas and can't stay alone in the room. | Debe ir con correa en áreas comunes y no puede quedarse solo en el cuarto. | Di que está bien y reserva.
++ That's fine. I'd like to book for two nights. | Está bien. Quiero reservar dos noches. | Decides. | no problem please book two nights; ok i'll book two nights
+~ OK. Book. | Ok. Reservar. | Di cuántas noches.
+- He prefers to be alone. | Él prefiere estar solo. | Acepta las reglas.
+> Perfect. Your reservation is confirmed. | Perfecto. Su reservación está confirmada.
+
+## aire-acondicionado | B1 | 🥵 | El aire acondicionado no funciona | En la recepción de un hotel en la playa
+papel: Hace mucho calor y el aire acondicionado de tu cuarto no enfría.
+meta: Explica la falla, di qué ya intentaste y negocia una solución rápida.
+con: Receptionist | 👩 | f
+vocab: air conditioning = aire acondicionado; work = funcionar; remote = control; technician = técnico; fan = ventilador
+> Hi! How's your stay? | ¡Hola! ¿Cómo va su estancia? | Di que el aire acondicionado no funciona.
++ Good, but the air conditioning isn't working. | Bien, pero el aire acondicionado no funciona. | «Isn't working» = no funciona. | the ac in my room doesn't work; the air conditioner is broken
+~ Air no. | Aire no. | Arma la oración.
+- Hot, I love it. | Caliente, me encanta. | Reporta el problema.
+> Did you try the remote? | ¿Probó con el control? | Di que sí, cambiaste las pilas y nada.
++ Yes, I even changed the batteries, but nothing. | Sí, hasta cambié las pilas, pero nada. | «Even» muestra esfuerzo. | yes i tried new batteries and it still doesn't work; i already tried that
+~ Yes, nothing. | Sí, nada. | Explica qué intentaste.
+- What remote? | ¿Qué control? | Sí lo probaste.
+> I'll send a technician, but he's busy for two hours. | Mando un técnico, pero tarda dos horas. | Pregunta si puedes cambiar de cuarto mientras.
++ Could I move to another room in the meantime? | ¿Me podría cambiar de cuarto mientras tanto? | «In the meantime» = mientras. | can i change rooms meanwhile; is there another room i could use
+~ Other room? | ¿Otro cuarto? | Pregunta completa.
+- I'll wait two years. | Espero dos años. | Propón una solución.
+> We're full, but I can bring you a fan now. | Estamos llenos, pero le llevo un ventilador ya. | Acepta y pide que el técnico vaya en cuanto pueda.
++ OK, thanks. Please send the technician as soon as possible. | Va, gracias. Mande al técnico lo antes posible. | Aceptas y das prioridad. | that's fine and please send him asap; ok and the technician as soon as he can
+~ OK fan. | Ok ventilador. | Pide también al técnico.
+- A fan? Are you joking? | ¿Un ventilador? ¿Es broma? | Acepta la ayuda.
+> Of course. Sorry for the trouble. | Claro. Disculpe la molestia.
+
+## familia-anfitriona | B1 | 🏡 | Llega con tu familia anfitriona | En la casa de una familia en Canadá
+papel: Vas de intercambio y es tu primer día con tu familia anfitriona.
+meta: Preséntate, pregunta las reglas de la casa, ofrece ayudar y agradece.
+con: Mrs. Taylor | 👩‍🦳 | f
+vocab: host family = familia anfitriona; house rules = reglas de la casa; curfew = hora de llegada; chores = quehaceres; feel at home = sentirse en casa
+> Welcome! You must be our new student. | ¡Bienvenido! Tú debes ser nuestro nuevo estudiante. | Preséntate y di que estás feliz de estar ahí.
++ Yes, I'm Andrés. I'm really happy to be here. | Sí, soy Andrés. Estoy muy feliz de estar aquí. | Presentación cálida. | hi i'm andres thank you for having me; yes i'm andres nice to meet you
+~ Yes, Andrés. | Sí, Andrés. | Agrega algo amable.
+- Yes, where's the food? | Sí, ¿dónde está la comida? | Preséntate primero.
+> Make yourself at home. Any questions? | Siéntete en casa. ¿Alguna pregunta? | Pregunta si hay reglas de la casa.
++ Are there any house rules I should know? | ¿Hay reglas de la casa que deba saber? | Muestra respeto. | what are the house rules; is there anything i should know about the house
+~ Rules? | ¿Reglas? | Arma la pregunta.
+- Can I do whatever I want? | ¿Puedo hacer lo que quiera? | Pregunta por las reglas.
+> Just be home by ten on weeknights, and let us know if you're late. | Solo llega antes de las diez entre semana y avísanos si te retrasas. | Di que está bien y ofrece ayudar con los quehaceres.
++ Sure. And I'd like to help with the chores. | Claro. Y me gustaría ayudar con los quehaceres. | Ofrecer ayuda cae muy bien. | of course i can help with chores too; no problem how can i help around the house
+~ OK. Help. | Ok. Ayudar. | Ofrece ayuda completa.
+- Ten? That's too early. | ¿Diez? Es muy temprano. | Respeta las reglas.
+> That's very kind. You can help set the table. | Muy amable. Puedes ayudar a poner la mesa. | Agradece por recibirte.
++ Of course. Thank you for having me. | Claro. Gracias por recibirme. | Frase muy natural. | thanks for welcoming me; thank you for letting me stay
+~ Thanks. | Gracias. | Di por qué agradeces.
+- Set the table? I'm a guest. | ¿Poner la mesa? Soy invitado. | Grosero.
+> We're happy you're here. Dinner is at six! | Nos da gusto que estés. ¡La cena es a las seis!
+
+## overbooking-hotel | B2 | 🏨 | El hotel no tiene tu cuarto | En la recepción, de noche
+papel: Llegas con tu reservación confirmada, pero el hotel está lleno.
+meta: Muestra tu confirmación, exige una solución justa y negocia compensación.
+con: Night manager | 👨‍💼 | m
+vocab: confirmation = confirmación; overbooked = sobrevendido; arrange = arreglar; nearby = cercano; cover = cubrir
+> I'm very sorry, but we don't have any rooms left. | Lo siento mucho, pero no tenemos cuartos. | Di que tienes una reservación confirmada y muéstrala.
++ But I have a confirmed reservation. Here's the confirmation email. | Pero tengo reservación confirmada. Aquí está el correo. | Evidencia clara. | i booked and it was confirmed here's the email; here's my confirmation number
+~ I have reservation. | Tengo reservación. | Muestra la confirmación.
+- OK, I'll sleep in the lobby. | Ok, duermo en el lobby. | Defiende tu reservación.
+> I understand. Unfortunately, we're overbooked. | Entiendo. Por desgracia, estamos sobrevendidos. | Pregunta qué van a hacer para resolverlo.
++ So what are you going to do to fix this? | ¿Y qué van a hacer para resolverlo? | Firme sin ser grosero. | how are you going to solve this; what's the solution then
+~ Solution? | ¿Solución? | Arma la pregunta.
+- This is the worst hotel in the world! | ¡Es el peor hotel del mundo! | Gritar no ayuda.
+> We can arrange a room at a hotel nearby. | Podemos conseguirle cuarto en un hotel cercano. | Pregunta si ellos cubren el costo y el transporte.
++ Will you cover the cost and the taxi? | ¿Ustedes cubren el costo y el taxi? | Negocias lo justo. | who's paying for the room and transportation; do you cover the hotel and taxi
+~ Pay who? | ¿Pagar quién? | Arma la pregunta.
+- I'll pay, no worries. | Yo pago, no se preocupe. | Ellos fallaron; deben cubrirlo.
+> Yes, both, and breakfast tomorrow. | Sí, ambos, y el desayuno de mañana. | Acepta y pide confirmación por escrito.
++ OK, but please give me that in writing. | Va, pero démelo por escrito. | Prudente. | fine can i have that in writing; please send me the details by email
+~ OK. | Ok. | Pide algo por escrito.
+- I don't need proof. | No necesito pruebas. | Mejor tenerlo por escrito.
+> Of course. I'll print it right now. | Claro. Se lo imprimo ahora.
+
+## resena-hotel | B2 | ⭐ | Da tu opinión al gerente | En el lobby, al terminar tu estancia
+papel: El gerente pide tu opinión. La estancia fue buena, pero el wifi fue malo.
+meta: Da una opinión equilibrada, explica el problema y sugiere una mejora.
+con: Hotel manager | 👩‍💼 | f
+vocab: feedback = opinión; staff = personal; unreliable = poco confiable; suggest = sugerir; improve = mejorar
+> I hope you enjoyed your stay. Any feedback? | Espero que haya disfrutado. ¿Alguna opinión? | Empieza con algo positivo del personal.
++ Overall it was great. The staff were really friendly. | En general fue genial. El personal fue muy amable. | Abrir con lo positivo. | i had a great time the staff were very kind; overall excellent the staff were lovely
+~ Good. | Bien. | Da detalles.
+- Everything was terrible. | Todo fue terrible. | No fue así; sé justo.
+> I'm glad to hear that. Anything we could do better? | Me alegra. ¿Algo que podamos mejorar? | Di que el wifi era poco confiable.
++ The wifi was quite unreliable, especially at night. | El wifi era bastante inestable, sobre todo de noche. | Crítica precisa. | the internet kept disconnecting at night; the wifi didn't work well in the evenings
+~ Wifi bad. | Wifi malo. | Sé más específico.
+- The wifi made me cry. | El wifi me hizo llorar. | Exageras.
+> I'm sorry about that. Did it affect your stay much? | Lo siento. ¿Le afectó mucho? | Explica que tenías que trabajar en línea.
++ A bit, because I had to join some online meetings. | Un poco, porque tenía que conectarme a juntas en línea. | Das contexto. | yes i needed it for work calls; somewhat i had to work online
+~ Yes work. | Sí trabajo. | Explica el contexto.
+- No, I don't need internet. | No, no necesito internet. | Contradice tu queja.
+> That's useful to know. What would you suggest? | Es útil saberlo. ¿Qué sugeriría? | Sugiere poner más routers en los pisos de arriba.
++ Maybe you could add more routers on the upper floors. | Quizá podrían poner más routers en los pisos de arriba. | Sugerencia concreta. | i'd suggest more routers upstairs; adding routers on the top floors could help
+~ More routers. | Más routers. | Suaviza con «Maybe you could…».
+- Fire the manager. | Despidan al gerente. | No es constructivo.
+> Great suggestion. Thank you, and we hope to see you again! | Buena sugerencia. ¡Gracias y esperamos verle pronto!
+
+## compartir-cuarto | B2 | 👥 | Acuerdos con tu compañero de cuarto | En un cuarto compartido de residencia
+papel: Compartes cuarto en un curso de verano y tu compañero se duerme tarde.
+meta: Plantea el problema con tacto, escucha y propongan acuerdos.
+con: Tom | 🧑‍🦱 | m
+vocab: roommate = compañero de cuarto; schedule = horario; compromise = acuerdo; headphones = audífonos; lights out = apagar la luz
+> Hey, what's up? | Oye, ¿qué onda? | Di que quieres hablar de algo con tacto.
++ Hey, do you have a minute? I wanted to talk about something. | Oye, ¿tienes un minuto? Quería hablar de algo. | Abres con tacto. | can we talk for a minute; got a second i'd like to talk
+~ We need talk. | Necesitamos hablar. | Suaviza la entrada.
+- You're the worst roommate ever. | Eres el peor compañero. | Ataca sin necesidad.
+> Sure, what's going on? | Claro, ¿qué pasa? | Explica que te cuesta dormir con la luz y la música.
++ I have class at seven, and it's hard to sleep with the light and music on. | Tengo clase a las siete y me cuesta dormir con la luz y la música. | Hablas de ti, no lo acusas. | i struggle to sleep with the lights on and i get up early; the music and light keep me awake
+~ Light, music, no sleep. | Luz, música, no dormir. | Arma la explicación.
+- Turn everything off forever. | Apaga todo para siempre. | Exiges sin hablar.
+> Oh, I had no idea. I study late at night. | Ay, no sabía. Estudio de noche. | Propón que use audífonos y una lámpara pequeña.
++ Could you use headphones and a small desk lamp after eleven? | ¿Podrías usar audífonos y una lamparita después de las once? | Propuesta concreta. | what if you used headphones and a lamp after eleven; maybe headphones and a small light at night
+~ Headphones. | Audífonos. | Propón la idea completa.
+- Study in the bathroom. | Estudia en el baño. | Poco razonable.
+> That's fair. And could you be quiet in the morning? | Es justo. ¿Y tú podrías no hacer ruido en la mañana? | Acepta tu parte del acuerdo.
++ Absolutely. I'll get ready quietly. Deal? | Claro. Me arreglo sin ruido. ¿Trato? | Acuerdo de dos lados. | sure i'll be quiet deal; of course i'll keep it down in the mornings
+~ OK. | Ok. | Comprométete con algo.
+- No, mornings are my time. | No, las mañanas son mías. | No es un acuerdo justo.
+> Deal! Thanks for telling me. | ¡Trato! Gracias por decírmelo.
+
+## objeto-olvidado | B2 | 🧳 | Olvidaste algo en el hotel | Por teléfono, ya en tu casa
+papel: Ya regresaste de viaje y te diste cuenta de que dejaste tu cargador de laptop.
+meta: Explica qué olvidaste, descríbelo y organiza que te lo envíen.
+con: Lost and found | 👩 | f
+vocab: left behind = dejar olvidado; charger = cargador; ship = enviar; shipping cost = costo de envío; address = dirección
+> Hotel Mirador, lost and found. | Hotel Mirador, objetos perdidos. | Di que dejaste tu cargador en el cuarto 214.
++ Hi, I think I left my laptop charger in room 214. | Hola, creo que dejé el cargador de mi laptop en el cuarto 214. | Das los datos clave. | i left my charger behind in room two fourteen; hello i forgot my laptop charger in 214
+~ Charger, 214. | Cargador, 214. | Arma la oración.
+- Hi, can you find my laptop? | Hola, ¿encuentran mi laptop? | Es el cargador.
+> When did you check out? | ¿Cuándo hizo check-out? | Ayer en la mañana.
++ Yesterday morning, around eleven. | Ayer en la mañana, como a las once. | Precisión útil. | yesterday at about eleven; i checked out yesterday morning
+~ Yesterday. | Ayer. | Agrega la hora.
+- Next week. | La próxima semana. | Fue ayer.
+> Let me look... Is it a black charger with a long cable? | Déjeme ver... ¿Es un cargador negro con cable largo? | Confirma y di que tiene una calcomanía azul.
++ Yes, and it has a blue sticker on it. | Sí, y tiene una calcomanía azul. | Detalle que lo identifica. | that's it it has a blue sticker; yes with a small blue sticker
+~ Yes. | Sí. | Agrega un detalle que lo identifique.
+- No, it's pink. | No, es rosa. | Sí es el tuyo.
+> We have it. Would you like us to ship it to you? | Lo tenemos. ¿Quiere que se lo enviemos? | Di que sí y pregunta el costo de envío.
++ Yes, please. How much would shipping cost? | Sí, por favor. ¿Cuánto costaría el envío? | Condicional correcto. | yes what would the shipping cost be; please and how much is shipping
+~ Yes. Price? | Sí. ¿Precio? | Arma la pregunta.
+- No, keep it as a gift. | No, quédenselo de regalo. | Lo necesitas.
+> About 150 pesos. Please email us your address. | Unos 150 pesos. Mándenos su dirección por correo.
+
+## hotel-accesible | B2 | ♿ | Pide un cuarto accesible | Por teléfono, reservando para tu abuela
+papel: Tu abuela usa silla de ruedas y van a viajar juntos.
+meta: Pregunta por accesibilidad, detalles del baño y del acceso, y reserva.
+con: Reservations | 👨‍💼 | m
+vocab: wheelchair = silla de ruedas; accessible = accesible; ramp = rampa; grab bars = barras de apoyo; roll-in shower = regadera sin escalón
+> Good morning, reservations. | Buenos días, reservaciones. | Di que buscas un cuarto accesible para silla de ruedas.
++ Hi, I'm looking for a wheelchair-accessible room for my grandmother. | Hola, busco un cuarto accesible en silla de ruedas para mi abuela. | Claro y respetuoso. | do you have accessible rooms for a wheelchair user; i need an accessible room for my grandma
+~ Room wheelchair. | Cuarto silla de ruedas. | Arma la oración.
+- Hi, my grandma wants a gym. | Hola, mi abuela quiere gimnasio. | Pide accesibilidad.
+> Yes, we have two accessible rooms. | Sí, tenemos dos cuartos accesibles. | Pregunta si el baño tiene regadera sin escalón y barras.
++ Does the bathroom have a roll-in shower and grab bars? | ¿El baño tiene regadera sin escalón y barras de apoyo? | Pregunta específica. | is there a roll in shower with grab bars; does the bathroom have support bars
+~ Bathroom OK? | ¿Baño ok? | Pregunta por los detalles.
+- Does the bathroom have a view? | ¿El baño tiene vista? | Pregunta lo importante.
+> Yes, both. | Sí, ambas cosas. | Pregunta si la entrada y el restaurante tienen rampa o elevador.
++ What about the entrance and the restaurant? Is there a ramp or an elevator? | ¿Y la entrada y el restaurante? ¿Hay rampa o elevador? | Piensas en todo el recorrido. | can she reach the restaurant is there an elevator; are the entrance and restaurant accessible
+~ Ramp? | ¿Rampa? | Pregunta completa.
+- She can take the stairs. | Ella puede subir escaleras. | No con silla de ruedas.
+> There's a ramp at the entrance and the restaurant is on the ground floor. | Hay rampa en la entrada y el restaurante está en planta baja. | Reserva para dos noches y agradece.
++ Great. I'd like to book it for two nights, please. Thank you for the details. | Genial. Quiero reservar dos noches. Gracias por los detalles. | Cierre completo. | perfect please book two nights thanks; that's great two nights please
+~ Book. | Reservar. | Di cuántas noches.
+- Never mind, too many questions. | Olvídelo, muchas preguntas. | Ya tienes lo que necesitas.
+> It's booked. We look forward to welcoming you both. | Está reservado. Los esperamos con gusto.
+
+## camping-glamping | B1 | 🌄 | Compara dos opciones de hospedaje | Con una amiga, planeando un fin de semana
+papel: Tu amiga y tú no se deciden entre una cabaña o un hotel en el centro.
+meta: Compara ventajas, da tu opinión con razones y lleguen a una decisión.
+con: Sara | 👩‍🦱 | f
+vocab: cabin = cabaña; downtown = centro; cheaper = más barato; quiet = tranquilo; close to = cerca de
+> So, cabin or hotel downtown? | ¿Entonces, cabaña u hotel en el centro? | Di que la cabaña es más barata y tranquila.
++ The cabin is cheaper and much quieter. | La cabaña es más barata y mucho más tranquila. | Comparativos correctos. | the cabin costs less and it's quieter; i think the cabin because it's cheaper and quiet
+~ Cabin cheap. | Cabaña barata. | Usa «cheaper».
+- The cabin is more cheap. | La cabaña es más barata. | Se dice «cheaper».
+> True, but the hotel is close to restaurants and museums. | Cierto, pero el hotel está cerca de restaurantes y museos. | Reconoce su punto y propón cocinar en la cabaña.
++ That's a good point, but we could cook at the cabin and save money. | Buen punto, pero podríamos cocinar en la cabaña y ahorrar. | Reconoces y contraargumentas. | you're right but we can cook there and save; good point but cooking at the cabin is cheaper
+~ We cook. | Cocinamos. | Reconoce su punto antes.
+- Museums are boring. | Los museos son aburridos. | Da un argumento, no un juicio.
+> Hmm. But there's no wifi at the cabin. | Mmm. Pero en la cabaña no hay wifi. | Di que eso puede ser bueno para descansar.
++ Honestly, a weekend without wifi sounds relaxing. | La verdad, un fin sin wifi suena relajante. | Le das la vuelta al argumento. | a break from the internet would be nice; that could actually be good for us
+~ No wifi OK. | Sin wifi ok. | Explica por qué es bueno.
+- Then I'll stay home. | Entonces me quedo en casa. | Sigue negociando.
+> OK, you convinced me. Cabin it is! | Va, me convenciste. ¡Cabaña! | Propón visitar el centro un día.
++ Great! And we can still visit downtown on Saturday. | ¡Genial! Y aun así podemos ir al centro el sábado. | Acuerdo que gana-gana. | perfect let's go downtown one day too; and we can spend saturday downtown
+~ Great. | Genial. | Propón algo para ella también.
+- I won! | ¡Gané! | Cuida la amistad.
+> Perfect plan. I'll book it tonight! | Plan perfecto. ¡La reservo hoy en la noche!
+
+## elevador-piso | A1 | 🛗 | Pregunta por tu cuarto | En el lobby de un hotel
+papel: Ya tienes tu llave, pero no sabes cómo llegar a tu cuarto.
+meta: Pregunta en qué piso está, dónde está el elevador y a qué hora cierra la alberca.
+con: Bellboy | 🧑‍✈️ | m
+vocab: floor = piso; elevator = elevador; pool = alberca; close = cerrar; luggage = equipaje
+> Hello! Can I help you with your luggage? | ¡Hola! ¿Le ayudo con su equipaje? | Di que sí, gracias, y pregunta en qué piso está el cuarto 402.
++ Yes, thanks. What floor is room 402? | Sí, gracias. ¿En qué piso está el cuarto 402? | Pregunta clara. | yes please which floor is room four oh two; thanks where is room 402
+~ Room 402? | ¿Cuarto 402? | Pregunta por el piso.
+- No, I'm strong. Bye. | No, soy fuerte. Adiós. | Acepta y pregunta.
+> It's on the fourth floor. | Está en el cuarto piso. | Pregunta dónde está el elevador.
++ Where's the elevator? | ¿Dónde está el elevador? | Breve y correcto. | where is the elevator please; how do i get to the elevator
+~ Elevator? | ¿Elevador? | Completa la pregunta.
+- Where's the elephant? | ¿Dónde está el elefante? | «Elevator».
+> It's on your left. | Está a su izquierda. | Pregunta a qué hora cierra la alberca.
++ What time does the pool close? | ¿A qué hora cierra la alberca? | Presente simple para horarios. | when does the pool close; until what time is the pool open
+~ Pool close? | ¿Alberca cerrar? | Arma la pregunta.
+- Is the pool hot? | ¿La alberca está caliente? | Pregunta la hora.
+> At nine p.m. | A las nueve de la noche. | Agradece.
++ Great, thank you! | ¡Genial, gracias! | Cierre amable. | thanks a lot; thank you
+~ OK. | Ok. | Agradece.
+- Nine is too early. | Nueve es muy temprano. | Agradece.
+> My pleasure. Enjoy your stay! | Con gusto. ¡Disfrute su estancia!

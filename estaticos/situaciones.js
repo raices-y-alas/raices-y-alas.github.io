@@ -1,4 +1,5 @@
-/* Simulador «Situaciones en inglés» (situaciones.html). Datos en window.SITUACIONES (build.py, contenido/situaciones.yaml).
+/* Simulador «Situaciones en inglés» (situaciones.html). window.SITUACIONES trae el índice {lista, temas} (build.py);
+   cada diálogo completo se baja al abrirlo desde dialogos/<id>.json (contenido/situaciones.yaml y contenido/situaciones/*.txt).
    La otra persona habla con la voz del navegador; el alumno responde tocando una opción, con el micrófono
    (reconocimiento de voz, en Chrome) o escribiendo. Tres modos:
      facil  = se ven las opciones;
@@ -8,7 +9,8 @@
    { modo, lento, mic, r: { id: { e: estrellas 1-3, m: modo más difícil logrado, t } } }. */
 (function () {
   "use strict";
-  var LISTA = (window.SITUACIONES || {}).lista || [];
+  var LISTA = (window.SITUACIONES || {}).lista || [], TEMAS = (window.SITUACIONES || {}).temas || [];
+  var COMPLETAS = {};
   var CLAVE = "ra-situaciones";
   var MODOS = [
     { id: "facil", nombre: "Con opciones", texto: "Ves 3 respuestas y eliges una (tocando o diciéndola)." },
@@ -27,6 +29,12 @@
   function boton(cls, txt, fn) { var b = el("button", cls, txt); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; }
   function revuelve(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function busca(id) { for (var i = 0; i < LISTA.length; i++) if (LISTA[i].id === id) return LISTA[i]; return null; }
+  // El diálogo completo (pasos, vocabulario…) se baja solo al abrirlo.
+  function carga(m, cb) {
+    if (COMPLETAS[m.id]) return cb(COMPLETAS[m.id]);
+    fetch("dialogos/" + encodeURIComponent(m.id) + ".json?v=" + (m.v || "")).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) { COMPLETAS[m.id] = d; cb(d); }).catch(function () { cb(null); });
+  }
 
   // ---------- Voz ----------
   var S = window.speechSynthesis, voces = { f: null, m: null, x: null };
@@ -113,17 +121,36 @@
       if (x) { s.textContent = estrellas(x.e) + " · " + (MODOS.filter(function (m) { return m.id === x.m; })[0] || MODOS[0]).nombre; s.hidden = false; a.classList.add("hecha"); }
     });
   }
-  var filtros = document.querySelectorAll("[data-filtro-nivel]");
+  // Filtros: nivel (botones) y temática (lista); «Una al azar» elige entre las que se ven.
+  var filtros = document.querySelectorAll("[data-filtro-nivel]"), selTema = document.getElementById("si-tema");
+  var cuenta = document.getElementById("si-cuenta"), azar = document.getElementById("si-azar");
+  var fNivel = "todos";
+  function visibles() { return Array.prototype.filter.call(document.querySelectorAll(".si-tarjeta"), function (a) { return !a.hidden && !a.parentNode.parentNode.hidden; }); }
+  function filtra() {
+    var tema = selTema ? selTema.value : "";
+    Array.prototype.forEach.call(document.querySelectorAll(".si-nivel-bloque"), function (g) {
+      var hay = false;
+      Array.prototype.forEach.call(g.querySelectorAll(".si-tarjeta"), function (a) { a.hidden = fNivel !== "todos" && a.dataset.nivel !== fNivel; if (!a.hidden) hay = true; });
+      g.hidden = !hay || (tema && g.dataset.tema !== tema);
+    });
+    if (cuenta) { var n = visibles().length; cuenta.textContent = n + (n === 1 ? " situación" : " situaciones"); }
+    cambia("filtro", { n: fNivel, t: tema });
+  }
   Array.prototype.forEach.call(filtros, function (b) {
     b.addEventListener("click", function () {
-      var n = b.dataset.filtroNivel;
+      fNivel = b.dataset.filtroNivel;
       Array.prototype.forEach.call(filtros, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-      Array.prototype.forEach.call(document.querySelectorAll(".si-tarjeta"), function (a) { a.hidden = n !== "todos" && a.dataset.nivel !== n; });
-      Array.prototype.forEach.call(document.querySelectorAll(".si-nivel-bloque"), function (g) {
-        g.hidden = !Array.prototype.some.call(g.querySelectorAll(".si-tarjeta"), function (a) { return !a.hidden; });
-      });
+      filtra();
     });
   });
+  if (selTema) selTema.addEventListener("change", filtra);
+  if (azar) azar.addEventListener("click", function () { var v = visibles(); if (v.length) location.hash = v[Math.floor(Math.random() * v.length)].dataset.id; });
+  (function () {
+    var f = lee().filtro || {};
+    if (f.n && document.querySelector('[data-filtro-nivel="' + f.n + '"]')) { fNivel = f.n; Array.prototype.forEach.call(filtros, function (o) { o.setAttribute("aria-pressed", o.dataset.filtroNivel === f.n ? "true" : "false"); }); }
+    if (selTema && f.t && TEMAS.some(function (x) { return x.id === f.t; })) selTema.value = f.t;
+    filtra();
+  })();
 
   // ---------- Navegación ----------
   function muestraLista() {
@@ -134,9 +161,18 @@
     pintaLista();
   }
   function ruta() {
-    var id = decodeURIComponent(location.hash.replace(/^#/, "")), s = busca(id);
-    if (s) { if (lista) lista.hidden = true; if (cabeza) cabeza.hidden = true; sim.hidden = false; intro(s); window.scrollTo(0, 0); }
-    else muestraLista();
+    var id = decodeURIComponent(location.hash.replace(/^#/, "")), m = busca(id);
+    if (!m) return muestraLista();
+    calla(); para();
+    if (lista) lista.hidden = true; if (cabeza) cabeza.hidden = true; sim.hidden = false; window.scrollTo(0, 0);
+    sim.innerHTML = ""; sim.appendChild(el("p", "si-nota", "Cargando la situación…"));
+    carga(m, function (s) {
+      if (decodeURIComponent(location.hash.replace(/^#/, "")) !== id) return;
+      if (s) return intro(s);
+      sim.innerHTML = "";
+      sim.appendChild(el("p", "si-nota", "No se pudo cargar esta situación. Revisa tu internet e inténtalo otra vez."));
+      var v = el("a", "si-volver", "← Todas las situaciones"); v.href = "#"; sim.appendChild(v);
+    });
   }
   window.addEventListener("hashchange", ruta);
 
@@ -150,7 +186,8 @@
     var top = el("div", "si-intro-top");
     top.appendChild(el("span", "si-emoji-grande", s.emoji));
     var tt = el("div");
-    tt.appendChild(el("span", "si-nivel", "Nivel " + s.nivel + " · " + s.lugar));
+    var tema = TEMAS.filter(function (x) { return x.id === s.tema; })[0];
+    tt.appendChild(el("span", "si-nivel", "Nivel " + s.nivel + (tema ? " · " + tema.emoji + " " + tema.nombre : "") + " · " + s.lugar));
     tt.appendChild(el("h1", "si-titulo", s.titulo));
     top.appendChild(tt); c.appendChild(top);
 
@@ -477,7 +514,8 @@
       acc.appendChild(boton("boton", "🔁 Repetir", function () { juega(s, modo); window.scrollTo(0, 0); }));
       var sigModo = modo === "facil" ? "pista" : modo === "pista" ? "libre" : null;
       if (sigModo && e >= 2) acc.appendChild(boton("boton-claro", "Subir a «" + MODOS.filter(function (m) { return m.id === sigModo; })[0].nombre + "»", function () { cambia("modo", sigModo); juega(s, sigModo); window.scrollTo(0, 0); }));
-      var idx = LISTA.indexOf(s), otra = LISTA[idx + 1];
+      var idx = -1; LISTA.forEach(function (x, i) { if (x.id === s.id) idx = i; });
+      var otra = LISTA[idx + 1];
       if (otra) { var a = el("a", "boton-claro", "Siguiente: " + otra.titulo + " →"); a.href = "#" + otra.id; acc.appendChild(a); }
       var todas = el("a", "boton-claro", "Todas las situaciones"); todas.href = "#"; acc.appendChild(todas);
       f.appendChild(acc);

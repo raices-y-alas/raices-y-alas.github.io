@@ -1,0 +1,415 @@
+# Situaciones en inglés · Trámites y estudios (formato explicado en escuela.txt)
+
+## formulario-datos | A1 | 📝 | Llena un formulario | En la recepción de una escuela de idiomas
+papel: Te inscribes a un curso de verano y la recepcionista llena tus datos.
+meta: Da tu nombre, edad, correo y teléfono.
+con: Receptionist | 👩‍💼 | f
+vocab: form = formulario; full name = nombre completo; age = edad; email = correo; phone = teléfono
+> What's your full name? | ¿Cuál es tu nombre completo? | Di tu nombre completo.
++ My name is Karla Méndez Ruiz. | Me llamo Karla Méndez Ruiz. | Completo. | karla mendez ruiz; it's karla mendez ruiz
+~ Karla. | Karla. | Da el nombre completo.
+- I don't know. | No sé. | Da tu nombre.
+> How old are you? | ¿Cuántos años tienes? | Dieciséis.
++ I'm sixteen. | Tengo dieciséis. | «I'm» + edad. | sixteen years old; i'm 16
+~ Sixteen. | Dieciséis. | Arma la oración.
+- I have sixteen. | Tengo dieciséis. | En inglés: «I'm sixteen».
+> What's your email? | ¿Tu correo? | karla.mr arroba correo punto com.
++ It's karla dot m r at correo dot com. | Es karla punto m r arroba correo punto com. | «Dot» y «at». | karla.mr@correo.com; karla dot mr at correo dot com
+~ Karla email. | Karla correo. | Deletrea el correo.
+- I don't use email. | No uso correo. | Da tu correo.
+> And your phone number? | ¿Y tu teléfono? | 492 345 6789.
++ It's four nine two, three four five, six seven eight nine. | Es 492 345 6789. | Dictado claro. | 492 345 6789; four nine two three four five six seven eight nine
+~ 492. | 492. | Dicta todo.
+- Call me maybe. | Llámame tal vez. | Da tu número.
+> Perfect. You're registered! | ¡Perfecto! ¡Ya estás inscrita!
+
+## credencial-escolar | A1 | 🪪 | Saca tu credencial | En la oficina de control escolar
+papel: Necesitas tu credencial de estudiante.
+meta: Pide la credencial, da tu grupo y pregunta cuándo está lista.
+con: Clerk | 👨‍💼 | m
+vocab: student ID = credencial; group = grupo; photo = foto; ready = lista; tomorrow = mañana
+> Hi. What do you need? | Hola. ¿Qué necesitas? | Pide tu credencial.
++ I need my student ID, please. | Necesito mi credencial, por favor. | Claro. | i'd like my student id card; can i get my student id
+~ ID. | Credencial. | Arma la oración.
+- I need a vacation. | Necesito vacaciones. | Pide la credencial.
+> What group are you in? | ¿En qué grupo estás? | En el 2B.
++ I'm in group 2B. | Estoy en el grupo 2B. | Claro. | group two b; 2b
+~ 2B. | 2B. | Arma la oración.
+- I'm in a band. | Estoy en una banda. | Di tu grupo.
+> OK. We need a photo. Smile! | Va. Necesitamos foto. ¡Sonríe! | Pregunta cuándo está lista.
++ When will it be ready? | ¿Cuándo estará lista? | Futuro. | when can i pick it up; when is it ready
+~ Ready? | ¿Lista? | Arma la pregunta.
+- Can I see the photo first? | ¿Veo la foto antes? | Pregunta cuándo.
+> Tomorrow after ten. | Mañana después de las diez. | Agradece.
++ Great, thank you! | ¡Genial, gracias! | Cierre. | thanks; thank you
+~ OK. | Ok. | Agradece.
+- Too late. | Muy tarde. | Agradece.
+> You're welcome. | De nada.
+
+## biblioteca-renovar | A1 | 📗 | Renueva un libro | En el mostrador de la biblioteca
+papel: Necesitas el libro una semana más.
+meta: Pide renovarlo, da tu número de lector y confirma la nueva fecha.
+con: Librarian | 👩‍🏫 | f
+vocab: renew = renovar; book = libro; week = semana; due date = fecha de entrega; library card = credencial
+> Hello. Returning a book? | Hola. ¿Devuelves un libro? | Di que quieres renovarlo.
++ No, I'd like to renew it, please. | No, quiero renovarlo, por favor. | «Renew». | can i renew it please; i want to renew this book
+~ Renew. | Renovar. | Arma la oración.
+- No, I'd like to keep it forever. | Quiero quedármelo. | Renuévalo.
+> Can I see your library card? | ¿Tu credencial? | Entrégala.
++ Sure, here it is. | Claro, aquí está. | Natural. | here you go; here it is
+~ Here. | Aquí. | Completa.
+- I lost it in 2010. | La perdí en 2010. | Entrégala.
+> OK. One more week. | Va. Una semana más. | Pregunta cuál es la nueva fecha.
++ What's the new due date? | ¿Cuál es la nueva fecha de entrega? | Pregunta útil. | when is it due now; when do i return it
+~ Date? | ¿Fecha? | Arma la pregunta.
+- Can it be next year? | ¿Puede ser el otro año? | Pregunta la fecha.
+> Next Friday, the 20th. | El próximo viernes 20. | Agradece y repite la fecha.
++ Friday the 20th. Thanks! | Viernes 20. ¡Gracias! | Confirmas. | ok friday the twentieth thank you; thanks the 20th
+~ OK. | Ok. | Repite la fecha.
+- Monday? | ¿Lunes? | Es viernes.
+> You're welcome. | De nada.
+
+## pedir-informes | A1 | ℹ️ | Pide informes de un curso | En una escuela de computación
+papel: Quieres tomar un curso de computación los sábados.
+meta: Pregunta qué cursos hay, el horario y el precio.
+con: Staff | 🧑‍💼 | m
+vocab: course = curso; information = informes; Saturday = sábado; price = precio; start = empezar
+> Good morning! Can I help you? | ¡Buenos días! ¿Le ayudo? | Pide información de los cursos.
++ I'd like some information about your courses. | Quisiera información de sus cursos. | Petición formal. | can i get information about the courses; i want information please
+~ Information. | Información. | Arma la oración.
+- I'd like a course of pizza. | Quiero un curso de pizza. | Es de computación.
+> We have Excel and programming. | Tenemos Excel y programación. | Pregunta si hay los sábados.
++ Are there any classes on Saturdays? | ¿Hay clases los sábados? | Pregunta clara. | do you have saturday classes; are there saturday courses
+~ Saturday? | ¿Sábado? | Arma la pregunta.
+- Are there classes at midnight? | ¿Hay a medianoche? | Sábados.
+> Yes, programming, from nine to one. | Sí, programación, de nueve a una. | Pregunta el precio.
++ How much does it cost? | ¿Cuánto cuesta? | Correcto. | what's the price; how much is it
+~ Price? | ¿Precio? | Completa.
+- Is it free for me? | ¿Gratis para mí? | Pregunta el precio.
+> Eight hundred pesos a month. | Ochocientos al mes. | Pregunta cuándo empieza.
++ When does it start? | ¿Cuándo empieza? | Pregunta útil. | when is the first class; what's the start date
+~ Start? | ¿Empieza? | Completa.
+- When does it end? I'm tired. | ¿Cuándo acaba? Estoy cansado. | Pregunta el inicio.
+> Next Saturday. | El próximo sábado.
+
+## inscripcion-semestre | A2 | 🗂️ | Inscríbete al semestre | En la ventanilla de servicios escolares
+papel: Te toca inscribirte al nuevo semestre.
+meta: Di qué necesitas, entrega documentos y pregunta por el pago.
+con: Clerk | 👩‍💼 | f
+vocab: enroll = inscribirse; semester = semestre; documents = documentos; payment = pago; receipt = comprobante
+> Next, please. | Siguiente. | Di que vienes a inscribirte.
++ Hi, I'm here to enroll for next semester. | Hola, vengo a inscribirme al siguiente semestre. | Claro. | i want to enroll for the semester; i'd like to register for next semester
+~ Enroll. | Inscribir. | Arma la oración.
+- Hi, I'm here to escape. | Vengo a escapar. | Vienes a inscribirte.
+> Do you have your documents? | ¿Trae sus documentos? | Entrega la boleta y la credencial.
++ Yes, here's my report card and my student ID. | Sí, aquí está mi boleta y mi credencial. | Entregas. | here are my grades and my id; yes my report card and id
+~ Yes. | Sí. | Entrega.
+- I forgot everything. | Olvidé todo. | Entrégalos.
+> Have you paid the fee? | ¿Ya pagó la cuota? | Di que no, pregunta dónde se paga.
++ Not yet. Where can I pay? | Todavía no. ¿Dónde pago? | Pregunta útil. | no where do i pay; i haven't paid yet where is the cashier
+~ No. | No. | Pregunta dónde.
+- I never pay. | Nunca pago. | Pregunta dónde.
+> At the bank or online. Then bring the receipt. | En el banco o en línea. Luego traiga el comprobante. | Pregunta la fecha límite.
++ What's the deadline? | ¿Cuál es la fecha límite? | Pregunta clave. | when is the last day to pay; until when can i pay
+~ Deadline? | ¿Fecha límite? | Completa.
+- Is there no deadline? | ¿No hay límite? | Pregunta la fecha.
+> This Friday. | Este viernes.
+
+## cambio-grupo | A2 | 🔄 | Pide cambio de grupo | En la oficina de la coordinadora
+papel: Tu horario de trabajo choca con tu grupo actual.
+meta: Pide el cambio, explica la razón y acepta la opción.
+con: Coordinator | 👩‍🏫 | f
+vocab: change = cambiar; group = grupo; schedule = horario; conflict = choque; morning = mañana
+> How can I help you? | ¿En qué te ayudo? | Pide cambiarte de grupo.
++ I'd like to change groups, please. | Quisiera cambiarme de grupo, por favor. | Formal. | can i change to another group; i want to switch groups
+~ Change. | Cambiar. | Arma la oración.
+- I want to change schools. | Quiero cambiar de escuela. | Solo de grupo.
+> Why? | ¿Por qué? | Di que tu trabajo choca con el horario de la tarde.
++ My job schedule conflicts with the afternoon classes. | Mi horario de trabajo choca con las clases de la tarde. | Razón clara. | i work in the afternoons; my work hours clash with my classes
+~ Work. | Trabajo. | Explica.
+- I don't like my classmates. | No me caen mis compañeros. | Da la razón real.
+> There's space in the morning group. | Hay lugar en el grupo de la mañana. | Acepta.
++ That would be perfect. | Sería perfecto. | Aceptas. | perfect i'll take it; yes the morning group please
+~ OK. | Ok. | Acepta claramente.
+- I hate mornings. | Odio las mañanas. | Es la solución.
+> Do you have proof of your job? | ¿Tienes comprobante de tu trabajo? | Di que traerás una carta mañana.
++ I'll bring a letter from my boss tomorrow. | Mañana traigo una carta de mi jefe. | Compromiso. | i can bring a letter tomorrow; my boss can write a letter
+~ Tomorrow. | Mañana. | Explica.
+- No, trust me. | No, créame. | Trae el comprobante.
+> Great. Then it's done. | Muy bien. Entonces queda.
+
+## certificado-escolar | A2 | 📃 | Pide un certificado | En control escolar
+papel: Necesitas un certificado de estudios para una beca.
+meta: Pide el documento, di para qué es y pregunta costo y tiempo.
+con: Clerk | 👨‍💼 | m
+vocab: certificate = certificado; scholarship = beca; cost = costo; business days = días hábiles; copy = copia
+> Good morning. | Buenos días. | Pide un certificado de estudios.
++ Good morning. I need a certificate of studies, please. | Buenos días. Necesito un certificado de estudios. | Claro. | i'd like a school certificate; can i request a certificate of studies
+~ Certificate. | Certificado. | Arma la oración.
+- I need a new school. | Necesito otra escuela. | Pide el certificado.
+> What is it for? | ¿Para qué es? | Para una beca.
++ It's for a scholarship application. | Es para solicitar una beca. | Claro. | for a scholarship; i need it for a scholarship
+~ Scholarship. | Beca. | Arma la oración.
+- It's for my wall. | Es para mi pared. | Di para qué.
+> OK. | Va. | Pregunta cuánto cuesta.
++ How much does it cost? | ¿Cuánto cuesta? | Correcto. | is there a fee; how much is it
+~ Cost? | ¿Costo? | Completa.
+- Is it free forever? | ¿Gratis siempre? | Pregunta el costo.
+> Fifty pesos. It takes three business days. | Cincuenta pesos. Tarda tres días hábiles. | Pide también una copia.
++ Could I get an extra copy too? | ¿Me da también una copia extra? | Petición útil. | can i have two copies; i'd like an extra copy please
+~ Copy. | Copia. | Arma la petición.
+- Make a hundred copies. | Haga cien copias. | Exagerado.
+> Sure, ten pesos more. | Claro, diez pesos más.
+
+## examen-admision | A2 | 🏛️ | Pregunta por el examen de admisión | En la oficina de admisiones de una universidad
+papel: Quieres presentar examen para entrar a la universidad.
+meta: Pregunta fechas, requisitos y si hay guía de estudio.
+con: Admissions officer | 👩‍💼 | f
+vocab: entrance exam = examen de admisión; register = registrarse; requirements = requisitos; study guide = guía de estudio; date = fecha
+> Hello! How can I help? | ¡Hola! ¿En qué le ayudo? | Pregunta cuándo es el examen de admisión.
++ When is the entrance exam? | ¿Cuándo es el examen de admisión? | Pregunta clara. | what's the date of the entrance exam; when do you have the admission exam
+~ Exam? | ¿Examen? | Arma la pregunta.
+- When is the party? | ¿Cuándo es la fiesta? | Pregunta por el examen.
+> On May 10th. | El 10 de mayo. | Pregunta qué necesitas para registrarte.
++ What do I need to register? | ¿Qué necesito para registrarme? | Pregunta útil. | what are the requirements; what documents do i need to register
+~ Register? | ¿Registrar? | Arma la pregunta.
+- Can I just show up? | ¿Nada más llego? | Pregunta requisitos.
+> Your ID, your high school certificate and a photo. | Identificación, certificado de prepa y una foto. | Pregunta si hay guía de estudio.
++ Is there a study guide? | ¿Hay guía de estudio? | Pregunta inteligente. | do you have a study guide; can i get a guide to study
+~ Guide? | ¿Guía? | Completa.
+- Can I see the answers? | ¿Me da las respuestas? | Pide la guía.
+> Yes, on our website, for free. | Sí, en nuestra página, gratis. | Agradece.
++ Great, thank you very much! | ¡Genial, muchas gracias! | Cierre. | thank you so much; thanks a lot
+~ OK. | Ok. | Agradece.
+- Only that? | ¿Solo eso? | Agradece.
+> Good luck! | ¡Suerte!
+
+## beca-transporte | A2 | 🚍 | Solicita la beca de transporte | En la oficina de becas de la escuela
+papel: Vives lejos y quieres pedir apoyo para el transporte.
+meta: Pide la beca, explica tu situación y pregunta los pasos.
+con: Officer | 👨‍💼 | m
+vocab: transportation = transporte; support = apoyo; far = lejos; application = solicitud; requirements = requisitos
+> Hello. What can I do for you? | Hola. ¿En qué le ayudo? | Di que quieres pedir la beca de transporte.
++ I'd like to apply for the transportation scholarship. | Quiero solicitar la beca de transporte. | «Apply for». | i want to apply for the bus scholarship; i'd like the transportation support
+~ Transport. | Transporte. | Arma la oración.
+- I'd like a car. | Quiero un carro. | Pide la beca.
+> Why do you need it? | ¿Por qué la necesita? | Di que vives a una hora y tomas dos camiones.
++ I live an hour away, and I take two buses every day. | Vivo a una hora y tomo dos camiones diario. | Situación clara. | i live far and take two buses; it takes me an hour and two buses
+~ Far. | Lejos. | Explica.
+- I'm lazy. | Me da flojera. | Explica tu situación.
+> I see. | Ya veo. | Pregunta cuáles son los pasos.
++ What are the steps to apply? | ¿Cuáles son los pasos? | Pregunta útil. | how do i apply; what do i have to do
+~ Steps? | ¿Pasos? | Arma la pregunta.
+- Can you do it for me? | ¿Me lo hace? | Pregunta los pasos.
+> Fill out this application and bring proof of address. | Llene esta solicitud y traiga comprobante de domicilio. | Pregunta hasta cuándo.
++ When is the deadline? | ¿Hasta cuándo es? | Pregunta clave. | until when can i apply; what's the last day
+~ When? | ¿Cuándo? | Completa.
+- Is there a deadline? I'll come next year. | ¿Hay límite? Vengo el otro año. | Pregunta la fecha.
+> Next Wednesday. | El próximo miércoles.
+
+## revisar-calificacion | B1 | 🧮 | Pide revisión de calificación | En el cubículo de un profesor
+papel: Crees que hubo un error al sumar tu calificación.
+meta: Pide revisarla con respeto, muestra la evidencia y acepta la respuesta.
+con: Ms. Carter | 👩‍🏫 | f
+vocab: grade = calificación; review = revisar; mistake = error; add up = sumar; points = puntos
+> Yes? Come in. | ¿Sí? Pasa. | Pregunta si puede revisar tu calificación.
++ Excuse me, could you review my grade, please? | Disculpe, ¿podría revisar mi calificación? | Petición respetuosa. | could you check my grade; i'd like to ask about my grade
+~ Grade. | Calificación. | Arma la petición.
+- My grade is wrong, fix it. | Está mal, arréglela. | Pide con respeto.
+> Sure. What's the problem? | Claro. ¿Cuál es el problema? | Di que crees que los puntos no se sumaron bien.
++ I think the points weren't added up correctly. | Creo que los puntos no se sumaron bien. | Voz pasiva. | i think there's a mistake in the total; the points don't add up
+~ Points wrong. | Puntos mal. | Explica.
+- You hate me. | Me odia. | No acuses.
+> Show me. | Enséñame. | Muestra que las secciones suman 86, no 76.
++ The sections add up to 86, but the total says 76. | Las secciones suman 86, pero el total dice 76. | Evidencia exacta. | it should be 86 not 76; adding these sections gives 86
+~ 86. | 86. | Explica.
+- It should be 100. | Debería ser 100. | Revisa bien.
+> You're right. I'll correct it. | Tienes razón. Lo corrijo. | Agradece.
++ Thank you so much for checking. | Muchas gracias por revisarlo. | Cierre respetuoso. | thank you for reviewing it; thanks for your time
+~ Thanks. | Gracias. | Bien.
+- Finally, justice. | Por fin, justicia. | Agradece.
+> Thanks for letting me know. | Gracias por avisarme.
+
+## carta-recomendacion | B1 | ✉️ | Pide una carta de recomendación | Después de clase, con tu maestro de inglés
+papel: Necesitas una carta de recomendación para un intercambio.
+meta: Pide la carta, explica para qué es, da la fecha límite y ofrece información.
+con: Mr. Díaz | 👨‍🏫 | m
+vocab: recommendation letter = carta de recomendación; exchange program = programa de intercambio; deadline = fecha límite; achievements = logros; résumé = currículum
+> Do you need something? | ¿Necesitas algo? | Pregunta si podría escribirte una carta de recomendación.
++ Would you be willing to write me a recommendation letter? | ¿Estaría dispuesto a escribirme una carta de recomendación? | Muy formal. | could you write a recommendation letter for me; would you write me a letter of recommendation
+~ Letter? | ¿Carta? | Arma la petición.
+- Write me a letter now. | Escríbame una carta ya. | Pide con cortesía.
+> Sure. What's it for? | Claro. ¿Para qué es? | Para un programa de intercambio en Canadá.
++ It's for an exchange program in Canada. | Es para un programa de intercambio en Canadá. | Claro. | an exchange program in canada; for a student exchange in canada
+~ Canada. | Canadá. | Arma la oración.
+- For fun. | Por gusto. | Di para qué.
+> When do you need it? | ¿Para cuándo la necesitas? | En dos semanas, el 15.
++ By the 15th, in two weeks. | Para el 15, en dos semanas. | «By» = a más tardar. | in two weeks by the fifteenth; i need it by the 15th
+~ Two weeks. | Dos semanas. | Agrega la fecha.
+- Tomorrow morning. | Mañana temprano. | Da tiempo.
+> OK. | Va. | Ofrece mandarle tu currículum y logros.
++ I can send you my résumé and a list of my achievements, if that helps. | Le mando mi currículum y mis logros, si le sirve. | Facilitas su trabajo. | i'll email you my cv and achievements; would my resume help
+~ Résumé. | Currículum. | Ofrece completo.
+- You know everything about me. | Usted sabe todo de mí. | Facilita.
+> That would be very helpful. | Me ayudaría mucho.
+
+## solicitud-trabajo-verano | B1 | 🏖️ | Llena una solicitud de empleo | En un hotel, con la encargada de personal
+papel: Pides trabajo de verano y la encargada revisa tu solicitud contigo.
+meta: Explica tu disponibilidad, tu experiencia y por qué te interesa.
+con: HR assistant | 👩‍💼 | f
+vocab: availability = disponibilidad; experience = experiencia; customer service = atención al cliente; bilingual = bilingüe; reliable = responsable
+> When are you available? | ¿Cuándo tienes disponibilidad? | De junio a agosto, de lunes a sábado.
++ From June to August, Monday to Saturday. | De junio a agosto, de lunes a sábado. | Datos claros. | june through august monday to saturday; i'm available all summer except sundays
+~ Summer. | Verano. | Sé específico.
+- Only when I want. | Solo cuando quiera. | Da tu disponibilidad.
+> Do you have any work experience? | ¿Tienes experiencia? | Di que ayudaste en la tienda de tu familia.
++ Yes, I've helped at my family's store for two years. | Sí, he ayudado dos años en la tienda de mi familia. | Presente perfecto. | i worked at my family's shop for two years; two years helping in my family business
+~ Store. | Tienda. | Explica.
+- No, never worked. | No, nunca. | Sí tienes algo.
+> What skills do you have? | ¿Qué habilidades tienes? | Bilingüe y buena atención al cliente.
++ I'm bilingual and good at customer service. | Soy bilingüe y bueno atendiendo clientes. | Fortalezas. | i speak english and spanish and i'm good with customers; bilingual with customer service skills
+~ English. | Inglés. | Agrega otra.
+- I can sleep anywhere. | Duermo donde sea. | Di algo útil.
+> Why do you want to work here? | ¿Por qué quieres trabajar aquí? | Para practicar inglés con turistas y ahorrar para la universidad.
++ To practice English with tourists and save money for university. | Para practicar inglés con turistas y ahorrar para la universidad. | Razones claras. | to improve my english and save for college; i want experience and to save money
+~ Money. | Dinero. | Agrega otra razón.
+- Because it's near the beach. | Por la playa. | Da una razón seria.
+> Great answers. We'll call you. | Buenas respuestas. Te llamamos.
+
+## tramite-pasaporte | B1 | 🛂 | Tramita tu pasaporte | En la oficina de pasaportes
+papel: Sacas tu primer pasaporte para un viaje escolar.
+meta: Di qué trámite haces, entrega documentos y pregunta cuándo está listo.
+con: Officer | 👨‍💼 | m
+vocab: passport = pasaporte; appointment = cita; birth certificate = acta de nacimiento; fingerprints = huellas; pick up = recoger
+> Good morning. Do you have an appointment? | Buenos días. ¿Tiene cita? | Di que sí, para tu primer pasaporte.
++ Yes, at nine thirty, for my first passport. | Sí, a las nueve y media, para mi primer pasaporte. | Datos completos. | yes nine thirty first passport; i have an appointment for my first passport
+~ Yes. | Sí. | Agrega para qué.
+- No, but I'm here. | No, pero aquí estoy. | Sí tienes cita.
+> Your documents, please. | Sus documentos. | Entrega acta, CURP y el pago.
++ Here's my birth certificate, my CURP and the payment receipt. | Aquí está mi acta, mi CURP y el comprobante de pago. | Ordenado. | birth certificate curp and receipt; here are my documents and the receipt
+~ Papers. | Papeles. | Di cuáles.
+- I left them at home. | Los dejé en casa. | Entrégalos.
+> Since you're a minor, a parent must sign. | Como es menor, firma un padre. | Di que tu mamá está contigo.
++ My mom is here with me. | Mi mamá está aquí conmigo. | Respuesta útil. | my mother came with me; my mom is right here
+~ Mom. | Mamá. | Arma la oración.
+- I'll sign for her. | Firmo por ella. | No se puede.
+> Perfect. Now your photo and fingerprints. | Perfecto. Ahora foto y huellas. | Pregunta cuándo lo recoges.
++ When can I pick it up? | ¿Cuándo lo recojo? | Pregunta útil. | when will it be ready; when do i come back for it
+~ When? | ¿Cuándo? | Completa.
+- Can you mail it to Canada? | ¿Me lo manda a Canadá? | Pregunta cuándo.
+> Today, in about two hours. | Hoy, en unas dos horas.
+
+## servicio-social | B1 | 🤲 | Elige tu servicio social | En la oficina de vinculación
+papel: Debes elegir dónde hacer tu servicio social.
+meta: Pregunta opciones, di tus intereses y pregunta horas y horario.
+con: Coordinator | 🧑‍💼 | m
+vocab: social service = servicio social; options = opciones; interested in = interesado en; hours = horas; flexible = flexible
+> What kind of social service are you interested in? | ¿Qué tipo de servicio social te interesa? | Di que algo relacionado con el medio ambiente.
++ I'm interested in something related to the environment. | Me interesa algo relacionado con el medio ambiente. | Interés claro. | something about the environment; i'd like an environmental project
+~ Environment. | Medio ambiente. | Arma la oración.
+- Anything easy. | Lo que sea fácil. | Da un interés.
+> There's a reforestation program and a recycling center. | Hay un programa de reforestación y un centro de reciclaje. | Pregunta cuántas horas son.
++ How many hours do I need to complete? | ¿Cuántas horas necesito cumplir? | Pregunta útil. | how many hours is it; what's the total of hours
+~ Hours? | ¿Horas? | Arma la pregunta.
+- Can I do zero hours? | ¿Puedo hacer cero? | Pregunta el total.
+> Four hundred and eighty hours. | Cuatrocientas ochenta horas. | Pregunta cuál tiene horario flexible.
++ Which one has a more flexible schedule? | ¿Cuál tiene horario más flexible? | Comparativo. | which is more flexible; does either one have flexible hours
+~ Flexible? | ¿Flexible? | Arma la pregunta.
+- Which one is closer to the beach? | ¿Cuál está más cerca de la playa? | Pregunta el horario.
+> Reforestation: weekends and some afternoons. | Reforestación: fines de semana y algunas tardes. | Elige reforestación.
++ Then I'll choose reforestation. It fits my schedule. | Entonces elijo reforestación. Va con mi horario. | Decisión. | i'll go with reforestation; reforestation please it fits my schedule
+~ Reforestation. | Reforestación. | Explica.
+- I'll choose nothing. | No elijo. | Decide.
+> Great choice. Fill out this form. | Buena elección. Llena esta forma.
+
+## entrevista-beca | B2 | 🏅 | Entrevista para una beca | En una sala de entrevistas de una fundación
+papel: Concursas por una beca universitaria.
+meta: Habla de tu meta, un reto superado, tu impacto en la comunidad y cierra con fuerza.
+con: Panel member | 👩‍⚖️ | f
+vocab: goal = meta; overcome = superar; community = comunidad; impact = impacto; committed = comprometido
+> Why do you want this scholarship? | ¿Por qué quieres esta beca? | Di tu meta: estudiar Ingeniería Ambiental para cuidar el agua de tu región.
++ I want to study Environmental Engineering to help protect water in my region. | Quiero estudiar Ingeniería Ambiental para ayudar a proteger el agua de mi región. | Meta clara con propósito. | to study environmental engineering and protect our water; my goal is to solve water problems in zacatecas
+~ Engineering. | Ingeniería. | Explica tu meta.
+- Because I need money. | Porque necesito dinero. | Habla de tu meta.
+> Tell us about a challenge you've overcome. | Cuéntanos un reto que hayas superado. | Di que estudiaste mientras trabajabas y mantuviste buen promedio.
++ I worked every afternoon to help my family and still kept a 9.3 average. | Trabajé todas las tardes para ayudar a mi familia y aun así mantuve 9.3 de promedio. | Reto con logro. | i kept good grades while working to support my family; i worked and studied and kept a high average
+~ Work and study. | Trabajo y estudio. | Da detalles.
+- I've never had problems. | Nunca he tenido problemas. | Comparte un reto.
+> How have you helped your community? | ¿Cómo has ayudado a tu comunidad? | Organizaste limpieza del arroyo con 40 voluntarios.
++ I organized a stream clean-up with forty volunteers from my neighborhood. | Organicé una limpieza del arroyo con cuarenta voluntarios de mi colonia. | Impacto concreto. | i led a clean up with 40 volunteers; we cleaned the local stream with forty people
+~ Clean-up. | Limpieza. | Da detalles.
+- I don't really go out. | No salgo mucho. | Comparte algo.
+> Anything else you'd like to add? | ¿Algo más que quieras agregar? | Cierra diciendo que estás comprometido a regresar y aplicar lo aprendido.
++ I'm committed to coming back and using what I learn to help my community. | Me comprometo a volver y usar lo que aprenda para ayudar a mi comunidad. | Cierre fuerte. | i promise to bring my knowledge back home; i'll return to help my community
+~ Thanks. | Gracias. | Cierra con tu compromiso.
+- No, I'm done. | No, ya. | Aprovecha el cierre.
+> Thank you. We'll contact you soon. | Gracias. Te contactaremos pronto.
+
+## apelar-decision | B2 | ⚖️ | Apela una decisión | En la oficina del director académico
+papel: Te negaron una beca por un error en tu promedio registrado.
+meta: Explica el error con pruebas, pide que se reconsidere y acuerden los pasos.
+con: Academic director | 👨‍💼 | m
+vocab: appeal = apelar; reconsider = reconsiderar; transcript = historial académico; record = registro; deadline = plazo
+> What brings you here? | ¿Qué te trae? | Di que quieres apelar la decisión de tu beca.
++ I'd like to appeal the decision on my scholarship. | Quisiera apelar la decisión sobre mi beca. | Formal. | i want to appeal the scholarship decision; i'm here to appeal my scholarship result
+~ Scholarship. | Beca. | Arma la petición.
+- Your decision is wrong. | Su decisión está mal. | Usa lenguaje formal.
+> On what grounds? | ¿Con qué fundamento? | Di que registraron tu promedio como 7.9 y es 8.9.
++ My average was recorded as 7.9, but my transcript shows 8.9. | Registraron mi promedio como 7.9, pero mi historial dice 8.9. | Hecho preciso. | there's an error my average is 8.9 not 7.9; the system shows 7.9 but it's really 8.9
+~ Average wrong. | Promedio mal. | Da los números.
+- I deserve it. | Me lo merezco. | Da hechos.
+> Do you have proof? | ¿Tienes prueba? | Entrega tu historial oficial sellado.
++ Yes, here's my official stamped transcript. | Sí, aquí está mi historial oficial sellado. | Evidencia. | here's my official transcript; i brought the stamped transcript
+~ Paper. | Papel. | Di cuál.
+- No, but trust me. | No, pero créame. | Trae prueba.
+> I see the error. We need to send it to the committee. | Veo el error. Hay que mandarlo al comité. | Pregunta si puede revisarse antes del plazo.
++ Could it be reviewed before the payment deadline next week? | ¿Podría revisarse antes del plazo de pago de la próxima semana? | Urgencia razonable. | can it be fixed before next week's deadline; is it possible to review it before the deadline
+~ Fast? | ¿Rápido? | Explica el plazo.
+- Do it now or I complain. | Ya o me quejo. | Pide con respeto.
+> I'll mark it as urgent and email you by Friday. | Lo marco urgente y te escribo antes del viernes.
+
+## convocatoria-intercambio | B2 | 🌍 | Pregunta por una convocatoria de intercambio | En la oficina de internacionalización
+papel: Quieres un intercambio de un semestre en el extranjero.
+meta: Pregunta requisitos, costos, apoyos y cómo se valida lo que cursas.
+con: Advisor | 👩‍💼 | f
+vocab: exchange = intercambio; requirements = requisitos; tuition = colegiatura; credits = créditos; transfer = revalidar
+> How can I help you today? | ¿En qué te ayudo hoy? | Di que te interesa la convocatoria de intercambio.
++ I'm interested in the exchange program call for next year. | Me interesa la convocatoria de intercambio del próximo año. | Formal. | i'd like information on the exchange program; i'm interested in studying abroad next year
+~ Exchange. | Intercambio. | Arma la oración.
+- I want to live abroad forever. | Quiero vivir fuera siempre. | Es un semestre.
+> Great. What are you studying? | Genial. ¿Qué estudias? | Biología, tercer semestre.
++ Biology, I'm in my third semester. | Biología, voy en tercer semestre. | Claro. | i'm a third semester biology student; biology third semester
+~ Biology. | Biología. | Agrega semestre.
+- Many things. | Muchas cosas. | Sé específico.
+> What are the requirements? You must have an 8.5 average and B2 English. | Requisitos: promedio de 8.5 e inglés B2. | Pregunta si pagas colegiatura allá.
++ Would I have to pay tuition at the host university? | ¿Tendría que pagar colegiatura en la universidad destino? | Pregunta clave. | do i pay tuition there; is tuition covered abroad
+~ Pay? | ¿Pagar? | Arma la pregunta.
+- Is it all free? | ¿Todo gratis? | Pregunta específica.
+> No, you pay tuition here only. But housing is on you. | No, solo pagas aquí. El hospedaje corre por tu cuenta. | Pregunta si hay apoyos para hospedaje.
++ Are there any grants to help with housing costs? | ¿Hay apoyos para el hospedaje? | Pregunta útil. | is there financial support for housing; are there scholarships for living expenses
+~ Money housing? | ¿Dinero hospedaje? | Usa «grants».
+- Can I live with you? | ¿Vivo con usted? | Pregunta por apoyos.
+> Yes, two federal grants. Also, your courses will transfer if approved in advance. | Sí, dos apoyos federales. Y tus materias se revalidan si se aprueban antes.
+
+## tramite-licencia | B2 | 🚘 | Saca tu licencia de manejo | En la oficina de tránsito
+papel: Vas a sacar tu primera licencia, pero te falta un documento.
+meta: Explica qué traes, resuelve lo que falta y agenda el examen.
+con: Clerk | 👨‍💼 | m
+vocab: driver's license = licencia de manejo; proof of address = comprobante de domicilio; driving test = examen de manejo; schedule = agendar; valid = vigente
+> What are you here for? | ¿A qué viene? | Di que vienes por tu primera licencia.
++ I'm here to get my first driver's license. | Vengo por mi primera licencia de manejo. | Claro. | i want my first driver's license; i need a driver's license
+~ License. | Licencia. | Arma la oración.
+- I want a car. | Quiero un coche. | La licencia.
+> Your proof of address is from four months ago. It must be from the last three. | Su comprobante es de hace cuatro meses. Debe ser de los últimos tres. | Pregunta si sirve un estado de cuenta reciente.
++ Would a recent bank statement work instead? | ¿Serviría un estado de cuenta reciente? | Buscas alternativa. | can i use a bank statement; would a recent statement be valid
+~ Other paper? | ¿Otro papel? | Arma la pregunta.
+- That's a stupid rule. | Regla tonta. | Busca solución.
+> Yes, if it has your address. | Sí, si trae su dirección. | Di que lo tienes en el celular y pregunta si sirve impreso.
++ I have it on my phone. Does it need to be printed? | Lo tengo en el celular. ¿Tiene que ser impreso? | Pregunta práctica. | it's on my phone do i need a printed copy; is a digital copy ok
+~ Phone OK? | ¿Celular ok? | Arma la pregunta.
+- I'll show you my house. | Le enseño mi casa. | Pregunta por el formato.
+> Printed, please. There's a print shop across the street. | Impreso. Hay papelería enfrente. | Di que lo imprimes y pregunta por el examen.
++ I'll print it now. Meanwhile, can I schedule the driving test? | Lo imprimo ya. Mientras, ¿puedo agendar el examen de manejo? | Aprovechas el tiempo. | i'll go print it can i book the test now; ok and can i schedule my driving test
+~ Test? | ¿Examen? | Arma la pregunta.
+- Can I skip the test? | ¿Me salto el examen? | Agéndalo.
+> Sure. Next Tuesday at ten? | Claro. ¿El martes a las diez?

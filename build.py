@@ -981,17 +981,68 @@ def preguntas_ingles():
     return rutas
 
 
-def situaciones_json():
-    """Situaciones de contenido/situaciones.yaml para «Conversa en equipo» (juegos-conversa.js). Van en un JSON aparte
-    (docs/conversa/situaciones.json) que se baja solo al abrir ese juego. Devuelve su dirección con huella."""
-    lista = cargar_yaml("situaciones.yaml", {}).get("situaciones") or []
-    if not lista:
-        return None
-    campos = ("id", "nivel", "emoji", "titulo", "lugar", "papel", "meta", "persona", "pasos")
-    texto = json.dumps([{k: s.get(k) for k in campos} for s in lista], ensure_ascii=False, separators=(",", ":"))
-    (SALIDA / "conversa").mkdir(exist_ok=True)
-    (SALIDA / "conversa" / "situaciones.json").write_text(texto, encoding="utf-8")
-    return f"conversa/situaciones.json?v={hashlib.md5(texto.encode()).hexdigest()[:8]}"
+def cargar_situaciones():
+    """Las 300 situaciones en inglés: las de contenido/situaciones.yaml más las de contenido/situaciones/<temática>.txt
+    (formato compacto, herramientas/situaciones/compacto.py). Devuelve (temas, lista) en el orden de las temáticas
+    y, dentro de cada una, por nivel. Si algo está mal escrito, detiene la construcción y dice dónde."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent / "herramientas" / "situaciones"))
+    import compacto
+    datos = cargar_yaml("situaciones.yaml", {})
+    temas = datos.get("temas") or []
+    lista = [dict(s) for s in datos.get("situaciones") or []]
+    for f in sorted((CONTENIDO / "situaciones").glob("*.txt")):
+        lista += compacto.leer(f, f.stem)
+    errores = compacto.revisar(lista)
+    ids_temas = [t["id"] for t in temas]
+    errores += [f"{s['id']}: temática desconocida «{s.get('tema')}»" for s in lista if s.get("tema") not in ids_temas]
+    if errores:
+        raise SystemExit("Errores en las situaciones:\n" + "\n".join(errores))
+    for s in lista:
+        s.pop("_donde", None)
+    orden_n = list(NIVELES_SITUACIONES)
+    lista.sort(key=lambda s: (ids_temas.index(s["tema"]), orden_n.index(s["nivel"])))
+    return temas, lista
+
+
+_SITUACIONES = None
+
+
+def situaciones():
+    global _SITUACIONES
+    if _SITUACIONES is None:
+        _SITUACIONES = cargar_situaciones()
+    return _SITUACIONES
+
+
+_DIALOGOS = None
+
+
+def dialogos_json():
+    """Cada situación va en docs/dialogos/<id>.json (se baja solo al abrirla, en situaciones.html o en
+    «Conversa en equipo») y el índice de todas en docs/dialogos/indice.json. Devuelve {id: "dialogos/<id>.json?v=..."}
+    y la dirección del índice con huella."""
+    global _DIALOGOS
+    if _DIALOGOS:
+        return _DIALOGOS
+    temas, lista = situaciones()
+    dest = SALIDA / "dialogos"
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    campos = ("id", "nivel", "tema", "emoji", "titulo", "lugar", "papel", "meta", "persona", "vocab", "pasos")
+    rutas, indice = {}, []
+    for s in lista:
+        texto = json.dumps({k: s[k] for k in campos if s.get(k) is not None}, ensure_ascii=False, separators=(",", ":"))
+        (dest / f"{s['id']}.json").write_text(texto, encoding="utf-8")
+        v = hashlib.md5(texto.encode()).hexdigest()[:8]
+        rutas[s["id"]] = v
+        indice.append({"id": s["id"], "nivel": s["nivel"], "tema": s["tema"], "emoji": s.get("emoji", ""), "titulo": s["titulo"],
+                       "lugar": s.get("lugar", ""), "meta": s.get("meta", ""), "n": sum(1 for p in s["pasos"] if p.get("op")), "v": v})
+    texto = json.dumps({"temas": temas, "lista": indice}, ensure_ascii=False, separators=(",", ":"))
+    (dest / "indice.json").write_text(texto, encoding="utf-8")
+    _DIALOGOS = (indice, f"dialogos/indice.json?v={hashlib.md5(texto.encode()).hexdigest()[:8]}")
+    return _DIALOGOS
 
 
 def construir_juegos(datos):
@@ -1010,7 +1061,7 @@ def construir_juegos(datos):
     datos["tablero"] = cargar_yaml('tablero.yaml', {})
     datos["muro"] = cargar_yaml('muro.yaml', {}).get("sonidos", [])
     datos["frases"] = cargar_yaml('frases.yaml', {})
-    datos["situaciones"] = situaciones_json()
+    datos["situaciones"] = dialogos_json()[1]
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
@@ -1116,7 +1167,7 @@ def construir_clase():
 <section id="panel-clase" class="juego-panel"></section>
 <script>window.RA_URL = {json.dumps(SITIO['url'])}; window.RA_MATERIAS = {json.dumps(sorted({str(t['materia']) for t in cargar_trabajos()} | set(MATERIAS_TRABAJOS)), ensure_ascii=False)};</script>
 <script>window.LIBRO_CAPS = {json.dumps([[c["n"], c["titulo"], c["nivel"], c["curso"]] for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])], ensure_ascii=False)};</script>
-<script>window.CONVERSA_SITS = {json.dumps([[x["id"], x.get("emoji", "") + " " + x["titulo"], x["nivel"]] for x in cargar_yaml("situaciones.yaml", {}).get("situaciones", [])], ensure_ascii=False)};</script>
+<script>window.CONVERSA_SITS = {json.dumps([[x["id"], x.get("emoji", "") + " " + x["titulo"], x["nivel"], x["tema"]] for x in situaciones()[1]], ensure_ascii=False, separators=(",", ":"))}; window.CONVERSA_TEMAS = {json.dumps([[x["id"], x["emoji"] + " " + x["nombre"]] for x in situaciones()[0]], ensure_ascii=False)};</script>
 {script_nube()}
 <script src="puntos.js?v={version('puntos.js')}"></script>
 <script src="clase.js?v={version('clase.js')}"></script>"""
@@ -1740,32 +1791,36 @@ def construir_estudiar_extra(estudiar):
 NIVELES_SITUACIONES = {"A1": "Para empezar", "A2": "Básico", "B1": "Intermedio", "B2": "Avanzado"}
 
 
-def construir_situaciones(datos):
-    """Simulador «Situaciones en inglés»: diálogos de la vida real (pedir comida, entrevistas, direcciones…)
-    por nivel, con voz del navegador, micrófono y opción de tocar o escribir. Datos en contenido/situaciones.yaml;
-    lógica en estaticos/situaciones.js (todo se guarda solo en el teléfono, en ra-situaciones)."""
-    lista = datos.get("situaciones") or []
+def construir_situaciones():
+    """Simulador «Situaciones en inglés»: 300 diálogos de la vida real en 15 temáticas, del A1 al B2, con voz del
+    navegador, micrófono y opción de tocar o escribir. Datos: contenido/situaciones.yaml (temáticas y las primeras 13)
+    y contenido/situaciones/<temática>.txt; cada diálogo se baja al abrirlo (docs/dialogos/<id>.json). Lógica en
+    estaticos/situaciones.js (todo se guarda solo en el teléfono, en ra-situaciones)."""
+    temas = situaciones()[0]
+    lista = dialogos_json()[0]
     if not lista:
         return
     bloques = []
-    for nivel, nombre in NIVELES_SITUACIONES.items():
-        propias = [s for s in lista if s.get("nivel") == nivel]
+    for tema in temas:
+        propias = [s for s in lista if s["tema"] == tema["id"]]
         if not propias:
             continue
         tarjetas = "".join(
-            f'<a class="si-tarjeta" href="#{esc(s["id"])}" data-id="{esc(s["id"])}" data-nivel="{nivel}">'
-            f'<span class="si-emoji" aria-hidden="true">{s.get("emoji", "")}</span><strong>{esc(s["titulo"])}</strong>'
-            f'<small>{esc(s.get("lugar", ""))} · {sum(1 for p in s["pasos"] if p.get("op"))} respuestas</small>'
+            f'<a class="si-tarjeta" href="#{esc(s["id"])}" data-id="{esc(s["id"])}" data-nivel="{s["nivel"]}">'
+            f'<span class="si-emoji" aria-hidden="true">{s["emoji"]}</span><strong>{esc(s["titulo"])}</strong>'
+            f'<small><b>{s["nivel"]}</b> · {esc(s["lugar"])}</small>'
             f'<span class="si-logro" hidden></span></a>' for s in propias)
-        bloques.append(f'<section class="si-nivel-bloque" data-nivel="{nivel}"><h2>{nivel} <small>{nombre}</small></h2><div class="si-grid">{tarjetas}</div></section>')
+        bloques.append(f'<section class="si-nivel-bloque" data-tema="{tema["id"]}"><h2>{tema["emoji"]} {esc(tema["nombre"])} <small>{len(propias)}</small></h2><div class="si-grid">{tarjetas}</div></section>')
     filtros = '<button type="button" data-filtro-nivel="todos" aria-pressed="true">Todos</button>' + "".join(
-        f'<button type="button" data-filtro-nivel="{n}" aria-pressed="false">{n}</button>' for n in NIVELES_SITUACIONES if any(s.get("nivel") == n for s in lista))
-    datos_js = json.dumps({"lista": lista}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        f'<button type="button" data-filtro-nivel="{n}" aria-pressed="false" title="{NIVELES_SITUACIONES[n]}">{n}</button>' for n in NIVELES_SITUACIONES if any(s["nivel"] == n for s in lista))
+    opciones_tema = '<option value="">Todas las temáticas</option>' + "".join(f'<option value="{t["id"]}">{t["emoji"]} {esc(t["nombre"])}</option>' for t in temas)
+    datos_js = json.dumps({"lista": lista, "temas": temas}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     contenido = f"""<link rel="stylesheet" href="situaciones.css?v={version("situaciones.css")}">
 <section class="autor si-cabeza" id="si-cabeza">
   <h1>Situaciones en inglés</h1>
-  <p>Practica el inglés que se usa en la vida real: pedir comida, preguntar cómo llegar, ir al doctor o presentarte en una entrevista. La otra persona te habla en voz alta y tú respondes con tu voz, tocando una opción o escribiendo. Empieza en A1 y sube cuando te salga con 3 estrellas.</p>
+  <p>Practica el inglés que se usa en la vida real: {len(lista)} situaciones en {len(temas)} temáticas, como pedir comida, preguntar cómo llegar, ir al doctor o presentarte en una entrevista. La otra persona te habla en voz alta y tú respondes con tu voz, tocando una opción o escribiendo. Empieza en A1 y sube cuando te salga con 3 estrellas.</p>
   <div class="si-filtros" role="group" aria-label="Filtrar por nivel">{filtros}</div>
+  <div class="si-filtros si-filtros-tema"><select id="si-tema" aria-label="Temática">{opciones_tema}</select><button type="button" id="si-azar" class="boton-claro">🎲 Una al azar</button><span id="si-cuenta" class="si-cuenta" aria-live="polite"></span></div>
 </section>
 <div id="si-lista">{"".join(bloques)}</div>
 <section id="si-sim" class="si-sim" hidden aria-label="Simulación"></section>
@@ -1773,7 +1828,7 @@ def construir_situaciones(datos):
 <script>window.SITUACIONES={datos_js};</script>
 <script src="situaciones.js?v={version("situaciones.js")}" defer></script>"""
     (SALIDA / "situaciones.html").write_text(
-        pagina("Situaciones en inglés", contenido, "", f"Simulador de {len(lista)} situaciones reales en inglés, del nivel A1 al B2: pide comida, pregunta direcciones o preséntate en una entrevista hablando con tu voz."),
+        pagina("Situaciones en inglés", contenido, "", f"Simulador de {len(lista)} situaciones reales en inglés en {len(temas)} temáticas, del nivel A1 al B2: pide comida, pregunta direcciones o preséntate en una entrevista hablando con tu voz."),
         encoding="utf-8")
 
 
@@ -2530,7 +2585,7 @@ def main():
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
     construir_estudiar(cargar_yaml('estudiar.yaml', {}))
     construir_estudiar_extra(cargar_yaml('estudiar.yaml', {}))
-    construir_situaciones(cargar_yaml('situaciones.yaml', {}))
+    construir_situaciones()
     cuentos = cargar_cuentos()
     construir_cuentos(cuentos)
     construir_tecnicas(cargar_yaml('tecnicas.yaml', {}))

@@ -1,0 +1,438 @@
+# Situaciones en inglés · Fiestas y vida social (formato explicado en escuela.txt)
+
+## invitacion-cumple | A1 | 🎈 | Invita a tu fiesta | En el pasillo de la escuela
+papel: Vas a hacer tu fiesta de cumpleaños el sábado.
+meta: Invita a una compañera, di cuándo, dónde y a qué hora.
+con: Paula | 👧 | f
+vocab: party = fiesta; birthday = cumpleaños; Saturday = sábado; house = casa; come = venir
+> Hi! What's up? | ¡Hola! ¿Qué onda? | Invítala a tu fiesta.
++ Hi! Do you want to come to my birthday party? | ¡Hola! ¿Quieres venir a mi fiesta de cumpleaños? | Invitación clara. | would you like to come to my party; you're invited to my birthday party
+~ Party? | ¿Fiesta? | Arma la invitación.
+- Hi, bye. | Hola, adiós. | Invítala.
+> Sure! When is it? | ¡Claro! ¿Cuándo es? | El sábado.
++ It's on Saturday. | Es el sábado. | «On» con días. | this saturday; on saturday
+~ Saturday. | Sábado. | Arma la oración.
+- It was yesterday. | Fue ayer. | Es en el futuro.
+> What time? | ¿A qué hora? | A las cuatro.
++ At four o'clock. | A las cuatro. | Claro. | at four; four pm
+~ Four. | Cuatro. | Bien.
+- At four in the morning. | A las cuatro de la mañana. | Muy temprano.
+> Where? | ¿Dónde? | En tu casa, calle Roble 5.
++ At my house, on Roble Street, number five. | En mi casa, calle Roble número 5. | Dirección. | at my house roble street 5; my house on roble
+~ My house. | Mi casa. | Da la dirección.
+- Somewhere. | Por ahí. | Da el lugar.
+> Great! See you there! | ¡Genial! ¡Ahí nos vemos!
+
+## presentar-amigos | A1 | 🤝 | Presenta a dos amigos | En el parque
+papel: Tu amigo de la escuela y tu primo se conocen hoy.
+meta: Presenta a cada uno y di algo que tienen en común.
+con: Cousin Max | 🧑 | m
+vocab: this is = él es; cousin = primo; friend = amigo; both = los dos; like = gustar
+> Who's your friend? | ¿Quién es tu amigo? | Presenta a Raúl, tu amigo de la escuela.
++ This is Raúl, my friend from school. | Él es Raúl, mi amigo de la escuela. | «This is» para presentar. | max this is raul from my school; this is my school friend raul
+~ Raúl. | Raúl. | Usa «This is…».
+- He's nobody. | No es nadie. | Preséntalo.
+> Hi, Raúl! | ¡Hola, Raúl! | Presenta a Max, tu primo.
++ Raúl, this is my cousin Max. | Raúl, él es mi primo Max. | Presentación. | and this is my cousin max; raul meet my cousin max
+~ Cousin. | Primo. | Di el nombre.
+- That's a stranger. | Es un extraño. | Es tu primo.
+> Nice to meet you. | Mucho gusto. | Di que a los dos les gusta el fútbol.
++ You both like soccer! | ¡A los dos les gusta el fútbol! | «Both». | you two love soccer; both of you like soccer
+~ Soccer. | Fútbol. | Arma la oración.
+- You both hate everything. | Los dos odian todo. | Di algo positivo.
+> Really? Cool! | ¿En serio? ¡Qué padre! | Propón jugar juntos.
++ Let's play together! | ¡Juguemos juntos! | Propuesta. | let's play a game; let's play soccer
+~ Play. | Jugar. | Arma la propuesta.
+- I'm going home. | Me voy. | Propón jugar.
+> Yes! | ¡Sí!
+
+## regalo-amiga | A1 | 🎁 | Da un regalo | En la fiesta de cumpleaños de tu amiga
+papel: Llegas a la fiesta con un regalo.
+meta: Felicita, entrega el regalo y responde qué es.
+con: Andrea | 👩 | f
+vocab: present = regalo; open = abrir; hope = esperar; like = gustar; bracelet = pulsera
+> Hi! You came! | ¡Hola! ¡Viniste! | Felicítala.
++ Happy birthday, Andrea! | ¡Feliz cumpleaños, Andrea! | Felicitación. | happy birthday; congratulations happy birthday
+~ Birthday. | Cumpleaños. | Di «Happy birthday».
+- Hi, where's the food? | Hola, ¿y la comida? | Felicita primero.
+> Thank you! | ¡Gracias! | Entrega el regalo.
++ This is for you. | Esto es para ti. | Frase natural. | here's a present for you; this is for you
+~ For you. | Para ti. | Completa.
+- I didn't bring anything. | No traje nada. | Sí traes regalo.
+> Oh! Can I open it? | ¡Oh! ¿Lo abro? | Di que sí.
++ Sure, open it! | ¡Claro, ábrelo! | Natural. | yes go ahead; of course open it
+~ Yes. | Sí. | Completa.
+- No, never. | No, nunca. | Déjala abrirlo.
+> A bracelet! I love it! | ¡Una pulsera! ¡Me encanta! | Di que esperas que le guste.
++ I'm glad you like it! | ¡Qué bueno que te gusta! | Reacción cálida. | i hope you like it; i'm happy you like it
+~ Good. | Bien. | Arma la frase.
+- It was cheap. | Fue barata. | No digas eso.
+> Thank you so much! | ¡Muchas gracias!
+
+## mensaje-cancelar | A1 | 📲 | Cancela un plan | Por mensaje de voz con un amigo
+papel: Te enfermaste y no puedes ir al cine con tu amigo.
+meta: Avisa, discúlpate, explica por qué y propón otro día.
+con: Tom | 🧑 | m
+vocab: cancel = cancelar; sick = enfermo; sorry = perdón; another day = otro día; next week = la próxima semana
+> Hey! Ready for the movie? | ¡Hey! ¿Listo para la película? | Di que no puedes ir.
++ Sorry, I can't go today. | Perdón, hoy no puedo ir. | Claro. | i'm sorry i can't come today; sorry i can't make it
+~ No go. | No ir. | Arma la oración.
+- I'm already there. | Ya estoy ahí. | No puedes ir.
+> Oh no, why? | ¡Ay no! ¿Por qué? | Di que estás enfermo.
++ I'm sick. I have a fever. | Estoy enfermo. Tengo fiebre. | Razón clara. | i'm sick with a fever; i have a fever
+~ Sick. | Enfermo. | Arma la oración.
+- I don't like you. | No me caes bien. | Da la razón real.
+> Get well soon! | ¡Que te mejores! | Propón ir la próxima semana.
++ Thanks! Can we go next week? | ¡Gracias! ¿Vamos la próxima semana? | Propuesta. | how about next week; can we go another day
+~ Next week? | ¿Próxima semana? | Agradece y propón.
+- Never again. | Nunca más. | Propón otro día.
+> Sure! | ¡Claro! | Despídete.
++ Great. Talk to you later! | Genial. ¡Hablamos luego! | Natural. | see you; bye talk later
+~ Bye. | Adiós. | Bien.
+- Don't call me. | No me llames. | Grosero.
+> Bye! | ¡Adiós!
+
+## fiesta-musica | A2 | 🎶 | Platica en una fiesta | En la fiesta de un compañero
+papel: No conoces a mucha gente en la fiesta.
+meta: Inicia una conversación, habla de música y pregunta por la persona.
+con: Guest | 🧑‍🦱 | m
+vocab: song = canción; music = música; know = conocer; how do you know = de dónde conoces; dance = bailar
+> Hi. | Hola. | Inicia la conversación hablando de la canción.
++ Hi! I love this song. Do you like it? | ¡Hola! Me encanta esta canción. ¿Te gusta? | Buen inicio. | great song right; i really like this song do you
+~ Song good. | Canción buena. | Arma la oración.
+- Hi, move. | Hola, muévete. | Inicia con amabilidad.
+> Yes! It's my favorite band. | ¡Sí! Es mi banda favorita. | Pregunta qué otras bandas le gustan.
++ What other bands do you like? | ¿Qué otras bandas te gustan? | Pregunta abierta. | who else do you listen to; any other favorite bands
+~ Bands? | ¿Bandas? | Arma la pregunta.
+- I hate that band. | Odio esa banda. | Sigue la conversación.
+> Rock, mostly. And you? | Rock, más que nada. ¿Y tú? | Di que también rock y un poco de pop.
++ Me too, and a little pop. | Yo también, y un poco de pop. | Encuentras algo en común. | i like rock too and some pop; same and a bit of pop
+~ Pop. | Pop. | Arma la oración.
+- I only listen to silence. | Solo escucho silencio. | Responde en serio.
+> Cool. | Qué padre. | Pregunta de dónde conoce al anfitrión.
++ How do you know Daniel? | ¿De dónde conoces a Daniel? | Pregunta típica. | how do you know the host; where do you know daniel from
+~ Daniel? | ¿Daniel? | Arma la pregunta.
+- Who's Daniel? | ¿Quién es Daniel? | Es el anfitrión.
+> We play on the same team. | Jugamos en el mismo equipo.
+
+## boda-prima | A2 | 💒 | Conversa en una boda | En la boda de tu prima, en la mesa
+papel: Te sientas junto a un invitado de la familia del novio.
+meta: Preséntate, explica tu relación con la novia y comenta la fiesta.
+con: Guest | 👩‍🦳 | f
+vocab: wedding = boda; bride = novia; groom = novio; cousin = prima; beautiful = hermosa
+> Hello! Are you family of the bride or the groom? | ¡Hola! ¿Eres familia de la novia o del novio? | Di que la novia es tu prima.
++ The bride is my cousin. | La novia es mi prima. | Claro. | i'm the bride's cousin; she's my cousin
+~ Cousin. | Prima. | Arma la oración.
+- I don't know them. | No los conozco. | Es tu prima.
+> How nice! I'm the groom's aunt. | ¡Qué bien! Soy tía del novio. | Di mucho gusto y preséntate.
++ Nice to meet you. I'm Daniela. | Mucho gusto. Soy Daniela. | Presentación. | i'm daniela nice to meet you; nice to meet you my name is daniela
+~ Daniela. | Daniela. | Agrega «Nice to meet you».
+- OK. | Ok. | Preséntate.
+> Wasn't the ceremony beautiful? | ¿Verdad que la ceremonia estuvo hermosa? | Di que sí, y que lloraste un poco.
++ Yes, it was beautiful. I cried a little! | Sí, estuvo hermosa. ¡Lloré un poquito! | Comentario personal. | it was lovely i cried; yes so beautiful i got emotional
+~ Yes. | Sí. | Agrega un comentario.
+- It was too long. | Estuvo muy larga. | Sé amable.
+> Me too! And the food is delicious. | ¡Yo también! Y la comida está deliciosa. | Comenta que la música también está buena.
++ And the music is great too! | ¡Y la música también está buenísima! | Sigues la plática. | yes and the band is great; the music is really good too
+~ Music. | Música. | Arma la oración.
+- I don't like food. | No me gusta la comida. | Sigue positivo.
+> Let's dance later! | ¡Bailemos al rato!
+
+## carne-asada-vecinos | A2 | 🍖 | Ayuda en una carne asada | En el patio de tus vecinos
+papel: Tus vecinos hacen una carne asada y te invitan.
+meta: Agradece la invitación, ofrece ayuda y comenta la comida.
+con: Neighbor | 🧔 | m
+vocab: barbecue = carne asada; grill = asador; salsa = salsa; help = ayudar; delicious = delicioso
+> Welcome! Come in! | ¡Bienvenido! ¡Pásale! | Agradece la invitación.
++ Thanks for inviting me! | ¡Gracias por invitarme! | Frase natural. | thank you for the invitation; thanks for having me
+~ Thanks. | Gracias. | Agrega por qué.
+- Where's the meat? | ¿Y la carne? | Agradece primero.
+> Of course! | ¡Claro! | Ofrece ayuda con algo.
++ Can I help with anything? | ¿Te ayudo con algo? | Ofrecimiento. | do you need any help; can i help you
+~ Help? | ¿Ayuda? | Arma la pregunta.
+- I'll just eat. | Yo solo como. | Ofrece ayuda.
+> You can bring the salsa from the kitchen. | Puedes traer la salsa de la cocina. | Di que sí, enseguida.
++ Sure, right away. | Claro, enseguida. | Natural. | of course i'll get it; sure no problem
+~ OK. | Ok. | Bien.
+- Get it yourself. | Tráela tú. | Grosero.
+> Try the meat! | ¡Prueba la carne! | Di que está deliciosa.
++ Wow, this is delicious! | ¡Guau, está deliciosa! | Reacción. | it's amazing; this tastes great
+~ Good. | Buena. | Reacciona más.
+- It's raw. | Está cruda. | No es cierto.
+> Thanks! It's my secret recipe. | ¡Gracias! Es mi receta secreta.
+
+## amigo-nuevo-online | A2 | 💬 | Conoce a alguien en un intercambio en línea | En una videollamada de intercambio de idiomas
+papel: Practicas inglés con un chico de Canadá que aprende español.
+meta: Preséntate, cuenta de dónde eres, pregunta por sus pasatiempos y acuerden otra llamada.
+con: Ethan | 🧑 | m
+vocab: language exchange = intercambio de idiomas; hobbies = pasatiempos; practice = practicar; time zone = zona horaria; again = otra vez
+> Hi! Can you hear me? | ¡Hola! ¿Me escuchas? | Di que sí y preséntate.
++ Yes! Hi, I'm Lucía from Zacatecas, Mexico. | ¡Sí! Hola, soy Lucía de Zacatecas, México. | Presentación completa. | yes i'm lucia from mexico; hi i can hear you i'm lucia
+~ Yes. Lucía. | Sí. Lucía. | Di de dónde eres.
+- No. | No. | Sí lo escuchas.
+> Nice! I'm Ethan, from Toronto. | ¡Qué bien! Soy Ethan, de Toronto. | Pregunta por sus pasatiempos.
++ What do you like to do in your free time? | ¿Qué te gusta hacer en tu tiempo libre? | Pregunta abierta. | what are your hobbies; what do you do for fun
+~ Hobbies? | ¿Pasatiempos? | Arma la pregunta.
+- How cold is it there? | ¿Qué tanto frío hace? | Pregunta pasatiempos.
+> I play hockey and cook. What about you? | Juego hockey y cocino. ¿Y tú? | Di que dibujas y andas en bici.
++ I like drawing and riding my bike. | Me gusta dibujar y andar en bici. | Gerundios. | i draw and ride my bike; drawing and cycling
+~ Draw. | Dibujar. | Completa.
+- Nothing. | Nada. | Comparte algo.
+> Cool! When can we talk again? | ¡Genial! ¿Cuándo hablamos otra vez? | Propón el sábado a las diez, hora de México.
++ How about Saturday at ten, Mexico time? | ¿Qué tal el sábado a las diez, hora de México? | Cuidas la zona horaria. | saturday at ten my time; what about saturday at 10 mexico time
+~ Saturday. | Sábado. | Da la hora.
+- Never. | Nunca. | Propón un día.
+> Perfect! See you then. | ¡Perfecto! Nos vemos.
+
+## fiesta-sorpresa | A2 | 🤫 | Planea una fiesta sorpresa | En el recreo, con tus amigos
+papel: Quieren hacerle una fiesta sorpresa a su amiga Sara.
+meta: Propón la idea, reparte tareas y guarden el secreto.
+con: Diego | 🧑 | m
+vocab: surprise party = fiesta sorpresa; secret = secreto; decorations = adornos; cake = pastel; bring = traer
+> Sara's birthday is next Friday. | El cumpleaños de Sara es el próximo viernes. | Propón una fiesta sorpresa.
++ Let's have a surprise party for her! | ¡Hagámosle una fiesta sorpresa! | Propuesta. | how about a surprise party; we should throw her a surprise party
+~ Surprise party. | Fiesta sorpresa. | Arma la propuesta.
+- Let's forget it. | Olvidémoslo. | Propón algo.
+> Great idea! Who brings what? | ¡Gran idea! ¿Quién trae qué? | Di que tú traes el pastel.
++ I'll bring the cake. | Yo traigo el pastel. | Te comprometes. | i can bring the cake; the cake is on me
+~ Cake. | Pastel. | Arma la oración.
+- You bring everything. | Tú traes todo. | Reparte.
+> I can bring decorations. | Yo traigo adornos. | Propón que Ana distraiga a Sara.
++ And Ana can keep Sara busy until four. | Y Ana puede entretener a Sara hasta las cuatro. | Plan. | ana can distract her until four; ana keeps her busy
+~ Ana. | Ana. | Explica.
+- We tell Sara everything. | Le decimos todo a Sara. | Es sorpresa.
+> Perfect. | Perfecto. | Recuerda guardar el secreto.
++ Remember, it's a secret. Don't tell anyone! | Recuerden, es secreto. ¡No le digan a nadie! | Recordatorio. | keep it secret; don't say anything to sara
+~ Secret. | Secreto. | Completa.
+- Let's post it online. | Subámoslo a redes. | Es secreto.
+> Our lips are sealed! | ¡Somos tumba!
+
+## quinceañera-explicar | B1 | 👗 | Explica una tradición | En una fiesta, con una amiga de intercambio de Estados Unidos
+papel: Llevas a tu amiga a una fiesta de XV años.
+meta: Explica qué es, momentos importantes y cómo debe comportarse.
+con: Emily | 👱‍♀️ | f
+vocab: tradition = tradición; turn fifteen = cumplir quince; waltz = vals; godparents = padrinos; toast = brindis
+> What kind of party is this? | ¿Qué tipo de fiesta es esta? | Explica que celebra los quince años de una chica.
++ It's a quinceañera. It celebrates a girl turning fifteen. | Son unos XV años. Celebran que una chica cumple quince. | Explicación clara. | a party for a girl's fifteenth birthday; it celebrates when a girl turns fifteen
+~ Fifteen party. | Fiesta quince. | Arma la explicación.
+- It's a normal party. | Es una fiesta normal. | Explica la tradición.
+> Interesting! What happens? | ¡Interesante! ¿Qué pasa? | Di que hay un vals con su papá y sus chambelanes.
++ First, she dances a waltz with her dad and her friends. | Primero baila un vals con su papá y sus chambelanes. | Secuencia. | there's a waltz with her father; she dances a waltz with her dad
+~ Dance. | Bailar. | Explica.
+- Nothing, people sleep. | Nada, duermen. | Explica.
+> Who are those people with the cake? | ¿Quiénes son esos con el pastel? | Di que son padrinos que pagan partes de la fiesta.
++ They're godparents. Each one sponsors part of the party, like the cake. | Son padrinos. Cada uno paga una parte, como el pastel. | Explicación cultural. | godparents who pay for things like the cake; those are sponsors called godparents
+~ Godparents. | Padrinos. | Explica qué hacen.
+- They stole the cake. | Se robaron el pastel. | Explica.
+> What should I do? | ¿Qué debo hacer? | Dile que disfrute, que baile y que participe en el brindis.
++ Just enjoy, dance with everyone and join the toast. | Disfruta, baila con todos y únete al brindis. | Consejo. | have fun dance and join the toast; dance and raise your glass at the toast
+~ Dance. | Baila. | Agrega más.
+- Stay quiet in a corner. | Quédate quieta en una esquina. | Anímala.
+> I love this tradition! | ¡Me encanta esta tradición!
+
+## rechazar-invitacion | B1 | 🙅 | Rechaza una invitación con amabilidad | En la escuela, con un compañero
+papel: Te invitan a una fiesta, pero no quieres ir porque será muy tarde.
+meta: Agradece, rechaza con tacto, da una razón y propón otra cosa.
+con: Mateo | 🧑 | m
+vocab: invite = invitar; appreciate = agradecer; actually = la verdad; maybe another time = quizá otro día; hang out = pasar el rato
+> Hey! Want to come to my party on Saturday night? | ¡Oye! ¿Vienes a mi fiesta el sábado en la noche? | Agradece la invitación.
++ Thanks for inviting me, I really appreciate it. | Gracias por invitarme, de verdad lo aprecio. | Gratitud. | thanks for the invite; that's nice of you thanks
+~ Thanks. | Gracias. | Muestra aprecio.
+- No. | No. | Muy cortante.
+> So, are you coming? | ¿Entonces vienes? | Rechaza con tacto.
++ I don't think I can make it this time. | No creo que pueda esta vez. | Rechazo suave. | i'm afraid i can't come; unfortunately i can't make it
+~ No can. | No puedo. | Suaviza.
+- Your parties are boring. | Tus fiestas aburren. | Ofende.
+> Why not? | ¿Por qué no? | Di que tus papás no te dejan llegar tan tarde.
++ My parents don't let me stay out that late. | Mis papás no me dejan llegar tan tarde. | Razón honesta. | i'm not allowed to stay out late; my curfew is early
+~ Parents. | Papás. | Explica.
+- I have a meeting with the president. | Tengo junta con el presidente. | Da razón real.
+> Oh, I see. | Ah, ya veo. | Propón verse otro día en la tarde.
++ But we could hang out on Sunday afternoon if you want. | Pero podríamos vernos el domingo en la tarde, si quieres. | Alternativa. | maybe we can do something sunday; let's hang out another day
+~ Sunday. | Domingo. | Propón completo.
+- Never mind. | Olvídalo. | Propón algo.
+> Sounds good! | ¡Va!
+
+## malentendido-chat | B1 | 💔 | Aclara un malentendido | En el patio, con una amiga molesta
+papel: Tu amiga se enojó por un mensaje tuyo que malinterpretó.
+meta: Pregunta qué pasó, escucha, aclara tu intención y discúlpate por cómo sonó.
+con: Renata | 👩 | f
+vocab: upset = molesta; misunderstanding = malentendido; mean = querer decir; sound = sonar; joke = broma
+> ... | ... | Pregunta si está molesta contigo.
++ Hey, are you upset with me? | Oye, ¿estás molesta conmigo? | Directo y amable. | is something wrong are you mad at me; hey are you angry with me
+~ Angry? | ¿Enojada? | Arma la pregunta.
+- What's your problem? | ¿Qué te pasa? | Muy agresivo.
+> Your message yesterday was really rude. | Tu mensaje de ayer fue muy grosero. | Pregunta qué mensaje.
++ Which message? I want to understand. | ¿Qué mensaje? Quiero entender. | Escuchas. | what did i say; which message tell me
+~ Message? | ¿Mensaje? | Arma la pregunta.
+- I'm never rude. | Nunca soy grosera. | Escucha.
+> You said my drawing was "interesting." | Dijiste que mi dibujo era «interesante». | Aclara que lo dijiste como algo bueno.
++ I meant it as a compliment! I really liked it. | ¡Lo dije como cumplido! De verdad me gustó. | Aclaras intención. | i meant it in a good way i loved it; it was a compliment i liked it
+~ Good. | Bueno. | Explica.
+- It was a joke, relax. | Era broma, cálmate. | Invalida.
+> Really? It sounded sarcastic. | ¿En serio? Sonó sarcástico. | Discúlpate por cómo sonó.
++ I'm sorry it sounded that way. I'll be clearer next time. | Perdón por cómo sonó. La próxima seré más clara. | Disculpa madura. | sorry for how it came across; i apologize it sounded wrong
+~ Sorry. | Perdón. | Agrega algo más.
+- Your fault for reading it wrong. | Tu culpa por leer mal. | Asume tu parte.
+> OK. Thanks for explaining. | Va. Gracias por explicar.
+
+## organizar-graduacion | B1 | 🎓 | Organiza la fiesta de graduación | En una junta del comité de graduación
+papel: Eres parte del comité y deben decidir la fiesta.
+meta: Propón lugar, presupuesto por persona y cómo votar las ideas.
+con: Committee member | 👩‍🎓 | f
+vocab: venue = lugar; budget = presupuesto; per person = por persona; vote = votar; option = opción
+> We need to choose a venue. Ideas? | Hay que elegir lugar. ¿Ideas? | Propón el salón del club deportivo.
++ What about the sports club hall? It's big and not too expensive. | ¿Y el salón del club deportivo? Es grande y no tan caro. | Propuesta con razón. | the sports club hall is big and cheap; how about the sports club
+~ Club. | Club. | Da razones.
+- Let's go to Paris. | Vamos a París. | Sé realista.
+> How much would it cost per person? | ¿Cuánto costaría por persona? | Unos 400 pesos con comida.
++ About four hundred pesos per person, including food. | Unos 400 pesos por persona, con comida. | Dato. | around 400 each with dinner; 400 pesos per person food included
+~ 400. | 400. | Agrega «per person».
+- Free. | Gratis. | Da el costo.
+> Some people can't pay that much. | Algunos no pueden pagar tanto. | Propón actividades para juntar fondos.
++ We could organize a bake sale to lower the cost. | Podríamos hacer una venta de pasteles para bajar el costo. | Solución inclusiva. | let's fundraise with a bake sale; a bake sale could help pay
+~ Sell cakes. | Vender pasteles. | Explica.
+- Then they don't come. | Entonces no vienen. | Sé inclusivo.
+> Good idea. How do we decide everything? | Buena idea. ¿Cómo decidimos? | Propón votar en línea con tres opciones.
++ Let's put three options in an online vote for the whole class. | Pongamos tres opciones en una votación en línea para todo el grupo. | Democrático. | an online poll with three choices; everyone can vote online
+~ Vote. | Votar. | Explica.
+- I decide. | Yo decido. | Que voten todos.
+> Perfect. I'll make the poll. | Perfecto. Yo hago la encuesta.
+
+## dia-muertos-explicar | B1 | 💀 | Explica el Día de Muertos | En casa, frente a la ofrenda, con un visitante extranjero
+papel: Un amigo de tus papás, de Inglaterra, ve la ofrenda por primera vez.
+meta: Explica qué es la ofrenda, el significado de los elementos y la idea de la celebración.
+con: Mr. Clark | 👨‍🦳 | m
+vocab: altar = ofrenda; marigolds = cempasúchil; candles = velas; remember = recordar; souls = almas
+> What is this beautiful table? | ¿Qué es esta mesa tan bonita? | Di que es una ofrenda del Día de Muertos.
++ It's an altar for the Day of the Dead. | Es una ofrenda del Día de Muertos. | Claro. | this is a day of the dead altar; it's our ofrenda
+~ Altar. | Ofrenda. | Arma la oración.
+- It's a table for dinner. | Es mesa para cenar. | Explica.
+> Why are there photos? | ¿Por qué hay fotos? | Di que son familiares que ya murieron y los recuerdan.
++ They're relatives who passed away. We remember them today. | Son familiares que fallecieron. Hoy los recordamos. | «Passed away» suena respetuoso. | they're family members who died we honor them; we remember our loved ones
+~ Dead family. | Familia muerta. | Usa «passed away».
+- They're celebrities. | Son famosos. | Son tus familiares.
+> And the orange flowers? | ¿Y las flores naranjas? | Di que el cempasúchil guía a las almas con su color y olor.
++ They're marigolds. Their color and smell guide the souls home. | Son cempasúchil. Su color y olor guían a las almas a casa. | Explicación cultural. | the marigolds guide the spirits; their scent shows the souls the way
+~ Flowers guide. | Flores guían. | Explica más.
+- They're just decoration. | Solo adornan. | Tienen significado.
+> So it's a sad day? | ¿Entonces es un día triste? | Di que es más bien una celebración de la vida.
++ Not really. It's more a celebration of their lives. | No tanto. Es más bien una celebración de sus vidas. | Matiz cultural. | it's a happy celebration of life; it's more joyful than sad
+~ Happy. | Feliz. | Explica.
+- Yes, very scary. | Sí, muy de miedo. | No es así.
+> What a beautiful tradition. | Qué hermosa tradición.
+
+## brindis-boda | B2 | 🥂 | Da un brindis | En la boda de tu hermano, frente a los invitados
+papel: Te toca dar un brindis breve en inglés porque la novia es de Estados Unidos.
+meta: Saluda, cuenta una anécdota corta, dale la bienvenida a la novia y brinda.
+con: Guest | 👰 | f
+vocab: toast = brindis; raise your glasses = levanten sus copas; anecdote = anécdota; welcome = bienvenida; cheers = salud
+> (The room goes quiet. Everyone looks at you.) | (Todos guardan silencio y te miran.) | Saluda y preséntate.
++ Good evening, everyone. For those who don't know me, I'm Javier, the groom's brother. | Buenas noches a todos. Para quien no me conoce, soy Javier, el hermano del novio. | Apertura clásica. | hi everyone i'm the groom's brother javier; good evening i'm javier his brother
+~ Hi, I'm Javier. | Hola, soy Javier. | Di quién eres.
+- Is this on? Whatever. | ¿Se oye? Como sea. | Empieza bien.
+> (People smile.) | (La gente sonríe.) | Cuenta una anécdota breve de tu hermano.
++ When we were kids, he promised he'd never get married. Look at him now! | De niños, prometió que nunca se casaría. ¡Mírenlo ahora! | Anécdota ligera. | he always said he'd never marry and here we are; as a kid he swore he wouldn't marry
+~ He's funny. | Es chistoso. | Cuenta algo concreto.
+- He has many ex-girlfriends. | Tiene muchas ex. | Inapropiado.
+> (Laughter.) | (Risas.) | Dale la bienvenida a la novia a la familia.
++ Sarah, welcome to our family. We're so happy you're here. | Sarah, bienvenida a nuestra familia. Nos da mucho gusto. | Momento emotivo. | sarah welcome to the family; we're happy to have you sarah
+~ Welcome, Sarah. | Bienvenida, Sarah. | Agrega algo cálido.
+- Good luck with him. | Suerte con él. | Mejor algo amable.
+> (Sarah smiles, moved.) | (Sarah sonríe, conmovida.) | Pide levantar las copas y brinda.
++ Please raise your glasses: to Sarah and Luis. Cheers! | Levanten sus copas: ¡por Sarah y Luis! ¡Salud! | Cierre clásico. | let's raise our glasses to the happy couple; a toast to sarah and luis cheers
+~ Cheers! | ¡Salud! | Di por quién brindan.
+- OK, that's it. | Ya, es todo. | Cierra con el brindis.
+> Cheers! | ¡Salud!
+
+## fiesta-limite | B2 | 🚫 | Pon un límite en una fiesta | En una fiesta, con un conocido insistente
+papel: Alguien insiste en que tomes alcohol y tú no quieres.
+meta: Di que no con firmeza, sin justificarte de más, y cambia el tema o aléjate.
+con: Party guest | 🧑‍🎤 | m
+vocab: drink = tomar; no thanks = no, gracias; insist = insistir; peer pressure = presión social; respect = respetar
+> Come on, have a drink! | ¡Ándale, tómate algo! | Di que no, gracias, con calma.
++ No, thanks. I'm good with my soda. | No, gracias. Estoy bien con mi refresco. | Firme y tranquilo. | no thanks i'm fine; thanks but i'll stick with soda
+~ No. | No. | Agrega «thanks».
+- OK, just one... | Va, solo una... | No cedas.
+> Just one! Don't be boring. | ¡Solo una! No seas aburrido. | Repite el no sin dar explicaciones.
++ I said no, thanks. I don't need to explain. | Dije que no, gracias. No tengo que explicar. | Límite claro. | i already said no; no means no thanks
+~ No, no. | No, no. | Sé firme y claro.
+- Sorry, my mom will kill me. | Perdón, mi mamá me mata. | No necesitas excusas.
+> Wow, OK. Why are you so serious? | Guau, va. ¿Por qué tan serio? | Pide respeto y cambia el tema.
++ I'm just having fun my way. Hey, did you see the game yesterday? | Me divierto a mi manera. Oye, ¿viste el partido ayer? | Cambias de tema con naturalidad. | i'm having fun my way anyway how was your week; let's talk about something else
+~ Change topic. | Cambiar tema. | Hazlo natural.
+- Because you're annoying. | Porque eres molesto. | Escala el conflicto.
+> Haha, fine. Yeah, it was crazy. | Jaja, va. Sí, estuvo loco. | Sigue la plática con respeto.
++ Totally! That last goal was amazing. | ¡Totalmente! Ese último gol estuvo increíble. | Conversación fluye. | right that goal was amazing; yes that last goal was great
+~ Yes. | Sí. | Sigue la plática.
+- Now give me a drink. | Ahora dame un trago. | No.
+> Respect, man. | Respeto, amigo.
+
+## reunion-exalumnos | B2 | 🏫 | Reencuéntrate con un excompañero | En una reunión de exalumnos de la secundaria
+papel: Ves a un compañero que no veías en cinco años.
+meta: Salúdalo con entusiasmo, pon al día tu vida, pregunta por la suya y quedan de verse.
+con: Andrés | 🧑‍🦱 | m
+vocab: catch up = ponerse al día; ages = mucho tiempo; graduated = se graduó; keep in touch = seguir en contacto; grab coffee = ir por un café
+> No way! Is that you? | ¡No puede ser! ¿Eres tú? | Salúdalo con entusiasmo.
++ Andrés! It's been ages! How are you? | ¡Andrés! ¡Hace siglos! ¿Cómo estás? | Saludo natural. | long time no see how are you; it's been so long
+~ Hi. | Hola. | Muestra entusiasmo.
+- Who are you? | ¿Quién eres? | Sí lo reconoces.
+> Great! What have you been up to? | ¡Bien! ¿Qué has hecho? | Cuenta que estudias Biología y trabajas en un vivero.
++ I'm studying Biology and working part-time at a plant nursery. | Estudio Biología y trabajo medio tiempo en un vivero. | Pones al día. | biology at university and a job at a nursery; i study biology and work at a nursery
+~ Biology. | Biología. | Cuenta más.
+- Nothing much, sleeping. | Nada, dormir. | Comparte algo.
+> That's so you! You always loved plants. | ¡Muy tú! Siempre te gustaron las plantas. | Pregunta por su vida.
++ Ha, true! What about you? What are you doing these days? | ¡Ja, cierto! ¿Y tú? ¿Qué haces ahora? | Devuelves la pregunta. | and you what's new; what about you
+~ You? | ¿Tú? | Arma la pregunta.
+- I have to go. | Me tengo que ir. | Interésate.
+> I just graduated in architecture. | Me acabo de graduar de Arquitectura. | Felicítalo y propón ir por un café.
++ Congratulations! We should grab coffee and really catch up. | ¡Felicidades! Deberíamos ir por un café y ponernos al día. | Cierre con plan. | congrats let's get coffee sometime; we should meet for coffee
+~ Coffee? | ¿Café? | Felicita también.
+- Architecture is easy. | Arquitectura es fácil. | Felicítalo.
+> Definitely. Give me your number. | Claro. Pásame tu número.
+
+## voluntariado-asilo | B2 | 👵 | Visita un asilo como voluntario | En un asilo, con una residente
+papel: Tu grupo visita un asilo y platicas con una señora.
+meta: Preséntate con calidez, haz preguntas sobre su vida, escucha y agradece.
+con: Mrs. Ruth | 👵 | f
+vocab: visit = visitar; grew up = crecer; memories = recuerdos; fascinating = fascinante; come back = regresar
+> Oh, a young visitor! Sit down, dear. | ¡Oh, un visitante joven! Siéntate, mijo. | Preséntate y di que te da gusto conocerla.
++ Thank you. I'm Carlos. It's a pleasure to meet you. | Gracias. Soy Carlos. Es un placer conocerla. | Formal y cálido. | i'm carlos nice to meet you; thank you it's nice to meet you i'm carlos
+~ Carlos. | Carlos. | Agrega algo amable.
+- Hi. How long do I stay? | Hola. ¿Cuánto me quedo? | Sé cálido.
+> What a nice name. | Qué bonito nombre. | Pregunta dónde creció.
++ Where did you grow up, if you don't mind me asking? | ¿Dónde creció, si no le molesta la pregunta? | Pregunta respetuosa. | where are you from originally; where did you grow up
+~ From? | ¿De dónde? | Arma la pregunta.
+- How old are you? | ¿Cuántos años tiene? | Mejor pregunta por su historia.
+> In a small town in Jalisco. We had horses. | En un pueblito de Jalisco. Teníamos caballos. | Pide que te cuente un recuerdo.
++ That sounds wonderful. Do you have a favorite memory from there? | Suena maravilloso. ¿Tiene algún recuerdo favorito de allá? | Invitas a contar. | tell me about your favorite memory; what do you remember most
+~ Memory? | ¿Recuerdo? | Arma la pregunta.
+- Horses smell bad. | Los caballos huelen feo. | Interésate.
+> Riding to the river with my sisters every Sunday. | Ir a caballo al río con mis hermanas cada domingo. | Reacciona y promete volver.
++ That's beautiful. Thank you for sharing it. I'd love to come back and hear more. | Qué bonito. Gracias por compartirlo. Me encantaría volver a escuchar más. | Cierre cálido. | thank you for telling me i'll come back; that's lovely i'd like to visit again
+~ Nice. Bye. | Bonito. Adiós. | Agradece más.
+- OK, I have to go. | Va, me tengo que ir. | Cierra con calidez.
+> Please do, dear. | Por favor, hazlo.
+
+## conflicto-grupo-amigos | B2 | 🧩 | Media entre dos amigos | En la cafetería, con un amigo molesto
+papel: Dos amigos tuyos se pelearon y uno te pide que tomes partido.
+meta: Escucha, no tomes partido, sugiere que hablen directamente y ofrece ayuda.
+con: Bruno | 🧑 | m
+vocab: take sides = tomar partido; fair = justo; talk it out = hablarlo; perspective = punto de vista; neutral = neutral
+> You agree Leo was wrong, right? | ¿Verdad que Leo estuvo mal? | Di que entiendes que esté molesto.
++ I can see you're really upset about it. | Veo que estás muy molesto por eso. | Validas sin juzgar. | i understand you're upset; i can tell this really bothered you
+~ OK. | Ok. | Valida.
+- Yes, Leo is terrible. | Sí, Leo es pésimo. | No tomes partido.
+> So you're on my side? | ¿Entonces estás de mi lado? | Di que no quieres tomar partido.
++ I care about you both, so I'd rather not take sides. | Los quiero a los dos, así que prefiero no tomar partido. | Neutral con razón. | you're both my friends i don't want to pick sides; i'd prefer to stay neutral
+~ No side. | Sin lado. | Explica.
+- I'm on Leo's side. | Estoy del lado de Leo. | No tomes partido.
+> But he was unfair! | ¡Pero fue injusto! | Sugiere que hablen directamente.
++ Maybe you two should talk it out directly. He might see it differently. | Quizá deberían hablarlo directo. Tal vez él lo ve distinto. | Sugerencia madura. | why don't you talk to him; it might help to talk it out with him
+~ Talk. | Hablen. | Explica.
+- Just ignore him forever. | Ignóralo para siempre. | No resuelve.
+> I don't know how to start. | No sé cómo empezar. | Ofrece estar ahí si ayuda.
++ If it helps, I can be there, but just to listen. | Si te ayuda, puedo estar ahí, pero solo para escuchar. | Apoyo neutral. | i can come along just to listen; i'll be there if you want but i'll stay neutral
+~ I go. | Voy. | Aclara tu papel.
+- I'll tell him what you said. | Le digo lo que dijiste. | Mejor que hablen ellos.
+> OK. Thanks. Let's do it tomorrow. | Va. Gracias. Mañana lo hacemos.

@@ -1,0 +1,465 @@
+# Situaciones en inglés · Casa y familia (formato explicado en escuela.txt)
+
+## presenta-familia | A1 | 👨‍👩‍👧 | Presenta a tu familia | En tu casa, con una amiga de intercambio
+papel: Tu amiga de intercambio viene a tu casa por primera vez.
+meta: Preséntale a tu mamá, a tu hermano y ofrécele algo de tomar.
+con: Lily | 👧 | f
+vocab: mom = mamá; brother = hermano; this is = te presento a; drink = bebida; welcome = bienvenida
+> Wow, your house is nice! | ¡Guau, tu casa está bonita! | Agradece y dale la bienvenida.
++ Thanks! Welcome to my house. | ¡Gracias! Bienvenida a mi casa. | Cálido. | thank you welcome; thanks come in
+~ Thanks. | Gracias. | Dale la bienvenida.
+- It's ugly. | Está fea. | Agradece.
+> Who's that? | ¿Quién es ella? | Presenta a tu mamá, Rosa.
++ This is my mom, Rosa. | Ella es mi mamá, Rosa. | «This is» para presentar. | this is my mother rosa; she's my mom rosa
+~ Mom. | Mamá. | Usa «This is…».
+- That's a stranger. | Es una extraña. | Preséntala.
+> Nice to meet you! And who's he? | ¡Mucho gusto! ¿Y él? | Presenta a tu hermano Tomás, de diez años.
++ That's my little brother, Tomás. He's ten. | Él es mi hermanito, Tomás. Tiene diez años. | Presentación completa. | this is my brother tomas he's ten years old; my little brother tomas
+~ Brother. | Hermano. | Agrega nombre y edad.
+- That's my dog. | Es mi perro. | Es tu hermano.
+> Hi, Tomás! | ¡Hola, Tomás! | Ofrécele algo de tomar.
++ Would you like something to drink? | ¿Quieres algo de tomar? | Ofrecimiento cortés. | do you want a drink; can i get you something to drink
+~ Drink? | ¿Tomar? | Usa «Would you like…?».
+- Go get your own water. | Ve por tu agua. | Sé buen anfitrión.
+> Yes, water, please. | Sí, agua, por favor. | Di que claro.
++ Sure, one moment. | Claro, un momento. | Natural. | of course; sure here you go
+~ OK. | Ok. | Bien.
+- No. | No. | Grosero.
+> Thank you! | ¡Gracias!
+
+## quehaceres | A1 | 🧽 | Repártanse los quehaceres | En la cocina, con tu hermana
+papel: Tu mamá pidió que limpien la casa antes de la cena.
+meta: Propón quién hace qué y pónganse de acuerdo.
+con: Sister | 👧 | f
+vocab: wash the dishes = lavar los trastes; sweep = barrer; take out the trash = sacar la basura; make the bed = tender la cama; fair = justo
+> Mom says we have to clean. | Mi mamá dice que hay que limpiar. | Di que tú lavas los trastes.
++ OK. I can wash the dishes. | Va. Yo lavo los trastes. | Te ofreces. | i'll wash the dishes; i can do the dishes
+~ Dishes. | Trastes. | Arma la oración.
+- I'm busy forever. | Estoy ocupado siempre. | Ayuda.
+> And me? | ¿Y yo? | Dile que barra la sala.
++ You can sweep the living room. | Tú puedes barrer la sala. | Repartes. | could you sweep the living room; you sweep the living room
+~ Sweep. | Barrer. | Arma la oración.
+- You do everything else. | Tú haz todo lo demás. | No es justo.
+> And the trash? | ¿Y la basura? | Di que tú la sacas también.
++ I'll take out the trash too. | Yo saco la basura también. | Justo. | i can take the trash out too; i'll do the trash
+~ Me. | Yo. | Arma la oración.
+- The trash can walk. | La basura camina sola. | Responde.
+> OK! That's fair. | ¡Va! Es justo. | Di que empiecen ya.
++ Great. Let's start now! | Genial. ¡Empecemos ya! | Ánimo. | let's go; ok let's start
+~ OK. | Ok. | Anima a empezar.
+- Let's start tomorrow. | Empecemos mañana. | La cena es hoy.
+> Go! | ¡Vamos!
+
+## mascota-nueva | A1 | 🐱 | Pide una mascota | En la sala, con tu papá
+papel: Quieres adoptar un gato.
+meta: Pide el gato, explica por qué y promete cuidarlo.
+con: Dad | 👨 | m
+vocab: adopt = adoptar; cat = gato; take care = cuidar; feed = alimentar; clean = limpiar
+> What's up? | ¿Qué pasó? | Pregunta si pueden adoptar un gato.
++ Dad, can we adopt a cat? | Papá, ¿podemos adoptar un gato? | Petición clara. | can we get a cat please; dad can we adopt a cat
+~ Cat? | ¿Gato? | Arma la pregunta.
+- Dad, can we adopt a lion? | Papá, ¿adoptamos un león? | Pide un gato.
+> Why do you want a cat? | ¿Por qué quieres un gato? | Di que te gustan y hay uno en el refugio.
++ I love cats, and there's a sweet one at the shelter. | Me encantan los gatos y hay uno muy lindo en el refugio. | Das razones. | i really like cats and there's a cute cat at the shelter; there's a kitten at the shelter
+~ I like cats. | Me gustan los gatos. | Agrega otra razón.
+- Because I'm bored. | Porque estoy aburrido. | Razón débil.
+> Who's going to take care of it? | ¿Quién lo va a cuidar? | Promete darle de comer y limpiar su arenero.
++ I will. I'll feed it and clean the litter box. | Yo. Le doy de comer y limpio su arenero. | Promesa concreta. | me i'll feed it every day and clean it; i'll take care of it
+~ Me. | Yo. | Di qué harás.
+- You will. | Tú. | Asume la responsabilidad.
+> Every day? | ¿Todos los días? | Di que sí, lo prometes.
++ Yes, every day. I promise. | Sí, diario. Lo prometo. | Compromiso. | yes i promise; every single day
+~ Yes. | Sí. | Promételo.
+- Maybe on weekends. | Quizá los fines. | No basta.
+> OK. Let's visit the shelter on Saturday. | Va. Vamos al refugio el sábado.
+
+## cumple-abuela | A1 | 🎂 | Llama a tu abuela | Por teléfono, el día de su cumpleaños
+papel: Hoy es cumpleaños de tu abuela, que vive en Texas.
+meta: Felicítala, pregúntale cómo está y dile que la quieres.
+con: Grandma | 👵 | f
+vocab: birthday = cumpleaños; celebrate = celebrar; cake = pastel; miss = extrañar; love = querer
+> Hello? | ¿Bueno? | Felicítala.
++ Happy birthday, Grandma! | ¡Feliz cumpleaños, abuelita! | Felicitación clara. | happy birthday grandma; hi grandma happy birthday
+~ Birthday! | ¡Cumpleaños! | Di «Happy birthday».
+- Hello, who's this? | ¿Quién habla? | Tú llamaste para felicitarla.
+> Oh, thank you, sweetheart! | ¡Ay, gracias, corazón! | Pregunta cómo lo celebra.
++ How are you celebrating? | ¿Cómo lo celebras? | Presente continuo. | what are you doing today; are you having a party
+~ Party? | ¿Fiesta? | Arma la pregunta.
+- How old are you, a hundred? | ¿Cuántos tienes, cien? | No es amable.
+> Your aunt made a cake. | Tu tía hizo un pastel. | Di que suena delicioso.
++ That sounds delicious! | ¡Suena delicioso! | Reacción natural. | yum that sounds great; that sounds so good
+~ Good. | Bien. | Reacciona más.
+- I don't like cake. | No me gusta el pastel. | Responde con gusto.
+> I miss you! | ¡Te extraño! | Di que también la extrañas y la quieres.
++ I miss you too. I love you, Grandma! | Yo también te extraño. ¡Te quiero, abuelita! | Cierre cálido. | i miss you too love you; love you grandma
+~ Me too. | Yo también. | Di que la quieres.
+- OK, bye. | Va, adiós. | Despídete con cariño.
+> I love you too! | ¡Yo también te quiero!
+
+## buscar-llaves | A1 | 🔑 | Busca algo en casa | En tu casa, antes de salir a la escuela
+papel: No encuentras tus llaves y se te hace tarde.
+meta: Pregunta si las han visto y sigue las pistas de tu mamá.
+con: Mom | 👩 | f
+vocab: keys = llaves; seen = visto; table = mesa; under = debajo; jacket = chamarra
+> Hurry, you're late! | ¡Apúrate, vas tarde! | Pregunta si ha visto tus llaves.
++ Mom, have you seen my keys? | Mamá, ¿has visto mis llaves? | Presente perfecto natural. | where are my keys; mom did you see my keys
+~ Keys? | ¿Llaves? | Arma la pregunta.
+- Mom, have you seen my house? | Mamá, ¿has visto mi casa? | Busca las llaves.
+> Are they on the table? | ¿Están en la mesa? | Di que no.
++ No, they're not there. | No, no están ahí. | Respuesta completa. | no they aren't on the table; not on the table
+~ No. | No. | Bien. Completa.
+- Yes, but I want others. | Sí, pero quiero otras. | Responde lo real.
+> Check your jacket pocket. | Revisa la bolsa de tu chamarra. | ¡Ahí están! Agradece.
++ Here they are! Thanks, Mom! | ¡Aquí están! ¡Gracias, mamá! | Expresión natural. | found them thanks; yes here they are thank you
+~ Found. | Encontré. | Agradece.
+- My jacket is empty. | Mi chamarra está vacía. | Sí estaban.
+> Now go! | ¡Ahora vete! | Despídete.
++ Bye, see you later! | ¡Adiós, nos vemos al rato! | Despedida natural. | see you later mom; bye
+~ Bye. | Adiós. | Bien.
+- I'm not going. | No voy. | Ya vas tarde.
+> Have a good day! | ¡Que te vaya bien!
+
+## cocinar-juntos | A2 | 🍳 | Cocina con tu papá | En la cocina, preparando la cena
+papel: Ayudas a tu papá a preparar spaghetti.
+meta: Pregunta qué hacer, sigue instrucciones y avisa cuando termines.
+con: Dad | 👨‍🍳 | m
+vocab: chop = picar; onion = cebolla; boil = hervir; stir = mover; ready = listo
+> Can you help me with dinner? | ¿Me ayudas con la cena? | Di que claro y pregunta qué hacer.
++ Sure! What should I do? | ¡Claro! ¿Qué hago? | Disposición. | of course what can i do; sure how can i help
+~ OK. | Ok. | Pregunta qué hacer.
+- I'm not hungry. | No tengo hambre. | Ayuda.
+> Chop the onion, please. | Pica la cebolla, por favor. | Pregunta si en pedazos chicos.
++ In small pieces? | ¿En pedazos chicos? | Aclaras. | should i chop it small; small pieces
+~ Small? | ¿Chico? | Completa.
+- Can I chop the table? | ¿Pico la mesa? | La cebolla.
+> Yes, very small. | Sí, muy chicos. | Di que la cebolla te hace llorar.
++ This onion is making me cry! | ¡Esta cebolla me hace llorar! | Presente continuo. | the onion is making my eyes water; i'm crying because of the onion
+~ Cry. | Llorar. | Arma la oración.
+- I'm crying because I'm sad. | Lloro porque estoy triste. | Es la cebolla.
+> Ha! Now stir the sauce. | ¡Ja! Ahora mueve la salsa. | Avisa que el agua ya hierve.
++ Dad, the water is boiling! | ¡Papá, ya hierve el agua! | Aviso útil. | the water's boiling; dad the water is ready
+~ Water. | Agua. | Di que hierve.
+- The water is sleeping. | El agua duerme. | Avisa bien.
+> Great, add the pasta. | Genial, echa la pasta.
+
+## cuarto-desordenado | A2 | 🧸 | Tu mamá dice que tu cuarto es un desastre | En tu cuarto, con tu mamá
+papel: Tu cuarto está desordenado y tu mamá está molesta.
+meta: Discúlpate, promete ordenarlo y negocia cuándo.
+con: Mom | 👩 | f
+vocab: messy = desordenado; tidy up = ordenar; clothes = ropa; floor = piso; after = después
+> Your room is so messy! | ¡Tu cuarto está muy desordenado! | Discúlpate.
++ Sorry, Mom. I know it's messy. | Perdón, mamá. Sé que está desordenado. | Reconoces. | sorry i know; i'm sorry it's a mess
+~ Sorry. | Perdón. | Reconoce también.
+- It's art. | Es arte. | Discúlpate.
+> There are clothes all over the floor. | Hay ropa por todo el piso. | Promete ordenarlo.
++ I'll tidy it up. | Lo voy a ordenar. | Promesa clara. | i'll clean it up; i'll put everything away
+~ I clean. | Limpio. | Usa «I'll tidy it up».
+- The floor likes clothes. | Al piso le gusta la ropa. | Promete.
+> When? | ¿Cuándo? | Pide hacerlo después de la tarea.
++ Can I do it after my homework? | ¿Lo hago después de la tarea? | Negocias con cortesía. | after my homework is that ok; could i clean it after homework
+~ After. | Después. | Arma la pregunta.
+- Next month. | El próximo mes. | Muy tarde.
+> OK, but before dinner. | Va, pero antes de la cena. | Acepta.
++ Deal. Before dinner. | Trato. Antes de la cena. | Aceptas. | ok before dinner i promise; deal
+~ OK. | Ok. | Confirma.
+- After dinner. | Después de la cena. | Ya acordaron antes.
+> Thank you. | Gracias.
+
+## vecino-nuevo-saludo | A2 | 🏘️ | Recibe a un vecino nuevo | En la puerta de tu casa
+papel: Llega una familia nueva a la casa de al lado.
+meta: Dale la bienvenida, preséntate, ofrece ayuda y da un dato útil del barrio.
+con: New neighbor | 👨 | m
+vocab: neighbor = vecino; next door = de al lado; move in = mudarse; help = ayuda; trash day = día de la basura
+> Hi! We just moved in next door. | ¡Hola! Nos acabamos de mudar al lado. | Dale la bienvenida.
++ Welcome to the neighborhood! | ¡Bienvenidos a la colonia! | Frase típica. | welcome; nice to have you here
+~ Welcome. | Bienvenido. | Completa.
+- Oh no. | Oh, no. | Sé amable.
+> Thanks! I'm Paul. | ¡Gracias! Soy Paul. | Preséntate.
++ Nice to meet you, Paul. I'm Rodrigo. | Mucho gusto, Paul. Soy Rodrigo. | Presentación. | i'm rodrigo nice to meet you; hi paul i'm rodrigo
+~ Rodrigo. | Rodrigo. | Agrega «Nice to meet you».
+- I know. | Ya sé. | Preséntate.
+> Is there anything we should know about the area? | ¿Algo que debamos saber de la zona? | Di que la basura pasa martes y viernes.
++ The trash truck comes on Tuesdays and Fridays. | El camión de la basura pasa martes y viernes. | Dato útil. | trash day is tuesday and friday; the garbage truck comes tuesday and friday
+~ Trash Tuesday. | Basura martes. | Arma la oración.
+- Nothing, good luck. | Nada, suerte. | Comparte algo útil.
+> Good to know, thanks! | ¡Qué bueno saberlo, gracias! | Ofrece ayuda.
++ If you need anything, just knock. | Si necesitan algo, nada más toquen. | Ofrecimiento natural. | let us know if you need anything; just ask if you need help
+~ Help. | Ayuda. | Ofrece completo.
+- Don't knock, please. | No toquen, por favor. | Ofrece ayuda.
+> That's very kind. See you around! | Muy amable. ¡Nos vemos!
+
+## mudanza-ayuda | A2 | 📦 | Ayuda en una mudanza | En la casa nueva de tu tío
+papel: Ayudas a tu tío a acomodar cajas en su casa nueva.
+meta: Pregunta dónde va cada caja, avisa que una pesa y ofrece armar un mueble.
+con: Uncle Tony | 🧔 | m
+vocab: box = caja; heavy = pesado; kitchen = cocina; bedroom = recámara; put together = armar
+> Thanks for coming! | ¡Gracias por venir! | Pregunta dónde pones esta caja.
++ No problem! Where should I put this box? | ¡De nada! ¿Dónde pongo esta caja? | Pregunta útil. | where does this box go; where do i put this
+~ Box where? | ¿Caja dónde? | Arma la pregunta.
+- Can I take this box home? | ¿Me llevo esta caja? | Pregunta dónde va.
+> It says "kitchen." | Dice «cocina». | Avisa que la siguiente pesa mucho.
++ This next one is really heavy. Can you help me? | La siguiente pesa mucho. ¿Me ayudas? | Pides ayuda segura. | this box is too heavy help me please; can you help me it's heavy
+~ Heavy. | Pesado. | Pide ayuda.
+- I'll throw it. | La aviento. | Mejor pide ayuda.
+> Sure, lift on three. | Claro, levantamos a la de tres. | Pregunta dónde va.
++ Where does it go? | ¿Dónde va? | Breve. | which room; where should we put it
+~ Where? | ¿Dónde? | Completa.
+- Does it go on the roof? | ¿Va en el techo? | Pregunta en serio.
+> In the bedroom. | En la recámara. | Ofrece armar la cama.
++ Do you want me to put the bed together? | ¿Quieres que arme la cama? | Ofreces ayuda. | i can put the bed together; should i assemble the bed
+~ Bed? | ¿Cama? | Ofrece completo.
+- Can I sleep now? | ¿Puedo dormir ya? | Ofrece ayuda.
+> That would be great! The tools are in the garage. | ¡Sería genial! Las herramientas están en la cochera.
+
+## permiso-salir | A2 | 🌆 | Pide permiso para salir | En la sala, con tu mamá
+papel: Tus amigos te invitan al cine el sábado en la noche.
+meta: Pide permiso, da detalles y negocia la hora de llegada.
+con: Mom | 👩 | f
+vocab: permission = permiso; movies = cine; pick up = recoger; home by = en casa a las; ride = aventón
+> What's up? | ¿Qué pasó? | Pregunta si puedes ir al cine el sábado.
++ Can I go to the movies with my friends on Saturday? | ¿Puedo ir al cine con mis amigos el sábado? | Petición completa. | could i go to the cinema on saturday; can i go to the movies saturday
+~ Movies Saturday? | ¿Cine sábado? | Arma la pregunta.
+- I'm going out Saturday. | Salgo el sábado. | Pide permiso.
+> Who's going? | ¿Quiénes van? | Di que Ana, Luis y Marta.
++ Ana, Luis and Marta. You know them. | Ana, Luis y Marta. Los conoces. | Das confianza. | ana luis and marta; my friends ana luis and marta
+~ Friends. | Amigos. | Di quiénes.
+- People. | Gente. | Sé específico.
+> What time does it end? | ¿A qué hora termina? | A las diez.
++ At ten. | A las diez. | Claro. | it ends at ten; around ten
+~ Ten. | Diez. | Bien.
+- I don't know, never. | No sé, nunca. | Da la hora.
+> Hmm. I want you home by ten-thirty. | Mmm. Te quiero en casa a las diez y media. | Pregunta si puede recogerte.
++ OK. Can you pick me up? | Va. ¿Me puedes recoger? | Aceptas y pides ayuda. | ok could you pick me up; sure will you pick me up
+~ Pick up? | ¿Recoger? | Arma la pregunta.
+- Eleven-thirty is better. | Once y media mejor. | Acepta su hora.
+> Sure. I'll be outside at ten. | Claro. A las diez estoy afuera.
+
+## reunion-familiar | B1 | 🍲 | Platica en una comida familiar | En casa de tus abuelos, en la mesa
+papel: Tu tía pregunta qué planes tienes después de la prepa.
+meta: Cuenta tus planes, responde dudas y maneja con cortesía un comentario incómodo.
+con: Aunt Carmen | 👩‍🦱 | f
+vocab: plans = planes; major = carrera; university = universidad; scholarship = beca; proud = orgulloso
+> So, what are you going to study after high school? | ¿Y qué vas a estudiar después de la prepa? | Di que quieres estudiar Biología.
++ I'm planning to study Biology at the state university. | Planeo estudiar Biología en la universidad del estado. | Plan claro. | i want to major in biology; biology at the state university
+~ Biology. | Biología. | Arma la oración.
+- Nothing, I'll stay home. | Nada, me quedo en casa. | Comparte tus planes.
+> Biology? Is there any money in that? | ¿Biología? ¿Eso deja dinero? | Responde con calma que hay muchas áreas de trabajo.
++ Actually, there are many options, like research, health or the environment. | De hecho hay muchas opciones, como investigación, salud o medio ambiente. | Respondes sin pelear. | there are lots of jobs in research and health; you can work in many areas actually
+~ Yes, money. | Sí, dinero. | Da ejemplos.
+- That's none of your business. | No es tu asunto. | Muy grosero.
+> Interesting. How will you pay for it? | Interesante. ¿Cómo la vas a pagar? | Di que vas a pedir una beca.
++ I'm going to apply for a scholarship. | Voy a solicitar una beca. | Futuro con plan. | i'll apply for a scholarship; i'm applying for a scholarship
+~ Scholarship. | Beca. | Arma la oración.
+- My aunt will pay. | Mi tía la paga. | Ella no ofreció.
+> Good for you! Your grandpa will be so proud. | ¡Bien por ti! Tu abuelo estará muy orgulloso. | Agradece.
++ Thank you, that means a lot. | Gracias, significa mucho. | Cierre cálido. | thanks that's very kind; thank you so much
+~ Thanks. | Gracias. | Bien.
+- I know, I'm amazing. | Ya sé, soy increíble. | Sé humilde.
+> Now eat, before it gets cold! | ¡Ahora come, antes de que se enfríe!
+
+## hermano-celular | B1 | 🎮 | Discute por la consola | En la sala, con tu hermano
+papel: Tu hermano lleva tres horas con la consola y tú quieres usarla.
+meta: Expresa tu molestia con calma, propón turnos y lleguen a un acuerdo.
+con: Brother | 🧑 | m
+vocab: turn = turno; fair = justo; timer = temporizador; share = compartir; agree = acordar
+> What? I'm in the middle of a game. | ¿Qué? Estoy a media partida. | Di que lleva tres horas y tú también quieres jugar.
++ You've been playing for three hours. I'd like a turn too. | Llevas tres horas jugando. Yo también quiero un turno. | Presente perfecto continuo. | you've played for three hours can i play; it's been three hours i want a turn
+~ My turn. | Mi turno. | Explica por qué.
+- Give it to me now! | ¡Dámela ya! | Habla con calma.
+> Just ten more minutes. | Solo diez minutos más. | Di que siempre dice eso.
++ You always say that, and then it's an hour. | Siempre dices eso y luego es una hora. | Señalas el patrón. | that's what you always say; you said that yesterday too
+~ Always. | Siempre. | Arma la idea.
+- You're a liar. | Eres mentiroso. | No insultes.
+> OK, so what do you want? | Va, ¿y qué quieres? | Propón turnos de una hora con temporizador.
++ Let's take turns, one hour each, with a timer. | Turnémonos, una hora cada uno, con temporizador. | Propuesta justa. | one hour each with a timer; let's use a timer and switch every hour
+~ One hour. | Una hora. | Explica la idea.
+- I play every day, you never. | Yo diario, tú nunca. | No es justo.
+> Fine. But I finish this level first. | Va. Pero termino este nivel. | Acepta si es solo el nivel.
++ OK, just this level. Then it's my turn. | Va, solo este nivel. Luego me toca. | Acuerdo claro. | fine finish the level then it's mine; ok after this level i play
+~ OK. | Ok. | Aclara lo que acuerdan.
+- No, now or I tell Mom. | No, ya o le digo a mi mamá. | Ya cedió.
+> Deal. | Trato.
+
+## presupuesto-familiar | B1 | 💵 | Ayuda a hacer el presupuesto | En la mesa del comedor, con tu mamá
+papel: Tu mamá quiere ahorrar para unas vacaciones y te pide ideas.
+meta: Propón ahorros concretos, calcula y acuerden una meta.
+con: Mom | 👩 | f
+vocab: save = ahorrar; spend = gastar; budget = presupuesto; goal = meta; per month = al mes
+> We want to go to the beach in July. Any ideas to save? | Queremos ir a la playa en julio. ¿Ideas para ahorrar? | Propón cocinar más y pedir menos comida.
++ We could cook more and order less food. | Podríamos cocinar más y pedir menos comida. | Idea concreta. | we spend a lot on delivery we can cook more; let's order less takeout
+~ Cook. | Cocinar. | Arma la idea.
+- Let's sell the car. | Vendamos el carro. | Exagerado.
+> Good idea. We spend about 1,500 a month on delivery. | Buena idea. Gastamos unos 1,500 al mes en pedidos. | Propón reducirlo a la mitad.
++ If we cut that in half, we'd save 750 a month. | Si lo bajamos a la mitad, ahorraríamos 750 al mes. | Condicional con cálculo. | half would be 750 saved per month; cutting it in half saves 750
+~ Half. | Mitad. | Da la cifra.
+- We'd save a million. | Ahorraríamos un millón. | Revisa la cuenta.
+> And what else? | ¿Y qué más? | Propón cancelar una plataforma que no usan.
++ We could cancel one streaming service we don't use. | Podríamos cancelar una plataforma que no usamos. | Otra idea concreta. | cancel the subscription we never watch; we pay for a service we don't use
+~ Cancel. | Cancelar. | Di qué.
+- Turn off the fridge. | Apagar el refri. | No es buena idea.
+> That's another 200. | Son otros 200. | Calcula el total para julio (seis meses).
++ That's 950 a month, so 5,700 by July. | Son 950 al mes, así que 5,700 para julio. | Calculas bien. | around 5700 by july; 950 times six is 5700
+~ A lot. | Mucho. | Haz la cuenta.
+- That's 50 pesos. | Son 50 pesos. | Revisa la cuenta.
+> Perfect. That's our goal! | ¡Perfecto! ¡Esa es nuestra meta!
+
+## abuelo-tecnologia | B1 | 👴 | Enséñale a tu abuelo a hacer videollamadas | En la casa de tu abuelo
+papel: Tu abuelo quiere hacer videollamadas con su hermano en Chicago.
+meta: Explica los pasos con paciencia, revisa que entendió y anímalo.
+con: Grandpa | 👴 | m
+vocab: app = aplicación; tap = tocar; camera = cámara; contact = contacto; video call = videollamada
+> I don't understand these phones. | No entiendo estos teléfonos. | Dile que es fácil y que lo hacen juntos.
++ Don't worry, it's easy. We'll do it together. | No te preocupes, es fácil. Lo hacemos juntos. | Paciencia. | don't worry i'll help you; it's easy let's do it together
+~ Easy. | Fácil. | Tranquilízalo.
+- It's simple, even a baby can do it. | Hasta un bebé puede. | Puede sonar ofensivo.
+> OK. What first? | Va. ¿Qué primero? | Dile que toque la aplicación verde.
++ First, tap the green app. | Primero, toca la aplicación verde. | Instrucción clara. | tap the green icon first; first touch the green app
+~ Green. | Verde. | Da la instrucción.
+- Download a new phone. | Descarga un teléfono. | Instrucción sin sentido.
+> Done. Now? | Listo. ¿Ahora? | Busca el contacto de su hermano y toca la cámara.
++ Now find your brother's name and tap the camera icon. | Ahora busca el nombre de tu hermano y toca la camarita. | Pasos en orden. | look for your brother and press the camera; find his contact and tap the camera
+~ Camera. | Cámara. | Explica completo.
+- Call anyone. | Llama a quien sea. | Sé específico.
+> It's ringing! | ¡Está sonando! | Pregunta si podría hacerlo solo la próxima vez.
++ Great! Do you think you can do it by yourself next time? | ¡Genial! ¿Crees que puedas hacerlo solo la próxima? | Revisas que aprendió. | could you do it alone next time; can you try it on your own later
+~ Alone? | ¿Solo? | Arma la pregunta.
+- Now I'll always have to do it. | Ahora siempre lo haré yo. | Anímalo.
+> I think so. Green app, name, camera. | Creo que sí. Aplicación verde, nombre, cámara.
+
+## reglas-casa-adolescente | B2 | 🗝️ | Negocia más libertad | En la sala, con tus papás
+papel: Tienes 17 años y quieres llegar más tarde los fines de semana.
+meta: Presenta tu petición con argumentos, escucha sus preocupaciones y propone condiciones.
+con: Dad | 👨 | m
+vocab: curfew = hora de llegada; responsible = responsable; trust = confianza; check in = reportarse; condition = condición
+> You wanted to talk to us? | ¿Querías hablar con nosotros? | Pide que tu hora de llegada sea a las doce los fines.
++ Yes. I'd like to ask if my weekend curfew could be midnight instead of ten. | Sí. Quería pedir que los fines mi hora de llegada fuera a las doce y no a las diez. | Petición formal. | could my curfew be twelve on weekends; i'd like to come home at midnight on weekends
+~ Later. | Más tarde. | Di la hora.
+- I'm coming home whenever I want. | Llego a la hora que quiera. | Negocia.
+> Why should we agree? | ¿Por qué deberíamos aceptar? | Argumenta que has sido responsable este año.
++ I've been responsible all year: good grades and I've always come home on time. | He sido responsable todo el año: buenas calificaciones y siempre llego a tiempo. | Argumento con evidencia. | i've kept my grades up and never been late; i've shown i'm responsible this year
+~ I'm good. | Soy bueno. | Da evidencia.
+- Because all my friends can. | Porque todos mis amigos pueden. | Argumento débil.
+> We worry about your safety at night. | Nos preocupa tu seguridad de noche. | Reconoce su preocupación y propón reportarte.
++ I understand. I could text you every two hours and share my location. | Entiendo. Les podría mandar mensaje cada dos horas y compartir mi ubicación. | Validas y das solución. | i get it i'll check in and share my location; i'll message you and share where i am
+~ I text. | Mando mensaje. | Reconoce su preocupación.
+- You worry too much. | Se preocupan demasiado. | Minimiza.
+> And if you break the rule? | ¿Y si rompes la regla? | Propón volver a las diez por un mes.
++ Then we go back to ten o'clock for a month. That's fair. | Entonces regreso a las diez un mes. Es justo. | Aceptas consecuencias. | if i'm late it's back to ten for a month; then ten again for a month
+~ Ten again. | Diez otra vez. | Explica la consecuencia.
+- I won't break it, so no consequences. | No la romperé, sin consecuencias. | Acepta una condición.
+> OK. Let's try it, starting this weekend. | Va. Probemos desde este fin.
+
+## herencia-receta | B2 | 📜 | Entrevista a tu abuela sobre su receta | En la cocina de tu abuela, grabando un video escolar
+papel: Haces un proyecto sobre tradiciones y entrevistas a tu abuela.
+meta: Haz preguntas abiertas, pide detalles, reacciona con interés y cierra la entrevista.
+con: Grandma Lupe | 👵 | f
+vocab: recipe = receta; tradition = tradición; pass down = heredar; ingredient = ingrediente; memory = recuerdo
+> Is the camera on? | ¿Ya está grabando? | Di que sí y pregunta dónde aprendió la receta.
++ Yes. So, Grandma, where did you learn this recipe? | Sí. Abuela, ¿dónde aprendiste esta receta? | Pregunta abierta. | who taught you this recipe; how did you learn to make this
+~ Recipe? | ¿Receta? | Haz una pregunta abierta.
+- Yes. Is it easy? Yes or no. | Sí. ¿Es fácil? Sí o no. | Pregunta abierta, no de sí/no.
+> My mother taught me when I was eight. | Mi mamá me la enseñó a los ocho años. | Pide que cuente un recuerdo de esa época.
++ That's amazing. Do you remember what it was like cooking with her? | Qué increíble. ¿Recuerdas cómo era cocinar con ella? | Pides detalles. | what do you remember about cooking with her; tell me about those days
+~ Remember? | ¿Recuerdas? | Arma la pregunta.
+- Eight? That's too young. | ¿Ocho? Muy chica. | Reacciona con interés.
+> We cooked on a wood stove, and she sang while she worked. | Cocinábamos con leña y ella cantaba mientras trabajaba. | Pregunta cuál es el ingrediente secreto.
++ What's the secret ingredient that makes it special? | ¿Cuál es el ingrediente secreto que la hace especial? | Pregunta interesante. | is there a secret ingredient; what makes your recipe different
+~ Secret? | ¿Secreto? | Arma la pregunta.
+- Can I just buy it? | ¿Mejor la compro? | Sigue la entrevista.
+> Toasted pumpkin seeds, and patience! | ¡Pepitas tostadas y paciencia! | Pregunta por qué es importante pasarla a otras generaciones.
++ Why is it important to pass it down to us? | ¿Por qué es importante heredárnosla? | Pregunta profunda. | why should we keep this tradition; why do you want us to learn it
+~ Why important? | ¿Por qué importante? | Arma la pregunta.
+- Is it on the internet? | ¿Está en internet? | Pregunta su valor.
+> Because when you cook it, you'll remember us. | Porque cuando la cocines, te vas a acordar de nosotros.
+
+## divorcio-amigo | B2 | 💬 | Apoya a un amigo cuyos padres se separan | En la cancha, después de clases
+papel: Tu amigo te cuenta que sus papás se van a divorciar.
+meta: Escucha, valida, evita juzgar y ofrece apoyo concreto.
+con: Nico | 🧑 | m
+vocab: divorce = divorcio; split up = separarse; blame = culpar; normal = normal; hang out = pasar el rato
+> My parents are splitting up. | Mis papás se van a separar. | Dile que lo sientes y pregunta cómo está.
++ I'm really sorry. How are you feeling about it? | Lo siento mucho. ¿Cómo te sientes con eso? | Empatía y pregunta abierta. | i'm so sorry how are you doing; that's hard how do you feel
+~ Sorry. | Lo siento. | Pregunta cómo está.
+- That's normal, everyone's parents divorce. | Es normal, todos se divorcian. | Minimiza.
+> I don't know. Angry, confused... | No sé. Enojado, confundido... | Valida que es normal sentirse así.
++ It makes sense to feel that way. It's a big change. | Tiene sentido sentirte así. Es un cambio grande. | Validación. | it's ok to feel angry and confused; anyone would feel like that
+~ OK. | Ok. | Valida sus emociones.
+- Don't be angry. | No te enojes. | No invalides.
+> I keep thinking it's my fault. | Sigo pensando que es mi culpa. | Dile con claridad que no es su culpa.
++ It's not your fault. It's a decision between them. | No es tu culpa. Es una decisión entre ellos. | Mensaje clave. | this isn't your fault at all; it's their decision not yours
+~ No. | No. | Explica por qué.
+- Maybe it is. | Quizá sí. | ¡Nunca digas eso!
+> Thanks. I just don't want to be at home right now. | Gracias. No quiero estar en casa ahorita. | Ofrece pasar la tarde juntos.
++ Do you want to hang out at my place this afternoon? | ¿Quieres venir a mi casa en la tarde? | Apoyo concreto. | come over to my house later; we can hang out this afternoon
+~ My house. | Mi casa. | Ofrece completo.
+- You should go home. | Deberías ir a tu casa. | Ofrece apoyo.
+> Yeah, that would help. Thanks, man. | Sí, eso ayudaría. Gracias, amigo.
+
+## compartir-cuarto-hermano | B2 | 🛏️ | Organiza el cuarto compartido | En el cuarto que compartes con tu hermana
+papel: Vas a compartir cuarto con tu hermana porque llega tu abuela a vivir con ustedes.
+meta: Expresa cómo te sientes, escucha y acuerden reglas de espacio y horarios.
+con: Sister | 👩 | f
+vocab: share = compartir; space = espacio; privacy = privacidad; schedule = horario; respect = respetar
+> So, I guess we're roommates now. | Pues ya somos compañeras de cuarto. | Di que te parece bien por la abuela, aunque te preocupa la privacidad.
++ It's fine for Grandma, but I'm a bit worried about privacy. | Está bien por la abuela, pero me preocupa un poco la privacidad. | Honesta y madura. | i'm happy for grandma but worried about privacy; it's ok but i need some privacy
+~ Privacy. | Privacidad. | Explica cómo te sientes.
+- This is the worst thing ever. | Es lo peor del mundo. | Exageras.
+> Me too, honestly. | Yo también, la verdad. | Propón dividir el cuarto por zonas.
++ What if we divide the room into two zones? | ¿Y si dividimos el cuarto en dos zonas? | Propuesta clara. | let's split the room in two areas; we could each have our own side
+~ Divide. | Dividir. | Explica la idea.
+- I'll take everything, you take the door. | Yo todo, tú la puerta. | No es justo.
+> OK. And what about studying? You like music, I need silence. | Va. ¿Y para estudiar? Tú con música y yo en silencio. | Propón audífonos y horario de silencio.
++ I'll use headphones, and we can have quiet hours from eight to ten. | Uso audífonos y ponemos horas de silencio de ocho a diez. | Solución concreta. | headphones and quiet time eight to ten; i'll wear headphones and we'll keep quiet hours
+~ Headphones. | Audífonos. | Agrega el horario.
+- You study in the kitchen. | Tú estudia en la cocina. | Sean justas.
+> Deal. Anything else? | Trato. ¿Algo más? | Propón tocar antes de tomar cosas de la otra.
++ Let's ask before borrowing each other's things. | Pidamos permiso antes de tomar cosas de la otra. | Regla de respeto. | ask before taking my stuff; we should ask before using each other's things
+~ Ask. | Pedir. | Arma la regla.
+- Everything is mine now. | Todo es mío. | No ayuda.
+> Sounds fair. We can do this. | Me parece justo. Podemos lograrlo.
+
+## cuidar-abuela | B2 | 🩺 | Organiza el cuidado de la abuela | En una junta familiar por videollamada
+papel: Tu abuela necesita cuidados y la familia debe organizarse.
+meta: Propón un calendario, ofrece tu parte y resuelve un desacuerdo.
+con: Cousin Laura | 👩‍💼 | f
+vocab: take care = cuidar; schedule = calendario; shift = turno; appointment = cita; share the load = repartir la carga
+> Grandma needs someone with her every afternoon. Ideas? | La abuela necesita a alguien todas las tardes. ¿Ideas? | Propón un calendario de turnos.
++ Why don't we make a weekly schedule with shifts? | ¿Por qué no hacemos un calendario semanal por turnos? | Propuesta organizada. | let's create a schedule with turns; we could take shifts every week
+~ Schedule. | Calendario. | Explica la idea.
+- My mom can do everything. | Mi mamá puede con todo. | Repartan la carga.
+> Good idea. Which days can you do? | Buena idea. ¿Qué días puedes? | Ofrece martes y jueves después de clases.
++ I can do Tuesdays and Thursdays after school. | Puedo martes y jueves después de clases. | Compromiso concreto. | tuesdays and thursdays work for me; i'll take tuesday and thursday afternoons
+~ Tuesday. | Martes. | Di todos tus días.
+- I'm too busy. | Estoy muy ocupado. | Ofrece algo.
+> I can't do weekends; I work. | Yo no puedo fines; trabajo. | Propón que los fines se turnen los demás primos.
++ Then the rest of the cousins could rotate on weekends. | Entonces los demás primos podrían turnarse los fines. | Resuelves sin culpar. | the others can take turns on weekends; we can rotate the weekends among us
+~ Others. | Otros. | Explica la idea.
+- That's not fair, you always escape. | No es justo, siempre te escapas. | No acuses.
+> What about her doctor's appointments? | ¿Y sus citas médicas? | Propón un chat familiar para avisar citas y quién va.
++ Let's use a family group chat to post appointments and who's taking her. | Usemos un chat familiar para poner las citas y quién la lleva. | Herramienta práctica. | a group chat for appointments and drivers; we can share appointments in a family chat
+~ Chat. | Chat. | Explica para qué.
+- She can take a taxi alone. | Que vaya sola en taxi. | Necesita compañía.
+> Perfect. I'll create the chat and the schedule today. | Perfecto. Hoy creo el chat y el calendario.
+
+## mudarse-solo | B2 | 🏠 | Diles a tus papás que te vas a vivir solo | En la mesa, después de cenar
+papel: Vas a estudiar en otra ciudad y quieres vivir con roomies, no en residencia.
+meta: Explica tu decisión, responde sus dudas sobre dinero y seguridad, y cuida la relación.
+con: Mom | 👩 | f
+vocab: roommates = roomies; dorm = residencia; independent = independiente; expenses = gastos; visit = visitar
+> You said you had news? | ¿Dijiste que tenías noticias? | Di que decidiste vivir con roomies, no en residencia.
++ Yes. I've decided to share an apartment with two classmates instead of living in the dorm. | Sí. Decidí compartir depa con dos compañeros en vez de vivir en la residencia. | Noticia clara. | i'm going to live with two roommates not in the dorm; i decided to rent with classmates
+~ Apartment. | Departamento. | Explica la decisión.
+- I'm leaving, bye. | Me voy, adiós. | Cuida la forma.
+> Why not the dorm? It's safer. | ¿Por qué no la residencia? Es más segura. | Explica que es más barato y que la zona es segura.
++ It's actually cheaper, and the building is in a safe area near campus. | De hecho es más barato y el edificio está en zona segura cerca del campus. | Respondes ambas dudas. | it costs less and it's a safe neighborhood; cheaper and close to campus in a safe area
+~ Cheaper. | Más barato. | Responde también lo de seguridad.
+- Dorms are for babies. | Las residencias son para bebés. | No es argumento.
+> How will you pay for food and bills? | ¿Cómo pagarás comida y servicios? | Di que con tu beca y un trabajo de medio tiempo.
++ With my scholarship and a part-time job on weekends. | Con mi beca y un trabajo de medio tiempo los fines. | Plan realista. | my scholarship plus a weekend job; i'll use the scholarship and work part time
+~ Work. | Trabajar. | Explica todo el plan.
+- You'll send me money, right? | Me mandan dinero, ¿no? | Muestra independencia.
+> I'm just going to miss you. | Es que te voy a extrañar. | Tranquilízala: vendrás seguido y llamarás.
++ I'll miss you too. I'll call you every Sunday and visit every month. | Yo también. Te llamo cada domingo y vengo cada mes. | Cuidas la relación. | i'll call all the time and come home often; i'll visit every month i promise
+~ Me too. | Yo también. | Promete algo concreto.
+- You'll get used to it. | Ya te acostumbrarás. | Muestra cariño.
+> OK. I'm proud of you. | Va. Estoy orgullosa de ti.

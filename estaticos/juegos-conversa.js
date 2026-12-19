@@ -20,7 +20,7 @@ window.RAJuegosConversa = function (H) {
   var D = H.D, el = H.el, panel = H.panel, lee = H.lee, guarda = H.guarda;
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var LIBRO = D.libro || [], SONIDOS = D.muro || [];
-  var SITS = null, quitar = null, rec = null;
+  var SITS = null, TEMAS = [], COMPLETAS = {}, pendAzar = null, quitar = null, rec = null;
   var NIVELES = ["A1", "A2", "B1", "B2", "C1", "C2"];
   var AYUDAS = [["opciones", "Con opciones", "ve 3 respuestas y dice una"], ["pista", "Con pista", "ve la idea en español"], ["libre", "Sin ayuda", "responde lo que se le ocurra"]];
   var cfg = lee("conversa-cfg", null) || { k: "dialogo", id: "", ay: "opciones", vu: 2 };
@@ -41,10 +41,24 @@ window.RAJuegosConversa = function (H) {
   function cargaSits(cb) {
     if (SITS) return cb(SITS);
     if (!D.situaciones) { SITS = []; return cb(SITS); }
+    // Índice de las 300 situaciones (dialogos/indice.json); cada diálogo completo se baja al usarlo (asegura).
     fetch((window.RA_BASE || "") + D.situaciones).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (d) { SITS = d || []; cb(SITS); }).catch(function () { cb(null); });
+      .then(function (d) {
+        SITS = (d && d.lista) || []; TEMAS = (d && d.temas) || [];
+        if (pendAzar) { cfg.id = alAzar(pendAzar.t, cfg.id); pendAzar = null; guarda("conversa-cfg", cfg); }
+        cb(SITS);
+      }).catch(function () { cb(null); });
   }
-  function sitPor(id) { return (SITS || []).filter(function (s) { return s.id === id; })[0] || null; }
+  function meta(id) { return (SITS || []).filter(function (s) { return s.id === id; })[0] || null; }
+  function sitPor(id) { return COMPLETAS[id] || meta(id); }
+  function asegura(id, cb) {
+    var m = meta(id);
+    if (COMPLETAS[id] || !m) return cb(COMPLETAS[id] || null);
+    fetch((window.RA_BASE || "") + "dialogos/" + encodeURIComponent(id) + ".json?v=" + (m.v || "")).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) { COMPLETAS[id] = d; cb(d); }).catch(function () { cb(null); });
+  }
+  function delTema(tema) { return (SITS || []).filter(function (s) { return !tema || s.tema === tema; }); }
+  function alAzar(tema, sin) { var l = delTema(tema).filter(function (s) { return s.id !== sin; }); if (!l.length) l = delTema(tema); return l.length ? l[Math.floor(Math.random() * l.length)].id : ""; }
   function conjunto(id) {
     var m = /^cap-(\d+)$/.exec(id || "");
     if (m) { var c = LIBRO.filter(function (x) { return x.n === +m[1]; })[0]; return c ? { titulo: "📖 Cap. " + c.n + " · " + c.titulo, frases: (c.oraciones || []).map(function (o) { return [o[0], o[1] || ""]; }) } : null; }
@@ -60,7 +74,7 @@ window.RAJuegosConversa = function (H) {
   // Cuántas líneas tiene, más o menos, la actividad (para la barra de avance del docente).
   function totalAprox(s) {
     if (s.c.k === "ronda") return totalRonda(s.c, s.o.length);
-    var sit = sitPor(s.c.id); if (!sit) return 0;
+    var sit = sitPor(s.c.id); if (!sit || !sit.pasos) return 0;
     var n = 0; sit.pasos.forEach(function (p) { n += p.op ? 2 : 1; });
     return n * (s.c.vu || 1);
   }
@@ -75,7 +89,7 @@ window.RAJuegosConversa = function (H) {
       var f = cj.frases[(s.k || 0) % cj.frases.length];
       return { rol: "f", tx: f[0], es: f[1], q: q, ayuda: cj.ayuda };
     }
-    var sit = sitPor(s.c.id), p = sit && sit.pasos[s.paso || 0];
+    var sit = sitPor(s.c.id), p = sit && sit.pasos && sit.pasos[s.paso || 0];
     if (!p) return null;
     if (s.fa === "y") return { rol: "y", paso: p, q: q };
     return { rol: "p", tx: p.di, es: p.es, paso: p, q: q, cierre: !p.op };
@@ -83,7 +97,7 @@ window.RAJuegosConversa = function (H) {
   // Papel de cada alumno en la vuelta actual (solo en conversación con 2 jugadores los papeles son fijos por vuelta).
   function papel(s, uid) {
     if (s.c.k !== "dialogo") return "";
-    var sit = sitPor(s.c.id); if (!sit) return "";
+    var sit = sitPor(s.c.id); if (!sit || !sit.persona) return "";
     var n = s.o.length, i = s.o.indexOf(uid); if (i < 0) return "";
     if (n === 2) return (i + (s.vu || 0)) % 2 === 0 ? sit.persona.emoji + " " + sit.persona.nombre : "🙋 Responde";
     return "Turnos rotan";
@@ -268,15 +282,27 @@ window.RAJuegosConversa = function (H) {
       [["dialogo", "💬 Conversación"], ["ronda", "🎤 Ronda de pronunciación"]].forEach(function (t) {
         tipos.appendChild(boton(t[1], "chip" + (c.k === t[0] ? " activo" : ""), function () {
           if (c.k === t[0]) return; c.k = t[0];
-          c.id = t[0] === "dialogo" ? ((SITS[0] || {}).id || "") : (LIBRO[0] ? "cap-" + LIBRO[0].n : (SONIDOS[0] || {}).id || "");
+          c.id = t[0] === "dialogo" ? ((delTema(c.tema)[0] || SITS[0] || {}).id || "") : (LIBRO[0] ? "cap-" + LIBRO[0].n : (SONIDOS[0] || {}).id || "");
           cambia();
         }));
       });
       cont.appendChild(tipos);
       var sel = el("select", "conv-eq-sel"); sel.setAttribute("aria-label", c.k === "dialogo" ? "Conversación" : "Frases");
       if (c.k === "dialogo") {
+        // Temática: filtra la lista; 🎲 elige una al azar de esa temática (o de todas).
+        if (TEMAS.length) {
+          var filaT = el("div", "conv-eq-temas");
+          var st = el("select", "conv-eq-sel"); st.setAttribute("aria-label", "Temática");
+          var o0 = el("option", null, "Todas las temáticas (" + SITS.length + ")"); o0.value = ""; st.appendChild(o0);
+          TEMAS.forEach(function (x) { var o = el("option", null, x.emoji + " " + x.nombre + " (" + delTema(x.id).length + ")"); o.value = x.id; st.appendChild(o); });
+          st.value = c.tema || "";
+          st.onchange = function () { c.tema = st.value; var m = meta(c.id); if (c.tema && (!m || m.tema !== c.tema)) c.id = (delTema(c.tema)[0] || {}).id || ""; cambia(); };
+          filaT.appendChild(st);
+          filaT.appendChild(boton("🎲 Al azar", "boton-claro chico", function () { c.id = alAzar(c.tema, c.id); cambia(); }));
+          cont.appendChild(filaT);
+        }
         NIVELES.forEach(function (nv) {
-          var propias = SITS.filter(function (s) { return s.nivel === nv; }); if (!propias.length) return;
+          var propias = delTema(c.tema).filter(function (s) { return s.nivel === nv; }); if (!propias.length) return;
           var og = el("optgroup"); og.label = "Nivel " + nv;
           propias.forEach(function (s) { var o = el("option", null, s.emoji + " " + s.titulo); o.value = s.id; og.appendChild(o); });
           sel.appendChild(og);
@@ -334,7 +360,22 @@ window.RAJuegosConversa = function (H) {
     caja.innerHTML = "";
     var cab = el("div", "conv-eq-cab"), jug = el("div", "conv-eq-jug"), chat = el("div", "conv-eq-chat"), zona = el("div", "conv-eq-zona");
     caja.appendChild(cab); caja.appendChild(jug); caja.appendChild(chat); caja.appendChild(zona);
-    quitar = suscribe(function (v) { if (!caja.isConnected) return salir(); if (!v) return; s = v; s.o = lista(s.o); pinta(); });
+    var cargando = "";
+    quitar = suscribe(function (v) {
+      if (!caja.isConnected) return salir(); if (!v) return; s = v; s.o = lista(s.o);
+      // La conversación completa se baja una vez; mientras tanto no se pinta el turno.
+      if (s.estado !== "espera" && s.c && s.c.k === "dialogo" && !COMPLETAS[s.c.id]) {
+        var id = s.c.id; if (cargando === id) return; cargando = id;
+        zona.innerHTML = ""; zona.appendChild(el("p", "nota-reco", "Cargando la conversación…"));
+        return asegura(id, function (d) {
+          cargando = "";
+          if (!caja.isConnected) return;
+          if (!d) { zona.innerHTML = ""; zona.appendChild(el("p", "quiz-explica mal", "No se pudo cargar la conversación. Revisa tu internet y vuelve a entrar.")); return; }
+          if (s) pinta();
+        });
+      }
+      pinta();
+    });
     var reloj = setInterval(function () { if (!caja.isConnected) return clearInterval(reloj); if (s && s.estado === "juego") pintaSalto(); }, 5000);
 
     function soyYo(uid) { return motor.uno || uid === motor.yo; }
@@ -628,13 +669,20 @@ window.RAJuegosConversa = function (H) {
   }
 
   // El docente puede elegir la conversación desde el modo profe (actividad.sit) y el capítulo (actividad.cap).
+  // Modo profe: a.sit = id de la situación, "ronda" (con a.cap), "azar" (una al azar de todas) o "tema:<id>"
+  // (una al azar de esa temática). Al azar, cada celular/equipo sortea la suya una sola vez por envío (a.t).
   if (H.fijaExtra) H.fijaExtra.conversa = function (a) {
     if (a.sit === "ronda" && a.cap) { cfg.k = "ronda"; cfg.id = "cap-" + a.cap; }
+    else if (a.sit === "azar" || /^tema:/.test(a.sit || "")) {
+      var tema = a.sit === "azar" ? "" : a.sit.slice(5);
+      cfg.k = "dialogo"; cfg.tema = tema;
+      if (cfg.az !== a.t) { cfg.az = a.t; if (SITS && SITS.length) cfg.id = alAzar(tema, cfg.id); else pendAzar = { t: tema }; }
+    }
     else if (a.sit) { cfg.k = "dialogo"; cfg.id = a.sit; }
     guarda("conversa-cfg", cfg);
   };
   window.addEventListener("hashchange", salir);
   H.juegos.conversa = conversa;
   // Para pruebas.
-  window.RAConversa = { avanza: avanza, lineaActual: lineaActual, cuentas: cuentas, mejorOpcion: mejorOpcion, carga: cargaSits, sit: sitPor };
+  window.RAConversa = { avanza: avanza, lineaActual: lineaActual, cuentas: cuentas, mejorOpcion: mejorOpcion, carga: cargaSits, sit: sitPor, asegura: asegura, alAzar: alAzar, cfg: function () { return cfg; } };
 };

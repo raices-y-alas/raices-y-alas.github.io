@@ -1,0 +1,461 @@
+# Situaciones en inglés · Tiempo libre y deportes (formato explicado en escuela.txt)
+
+## boletos-cine | A1 | 🎬 | Compra boletos del cine | En la taquilla del cine
+papel: Vas al cine con un amigo.
+meta: Pide dos boletos, elige la función y los asientos.
+con: Cashier | 🧑 | m
+vocab: tickets = boletos; showtime = función; seats = asientos; middle = en medio; popcorn = palomitas
+> Hi! Which movie? | ¡Hola! ¿Qué película? | Pide dos boletos para «Space Kids».
++ Two tickets for Space Kids, please. | Dos boletos para Space Kids, por favor. | Pedido completo. | two tickets for space kids; space kids two tickets please
+~ Space Kids. | Space Kids. | Di cuántos boletos.
+- One popcorn movie. | Una película palomita. | Pide boletos.
+> The 5:00 or the 7:30? | ¿La de las 5:00 o la de las 7:30? | Elige la de las cinco.
++ The five o'clock, please. | La de las cinco, por favor. | Eliges. | five o'clock please; the 5 pm one
+~ Five. | Cinco. | Agrega «please».
+- Midnight. | Medianoche. | Elige una de las dos.
+> Where do you want to sit? | ¿Dónde quieren sentarse? | En medio.
++ In the middle, please. | En medio, por favor. | Claro. | middle seats please; somewhere in the middle
+~ Middle. | Medio. | Completa.
+- On the screen. | En la pantalla. | Elige asiento.
+> That's 140 pesos. | Son 140 pesos. | Paga y pregunta dónde venden palomitas.
++ Here you go. Where can I buy popcorn? | Aquí tiene. ¿Dónde compro palomitas? | Pagas y preguntas. | here's the money where's the popcorn; thanks where do they sell popcorn
+~ Popcorn? | ¿Palomitas? | Arma la pregunta.
+- Is popcorn free? | ¿Las palomitas son gratis? | Pregunta dónde.
+> Over there, on the left. Enjoy the movie! | Allá, a la izquierda. ¡Disfruten la película!
+
+## inscribirse-futbol | A1 | ⚽ | Inscríbete al equipo de fútbol | En la cancha de la escuela, con el entrenador
+papel: Quieres entrar al equipo de fútbol.
+meta: Di que quieres entrar, tu posición y pregunta los días de entrenamiento.
+con: Coach | 🧑‍🏫 | m
+vocab: team = equipo; join = entrar; position = posición; goalkeeper = portero; practice = entrenamiento
+> Hi! Can I help you? | ¡Hola! ¿Te ayudo? | Di que quieres entrar al equipo.
++ I want to join the soccer team. | Quiero entrar al equipo de fútbol. | «Join» = unirse. | i'd like to join the team; can i join the soccer team
+~ Team. | Equipo. | Arma la oración.
+- I want to buy the team. | Quiero comprar el equipo. | Quieres entrar.
+> Great! What position do you play? | ¡Genial! ¿Qué posición juegas? | Portero.
++ I'm a goalkeeper. | Soy portero. | Claro. | i play goalkeeper; goalkeeper
+~ Goal. | Gol. | Se dice «goalkeeper».
+- I play the piano. | Toco el piano. | Di tu posición.
+> We need a goalkeeper! | ¡Necesitamos portero! | Pregunta qué días entrenan.
++ What days do you practice? | ¿Qué días entrenan? | Pregunta clara. | when is practice; which days is practice
+~ Days? | ¿Días? | Arma la pregunta.
+- What days do you sleep? | ¿Qué días duermen? | Pregunta el entrenamiento.
+> Monday and Wednesday at four. | Lunes y miércoles a las cuatro. | Di que ahí estarás.
++ Perfect, I'll be there! | ¡Perfecto, ahí estaré! | Compromiso. | great see you monday; ok i'll come on monday
+~ OK. | Ok. | Confirma.
+- Maybe. | Quizá. | Muestra compromiso.
+> See you Monday! | ¡Nos vemos el lunes!
+
+## invitar-amigo-parque | A1 | 🛹 | Invita a un amigo al parque | Por mensaje de voz
+papel: Quieres ir a patinar al parque el sábado.
+meta: Invita, di la hora y el lugar y confirma.
+con: Sam | 🧒 | m
+vocab: skateboard = patineta; Saturday = sábado; meet = vernos; entrance = entrada; o'clock = en punto
+> Hey! | ¡Hey! | Pregunta si quiere ir a patinar el sábado.
++ Hey! Do you want to go skateboarding on Saturday? | ¡Hey! ¿Quieres ir a patinar el sábado? | Invitación clara. | want to go skating saturday; do you want to skateboard on saturday
+~ Saturday skate? | ¿Sábado patinar? | Arma la pregunta.
+- I'm going alone. | Voy solo. | Invítalo.
+> Sure! What time? | ¡Claro! ¿A qué hora? | A las diez.
++ At ten o'clock. | A las diez. | Claro. | ten o'clock; at ten
+~ Ten. | Diez. | Bien.
+- At ten at night. | A las diez de la noche. | Mejor en la mañana.
+> Where? | ¿Dónde? | En la entrada del parque Sierra de Álica.
++ At the entrance of Sierra de Álica Park. | En la entrada del parque Sierra de Álica. | Lugar preciso. | let's meet at the park entrance; at the entrance of the park
+~ Park. | Parque. | Di dónde exactamente.
+- Somewhere. | Por ahí. | Da el lugar.
+> Cool! See you there. | ¡Va! Nos vemos ahí. | Despídete.
++ See you Saturday! | ¡Nos vemos el sábado! | Natural. | bye see you then; see you saturday
+~ Bye. | Adiós. | Bien.
+- Don't be late or bye. | No llegues tarde o adiós. | Sé amable.
+> Bye! | ¡Adiós!
+
+## gimnasio-inscripcion | A1 | 🏃 | Inscríbete en el gimnasio | En la recepción de un gimnasio
+papel: Quieres hacer ejercicio en un gimnasio cerca de tu casa.
+meta: Pregunta el precio mensual, el horario y si hay clases.
+con: Receptionist | 👩 | f
+vocab: membership = membresía; monthly = mensual; open = abierto; classes = clases; yoga = yoga
+> Hi! Welcome to FitZone. | ¡Hola! Bienvenido a FitZone. | Pregunta cuánto cuesta al mes.
++ Hi! How much is it per month? | ¡Hola! ¿Cuánto cuesta al mes? | Pregunta útil. | how much is the monthly membership; what's the monthly price
+~ Price? | ¿Precio? | Agrega «per month».
+- How much do you weigh? | ¿Cuánto pesa? | Pregunta el precio.
+> Four hundred pesos. | Cuatrocientos pesos. | Pregunta el horario.
++ What time are you open? | ¿A qué hora abren? | Correcto. | what are your hours; when are you open
+~ Open? | ¿Abierto? | Arma la pregunta.
+- What time do you sleep? | ¿A qué hora duerme? | Pregunta el horario.
+> From six a.m. to ten p.m. | De seis de la mañana a diez de la noche. | Pregunta si hay clases de yoga.
++ Do you have yoga classes? | ¿Tienen clases de yoga? | Pregunta clara. | are there yoga classes; do you offer yoga
+~ Yoga? | ¿Yoga? | Completa.
+- Do you have pizza? | ¿Tienen pizza? | Pregunta por clases.
+> Yes, on Tuesdays and Thursdays. | Sí, martes y jueves. | Di que te inscribes.
++ Great, I'd like to sign up. | Genial, me quiero inscribir. | «Sign up». | i want to join; great i'll sign up
+~ OK. | Ok. | Di que te inscribes.
+- I'll think about it for a year. | Lo pienso un año. | Decide.
+> Perfect! Fill out this form. | ¡Perfecto! Llene este formulario.
+
+## concierto-boletos | A2 | 🎸 | Planea ir a un concierto | Con una amiga, en el recreo
+papel: Tu banda favorita viene a la ciudad.
+meta: Cuenta la noticia, invita, habla del precio y acuerden comprar.
+con: Valeria | 👩 | f
+vocab: concert = concierto; band = banda; tickets = boletos; sold out = agotado; online = en línea
+> What's up? You look excited. | ¿Qué pasó? Te ves emocionado. | Di que tu banda favorita viene a la ciudad.
++ My favorite band is coming to the city! | ¡Mi banda favorita viene a la ciudad! | Presente continuo para planes. | my favorite band is playing here; guess what my favorite band is coming
+~ Band come. | Banda venir. | Usa «is coming».
+- I'm tired. | Estoy cansado. | Cuenta la noticia.
+> No way! When? | ¡No manches! ¿Cuándo? | En noviembre, el día 15.
++ On November 15th. | El 15 de noviembre. | Fecha clara. | november fifteenth; on the fifteenth of november
+~ November. | Noviembre. | Agrega el día.
+- Last year. | El año pasado. | Es en el futuro.
+> How much are the tickets? | ¿Cuánto cuestan los boletos? | Unos 800 pesos.
++ About eight hundred pesos. | Unos ochocientos pesos. | Respuesta clara. | around 800; they're about 800 pesos
+~ 800. | 800. | Agrega «about».
+- Free for us. | Gratis para nosotros. | Di el precio.
+> Hmm, that's expensive, but I want to go! | Mmm, es caro, ¡pero quiero ir! | Propón comprarlos en línea hoy antes de que se agoten.
++ Let's buy them online today before they sell out. | Comprémoslos en línea hoy antes de que se agoten. | «Sell out» = agotarse. | we should buy them tonight before they're sold out; let's get them online today
+~ Buy today. | Comprar hoy. | Explica por qué hoy.
+- Let's wait until next year. | Esperemos al otro año. | Se agotan.
+> Deal! I'll ask my parents. | ¡Trato! Les pregunto a mis papás.
+
+## juego-mesa-reglas | A2 | 🎲 | Explica un juego de mesa | En casa, con un amigo nuevo
+papel: Vas a enseñar un juego de cartas a un amigo de intercambio.
+meta: Explica el objetivo, cómo empieza y una regla especial.
+con: Kevin | 🧑 | m
+vocab: cards = cartas; deal = repartir; win = ganar; turn = turno; skip = saltar
+> How do you play this game? | ¿Cómo se juega? | Explica que gana quien se queda sin cartas.
++ The first player with no cards wins. | Gana el primero que se queda sin cartas. | Objetivo claro. | you win when you have no cards left; the goal is to get rid of all your cards
+~ No cards win. | Sin cartas gana. | Arma la oración.
+- Nobody wins. | Nadie gana. | Explica el objetivo.
+> OK. How do we start? | Va. ¿Cómo empezamos? | Di que cada quien recibe siete cartas.
++ Everyone gets seven cards. | Cada quien recibe siete cartas. | «Everyone» + verbo en singular. | we deal seven cards each; each player gets seven cards
+~ Seven. | Siete. | Arma la oración.
+- Everyone gets seven dogs. | Cada quien recibe siete perros. | Cartas.
+> And then? | ¿Y luego? | Di que pones una carta del mismo color o número.
++ On your turn, you play a card of the same color or number. | En tu turno, juegas una carta del mismo color o número. | Regla clara. | match the color or the number; you have to play the same color or number
+~ Same color. | Mismo color. | Agrega el número.
+- You play any card you want. | Juegas cualquiera. | Hay regla.
+> Any special cards? | ¿Hay cartas especiales? | Di que esta hace saltar al siguiente jugador.
++ Yes, this one makes the next player skip a turn. | Sí, esta hace que el siguiente pierda su turno. | «Make + verbo». | this card skips the next player; with this one the next person loses a turn
+~ Skip. | Saltar. | Explica la carta.
+- This one makes you rich. | Esta te hace rico. | Explica la regla real.
+> Got it. Let's play! | Entendido. ¡A jugar!
+
+## clase-baile | A2 | 💃 | Pregunta por clases de baile | En una academia de baile
+papel: Quieres aprender a bailar salsa.
+meta: Pregunta por niveles, horarios, precio y si necesitas pareja.
+con: Dance teacher | 💃 | f
+vocab: beginner = principiante; level = nivel; partner = pareja; shoes = zapatos; trial class = clase de prueba
+> Hi! Interested in dance classes? | ¡Hola! ¿Te interesan clases de baile? | Di que quieres aprender salsa y eres principiante.
++ Yes, I want to learn salsa. I'm a beginner. | Sí, quiero aprender salsa. Soy principiante. | Das contexto. | i'd like salsa classes for beginners; yes salsa i'm a total beginner
+~ Salsa. | Salsa. | Di tu nivel.
+- I want to learn ketchup. | Quiero aprender cátsup. | Salsa es el baile.
+> Beginners meet on Tuesdays at six. | Los principiantes son los martes a las seis. | Pregunta si necesitas pareja.
++ Do I need a partner? | ¿Necesito pareja? | Pregunta útil. | do i have to bring a partner; is a partner required
+~ Partner? | ¿Pareja? | Completa.
+- Do I need a car? | ¿Necesito coche? | Pregunta por pareja.
+> No, we rotate partners in class. | No, cambiamos de pareja en clase. | Pregunta el precio.
++ How much does it cost per month? | ¿Cuánto cuesta al mes? | Correcto. | what's the monthly fee; how much per month
+~ Money? | ¿Dinero? | Arma la pregunta.
+- Is it free if I dance well? | ¿Gratis si bailo bien? | Pregunta el precio.
+> Five hundred pesos. The first class is free. | Quinientos. La primera es gratis. | Di que vendrás a la clase de prueba.
++ Great! I'll come to the trial class on Tuesday. | ¡Genial! Vengo a la clase de prueba el martes. | Compromiso. | i'll try the free class tuesday; see you tuesday for the trial
+~ Tuesday. | Martes. | Arma la oración.
+- I'll only come to free classes. | Solo vengo a las gratis. | Muestra interés.
+> See you then! Wear comfortable shoes. | ¡Nos vemos! Trae zapatos cómodos.
+
+## partido-resultado | A2 | 🏀 | Comenta el partido | En la cafetería, con un compañero
+papel: Ayer jugó tu equipo de básquet de la escuela.
+meta: Cuenta el resultado, quién anotó más y cuándo es el siguiente partido.
+con: Chris | 🧑 | m
+vocab: game = partido; score = marcador; points = puntos; win = ganar; next = siguiente
+> Did you watch the game yesterday? | ¿Viste el partido ayer? | Di que sí, ganaron 58 a 52.
++ Yes! We won fifty-eight to fifty-two. | ¡Sí! Ganamos 58 a 52. | Pasado irregular. | yes we won 58 52; yeah we beat them 58 to 52
+~ We win. | Ganamos. | Usa pasado: «won».
+- No, I was sleeping. | No, estaba dormido. | Sí lo viste.
+> Nice! Who scored the most? | ¡Bien! ¿Quién anotó más? | Ana, con veinte puntos.
++ Ana scored twenty points. | Ana anotó veinte puntos. | Pasado regular. | ana with twenty points; ana she scored 20
+~ Ana. | Ana. | Agrega los puntos.
+- The referee. | El árbitro. | No anota.
+> Wow! When's the next game? | ¡Guau! ¿Cuándo es el siguiente? | El viernes a las cinco.
++ On Friday at five. | El viernes a las cinco. | Claro. | friday at five; it's on friday at 5
+~ Friday. | Viernes. | Agrega la hora.
+- I don't care. | No me importa. | Responde.
+> Want to go together? | ¿Vamos juntos? | Di que sí.
++ Sure! Let's meet at the gym. | ¡Claro! Vemos en el gimnasio. | Propones lugar. | yes meet me at the gym; sure see you at the gym
+~ Yes. | Sí. | Propón dónde verse.
+- No, I go alone. | No, voy solo. | Acepta.
+> Cool! | ¡Va!
+
+## libro-recomendacion | A2 | 📖 | Recomienda un libro | En la biblioteca, con una compañera
+papel: Tu compañera busca algo para leer en vacaciones.
+meta: Recomienda un libro, cuenta de qué trata y por qué te gustó.
+con: Eva | 👧 | f
+vocab: novel = novela; about = sobre; mystery = misterio; exciting = emocionante; borrow = pedir prestado
+> I need a good book for the holidays. Any ideas? | Necesito un buen libro para vacaciones. ¿Ideas? | Recomienda «The Hidden Key».
++ You should read The Hidden Key. | Deberías leer The Hidden Key. | Recomendación con «should». | i recommend the hidden key; try the hidden key
+~ Hidden Key. | Hidden Key. | Usa «You should read…».
+- Don't read, watch TV. | No leas, mejor tele. | Recomienda un libro.
+> What's it about? | ¿De qué trata? | Di que trata de una chica que resuelve un misterio en su escuela.
++ It's about a girl who solves a mystery at her school. | Trata de una chica que resuelve un misterio en su escuela. | «It's about…». | a girl who solves a mystery in her school; it's a mystery about a girl at school
+~ Girl, mystery. | Chica, misterio. | Arma la oración.
+- It's about 300 pages. | Tiene como 300 páginas. | «About» aquí es «de qué trata».
+> Is it good? | ¿Está bueno? | Di que es muy emocionante.
++ Yes, it's really exciting. I read it in three days. | Sí, es muy emocionante. Lo leí en tres días. | Opinión con prueba. | it's very exciting i couldn't stop reading; yes it's super exciting
+~ Good. | Bueno. | Da más detalle.
+- It's boring but read it. | Es aburrido pero léelo. | Contradictorio.
+> Where can I get it? | ¿Dónde lo consigo? | Dile que lo puede pedir prestado aquí.
++ You can borrow it here, in the library. | Lo puedes pedir prestado aquí, en la biblioteca. | Útil. | the library has it; you can borrow it from this library
+~ Library. | Biblioteca. | Arma la oración.
+- Buy it for 2,000 pesos. | Cómpralo en 2,000. | Hay opción gratis.
+> Thanks! I'll get it now. | ¡Gracias! Voy por él.
+
+## campamento-verano | B1 | 🏕️ | Elige un campamento de verano | Con tu mamá, revisando folletos
+papel: Hay dos campamentos de verano y debes elegir uno.
+meta: Compara opciones, da tu preferencia con razones y responde una duda.
+con: Mom | 👩 | f
+vocab: camp = campamento; activities = actividades; outdoors = al aire libre; science = ciencia; prefer = preferir
+> There's a science camp and an outdoor adventure camp. Which one? | Hay uno de ciencia y uno de aventura. ¿Cuál? | Di que prefieres el de ciencia.
++ I'd prefer the science camp. | Preferiría el de ciencia. | «I'd prefer». | i think the science one; i'd rather go to the science camp
+~ Science. | Ciencia. | Arma la oración.
+- Neither, I'll stay on my phone. | Ninguno, me quedo en el celular. | Elige uno.
+> Why? | ¿Por qué? | Di que hacen experimentos y robots.
++ Because they do real experiments and build robots. | Porque hacen experimentos de verdad y construyen robots. | Razón concreta. | they build robots and do experiments; i want to do experiments and robotics
+~ Robots. | Robots. | Arma la razón.
+- Because it's indoors and I hate the sun. | Porque es adentro y odio el sol. | Da una razón positiva.
+> But you love hiking too. | Pero también te encanta caminar. | Reconoce y di que el de ciencia tiene una excursión.
++ True, and the science camp also has one field trip to the mountains. | Cierto, y el de ciencia también tiene una salida a la montaña. | Combinas. | yes and the science camp includes a hiking trip; it also has a trip outdoors
+~ Mountains. | Montaña. | Explica.
+- I hate hiking now. | Ya odio caminar. | No es cierto.
+> How long is it? | ¿Cuánto dura? | Dos semanas, de lunes a viernes.
++ Two weeks, Monday to Friday. | Dos semanas, de lunes a viernes. | Datos claros. | it's two weeks weekdays only; two weeks from monday to friday
+~ Two weeks. | Dos semanas. | Agrega los días.
+- Two years. | Dos años. | Revisa.
+> OK, let's sign you up. | Va, te inscribimos.
+
+## lesion-deporte | B1 | 🤕 | Habla con tu entrenador de una lesión | En el campo de atletismo
+papel: Te duele la rodilla, pero hay una competencia el sábado.
+meta: Explica la molestia, escucha el consejo y propón una alternativa.
+con: Coach Rivera | 🧑‍🏫 | m
+vocab: knee = rodilla; sore = adolorido; injury = lesión; rest = descansar; compete = competir
+> You look like you're limping. What's wrong? | Parece que cojeas. ¿Qué tienes? | Di que te duele la rodilla desde el martes.
++ My knee has been sore since Tuesday. | Me duele la rodilla desde el martes. | Presente perfecto con «since». | my knee hurts since tuesday; i've had knee pain since tuesday
+~ Knee. | Rodilla. | Arma la oración.
+- Nothing, I'm perfect. | Nada, estoy perfecto. | Sé honesto.
+> Does it hurt when you run? | ¿Te duele al correr? | Di que sí, sobre todo en bajadas.
++ Yes, especially when I run downhill. | Sí, sobre todo cuando corro en bajada. | Detalle útil. | mostly going downhill; yes especially downhill
+~ Yes. | Sí. | Agrega cuándo.
+- Only when I sleep. | Solo cuando duermo. | Responde en serio.
+> I think you should rest this week. | Creo que deberías descansar esta semana. | Di que no quieres perderte la competencia.
++ But I don't want to miss the competition on Saturday. | Pero no me quiero perder la competencia del sábado. | Expresas tu preocupación. | i really want to compete saturday; i don't want to miss saturday's race
+~ Saturday. | Sábado. | Explica.
+- I'll run anyway. | Corro de todos modos. | Escucha al entrenador.
+> A worse injury could keep you out for months. | Una lesión peor te sacaría meses. | Propón ayudar al equipo sin correr.
++ You're right. Could I help the team in another way that day? | Tiene razón. ¿Puedo ayudar al equipo de otra forma ese día? | Alternativa madura. | ok can i help with timing or something; i'll rest but can i still help the team
+~ Help. | Ayudar. | Arma la pregunta.
+- Then I quit the team. | Entonces me salgo. | Exagerado.
+> Sure, you can help with timing. And see a doctor. | Claro, ayuda a tomar tiempos. Y ve al doctor.
+
+## videojuego-amigos | B1 | 🎮 | Organiza una tarde de videojuegos | Por mensaje, con tus amigos
+papel: Quieres organizar un torneo de videojuegos en tu casa.
+meta: Propón el plan, organiza quién trae qué y pon reglas para que sea justo.
+con: Bruno | 🧑 | m
+vocab: tournament = torneo; controller = control; snacks = botanas; rules = reglas; take turns = turnarse
+> What's the plan for Saturday? | ¿Cuál es el plan del sábado? | Propón un torneo en tu casa.
++ How about a video game tournament at my place? | ¿Qué tal un torneo de videojuegos en mi casa? | Propuesta natural. | let's do a gaming tournament at my house; what about a tournament at my place
+~ Tournament. | Torneo. | Arma la propuesta.
+- I'm busy. | Estoy ocupado. | Tú lo organizas.
+> Sounds fun! What should I bring? | ¡Suena divertido! ¿Qué llevo? | Pide que traiga su control y botanas.
++ Bring your controller and some snacks. | Trae tu control y unas botanas. | Petición clara. | your controller and snacks please; can you bring a controller and chips
+~ Controller. | Control. | Agrega algo más.
+- Bring your TV. | Trae tu tele. | Mucho pedir.
+> How many people? | ¿Cuántos? | Seis.
++ Six of us, so we'll play in pairs. | Seis, así que jugamos por parejas. | Organizas. | six people we'll play in teams of two; there are six so pairs
+~ Six. | Seis. | Explica cómo jugarán.
+- Fifty. | Cincuenta. | No caben.
+> What about the rules? | ¿Y las reglas? | Propón que el que pierde pase el control.
++ Whoever loses passes the controller, so everyone plays. | El que pierde pasa el control, así todos juegan. | Regla justa. | the loser passes the controller; we take turns so everyone plays
+~ Lose pass. | Perder pasar. | Explica.
+- I always play, you watch. | Yo juego, ustedes ven. | Sé justo.
+> Fair. See you Saturday! | Justo. ¡Nos vemos el sábado!
+
+## voluntario-maraton | B1 | 🏅 | Ayuda en un maratón | En un puesto de hidratación de una carrera
+papel: Eres voluntario en un maratón y un corredor extranjero se acerca.
+meta: Ofrece agua, informa dónde está el siguiente puesto y anímalo.
+con: Runner | 🏃‍♀️ | f
+vocab: water station = puesto de agua; electrolyte = electrolitos; kilometer = kilómetro; medical tent = carpa médica; keep going = sigue
+> Water, please! | ¡Agua, por favor! | Ofrece agua o electrolitos.
++ Here you go! Water or electrolyte drink? | ¡Aquí tiene! ¿Agua o electrolitos? | Ofreces opciones. | water or sports drink; here's water would you like electrolytes
+~ Water. | Agua. | Ofrece opciones.
+- Buy it at the store. | Cómprela en la tienda. | Eres voluntario.
+> Electrolytes. How far is the next station? | Electrolitos. ¿A qué distancia está el siguiente puesto? | A tres kilómetros.
++ It's three kilometers ahead. | Está a tres kilómetros. | Claro. | three kilometers from here; the next one is in three kilometers
+~ Three. | Tres. | Agrega «kilometers».
+- I don't know, good luck. | No sé, suerte. | Da la información.
+> I feel a little dizzy. | Me siento un poco mareada. | Dile dónde está la carpa médica.
++ There's a medical tent right behind me, if you need it. | Hay una carpa médica aquí detrás, si la necesita. | Información de seguridad. | the medical tent is behind me; if you feel bad there's a medical tent here
+~ Doctor there. | Doctor allá. | Arma la oración.
+- Just keep running. | Siga corriendo. | Puede ser peligroso.
+> No, I'm OK now. Thanks! | No, ya estoy bien. ¡Gracias! | Anímala.
++ You're doing great! Keep going! | ¡Lo está haciendo muy bien! ¡Siga! | Ánimo. | almost there keep going; you can do it
+~ Go! | ¡Vamos! | Anima con más.
+- You look tired. | Se ve cansada. | Anímala.
+> Thanks! | ¡Gracias!
+
+## museo-guia-audio | B1 | 🎧 | Pide una audioguía | En la entrada de un museo de arte
+papel: Visitas un museo y quieres entender mejor las obras.
+meta: Pide audioguía en inglés, pregunta por la exposición especial y por fotos.
+con: Museum staff | 👨‍💼 | m
+vocab: audio guide = audioguía; exhibition = exposición; flash = flash; deposit = depósito; floor = piso
+> Welcome! Tickets? | ¡Bienvenido! ¿Boletos? | Pide un boleto y una audioguía en inglés.
++ One ticket and an audio guide in English, please. | Un boleto y una audioguía en inglés, por favor. | Pedido completo. | one adult ticket and an english audio guide; a ticket and an audio guide in english
+~ Audio guide. | Audioguía. | Pide todo.
+- One picture of the museum. | Una foto del museo. | Pide boleto.
+> The audio guide needs a deposit; your ID is fine. | La audioguía pide depósito; con tu identificación basta. | Acepta y pregunta por la exposición especial.
++ Sure, here's my ID. Is the special exhibition included? | Claro, aquí está. ¿La exposición especial está incluida? | Pregunta útil. | here's my id is the special exhibit included; is the temporary exhibition included
+~ Exhibition? | ¿Exposición? | Arma la pregunta.
+- Can I keep the audio guide? | ¿Me quedo la audioguía? | Pregunta por la exposición.
+> Yes, it's on the third floor. | Sí, está en el tercer piso. | Pregunta si se permiten fotos.
++ Am I allowed to take photos? | ¿Se permiten fotos? | Pregunta por reglas. | can i take pictures; are photos allowed
+~ Photos? | ¿Fotos? | Completa.
+- Can I touch the paintings? | ¿Puedo tocar los cuadros? | No se puede.
+> Yes, but without flash. | Sí, pero sin flash. | Agradece.
++ Got it. Thank you! | Entendido. ¡Gracias! | Cierre. | ok no flash thanks; thank you
+~ OK. | Ok. | Agradece.
+- Flash is better. | Con flash es mejor. | Daña las obras.
+> Enjoy your visit! | ¡Disfrute su visita!
+
+## club-lectura-debate | B2 | 📚 | Opina en un club de lectura | En un club de lectura en la biblioteca
+papel: Leyeron una novela y no estás de acuerdo con el final.
+meta: Da tu opinión con argumentos, responde una crítica y propone otro final.
+con: Club member | 🧑‍🦳 | m
+vocab: ending = final; character = personaje; predictable = predecible; convincing = convincente; twist = giro
+> So, what did everyone think of the ending? | ¿Y qué les pareció el final? | Di que te decepcionó un poco.
++ Honestly, I found the ending a bit disappointing. | La verdad, el final me decepcionó un poco. | Opinión matizada. | to be honest i was disappointed by the ending; i didn't love the ending
+~ Bad ending. | Final malo. | Suaviza y da opinión.
+- It was the worst book ever. | El peor libro. | Exageras.
+> Really? Why? | ¿En serio? ¿Por qué? | Di que el personaje cambió de repente sin razón.
++ The main character changed suddenly, and it wasn't convincing. | El protagonista cambió de repente y no fue convincente. | Argumento literario. | the character's change felt sudden and unconvincing; it wasn't believable that she changed so fast
+~ Character change. | Personaje cambio. | Explica.
+- Because I don't like reading. | Porque no me gusta leer. | Argumenta sobre el libro.
+> But maybe the author wanted to surprise us. | Pero quizá el autor quiso sorprendernos. | Reconoce y di que un giro necesita pistas antes.
++ Maybe, but a good twist needs some clues earlier in the story. | Quizá, pero un buen giro necesita pistas antes en la historia. | Respondes con criterio. | surprises work better with clues before; a twist should be set up earlier
+~ Clues. | Pistas. | Explica.
+- No, the author is bad. | No, el autor es malo. | Argumenta.
+> Fair. How would you end it? | Justo. ¿Cómo lo terminarías? | Propón que ella elija quedarse en el pueblo.
++ I'd have her stay in the village and fix things with her brother. | Haría que se quedara en el pueblo y se arreglara con su hermano. | Propuesta creativa. | she should stay and make peace with her brother; i'd end it with her staying in the village
+~ Stay. | Quedarse. | Explica.
+- Everyone dies. | Todos mueren. | Propón algo coherente.
+> Interesting! That would close the family story. | ¡Interesante! Cerraría la historia familiar.
+
+## deporte-equipo-capitan | B2 | 🏐 | Habla como capitán del equipo | En el vestidor, después de perder un partido
+papel: Eres capitán y tu equipo perdió. Hay tensión entre compañeros.
+meta: Reconoce la derrota, evita culpar, identifica qué mejorar y motiva.
+con: Teammate | 🧑 | m
+vocab: defeat = derrota; blame = culpar; improve = mejorar; communication = comunicación; bounce back = recuperarse
+> We lost because Carlos missed every serve. | Perdimos porque Carlos falló todos los saques. | Di que perdieron como equipo, no por una persona.
++ We lost as a team, not because of one person. | Perdimos como equipo, no por una persona. | Liderazgo. | it's a team loss not one person's fault; we all lost together
+~ Team. | Equipo. | Explica.
+- Yeah, Carlos is terrible. | Sí, Carlos es pésimo. | No culpes.
+> Then what went wrong? | ¿Entonces qué salió mal? | Di que la comunicación en defensa falló.
++ Our communication in defense wasn't good. We kept crashing into each other. | La comunicación en defensa no fue buena. Chocábamos entre nosotros. | Análisis concreto. | we didn't talk enough on defense; our defense communication failed
+~ Defense. | Defensa. | Explica.
+- The referee hated us. | El árbitro nos odiaba. | Busca causas propias.
+> So what do we do? | ¿Y qué hacemos? | Propón practicar llamar la pelota en voz alta.
++ Let's practice calling the ball out loud in every drill. | Practiquemos gritar «mía» en cada ejercicio. | Mejora concreta. | we should practice calling the ball; let's always call it out loud in practice
+~ Practice. | Practicar. | Di qué practicar.
+- Let's quit volleyball. | Dejemos el voleibol. | Motiva.
+> OK. And Carlos? | Va. ¿Y Carlos? | Propón ayudarlo con saques extra después del entrenamiento.
++ I'll stay after practice to work on serves with him. | Me quedo después del entreno a practicar saques con él. | Apoyas en vez de culpar. | i'll practice serves with him after training; we can help him with extra serves
+~ Help. | Ayudar. | Explica cómo.
+- He should leave the team. | Que se salga. | Apoya.
+> That's what a captain does. Next game, we bounce back. | Eso hace un capitán. El próximo, nos levantamos.
+
+## festival-cine-voluntario | B2 | 🎞️ | Presenta una película en un festival | En un cineclub escolar, frente al público
+papel: Presentas una película corta hecha por tu grupo.
+meta: Presenta la obra, explica el tema, responde una pregunta y agradece.
+con: Audience member | 🧑‍🎨 | f
+vocab: short film = cortometraje; theme = tema; filmed = filmado; budget = presupuesto; behind the scenes = detrás de cámaras
+> Please introduce your film. | Por favor presenta tu película. | Di que es un corto de diez minutos sobre el agua en Zacatecas.
++ This is a ten-minute short film about water scarcity in Zacatecas. | Es un cortometraje de diez minutos sobre la escasez de agua en Zacatecas. | Presentación clara. | it's a short film about the lack of water in zacatecas; a ten minute film about water shortage
+~ Water film. | Película agua. | Arma la presentación.
+- It's a movie. Watch it. | Es una película. Véanla. | Preséntala.
+> Why did you choose that theme? | ¿Por qué ese tema? | Di que en tu colonia hay días sin agua.
++ In my neighborhood, there are days without water, so it's personal for us. | En mi colonia hay días sin agua, así que es algo personal. | Razón auténtica. | we live it some days we have no water; it affects our neighborhood directly
+~ No water days. | Días sin agua. | Explica.
+- Because it was easy. | Porque era fácil. | Da una razón real.
+> How did you film it with no budget? | ¿Cómo lo filmaron sin presupuesto? | Con celulares y luz natural.
++ We filmed everything on our phones, using natural light. | Filmamos todo con celulares y luz natural. | Detalle técnico. | phones and daylight; we used our phones and natural light
+~ Phones. | Celulares. | Agrega la luz.
+- We stole a camera. | Robamos una cámara. | ¡No!
+> Impressive. What's next for your group? | Impresionante. ¿Qué sigue para el grupo? | Di que lo mandarán a un concurso estatal.
++ We're submitting it to a state film contest next month. | Lo vamos a mandar a un concurso estatal el próximo mes. | Plan futuro. | we'll enter a state contest; we're sending it to a contest next month
+~ Contest. | Concurso. | Explica.
+- Nothing, we're done. | Nada, ya. | Comparte planes.
+> Good luck! Thank you for sharing your work. | ¡Suerte! Gracias por compartir su trabajo.
+
+## alpinismo-plan | B2 | 🧗 | Planea una caminata de montaña | En una reunión con tu grupo de excursionismo
+papel: Planean subir un cerro alto y hay pronóstico de tormenta.
+meta: Revisa el plan, plantea el riesgo, propone alternativas y lleguen a una decisión segura.
+con: Group leader | 🧑‍🦰 | m
+vocab: forecast = pronóstico; storm = tormenta; summit = cumbre; postpone = posponer; gear = equipo
+> So, we leave at six on Saturday for the summit. | Salimos el sábado a las seis a la cumbre. | Menciona el pronóstico de tormenta.
++ Have you checked the forecast? There's a storm warning for Saturday afternoon. | ¿Revisaste el pronóstico? Hay alerta de tormenta el sábado en la tarde. | Planteas el riesgo. | there's a storm forecast for saturday; the forecast says storms in the afternoon
+~ Storm. | Tormenta. | Explica.
+- I love storms, let's go. | Me encantan, vamos. | Peligroso.
+> We'll be down before the afternoon. | Bajaremos antes de la tarde. | Di que con niños en el grupo será lento.
++ With beginners in the group, we'll probably be slower than planned. | Con principiantes en el grupo, seguramente iremos más lento. | Argumento realista. | beginners will slow us down; we usually take longer with new people
+~ Slow. | Lento. | Explica.
+- I'm fast, they can stay. | Yo soy rápido, que se queden. | Piensa en el grupo.
+> Hmm. So what do you suggest? | Mmm. ¿Qué sugieres? | Propón posponer o elegir una ruta más corta.
++ We could postpone a week, or take the shorter trail and turn back by noon. | Posponer una semana o tomar la ruta corta y regresar al mediodía. | Dos alternativas. | let's move it a week or do the short trail; either postpone or choose a shorter route
+~ Postpone. | Posponer. | Da opciones.
+- Cancel hiking forever. | Cancelar para siempre. | Exagerado.
+> Let's ask the group. Which do you prefer? | Preguntemos. ¿Qué prefieres tú? | Prefieres posponer para hacer la cumbre seguros.
++ I'd rather postpone, so we can reach the summit safely. | Prefiero posponer para llegar a la cumbre con seguridad. | Decisión segura. | postpone and do it safely; i'd prefer waiting a week
+~ Postpone. | Posponer. | Explica por qué.
+- Whatever. | Lo que sea. | Participa.
+> Agreed. Next Saturday it is. | De acuerdo. El próximo sábado.
+
+## streaming-serie | B2 | 📺 | Convence a un amigo de ver una serie | En el camión, de regreso de la escuela
+papel: Quieres que tu amigo vea tu serie favorita, pero a él no le gustan las de ciencia ficción.
+meta: Presenta la serie, responde su objeción y lo convences de probar un episodio.
+con: Omar | 🧑 | m
+vocab: series = serie; sci-fi = ciencia ficción; episode = episodio; plot = trama; give it a try = darle una oportunidad
+> What are you watching these days? | ¿Qué estás viendo estos días? | Di «Orbit Station» y que es increíble.
++ Orbit Station. It's honestly one of the best series I've seen. | Orbit Station. Es de las mejores series que he visto. | Superlativo + presente perfecto. | i'm watching orbit station it's amazing; orbit station it's one of the best
+~ Orbit Station. | Orbit Station. | Agrega tu opinión.
+- Nothing. | Nada. | Recomienda.
+> Isn't that sci-fi? I don't really like sci-fi. | ¿No es de ciencia ficción? No me gusta. | Di que es más sobre las relaciones entre personajes.
++ It is, but it's really more about the relationships between the characters. | Sí, pero en realidad trata más de las relaciones entre personajes. | Respondes la objeción. | it's sci fi but it's mostly about the people; the story is about the characters not the spaceships
+~ Characters. | Personajes. | Explica.
+- You're wrong, sci-fi is the best. | Estás mal, es lo mejor. | Respeta su gusto.
+> Hmm. What's the plot? | Mmm. ¿De qué trata? | Di que una tripulación debe decidir a quién salvar cuando falla la estación.
++ A crew has to decide who to save when their station starts failing. | Una tripulación debe decidir a quién salvar cuando su estación empieza a fallar. | Trama sin spoilers. | when the station breaks the crew must choose who to save; it's about a crew facing a hard choice
+~ Space problem. | Problema espacial. | Explica la trama.
+- Everybody dies at the end. | Al final todos mueren. | ¡Spoiler!
+> That sounds intense. | Suena intenso. | Propón que pruebe solo el primer episodio.
++ Just give the first episode a try. If you don't like it, I'll stop insisting. | Dale una oportunidad al primer episodio. Si no te gusta, ya no insisto. | Propuesta de bajo riesgo. | watch one episode if you hate it fine; try the first episode just one
+~ Watch one. | Ve uno. | Propón con condición.
+- You have to watch all of it. | Tienes que ver todo. | Mucha presión.
+> Deal. I'll watch it tonight. | Trato. La veo hoy en la noche.
+
+## alberca-publica | A1 | 🏊 | Ve a la alberca pública | En la entrada de una alberca municipal
+papel: Quieres nadar una tarde en la alberca de tu ciudad.
+meta: Pregunta el precio, si necesitas gorra y dónde están los vestidores.
+con: Lifeguard | 🛟 | m
+vocab: pool = alberca; swim cap = gorra de natación; locker room = vestidores; lane = carril; shower = regadera
+> Hi! Are you here to swim? | ¡Hola! ¿Vienes a nadar? | Di que sí y pregunta cuánto cuesta.
++ Yes. How much is it? | Sí. ¿Cuánto cuesta? | Claro. | yes how much does it cost; yes what's the price
+~ Yes. | Sí. | Pregunta el precio.
+- No, I'm here to sleep. | No, vengo a dormir. | Vienes a nadar.
+> Thirty pesos. | Treinta pesos. | Pregunta si necesitas gorra.
++ Do I need a swim cap? | ¿Necesito gorra? | Pregunta útil. | is a swim cap required; do i have to wear a cap
+~ Cap? | ¿Gorra? | Completa.
+- Do I need a car? | ¿Necesito coche? | Gorra.
+> Yes, you can buy one here. | Sí, aquí venden. | Pregunta dónde están los vestidores.
++ Where's the locker room? | ¿Dónde están los vestidores? | Correcto. | where can i change; where are the locker rooms
+~ Change where? | ¿Cambiar dónde? | Usa «locker room».
+- Where's the beach? | ¿Dónde está la playa? | Es alberca.
+> On the right. Shower before you swim! | A la derecha. ¡Báñate antes de nadar! | Di que está bien y agradece.
++ OK, thank you! | ¡Va, gracias! | Cierre. | sure thanks; ok thanks a lot
+~ OK. | Ok. | Agradece.
+- I don't like showers. | No me gustan las regaderas. | Es regla.
+> Have fun! | ¡Diviértete!

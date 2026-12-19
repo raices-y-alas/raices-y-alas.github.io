@@ -1,0 +1,438 @@
+# Situaciones en inglés · Trabajo (formato explicado en escuela.txt)
+
+## primer-dia-trabajo | A1 | 👋 | Tu primer día de trabajo | En una tienda, con tu nueva jefa
+papel: Hoy empiezas a trabajar medio tiempo en una tienda.
+meta: Preséntate, pregunta tu horario y qué vas a hacer hoy.
+con: Manager | 👩‍💼 | f
+vocab: boss = jefe; schedule = horario; shift = turno; uniform = uniforme; today = hoy
+> Hi! You must be the new employee. | ¡Hola! Tú debes ser el nuevo empleado. | Di que sí y tu nombre.
++ Yes, I'm Iván. Nice to meet you. | Sí, soy Iván. Mucho gusto. | Presentación completa. | yes my name is ivan nice to meet you; hi i'm ivan
+~ Yes. Iván. | Sí. Iván. | Agrega «Nice to meet you».
+- Yes, where's my money? | Sí, ¿dónde está mi dinero? | Preséntate primero.
+> Nice to meet you, Iván. Here's your uniform. | Mucho gusto, Iván. Aquí está tu uniforme. | Agradece y pregunta tu horario.
++ Thank you. What's my schedule? | Gracias. ¿Cuál es mi horario? | Pregunta útil. | thanks what are my hours; thank you what time do i work
+~ Schedule? | ¿Horario? | Agradece y pregunta.
+- I don't like the color. | No me gusta el color. | Agradece.
+> Monday to Friday, from four to eight. | De lunes a viernes, de cuatro a ocho. | Pregunta qué harás hoy.
++ What do I do today? | ¿Qué hago hoy? | Pregunta directa. | what should i do today; what's my job today
+~ Today? | ¿Hoy? | Arma la pregunta.
+- Can I go home? | ¿Me puedo ir? | Acabas de llegar.
+> Today you put prices on the new products. | Hoy pones precios a los productos nuevos. | Di que está bien y que estás listo.
++ OK, I'm ready! | ¡Va, estoy listo! | Actitud positiva. | sure i'm ready; ok let's start
+~ OK. | Ok. | Muestra ánimo.
+- That's boring. | Qué aburrido. | Mala actitud.
+> Great. Let's go! | Genial. ¡Vamos!
+
+## llegar-tarde-trabajo | A1 | ⏱️ | Avisa que llegas tarde | Por teléfono, con tu jefe
+papel: Hay mucho tráfico y vas a llegar tarde al trabajo.
+meta: Avisa, explica por qué y di a qué hora llegas.
+con: Boss | 👨‍💼 | m
+vocab: late = tarde; traffic = tráfico; sorry = perdón; minutes = minutos; arrive = llegar
+> Hello? | ¿Bueno? | Saluda y di que vas a llegar tarde.
++ Hi, it's Ana. I'm going to be late. | Hola, soy Ana. Voy a llegar tarde. | «Going to» para lo que ya sabes. | hello this is ana i'll be late; hi it's ana sorry i'm running late
+~ Ana. Late. | Ana. Tarde. | Arma la oración.
+- Hi, I'm already there. | Hola, ya estoy ahí. | No es cierto.
+> What happened? | ¿Qué pasó? | Di que hay mucho tráfico.
++ There's a lot of traffic. | Hay mucho tráfico. | Explicación clara. | the traffic is really bad; there's heavy traffic
+~ Traffic. | Tráfico. | Arma la oración.
+- I was sleeping. | Estaba dormida. | Di la causa real.
+> What time will you arrive? | ¿A qué hora llegas? | En veinte minutos.
++ In about twenty minutes. | En unos veinte minutos. | «In» + tiempo. | twenty minutes; i'll be there in twenty minutes
+~ Twenty. | Veinte. | Agrega «minutes».
+- Tomorrow. | Mañana. | Llegas hoy.
+> OK, thanks for calling. | Va, gracias por avisar. | Pide perdón.
++ I'm really sorry. See you soon. | Perdón de verdad. Nos vemos pronto. | Disculpa sincera. | sorry about this see you soon; i'm sorry i'll be there soon
+~ Sorry. | Perdón. | Agrega una despedida.
+- Not my fault. | No es mi culpa. | Discúlpate igual.
+> Don't worry. Drive safely. | No te preocupes. Maneja con cuidado.
+
+## cafeteria-cajero | A1 | 🧑‍🍳 | Atiende a un cliente | Trabajas en la caja de una cafetería
+papel: Trabajas en una cafetería y llega un cliente extranjero.
+meta: Saluda, toma la orden, di el precio y despídete.
+con: Customer | 🧔 | m
+vocab: order = orden; size = tamaño; small = chico; total = total; receipt = recibo
+> Hi! | ¡Hola! | Saluda y pregunta qué desea.
++ Hi! What can I get you? | ¡Hola! ¿Qué le sirvo? | Frase típica de servicio. | hello what would you like; hi what can i get for you
+~ What want? | ¿Qué quiere? | Usa «What can I get you?».
+- What do you want, man? | ¿Qué quieres, güey? | Muy informal para un cliente.
+> A coffee, please. | Un café, por favor. | Pregunta qué tamaño.
++ What size? Small, medium or large? | ¿De qué tamaño? ¿Chico, mediano o grande? | Ofreces opciones. | what size would you like; small medium or large
+~ Size? | ¿Tamaño? | Ofrece opciones.
+- What color? | ¿De qué color? | Pregunta el tamaño.
+> Medium, please. | Mediano, por favor. | Di que son cuarenta pesos.
++ That's forty pesos, please. | Son cuarenta pesos, por favor. | Precio claro. | forty pesos please; your total is forty pesos
+~ Forty. | Cuarenta. | Agrega «pesos, please».
+- That's four hundred. | Son cuatrocientos. | Es caro de más.
+> Here you go. | Aquí tiene. | Agradece y dile que tenga buen día.
++ Thank you! Have a nice day! | ¡Gracias! ¡Que tenga buen día! | Cierre profesional. | thanks enjoy your coffee; thank you have a good day
+~ Thanks. | Gracias. | Agrega un buen deseo.
+- Next! | ¡Siguiente! | Muy cortante.
+> You too! | ¡Igualmente!
+
+## voluntariado-refugio | A1 | 🐕 | Sé voluntario en un refugio | En un refugio de animales
+papel: Quieres ayudar los sábados en un refugio de perros.
+meta: Di que quieres ser voluntario, cuándo puedes y qué te gusta hacer.
+con: Shelter worker | 👩 | f
+vocab: volunteer = voluntario; shelter = refugio; walk = pasear; feed = alimentar; Saturday = sábado
+> Hello! Can I help you? | ¡Hola! ¿Te ayudo? | Di que quieres ser voluntario.
++ Hi, I want to be a volunteer. | Hola, quiero ser voluntario. | Claro. | hi i'd like to volunteer here; i want to volunteer
+~ Volunteer. | Voluntario. | Arma la oración.
+- Hi, I want a cat. | Hola, quiero un gato. | Quieres ayudar.
+> Great! When can you come? | ¡Genial! ¿Cuándo puedes venir? | Los sábados en la mañana.
++ On Saturday mornings. | Los sábados en la mañana. | «On» con días. | saturday mornings; i can come on saturdays in the morning
+~ Saturday. | Sábado. | Agrega la mañana.
+- Never. | Nunca. | Di cuándo.
+> What do you like to do? | ¿Qué te gusta hacer? | Pasear y dar de comer a los perros.
++ I like walking and feeding the dogs. | Me gusta pasear y dar de comer a los perros. | Gerundios después de «like». | walking the dogs and feeding them; i like to walk and feed dogs
+~ Dogs. | Perros. | Di qué actividad.
+- I like sleeping. | Me gusta dormir. | Di algo útil.
+> Perfect. Can you come this Saturday at nine? | Perfecto. ¿Puedes este sábado a las nueve? | Di que sí.
++ Yes, see you on Saturday! | ¡Sí, nos vemos el sábado! | Confirmas. | sure see you then; yes i'll be here at nine
+~ Yes. | Sí. | Agrega una despedida.
+- Maybe, maybe not. | Quizá sí, quizá no. | Confirma.
+> See you! Thank you for helping. | ¡Nos vemos! Gracias por ayudar.
+
+## pedir-dia-libre | A2 | 📅 | Pide un día libre | En la oficina de tu jefa
+papel: Tu hermana se gradúa el viernes y quieres faltar al trabajo.
+meta: Pide el día, explica la razón y ofrece cubrir otro turno.
+con: Manager | 👩‍💼 | f
+vocab: day off = día libre; graduation = graduación; cover = cubrir; shift = turno; instead = en su lugar
+> Hi. Do you need something? | Hola. ¿Necesitas algo? | Pregunta si puedes tener el viernes libre.
++ Could I have Friday off, please? | ¿Me podría dar el viernes libre? | Petición cortés. | is it possible to take friday off; can i have friday off
+~ Friday free? | ¿Viernes libre? | Usa «Could I have… off?».
+- I'm not coming Friday. | El viernes no vengo. | Pide, no avises.
+> Why? | ¿Por qué? | Di que es la graduación de tu hermana.
++ It's my sister's graduation. | Es la graduación de mi hermana. | Razón clara. | my sister is graduating; it's my sister's graduation ceremony
+~ Sister. | Hermana. | Arma la razón.
+- I just don't want to work. | No quiero trabajar. | Da la razón real.
+> We're very busy on Fridays. | Los viernes estamos muy ocupados. | Ofrece trabajar el sábado en su lugar.
++ I can work on Saturday instead. | Puedo trabajar el sábado en su lugar. | Solución justa. | i could cover a saturday shift; i'll work saturday instead
+~ Saturday. | Sábado. | Ofrece completo.
+- That's your problem. | Es su problema. | Ofrece una solución.
+> OK, that works. Congratulations to your sister! | Va, funciona. ¡Felicidades a tu hermana! | Agradece.
++ Thank you so much! I'll tell her. | ¡Muchas gracias! Le digo. | Cierre cálido. | thanks a lot i'll let her know; thank you
+~ Thanks. | Gracias. | Bien.
+- Finally. | Por fin. | Grosero.
+> Enjoy the ceremony! | ¡Disfruta la ceremonia!
+
+## explicar-trabajo | A2 | 💼 | Explica en qué trabajas | En una fiesta, con una persona nueva
+papel: Trabajas medio tiempo en un taller de bicicletas.
+meta: Di dónde trabajas, qué haces y qué te gusta de tu trabajo.
+con: Emma | 👩‍🦰 | f
+vocab: part-time = medio tiempo; repair = reparar; customers = clientes; enjoy = disfrutar; tools = herramientas
+> So, what do you do? | ¿Y a qué te dedicas? | Di que estudias y trabajas medio tiempo en un taller de bicis.
++ I'm a student, and I work part-time at a bike shop. | Soy estudiante y trabajo medio tiempo en un taller de bicis. | Respuesta completa. | i study and work part time in a bike shop; i'm a student with a part time job at a bike shop
+~ Student. Bikes. | Estudiante. Bicis. | Arma la oración.
+- I do nothing. | No hago nada. | Responde con tu situación.
+> Cool! What do you do there? | ¡Qué padre! ¿Qué haces ahí? | Di que reparas bicis y atiendes clientes.
++ I repair bikes and help customers. | Reparo bicis y atiendo clientes. | Presente simple de rutina. | i fix bikes and talk to customers; i repair bikes and help the customers
+~ Fix bikes. | Arreglo bicis. | Agrega otra tarea.
+- I ride bikes all day. | Ando en bici todo el día. | Di tu trabajo real.
+> Do you like it? | ¿Te gusta? | Di que sí, te gusta usar las herramientas.
++ Yes, I really enjoy working with tools. | Sí, me gusta mucho trabajar con herramientas. | «Enjoy» + gerundio. | yes i love using tools; i like it i enjoy fixing things
+~ Yes. | Sí. | Di por qué.
+- No, I hate bikes. | No, odio las bicis. | Raro para tu trabajo.
+> That's great. I need someone to fix my bike! | ¡Genial! ¡Necesito quien arregle mi bici! | Invítala al taller.
++ Come to the shop! It's on Juárez Street. | ¡Ven al taller! Está en la calle Juárez. | Invitación con dato. | you should come by it's on juarez; bring it to the shop on juarez street
+~ Come. | Ven. | Di dónde es.
+- I'm off duty now. | Ahorita no trabajo. | Invítala.
+> I will. Thanks! | Lo haré. ¡Gracias!
+
+## telefono-recado | A2 | 📝 | Toma un recado | Contestas el teléfono en una oficina
+papel: Contestas el teléfono en la oficina donde haces prácticas.
+meta: Contesta con cortesía, toma el nombre y número y promete pasar el recado.
+con: Caller | 👨 | m
+vocab: message = recado; available = disponible; call back = devolver la llamada; spell = deletrear; number = número
+> Hello, can I speak to Ms. Rivera? | Hola, ¿puedo hablar con la licenciada Rivera? | Di que no está disponible y ofrece tomar recado.
++ I'm sorry, she's not available. Can I take a message? | Lo siento, no está disponible. ¿Le dejo recado? | Frase profesional. | she's out at the moment can i take a message; sorry she isn't here would you like to leave a message
+~ Not here. | No está. | Ofrece tomar recado.
+- No. Bye. | No. Adiós. | Ofrece ayuda.
+> Yes, please. This is Mark Lopez. | Sí, por favor. Habla Mark López. | Pide que lo deletree.
++ Could you spell your last name, please? | ¿Me deletrea su apellido? | Evita errores. | how do you spell lopez; can you spell that please
+~ Spell? | ¿Deletrear? | Arma la pregunta.
+- Could you sing your name? | ¿Me canta su nombre? | Pide que lo deletree.
+> L-O-P-E-Z. | L-O-P-E-Z. | Pide su número de teléfono.
++ And what's your phone number? | ¿Y su número de teléfono? | Dato clave. | can i have your number; what number can she call you at
+~ Number? | ¿Número? | Completa.
+- And your age? | ¿Y su edad? | Pide el teléfono.
+> 555-0192. | 555-0192. | Repite y promete pasar el recado.
++ 555-0192. I'll give her the message. | 555-0192. Le paso el recado. | Confirmas y prometes. | i'll make sure she gets it; got it i'll tell her you called
+~ OK. | Ok. | Repite el número.
+- I'll forget, sorry. | Se me va a olvidar. | Promete pasarlo.
+> Thank you very much. | Muchas gracias.
+
+## feria-empleo | A2 | 🧾 | Platica en una feria de empleo | En el stand de una empresa
+papel: Buscas un trabajo de verano y te acercas a un stand.
+meta: Preséntate, pregunta qué vacantes hay y deja tu CV.
+con: Recruiter | 👨‍💼 | m
+vocab: job fair = feria de empleo; summer job = trabajo de verano; opening = vacante; résumé = currículum; experience = experiencia
+> Hi! Are you looking for a job? | ¡Hola! ¿Buscas trabajo? | Di que buscas trabajo de verano.
++ Yes, I'm looking for a summer job. | Sí, busco un trabajo de verano. | Claro. | yes a job for the summer; yes i'd like a summer job
+~ Summer job. | Trabajo verano. | Arma la oración.
+- No, I'm looking for my friend. | No, busco a mi amigo. | Responde lo del trabajo.
+> Great. What can you do? | Genial. ¿Qué sabes hacer? | Di que hablas inglés y sabes atender clientes.
++ I speak English and I'm good with customers. | Hablo inglés y soy bueno con los clientes. | Fortalezas concretas. | i can speak english and i like helping customers; i'm bilingual and good at customer service
+~ English. | Inglés. | Agrega otra habilidad.
+- I can sleep a lot. | Puedo dormir mucho. | Di algo útil.
+> We have openings at the front desk. | Tenemos vacantes en recepción. | Pregunta cuál es el horario.
++ What are the hours? | ¿Cuál es el horario? | Pregunta útil. | what is the schedule; what hours would i work
+~ Hours? | ¿Horas? | Completa.
+- What's the vacation? | ¿Cuáles son las vacaciones? | Primero el horario.
+> Nine to three, Monday to Friday. | De nueve a tres, de lunes a viernes. | Deja tu currículum.
++ Sounds good. Here's my résumé. | Suena bien. Aquí está mi currículum. | Cierras con acción. | great here is my cv; perfect let me give you my resume
+~ Paper. | Papel. | Di «résumé».
+- I don't have one, remember me. | No tengo, acuérdese de mí. | Trae tu CV.
+> Thanks! We'll call you next week. | ¡Gracias! Te llamamos la próxima semana.
+
+## propina-mesero | A2 | 🍽️ | Tu primer día como mesero | En un restaurante, con un cliente
+papel: Eres mesero y un cliente pregunta por el platillo del día.
+meta: Recomienda el platillo, responde una pregunta y toma la orden.
+con: Customer | 👩‍🦳 | f
+vocab: special = platillo del día; spicy = picante; recommend = recomendar; order = orden; side = guarnición
+> Excuse me, what's the special today? | Disculpe, ¿cuál es el platillo del día? | Di que son enchiladas verdes.
++ Today's special is green enchiladas. | El platillo del día son enchiladas verdes. | Respuesta clara. | it's green enchiladas; we have green enchiladas today
+~ Enchiladas. | Enchiladas. | Arma la oración.
+- I don't know, I'm new. | No sé, soy nuevo. | Infórmate y responde.
+> Are they spicy? | ¿Pican? | Di que un poco y que pueden hacerlas sin chile.
++ A little, but we can make them mild. | Un poco, pero las podemos hacer sin picante. | Ofreces opción. | slightly but we can make them not spicy; a bit we can make them mild
+~ Little. | Poco. | Ofrece la opción.
+- Very, very, very spicy. | Muy, muy, muy picantes. | Exageras.
+> Mild, then. What does it come with? | Sin picante entonces. ¿Con qué viene? | Con arroz y frijoles.
++ It comes with rice and beans. | Viene con arroz y frijoles. | «Comes with». | rice and beans; they come with rice and beans
+~ Rice. | Arroz. | Completa.
+- It comes with a taxi. | Viene con un taxi. | Responde en serio.
+> Perfect. I'll have that. | Perfecto. Eso quiero. | Pregunta qué quiere tomar.
++ Great choice. What would you like to drink? | Buena elección. ¿Qué le gustaría tomar? | Servicio completo. | and to drink; what can i get you to drink
+~ Drink? | ¿Tomar? | Pregunta completa.
+- That's all? Bye. | ¿Es todo? Adiós. | Ofrece bebida.
+> A lemonade, please. | Una limonada, por favor.
+
+## reunion-proyecto | B1 | 📊 | Da un avance en una junta | En una junta de equipo de trabajo
+papel: Trabajas en un proyecto y debes contar cómo vas.
+meta: Di qué terminaste, qué falta, un problema y pide ayuda.
+con: Team leader | 👩‍💻 | f
+vocab: update = avance; finished = terminado; behind schedule = atrasado; deadline = fecha límite; support = apoyo
+> Let's start. Can you give us an update? | Empecemos. ¿Nos das tu avance? | Di que terminaste el diseño.
++ Sure. I've finished the design. | Claro. Ya terminé el diseño. | Presente perfecto para logros. | the design is done; i finished the design already
+~ Design done. | Diseño listo. | Usa «I've finished».
+- I've finished my lunch. | Ya terminé mi comida. | Habla del proyecto.
+> Great. What's left? | Genial. ¿Qué falta? | Di que faltan las pruebas con usuarios.
++ We still need to test it with users. | Todavía falta probarlo con usuarios. | «Still» marca lo pendiente. | testing with users is still pending; the user tests are left
+~ Tests. | Pruebas. | Arma la oración.
+- Nothing, we're perfect. | Nada, somos perfectos. | Sé realista.
+> Any problems? | ¿Algún problema? | Di que vas un poco atrasado porque faltan participantes.
++ We're a bit behind schedule because we don't have enough participants. | Vamos algo atrasados porque no hay suficientes participantes. | Problema con causa. | we're slightly late because we need more testers; there aren't enough participants so we're behind
+~ Late. | Tarde. | Explica la causa.
+- It's all your fault. | Es tu culpa. | Explica sin culpar.
+> How can we help? | ¿Cómo te ayudamos? | Pide que cada quien invite a dos personas.
++ Could everyone invite two people to the test? | ¿Podría cada quien invitar a dos personas a la prueba? | Petición concreta. | if each of you invites two people that would help; can everyone bring two testers
+~ Invite people. | Invitar gente. | Haz la petición concreta.
+- Just do my part. | Hagan mi parte. | Pide algo razonable.
+> Sure. We'll do that this week. | Claro. Lo hacemos esta semana.
+
+## cliente-molesto | B1 | 😠 | Atiende a un cliente molesto | En el mostrador de una tienda de electrónica
+papel: Trabajas en servicio al cliente y llega alguien enojado.
+meta: Escucha, discúlpate, pide datos y ofrece una solución.
+con: Customer | 👨 | m
+vocab: complaint = queja; receipt = recibo; replace = reemplazar; refund = reembolso; apologize = disculparse
+> This headset stopped working after two days! | ¡Estos audífonos dejaron de funcionar a los dos días! | Discúlpate y muestra empatía.
++ I'm so sorry to hear that. Let me help you. | Lamento mucho escuchar eso. Permítame ayudarle. | Empatía primero. | i'm really sorry about that i'll help you; sorry for the trouble let me see what i can do
+~ Sorry. | Perdón. | Ofrece ayuda.
+- Did you drop them? | ¿Se le cayeron? | No acuses de entrada.
+> I paid a lot for them. | Pagué mucho por ellos. | Pide el recibo con amabilidad.
++ I understand. Do you have the receipt with you? | Entiendo. ¿Trae el recibo? | Pides lo necesario. | could i see your receipt please; i understand may i have the receipt
+~ Receipt. | Recibo. | Pídelo con cortesía.
+- No receipt, no help. | Sin recibo no hay ayuda. | Muy cortante.
+> Yes, here. | Sí, aquí. | Ofrece cambio o reembolso.
++ Thank you. I can replace them or give you a refund. Which do you prefer? | Gracias. Se los cambio o le devuelvo el dinero. ¿Qué prefiere? | Ofreces opciones. | would you like a replacement or a refund; i can exchange them or refund you
+~ Change? | ¿Cambio? | Ofrece las dos opciones.
+- I'll fix them myself. | Yo los arreglo. | Ofrece opciones oficiales.
+> A replacement, please. | Un cambio, por favor. | Entrégalos y discúlpate de nuevo.
++ Here you go. Sorry again for the inconvenience. | Aquí tiene. Disculpe de nuevo las molestias. | Cierre profesional. | here's the new pair sorry for the trouble; there you go apologies again
+~ Here. | Aquí. | Agrega disculpa.
+- Don't come back. | No regrese. | Muy grosero.
+> Thanks. That was fast. | Gracias. Fue rápido.
+
+## entrevista-practicas | B1 | 🎓 | Entrevista para prácticas | En una oficina, entrevista para prácticas profesionales
+papel: Quieres hacer prácticas en una empresa de energía solar.
+meta: Habla de ti, explica por qué te interesa, una fortaleza y haz una pregunta.
+con: HR manager | 👩‍💼 | f
+vocab: internship = prácticas; renewable energy = energía renovable; strength = fortaleza; teamwork = trabajo en equipo; learn = aprender
+> Tell me a little about yourself. | Cuéntame un poco de ti. | Di que estudias ingeniería y te interesa la energía renovable.
++ I'm an engineering student, and I'm very interested in renewable energy. | Estudio ingeniería y me interesa mucho la energía renovable. | Presentación enfocada. | i study engineering and renewable energy is my passion; i'm studying engineering and love renewable energy
+~ Engineering. | Ingeniería. | Arma la presentación.
+- I'm 19 and I like pizza. | Tengo 19 y me gusta la pizza. | Enfócate en lo profesional.
+> Why do you want to intern with us? | ¿Por qué quieres hacer prácticas aquí? | Di que admiras sus proyectos solares en Zacatecas.
++ I admire your solar projects in Zacatecas, and I'd like to learn from them. | Admiro sus proyectos solares en Zacatecas y quiero aprender de ellos. | Muestras que investigaste. | your solar farms in zacatecas impressed me; i like your solar work and want to learn
+~ Solar is cool. | Lo solar es padre. | Sé más específico.
+- Because it's close to my house. | Porque está cerca de mi casa. | Da una razón profesional.
+> What's one of your strengths? | ¿Cuál es una de tus fortalezas? | Trabajo en equipo, con un ejemplo.
++ Teamwork. I led a team project that won a science fair. | El trabajo en equipo. Dirigí un proyecto que ganó una feria de ciencias. | Fortaleza con prueba. | i work well in teams for example our science fair project; teamwork i led my team in a science fair
+~ Teamwork. | Trabajo en equipo. | Da un ejemplo.
+- I never make mistakes. | Nunca me equivoco. | Poco creíble.
+> Impressive. Do you have any questions for us? | Impresionante. ¿Tienes preguntas? | Pregunta qué haría un practicante en un día normal.
++ Yes. What would a typical day look like for an intern? | Sí. ¿Cómo sería un día normal de un practicante? | Pregunta inteligente. | what does an intern do on a normal day; what would my daily tasks be
+~ What I do? | ¿Qué hago? | Formula mejor.
+- No. When do I get paid? | No. ¿Cuándo me pagan? | Primero interésate por el trabajo.
+> Great question. You'd help our engineers in the field. | Buena pregunta. Ayudarías a nuestros ingenieros en campo.
+
+## renuncia-cordial | B1 | ✉️ | Renuncia con respeto | En la oficina de tu jefe
+papel: Encontraste un trabajo relacionado con tu carrera y vas a renunciar.
+meta: Avisa con respeto, explica la razón, ofrece las dos semanas y agradece.
+con: Mr. Hall | 👨‍💼 | m
+vocab: resign = renunciar; notice = aviso; opportunity = oportunidad; grateful = agradecido; train = capacitar
+> Come in. What's up? | Pasa. ¿Qué pasó? | Di que tienes algo importante que decirle.
++ I have something important to tell you. | Tengo algo importante que decirle. | Introduces con respeto. | there's something important i need to tell you; i need to talk to you about something
+~ Important. | Importante. | Arma la oración.
+- I quit! | ¡Renuncio! | Muy brusco.
+> Sure, have a seat. | Claro, siéntate. | Di que encontraste un trabajo de tu carrera y vas a renunciar.
++ I've been offered a job in my field, so I've decided to resign. | Me ofrecieron un trabajo de mi carrera, así que decidí renunciar. | Voz pasiva y decisión clara. | i got a job related to my career and i'm resigning; i'm leaving because i found a job in my field
+~ New job. Leave. | Nuevo trabajo. Irme. | Arma la oración.
+- I'm leaving because this place is terrible. | Me voy porque esto es terrible. | No quemes puentes.
+> I see. We'll miss you. When is your last day? | Ya veo. Te vamos a extrañar. ¿Cuándo es tu último día? | Ofrece quedarte dos semanas.
++ I can stay for two more weeks to help with the transition. | Me puedo quedar dos semanas más para ayudar con la transición. | Profesional. | i'll give you two weeks notice; i can work two more weeks
+~ Two weeks. | Dos semanas. | Explica para qué.
+- Today. Bye. | Hoy. Adiós. | Da aviso.
+> That's very helpful. Could you train your replacement? | Ayuda mucho. ¿Podrías capacitar a quien te reemplace? | Di que claro y agradece la experiencia.
++ Of course. I'm really grateful for everything I've learned here. | Claro. Estoy muy agradecido por todo lo que aprendí aquí. | Cierras con gratitud. | sure thank you for everything; absolutely and thanks for the experience
+~ OK. | Ok. | Agradece.
+- That's not my job. | No es mi trabajo. | Ayuda a cerrar bien.
+> Good luck in your new job! | ¡Suerte en tu nuevo trabajo!
+
+## negocio-propio | B1 | 🧁 | Presenta tu negocio | En un bazar de emprendedores
+papel: Vendes postres caseros y un visitante se interesa.
+meta: Presenta tu producto, explica qué lo hace especial, da precios y ofrece pedidos.
+con: Visitor | 👩 | f
+vocab: homemade = casero; ingredients = ingredientes; order = pedido; deliver = entregar; dozen = docena
+> These look delicious! What are they? | ¡Se ven deliciosos! ¿Qué son? | Di que son galletas caseras de avena y nuez.
++ They're homemade oatmeal and walnut cookies. | Son galletas caseras de avena y nuez. | Descripción clara. | homemade cookies with oats and walnuts; oatmeal walnut cookies i make at home
+~ Cookies. | Galletas. | Describe más.
+- They're rocks. | Son piedras. | Describe tu producto.
+> What makes them special? | ¿Qué las hace especiales? | Sin conservadores y con miel local.
++ They have no preservatives, and I use local honey. | No llevan conservadores y uso miel local. | Diferencia clara. | no preservatives and local honey; i use honey from zacatecas and nothing artificial
+~ Honey. | Miel. | Explica la diferencia.
+- They're just normal cookies. | Son galletas normales. | Vende tu producto.
+> How much are they? | ¿Cuánto cuestan? | Quince pesos cada una o 150 la docena.
++ Fifteen pesos each, or 150 for a dozen. | Quince cada una, o 150 la docena. | Precios claros. | 15 each or 150 a dozen; fifteen pesos or a dozen for 150
+~ Fifteen. | Quince. | Agrega la docena.
+- Free if you like me. | Gratis si te caigo bien. | Di el precio.
+> Do you take orders for parties? | ¿Haces pedidos para fiestas? | Di que sí, con tres días de anticipación y que entregas.
++ Yes, with three days' notice, and I can deliver. | Sí, con tres días de anticipación, y entrego. | Condiciones claras. | yes three days in advance and i deliver; sure order three days before and i'll deliver
+~ Yes. | Sí. | Da condiciones.
+- Only today. | Solo hoy. | Ofrece pedidos.
+> Great! Can I have your number? | ¡Genial! ¿Me das tu número?
+
+## negociar-sueldo | B2 | 💰 | Negocia tu sueldo | En una llamada con Recursos Humanos
+papel: Te ofrecieron un trabajo, pero el sueldo es menor a lo que esperabas.
+meta: Agradece, expresa tu expectativa con argumentos y busca un acuerdo.
+con: HR | 👩‍💼 | f
+vocab: offer = oferta; salary = sueldo; market rate = sueldo de mercado; benefits = prestaciones; flexible = flexible
+> We'd like to offer you the position at 12,000 pesos a month. | Queremos ofrecerte el puesto con 12,000 pesos al mes. | Agradece y di que te emociona.
++ Thank you so much. I'm really excited about the position. | Muchas gracias. Me emociona mucho el puesto. | Empiezas positivo. | thank you i'm very excited about this opportunity; thanks i'm really happy about the offer
+~ Thanks. | Gracias. | Muestra entusiasmo.
+- That's too low, no. | Es muy poco, no. | Empieza con gratitud.
+> Great! So do you accept? | ¡Genial! ¿Entonces aceptas? | Di que esperabas algo más cercano a 14,000 por tu experiencia.
++ I was hoping for something closer to 14,000, given my experience. | Esperaba algo más cercano a 14,000, dada mi experiencia. | Expectativa con argumento. | based on my experience i expected around fourteen thousand; i was expecting closer to 14,000
+~ More money. | Más dinero. | Da una cifra y razón.
+- I want 50,000. | Quiero 50,000. | Poco realista.
+> Our budget is limited for this role. | El presupuesto es limitado para este puesto. | Pregunta si hay flexibilidad en otras prestaciones.
++ I understand. Is there any flexibility in other benefits? | Entiendo. ¿Hay flexibilidad en otras prestaciones? | Abres otras opciones. | could we discuss other benefits; are other benefits negotiable
+~ Benefits? | ¿Prestaciones? | Pregunta completa.
+- Then forget it. | Entonces olvídelo. | Sigue negociando.
+> We could offer 13,000 and two days of home office. | Podríamos ofrecer 13,000 y dos días de trabajo en casa. | Acepta y pide la oferta por escrito.
++ That sounds fair. Could you send me the updated offer in writing? | Me parece justo. ¿Me manda la oferta actualizada por escrito? | Cierras bien. | i accept please email me the new offer; that works send it to me in writing
+~ OK. | Ok. | Pide algo por escrito.
+- Fine, whatever. | Va, como sea. | Muestra profesionalismo.
+> Of course. Welcome to the team! | Claro. ¡Bienvenido al equipo!
+
+## retroalimentacion-jefe | B2 | 🗨️ | Recibe crítica de tu jefa | En una reunión de evaluación
+papel: Tu jefa dice que tus reportes llegan tarde.
+meta: Escucha sin ponerte a la defensiva, explica el contexto y propone un plan.
+con: Supervisor | 👩‍💼 | f
+vocab: feedback = retroalimentación; deadline = fecha límite; defensive = a la defensiva; prioritize = priorizar; check-in = revisión
+> Overall, you're doing well, but your reports are often late. | En general vas bien, pero tus reportes llegan tarde seguido. | Agradece la retroalimentación sin justificarte de entrada.
++ Thank you for telling me. I'd like to understand how to improve. | Gracias por decírmelo. Quiero entender cómo mejorar. | Recibes la crítica con madurez. | i appreciate the feedback how can i improve; thanks for being honest i want to get better
+~ OK. | Ok. | Muestra apertura.
+- That's not true. | No es cierto. | A la defensiva.
+> The last three were two days late. | Los últimos tres llegaron dos días tarde. | Explica que tenías tareas urgentes, sin excusarte.
++ You're right. I had some urgent tasks, but I should have told you earlier. | Tiene razón. Tenía tareas urgentes, pero debí avisarle antes. | Contexto + responsabilidad. | i had other urgent work but i should have communicated; that's true i should have warned you
+~ Busy. | Ocupado. | Asume tu parte.
+- Everyone gives me too much work. | Todos me dan demasiado trabajo. | Asume responsabilidad.
+> What could help you meet deadlines? | ¿Qué te ayudaría a cumplir las fechas? | Propón una revisión rápida los lunes para priorizar.
++ Maybe a short check-in on Mondays to prioritize the week. | Quizá una revisión breve los lunes para priorizar la semana. | Propuesta concreta. | a quick monday meeting to set priorities; we could have a weekly check in on mondays
+~ Meeting. | Junta. | Explica cuándo y para qué.
+- More vacations. | Más vacaciones. | No es útil.
+> I like that. Let's start next Monday. | Me gusta. Empecemos el próximo lunes. | Comprométete y agradece.
++ Perfect. I'll make sure the next report is on time. | Perfecto. Me aseguro de que el próximo reporte llegue a tiempo. | Compromiso concreto. | great i'll deliver the next one on time; deal the next report will be on time
+~ OK. | Ok. | Comprométete.
+- We'll see. | Ya veremos. | Muestra compromiso.
+> Thanks for taking it so well. | Gracias por tomarlo tan bien.
+
+## conflicto-companero-trabajo | B2 | ⚖️ | Resuelve un conflicto con un colega | En la sala de juntas, a solas con un colega
+papel: Tu colega presentó tu idea como suya en una junta.
+meta: Plantea el problema con calma, escucha su versión y acuerden cómo dar crédito.
+con: Alex | 🧑‍💼 | m
+vocab: credit = crédito; misunderstanding = malentendido; acknowledge = reconocer; going forward = de ahora en adelante; collaborate = colaborar
+> Hey, you wanted to talk? | Oye, ¿querías hablar? | Explica con calma lo que te molestó.
++ Yes. In the meeting, I felt my idea was presented as yours, and it bothered me. | Sí. En la junta sentí que mi idea se presentó como tuya, y me molestó. | Mensaje en primera persona. | i felt you took credit for my idea in the meeting; it bothered me that my idea was presented as yours
+~ My idea. | Mi idea. | Explica qué pasó y cómo te sentiste.
+- You stole my idea, thief. | Me robaste la idea, ratero. | Acusar cierra el diálogo.
+> Oh... I didn't mean it like that. I thought it was our team's idea. | Ah... no fue mi intención. Pensé que era idea del equipo. | Reconoce que pudo ser un malentendido.
++ Maybe it was a misunderstanding. I'd still like it to be acknowledged. | Quizá fue un malentendido. Aun así me gustaría que se reconociera. | Flexible pero firme. | it might have been a misunderstanding but i want credit; ok but i'd like people to know it was my idea
+~ OK, but my idea. | Ok, pero mi idea. | Formula con más tacto.
+- Don't lie. | No mientas. | Escucha su versión.
+> Fair enough. What would you like me to do? | Está bien. ¿Qué te gustaría que hiciera? | Pide que lo aclare en la próxima junta.
++ Could you mention it in the next meeting? | ¿Podrías mencionarlo en la próxima junta? | Petición concreta. | could you clarify it at the next meeting; please mention it next time we meet
+~ Say it. | Dilo. | Haz la petición completa.
+- Apologize in front of everyone, on your knees. | Discúlpate frente a todos de rodillas. | Exagerado.
+> Sure. And going forward, let's present ideas together. | Claro. Y de ahora en adelante, presentemos juntos. | Acepta y propón dejar claro quién hace qué.
++ Agreed. Let's also write down who's working on what. | De acuerdo. Anotemos también quién trabaja en qué. | Cierre constructivo. | deal and let's keep track of who does what; sounds good let's write down our roles
+~ OK. | Ok. | Propón algo para el futuro.
+- I'll never work with you again. | Nunca vuelvo a trabajar contigo. | Ya se resolvió.
+> Deal. Thanks for talking to me directly. | Trato. Gracias por hablarlo directo.
+
+## presentar-propuesta | B2 | 📈 | Presenta una propuesta a la dirección | En una junta con la directora
+papel: Propones que la empresa use paneles solares para ahorrar.
+meta: Presenta la idea, da cifras, responde una objeción de costo y pide aprobación.
+con: Director | 👩‍💼 | f
+vocab: proposal = propuesta; savings = ahorro; upfront cost = costo inicial; pay off = recuperarse; approve = aprobar
+> You have five minutes. What's your proposal? | Tienes cinco minutos. ¿Cuál es tu propuesta? | Propón instalar paneles solares en el techo.
++ I propose installing solar panels on the roof to cut our energy costs. | Propongo instalar paneles solares en el techo para bajar costos de energía. | Propuesta con objetivo. | we should install solar panels to save on electricity; my proposal is solar panels on the roof
+~ Solar panels. | Paneles solares. | Explica para qué.
+- I propose a longer lunch. | Propongo una comida más larga. | Presenta la propuesta.
+> How much could we save? | ¿Cuánto podríamos ahorrar? | Alrededor de 40 % de la luz al año.
++ About forty percent of our electricity bill each year. | Alrededor de 40 % del recibo de luz al año. | Cifra concreta. | roughly forty percent a year; we'd save around 40 percent on electricity
+~ A lot. | Mucho. | Da una cifra.
+- Millions of dollars a day. | Millones al día. | Exageras.
+> But the upfront cost is high. | Pero el costo inicial es alto. | Di que se paga solo en unos cuatro años.
++ True, but it would pay for itself in about four years. | Cierto, pero se pagaría solo en unos cuatro años. | Respondes con retorno. | it pays off in four years; the investment is recovered in around four years
+~ Four years. | Cuatro años. | Explica qué pasa en cuatro años.
+- Money isn't important. | El dinero no importa. | Responde la objeción.
+> Are there any government incentives? | ¿Hay incentivos del gobierno? | Di que sí, y que ya investigaste dos programas.
++ Yes, I've already researched two programs that could cover part of it. | Sí, ya investigué dos programas que podrían cubrir una parte. | Muestras preparación. | there are two programs that could help pay; yes i found two incentive programs
+~ Yes. | Sí. | Da detalles.
+- I don't know, you check. | No sé, revísalo tú. | Prepárate.
+> Impressive. Send me the full report and I'll take it to the board. | Impresionante. Mándame el reporte y lo llevo al consejo.
+
+## trabajo-remoto | B2 | 🏠 | Pide trabajar desde casa | En una videollamada con tu jefe
+papel: Quieres trabajar dos días a la semana desde casa.
+meta: Haz la petición, da argumentos, responde una duda y propone una prueba.
+con: Manager | 👨‍💻 | m
+vocab: remote work = trabajo remoto; productivity = productividad; commute = trayecto; reachable = localizable; trial period = periodo de prueba
+> You said you wanted to discuss something? | ¿Dijiste que querías hablar de algo? | Pide trabajar dos días a la semana desde casa.
++ Yes. I'd like to ask about working from home two days a week. | Sí. Quería preguntar si puedo trabajar desde casa dos días a la semana. | Petición formal. | i'd like to work remotely two days a week; could i work from home twice a week
+~ Home two days. | Casa dos días. | Arma la petición.
+- I'm not coming to the office anymore. | Ya no voy a ir a la oficina. | Pide, no impongas.
+> Why would that help? | ¿Por qué ayudaría? | Di que pierdes tres horas diarias en el trayecto y serías más productivo.
++ I spend three hours commuting every day, so I'd be more productive at home. | Paso tres horas diarias en el trayecto, así que sería más productivo en casa. | Argumento con dato. | the commute takes me three hours so i could work more; i'd save three hours of travel and be more productive
+~ Traffic. | Tráfico. | Explica el beneficio.
+- Because I like my pajamas. | Porque me gusta mi pijama. | Da un argumento profesional.
+> But what if we need you urgently? | ¿Pero y si te necesitamos urgente? | Di que estarás localizable en horario y puedes ir si es necesario.
++ I'd be reachable during work hours, and I could come in if needed. | Estaría localizable en horario y podría venir si hace falta. | Respondes la duda. | i'll always be available online and can come in if necessary; you can reach me anytime during work hours
+~ Phone. | Teléfono. | Explica cómo te localizan.
+- I won't answer, I'll be busy. | No contestaré, estaré ocupado. | Así no.
+> Hmm. I'm not completely sure. | Mmm. No estoy del todo seguro. | Propón un mes de prueba.
++ How about a one-month trial period? We could review the results after that. | ¿Qué tal un mes de prueba? Revisaríamos los resultados después. | Propuesta de bajo riesgo. | we could try it for a month and evaluate; let's do a one month trial
+~ Try. | Probar. | Di cuánto tiempo.
+- Just say yes. | Solo diga que sí. | Propón algo.
+> That's reasonable. Let's try it starting next week. | Es razonable. Probemos desde la próxima semana.

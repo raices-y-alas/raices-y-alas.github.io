@@ -1,7 +1,7 @@
 # Simulador «Situaciones en inglés» (situaciones.html). Lo arma build.py con construir_situaciones()
 # y la lógica está en estaticos/situaciones.js.
 # Cada situación:
-#   id (para la dirección situaciones.html#id), nivel (A1 | A2 | B1 | B2), emoji, titulo, lugar,
+#   id (para la dirección situaciones.html#id), nivel (A1 | A2 | B1 | B2), tema (id de «temas»), emoji, titulo, lugar,
 #   papel (quién eres tú), meta (qué debes lograr), persona {nombre, emoji, voz: f | m},
 #   vocab: [[inglés, español], ...] (se repasa antes de empezar),
 #   pasos: lo que dice la otra persona y cómo puedes responder.
@@ -13,11 +13,32 @@
 #     Un paso sin op es el cierre de la otra persona: ahí termina la situación.
 # Las «Frases útiles» del final salen solas de las opciones con ok: 2.
 
+# Temáticas: agrupan las situaciones en la página y sirven para asignarlas en Conversa en equipo
+# (el docente puede mandar una al azar de una temática). Las 287 de contenido/situaciones/<temática>.txt
+# están en formato compacto (explicado arriba de escuela.txt) y build.py las junta con estas.
+temas:
+  - {id: escuela, nombre: Escuela y amigos, emoji: "🏫"}
+  - {id: comida, nombre: Comida y restaurantes, emoji: "🍽️"}
+  - {id: compras, nombre: Compras, emoji: "🛍️"}
+  - {id: viajes, nombre: Viajes y transporte, emoji: "✈️"}
+  - {id: hospedaje, nombre: Hospedaje, emoji: "🏨"}
+  - {id: salud, nombre: Salud, emoji: "🩺"}
+  - {id: ciudad, nombre: La ciudad y direcciones, emoji: "🏙️"}
+  - {id: trabajo, nombre: Trabajo, emoji: "💼"}
+  - {id: servicios, nombre: Servicios y tecnología, emoji: "📱"}
+  - {id: casa, nombre: Casa y familia, emoji: "🏠"}
+  - {id: tiempo-libre, nombre: Tiempo libre y deportes, emoji: "⚽"}
+  - {id: problemas, nombre: Problemas y emergencias, emoji: "🚨"}
+  - {id: ciencia, nombre: Ciencia y medio ambiente, emoji: "🌱"}
+  - {id: social, nombre: Fiestas y vida social, emoji: "🎉"}
+  - {id: tramites, nombre: Trámites y estudios, emoji: "📝"}
+
 situaciones:
 
   # ---------------------------------------------------------------- A1
   - id: companero-nuevo
     nivel: A1
+    tema: escuela
     emoji: "👋"
     titulo: Conoce a una compañera nueva
     lugar: El primer día de clases
@@ -71,6 +92,7 @@ situaciones:
 
   - id: cafeteria
     nivel: A1
+    tema: comida
     emoji: "🍔"
     titulo: Pide comida en una cafetería
     lugar: Una cafetería en Texas
@@ -126,6 +148,7 @@ situaciones:
 
   - id: tienda-ropa
     nivel: A1
+    tema: compras
     emoji: "👕"
     titulo: Compra una sudadera
     lugar: Una tienda de ropa
@@ -181,6 +204,7 @@ situaciones:
   # ---------------------------------------------------------------- A2
   - id: direcciones
     nivel: A2
+    tema: ciudad
     emoji: "🗺️"
     titulo: Pregunta cómo llegar al museo
     lugar: Una calle del centro de San Antonio
@@ -235,6 +259,7 @@ situaciones:
 
   - id: doctor
     nivel: A2
+    tema: salud
     emoji: "🩺"
     titulo: Ve al doctor
     lugar: Un consultorio durante un viaje
@@ -289,6 +314,7 @@ situaciones:
 
   - id: hotel
     nivel: A2
+    tema: hospedaje
     emoji: "🏨"
     titulo: Llega a un hotel
     lugar: La recepción de un hotel en Canadá
@@ -336,6 +362,7 @@ situaciones:
 
   - id: aeropuerto
     nivel: A2
+    tema: viajes
     emoji: "✈️"
     titulo: Documenta en el aeropuerto
     lugar: El mostrador de una aerolínea
@@ -384,6 +411,7 @@ situaciones:
   # ---------------------------------------------------------------- B1
   - id: entrevista-trabajo
     nivel: B1
+    tema: trabajo
     emoji: "💼"
     titulo: Entrevista para un trabajo de verano
     lugar: Una librería que busca ayudante
@@ -445,6 +473,7 @@ situaciones:
 
   - id: devolucion
     nivel: B1
+    tema: compras
     emoji: "🎧"
     titulo: Devuelve unos audífonos que no sirven
     lugar: Una tienda de electrónicos
@@ -499,6 +528,7 @@ situaciones:
 
   - id: planes-amigo
     nivel: B1
+    tema: social
     emoji: "📱"
     titulo: Haz planes con un amigo
     lugar: Una llamada por teléfono
@@ -556,6 +586,7 @@ situaciones:
   # ---------------------------------------------------------------- B2
   - id: beca-intercambio
     nivel: B2
+    tema: tramites
     emoji: "🎓"
     titulo: Entrevista para una beca de intercambio
     lugar: Una videollamada con un comité
@@ -610,6 +641,7 @@ situaciones:
 
   - id: feria-ciencias
     nivel: B2
+    tema: ciencia
     emoji: "🔬"
     titulo: Presenta tu proyecto en una feria de ciencias
     lugar: Una feria internacional de ciencias
@@ -664,6 +696,7 @@ situaciones:
 
   - id: queja-restaurante
     nivel: B2
+    tema: comida
     emoji: "🍝"
     titulo: Resuelve un problema en un restaurante
     lugar: Un restaurante con tu familia
