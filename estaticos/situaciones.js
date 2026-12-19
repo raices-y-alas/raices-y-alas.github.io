@@ -200,6 +200,9 @@
 
     var ir = boton("boton si-empezar", "Empezar ▶", function () { juega(s, modo); });
     c.appendChild(ir);
+    // En clase: la misma situación por turnos, en equipo y con puntaje para el docente (juegos.html#conversa).
+    var eq = el("a", "si-equipo", "👥 Practicarla en equipo (por turnos, con puntaje)"); eq.href = "juegos.html#conversa/sit-" + s.id;
+    c.appendChild(eq);
     sim.appendChild(c);
   }
 

@@ -115,3 +115,5 @@ html.sin-anim .si-mic.escuchando { animation: none; }
 }
 .si-final > .si-fila > * { flex: 1 1 100%; justify-content: center; text-align: center; min-height: 48px; display: inline-flex; align-items: center; }
 @media (min-width: 560px) { .si-final > .si-fila > * { flex: 1 1 45%; } }
+.si-equipo { display: block; margin-top: .7rem; padding: .7rem .9rem; text-align: center; font-weight: 700; border: 1px dashed var(--linea); border-radius: var(--radio); color: var(--tinta); text-decoration: none; }
+.si-equipo:hover { border-style: solid; }

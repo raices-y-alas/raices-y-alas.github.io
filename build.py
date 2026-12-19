@@ -981,6 +981,19 @@ def preguntas_ingles():
     return rutas
 
 
+def situaciones_json():
+    """Situaciones de contenido/situaciones.yaml para «Conversa en equipo» (juegos-conversa.js). Van en un JSON aparte
+    (docs/conversa/situaciones.json) que se baja solo al abrir ese juego. Devuelve su dirección con huella."""
+    lista = cargar_yaml("situaciones.yaml", {}).get("situaciones") or []
+    if not lista:
+        return None
+    campos = ("id", "nivel", "emoji", "titulo", "lugar", "papel", "meta", "persona", "pasos")
+    texto = json.dumps([{k: s.get(k) for k in campos} for s in lista], ensure_ascii=False, separators=(",", ":"))
+    (SALIDA / "conversa").mkdir(exist_ok=True)
+    (SALIDA / "conversa" / "situaciones.json").write_text(texto, encoding="utf-8")
+    return f"conversa/situaciones.json?v={hashlib.md5(texto.encode()).hexdigest()[:8]}"
+
+
 def construir_juegos(datos):
     datos = dict(datos)
     memo = []
@@ -997,6 +1010,7 @@ def construir_juegos(datos):
     datos["tablero"] = cargar_yaml('tablero.yaml', {})
     datos["muro"] = cargar_yaml('muro.yaml', {}).get("sonidos", [])
     datos["frases"] = cargar_yaml('frases.yaml', {})
+    datos["situaciones"] = situaciones_json()
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
@@ -1019,6 +1033,7 @@ def construir_juegos(datos):
         ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
         ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
         ("muro", "🧱", "Muro de pronunciación", "Escucha la frase modelo, grábate y compara tu voz. Frases de cada capítulo del libro y de los sonidos que más cuestan."),
+        ("conversa", "👥", "Conversa en equipo", "Diálogos y rondas de pronunciación en inglés por turnos, cada quien en su celular o pasando uno. Cada línea dicha suma puntaje."),
         ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
         ("cartas", "🃏", "Reacción en cadena", "Juego de cartas de 2 a 8 jugadores, cada quien en su celular."),
         ("papa", "💣", "Papa caliente", "Escribe una palabra con la letra antes de que explote la bomba. Solo, pasando el celular o cada quien en el suyo."),
@@ -1049,6 +1064,7 @@ def construir_juegos(datos):
 <link rel="stylesheet" href="juegos-tablero.css?v={version('juegos-tablero.css')}"><script src="juegos-tablero.js?v={version('juegos-tablero.js')}"></script>
 <link rel="stylesheet" href="juegos-muro.css?v={version('juegos-muro.css')}"><script src="juegos-muro.js?v={version('juegos-muro.js')}"></script>
 <link rel="stylesheet" href="frase-dia.css?v={version('frase-dia.css')}"><script src="frase-dia.js?v={version('frase-dia.js')}"></script>
+<link rel="stylesheet" href="juegos-conversa.css?v={version('juegos-conversa.css')}"><script src="juegos-conversa.js?v={version('juegos-conversa.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False, separators=(",", ":"))};</script>
 {SCRIPT_JUEGO_DIA}
@@ -1100,6 +1116,7 @@ def construir_clase():
 <section id="panel-clase" class="juego-panel"></section>
 <script>window.RA_URL = {json.dumps(SITIO['url'])}; window.RA_MATERIAS = {json.dumps(sorted({str(t['materia']) for t in cargar_trabajos()} | set(MATERIAS_TRABAJOS)), ensure_ascii=False)};</script>
 <script>window.LIBRO_CAPS = {json.dumps([[c["n"], c["titulo"], c["nivel"], c["curso"]] for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])], ensure_ascii=False)};</script>
+<script>window.CONVERSA_SITS = {json.dumps([[x["id"], x.get("emoji", "") + " " + x["titulo"], x["nivel"]] for x in cargar_yaml("situaciones.yaml", {}).get("situaciones", [])], ensure_ascii=False)};</script>
 {script_nube()}
 <script src="puntos.js?v={version('puntos.js')}"></script>
 <script src="clase.js?v={version('clase.js')}"></script>"""
