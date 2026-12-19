@@ -1528,10 +1528,13 @@ def construir_estudiar(datos):
   <p class="es-prueba-total" aria-live="polite"></p>
 </section>"""
             juegos_cap = [("memorama", "🃏", "Memorama"), ("dictado", "🎧", "Dictado"), ("escribe", "✍️", "Escribe en inglés"), ("vof", "⚡", "Verdadero o falso"), ("palabra", "🔤", "Palabra secreta"), ("ordena", "🧩", "Ordena la oración")]
-            enlaces = "".join(f'<a class="es-recurso" href="../juegos.html#{j}" data-cap="{cap}"><strong>{e} {n}</strong><small>Con el vocabulario de este capítulo</small><span aria-hidden="true">→</span></a>' for j, e, n in juegos_cap)
+            enlaces = f'<a class="es-recurso" href="tarjetas.html#cap-{cap}"><strong>🃏 Tarjetas de repaso</strong><small>Vocabulario, verbos y frases de este capítulo, con audio</small><span aria-hidden="true">→</span></a>'
+            enlaces += "".join(f'<a class="es-recurso" href="gramatica.html#{esc(t["id"])}"><strong>📘 {esc(t["titulo"])}</strong><small>Guía de gramática</small><span aria-hidden="true">→</span></a>'
+                               for t in cargar_yaml("gramatica-ingles.yaml", {}).get("temas", []) if cap in t.get("caps", []))
+            enlaces += "".join(f'<a class="es-recurso" href="../juegos.html#{j}" data-cap="{cap}"><strong>{e} {n}</strong><small>Con el vocabulario de este capítulo</small><span aria-hidden="true">→</span></a>' for j, e, n in juegos_cap)
             final += f"""<section class="es-practica no-leer" id="es-practica">
   <h2>🎮 Sigue practicando</h2>
-  <p>Estos juegos usan solo las palabras y frases de este capítulo del libro.</p>
+  <p>Repasa con tarjetas, consulta la gramática del capítulo o juega con sus palabras y frases.</p>
   <div class="es-recursos">{enlaces}</div>
 </section>"""
         if l.get("pdf"):
@@ -1558,6 +1561,136 @@ def construir_estudiar(datos):
 {script_datos.replace('window.ESTUDIO', 'window.ESTUDIO')}{js}"""
         (SALIDA / "estudiar" / f"{l['slug']}.html").write_text(
             pagina(l["titulo"], cuerpo.replace("{base}", "../"), "../", l.get("descripcion", "")), encoding="utf-8")
+
+
+
+def revuelve_gramatica(tid, i, opciones, correcta):
+    """Cambia de lugar las opciones de la mini prueba de gramática para que la correcta no sea siempre
+    la misma letra. Es fijo (sale del id del tema) e igual en la página y en el PDF (gramatica_tex.py)."""
+    orden = list(range(len(opciones)))
+    random.Random(f"gram-{tid}-{i}").shuffle(orden)
+    return [opciones[j] for j in orden], orden.index(correcta)
+
+
+def construir_estudiar_extra(estudiar):
+    """Material extra de Estudiar para Inglés: guía de gramática por tema (estudiar/gramatica.html, datos en
+    contenido/gramatica-ingles.yaml) y tarjetas de repaso con listas de vocabulario y audio
+    (estudiar/tarjetas.html, datos del libro en contenido/libro-ingles.yaml). Lógica en estaticos/estudiar-extra.js."""
+    gram = cargar_yaml("gramatica-ingles.yaml", {})
+    libro = cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])
+    clases = {l["capitulo"]: l for l in estudiar.get("lecciones") or [] if l.get("capitulo")}
+    v_es = version("estudiar.css"); v_x = version("estudiar-extra.js")
+    cabeza = (f'<link rel="stylesheet" href="../estudiar.css?v={v_es}">')
+    audios = ("<script>window.AUDIOS = " + json.dumps(audios_ingles(), ensure_ascii=False, separators=(",", ":")) + ";</script>"
+              f'<script src="../voz.js?v={version("voz.js")}"></script>')
+    scripts = (f'{audios}<script src="../estudiar.js?v={version("estudiar.js")}" defer></script>'
+               f'<script src="../estudiar-extra.js?v={v_x}" defer></script>')
+    (SALIDA / "estudiar").mkdir(exist_ok=True)
+
+    # --- Guía de gramática ---
+    temas = gram.get("temas") or []
+    if temas:
+        niveles = [n for n in ["A1", "A2", "B1", "B2", "C1", "C2"] if any(t["nivel"] == n for t in temas)]
+        chips = '<button type="button" class="gr-nivel" data-nivel="" aria-pressed="true">Todos</button>' + "".join(
+            f'<button type="button" class="gr-nivel" data-nivel="{n}" aria-pressed="false">{n}</button>' for n in niveles)
+        indice = "".join(f'<li><a href="#{esc(t["id"])}"><span class="gr-etq">{esc(t["nivel"])}</span> {esc(t["titulo"])}</a></li>' for t in temas)
+        arts = []
+        for t in temas:
+            cuando = "".join(f"<li>{esc(x)}</li>" for x in t.get("cuando", []))
+            formula = "".join(f'<tr><th scope="row">{esc(f[0])}</th><td lang="en">{esc(f[1])}</td></tr>' for f in t.get("formula", []))
+            ejemplos = "".join(
+                f'<li><button type="button" class="es-di no-leer" data-di="{esc(e[0])}" aria-label="Escuchar: {esc(e[0])}">🔊</button>'
+                f'<span class="es-en" lang="en">{esc(e[0])}</span><span class="es-trad">{esc(e[1])}</span></li>' for e in t.get("ejemplos", []))
+            errores = "".join(
+                f'<li><span class="gr-mal" lang="en"><span aria-label="Incorrecto">✗</span> {esc(e[0])}</span>'
+                f'<span class="gr-bien" lang="en"><span aria-label="Correcto">✓</span> {esc(e[1])}</span><small>{esc(e[2])}</small></li>' for e in t.get("errores", []))
+            preguntas = []
+            for i, q in enumerate(t.get("preguntas", [])):
+                ops, c = revuelve_gramatica(t["id"], i, list(q[1]), q[2])
+                bot = "".join(f'<button type="button" class="es-op" data-i="{j}">{esc(o)}</button>' for j, o in enumerate(ops))
+                preguntas.append(f'<div class="es-op-caja" data-correcta="{c}"><p><strong>{esc(q[0])}</strong></p><div class="es-ops">{bot}</div><p class="es-explica" hidden>{esc(q[3])}</p></div>')
+            caps = [n for n in t.get("caps", []) if n in clases]
+            enlaces = " ".join(f'<a href="{esc(clases[n]["slug"])}.html">Capítulo {n}</a>' for n in caps)
+            arts.append(f"""<article class="gr-tema" id="{esc(t['id'])}" data-nivel="{esc(t['nivel'])}">
+  <p class="gr-cabeza"><span class="gr-etq">{esc(t['nivel'])}</span>{(' <span class="gr-caps">Se ve en: ' + enlaces + '</span>') if enlaces else ''}</p>
+  <h2>{esc(t['titulo'])}</h2>
+  <p class="gr-idea">{esc(t.get('idea', ''))}</p>
+  <h3>¿Cuándo se usa?</h3><ul>{cuando}</ul>
+  <h3>Cómo se forma</h3><div class="gr-tabla-caja"><table class="gr-formula">{formula}</table></div>
+  <h3>Ejemplos</h3><ul class="es-ejemplos">{ejemplos}</ul>
+  {('<h3>Cuidado con estos errores</h3><ul class="gr-errores">' + errores + '</ul>') if errores else ''}
+  <details class="gr-prueba no-leer"><summary>✅ Pruébate con 3 preguntas</summary>{''.join(preguntas)}</details>
+  <p class="gr-arriba no-leer"><a href="#gr-temas">↑ Volver a los temas</a></p>
+</article>""")
+        pdf = gram.get("pdf")
+        boton_pdf = f'<a class="boton-claro" href="../material/{esc(pdf)}" download>📄 Descargar la guía en PDF</a>' if pdf else ""
+        cuerpo = f"""{cabeza}<div class="gr-pagina">
+<a class="es-volver no-leer" href="../estudiar.html">← Estudiar</a>
+<p class="es-leccion-materia">Inglés</p>
+<h1>Guía de gramática</h1>
+<p>Los {len(temas)} temas de gramática del libro, del A1 al C2, explicados en corto: para qué sirve cada uno, cómo se forma, ejemplos con audio, los errores más comunes y 3 preguntas para probarte.</p>
+<div class="es-herramientas no-leer">{boton_pdf}<a class="boton-claro" href="tarjetas.html">🃏 Tarjetas de vocabulario</a></div>
+<div class="gr-filtros no-leer" id="gr-temas">
+  <label class="gr-buscar"><span class="solo-lectores">Buscar un tema</span><input type="search" id="gr-buscar" placeholder="Buscar: pasado, can, if, there is…" autocomplete="off"></label>
+  <div class="gr-niveles" role="group" aria-label="Nivel">{chips}</div>
+</div>
+<ol class="gr-indice no-leer">{indice}</ol>
+<p class="es-vacio" id="gr-vacio" hidden>No hay temas con esa búsqueda.</p>
+{''.join(arts)}
+</div>{scripts}"""
+        (SALIDA / "estudiar" / "gramatica.html").write_text(
+            pagina("Guía de gramática de inglés", cuerpo, "../", "Gramática de inglés del A1 al C2 por tema: cuándo se usa, cómo se forma, ejemplos con audio, errores comunes y mini prueba."),
+            encoding="utf-8")
+
+    # --- Tarjetas de repaso y listas de vocabulario ---
+    if libro:
+        cuad = gram.get("cuadernillos") or {}
+        datos = {"caps": [{
+            "n": c["n"], "t": c["titulo"], "nivel": c.get("nivel", ""), "curso": re.sub(r"\s*\(ampliación\)", "", c.get("curso", "")),
+            "tema": c.get("tema", ""), "v": c.get("vocab") or [], "vb": c.get("verbos") or [],
+            "o": [[o[0], o[1]] for o in c.get("oraciones") or []],
+            "clase": clases[c["n"]]["slug"] if c["n"] in clases else "", "pdf": cuad.get(c["n"], ""),
+        } for c in libro]}
+        grupos = {}
+        for c in libro:
+            curso = re.sub(r"\s*\(ampliación\)", "", c.get("curso", ""))
+            grupos.setdefault(f'{curso} · {c.get("nivel", "")}', []).append(c)
+        opciones = "".join(f'<optgroup label="{esc(g)}">' + "".join(f'<option value="{c["n"]}">Cap. {c["n"]} · {esc(c["titulo"])}</option>' for c in cs) + "</optgroup>" for g, cs in grupos.items())
+        cuerpo = f"""{cabeza}<div class="tj-pagina">
+<a class="es-volver no-leer" href="../estudiar.html">← Estudiar</a>
+<p class="es-leccion-materia">Inglés</p>
+<h1>Tarjetas de repaso</h1>
+<p>Repasa el vocabulario, los verbos y las frases de cada capítulo del libro. Mira la tarjeta, piensa la respuesta y voltéala. Si te la sabes, sale del montón; si no, vuelve a salir en un rato. También puedes ver la lista completa con audio.</p>
+<noscript><p>Para usar las tarjetas necesitas activar JavaScript.</p></noscript>
+<div id="tj-app" hidden>
+  <label class="tj-elige"><span>Capítulo del libro</span><select id="tj-cap">{opciones}</select></label>
+  <p class="tj-tema" id="tj-tema"></p>
+  <div class="tj-fila" role="group" aria-label="Qué repasar">
+    <button type="button" data-mazo="v" aria-pressed="true">🔤 Vocabulario <small></small></button>
+    <button type="button" data-mazo="vb" aria-pressed="false">🔁 Verbos <small></small></button>
+    <button type="button" data-mazo="o" aria-pressed="false">💬 Frases <small></small></button>
+  </div>
+  <div class="tj-fila" role="group" aria-label="Cómo ver las tarjetas">
+    <button type="button" data-dir="en" aria-pressed="true">Inglés → español</button>
+    <button type="button" data-dir="es" aria-pressed="false">Español → inglés</button>
+  </div>
+  <div class="tj-fila" role="group" aria-label="Vista">
+    <button type="button" data-vista="tarjetas" aria-pressed="true">🃏 Tarjetas</button>
+    <button type="button" data-vista="lista" aria-pressed="false">📋 Lista con audio</button>
+  </div>
+  <div class="tj-progreso" id="tj-progreso" aria-live="polite"></div>
+  <div class="tj-zona" id="tj-zona" aria-live="polite"></div>
+  <div class="es-herramientas no-leer">
+    <a class="boton-claro" id="tj-clase" href="../estudiar.html">📖 Leer la clase del capítulo</a>
+    <a class="boton-claro" id="tj-pdf" href="#" download hidden>📄 Cuadernillo de práctica (PDF)</a>
+    <a class="boton-claro" href="gramatica.html">📘 Guía de gramática</a>
+    <button type="button" class="boton-claro" id="tj-reinicia">↺ Empezar de cero este montón</button>
+  </div>
+</div>
+</div><script>window.TARJETAS={json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};</script>{scripts}"""
+        (SALIDA / "estudiar" / "tarjetas.html").write_text(
+            pagina("Tarjetas de repaso de inglés", cuerpo, "../", "Tarjetas de repaso y listas con audio del vocabulario, los verbos y las frases de los 28 capítulos del libro de inglés."),
+            encoding="utf-8")
 
 
 def construir_buscar(trabajos, material, noticias, convs):
@@ -2088,6 +2221,7 @@ def main():
     construir_creditos()
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
     construir_estudiar(cargar_yaml('estudiar.yaml', {}))
+    construir_estudiar_extra(cargar_yaml('estudiar.yaml', {}))
     construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs)

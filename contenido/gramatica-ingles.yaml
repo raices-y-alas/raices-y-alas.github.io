@@ -1,0 +1,777 @@
+# Guía de gramática de inglés por tema (estudiar/gramatica.html y su PDF).
+# La arma build.py con construir_gramatica(); el PDF sale de herramientas/estudiar/gramatica_tex.py.
+# Cada tema lleva:
+#   id (ancla de la página), titulo, nivel (A1…C2), caps (capítulos del libro donde se ve),
+#   idea (una frase que resume el tema), cuando (para qué se usa), formula [[tipo, estructura]],
+#   ejemplos [[inglés, español]] (con botón 🔊), errores [[mal, bien, por qué]] y
+#   preguntas [[pregunta, [opciones], correcta desde 0, explicación]] (mini prueba, sin calificación).
+# S = sujeto, V = verbo en forma base, V-ing = verbo con -ing, V3 = participio.
+
+# PDF de la guía (Material) y cuadernillos de práctica por capítulo (los hace herramientas/estudiar/cuadernillo_tex.py --todos).
+pdf: 2026-2027/ingles/37-guia-de-gramatica-a1-c2.pdf
+cuadernillos:
+  1: 2026-2027/ingles/cuadernillos/cap-01-introduction.pdf
+  2: 2026-2027/ingles/cuadernillos/cap-02-school-days.pdf
+  3: 2026-2027/ingles/cuadernillos/cap-03-people.pdf
+  4: 2026-2027/ingles/cuadernillos/cap-04-my-home.pdf
+  5: 2026-2027/ingles/cuadernillos/cap-05-lets-get-some-food.pdf
+  6: 2026-2027/ingles/cuadernillos/cap-06-warming-up.pdf
+  7: 2026-2027/ingles/cuadernillos/cap-07-my-city.pdf
+  8: 2026-2027/ingles/cuadernillos/cap-08-time-out.pdf
+  9: 2026-2027/ingles/cuadernillos/cap-09-special-days.pdf
+  10: 2026-2027/ingles/cuadernillos/cap-10-in-the-future.pdf
+  11: 2026-2027/ingles/cuadernillos/cap-11-hello-again.pdf
+  12: 2026-2027/ingles/cuadernillos/cap-12-in-the-beginning.pdf
+  13: 2026-2027/ingles/cuadernillos/cap-13-at-school.pdf
+  14: 2026-2027/ingles/cuadernillos/cap-14-thats-life.pdf
+  15: 2026-2027/ingles/cuadernillos/cap-15-will-conditionals-and-relative.pdf
+  16: 2026-2027/ingles/cuadernillos/cap-16-warming-up-telling-stories.pdf
+  17: 2026-2027/ingles/cuadernillos/cap-17-habits.pdf
+  18: 2026-2027/ingles/cuadernillos/cap-18-fact-or-fiction.pdf
+  19: 2026-2027/ingles/cuadernillos/cap-19-experiences.pdf
+  20: 2026-2027/ingles/cuadernillos/cap-20-perfect-tenses-and-the.pdf
+  21: 2026-2027/ingles/cuadernillos/cap-21-hypothetical-situations-and-reported.pdf
+  22: 2026-2027/ingles/cuadernillos/cap-22-hello-back-to-basics.pdf
+  23: 2026-2027/ingles/cuadernillos/cap-23-thats-me.pdf
+  24: 2026-2027/ingles/cuadernillos/cap-24-science-matters.pdf
+  25: 2026-2027/ingles/cuadernillos/cap-25-problems-and-solutions.pdf
+  26: 2026-2027/ingles/cuadernillos/cap-26-advanced-structures-and-academic.pdf
+  27: 2026-2027/ingles/cuadernillos/cap-27-mastery-i-precision-grammar.pdf
+  28: 2026-2027/ingles/cuadernillos/cap-28-mastery-ii-style-register.pdf
+
+temas:
+- id: to-be
+  titulo: El verbo to be (am, is, are)
+  nivel: A1
+  caps: [2, 6]
+  idea: To be es «ser» y «estar» a la vez. Cambia según quién habla.
+  cuando:
+    - Para decir quién eres, de dónde eres o tu edad.
+    - Para describir cómo es o cómo está algo o alguien.
+    - Para decir dónde está algo.
+  formula:
+    - [Afirmativa, "I am · you/we/they are · he/she/it is"]
+    - [Negativa, "S + am/is/are + not (isn't, aren't)"]
+    - [Pregunta, "Am/Is/Are + S …?"]
+  ejemplos:
+    - ["I am fifteen years old.", "Tengo quince años."]
+    - ["She is from Zacatecas.", "Ella es de Zacatecas."]
+    - ["We aren't tired.", "No estamos cansados."]
+    - ["Is your brother at home?", "¿Está tu hermano en casa?"]
+  errores:
+    - ["I have fifteen years.", "I am fifteen years old.", "La edad se dice con to be, no con have."]
+    - ["She from Mexico.", "She is from Mexico.", "En inglés el verbo nunca se omite."]
+  preguntas:
+    - ["They ___ my friends.", [is, am, are, be], 2, "They va con are."]
+    - ["¿Cuál es correcta?", ["Is he a doctor?", "He is a doctor?", "Does he a doctor?", "Are he a doctor?"], 0, "En la pregunta, is va antes del sujeto."]
+    - ["I ___ hungry.", [are, is, am, be], 2, "I siempre va con am."]
+
+- id: articulos
+  titulo: "Artículos: a, an y the"
+  nivel: A1
+  caps: [1, 3]
+  idea: A y an son «un, una»; the es «el, la, los, las».
+  cuando:
+    - A va antes de sonido de consonante; an, antes de sonido de vocal.
+    - The habla de algo que ya conocemos o que es único.
+    - Con profesiones el inglés sí lleva a o an.
+  formula:
+    - [Uno cualquiera, "a + sonido de consonante (a book, a university)"]
+    - [Uno cualquiera, "an + sonido de vocal (an apple, an hour)"]
+    - [Uno conocido, "the + sustantivo (the sun, the book on the desk)"]
+  ejemplos:
+    - ["She is a teacher.", "Ella es maestra."]
+    - ["I need an umbrella.", "Necesito un paraguas."]
+    - ["The moon is beautiful tonight.", "La luna está hermosa hoy en la noche."]
+  errores:
+    - ["He is engineer.", "He is an engineer.", "Las profesiones llevan a o an."]
+    - ["an university", "a university", "University empieza con sonido «iu», que es de consonante."]
+  preguntas:
+    - ["Wait ___ hour, please.", [a, an, the, "—"], 1, "La h de hour no suena: empieza con sonido de vocal."]
+    - ["My mom is ___ nurse.", [an, the, a, "—"], 2, "Profesión con sonido de consonante: a nurse."]
+    - ["Look at ___ sky!", [a, an, the, "—"], 2, "Solo hay un cielo: the sky."]
+
+- id: plurales-contables
+  titulo: Plurales, contables e incontables
+  nivel: A1
+  caps: [3, 5, 17]
+  idea: Lo que se cuenta tiene plural (two apples); lo que no se cuenta, no (some water).
+  cuando:
+    - La mayoría de los plurales llevan -s o -es.
+    - Algunos cambian por completo (child → children).
+    - Con incontables se usa much, a little o some; con contables, many o a few.
+  formula:
+    - [Regular, "book → books · box → boxes · city → cities"]
+    - [Irregular, "man → men · woman → women · child → children · person → people · foot → feet"]
+    - [Cantidad, "How many + contable? · How much + incontable?"]
+  ejemplos:
+    - ["How many brothers do you have?", "¿Cuántos hermanos tienes?"]
+    - ["How much water do you drink?", "¿Cuánta agua tomas?"]
+    - ["There are three children in the park.", "Hay tres niños en el parque."]
+    - ["Can I have a piece of bread?", "¿Me das un pedazo de pan?"]
+  errores:
+    - ["I have many homeworks.", "I have a lot of homework.", "Homework es incontable: no lleva -s."]
+    - ["two persons", "two people", "El plural común de person es people."]
+  preguntas:
+    - ["How ___ milk is there?", [many, much, few, lot], 1, "Milk es incontable: much."]
+    - ["El plural de tooth es…", [tooths, teeth, toothes, teeths], 1, "Tooth → teeth, como foot → feet."]
+    - ["We need ___ eggs.", ["a little", much, "a few", any], 2, "Eggs se cuentan: a few."]
+
+- id: there-is
+  titulo: There is y there are
+  nivel: A1
+  caps: [4]
+  idea: Es el «hay» del español. There is con uno; there are con varios.
+  cuando:
+    - Para decir qué hay en un lugar.
+    - Con incontables se usa there is (there is some milk).
+  formula:
+    - [Afirmativa, "There is + singular · There are + plural"]
+    - [Negativa, "There isn't a … · There aren't any …"]
+    - [Pregunta, "Is there a …? · Are there any …?"]
+  ejemplos:
+    - ["There is a sofa in the living room.", "Hay un sillón en la sala."]
+    - ["There are two bathrooms upstairs.", "Hay dos baños arriba."]
+    - ["Are there any books on the table?", "¿Hay libros en la mesa?"]
+  errores:
+    - ["Have a lot of people here.", "There are a lot of people here.", "«Hay» no se traduce con have."]
+    - ["There is two chairs.", "There are two chairs.", "Con plural va are."]
+  preguntas:
+    - ["___ a park near my house.", ["There are", "There is", "It have", "Is there"], 1, "Un parque, singular: there is."]
+    - ["___ any students in the classroom?", ["Is there", "There are", "Are there", "Have"], 2, "Pregunta en plural: are there."]
+    - ["There ___ some water in the bottle.", [are, is, be, have], 1, "Water es incontable: there is."]
+
+- id: demostrativos
+  titulo: "This, that, these y those"
+  nivel: A1
+  caps: [4]
+  idea: This y these para lo cercano; that y those para lo lejano.
+  cuando:
+    - This (este, esta) y that (ese, aquel) van con singular.
+    - These (estos) y those (esos, aquellos) van con plural.
+  formula:
+    - [Cerca, "this + singular · these + plural"]
+    - [Lejos, "that + singular · those + plural"]
+  ejemplos:
+    - ["This is my bedroom.", "Esta es mi recámara."]
+    - ["Are those your shoes?", "¿Esos son tus zapatos?"]
+    - ["These cookies are delicious.", "Estas galletas están deliciosas."]
+  errores:
+    - ["This shoes are new.", "These shoes are new.", "Shoes es plural: these."]
+  preguntas:
+    - ["___ books here are mine.", [This, These, That, Those], 1, "Cerca y plural: these."]
+    - ["Look at ___ mountain over there!", [this, these, that, those], 2, "Lejos y singular: that."]
+    - ["___ is my sister, Ana.", [These, Those, This, There], 2, "Presentas a una persona que está contigo: this."]
+
+- id: pronombres
+  titulo: Pronombres y posesivos
+  nivel: A1
+  caps: [2, 6, 23]
+  idea: Cada persona tiene su forma de sujeto, de objeto, de adjetivo posesivo y de pronombre posesivo.
+  cuando:
+    - El pronombre sujeto va antes del verbo (She runs).
+    - El de objeto va después del verbo o de una preposición (I see her).
+    - El adjetivo posesivo va antes de una cosa (her book); el pronombre posesivo la reemplaza (it's hers).
+  formula:
+    - [Sujeto, "I · you · he · she · it · we · they"]
+    - [Objeto, "me · you · him · her · it · us · them"]
+    - [Adjetivo posesivo, "my · your · his · her · its · our · their"]
+    - [Pronombre posesivo, "mine · yours · his · hers · — · ours · theirs"]
+  ejemplos:
+    - ["Can you help me?", "¿Me puedes ayudar?"]
+    - ["Their house is big, but ours is bigger.", "Su casa es grande, pero la nuestra es más grande."]
+    - ["This pen isn't mine. Is it yours?", "Esta pluma no es mía. ¿Es tuya?"]
+  errores:
+    - ["Me and Ana are friends.", "Ana and I are friends.", "Como sujeto va I, y por cortesía al final."]
+    - ["Is your car? No, is of my father.", "Is it your car? No, it's my father's.", "Para dueño se usa 's."]
+  preguntas:
+    - ["I called Luis, but ___ didn't answer.", [him, his, he, he's], 2, "Antes del verbo va el pronombre sujeto."]
+    - ["The dog is eating ___ food.", ["it's", its, their, his], 1, "Its sin apóstrofo es posesivo; it's = it is."]
+    - ["That bag is ___. I bought it yesterday.", [my, me, mine, I], 2, "Sin sustantivo después: mine."]
+
+- id: presente-simple
+  titulo: Presente simple
+  nivel: A1
+  caps: [3, 5, 8]
+  idea: Para rutinas, gustos y cosas que siempre son verdad.
+  cuando:
+    - Hábitos y rutinas (I get up at six).
+    - Gustos y opiniones (She likes pizza).
+    - Hechos generales (Water boils at 100 °C).
+    - Con he, she e it el verbo lleva -s; en negativa y pregunta se usa does y el verbo regresa a su forma base.
+  formula:
+    - [Afirmativa, "S + V · he/she/it + V-s"]
+    - [Negativa, "S + don't/doesn't + V"]
+    - [Pregunta, "Do/Does + S + V …?"]
+    - [Frecuencia, "always · usually · often · sometimes · never (antes del verbo, después de to be)"]
+  ejemplos:
+    - ["My dad works in a hospital.", "Mi papá trabaja en un hospital."]
+    - ["I don't like coffee.", "No me gusta el café."]
+    - ["Does she speak English?", "¿Ella habla inglés?"]
+    - ["We usually play soccer on Sundays.", "Normalmente jugamos futbol los domingos."]
+  errores:
+    - ["She don't like math.", "She doesn't like math.", "Con she va doesn't."]
+    - ["Does he works here?", "Does he work here?", "Con does el verbo va sin -s."]
+    - ["I go always to school.", "I always go to school.", "El adverbio de frecuencia va antes del verbo."]
+  preguntas:
+    - ["My sister ___ in Monterrey.", [live, lives, living, is live], 1, "Con she/he: verbo + s."]
+    - ["___ you play the guitar?", [Does, Are, Do, Is], 2, "Con you: do."]
+    - ["He ___ eat meat. He's vegetarian.", ["don't", "doesn't", "isn't", "not"], 1, "Con he: doesn't + verbo."]
+
+- id: presente-continuo
+  titulo: Presente continuo
+  nivel: A2
+  caps: [9]
+  idea: Para lo que está pasando ahora o en estos días.
+  cuando:
+    - Acciones que pasan en este momento (now, right now, at the moment).
+    - Situaciones temporales (I'm living with my aunt this month).
+    - Planes ya acordados para el futuro cercano (I'm meeting Ana tomorrow).
+    - Verbos de estado (like, know, want, need) casi nunca van en continuo.
+  formula:
+    - [Afirmativa, "S + am/is/are + V-ing"]
+    - [Negativa, "S + am/is/are + not + V-ing"]
+    - [Pregunta, "Am/Is/Are + S + V-ing …?"]
+  ejemplos:
+    - ["It's raining right now.", "Está lloviendo ahorita."]
+    - ["What are you doing?", "¿Qué estás haciendo?"]
+    - ["She isn't watching TV, she's studying.", "No está viendo la tele, está estudiando."]
+  errores:
+    - ["I am knowing the answer.", "I know the answer.", "Know es verbo de estado: va en presente simple."]
+    - ["He playing now.", "He is playing now.", "No se puede quitar is."]
+  preguntas:
+    - ["Listen! The baby ___.", [cries, is crying, cry, crying], 1, "Pasa ahora: presente continuo."]
+    - ["I ___ to school every day.", [am walking, walk, walking, is walk], 1, "Rutina: presente simple."]
+    - ["They ___ dinner at the moment.", [has, are having, have, is having], 1, "At the moment: continuo, y they va con are."]
+
+- id: can-could
+  titulo: "Can y could: habilidad, permiso y peticiones"
+  nivel: A2
+  caps: [8, 13, 14]
+  idea: Can es «poder» o «saber hacer»; could es su pasado y también la forma más amable.
+  cuando:
+    - Habilidad (I can swim) y habilidad en el pasado (I could read at four).
+    - Pedir permiso (Can I go out?) o un favor más cortés (Could you help me?).
+    - Después de can y could el verbo va en forma base, sin to.
+  formula:
+    - [Afirmativa, "S + can/could + V"]
+    - [Negativa, "S + can't/couldn't + V"]
+    - [Pregunta, "Can/Could + S + V …?"]
+  ejemplos:
+    - ["My grandma can't use a computer.", "Mi abuela no sabe usar una computadora."]
+    - ["Could you open the window, please?", "¿Podrías abrir la ventana, por favor?"]
+    - ["When I was a child, I could run very fast.", "De niño podía correr muy rápido."]
+  errores:
+    - ["I can to speak English.", "I can speak English.", "Después de can no va to."]
+    - ["She cans dance.", "She can dance.", "Can no cambia con she."]
+  preguntas:
+    - ["___ I borrow your pen?", [Do, Can, Am, Does], 1, "Pedir permiso: can I…?"]
+    - ["Last year I ___ ride a bike, but now I can.", [can't, couldn't, can, could], 1, "En el pasado y en negativa: couldn't."]
+    - ["¿Cuál es la petición más cortés?", ["Give me the salt.", "Can I salt?", "Could you pass me the salt, please?", "You pass the salt."], 2, "Could you…, please? es la forma más amable."]
+
+- id: imperativo
+  titulo: El imperativo
+  nivel: A2
+  caps: [7]
+  idea: Para dar instrucciones, órdenes o direcciones. Se usa el verbo solo, sin sujeto.
+  cuando:
+    - Indicaciones para llegar a un lugar.
+    - Instrucciones en clase o en recetas.
+    - Para la negativa se pone don't antes del verbo.
+  formula:
+    - [Afirmativa, "V + resto (Turn left.)"]
+    - [Negativa, "Don't + V (Don't run.)"]
+    - [Con todos, "Let's + V (Let's go!)"]
+  ejemplos:
+    - ["Go straight and turn right at the bank.", "Sigue derecho y da vuelta a la derecha en el banco."]
+    - ["Don't forget your homework.", "No olvides tu tarea."]
+    - ["Let's take a break.", "Tomemos un descanso."]
+  errores:
+    - ["No run in the hall.", "Don't run in the hall.", "La negativa usa don't."]
+    - ["You open your books.", "Open your books.", "El imperativo no lleva sujeto."]
+  preguntas:
+    - ["___ late tomorrow!", ["No be", "Don't be", "Not be", "Doesn't be"], 1, "Negativa del imperativo: don't + verbo."]
+    - ["___ the bus at the next stop.", [Gets, Getting, Get off, To get], 2, "Instrucción: verbo en forma base."]
+    - ["«Vamos al cine» se dice…", ["We go to the movies.", "Let's go to the movies.", "Let go to the movies.", "Go we to the movies."], 1, "Let's + verbo invita a todos."]
+
+- id: preposiciones
+  titulo: "Preposiciones de tiempo y lugar: in, on, at"
+  nivel: A2
+  caps: [4, 7, 22]
+  idea: In para lo grande o un espacio; on para una superficie o un día; at para un punto exacto.
+  cuando:
+    - "Tiempo: in con meses, años y partes del día; on con días y fechas; at con horas."
+    - "Lugar: in dentro de algo; on encima o en una calle; at en un punto o dirección exacta."
+  formula:
+    - [In, "in July · in 2027 · in the morning · in the box · in Zacatecas"]
+    - ["On", "on Monday · on May 5th · on the table · on Hidalgo Street"]
+    - [At, "at 7 o'clock · at night · at home · at school · at 25 Juárez Avenue"]
+  ejemplos:
+    - ["My birthday is on March 3rd.", "Mi cumpleaños es el 3 de marzo."]
+    - ["The class starts at eight.", "La clase empieza a las ocho."]
+    - ["I was born in 2010.", "Nací en 2010."]
+  errores:
+    - ["in Monday", "on Monday", "Los días van con on."]
+    - ["in night", "at night", "Night es la excepción: at night."]
+  preguntas:
+    - ["See you ___ Friday!", [in, at, "on", to], 2, "Días: on."]
+    - ["The movie starts ___ 9:30.", ["on", in, at, by], 2, "Hora exacta: at."]
+    - ["We go to the beach ___ summer.", ["on", at, in, for], 2, "Estaciones: in."]
+
+- id: going-to
+  titulo: Futuro con going to
+  nivel: A2
+  caps: [10, 24]
+  idea: Para planes que ya decidiste y para lo que se ve que va a pasar.
+  cuando:
+    - Planes e intenciones (I'm going to study medicine).
+    - Predicciones con una señal clara (Look at the clouds! It's going to rain).
+  formula:
+    - [Afirmativa, "S + am/is/are + going to + V"]
+    - [Negativa, "S + am/is/are + not + going to + V"]
+    - [Pregunta, "Am/Is/Are + S + going to + V …?"]
+  ejemplos:
+    - ["We're going to visit my grandparents this weekend.", "Vamos a visitar a mis abuelos este fin de semana."]
+    - ["What are you going to do after school?", "¿Qué vas a hacer después de la escuela?"]
+    - ["Be careful! You're going to fall.", "¡Cuidado! Te vas a caer."]
+  errores:
+    - ["I going to travel.", "I'm going to travel.", "Falta am."]
+    - ["She is going to studies.", "She is going to study.", "Después de to el verbo va en forma base."]
+  preguntas:
+    - ["They ___ buy a new car next month.", ["is going to", "are going to", "going to", "goes to"], 1, "They va con are."]
+    - ["Look at that sky. It ___ snow.", ["is going to", "goes", "is go to", "will to"], 0, "Hay una señal: going to."]
+    - ["___ you going to call her?", [Do, Will, Are, Is], 2, "Pregunta con you: are."]
+
+- id: comparativos
+  titulo: Comparativos y superlativos
+  nivel: A2
+  caps: [10]
+  idea: Para comparar dos cosas (-er / more) o decir cuál es la que más (-est / the most).
+  cuando:
+    - Adjetivos cortos de una sílaba llevan -er y -est (tall, taller, the tallest).
+    - Los que terminan en -y cambian a -ier, -iest (happy, happier).
+    - Los largos usan more y the most (more expensive, the most expensive).
+    - Irregulares: good, better, the best · bad, worse, the worst · far, farther, the farthest.
+  formula:
+    - [Comparativo, "adjetivo-er + than · more + adjetivo + than"]
+    - [Superlativo, "the + adjetivo-est · the most + adjetivo"]
+    - [Igualdad, "as + adjetivo + as"]
+  ejemplos:
+    - ["Mexico City is bigger than Zacatecas.", "La Ciudad de México es más grande que Zacatecas."]
+    - ["This is the most interesting book I have.", "Este es el libro más interesante que tengo."]
+    - ["My brother is as tall as my dad.", "Mi hermano es tan alto como mi papá."]
+  errores:
+    - ["more big", "bigger", "Big es corto: bigger (dobla la g)."]
+    - ["the most good", "the best", "Good es irregular."]
+    - ["taller that you", "taller than you", "La comparación usa than."]
+  preguntas:
+    - ["Today is ___ than yesterday.", [hot, hotter, hottest, more hot], 1, "Adjetivo corto: hotter."]
+    - ["She is the ___ student in the class.", [better, good, best, most good], 2, "Superlativo de good: the best."]
+    - ["Math is ___ than history for me.", ["difficulter", "more difficult", "most difficult", "difficultest"], 1, "Adjetivo largo: more difficult."]
+
+- id: pasado-simple
+  titulo: Pasado simple (y was/were)
+  nivel: B1
+  caps: [12, 13]
+  idea: Para acciones terminadas en un momento del pasado.
+  cuando:
+    - Con yesterday, last week, in 2020, two days ago…
+    - Verbos regulares llevan -ed (play → played); los irregulares tienen su propia forma (go → went).
+    - En negativa y pregunta se usa did y el verbo regresa a su forma base.
+    - To be en pasado es was (I, he, she, it) y were (you, we, they).
+  formula:
+    - [Afirmativa, "S + V-ed / pasado irregular"]
+    - [Negativa, "S + didn't + V"]
+    - [Pregunta, "Did + S + V …?"]
+    - [To be, "S + was/were · wasn't/weren't · Was/Were + S …?"]
+  ejemplos:
+    - ["I watched a movie last night.", "Vi una película anoche."]
+    - ["We went to Guadalajara in December.", "Fuimos a Guadalajara en diciembre."]
+    - ["Did you finish your homework?", "¿Terminaste tu tarea?"]
+    - ["The test wasn't difficult.", "El examen no estuvo difícil."]
+  errores:
+    - ["I didn't went.", "I didn't go.", "Con didn't el verbo va en forma base."]
+    - ["Did you saw it?", "Did you see it?", "Did ya marca el pasado."]
+    - ["They was happy.", "They were happy.", "They va con were."]
+  preguntas:
+    - ["She ___ a cake yesterday.", [make, makes, made, maked], 2, "Make es irregular: made."]
+    - ["___ you call me last night?", [Do, Did, Were, Was], 1, "Pregunta en pasado: did."]
+    - ["We ___ at home on Sunday.", [was, were, are, did], 1, "We va con were."]
+
+- id: used-to
+  titulo: "Used to y would: costumbres del pasado"
+  nivel: B1
+  caps: [14, 16]
+  idea: Para hablar de lo que hacías antes y ya no haces.
+  cuando:
+    - Used to sirve para acciones y estados pasados (I used to have long hair).
+    - Would solo sirve para acciones repetidas, no para estados (We would play outside every afternoon).
+    - No confundir con be used to + V-ing, que es «estar acostumbrado».
+  formula:
+    - [Afirmativa, "S + used to + V"]
+    - [Negativa, "S + didn't use to + V"]
+    - [Pregunta, "Did + S + use to + V …?"]
+  ejemplos:
+    - ["I used to live in Fresnillo.", "Antes vivía en Fresnillo."]
+    - ["Did you use to play with dolls?", "¿Jugabas con muñecas?"]
+    - ["Every summer we would go to the river.", "Cada verano íbamos al río."]
+  errores:
+    - ["I use to play soccer when I was a kid.", "I used to play soccer when I was a kid.", "En afirmativa es used to, con -d."]
+    - ["I didn't used to like it.", "I didn't use to like it.", "Con didn't va use, sin -d."]
+  preguntas:
+    - ["My dad ___ smoke, but he stopped.", ["use to", "used to", "uses to", "was used"], 1, "Costumbre pasada: used to."]
+    - ["¿Cuál NO es correcta?", ["We would walk to school.", "I used to be shy.", "I would be shy.", "She used to sing."], 2, "Would no funciona con estados como be shy."]
+    - ["Did she ___ wear glasses?", [used to, use to, using, uses to], 1, "En pregunta: did + use to."]
+
+- id: pasado-continuo
+  titulo: Pasado continuo
+  nivel: B2
+  caps: [18]
+  idea: Para lo que estaba pasando en un momento del pasado, muchas veces cuando algo lo interrumpió.
+  cuando:
+    - Una acción en progreso en un momento exacto (At 8 p.m. I was having dinner).
+    - Una acción larga interrumpida por una corta en pasado simple (I was sleeping when the phone rang).
+    - Dos acciones al mismo tiempo con while.
+  formula:
+    - [Afirmativa, "S + was/were + V-ing"]
+    - [Negativa, "S + wasn't/weren't + V-ing"]
+    - [Pregunta, "Was/Were + S + V-ing …?"]
+  ejemplos:
+    - ["I was walking home when I saw the accident.", "Iba caminando a casa cuando vi el accidente."]
+    - ["While she was cooking, he was cleaning.", "Mientras ella cocinaba, él limpiaba."]
+    - ["What were you doing at ten last night?", "¿Qué estabas haciendo anoche a las diez?"]
+  errores:
+    - ["When I arrived, they were eat.", "When I arrived, they were eating.", "Después de were va V-ing."]
+  preguntas:
+    - ["I ___ a shower when you called.", [took, was taking, am taking, take], 1, "La acción larga va en continuo."]
+    - ["While we were playing, it ___ to rain.", [was starting, starts, started, start], 2, "La acción corta que interrumpe va en pasado simple."]
+    - ["They ___ TV at midnight.", [was watching, were watching, watched to, are watch], 1, "They: were + V-ing."]
+
+- id: will-futuros
+  titulo: "Will y las formas de futuro"
+  nivel: B1
+  caps: [15, 24]
+  idea: El inglés tiene varias formas de futuro; cada una dice algo distinto.
+  cuando:
+    - "Will: decisiones del momento, promesas, ofrecimientos y predicciones sin pruebas (I think it will be fine)."
+    - "Going to: planes ya decididos y predicciones con señales."
+    - "Presente continuo: citas y planes ya arreglados (I'm seeing the dentist on Friday)."
+    - "Presente simple: horarios fijos (The bus leaves at 7)."
+  formula:
+    - [Afirmativa, "S + will ('ll) + V"]
+    - [Negativa, "S + won't + V"]
+    - [Pregunta, "Will + S + V …?"]
+  ejemplos:
+    - ["I'm cold. — I'll close the window.", "Tengo frío. — Cierro la ventana."]
+    - ["I promise I won't tell anyone.", "Te prometo que no le diré a nadie."]
+    - ["The train leaves at 6:15 tomorrow.", "El tren sale mañana a las 6:15."]
+  errores:
+    - ["I will to help you.", "I will help you.", "Después de will no va to."]
+    - ["I will see the doctor at 5 (ya hice la cita).", "I'm seeing the doctor at 5.", "Cita ya arreglada: presente continuo."]
+  preguntas:
+    - ["The phone is ringing. — I ___ get it!", ["am going to", "will", "'ll to", "going"], 1, "Decisión del momento: will ('ll)."]
+    - ["I think robots ___ do most jobs in the future.", [are doing, will, will do, do], 2, "Predicción con I think: will + verbo."]
+    - ["My flight ___ at 10 tomorrow (horario).", [leaves, will leaving, is leave, leave], 0, "Horarios fijos: presente simple."]
+
+- id: condicional-0-1
+  titulo: Condicional cero y primero
+  nivel: B1
+  caps: [15]
+  idea: El cero dice lo que siempre pasa; el primero, lo que pasará si se cumple algo posible.
+  cuando:
+    - "Cero: hechos y verdades generales (If you heat ice, it melts)."
+    - "Primero: situaciones reales del futuro (If it rains, we'll stay home)."
+    - Después de if no se usa will.
+  formula:
+    - [Cero, "If + presente simple, presente simple"]
+    - [Primero, "If + presente simple, will + V"]
+  ejemplos:
+    - ["If you mix red and blue, you get purple.", "Si mezclas rojo y azul, sale morado."]
+    - ["If you study, you'll pass the exam.", "Si estudias, vas a pasar el examen."]
+    - ["We won't go out if it's cold.", "No vamos a salir si hace frío."]
+  errores:
+    - ["If it will rain, I'll stay.", "If it rains, I'll stay.", "Después de if: presente, no will."]
+  preguntas:
+    - ["If you ___ water to 100 °C, it boils.", [will heat, heat, heated, heating], 1, "Condicional cero: presente en ambas partes."]
+    - ["If I see Ana, I ___ her.", ["tell", "told", "'ll tell", "telling"], 2, "Primer condicional: will + verbo."]
+    - ["If it ___ tomorrow, we'll cancel the trip.", [will snow, snows, snowed, snow], 1, "Después de if: presente simple."]
+
+- id: relativos
+  titulo: "Pronombres relativos: who, which, that, where, whose"
+  nivel: B1
+  caps: [15]
+  idea: Unen dos ideas y dan más información sobre una persona, cosa o lugar.
+  cuando:
+    - Who para personas; which para cosas; that para las dos.
+    - Where para lugares; whose para decir de quién es algo.
+    - Si el relativo es el objeto, se puede quitar (The book (that) I read).
+  formula:
+    - [Personas, "the girl who/that lives next door"]
+    - [Cosas, "the phone which/that I bought"]
+    - [Lugares y dueños, "the town where I was born · the man whose car was stolen"]
+  ejemplos:
+    - ["She's the teacher who helped me.", "Ella es la maestra que me ayudó."]
+    - ["This is the house where my mom grew up.", "Esta es la casa donde creció mi mamá."]
+    - ["I have a friend whose sister is a pilot.", "Tengo un amigo cuya hermana es piloto."]
+  errores:
+    - ["The man which called you.", "The man who called you.", "Para personas: who o that."]
+  preguntas:
+    - ["That's the restaurant ___ we had dinner.", [which, who, where, whose], 2, "Lugar: where."]
+    - ["The boy ___ bike is red is my cousin.", [who, whose, which, that], 1, "De quién es: whose."]
+    - ["The movie ___ we saw was boring.", [who, where, which, whose], 2, "Cosa: which (o that)."]
+
+- id: gerundio-infinitivo
+  titulo: "Verbo + -ing o verbo + to"
+  nivel: B1
+  caps: [15]
+  idea: Algunos verbos piden el siguiente verbo con -ing y otros con to.
+  cuando:
+    - "Con -ing: enjoy, finish, mind, avoid, keep, suggest, después de preposiciones (good at drawing)."
+    - "Con to: want, need, decide, hope, plan, learn, promise, would like."
+    - "Con los dos y casi sin cambio: like, love, hate, start, begin."
+    - "Cambian de significado: stop, remember, forget, try."
+  formula:
+    - [Gerundio, "enjoy / finish / avoid + V-ing"]
+    - [Infinitivo, "want / decide / hope + to + V"]
+    - [Cambia, "stop smoking (dejar de) · stop to smoke (parar para)"]
+  ejemplos:
+    - ["I enjoy reading at night.", "Disfruto leer en la noche."]
+    - ["She decided to study biology.", "Ella decidió estudiar biología."]
+    - ["I'm interested in learning Portuguese.", "Me interesa aprender portugués."]
+  errores:
+    - ["I want going home.", "I want to go home.", "Want pide to + verbo."]
+    - ["I'm good at draw.", "I'm good at drawing.", "Después de preposición: -ing."]
+  preguntas:
+    - ["Have you finished ___ the dishes?", [to wash, washing, wash, washed], 1, "Finish + -ing."]
+    - ["We hope ___ you soon.", [seeing, see, to see, saw], 2, "Hope + to."]
+    - ["Remember ___ the lights before you leave.", [turning off, to turn off, turn off, turned off], 1, "Remember to = acuérdate de hacerlo (después)."]
+
+- id: presente-perfecto
+  titulo: Presente perfecto
+  nivel: B2
+  caps: [19]
+  idea: Une el pasado con el presente. Importa el resultado o la experiencia, no cuándo pasó.
+  cuando:
+    - Experiencias de vida con ever y never (Have you ever been to Oaxaca?).
+    - Algo que empezó antes y sigue ahora, con for (tiempo) y since (desde cuándo).
+    - Algo reciente con just, already y yet.
+    - Si dices cuándo pasó (yesterday, in 2020), se usa pasado simple.
+  formula:
+    - [Afirmativa, "S + have/has + V3"]
+    - [Negativa, "S + haven't/hasn't + V3"]
+    - [Pregunta, "Have/Has + S + V3 …?"]
+  ejemplos:
+    - ["I've never eaten sushi.", "Nunca he comido sushi."]
+    - ["She has lived here since 2019.", "Ella vive aquí desde 2019."]
+    - ["Have you finished yet? — Yes, I've just finished.", "¿Ya terminaste? — Sí, acabo de terminar."]
+  errores:
+    - ["I have seen him yesterday.", "I saw him yesterday.", "Con un tiempo terminado: pasado simple."]
+    - ["I live here for five years.", "I have lived here for five years.", "Sigue hasta hoy: presente perfecto."]
+    - ["since three years", "for three years", "For con cantidad de tiempo; since con el punto de inicio."]
+  preguntas:
+    - ["___ you ever been to the sea?", [Did, Have, Has, Were], 1, "Experiencia con you: have."]
+    - ["We have known each other ___ 2015.", [for, since, ago, from], 1, "Punto de inicio: since."]
+    - ["He ___ his keys. He can't open the door.", [lost, has lost, have lost, loses], 1, "Resultado en el presente: has lost."]
+
+- id: perfectos
+  titulo: Pasado perfecto y tiempos perfectos continuos
+  nivel: B2
+  caps: [20]
+  idea: El pasado perfecto dice qué pasó antes de otro pasado; los continuos subrayan cuánto duró algo.
+  cuando:
+    - "Pasado perfecto: la acción más vieja de dos (When I arrived, the class had started)."
+    - "Presente perfecto continuo: algo que empezó antes y sigue, o que acaba de terminar y se nota (I've been running)."
+    - "Pasado perfecto continuo: cuánto llevaba algo antes de otro momento pasado."
+  formula:
+    - [Pasado perfecto, "S + had + V3"]
+    - [Presente perfecto continuo, "S + have/has been + V-ing"]
+    - [Pasado perfecto continuo, "S + had been + V-ing"]
+  ejemplos:
+    - ["The movie had already started when we got there.", "La película ya había empezado cuando llegamos."]
+    - ["I've been waiting for an hour.", "Llevo una hora esperando."]
+    - ["She was tired because she had been working all day.", "Estaba cansada porque había trabajado todo el día."]
+  errores:
+    - ["When I arrived, they already left.", "When I arrived, they had already left.", "Se fueron antes de que llegaras: had left."]
+  preguntas:
+    - ["I couldn't enter because I ___ my key.", [forgot, had forgotten, have forgotten, forget], 1, "Pasó antes del otro pasado: had + V3."]
+    - ["How long ___ you been studying English?", [did, are, have, had been], 2, "Sigue ahora: have you been…?"]
+    - ["Her eyes were red. She ___.", [had been crying, has cried, cried, is crying], 0, "Duración antes de un momento pasado: had been + V-ing."]
+
+- id: pasiva
+  titulo: La voz pasiva
+  nivel: B2
+  caps: [20, 26]
+  idea: Pone en primer lugar lo que recibe la acción, no a quien la hace.
+  cuando:
+    - Cuando no importa o no se sabe quién hizo algo (My bike was stolen).
+    - En textos científicos y noticias.
+    - Para decir quién lo hizo se usa by.
+    - Have something done es pedir que otra persona lo haga por ti (I had my hair cut).
+  formula:
+    - [Presente, "S + am/is/are + V3"]
+    - [Pasado, "S + was/were + V3"]
+    - [Otros tiempos, "has been + V3 · will be + V3 · is being + V3"]
+  ejemplos:
+    - ["English is spoken all over the world.", "El inglés se habla en todo el mundo."]
+    - ["The bridge was built in 1890.", "El puente se construyó en 1890."]
+    - ["The results will be published tomorrow.", "Los resultados se publicarán mañana."]
+  errores:
+    - ["The house was build last year.", "The house was built last year.", "En pasiva va el participio (V3)."]
+    - ["The letter wrote by Ana.", "The letter was written by Ana.", "Falta was y el participio."]
+  preguntas:
+    - ["Coffee ___ in Veracruz.", [grows, is grown, grown, is growing], 1, "Pasiva en presente: is + V3."]
+    - ["The thief ___ last night.", [caught, was caught, is catch, were caught], 1, "Pasado, singular: was + V3."]
+    - ["I ___ my car repaired yesterday.", [have, had, did, was], 1, "Have something done en pasado: had my car repaired."]
+
+- id: condicional-2-3
+  titulo: "Segundo y tercer condicional, y wish"
+  nivel: B2
+  caps: [21]
+  idea: Sirven para imaginar. El segundo imagina el presente; el tercero imagina un pasado que ya no se puede cambiar.
+  cuando:
+    - "Segundo: situaciones irreales o poco probables ahora (If I had money, I'd travel)."
+    - "Tercero: arrepentimientos o críticas del pasado (If I had studied, I would have passed)."
+    - "Wish + pasado para el presente; wish + had + V3 para el pasado."
+    - En el segundo condicional se puede usar were con todas las personas (If I were you…).
+  formula:
+    - [Segundo, "If + pasado simple, would + V"]
+    - [Tercero, "If + had + V3, would have + V3"]
+    - [Wish, "I wish + pasado · I wish + had + V3"]
+  ejemplos:
+    - ["If I were you, I'd talk to her.", "Yo que tú, hablaría con ella."]
+    - ["If we had left earlier, we wouldn't have missed the bus.", "Si hubiéramos salido antes, no habríamos perdido el camión."]
+    - ["I wish I could fly.", "Ojalá pudiera volar."]
+  errores:
+    - ["If I would have money, I would buy it.", "If I had money, I would buy it.", "Después de if no va would."]
+    - ["If I had known, I would told you.", "If I had known, I would have told you.", "Tercero: would have + V3."]
+  preguntas:
+    - ["If I ___ a million pesos, I'd buy a house.", [have, had, will have, would have], 1, "Segundo condicional: if + pasado."]
+    - ["If she had studied, she ___ the test.", [would pass, will pass, would have passed, passed], 2, "Tercero: would have + V3."]
+    - ["I wish I ___ taller.", [am, was being, were, will be], 2, "Wish + pasado; con be se prefiere were."]
+
+- id: estilo-indirecto
+  titulo: Estilo indirecto (reported speech)
+  nivel: B2
+  caps: [21]
+  idea: Para contar lo que alguien dijo. Por lo general el verbo da un paso hacia el pasado.
+  cuando:
+    - "Presente → pasado; pasado → pasado perfecto; will → would; can → could."
+    - "También cambian pronombres y palabras de tiempo (today → that day, tomorrow → the next day)."
+    - "Say no lleva persona (She said that…); tell sí (She told me that…)."
+    - "Las preguntas reportadas llevan orden normal: He asked where I lived."
+  formula:
+    - [Afirmación, "S + said (that) + oración un tiempo atrás"]
+    - [Pregunta, "S + asked + if/whether o palabra wh- + S + verbo"]
+    - [Orden, "S + told + persona + (not) to + V"]
+  ejemplos:
+    - ["«I'm tired.» → She said she was tired.", "«Estoy cansada.» → Dijo que estaba cansada."]
+    - ["«Where do you live?» → He asked me where I lived.", "«¿Dónde vives?» → Me preguntó dónde vivía."]
+    - ["«Don't be late.» → The teacher told us not to be late.", "«No lleguen tarde.» → La maestra nos dijo que no llegáramos tarde."]
+  errores:
+    - ["She said me that…", "She told me that…", "Con persona se usa told."]
+    - ["He asked where did I live.", "He asked where I lived.", "En la pregunta reportada no va did."]
+  preguntas:
+    - ["«I will call you.» → He said he ___ call me.", [will, would, can, did], 1, "Will pasa a would."]
+    - ["She asked me ___ I liked pizza.", [that, if, do, what if], 1, "Pregunta de sí o no: if."]
+    - ["The doctor ___ me to rest.", [said, told, asked that, say], 1, "Orden a una persona: told + persona + to."]
+
+- id: modales
+  titulo: "Modales: obligación, consejo y deducción"
+  nivel: C1
+  caps: [13, 23, 25]
+  idea: Los modales cambian el tono del verbo. Todos van seguidos del verbo en forma base.
+  cuando:
+    - "Obligación: must (lo siento yo), have to (lo pide alguien más); don't have to = no es necesario; mustn't = está prohibido."
+    - "Consejo: should, ought to, had better."
+    - "Posibilidad: may, might, could."
+    - "Deducción: must (estoy casi seguro), can't (es imposible), might (tal vez)."
+    - "Deducción del pasado: must have + V3, can't have + V3, might have + V3."
+  formula:
+    - [Presente, "S + modal + V"]
+    - [Pasado, "S + modal + have + V3"]
+  ejemplos:
+    - ["You mustn't use your phone during the exam.", "No debes usar el celular en el examen (está prohibido)."]
+    - ["You don't have to come if you're sick.", "No tienes que venir si estás enfermo."]
+    - ["She isn't answering. She must be asleep.", "No contesta. Debe de estar dormida."]
+    - ["He can't have seen us; it was too dark.", "No pudo habernos visto; estaba muy oscuro."]
+  errores:
+    - ["You must to study.", "You must study.", "Después de un modal no va to."]
+    - ["You mustn't bring food (= no es necesario).", "You don't have to bring food.", "Mustn't prohíbe; don't have to dice que no hace falta."]
+  preguntas:
+    - ["It's free. You ___ pay.", [mustn't, don't have to, can't, shouldn't], 1, "No es necesario: don't have to."]
+    - ["You look tired. You ___ go to bed early.", [should, must have, can't, might have], 0, "Consejo: should."]
+    - ["The lights are off. They ___ have gone out.", [can, must, should, ought], 1, "Deducción segura del pasado: must have + V3."]
+
+- id: preguntas-indirectas
+  titulo: Preguntas indirectas y question tags
+  nivel: C1
+  caps: [22]
+  idea: Las preguntas indirectas suenan más amables; las question tags piden que el otro confirme.
+  cuando:
+    - "Preguntas indirectas: empiezan con Could you tell me…, Do you know…, I wonder… y después van en orden normal, sin do."
+    - "Question tags: si la oración es positiva, la tag es negativa, y al revés. Se usa el mismo auxiliar."
+  formula:
+    - [Indirecta, "Do you know + where/if + S + verbo?"]
+    - [Tag positiva → negativa, "You're coming, aren't you?"]
+    - [Tag negativa → positiva, "She didn't call, did she?"]
+  ejemplos:
+    - ["Could you tell me where the station is?", "¿Me podría decir dónde está la estación?"]
+    - ["Do you know if the bank is open?", "¿Sabe si el banco está abierto?"]
+    - ["It's cold today, isn't it?", "Hace frío hoy, ¿verdad?"]
+  errores:
+    - ["Do you know where is the bathroom?", "Do you know where the bathroom is?", "En la indirecta el verbo va al final."]
+    - ["I'm late, amn't I?", "I'm late, aren't I?", "Con I am la tag es aren't I."]
+  preguntas:
+    - ["Can you tell me what time ___?", [does it start, it starts, starts it, it does start], 1, "Indirecta: orden normal."]
+    - ["You have a car, ___?", ["haven't you", "don't you", "do you", "aren't you"], 1, "Have como verbo principal usa do: don't you."]
+    - ["They won't come, ___?", ["won't they", "will they", "do they", "are they"], 1, "Negativa → tag positiva: will they."]
+
+- id: avanzadas
+  titulo: "Condicionales mixtos, inversión y oraciones hendidas"
+  nivel: C1
+  caps: [26]
+  idea: Estructuras para escribir con más precisión y para dar énfasis.
+  cuando:
+    - "Condicional mixto: un pasado que cambia el presente (If I had studied medicine, I would be a doctor now)."
+    - "Inversión: después de expresiones negativas al inicio, el auxiliar va antes del sujeto (Never have I seen…). Es formal."
+    - "Oraciones hendidas: It is/was … that … o What … is … para resaltar una parte."
+    - "Pasiva impersonal: It is said that… / He is believed to…"
+  formula:
+    - [Mixto, "If + had + V3, would + V (ahora)"]
+    - [Inversión, "Never / Rarely / Not only + auxiliar + S + verbo"]
+    - [Hendida, "It was + lo importante + that … · What I need is …"]
+  ejemplos:
+    - ["If I hadn't missed the bus, I would be at home now.", "Si no hubiera perdido el camión, ya estaría en casa."]
+    - ["Not only did she win, but she also broke the record.", "No solo ganó, también rompió el récord."]
+    - ["What I really need is a good night's sleep.", "Lo que de verdad necesito es dormir bien."]
+    - ["It is believed that the city was founded in 1546.", "Se cree que la ciudad se fundó en 1546."]
+  errores:
+    - ["Never I have seen this.", "Never have I seen this.", "Con inversión, el auxiliar va antes del sujeto."]
+  preguntas:
+    - ["Rarely ___ such a beautiful sunset.", ["I have seen", "have I seen", "I saw", "seen I have"], 1, "Inversión: auxiliar + sujeto."]
+    - ["If I had saved money, I ___ rich now.", [would have been, would be, will be, am], 1, "Mixto: el resultado es ahora."]
+    - ["It was Ana ___ found the solution.", [which, what, who, whom she], 2, "Oración hendida con persona: who (o that)."]
+
+- id: subjuntivo
+  titulo: "Subjuntivo y pasado irreal"
+  nivel: C2
+  caps: [27]
+  idea: Formas poco comunes pero muy precisas para pedir, recomendar o imaginar.
+  cuando:
+    - "Subjuntivo: después de insist, suggest, recommend, it's essential that… el verbo va en forma base para todas las personas (She insisted that he be on time)."
+    - "Pasado irreal: después de it's time, I'd rather, as if y suppose se usa pasado aunque se hable del presente (It's time we left)."
+    - "Need, dare y be to tienen usos especiales (You are to arrive at nine = debes llegar)."
+  formula:
+    - [Subjuntivo, "suggest / insist / essential + that + S + V (forma base)"]
+    - [Pasado irreal, "It's (high) time + S + pasado · I'd rather + S + pasado"]
+  ejemplos:
+    - ["The doctor recommended that she rest for a week.", "El médico recomendó que descansara una semana."]
+    - ["It's high time you started studying.", "Ya va siendo hora de que empieces a estudiar."]
+    - ["I'd rather you didn't tell anyone.", "Preferiría que no le dijeras a nadie."]
+  errores:
+    - ["I suggest that he goes.", "I suggest that he go.", "En inglés formal el subjuntivo no lleva -s."]
+    - ["It's time we leave.", "It's time we left.", "Después de it's time va pasado."]
+  preguntas:
+    - ["It's essential that every student ___ the form.", [signs, sign, signed, will sign], 1, "Subjuntivo: forma base."]
+    - ["I'd rather you ___ here.", [stay, stayed, staying, will stay], 1, "I'd rather + persona + pasado."]
+    - ["He talks as if he ___ the boss.", [is being, were, be, will be], 1, "As if para algo irreal: were."]
