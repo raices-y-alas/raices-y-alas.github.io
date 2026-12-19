@@ -43,6 +43,9 @@ modos:
     texto: Oye las explicaciones y practica tu oído. Sirve si te cansas de leer.
     recursos:
       ingles:
+        - titulo: Situaciones en inglés
+          texto: Platica con una persona que te habla en voz alta (restaurante, doctor, entrevista…) y respóndele.
+          enlace: situaciones.html
         - titulo: Dictado en inglés
           texto: Escucha frases y escríbelas. Puedes oírlas completas o frase por frase.
           enlace: juegos.html#dictado
@@ -76,6 +79,9 @@ modos:
     texto: Ejercicios para hacer a mano o en el celular, paso a paso.
     recursos:
       ingles:
+        - titulo: Situaciones en inglés
+          texto: Diálogos de la vida real del A1 al B2. Respondes tocando, hablando o escribiendo.
+          enlace: situaciones.html
         - titulo: Escribe en inglés
           texto: Ves una imagen y escribes la palabra.
           enlace: juegos.html#escribe
