@@ -134,7 +134,7 @@
   var JUEGOS = [
     ["reto", "🎯 Reto de la semana"], ["ruleta", "🎡 Ruleta del saber", 1], ["gallina", "🐔 Gallina al otro lado", 1], ["escuadron", "🚀 Escuadrón del saber", 1], ["defensa", "🌎 Defensa de la Tierra", 1], ["pesca", "🎣 Pesca de conceptos", 1], ["liebre", "🐇 Corre, liebre", 1], ["tablero", "🎲 Raíces en Juego", 1], ["memorama", "🧠 Memorama", 1], ["palabra", "🔐 Palabra secreta", 1], ["sopa", "🔤 Sopa de letras", 1],
     ["repaso", "📚 Repaso de inglés"], ["ahorcado", "🌱 Ahorcado científico", 1], ["vof", "⚡ Verdadero o falso relámpago", 1], ["papa", "💣 Papa caliente", 1], ["clasifica", "👆 Clasifica rápido"], ["ecuacion", "⚖️ Balancea la ecuación"],
-    ["ordena", "🧩 Ordena la oración"], ["escribe", "✍️ Escribe en inglés"], ["dictado", "🎧 Dictado en inglés"], ["pronuncia", "🎤 Pronuncia"], ["habla", "🗣️ Habla y gana"], ["frase", "💬 Phrasal verb del día"]
+    ["ordena", "🧩 Ordena la oración"], ["escribe", "✍️ Escribe en inglés"], ["dictado", "🎧 Dictado en inglés"], ["pronuncia", "🎤 Pronuncia"], ["muro", "🧱 Muro de pronunciación"], ["habla", "🗣️ Habla y gana"], ["frase", "💬 Phrasal verb del día"]
   ];
   var MATERIAS = ["Desarrollo Sustentable", "Química", "Ecología y medio ambiente", "Inglés"];
   function cajaActividad(c) {
