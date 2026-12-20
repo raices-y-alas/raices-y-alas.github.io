@@ -20,7 +20,7 @@
   // ---------- Qué se borra y qué se queda ----------
   // Se borra todo lo que empieza con ra- o rap- salvo lo de esta lista: ajustes de accesibilidad, la app instalada,
   // la sesión de la cuenta de puntos y de la clase, los identificadores internos, el nombre y lo del docente.
-  var SE_QUEDA = /^(ra-(ajustes|instalar|visitas|cuenta|cuenta-.+|puntos-.+|clase|clase-fin|clase-local-.+|clases|mis-clases|panel-tab|monitor-alertas|docente|docente-local|cartas-nombre|capitulo|tema-hoy|cuentos-aj|.*-id|id-.+|.+-local|sala-.+|__VERSION__)|rap-(presencia|oculto|visto))$/;
+  var SE_QUEDA = /^(ra-(ajustes|instalar|visitas|cuenta|cuenta-.+|puntos-.+|clase|clase-fin|clase-local-.+|clases|mis-clases|panel-tab|monitor-alertas|docente|docente-local|cartas-nombre|capitulo|tema-hoy|cuentos-aj|.*-id|id-.+|.+-local|sala-.+|__VERSION__)|rap-(presencia|oculto|visto|nombres))$/;
   function clavesDeProgreso() {
     var out = [];
     try {
@@ -38,6 +38,52 @@
     if (window.RALogros && RALogros.reinicia) RALogros.reinicia();
     try { sessionStorage.setItem("rap-perfil-borrado", String(ks.length)); } catch (e) {}
     return ks.length;
+  }
+
+  // ---------- Nombre ----------
+  // Se guarda en ra-cartas-nombre (lo usan todos los juegos y las constancias); si está en clase, también en ra-clase.
+  // presencia.js anota cada cambio en rap-nombres y el docente lo ve en el panel.
+  function claseActiva() { var c = lee("ra-clase", null); return c && c.c && Date.now() - (c.t || 0) < 8 * 36e5 ? c : null; }
+  function miNombre() { var cu = lee("ra-cuenta", null); if (cu && cu.n) return cu.n; var c = claseActiva(); return (c && c.n) || lee("ra-cartas-nombre", "") || ""; }
+  function nombreHTML(editando) {
+    var cu = lee("ra-cuenta", null), n = miNombre();
+    if (cu && cu.c && cu.n) {
+      return '<div class="pf-nombre"><span aria-hidden="true">🪪</span><div><small>Tu nombre</small><strong>' + esc(cu.n) + "</strong>" +
+        '<p class="nota-reco">Lo puso tu maestro con tu clave ' + esc(cu.c) + ". Si está mal escrito, pídele que lo corrija.</p></div></div>";
+    }
+    if (editando || !n) {
+      return '<form class="pf-nombre pf-nombre-form" id="pf-nombre-form"><label for="pf-nombre-in"><span aria-hidden="true">🪪</span> ' + (n ? "Cambia tu nombre" : "Escribe tu nombre") + "</label>" +
+        '<div class="pf-nombre-fila"><input id="pf-nombre-in" maxlength="30" autocomplete="off" placeholder="Nombre y apellido" value="' + esc(n) + '">' +
+        '<button type="submit" class="pf-v-si pf-guardar">Guardar</button>' + (n ? '<button type="button" class="pf-v-no" data-cancela>Cancelar</button>' : "") + "</div>" +
+        '<p class="nota-reco">Usa tu nombre real: es el que sale en tus constancias y el que ve tu maestro. Tu maestro puede ver si lo cambias.</p></form>';
+    }
+    return '<div class="pf-nombre"><span aria-hidden="true">🪪</span><div><small>Tu nombre</small><strong>' + esc(n) + '</strong></div><button type="button" class="pf-v-no pf-cambia" data-cambia>✏️ Cambiar</button></div>';
+  }
+  function guardaNombre(n) {
+    n = n.replace(/\s+/g, " ").trim().slice(0, 30); if (!n) return false;
+    try {
+      localStorage.setItem("ra-cartas-nombre", JSON.stringify(n));
+      var c = claseActiva(); if (c) { c.n = n; localStorage.setItem("ra-clase", JSON.stringify(c)); }
+    } catch (e) { return false; }
+    return true;
+  }
+  function conectaNombre(app) {
+    var caja = document.getElementById("pf-nombre-caja"); if (!caja) return;
+    function pinta(ed) {
+      caja.innerHTML = nombreHTML(ed);
+      var f = caja.querySelector("#pf-nombre-form"), b = caja.querySelector("[data-cambia]");
+      if (b) b.onclick = function () { pinta(true); var i = caja.querySelector("input"); i.focus(); i.select(); };
+      if (f) {
+        var x = f.querySelector("[data-cancela]"); if (x) x.onclick = function () { pinta(false); };
+        f.onsubmit = function (e) {
+          e.preventDefault();
+          var i = f.querySelector("input");
+          if (!guardaNombre(i.value)) { i.focus(); return; }
+          arranca(); var ok = document.getElementById("pf-nombre-caja"); if (ok) { var m = document.createElement("p"); m.className = "pf-listo"; m.setAttribute("role", "status"); m.textContent = "✓ Listo, tu nombre se guardó."; ok.appendChild(m); }
+        };
+      }
+    }
+    pinta(false);
   }
 
   // ---------- Partes de la página ----------
@@ -205,6 +251,7 @@
     var carne = window.RALogros && RALogros.carne ? RALogros.carne() : "";
     app.innerHTML = aviso + carne +
       '<p class="pf-cambiar"><a href="' + BASE + 'logros.html#recompensas">🎨 Cambiar avatar, marco o título</a></p>' +
+      '<div id="pf-nombre-caja"></div>' +
       cuentaHTML() +
       '<h2 class="pf-h2">📊 Lo que llevas</h2>' + numerosHTML() +
       insigniasHTML() +
@@ -214,6 +261,7 @@
       '<h2 class="pf-h2">🧭 Lo que descubriste de ti</h2>' + descubristeHTML() +
       peligroHTML();
     document.getElementById("pf-borrar").addEventListener("click", confirma1);
+    conectaNombre(app);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else setTimeout(arranca, 0);
 

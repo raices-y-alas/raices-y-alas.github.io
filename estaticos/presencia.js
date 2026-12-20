@@ -23,6 +23,30 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", accesoDocente); else accesoDocente();
   if (enPanel) return;
 
+  // Historial de nombres de este celular (rap-nombres = [[nombre, hora], …], los últimos 10). Se anota cada vez que se guarda
+  // un nombre distinto (ra-cartas-nombre, ra-clase o ra-cuenta, desde cualquier página) y va al docente en v.nm, para que vea
+  // si alguien cambió de nombre en clase. «Borrar mi progreso» no lo borra.
+  function sinAcentos(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  var setItem0 = Storage.prototype.setItem;
+  function anotaNombre(n) {
+    n = String(n || "").trim().slice(0, 40); if (!n) return;
+    var l = lee("rap-nombres", []); if (!Array.isArray(l)) l = [];
+    var u = l[l.length - 1]; if (u && sinAcentos(u[0]) === sinAcentos(n)) return;
+    l.push([n, Date.now()]);
+    try { setItem0.call(localStorage, "rap-nombres", JSON.stringify(l.slice(-10))); } catch (e) {}
+    if (l.length > 1) setTimeout(function () { if (cl) envia(); }, 0); // en clase, el docente lo ve al momento
+  }
+  function nombreDe(k, v) {
+    try { var x = JSON.parse(v); return k === "ra-cartas-nombre" ? x : x && x.n; } catch (e) { return ""; }
+  }
+  Storage.prototype.setItem = function (k, v) {
+    setItem0.apply(this, arguments);
+    try { if (this === window.localStorage && (k === "ra-cartas-nombre" || k === "ra-clase" || k === "ra-cuenta")) anotaNombre(nombreDe(k, v)); } catch (e) {}
+  };
+  // La primera vez, el nombre que ya tenía.
+  if (!lee("rap-nombres", null)) { var n0 = (lee("ra-cuenta", null) || {}).n || (lee("ra-clase", null) || {}).n || lee("ra-cartas-nombre", ""); if (n0) anotaNombre(n0); }
+  window.RANombres = { lista: function () { return lee("rap-nombres", []) || []; }, anota: anotaNombre };
+
   var HORAS = 8, LATIDO = 30000, RAPIDA = 25;
   function clase() { var c = lee("ra-clase", null); return c && c.c && c.n && Date.now() - c.t < HORAS * 36e5 ? c : null; }
   function nube() {
@@ -77,6 +101,7 @@
     if (bateria) { d.bt = bateria.n; d.cg = bateria.c ? 1 : 0; }
     var cx = navigator.connection; if (cx && cx.effectiveType) d.red = cx.effectiveType;
     if (est.er.length) d.er = est.er.slice(-12);
+    var nm = lee("rap-nombres", []); if (Array.isArray(nm) && nm.length > 1) d.nm = nm.slice(-6);
     return d;
   }
   function envia(ya) {
@@ -84,7 +109,7 @@
     if (!ya) { if (!pend) pend = setTimeout(function () { pend = null; envia(true); }, 1500); return; }
     if (pend) { clearTimeout(pend); pend = null; }
     cuenta(); guarda("rap-presencia", est); ultimoEnvio = Date.now(); resumenClase();
-    var d = datos(), c = cl.c, n = cl.n;
+    var d = datos(), c = cl.c, ahoraCl = clase(), n = (ahoraCl && ahoraCl.c === c && ahoraCl.n) || cl.n;
     nube().then(function (N) { return N.clase.vista && N.clase.vista(c, n, d); }).catch(function () {});
   }
   function cambiaSeccion() {

@@ -1382,6 +1382,8 @@ html.oscuro .avance-mensaje.mal { background: #3d2a12; color: #ffd8a8; }
 .mon-ir select { max-width: 15rem; }
 .mon-manos { margin: .3rem 0; padding: .5rem .8rem; border-radius: 12px; background: #fff3bf; color: #7a5800; font-weight: 800; }
 html.oscuro .mon-manos { background: #3d3410; color: #ffe066; }
+.mon-nombres { margin: .3rem 0; padding: .5rem .8rem; border-radius: 12px; background: #ffe3e3; color: #8a1c1c; font-weight: 700; }
+html.oscuro .mon-nombres { background: #3b1717; color: #ffa8a8; }
 .mon-termo { display: flex; flex-wrap: wrap; gap: .6rem; margin: .3rem 0; font-weight: 700; }
 .mon-termo span { background: var(--tinte, #f1f3f5); padding: .2rem .6rem; border-radius: 99px; }
 .mon-cara { margin-left: .3rem; }
