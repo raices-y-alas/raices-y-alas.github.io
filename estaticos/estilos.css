@@ -747,6 +747,59 @@ html.oscuro .hex:not(.revela):not(.bien):not(.cerca):not(.no) { color: var(--tin
 .tabla-clase th { background: var(--tinte); }
 .tabla-clase .codigo { font-family: ui-monospace, monospace; font-weight: 700; }
 .clase-barra.activa .boton-claro { width: auto; flex: 0 0 auto; }
+.clase-barra.activa { flex-wrap: wrap; }
+.clase-aviso { order: 9; flex: 1 1 100%; font-size: .78rem; font-weight: 600; opacity: .85; }
+
+/* Panel del docente: tarjetas, pestañas y «Qué están haciendo» */
+.panel-seccion { font-size: 1.05rem; margin: 1.4rem 0 .5rem; }
+.panel-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .6rem; }
+.panel-tarjeta { display: flex; gap: .7rem; align-items: flex-start; padding: .85rem 1rem; border-radius: 16px; background: var(--tarjeta); border: 2px solid var(--linea); color: var(--tinta); text-decoration: none; }
+a.panel-tarjeta:hover, a.panel-tarjeta:focus-visible { border-color: var(--acento); }
+.panel-tarjeta strong { display: block; font-size: 1rem; }
+.panel-tarjeta small { display: block; color: var(--suave); font-size: .84rem; line-height: 1.35; margin-top: .15rem; }
+.panel-ico { font-size: 1.7rem; line-height: 1; flex: 0 0 auto; }
+.panel-tarjeta.apagada { opacity: .55; }
+.panel-tarjeta.chica { margin: .2rem 0 .8rem; padding: .6rem .8rem; }
+.panel-continuar { margin: .4rem 0 1rem; border-color: var(--acento); background: var(--tinte); }
+.panel-continuar strong { font-size: 1.1rem; }
+.panel-nueva { margin-bottom: .4rem; }
+.panel-anteriores { margin-top: 1.4rem; }
+.panel-anteriores summary { cursor: pointer; font-weight: 700; }
+.sesion-cab { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.sesion-cab .cartas-codigo { margin: 0; }
+.panel-tabs { display: flex; gap: .3rem; overflow-x: auto; margin: .8rem 0; padding-bottom: .2rem; position: sticky; top: 0; z-index: 3; background: var(--fondo, transparent); }
+.panel-tab { font: inherit; font-size: .9rem; font-weight: 700; white-space: nowrap; padding: .5rem .8rem; border-radius: 99px; border: 2px solid var(--linea); background: var(--tarjeta); color: var(--tinta); cursor: pointer; }
+.panel-tab.activo { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento, #fff); }
+.mon-resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-bottom: .6rem; }
+@media (max-width: 520px) { .mon-resumen { grid-template-columns: 1fr 1fr; } }
+.mon-cuenta { border-radius: 14px; padding: .5rem .6rem; background: var(--tarjeta); border-left: 6px solid var(--k); }
+.mon-cuenta strong { display: block; font-size: 1.6rem; line-height: 1.1; }
+.mon-cuenta span { font-size: .8rem; font-weight: 700; }
+.mon-ok { --k: #2f9e44; } .mon-otra { --k: #f08c00; } .mon-fuera { --k: #e03131; } .mon-sin { --k: #868e96; }
+.mon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .5rem; }
+.mon-alumno { background: var(--tarjeta); border-radius: 14px; padding: .6rem .75rem; border: 2px solid var(--linea); border-left: 8px solid var(--k); }
+.mon-alumno.mon-revisar { box-shadow: 0 0 0 3px #e0313155; }
+.mon-nombre { display: flex; align-items: center; gap: .4rem; }
+.mon-nombre strong { flex: 1; }
+.mon-punto { width: .8rem; height: .8rem; border-radius: 50%; background: var(--k); flex: 0 0 auto; }
+.mon-donde { margin: .25rem 0 0; font-weight: 700; font-size: .92rem; }
+.mon-estado { margin: .1rem 0 0; font-size: .8rem; color: var(--suave); }
+.mon-alertas { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .35rem; }
+.mon-alertas span { font-size: .74rem; font-weight: 700; padding: .12rem .45rem; border-radius: 99px; background: #fff0f0; color: #c92a2a; }
+html.oscuro .mon-alertas span { background: #4a1d1d; color: #ffc9c9; }
+.mon-tiempos { margin-top: .3rem; font-size: .8rem; }
+.mon-tiempos summary { cursor: pointer; color: var(--suave); }
+.mon-tiempos ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+.mon-nota { margin-top: .8rem; font-size: .8rem; }
+body.modo-grande .monitor-grande .mon-cuenta { background: #221d45; color: #f1f0ff; }
+body.modo-grande .monitor-grande .mon-cuenta strong { font-size: clamp(2rem, 4vw, 3.4rem); }
+body.modo-grande .monitor-grande .mon-cuenta span { font-size: clamp(.9rem, 1.4vw, 1.3rem); }
+body.modo-grande .monitor-grande .mon-grid { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .7rem; }
+body.modo-grande .monitor-grande .mon-alumno { background: #221d45; border-color: #332d63; border-left-color: var(--k); color: #f1f0ff; }
+body.modo-grande .monitor-grande .mon-nombre strong { font-size: clamp(1.1rem, 1.8vw, 1.6rem); }
+body.modo-grande .monitor-grande .mon-donde { font-size: clamp(.95rem, 1.4vw, 1.3rem); }
+body.modo-grande .monitor-grande .mon-estado { color: #c9c4ee; font-size: clamp(.8rem, 1.1vw, 1rem); }
+body.modo-grande .grande-top .fila-botones { margin: 0; }
 .acceso-docente { display: grid; gap: .5rem; }
 .acceso-docente input { font: inherit; font-size: 1.05rem; padding: .65rem .8rem; border-radius: 12px; border: 2px solid #e3def0; }
 .docente-barra { text-align: right; font-size: .85rem; }

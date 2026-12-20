@@ -19,7 +19,7 @@
     var g = el("button", "boton papa-empezar boton-google", "Entrar con Google");
     g.onclick = function () {
       g.disabled = true;
-      N.docente.google().then(function (u) { yo = u; ruta(); })
+      N.docente.google().then(function (u) { yo = u; guarda("docente", 1); ruta(); })
         .catch(function (er) { acceso(/popup-closed|cancelled/.test(er && er.code || "") ? "" : /unauthorized-domain/.test(er && er.code || "") ? "Falta agregar este sitio en Firebase: Authentication → Configuración → Dominios autorizados." : "No se pudo entrar con Google. Inténtalo otra vez."); });
     };
     caja.appendChild(g);
@@ -27,18 +27,34 @@
   function barraDocente() {
     var bar = el("p", "nota-reco docente-barra", "Sesión de " + yo.correo + (yo.uid ? " (UID " + yo.uid + ")" : "") + " · ");
     var s = el("a", null, "Cerrar sesión"); s.href = "#";
-    s.onclick = function (e) { e.preventDefault(); N.docente.salir().then(function () { yo = null; location.hash = ""; acceso(); }); };
+    s.onclick = function (e) { e.preventDefault(); N.docente.salir().then(function () { yo = null; try { localStorage.removeItem("ra-docente"); } catch (e) {} location.hash = ""; acceso(); }); };
     bar.appendChild(s); raiz.appendChild(bar);
   }
+  // ---------- Inicio del panel: lo que puede hacer el docente, con una tarjeta por cosa ----------
+  function claseDeHoy() { return lee("mis-clases", []).filter(function (m) { return Date.now() - m.f < 12 * 36e5; })[0] || null; }
+  function tarjeta(ico, titulo, desc, href, cls) {
+    var a = el(href ? "a" : "div", "panel-tarjeta" + (cls ? " " + cls : ""));
+    if (href) a.href = href;
+    a.appendChild(el("span", "panel-ico", ico));
+    var t = el("span"); t.appendChild(el("strong", null, titulo)); t.appendChild(el("small", null, desc)); a.appendChild(t);
+    return a;
+  }
+  function triviaHref(c) { return "juegos.html#trivia/proyectar" + (c ? "-" + c : ""); }
   function inicio(msg) {
     if (quitar) { quitar(); quitar = null; }
     raiz.innerHTML = "";
     barraDocente();
-    var caja = el("div", "papa-config"); raiz.appendChild(caja);
-    if (msg) caja.appendChild(el("p", "quiz-explica mal", msg));
-    caja.appendChild(el("p", "papa-etiqueta", "Nueva sesión"));
-    var f = el("form", "escribe"), t = el("input"); t.maxLength = 40; t.placeholder = "Grupo o materia (ej. Química 1A)";
-    var b = el("button", "boton", "Abrir"); b.type = "submit";
+    if (msg) raiz.appendChild(el("p", "quiz-explica mal", msg));
+    var hoy = claseDeHoy();
+    if (hoy) {
+      var sigue = tarjeta("▶️", "Continuar la clase de hoy: " + hoy.t, "Código " + hoy.c + " · abierta a las " + hora(hoy.f) + ". Asigna actividades, mira qué hace cada alumno y proyecta.", "#" + hoy.c, "panel-continuar");
+      raiz.appendChild(sigue);
+    }
+    var caja = el("div", "papa-config panel-nueva"); raiz.appendChild(caja);
+    caja.appendChild(el("p", "papa-etiqueta", hoy ? "🏫 Abrir otra clase" : "🏫 Empezar la clase de hoy"));
+    caja.appendChild(el("p", "nota-reco", "Se crea un código de 5 letras. Los alumnos entran a Juegos, tocan «🏫 ¿Estás en clase?» y lo escriben con su nombre."));
+    var f = el("form", "escribe"), t = el("input"); t.maxLength = 40; t.placeholder = "Grupo o materia (ej. Inglés III)";
+    var b = el("button", "boton", "Abrir clase"); b.type = "submit";
     f.appendChild(t); f.appendChild(b); caja.appendChild(f);
     f.onsubmit = function (e) {
       e.preventDefault(); b.disabled = true;
@@ -50,58 +66,90 @@
         location.hash = c;
       }).catch(function (er) { inicio(/PERMISSION/i.test(er && (er.code || er.message) || "") ? "Esta cuenta no tiene permiso para abrir clases. Tu UID es " + yo.uid + "." : "No se pudo abrir la sesión. Revisa tu internet e inténtalo otra vez."); });
     };
-    var est = el("a", "boton-claro", "📊 Estadísticas por alumno"); est.href = "#estadisticas";
-    caja.appendChild(est);
-    var pun = el("a", "boton-claro", "🎟 Alumnos, cupones y rachas"); pun.href = "#puntos";
-    caja.appendChild(pun);
-    var tra = el("a", "boton-claro", "📰 Subir trabajos al sitio"); tra.href = "#trabajos";
-    caja.appendChild(tra);
+
+    raiz.appendChild(el("h2", "panel-seccion", "Durante la clase"));
+    var g1 = el("div", "panel-menu"); raiz.appendChild(g1);
+    var pide = hoy ? "" : " Primero abre la clase de hoy.";
+    g1.appendChild(tarjeta("🎯", "Trivia en vivo para proyectar", "Las preguntas salen en el proyector y cada alumno contesta en su celular, estilo concurso. Los de la clase entran solos.", triviaHref(hoy && hoy.c)));
+    g1.appendChild(tarjeta("👀", "Qué están haciendo", "En qué sección está cada alumno, cuánto tiempo lleva y quién sale de la página." + pide, hoy ? "#monitor/" + hoy.c : null, hoy ? "" : "apagada"));
+    g1.appendChild(tarjeta("📌", "Asignar actividad", "Un juego, un maratón o un capítulo del libro que se abre solo en sus celulares." + pide, hoy ? "#" + hoy.c : null, hoy ? "" : "apagada"));
+    g1.appendChild(tarjeta("📺", "Marcador para proyectar", "Código para entrar, ranking de juegos terminados y lo último que llega." + pide, hoy ? "#grande/" + hoy.c : null, hoy ? "" : "apagada"));
+
+    raiz.appendChild(el("h2", "panel-seccion", "Seguimiento y sitio"));
+    var g2 = el("div", "panel-menu"); raiz.appendChild(g2);
+    g2.appendChild(tarjeta("📊", "Estadísticas por alumno", "Todo lo que ha hecho cada alumno en todas tus clases, con descarga para Excel.", "#estadisticas"));
+    g2.appendChild(tarjeta("🎟", "Alumnos, cupones y rachas", "Claves de alumno, cupones de puntos, misiones, entregas de trabajos y reportes en PDF.", "#puntos"));
+    g2.appendChild(tarjeta("📰", "Subir trabajos al sitio", "Publica escritos, carteles y proyectos sin tocar código.", "#trabajos"));
+
     var mis = lee("mis-clases", []);
     if (mis.length) {
-      caja.appendChild(el("p", "papa-etiqueta", "Sesiones anteriores (en este celular)"));
+      var det = el("details", "panel-anteriores"); raiz.appendChild(det);
+      det.appendChild(el("summary", null, "Clases anteriores en este aparato (" + mis.length + ")"));
       var ul = el("ul", "cartas-lista");
       mis.forEach(function (m) {
         var li = el("li"), a = el("a", null, m.c + " · " + m.t + " · " + fecha(m.f)); a.href = "#" + m.c;
         li.appendChild(a); ul.appendChild(li);
       });
-      caja.appendChild(ul);
-      caja.appendChild(botonBorrar("🗑 Borrar todas las sesiones anteriores", function (b) {
+      det.appendChild(ul);
+      det.appendChild(botonBorrar("🗑 Borrar todas las clases anteriores", function () {
         Promise.all(mis.map(function (m) { return N.clase.borrar(m.c).catch(function () {}); })).then(function () { guarda("mis-clases", []); inicio(); });
       }));
     }
   }
 
+  // ---------- Clase en vivo: pestañas para asignar, ver qué hacen, resultados, torneo y proyectar ----------
+  var PESTANAS = [["act", "📌 Asignar"], ["mon", "👀 Qué hacen"], ["res", "📋 Resultados"], ["eq", "🏆 Torneo"], ["pro", "📺 Proyectar"]];
   function sesion(c) {
     raiz.innerHTML = "";
     barraDocente();
-    var v = el("a", "volver", "← Mis sesiones"); v.href = "#"; raiz.appendChild(v);
-    var cab = el("div", "papa-config"); raiz.appendChild(cab);
-    var act = cajaActividad(c); raiz.appendChild(act.caja);
-    var eqs = cajaEquipos(c); raiz.appendChild(eqs.caja);
-    var cuerpo = el("div"); raiz.appendChild(cuerpo);
+    var v = el("a", "volver", "← Panel del docente"); v.href = "#"; raiz.appendChild(v);
+    var cab = el("div", "papa-config sesion-cab"); raiz.appendChild(cab);
+    var tabs = el("div", "panel-tabs"); tabs.setAttribute("role", "tablist"); raiz.appendChild(tabs);
+    var act = cajaActividad(c), eqs = cajaEquipos(c);
+    var mon = el("div", "monitor"), cuerpo = el("div"), pro = el("div");
+    var secs = { act: act.caja, mon: mon, res: cuerpo, eq: eqs.caja, pro: pro };
+    var botones = {}, tab = lee("panel-tab", "act");
+    if (!secs[tab]) tab = "act";
+    PESTANAS.forEach(function (p) {
+      var b = el("button", "panel-tab", p[1]); b.type = "button"; b.setAttribute("role", "tab");
+      b.onclick = function () { tab = p[0]; guarda("panel-tab", tab); ponTab(); };
+      botones[p[0]] = b; tabs.appendChild(b);
+      raiz.appendChild(secs[p[0]]);
+    });
+    function ponTab() { PESTANAS.forEach(function (p) { var si = p[0] === tab; botones[p[0]].classList.toggle("activo", si); botones[p[0]].setAttribute("aria-selected", si ? "true" : "false"); secs[p[0]].hidden = !si; }); }
+    ponTab();
+    // Proyectar: tres pantallas grandes.
+    pro.appendChild(el("p", "nota-reco", "Abre una de estas pantallas en la computadora del proyector. Se actualizan solas."));
+    var gp = el("div", "panel-menu"); pro.appendChild(gp);
+    gp.appendChild(tarjeta("🎯", "Trivia en vivo", "Concurso de preguntas: salen en el proyector y contestan en el celular. Los alumnos de esta clase entran solos.", triviaHref(c)));
+    gp.appendChild(tarjeta("👀", "Qué están haciendo", "Tarjeta de cada alumno con la sección en la que está, en verde, amarillo o rojo.", "#monitor/" + c));
+    gp.appendChild(tarjeta("📺", "Marcador de juegos", "Código para entrar, ranking y lo último que terminaron.", "#grande/" + c));
+    act.caja.insertBefore(tarjeta("🎯", "¿Trivia en vivo para todos?", "Ábrela aquí: se proyecta y a los alumnos de esta clase les aparece sola.", triviaHref(c), "chica"), act.caja.children[1] || null);
     cab.appendChild(el("p", null, "Cargando…"));
-    quitar = N.clase.escuchar(c, function (s) {
-      if (!s) { cab.innerHTML = ""; cab.appendChild(el("p", "quiz-explica mal", "No encontré la sesión " + c + " o no es de tu cuenta.")); return; }
+    var ultimo = null, cada = setInterval(function () { if (ultimo && tab === "mon") pintaMonitor(mon, ultimo, c, {}); }, 15000);
+    var q = N.clase.escuchar(c, function (s) {
+      if (!s) { cab.innerHTML = ""; cab.appendChild(el("p", "quiz-explica mal", "No encontré la clase " + c + " o no es de tu cuenta.")); return; }
+      ultimo = s;
       cab.innerHTML = ""; cuerpo.innerHTML = "";
       act.muestra(s.actividad); eqs.muestra(s);
-      cab.appendChild(el("p", "papa-etiqueta", s.titulo || "Sesión"));
+      var izq = el("div");
+      izq.appendChild(el("p", "papa-etiqueta", s.titulo || "Clase"));
+      izq.appendChild(el("p", "nota-reco", s.abierta ? "Los alumnos entran a Juegos → «🏫 ¿Estás en clase?» y escriben este código." : "El registro está cerrado: ya no se reciben resultados."));
+      cab.appendChild(izq);
       cab.appendChild(el("p", "cartas-codigo", c));
-      cab.appendChild(el("p", "nota-reco", s.abierta ? "Los alumnos entran a Juegos, tocan «🏫 ¿Estás en clase?» y escriben este código con su nombre. Cada juego que terminen aparece aquí." : "La sesión está cerrada: ya no se reciben resultados."));
+      var r = resumenMonitor(s);
+      botones.mon.textContent = "👀 Qué hacen" + (r.total ? " · " + r.ok + "/" + r.total + (r.alerta ? " ⚠" + r.alerta : "") : "");
+      pintaMonitor(mon, s, c, {});
+
+      var res = Object.keys(s.resultados || {}).map(function (k) { return s.resultados[k]; }).sort(function (a, b) { return b.t - a.t; });
       var fila = el("div", "fila-botones");
       var ab = el("button", "boton-claro", s.abierta ? "Cerrar registro" : "Volver a abrir");
       ab.onclick = function () { ab.disabled = true; N.clase.abrir(c, !s.abierta); };
       fila.appendChild(ab);
-      var res = Object.keys(s.resultados || {}).map(function (k) { return s.resultados[k]; }).sort(function (a, b) { return b.t - a.t; });
       var csv = el("button", "boton", "⬇ Descargar Excel (CSV)"); csv.disabled = !res.length;
       csv.onclick = function () { descarga(c, s, res); };
       fila.appendChild(csv);
-      var gr = el("a", "boton-claro", "📺 Pantalla grande"); gr.href = "#grande/" + c; fila.appendChild(gr);
-      cab.appendChild(fila);
-      cab.appendChild(botonBorrar("🗑 Borrar esta sesión y sus resultados", function (b) {
-        N.clase.borrar(c).then(function () { quitarDeLista(c); location.hash = ""; })
-          .catch(function () { b.disabled = false; b.textContent = "No se pudo borrar. Inténtalo otra vez."; });
-      }));
-      if (res.length) cab.appendChild(el("p", "nota-reco", "Descarga el Excel antes de borrar: lo borrado no se recupera."));
+      cuerpo.appendChild(fila);
 
       var alumnos = {};
       res.forEach(function (r) { var k = r.n.toLowerCase().trim(); alumnos[k] = alumnos[k] || { n: r.n, c: 0 }; alumnos[k].c++; });
@@ -114,21 +162,138 @@
       }
       var conv = conversaciones(s);
       if (conv.length) cuerpo.appendChild(cajaConversaciones(conv));
-      if (!res.length) { cuerpo.appendChild(el("p", "nota-reco", "Todavía no llega ningún resultado.")); return; }
-      var tabla = el("table", "tabla-clase"), th = el("tr");
-      ["Hora", "Alumno", "Juego", "Resultado", "Código"].forEach(function (h) { th.appendChild(el("th", null, h)); });
-      tabla.appendChild(th);
-      res.forEach(function (r) {
-        var tr = el("tr");
-        tr.appendChild(el("td", null, hora(r.t)));
-        tr.appendChild(el("td", null, r.n));
-        tr.appendChild(el("td", null, r.j + (r.m ? " · " + r.m : "")));
-        tr.appendChild(el("td", null, r.r));
-        tr.appendChild(el("td", "codigo", r.k || ""));
-        tabla.appendChild(tr);
-      });
-      var envoltura = el("div", "tabla-envoltura"); envoltura.appendChild(tabla); cuerpo.appendChild(envoltura);
+      if (!res.length) cuerpo.appendChild(el("p", "nota-reco", "Todavía no llega ningún resultado."));
+      else {
+        var tabla = el("table", "tabla-clase"), th = el("tr");
+        ["Hora", "Alumno", "Juego", "Resultado", "Código"].forEach(function (h) { th.appendChild(el("th", null, h)); });
+        tabla.appendChild(th);
+        res.forEach(function (r) {
+          var tr = el("tr");
+          tr.appendChild(el("td", null, hora(r.t)));
+          tr.appendChild(el("td", null, r.n));
+          tr.appendChild(el("td", null, r.j + (r.m ? " · " + r.m : "")));
+          tr.appendChild(el("td", null, r.r));
+          tr.appendChild(el("td", "codigo", r.k || ""));
+          tabla.appendChild(tr);
+        });
+        var envoltura = el("div", "tabla-envoltura"); envoltura.appendChild(tabla); cuerpo.appendChild(envoltura);
+        cuerpo.appendChild(el("p", "nota-reco", "Descarga el Excel antes de borrar: lo borrado no se recupera."));
+      }
+      cuerpo.appendChild(botonBorrar("🗑 Borrar esta clase y sus resultados", function (b) {
+        N.clase.borrar(c).then(function () { quitarDeLista(c); location.hash = ""; })
+          .catch(function () { b.disabled = false; b.textContent = "No se pudo borrar. Inténtalo otra vez."; });
+      }));
     });
+    quitar = function () { q(); clearInterval(cada); };
+  }
+
+  // ---------- Qué están haciendo: presencia de cada alumno (presencia.js escribe alumnos/<uid>/v) ----------
+  // Verde: en la actividad (o en el sitio si no hay actividad) · amarillo: en otra parte del sitio · rojo: fuera de la página · gris: sin señal.
+  var SIN_SENAL = 80000;
+  function ahoraN() { return N.ahora ? N.ahora() : Date.now(); }
+  function minSeg(seg) { seg = Math.max(0, Math.round(seg)); return seg < 60 ? seg + " s" : seg < 3600 ? Math.floor(seg / 60) + " min" : Math.floor(seg / 3600) + " h " + Math.floor(seg % 3600 / 60) + " min"; }
+  function enActividad(u, a) {
+    u = u || ""; var h = (u.split("#")[1] || "").split("/")[0], enJuegos = /^juegos\.html/.test(u);
+    if (!a) return true;
+    if (a.tipo === "maraton") return enJuegos && (a.juegos || []).indexOf(h) >= 0;
+    if (a.tipo === "capitulo") return enJuegos || /^estudiar|tarjetas|gramatica/.test(u);
+    if (a.juego) return enJuegos && h === a.juego;
+    return true;
+  }
+  function alertas(v) {
+    var l = [], pts = 0;
+    if (!v) return { l: l, pts: 0 };
+    if (v.xc >= 2) { l.push("⚡ " + v.xc + " salidas rápidas"); pts += v.xc * 2; }
+    if (v.x >= 3) { l.push("🚪 Salió " + v.x + " veces (" + minSeg(v.xs || 0) + " fuera)"); pts += 1; }
+    if (v.f >= 2) { l.push("🪟 " + v.f + " veces con otra ventana encima"); pts += v.f; }
+    if (v.pe) { l.push("📋 Pegó texto " + v.pe + (v.pe === 1 ? " vez" : " veces")); pts += v.pe * 2; }
+    if (v.cp >= 2) { l.push("📄 Copió texto " + v.cp + " veces"); pts += 1; }
+    if (v.rj) { l.push("⏰ Cambió la hora del celular"); pts += 3; }
+    return { l: l, pts: pts };
+  }
+  function estadoAlumno(a, s, ah) {
+    var v = a.v;
+    if (!v) return { k: "sin", txt: "Entró con el código; esperando su primera señal" };
+    var edad = ah - (v.t || 0);
+    if (!v.a) return { k: "fuera", txt: "Fuera de la página desde hace " + minSeg((ah - (v.h || v.t)) / 1000) };
+    if (edad > SIN_SENAL) return { k: "sin", txt: "Sin señal desde hace " + minSeg(edad / 1000) + " (cerró el sitio o se quedó sin internet)" };
+    if (enActividad(v.u, s.actividad)) return { k: "ok", txt: s.actividad ? "En la actividad" : "En el sitio" };
+    return { k: "otra", txt: "En otra parte del sitio" };
+  }
+  function listaMonitor(s) {
+    var ah = ahoraN(), al = s.alumnos || {};
+    return Object.keys(al).map(function (k) { var a = al[k], e = estadoAlumno(a, s, ah); return { id: k, n: a.n || "?", v: a.v, e: e, al: alertas(a.v), ah: ah, eq: a.e }; });
+  }
+  function resumenMonitor(s) {
+    var r = { total: 0, ok: 0, otra: 0, fuera: 0, sin: 0, alerta: 0 };
+    listaMonitor(s).forEach(function (x) { r.total++; r[x.e.k]++; if (x.al.pts >= 4) r.alerta++; });
+    return r;
+  }
+  var ORDEN_K = { fuera: 0, sin: 1, otra: 2, ok: 3 };
+  function pintaMonitor(box, s, c, op) {
+    box.innerHTML = "";
+    var l = listaMonitor(s), r = { ok: 0, otra: 0, fuera: 0, sin: 0 };
+    l.forEach(function (x) { r[x.e.k]++; });
+    var cont = el("div", "mon-resumen");
+    [["ok", "🟢", s.actividad ? "En la actividad" : "En el sitio"], ["otra", "🟡", "En otra sección"], ["fuera", "🔴", "Fuera de la página"], ["sin", "⚫", "Sin señal"]].forEach(function (x) {
+      var d = el("div", "mon-cuenta mon-" + x[0]); d.appendChild(el("strong", null, String(r[x[0]]))); d.appendChild(el("span", null, x[1] + " " + x[2])); cont.appendChild(d);
+    });
+    box.appendChild(cont);
+    if (!op.grande) {
+      var fila = el("div", "fila-botones");
+      var g = el("a", "boton-claro", "📺 Ver en pantalla grande"); g.href = "#monitor/" + c; fila.appendChild(g);
+      box.appendChild(fila);
+    }
+    if (!l.length) { box.appendChild(el("p", "nota-reco", "Todavía no entra nadie con el código " + c + ". En cuanto un alumno entre, aparece aquí.")); return; }
+    if (op.grande) l.sort(function (a, b) { return a.n.localeCompare(b.n, "es"); });
+    else l.sort(function (a, b) { return (b.al.pts >= 4) - (a.al.pts >= 4) || ORDEN_K[a.e.k] - ORDEN_K[b.e.k] || b.al.pts - a.al.pts || a.n.localeCompare(b.n, "es"); });
+    var grid = el("div", "mon-grid"); box.appendChild(grid);
+    l.forEach(function (x) {
+      var v = x.v || {}, card = el("div", "mon-alumno mon-" + x.e.k + (x.al.pts >= 4 && op.alertas !== false ? " mon-revisar" : ""));
+      var top = el("div", "mon-nombre"); top.appendChild(el("span", "mon-punto")); top.appendChild(el("strong", null, x.n));
+      if (x.eq != null && EQUIPOS[x.eq]) top.appendChild(el("span", "mon-eq", EQUIPOS[x.eq][0]));
+      card.appendChild(top);
+      card.appendChild(el("p", "mon-donde", v.p || "—"));
+      card.appendChild(el("p", "mon-estado", x.e.txt + (v.a && v.e && x.e.k !== "sin" ? " · aquí desde hace " + minSeg((x.ah - v.e) / 1000) : "")));
+      if (op.alertas !== false && x.al.l.length) {
+        var ch = el("div", "mon-alertas"); x.al.l.forEach(function (t) { ch.appendChild(el("span", null, t)); }); card.appendChild(ch);
+      }
+      if (!op.grande && v.s && v.s.length) {
+        var det = el("details", "mon-tiempos"); det.appendChild(el("summary", null, "⏱ Tiempo por sección"));
+        var ul = el("ul"); v.s.forEach(function (y) { ul.appendChild(el("li", null, y[0] + ": " + minSeg(y[1]))); }); det.appendChild(ul);
+        card.appendChild(det);
+      }
+      grid.appendChild(card);
+    });
+    if (!op.grande) box.appendChild(el("p", "nota-reco mon-nota", "Las alertas son señales, no pruebas. Una «salida rápida» es salir de la página y volver en menos de 25 s (por ejemplo, para consultar otra app o una IA); «otra ventana encima» es una burbuja de chat, una ventana flotante o la pantalla dividida. Solo se ve a quien entró con el código de esta clase, y a ellos se les avisa que su maestro ve en qué sección están."));
+  }
+  function monitorGrande(c) {
+    document.body.classList.add("modo-grande");
+    raiz.innerHTML = "";
+    var top = el("div", "grande-top");
+    var sal = el("a", "boton-claro chico", "← Salir"); sal.href = "#" + c;
+    var verA = lee("monitor-alertas", false);
+    var bA = el("button", "boton-claro chico", verA ? "⚠ Ocultar alertas" : "⚠ Mostrar alertas");
+    var full = el("button", "boton-claro chico", "⛶ Pantalla completa");
+    full.onclick = function () { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); };
+    var dch = el("div", "fila-botones"); dch.appendChild(bA); dch.appendChild(full);
+    top.appendChild(sal); top.appendChild(dch); raiz.appendChild(top);
+    var cab = el("div", "grande-cab"); raiz.appendChild(cab);
+    var box = el("div", "monitor monitor-grande"); raiz.appendChild(box);
+    var ultimo = null;
+    function pinta() {
+      if (!ultimo) return;
+      cab.innerHTML = "";
+      var izq = el("div"); izq.appendChild(el("p", "grande-titulo", "👀 " + (ultimo.titulo || "Clase")));
+      var j = ultimo.actividad && (ultimo.actividad.juego === "trivia" ? [0, "🎯 Trivia en vivo"] : JUEGOS.filter(function (x) { return x[0] === ultimo.actividad.juego; })[0]);
+      izq.appendChild(el("p", "grande-instr", j ? "Actividad: " + j[1] : ultimo.actividad && ultimo.actividad.tipo === "maraton" ? "Actividad: 🏃 Maratón" : "Entra a Juegos → «🏫 ¿Estás en clase?» y escribe el código"));
+      cab.appendChild(izq); cab.appendChild(el("p", "grande-codigo", c));
+      pintaMonitor(box, ultimo, c, { grande: true, alertas: verA });
+    }
+    bA.onclick = function () { verA = !verA; guarda("monitor-alertas", verA); bA.textContent = verA ? "⚠ Ocultar alertas" : "⚠ Mostrar alertas"; pinta(); };
+    var q = N.clase.escuchar(c, function (s) { if (!s) { cab.innerHTML = ""; cab.appendChild(el("p", null, "No encontré la clase " + c + ".")); return; } ultimo = s; pinta(); });
+    var cada = setInterval(pinta, 15000);
+    quitar = function () { q(); clearInterval(cada); };
   }
 
   // ---------- Conversa en equipo: avance en vivo (alumnos/<uid>/cv) y resultados (resultados con cv) por equipo ----------
@@ -275,6 +440,7 @@
         var cap = a && a.cap ? " · 📖 " + nombreCap(a.cap) : "";
         if (a && a.cap && !sc.value) sc.value = String(a.cap);
         if (a && a.tipo === "capitulo") { actual.textContent = "Ahora: juego libre con el 📖 " + nombreCap(a.cap) + " (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
+        if (a && a.juego === "trivia") { actual.textContent = "Ahora: 🎯 Trivia en vivo, sala " + (a.sala || "") + " (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
         if (a && a.tipo === "maraton") { actual.textContent = "Ahora: 🏃 Maratón de " + a.juegos.length + " juegos, " + a.min + " minutos" + cap + " (desde las " + hora(a.t) + ")"; lib.hidden = false; return; }
         var j = a && JUEGOS.filter(function (x) { return x[0] === a.juego; })[0];
         var sitN = a && a.sit ? (a.sit === "ronda" ? "🎤 Ronda de pronunciación" : a.sit === "azar" ? "🎲 Una al azar para cada equipo"
@@ -435,7 +601,7 @@
       izq.appendChild(el("p", "grande-instr", "Entra a raices-y-alas.github.io/juegos.html, toca «🏫 ¿Estás en clase?» y escribe:"));
       cab.appendChild(izq);
       cab.appendChild(el("p", "grande-codigo", c));
-      var j = s.actividad && JUEGOS.filter(function (x) { return x[0] === s.actividad.juego; })[0];
+      var j = s.actividad && (s.actividad.juego === "trivia" ? [0, "🎯 Trivia en vivo"] : JUEGOS.filter(function (x) { return x[0] === s.actividad.juego; })[0]);
       if (j) cuerpo.appendChild(el("p", "grande-act", "Ahora jugamos: " + j[1] + (s.actividad.materia ? " · " + s.actividad.materia : "")));
       var capG = s.actividad && s.actividad.cap && (window.LIBRO_CAPS || []).filter(function (x) { return x[0] === +s.actividad.cap; })[0];
       if (capG) cuerpo.appendChild(el("p", "grande-act", "📖 Libro de inglés: capítulo " + capG[0] + " · " + capG[1]));
@@ -1099,12 +1265,13 @@
   function ruta() {
     if (quitar) { quitar(); quitar = null; }
     document.body.classList.remove("modo-grande");
-    if (!yo) { raiz.innerHTML = ""; raiz.appendChild(el("p", "nota-reco", "Cargando…")); return N.docente.actual().then(function (u) { if (u) { yo = u; ruta(); } else acceso(); }).catch(function () { acceso("No se pudo conectar. Revisa tu internet."); }); }
+    if (!yo) { raiz.innerHTML = ""; raiz.appendChild(el("p", "nota-reco", "Cargando…")); return N.docente.actual().then(function (u) { if (u) { yo = u; guarda("docente", 1); ruta(); } else acceso(); }).catch(function () { acceso("No se pudo conectar. Revisa tu internet."); }); }
     var h = location.hash.slice(1).toUpperCase();
     if (/^GRANDE\/[A-Z0-9]{5}$/.test(h)) grande(h.slice(7));
     else if (h === "ESTADISTICAS") estadisticas();
     else if (h === "PUNTOS") puntosDocente();
     else if (h === "TRABAJOS") trabajosDocente();
+    else if (/^MONITOR\/[A-Z0-9]{5}$/.test(h)) monitorGrande(h.slice(8));
     else if (/^[A-Z0-9]{5}$/.test(h)) sesion(h); else inicio();
   }
   window.addEventListener("hashchange", ruta);

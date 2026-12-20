@@ -552,7 +552,7 @@ window.RAJuegosExtra = function (H) {
   var FORMAS = ["▲", "◆", "●", "■"];
   var DUR_OPC = [15, 20, 30];
   var quitarTrivia = null;
-  function salirTrivia() { if (quitarTrivia) { quitarTrivia(); quitarTrivia = null; } }
+  function salirTrivia() { if (quitarTrivia) { quitarTrivia(); quitarTrivia = null; } document.body.classList.remove("trivia-proyecta"); }
   // Al cambiar de pantalla se deja de escuchar la sala (la nueva pantalla vuelve a conectarse si hace falta).
   window.addEventListener("hashchange", salirTrivia);
 
@@ -579,6 +579,8 @@ window.RAJuegosExtra = function (H) {
     cabecera("Trivia en vivo", "El maestro abre una sala y todos responden al mismo tiempo desde su celular. Gana quien acierte más y más rápido.");
     var caja = el("div", "quiz trivia"); panel.appendChild(caja);
     if (!configFirebase() && !local && !window.RANube) { caja.appendChild(el("p", "quiz-explica", "Muy pronto: falta conectar la base de datos de las salas.")); return; }
+    // Desde el panel del docente: juegos.html#trivia/proyectar-<CLASE> abre la configuración para proyectar.
+    if (/^proyectar/i.test(arg || "")) { caja.remove(); trivEstado.op = { proy: true, clase: (String(arg).split("-")[1] || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5) || null }; return configurar(); }
     var cod = arg ? String(arg).toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4) : "";
     if (cod.length === 4) {
       // Al abrir un enlace con código o al recargar: si ya estaba dentro de la sala, vuelve a ella.
@@ -588,6 +590,10 @@ window.RAJuegosExtra = function (H) {
           if (!caja.isConnected) return;
           if (s && s.tipo === "trivia" && s.host === N.uid) anfitrion(N, cod);
           else if (s && s.tipo === "trivia" && s.j && s.j[N.uid] && s.fase !== "fin") jugador(N, cod);
+          else if (s && s.tipo === "trivia" && s.fase !== "fin" && s.clase && miClase() && miClase().c === s.clase) {
+            // Alumno de la clase del docente: entra solo, con el nombre con el que entró a la clase.
+            N.sala(cod).poner("j/" + N.uid, { n: miClase().n.slice(0, 20), t: Date.now() }).then(function () { if (caja.isConnected) jugador(N, cod); }).catch(formulario);
+          }
           else formulario();
         });
       }).catch(formulario);
@@ -623,18 +629,21 @@ window.RAJuegosExtra = function (H) {
       };
       var crea = el("div", "trivia-crear"); caja.appendChild(crea);
       crea.appendChild(el("p", "papa-etiqueta", "¿Eres maestro?"));
-      crea.appendChild(boton("Crear una sala", "boton-claro", function () { configurar(); }));
+      crea.appendChild(boton("Crear una sala (tu celular es el control)", "boton-claro", function () { trivEstado.op = {}; configurar(); }));
+      crea.appendChild(boton("📺 Crear para proyectar en el salón", "boton-claro", function () { trivEstado.op = { proy: true }; configurar(); }));
     }
   }
 
   // ---------- Maestro: elegir preguntas y crear la sala ----------
-  var trivEstado = { materia: null, reto: -1, dur: 20 };
+  var trivEstado = { materia: null, reto: -1, dur: 20, op: {} };
+  function miClase() { var c = lee("clase", null); return c && c.c && c.n && Date.now() - c.t < 8 * 36e5 ? c : null; }
   function configurar() {
     salirTrivia();
-    cabecera("Trivia en vivo: crear sala", "Elige las preguntas. Tu celular será el control: tú avanzas y los alumnos responden en el suyo.");
+    var op = trivEstado.op || {};
+    cabecera("Trivia en vivo: crear sala", op.proy ? "Elige las preguntas. Se verán en el proyector y los alumnos contestan en su celular." + (op.clase ? " A los alumnos de la clase " + op.clase + " les aparece sola." : "") : "Elige las preguntas. Tu celular será el control: tú avanzas y los alumnos responden en el suyo.");
     var st = trivEstado, retos = D.retos || [];
     var mats = []; retos.forEach(function (r) { if (mats.indexOf(r.materia) < 0) mats.push(r.materia); });
-    if (!st.materia || mats.indexOf(st.materia) < 0) st.materia = mats[0];
+    if (!st.materia || mats.indexOf(st.materia) < 0) st.materia = mats.indexOf("Inglés") >= 0 ? "Inglés" : mats[0];
     if (st.materia === "Inglés" && H.bancoIngles) H.bancoIngles(function () { if (caja.isConnected) configurar(); });
     var caja = el("div", "quiz trivia"); panel.appendChild(caja);
     caja.appendChild(el("p", "papa-etiqueta", "Materia"));
@@ -663,13 +672,26 @@ window.RAJuegosExtra = function (H) {
           var sala = N.sala(c);
           sala.leer().then(function (s) {
             if (s && intento++ < 5) return prueba();
-            return sala.crear({ tipo: "trivia", host: N.uid, creado: Date.now(), fase: "espera", q: -1, dur: st.dur, quiz: quiz }).then(function () { irSala(c); });
+            var nueva = { tipo: "trivia", host: N.uid, creado: Date.now(), fase: "espera", q: -1, dur: st.dur, quiz: quiz };
+            if (op.proy) nueva.proy = true;
+            if (op.clase) nueva.clase = op.clase;
+            return sala.crear(nueva).then(function () {
+              // Modo profe: la trivia se abre sola en el celular de los alumnos de la clase.
+              var avisa = op.clase && window.RANube && window.RANube.clase && window.RANube.clase.actividad
+                ? window.RANube.clase.actividad(op.clase, { juego: "trivia", sala: c, t: Date.now() }).catch(function () {}) : Promise.resolve();
+              return avisa.then(function () { irSala(c); });
+            });
           }).catch(function () { b.disabled = false; msg.textContent = "No se pudo abrir la sala. Revisa tu internet."; msg.className = "quiz-explica mal"; });
         })();
       }).catch(function () { b.disabled = false; msg.textContent = "No se pudo conectar. Revisa tu internet."; msg.className = "quiz-explica mal"; });
     });
     caja.appendChild(b);
     caja.appendChild(boton("← Volver", "boton-claro", function () { trivia(); }));
+  }
+  function botonesProyeccion(caja) {
+    var f = el("div", "trivia-proy-top");
+    var full = boton("⛶ Pantalla completa", "boton-claro chico", function () { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); });
+    f.appendChild(full); caja.appendChild(f);
   }
 
   // ---------- Maestro: controlar la partida ----------
@@ -695,6 +717,8 @@ window.RAJuegosExtra = function (H) {
         if (clave === faseVista) { var cu = caja.querySelector(".trivia-cuantos"); if (cu) cu.textContent = resp + " de " + jugadores + " respondieron"; if (resp >= jugadores && jugadores > 0) cierra(); return; }
       } else if (clave === faseVista && s.fase === "espera") { pintaEspera(s); return; }
       faseVista = clave; caja.innerHTML = ""; if (reloj) { clearInterval(reloj); reloj = null; }
+      document.body.classList.toggle("trivia-proyecta", !!s.proy);
+      if (s.proy) botonesProyeccion(caja);
       if (s.fase === "espera") { pintaEspera(s); return; }
       if (s.fase === "pregunta") {
         var q = Q[s.q];
@@ -703,10 +727,11 @@ window.RAJuegosExtra = function (H) {
         var ops = el("div", "trivia-ops"); caja.appendChild(ops);
         q.o.forEach(function (o, i) { var d = el("div", "trivia-op t" + i); d.appendChild(el("span", "trivia-forma", FORMAS[i])); d.appendChild(el("span", null, o)); ops.appendChild(d); });
         var cuenta = el("p", "trivia-reloj"); caja.appendChild(cuenta);
+        var barraT = el("div", "trivia-tiempo"), rell = el("i"); barraT.appendChild(rell); caja.appendChild(barraT);
         caja.appendChild(el("p", "trivia-cuantos", respuestas(s, s.q).length + " de " + jugadores + " respondieron"));
         caja.appendChild(boton("Cerrar pregunta ya", "boton-claro", cierra));
         tFin = Date.now() + s.dur * 1000;
-        var tick = function () { var r = Math.ceil((tFin - Date.now()) / 1000); cuenta.textContent = Math.max(0, r); if (r <= 0) { clearInterval(reloj); reloj = null; cierra(); } };
+        var tick = function () { var r = Math.ceil((tFin - Date.now()) / 1000); cuenta.textContent = Math.max(0, r); rell.style.width = Math.max(0, (tFin - Date.now()) / (s.dur * 10)) + "%"; if (r <= 0) { clearInterval(reloj); reloj = null; cierra(); } };
         reloj = setInterval(tick, 250); tick();
         return;
       }
@@ -738,14 +763,17 @@ window.RAJuegosExtra = function (H) {
         caja.appendChild(top(s, 100));
         fiesta();
         caja.appendChild(boton("Descargar resultados (Excel)", "boton", function () { descargar(s, c); }));
-        caja.appendChild(boton("Nueva trivia", "boton-claro", function () { configurar(); }));
+        caja.appendChild(boton("Nueva trivia", "boton-claro", function () { trivEstado.op = { proy: !!s.proy, clase: s.clase || null }; configurar(); }));
+        if (s.clase && window.RANube && window.RANube.clase) caja.appendChild(boton("Terminar: que cada quien elija su juego", "boton-claro", function () { window.RANube.clase.actividad(s.clase, null).catch(function () {}); location.href = "clase.html#" + s.clase; }));
       }
     }
     function pintaEspera(s) {
       caja.innerHTML = "";
+      if (s.proy) botonesProyeccion(caja);
       var js = s.j || {}, ids = Object.keys(js);
       caja.appendChild(el("p", "papa-etiqueta", s.quiz.titulo + " · " + s.quiz.preguntas.length + " preguntas · " + s.dur + " s"));
-      caja.appendChild(el("p", null, "Que entren a Raíces y Alas → Juegos → Trivia en vivo y escriban este código:"));
+      if (s.clase) caja.appendChild(el("p", "trivia-auto", "📲 A quienes entraron a la clase " + s.clase + " se les abre sola. Los demás: Raíces y Alas → Juegos → Trivia en vivo y este código:"));
+      else caja.appendChild(el("p", null, "Que entren a Raíces y Alas → Juegos → Trivia en vivo y escriban este código:"));
       caja.appendChild(el("p", "cartas-codigo", c));
       var enl = location.href.split("#")[0].replace(/[?&]local=1/, "") + "#trivia/" + c;
       if (navigator.share) caja.appendChild(boton("Compartir enlace", "boton-claro", function () { navigator.share({ text: "Entra a la trivia: código " + c, url: enl }).catch(function () {}); }));
