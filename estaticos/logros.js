@@ -226,6 +226,9 @@
     for (var pasada = 0; pasada < 2; pasada++) LOGROS.forEach(function (l) {
       if (estado.ok[l[0]]) return;
       var p = avance(l, S);
+      // Tras «Borrar todo mi progreso» no cuenta lo que ya se cumplía con lo que se queda (ajustes Aa, sesión de la cuenta):
+      // vuelve a contar hasta que deje de cumplirse y se cumpla otra vez.
+      if (estado.base && estado.base[l[0]]) { if (p[0] < p[1]) delete estado.base[l[0]]; return; }
       if (p[0] >= p[1]) { estado.ok[l[0]] = Date.now(); nuevos.push(l); }
     });
     var nv = nivel(xp());
@@ -333,7 +336,14 @@
     setItem.apply(this, arguments);
     try { if (this === window.localStorage && typeof k === "string" && k.indexOf("ra-") === 0 && k !== CLAVE) programa(); } catch (e) {}
   };
-  window.addEventListener("storage", function (e) { if (e.key === CLAVE) estado = lee(CLAVE, estado); });
+  // Otra pestaña cambió o borró los logros: se toma lo nuevo (sin volver a guardar lo de antes).
+  window.addEventListener("storage", function (e) {
+    if (e.key !== CLAVE && e.key !== null) return;
+    var nuevo = lee(CLAVE, null);
+    estado = nuevo || { ini: 1, ok: {}, v: {}, dias: {}, ev: {}, jg: {}, lab: {}, tr: {}, h: {}, yo: {} };
+    ["ok", "v", "dias", "ev", "jg", "lab", "tr", "h", "yo"].forEach(function (k) { if (!estado[k] || typeof estado[k] !== "object") estado[k] = {}; });
+    pintaMenu(); if (pagina.pinta) pagina.pinta();
+  });
 
   // ---------- Carné en el menú de todas las páginas ----------
   function pintaMenu() {
@@ -426,7 +436,9 @@
 
   // ---------- Arranque ----------
   function arranca() {
-    anotaVisita();
+    // Justo después de «Borrar todo mi progreso» (perfil.html recarga) no se anota la visita: empieza en cero de verdad.
+    var recienBorrado = false; try { recienBorrado = sessionStorage.getItem("rap-perfil-borrado") != null; } catch (e) {}
+    if (!recienBorrado) anotaVisita();
     var nuevos = revisa(primeraVez || estado.ini !== 1);
     if (estado.ini !== 1) {
       estado.ini = 1; guarda();
@@ -443,7 +455,17 @@
   window.RALogros = {
     revisa: function () { return revisa(); },
     // «Empezar de cero» en Juegos: borra logros y recompensas; se vuelven a ganar (sin avisos) los que aún cumplan los datos que quedan.
-    reinicia: function () { var yo = {}; estado = { ini: 1, ok: {}, v: {}, dias: {}, ev: {}, jg: {}, lab: {}, tr: {}, h: {}, yo: yo }; anotaVisita(); revisa(true); pintaMenu(); }, LOGROS: LOGROS, RECOMPENSAS: RECOMPENSAS, NIVELES: NIVELES,
+    // cero = true («Borrar todo mi progreso»): nada de XP ni nivel; lo que ya se cumple con lo que se queda va a «base».
+    reinicia: function (cero) {
+      clearTimeout(tRevisa);
+      estado = { ini: 1, ok: {}, v: {}, dias: {}, ev: {}, jg: {}, lab: {}, tr: {}, h: {}, yo: {}, nv: 0 };
+      if (cero) {
+        var S = snap(), base = {};
+        LOGROS.forEach(function (l) { var p = avance(l, S); if (p[0] >= p[1]) base[l[0]] = 1; });
+        estado.base = base; guarda();
+      } else { anotaVisita(); revisa(true); }
+      pintaMenu();
+    }, LOGROS: LOGROS, RECOMPENSAS: RECOMPENSAS, NIVELES: NIVELES,
     xp: xp, nivel: function () { return nivel(xp()); }, desbloqueados: desbloqueados, cuenta: cuenta,
     // Para perfil.html: carné, próximos logros, últimos desbloqueados y números de cada sección.
     carne: function () { return carne(); }, cercanos: function () { return cercanos(snap()); },
