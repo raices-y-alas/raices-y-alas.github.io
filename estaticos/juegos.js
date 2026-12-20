@@ -228,6 +228,7 @@
     if (c) {
       cont.className = "clase-barra activa";
       cont.appendChild(el("span", null, "🏫 En clase " + c.c + " · " + c.n));
+      var av = el("small", "clase-aviso", "👀 Mientras estés en clase, tu maestro ve en qué sección del sitio estás y si sales de la página."); cont.appendChild(av);
       var s = el("button", "boton-claro chico", "Salir"); s.onclick = function () { guarda("clase", null); barraClase(); };
       cont.appendChild(s);
       var eq = el("div", "clase-equipo"); eq.id = "clase-equipo"; eq.hidden = true; cont.appendChild(eq);
@@ -576,7 +577,8 @@
       if (fijaExtra[j]) fijaExtra[j](a);
     });
     if (nueva) aviso(a.tipo === "maraton" ? "🏃 ¡Empieza el maratón!" : "📌 Tu maestro eligió " + nombreJuego(a.juego) + (a.materia ? " de " + a.materia : ""));
-    if (location.hash.slice(1).split("/")[0] === a.juego) ruta(); else location.hash = a.juego;
+    var destino = a.juego + (a.sala ? "/" + a.sala : "");
+    if (location.hash.slice(1) === destino || (!a.sala && location.hash.slice(1).split("/")[0] === a.juego)) ruta(); else location.hash = destino;
   }
 
   // ---------- Ajustes: ahora en el panel de accesibilidad del sitio (accesibilidad.js); aquí solo un acceso ----------

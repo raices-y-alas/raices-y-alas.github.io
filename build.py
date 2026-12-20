@@ -287,6 +287,7 @@ MENU = [
         ("acerca.html", "🌱", "Acerca", "Qué es Raíces y Alas"),
         ("noticias.html", "🗞️", "Noticias", "La noticia de la semana"),
         ("buscar.html", "🔍", "Buscar", "Encuentra cualquier tema"),
+        ("clase.html", "🧑‍🏫", "Panel del docente", "Clase en vivo, trivia y monitor"),
     ]),
 ]
 MENU_GRUPOS = "\n".join(
@@ -385,6 +386,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <script src="{base}accesibilidad.js?v={version('accesibilidad.js')}" defer></script>
 <script src="{base}animaciones.js?v={version('animaciones.js')}" defer></script>
 <script src="{base}instalar.js?v={version('instalar.js')}" defer></script>
+<script src="{base}presencia.js?v={version('presencia.js')}" data-base="{base}" data-fb="{esc(json.dumps(SITIO.get('firebase') or None))}" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){{navigator.serviceWorker.register("{base}sw.js").catch(function(){{}})}});</script>
 </body>
 </html>
@@ -1124,7 +1126,7 @@ def construir_juegos(datos):
 <section id="juego" class="juego-panel" hidden></section>
 <script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False, separators=(",", ":"))};</script>
 {SCRIPT_JUEGO_DIA}
-<p class="creditos-juegos"><a href="clase.html">Panel del docente: registro de clase</a></p>
+<p class="creditos-juegos"><a href="clase.html">🧑‍🏫 Panel del docente</a></p>
 <p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.{' Pronunciaciones y fotos: <a href="creditos.html">Wikimedia Commons y Lingua Libre</a> (ver autores y licencias).' if AUDIOS or FOTOS_VOCAB else ''}</p>
 {script_nube()}
 <script src="cartas.js?v={version('cartas.js')}"></script>
@@ -1167,8 +1169,8 @@ MATERIAS_TRABAJOS = ["Biología", "Química", "Ecología y medio ambiente", "Des
 
 
 def construir_clase():
-    contenido = f"""<section class="autor"><h1>Registro de clase</h1>
-<p>Para el docente. Abre una sesión, comparte el código con el grupo y aquí verás en vivo quién terminó cada juego, con su resultado y su código de constancia. Al final puedes descargar la lista para Excel.</p></section>
+    contenido = f"""<section class="autor"><h1>Panel del docente</h1>
+<p>Abre la clase de hoy, asigna la actividad, mira qué está haciendo cada alumno y proyecta la trivia o el marcador.</p></section>
 <section id="panel-clase" class="juego-panel"></section>
 <script>window.RA_URL = {json.dumps(SITIO['url'])}; window.RA_MATERIAS = {json.dumps(sorted({str(t['materia']) for t in cargar_trabajos()} | set(MATERIAS_TRABAJOS)), ensure_ascii=False)};</script>
 <script>window.LIBRO_CAPS = {json.dumps([[c["n"], c["titulo"], c["nivel"], c["curso"]] for c in cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])], ensure_ascii=False)};</script>
@@ -1176,7 +1178,7 @@ def construir_clase():
 {script_nube()}
 <script src="puntos.js?v={version('puntos.js')}"></script>
 <script src="clase.js?v={version('clase.js')}"></script>"""
-    (SALIDA / "clase.html").write_text(pagina("Registro de clase", contenido, "", "Panel del docente para registrar los juegos de la clase.", indexar=False), encoding="utf-8")
+    (SALIDA / "clase.html").write_text(pagina("Panel del docente", contenido, "", "Panel del docente: clase en vivo, trivia para proyectar y seguimiento del grupo.", indexar=False), encoding="utf-8")
 
 
 SCRIPT_ORIENTACION = """<script>

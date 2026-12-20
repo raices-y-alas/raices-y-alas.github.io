@@ -205,3 +205,27 @@
 .aho-grupo { flex-wrap: wrap; justify-content: center; gap: .15rem; }
 .aho-letra { width: clamp(1rem, calc((100vw - 6rem) / 16), 2rem); }
 .quiz > input { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem; padding: .65rem .8rem; margin: .3rem 0 .5rem; border-radius: 12px; border: 2px solid #e3def0; background: var(--tarjeta); color: var(--tinta); }
+
+/* Trivia proyectada en el salón (sala con proy: true): letra enorme y sin el resto de la página */
+.trivia-tiempo { height: .55rem; border-radius: 99px; background: var(--linea); overflow: hidden; margin: 0 0 .5rem; }
+.trivia-tiempo i { display: block; height: 100%; width: 100%; background: var(--acento); transition: width .25s linear; }
+.trivia-auto { font-weight: 700; }
+.trivia-proy-top { display: flex; justify-content: flex-end; }
+body.trivia-proyecta .barra, body.trivia-proyecta .pie, body.trivia-proyecta .creditos-juegos, body.trivia-proyecta .juego-cabecera, body.trivia-proyecta #juego > .volver { display: none; }
+body.trivia-proyecta main { max-width: none; padding: 1rem 3vw; }
+body.trivia-proyecta .juego-panel { max-width: none; }
+body.trivia-proyecta .trivia.anfitrion { max-width: none; font-size: clamp(1rem, 1.6vw, 1.5rem); }
+body.trivia-proyecta .trivia.anfitrion .quiz-pregunta { font-size: clamp(1.6rem, 3.6vw, 3.4rem); line-height: 1.2; text-align: center; margin: 1vh 0 2vh; }
+body.trivia-proyecta .trivia.anfitrion .quiz-avance { font-size: clamp(1rem, 1.5vw, 1.4rem); text-align: center; }
+body.trivia-proyecta .trivia.anfitrion .trivia-ops { gap: 1.2vw; }
+body.trivia-proyecta .trivia.anfitrion .trivia-op { min-height: 18vh; font-size: clamp(1.2rem, 2.6vw, 2.6rem); padding: 1.2vw 1.6vw; border-radius: 22px; }
+body.trivia-proyecta .trivia.anfitrion .trivia-forma { font-size: 1.4em; }
+body.trivia-proyecta .trivia.anfitrion .trivia-reloj { font-size: clamp(2.6rem, 6vw, 5.5rem); margin: 1vh 0; }
+body.trivia-proyecta .trivia.anfitrion .trivia-tiempo { height: 1.2vh; }
+body.trivia-proyecta .trivia.anfitrion .trivia-cuantos { font-size: clamp(1.1rem, 2vw, 1.9rem); }
+body.trivia-proyecta .trivia.anfitrion .cartas-codigo { font-size: clamp(3.5rem, 12vw, 10rem); }
+body.trivia-proyecta .trivia.anfitrion .trivia-nombre { font-size: clamp(1rem, 1.8vw, 1.7rem); }
+body.trivia-proyecta .trivia.anfitrion .trivia-barra { font-size: clamp(1.1rem, 2.2vw, 2.1rem); padding: 1vh 1.2vw; }
+body.trivia-proyecta .trivia.anfitrion .trivia-top li { font-size: clamp(1.1rem, 2vw, 1.9rem); }
+body.trivia-proyecta .trivia.anfitrion .quiz-explica { font-size: clamp(1rem, 1.7vw, 1.6rem); }
+body.trivia-proyecta .trivia.anfitrion .boton { font-size: clamp(1rem, 1.6vw, 1.5rem); }
