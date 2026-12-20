@@ -1,4 +1,4 @@
-/* Raíces en Juego: tablero de 32 casillas (9 × 9 con el centro libre). Diseño propio. */
+/* Raíces en Juego: tableros de 32 casillas (9 × 9) y Grammarland de 40 (11 × 11), con el centro libre. Diseño propio. */
 .tab { --tabfondo: color-mix(in srgb, var(--c) 8%, var(--tarjeta)); }
 .tab-cab { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; justify-content: space-between; margin: .2rem 0 .5rem; font-weight: 700; font-size: .92rem; }
 .tab-vuelta, .tab-codigo { color: var(--suave); font-size: .85rem; }
@@ -84,3 +84,58 @@
 .tab-podio li { margin: .3rem 0; border-left: 4px solid var(--jc); padding-left: .4rem; }
 .tab-chat-form { display: flex; gap: .4rem; margin-top: .4rem; }
 .tab-chat-form input { flex: 1; min-width: 0; }
+
+/* Peones */
+.tab-peon { width: 1.6rem; height: 2.1rem; vertical-align: middle; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .3)); }
+.tab-peon.chico { width: 100%; height: 100%; }
+.tab-token { background: none; box-shadow: none; border-radius: 0; width: clamp(.8rem, 3.6vw, 1.35rem); height: clamp(1rem, 4.6vw, 1.75rem); }
+.tab-turno .tab-token, .tab-jug .tab-token { width: 1.3rem; height: 1.7rem; }
+.tab-peon-caja { display: inline-flex; }
+.tab-peon-caja .tab-peon { width: 1.4rem; height: 1.85rem; }
+
+/* Contenedor y zoom (útil en Grammarland, que tiene 40 casillas) */
+.tab-grid-caja { width: 100%; overflow: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; }
+.tab-grid-caja.zoom .tab-grid { width: 46rem; max-width: none; }
+.tab-zoom { margin-left: auto; }
+
+/* Grammarland */
+.tab-grid.tab-grammar { max-width: 42rem; gap: 1px; padding: 4px; border-radius: 6px; background: #2b1a14; }
+.tab-grammar .tab-celda { border-radius: 0; background: #f6eedd; color: #2b1a14; justify-content: flex-end; padding: 1px 1px 2px; }
+.tab-grammar .tab-barra { height: 26%; border-bottom: 1px solid #2b1a14; }
+.tab-grammar .tab-nom { display: block; width: 100%; font-weight: 800; text-transform: uppercase; text-align: center; line-height: 1.05; font-size: clamp(.28rem, 1.25vw, .56rem); letter-spacing: -.01em; overflow-wrap: anywhere; hyphens: auto; }
+.tab-grammar .tab-prop .tab-nom { margin-top: 28%; flex: 1; display: flex; align-items: center; justify-content: center; }
+.tab-grammar .tab-prop.ejemplo .tab-nom { font-style: italic; font-weight: 700; opacity: .8; }
+.tab-grammar .tab-precio { color: #2b1a14; font-size: clamp(.32rem, 1.4vw, .62rem); }
+.tab-grammar .tab-ico { margin-top: 0; font-size: clamp(.7rem, 3vw, 1.25rem); }
+.tab-grammar .tab-reto, .tab-grammar .tab-ven { background: #c9a24a; color: #2b1a14; }
+.tab-grammar .tab-des { background: #9b1b2e; color: #fff; }
+.tab-grammar .tab-celda.esquina { background: #f6eedd; justify-content: center; gap: 1px; }
+.tab-grammar .esquina .tab-nom { font-size: clamp(.32rem, 1.45vw, .66rem); }
+.tab-grammar .esquina .tab-ico { font-size: clamp(1rem, 4.6vw, 1.9rem); }
+.tab-grammar .tab-sequia { background: #3b2a24 !important; color: #f6eedd !important; }
+.tab-grammar .tab-vete { background: #6b1a2a !important; color: #f6eedd !important; }
+.tab-grammar .tab-oasis { background: #dfe9d5 !important; }
+.tab-grammar .tab-salida { background: #f3dc9b !important; }
+.tab-grammar .tab-celda.comprada { box-shadow: inset 0 0 0 2px var(--jc); }
+.tab-grammar .tab-celda.comprada .tab-precio { color: var(--jc); }
+.tab-grammar .tab-fichas { top: 0; }
+.tab-grammar .tab-centro { border-radius: 0; background: #6b1a2a; color: #f6eedd; position: relative; }
+.tab-grammar .tab-log p { color: #e9d9bd; }
+.tab-grammar .tab-log p.ultimo { color: #fff; }
+.tab-grammar .tab-dados { color: #f6eedd; }
+.tab-banner { transform: rotate(-8deg); background: #f6eedd; color: #6b1a2a; border: 2px solid #c9a24a; padding: .25rem .9rem .3rem; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); text-align: center; margin: .2rem 0 .4rem; }
+.tab-banner strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: clamp(.95rem, 5vw, 2rem); letter-spacing: .06em; line-height: 1; }
+.tab-banner small { display: block; font-size: clamp(.35rem, 1.5vw, .62rem); font-weight: 700; color: #2b1a14; }
+.tab-mazos { display: flex; gap: .4rem; justify-content: center; }
+.tab-mazo { display: inline-flex; align-items: center; justify-content: center; text-align: center; border-radius: 50%; width: clamp(2.2rem, 10vw, 4rem); height: clamp(2.2rem, 10vw, 4rem); font-size: clamp(.3rem, 1.3vw, .55rem); font-weight: 800; border: 2px solid #c9a24a; background: #f6eedd; color: #6b1a2a; line-height: 1.05; padding: .2rem; }
+.tab-mazo.m2 { background: #c9a24a; color: #2b1a14; border-color: #f6eedd; }
+
+/* Make a sentence */
+.tab-ordena-linea { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; min-height: 2.6rem; padding: .4rem; border-radius: 12px; border: 2px dashed color-mix(in srgb, var(--c) 45%, transparent); margin: .3rem 0 .6rem; }
+.tab-ordena-linea.correcta { border-style: solid; border-color: #2b8a3e; background: var(--fondo-verde, #ebfbee); }
+.tab-ordena-linea.incorrecta { border-style: solid; border-color: #e03131; }
+.tab-ordena-banco { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; margin-bottom: .6rem; }
+.tab-palabra { font: inherit; font-weight: 700; padding: .35rem .6rem; border-radius: 10px; border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); background: var(--tarjeta); color: var(--tinta); cursor: pointer; }
+.tab-palabra.puesta { background: color-mix(in srgb, var(--c) 15%, var(--tarjeta)); }
+.tab-palabra.fija { cursor: default; opacity: .75; border-style: dotted; }
+.tab-palabra.hueco { border-style: dashed; color: var(--suave); min-width: 2rem; text-align: center; cursor: default; }

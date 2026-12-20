@@ -1,5 +1,5 @@
 # Raíces en Juego: juego de tablero de comprar casillas (diseño propio, hecho con el docente).
-# Tres tableros de 32 casillas. Cada uno tiene 6 grupos de 3 propiedades (de la más barata a la más cara).
+# Ecología y Sustentable: tableros de 32 casillas con 6 grupos de 3 propiedades. Inglés: Grammarland, 40 casillas con 12 tiempos verbales (ver su bloque).
 # Lógica en estaticos/juegos-tablero.js.
 #
 # grupos:     nombre, emoji, color y las 3 casillas [nombre, emoji opcional, dato corto].
@@ -146,93 +146,229 @@ tableros:
   - ["¿Qué es la economía circular?", ["Reusar y reciclar para que los materiales no se vuelvan basura", "Vender en círculos", "Comprar y tirar", "Usar solo monedas"], 0, "Los productos se diseñan para repararse, reusarse y reciclarse."]
   - ["Una azotea verde ayuda a…", ["Bajar el calor del edificio", "Gastar más agua sin razón", "Hacer más ruido", "Producir basura"], 0, "Las plantas dan sombra, absorben agua de lluvia y refrescan."]
 
+# Grammarland: tablero de inglés de 40 casillas (diseño que mandó el docente el 2026-12-20).
+# recorrido: la vuelta desde START. gN = casilla del tiempo N; gNe = su casilla «EXAMPLE».
 - id: ing
-  nombre: Inglés
+  nombre: Grammarland
   materia: Inglés
+  titulo: GRAMMARLAND
+  subtitulo: Raíces y Alas · English Grammar Game
   construye: [casa, edificio]
   iconos: ["🏠", "🏢"]
+  esquinas:
+    salida: [START, "🏁", "Begin here. Al pasar cobras 200 tlacos; si contestas bien un reto, el doble."]
+    sequia: [GRAMMAR JAIL, "🔒", "Answer to get out. Si caes aquí solo estás de visita. Si te mandan, pierdes 2 turnos o sales con un reto bien contestado."]
+    oasis: [FREE TALK, "💬", "Chat in English. Descanso: aquí no pasa nada; aprovecha para platicar en inglés."]
+    vete: [GO TO GRAMMAR JAIL, "👮", "Vas directo a la Grammar Jail."]
+    reto: [CHALLENGE, "❓", "Saca una carta Challenge y contesta."]
+    ven: [BONUS, "⭐", "Saca una carta Bonus: te ayuda en los retos."]
+    des: [OOPS, "⚠️", "Saca una carta Oops: te complica los retos."]
+  recorrido: [salida, g0, g0e, reto, g1, g1e, ven, g2, g2e, des,
+    sequia, g3, g3e, reto, g4, g4e, ven, g5, g5e, des,
+    oasis, g6, g6e, reto, g7, g7e, ven, g8, g8e, des,
+    vete, g9, g9e, reto, g10, g10e, ven, g11, g11e, des]
   grupos:
-  - nombre: Simple
-    emoji: ⭐
-    color: "#e8590c"
-    casillas:
-    - [Present simple, ⭐, "I play / She plays. Hábitos y verdades."]
-    - [Past simple, ⭐, "I played / I went. Acciones terminadas."]
-    - [Future simple, ⭐, "I will play. Decisiones y predicciones."]
+  - nombre: Present Simple
+    corto: PRESENT SIMPLE
+    color: "#2f6f73"
+    precio: 100
+    dato: "Hábitos, rutinas y verdades: I play / She plays."
+    ejemplo: She plays tennis every Sunday.
+    oraciones:
+    - She plays tennis every Sunday.
+    - My brother works in a hospital.
+    - We don't eat meat on Fridays.
+    - Does your mother speak English?
+    - Water boils at one hundred degrees.
     preguntas:
     - ["She ___ to school every day.", ["goes", "go", "going", "gone"], 0, "Present simple con she/he/it: el verbo lleva -s o -es (goes)."]
-    - ["They ___ football yesterday.", ["played", "play", "plays", "will play"], 0, "Yesterday indica pasado: past simple (played)."]
-    - ["I think it ___ rain tomorrow.", ["will", "is", "did", "was"], 0, "Predicción con I think: will + verbo base."]
-    - ["___ you like pizza?", ["Do", "Does", "Are", "Did"], 0, "Pregunta en present simple con you: Do."]
-    - ["He ___ his homework last night.", ["didn't do", "don't do", "doesn't did", "not did"], 0, "Negativo en past simple: didn't + verbo base."]
-    - ["Water ___ at 100 °C.", ["boils", "boil", "is boil", "boiled"], 0, "Verdad científica: present simple; water = it, lleva -s."]
-  - nombre: Continuous
-    emoji: 🔄
-    color: "#d6336c"
-    casillas:
-    - [Present continuous, 🔄, "I am playing. Lo que pasa ahora."]
-    - [Past continuous, 🔄, "I was playing. Acción en progreso en el pasado."]
-    - [Future continuous, 🔄, "I will be playing. Acción en progreso en el futuro."]
+    - ["___ you like pizza?", ["Do", "Does", "Are", "Is"], 0, "Pregunta en present simple con you: Do."]
+    - ["My father ___ coffee.", ["doesn't drink", "don't drink", "not drinks", "isn't drink"], 0, "Negativo con he/she/it: doesn't + verbo base."]
+    - ["The sun ___ in the east.", ["rises", "rise", "is rise", "rising"], 0, "Verdad que siempre se cumple: present simple, con -s."]
+  - nombre: Present Continuous
+    corto: PRESENT CONTINUOUS
+    color: "#66792f"
+    precio: 120
+    dato: "Lo que pasa ahora: I am playing."
+    ejemplo: They are studying for the test now.
+    oraciones:
+    - They are studying for the test now.
+    - I am reading a very good book.
+    - Look, the baby is sleeping.
+    - We are not watching TV right now.
+    - Is she cooking dinner at the moment?
     preguntas:
     - ["Look! The baby ___.", ["is sleeping", "sleeps", "slept", "sleep"], 0, "Look! indica que pasa ahora: present continuous."]
-    - ["I ___ TV when you called me.", ["was watching", "am watching", "watched", "will watch"], 0, "Acción larga interrumpida en el pasado: past continuous."]
-    - ["This time tomorrow, we ___ on the beach.", ["will be lying", "are lying", "lay", "were lying"], 0, "This time tomorrow: future continuous (will be + -ing)."]
-    - ["They ___ playing now.", ["aren't", "isn't", "don't", "wasn't"], 0, "They + are; negativo: aren't + -ing."]
+    - ["They ___ playing now.", ["aren't", "isn't", "don't", "doesn't"], 0, "They + are; en negativo: aren't + -ing."]
+    - ["She ___ for her exam right now.", ["is studying", "studies", "study", "studied"], 0, "Right now: present continuous (is + -ing)."]
+    - ["What ___ you doing?", ["are", "do", "is", "does"], 0, "Pregunta en present continuous con you: are."]
+  - nombre: Present Perfect
+    corto: PRESENT PERFECT
+    color: "#5c3b6f"
+    precio: 140
+    dato: "Experiencias y resultados que importan hoy: I have played."
+    ejemplo: I have visited Paris twice.
+    oraciones:
+    - I have visited Paris twice.
+    - She has already finished her homework.
+    - We have never seen the ocean.
+    - Have you ever eaten sushi?
+    - They have lived here since two thousand twenty.
+    preguntas:
+    - ["I ___ never been to Canada.", ["have", "has", "am", "did"], 0, "Present perfect con I: have + participio."]
+    - ["She has ___ her keys.", ["lost", "lose", "losed", "losing"], 0, "Después de has va el participio: lost."]
+    - ["___ you ever seen a whale?", ["Have", "Did", "Has", "Are"], 0, "Ever con experiencias: Have you ever + participio."]
+    - ["We have lived here ___ 2020.", ["since", "for", "ago", "during"], 0, "Since + el momento en que empezó; for + cuánto tiempo."]
+  - nombre: Past Simple
+    corto: PAST SIMPLE
+    color: "#c08a2e"
+    precio: 160
+    dato: "Acciones terminadas en el pasado: I played / I went."
+    ejemplo: We watched a great film last night.
+    oraciones:
+    - We watched a great film last night.
+    - I went to the beach last summer.
+    - She didn't call me yesterday.
+    - Did you see the game on Sunday?
+    - They bought a new car two years ago.
+    preguntas:
+    - ["They ___ football yesterday.", ["played", "play", "plays", "playing"], 0, "Yesterday indica pasado: past simple (played)."]
+    - ["He ___ his homework last night.", ["didn't do", "don't do", "doesn't did", "not did"], 0, "Negativo en past simple: didn't + verbo base."]
+    - ["I ___ to Mexico City last year.", ["went", "go", "goed", "gone"], 0, "Go es irregular: su pasado es went."]
+    - ["___ you see the movie?", ["Did", "Do", "Were", "Have"], 0, "Pregunta en past simple: Did + verbo base."]
+  - nombre: Past Continuous
+    corto: PAST CONTINUOUS
+    color: "#3f5f8a"
+    precio: 180
+    dato: "Una acción en progreso en el pasado: I was playing."
+    ejemplo: He was cooking when the phone rang.
+    oraciones:
+    - He was cooking when the phone rang.
+    - I was walking home when it started to rain.
+    - They were playing video games all afternoon.
+    - What were you doing at eight last night?
+    - She wasn't listening to the teacher.
+    preguntas:
+    - ["I ___ TV when you called me.", ["was watching", "am watching", "watched", "watch"], 0, "Acción larga interrumpida en el pasado: past continuous."]
     - ["What ___ you doing at 8 p.m. yesterday?", ["were", "was", "are", "did"], 0, "Past continuous con you: were."]
-    - ["She ___ studying for her exam right now.", ["is", "are", "was", "be"], 0, "Right now: present continuous; she + is."]
-  - nombre: Perfect
-    emoji: ✅
-    color: "#0ca678"
-    casillas:
-    - [Present perfect, ✅, "I have played. Experiencias y resultados de hoy."]
-    - [Past perfect, ✅, "I had played. Lo que pasó antes de otro pasado."]
-    - [Future perfect, ✅, "I will have played. Lo que ya estará hecho."]
+    - ["She ___ when I arrived.", ["was sleeping", "were sleeping", "is sleeping", "sleeps"], 0, "She + was + -ing."]
+    - ["While we ___ dinner, the lights went out.", ["were having", "are having", "had have", "was having"], 0, "While + past continuous; we va con were."]
+  - nombre: Past Perfect
+    corto: PAST PERFECT
+    color: "#b5562b"
+    precio: 200
+    dato: "Lo que pasó antes de otro momento del pasado: I had played."
+    ejemplo: She had left before we arrived.
+    oraciones:
+    - She had left before we arrived.
+    - The movie had started when we got there.
+    - I had never seen snow before that trip.
+    - They had eaten everything by the time I came.
+    - Had you finished your work before the meeting?
     preguntas:
-    - ["I ___ never ___ sushi.", ["have / eaten", "has / eaten", "have / ate", "had / eat"], 0, "Present perfect: have + participio (eaten)."]
-    - ["She ___ already left when I arrived.", ["had", "has", "have", "was"], 0, "Lo que pasó antes de otra acción pasada: past perfect (had + participio)."]
-    - ["By 2030, they ___ the bridge.", ["will have built", "will build", "have built", "built"], 0, "By + fecha futura: future perfect (will have + participio)."]
-    - ["___ you ever been to Mexico City?", ["Have", "Has", "Did", "Are"], 0, "Pregunta de experiencia: Have you ever + participio."]
-    - ["He has lived here ___ 2015.", ["since", "for", "ago", "during"], 0, "Since + punto de inicio; for + duración."]
-    - ["We have known each other ___ ten years.", ["for", "since", "ago", "from"], 0, "For + cantidad de tiempo."]
-  - nombre: Perfect continuous
-    emoji: ⏳
-    color: "#1971c2"
-    casillas:
-    - [Present perfect continuous, ⏳, "I have been playing. Desde antes y hasta ahora."]
-    - [Past perfect continuous, ⏳, "I had been playing. Duración antes de otro pasado."]
-    - [Future perfect continuous, ⏳, "I will have been playing. Duración hasta un punto futuro."]
+    - ["When we arrived, the train ___.", ["had left", "has left", "leaves", "is leaving"], 0, "Pasó antes de otro pasado: had + participio."]
+    - ["I ___ never flown before that day.", ["had", "have", "was", "did"], 0, "Experiencia anterior a un momento pasado: had + participio."]
+    - ["She was tired because she ___ all day.", ["had worked", "has worked", "works", "is working"], 0, "La causa ocurrió antes: past perfect."]
+    - ["By the time he called, I ___ dinner.", ["had finished", "finish", "have finished", "am finishing"], 0, "By the time + pasado: lo anterior va en past perfect."]
+  - nombre: Future Simple (will)
+    corto: "FUTURE SIMPLE (WILL)"
+    color: "#7f9f77"
+    precio: 220
+    dato: "Predicciones, promesas y decisiones del momento: I will play."
+    ejemplo: It will rain tomorrow, I think.
+    oraciones:
+    - It will rain tomorrow, I think.
+    - I will help you with your homework.
+    - She won't tell anyone your secret.
+    - Will you come to my party?
+    - Maybe we will travel next year.
     preguntas:
-    - ["I ___ for two hours and I'm tired.", ["have been running", "am running", "ran", "will run"], 0, "Duración hasta ahora con resultado visible: present perfect continuous."]
-    - ["She ___ for an hour when the bus finally came.", ["had been waiting", "has been waiting", "was wait", "waits"], 0, "Duración antes de otra acción pasada: past perfect continuous."]
-    - ["By June, I ___ English for five years.", ["will have been studying", "will study", "have studied", "am studying"], 0, "Duración hasta un punto futuro: future perfect continuous."]
-    - ["How long ___ you been learning English?", ["have", "has", "did", "are"], 0, "How long have you been + -ing."]
-    - ["It ___ raining since this morning.", ["has been", "have been", "is been", "had be"], 0, "It + has been + -ing."]
-    - ["They were tired because they ___ all day.", ["had been working", "have been working", "are working", "work"], 0, "Causa en el pasado anterior: past perfect continuous."]
-  - nombre: Going to y modales
-    emoji: 🧭
-    color: "#f08c00"
-    casillas:
-    - [Going to, 🧭, "I'm going to travel. Planes ya decididos."]
-    - [Can / Could, 💪, "I can swim. Habilidad y permiso."]
-    - [Must / Should, ☝️, "You should rest. Obligación y consejo."]
+    - ["I think it ___ rain tomorrow.", ["will", "is", "did", "was"], 0, "Predicción con I think: will + verbo base."]
+    - ["Don't worry, I ___ you.", ["will help", "help", "helped", "am help"], 0, "Promesa: will + verbo base."]
+    - ["She ___ be late, I promise.", ["won't", "doesn't", "isn't", "didn't"], 0, "Negativo de will: won't."]
+    - ["___ you open the window, please?", ["Will", "Do", "Are", "Did"], 0, "Petición amable: Will you…?"]
+  - nombre: Going to
+    corto: GOING TO
+    color: "#d4949a"
+    precio: 240
+    dato: "Planes ya decididos y lo que se ve venir: I am going to play."
+    ejemplo: We are going to start a new project.
+    oraciones:
+    - We are going to start a new project.
+    - I am going to visit my grandma on Saturday.
+    - Look at those clouds, it is going to rain.
+    - She is not going to buy that dress.
+    - Are you going to study tonight?
     preguntas:
-    - ["Look at those clouds! It ___ rain.", ["is going to", "will to", "goes", "going"], 0, "Predicción con evidencia: be going to."]
-    - ["I ___ visit my grandma next weekend. I already bought the tickets.", ["am going to", "will be", "going", "goes to"], 0, "Plan decidido antes de hablar: going to."]
-    - ["___ you help me, please?", ["Could", "Must", "Should", "Are"], 0, "Petición amable: Could you…?"]
-    - ["You ___ wear a helmet. It's the law.", ["must", "can", "could", "would"], 0, "Obligación fuerte o regla: must."]
-    - ["You look tired. You ___ go to bed early.", ["should", "must not", "can't", "are"], 0, "Consejo: should + verbo base."]
-    - ["When I was five, I ___ ride a bike.", ["could", "can", "must", "should"], 0, "Habilidad en el pasado: could."]
-  - nombre: Conditionals
-    emoji: 🔀
-    color: "#6741d9"
-    casillas:
-    - [Zero conditional, 🔀, "If you heat ice, it melts. Hechos."]
-    - [First conditional, 🔀, "If it rains, I will stay home. Posible."]
-    - [Second conditional, 🔀, "If I had money, I would travel. Imaginario."]
+    - ["Look at those clouds! It ___ rain.", ["is going to", "will", "goes", "going"], 0, "Lo que se ve venir por una señal: going to."]
+    - ["We ___ visit our cousins next week.", ["are going to", "is going to", "going to", "goes to"], 0, "Plan decidido: be + going to; we va con are."]
+    - ["I'm going to ___ a new phone.", ["buy", "buying", "bought", "buys"], 0, "Después de going to va el verbo base."]
+    - ["___ she going to come?", ["Is", "Does", "Will", "Do"], 0, "Pregunta con going to: se mueve el verbo be (Is she…?)."]
+  - nombre: Future Perfect
+    corto: FUTURE PERFECT
+    color: "#1f2f55"
+    precio: 260
+    dato: "Lo que ya estará hecho en un momento futuro: I will have played."
+    ejemplo: By June, I will have finished school.
+    oraciones:
+    - By June, I will have finished school.
+    - She will have cooked dinner by seven.
+    - We will have saved enough money next year.
+    - They won't have arrived by noon.
+    - Will you have read the book by Monday?
     preguntas:
-    - ["If you heat ice, it ___.", ["melts", "will melt", "would melt", "melted"], 0, "Zero conditional (hechos): if + presente, presente."]
-    - ["If it rains tomorrow, we ___ at home.", ["will stay", "would stay", "stayed", "stay"], 0, "First conditional: if + presente, will + verbo."]
-    - ["If I ___ a lot of money, I would buy a house.", ["had", "have", "will have", "would have"], 0, "Second conditional: if + pasado, would + verbo."]
-    - ["If I were you, I ___ study more.", ["would", "will", "am", "did"], 0, "Consejo imaginario: If I were you, I would…"]
-    - ["If she studies, she ___ the exam.", ["will pass", "would pass", "passed", "passes to"], 0, "First conditional: resultado probable con will."]
-    - ["Plants die if they ___ water.", ["don't get", "won't get", "wouldn't get", "didn't got"], 0, "Zero conditional: presente en las dos partes."]
+    - ["By 2030, I ___ university.", ["will have finished", "will finish", "have finished", "finished"], 0, "By + fecha futura: will have + participio."]
+    - ["She will have ___ by 6 p.m.", ["left", "leave", "leaving", "leaves"], 0, "Después de will have va el participio: left."]
+    - ["By next month, they ___ the bridge.", ["will have built", "will built", "have build", "are building"], 0, "Future perfect: will have + participio (built)."]
+    - ["___ you have finished by Friday?", ["Will", "Have", "Do", "Are"], 0, "Pregunta en future perfect: Will you have + participio?"]
+  - nombre: Modal Verbs
+    corto: MODAL VERBS
+    color: "#7a5230"
+    precio: 280
+    dato: "Obligación, permiso, posibilidad y consejo: must, can, may, should."
+    ejemplo: You must wear a seatbelt.
+    oraciones:
+    - You must wear a seatbelt.
+    - Can I borrow your pencil, please?
+    - You should drink more water.
+    - It might snow tonight.
+    - Students must not use phones in the exam.
+    preguntas:
+    - ["You look tired. You ___ go to bed early.", ["should", "mustn't", "can't", "might not"], 0, "Para dar un consejo: should."]
+    - ["___ I open the window?", ["May", "Must", "Should to", "Will to"], 0, "Pedir permiso con cortesía: May I…?"]
+    - ["You ___ smoke in the hospital. It's forbidden.", ["mustn't", "don't have to", "should", "can"], 0, "Prohibición: mustn't."]
+    - ["She can ___ three languages.", ["speak", "speaks", "to speak", "speaking"], 0, "Después de un modal va el verbo base, sin to."]
+  - nombre: Zero & First Conditional
+    corto: "ZERO & FIRST CONDITIONAL"
+    color: "#2f5f45"
+    precio: 340
+    dato: "Hechos y posibilidades reales: If you heat ice, it melts. / If it rains, we will stay home."
+    ejemplo: If it rains, we will stay home.
+    oraciones:
+    - If it rains, we will stay home.
+    - If you heat ice, it melts.
+    - If you study, you will pass the test.
+    - If I see her, I will give her the book.
+    - Plants die if they don't get water.
+    preguntas:
+    - ["If you heat ice, it ___.", ["melts", "will melted", "melted", "would melt"], 0, "Zero conditional (hecho): if + presente, presente."]
+    - ["If it rains, we ___ at home.", ["will stay", "would stay", "stayed", "had stayed"], 0, "First conditional: if + presente, will + verbo."]
+    - ["If she ___ early, she will catch the bus.", ["leaves", "will leave", "left", "would leave"], 0, "Después de if, en el first conditional, va presente simple."]
+    - ["I will call you if I ___ time.", ["have", "will have", "had", "would have"], 0, "La parte con if va en presente aunque hable del futuro."]
+  - nombre: Second & Third Conditional
+    corto: "SECOND & THIRD CONDITIONAL"
+    color: "#8a3a5c"
+    precio: 400
+    dato: "Situaciones imaginarias: If I were rich, I would travel. / If I had studied, I would have passed."
+    ejemplo: If I were rich, I would travel.
+    oraciones:
+    - If I were rich, I would travel.
+    - If I had a car, I would drive to school.
+    - If she had studied, she would have passed.
+    - We would have won if we had trained more.
+    - What would you do if you saw a ghost?
+    preguntas:
+    - ["If I ___ rich, I would travel the world.", ["were", "am", "will be", "had been"], 0, "Second conditional: if + pasado (were), would + verbo."]
+    - ["If she had studied, she ___ the exam.", ["would have passed", "would pass", "will pass", "passed"], 0, "Third conditional: if + had + participio, would have + participio."]
+    - ["What would you do if you ___ a million pesos?", ["won", "win", "will win", "had won"], 0, "Situación imaginaria del presente: if + pasado simple."]
+    - ["If we ___ earlier, we wouldn't have missed the bus.", ["had left", "left", "would leave", "leave"], 0, "Pasado que no pasó: third conditional (had left)."]
