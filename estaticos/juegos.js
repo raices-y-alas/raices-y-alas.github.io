@@ -640,6 +640,8 @@
     var ahora = Date.now();
     if (tipo !== "gana" && ahora - ultimoEfecto < 150) return;
     ultimoEfecto = ahora;
+    // Ritmo y aciertos (presencia.js para el docente y «Mi avance» del alumno).
+    if (tipo === "bien" || tipo === "mal") { avanceSuma(tipo === "bien" ? 1 : 0, 1, 0); try { document.dispatchEvent(new CustomEvent("ra-respuesta", { detail: { ok: tipo === "bien" } })); } catch (e) {} }
     if (nodo && nodo.classList) { var c = tipo === "mal" ? "anim-mal" : "anim-bien"; nodo.classList.remove(c); void nodo.offsetWidth; nodo.classList.add(c); }
     if (!ajustes().sonido) return;
     if (tipo === "bien") { sonidoLibre(660, 0.09, "sine", 0.08); setTimeout(function () { sonidoLibre(990, 0.12, "sine", 0.08); }, 90); }
@@ -711,6 +713,7 @@
     setTimeout(function () { a.classList.add("sale"); }, 2400); setTimeout(function () { a.remove(); sigAviso(); }, 2900);
   }
   function registraJuego(juego, materiaN, resultado, codigo, nombre, t, cup) {
+    avanceSuma(0, 0, 1); try { document.dispatchEvent(new CustomEvent("ra-juego")); } catch (e) {}
     var p = progreso();
     p.total++; p.dias[hoyClave()] = (p.dias[hoyClave()] || 0) + 1;
     if (materiaN) p.materias[materiaN] = (p.materias[materiaN] || 0) + 1;
@@ -727,6 +730,78 @@
     if ((p.materias["Inglés"] || 0) >= 10) logro("ingles", p);
     guarda("progreso", p);
   }
+  // ---------- Mi avance: cómo ha cambiado el alumno con el tiempo (solo en su teléfono) ----------
+  // rap-avance = { "AAAA-MM-DD": [aciertos, respuestas, juegos] } · rap-avance-clases = [{ c, t, act, x, b, n, j, dur }] (lo llena presencia.js).
+  function avanceLee(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function avanceSuma(b, n, j) {
+    try {
+      var a = avanceLee("rap-avance", {}), k = hoyClave(), x = a[k] || [0, 0, 0];
+      x[0] += b; x[1] += n; x[2] += j; a[k] = x;
+      var ks = Object.keys(a).sort(); while (ks.length > 150) delete a[ks.shift()];
+      localStorage.setItem("rap-avance", JSON.stringify(a));
+    } catch (e) {}
+  }
+  function semanasAvance(nSem) {
+    var a = avanceLee("rap-avance", {}), hoy = new Date(), out = [];
+    for (var w = nSem - 1; w >= 0; w--) {
+      var b = 0, n = 0, j = 0, d = new Date(hoy); d.setDate(d.getDate() - w * 7 - 6);
+      for (var i = 0; i < 7; i++) { var x = a[hoyClave(d)]; if (x) { b += x[0]; n += x[1]; j += x[2]; } d.setDate(d.getDate() + 1); }
+      out.push({ b: b, n: n, j: j, p: n >= 5 ? Math.round(b / n * 100) : null, w: w });
+    }
+    return out;
+  }
+  function tendencia(vals) {
+    // vals: porcentajes (los null no cuentan). Devuelve sube3 | sube | baja | igual | nada.
+    var v = vals.filter(function (x) { return x != null; });
+    if (v.length < 2) return { k: "nada" };
+    var u = v[v.length - 1], a = v[v.length - 2];
+    if (v.length >= 3 && v[v.length - 3] < a && a < u) return { k: "sube3", u: u, a: a };
+    if (u - a >= 3) return { k: "sube", u: u, a: a };
+    if (a - u >= 3) return { k: "baja", u: u, a: a };
+    return { k: "igual", u: u, a: a };
+  }
+  function mensajeAvance(t, que) {
+    if (t.k === "sube3") return ["🎉", "¡Llevas tres " + que + " mejorando seguidas! Pasaste a " + t.u + " % de aciertos. Sigue así, se nota tu esfuerzo.", "ok"];
+    if (t.k === "sube") return ["👏", "Mejoraste: de " + t.a + " % a " + t.u + " % de aciertos respecto a la " + (que === "semanas" ? "semana pasada" : "clase anterior") + ". ¡Muy bien!", "ok"];
+    if (t.k === "baja") return ["💪", "Esta vez bajaste un poco (de " + t.a + " % a " + t.u + " %). No pasa nada: repasa tu cuaderno de errores y juega en fácil para agarrar ritmo. Tú puedes.", "mal"];
+    if (t.k === "igual") return ["🙂", "Vas parejo (" + t.u + " % de aciertos). Para subir, prueba el nivel medio o difícil en tus juegos favoritos.", ""];
+    return ["🌱", "Juega unas partidas esta semana y aquí verás cómo vas mejorando.", ""];
+  }
+  function avancePagina() {
+    cabecera("📈 Mi avance", "Cómo vas cambiando con el tiempo. Solo lo ves tú: se guarda en este celular.");
+    var sem = semanasAvance(6), t = tendencia(sem.map(function (x) { return x.p; })), m = mensajeAvance(t, "semanas");
+    var caja = el("div", "avance-mensaje " + m[2]); caja.appendChild(el("span", "avance-ico", m[0])); caja.appendChild(el("p", null, m[1])); panel.appendChild(caja);
+    if (t.k === "baja") { var fila = el("div", "fila-botones"); var a1 = el("a", "boton-claro", "📓 Mi cuaderno de errores"); a1.href = "#cuaderno"; var a2 = el("a", "boton-claro", "🔁 Repasar"); a2.href = "#repasa"; fila.appendChild(a1); fila.appendChild(a2); panel.appendChild(fila); }
+    panel.appendChild(el("h3", null, "Aciertos por semana"));
+    var g = el("div", "avance-barras"), max = 100;
+    sem.forEach(function (x, i) {
+      var col = el("div", "avance-col" + (i === sem.length - 1 ? " hoy" : ""));
+      var barra = el("div", "avance-barra"), rel = el("i"); rel.style.height = (x.p == null ? 0 : x.p / max * 100) + "%"; barra.appendChild(rel);
+      col.appendChild(el("strong", null, x.p == null ? "—" : x.p + " %")); col.appendChild(barra);
+      col.appendChild(el("small", null, x.w === 0 ? "Esta semana" : x.w === 1 ? "Pasada" : "Hace " + x.w));
+      col.appendChild(el("small", "avance-j", x.j + (x.j === 1 ? " juego" : " juegos")));
+      g.appendChild(col);
+    });
+    panel.appendChild(g);
+    var cls = avanceLee("rap-avance-clases", []).filter(function (x) { return x.n || x.j || x.act; }).slice(-6);
+    panel.appendChild(el("h3", null, "Mis últimas clases"));
+    if (!cls.length) { panel.appendChild(el("p", "nota-reco", "Cuando entres a una clase con el código de tu maestro, aquí verás cómo te fue en cada una.")); return; }
+    var tc = tendencia(cls.map(function (x) { return x.n >= 5 ? Math.round(x.b / x.n * 100) : null; })), mc = mensajeAvance(tc, "clases");
+    if (tc.k !== "nada") { var c2 = el("div", "avance-mensaje " + mc[2]); c2.appendChild(el("span", "avance-ico", mc[0])); c2.appendChild(el("p", null, mc[1])); panel.appendChild(c2); }
+    var tabla = el("table", "tabla-clase"), th = el("tr");
+    ["Fecha", "Aciertos", "Juegos", "Enfocado", "Salidas"].forEach(function (h) { th.appendChild(el("th", null, h)); }); tabla.appendChild(th);
+    cls.slice().reverse().forEach(function (x) {
+      var tr = el("tr"), d = new Date(x.t);
+      tr.appendChild(el("td", null, dosD(d.getDate()) + "/" + dosD(d.getMonth() + 1)));
+      tr.appendChild(el("td", null, x.n ? Math.round(x.b / x.n * 100) + " % (" + x.b + "/" + x.n + ")" : "—"));
+      tr.appendChild(el("td", null, String(x.j || 0)));
+      tr.appendChild(el("td", null, x.dur > 60 ? Math.min(100, Math.round(x.act / x.dur * 100)) + " %" : "—"));
+      tr.appendChild(el("td", null, String(x.x || 0)));
+      tabla.appendChild(tr);
+    });
+    var env = el("div", "tabla-envoltura"); env.appendChild(tabla); panel.appendChild(env);
+    panel.appendChild(el("p", "nota-reco", "«Enfocado» es el tiempo que tuviste el sitio a la vista durante la clase."));
+  }
   function progresoPagina() {
     cabecera("Mis logros", "Se guardan en este celular. Si borras los datos del navegador, se pierden.");
     var p = progreso(), r = rachaDias(p);
@@ -734,6 +809,9 @@
     var ir = el("a", "logros-ir"); ir.href = "logros.html";
     ir.innerHTML = '<span class="carne-av" aria-hidden="true">🏆</span><span><strong>Mis logros en todo el sitio</strong><small>Juegos, laboratorio, estudiar, inglés y más. Ver todos y mis recompensas ›</small></span>';
     panel.appendChild(ir);
+    var av = el("a", "logros-ir"); av.href = "#avance";
+    av.innerHTML = '<span class="carne-av" aria-hidden="true">📈</span><span><strong>Mi avance</strong><small>Cómo van tus aciertos semana a semana y en cada clase ›</small></span>';
+    panel.appendChild(av);
     var llenaIr = function () {
       if (!window.RALogros) return;
       var R = RALogros.resumen();
@@ -1686,7 +1764,7 @@
     }
     pregunta();
   }
-  var juegos = { puntos: function () { if (P) P.pagina(); }, cuaderno: function () { if (P) P.cuaderno(); }, repasa: function () { if (P) P.repasa(); }, perfil: function () { if (P) P.perfil(); }, entregar: function () { if (P) P.entregar(); }, progreso: progresoPagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
+  var juegos = { puntos: function () { if (P) P.pagina(); }, cuaderno: function () { if (P) P.cuaderno(); }, repasa: function () { if (P) P.repasa(); }, perfil: function () { if (P) P.perfil(); }, entregar: function () { if (P) P.entregar(); }, progreso: progresoPagina, avance: avancePagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
     cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas(api(), arg); } };
   function api() {
     return { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, explosion: explosion,

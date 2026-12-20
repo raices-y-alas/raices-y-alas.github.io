@@ -84,6 +84,10 @@ window.RANube = (function () {
     progreso: function (c, d) { var id = sessionStorage.getItem("ra-id-local"), v = lLee(c); if (!v || !v.abierta || !id || !v.alumnos || !v.alumnos[id]) return Promise.reject(new Error("no")); v.alumnos[id].cv = d; lGuarda(c, v); return Promise.resolve(); },
     actividad: function (c, a) { var v = lLee(c); if (!v) return Promise.reject(new Error("no existe")); v.actividad = a; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
     escucharActividad: function (c, cb) { var f = function (e) { if (e.data === c) { var v = lLee(c); cb(v && v.actividad || null); } }; if (canal) canal.addEventListener("message", f); setTimeout(function () { var v = lLee(c); cb(v && v.actividad || null); }); return function () { if (canal) canal.removeEventListener("message", f); }; },
+    // Del alumno a su propio nodo (mano, comprensión, visto…) y lo que el docente le manda (llama, ir, pide).
+    yo: function (c, n, d) { var id = sessionStorage.getItem("ra-id-local") || ("L" + Math.random().toString(36).slice(2, 8)); sessionStorage.setItem("ra-id-local", id); var v = lLee(c); if (!v || !v.abierta) return Promise.reject(new Error("no")); v.alumnos = v.alumnos || {}; var a = Object.assign({}, v.alumnos[id], { n: n }); Object.keys(d).forEach(function (k) { if (d[k] == null) delete a[k]; else a[k] = d[k]; }); v.alumnos[id] = a; lGuarda(c, v); return Promise.resolve(); },
+    escucharYo: function (c, cb) { var f = function (e) { if (e.data === c) { var id = sessionStorage.getItem("ra-id-local"), v = lLee(c) || {}; cb(id && v.alumnos ? v.alumnos[id] || null : null); } }; if (canal) canal.addEventListener("message", f); setTimeout(function () { f({ data: c }); }); return function () { if (canal) canal.removeEventListener("message", f); }; },
+    cambia: function (c, cambios) { var v = lLee(c); if (!v) return Promise.reject(new Error("no existe")); Object.keys(cambios).forEach(function (k) { var p = k.split("/"), o = v; for (var i = 0; i < p.length - 1; i++) { if (!o[p[i]] || typeof o[p[i]] !== "object") o[p[i]] = {}; o = o[p[i]]; } if (cambios[k] == null) delete o[p[p.length - 1]]; else o[p[p.length - 1]] = cambios[k]; }); lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
     acabe: function (c, n, d) { var id = sessionStorage.getItem("ra-id-local") || ("L" + Math.random().toString(36).slice(2, 8)); sessionStorage.setItem("ra-id-local", id); var v = lLee(c); if (!v || !v.abierta) return Promise.reject(new Error("no")); v.alumnos = v.alumnos || {}; v.alumnos[id] = Object.assign({}, v.alumnos[id], { n: n, fin: d }); lGuarda(c, v); return Promise.resolve(); },
     vista: function (c, n, d) { var id = sessionStorage.getItem("ra-id-local") || ("L" + Math.random().toString(36).slice(2, 8)); sessionStorage.setItem("ra-id-local", id); var v = lLee(c); if (!v || !v.abierta) return Promise.reject(new Error("no")); v.alumnos = v.alumnos || {}; v.alumnos[id] = Object.assign({}, v.alumnos[id], { n: n, v: d }); lGuarda(c, v); return Promise.resolve(); }
   } : {
@@ -117,6 +121,14 @@ window.RANube = (function () {
     // Conversa en equipo: avance en vivo en clases/<C>/alumnos/<uid>/cv = { sa, ti, eq, i, tot, p, f, t } (lo permiten las reglas de alumnos/$a).
     progreso: function (c, d) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/alumnos/" + N.uid + "/cv"), d); }); },
     // Presencia en clase (presencia.js): clases/<C>/alumnos/<uid>/v = { p, u, a, t, e, h, x, xs, xc, f, cp, pe, rj, s }. Lo permiten las reglas de alumnos/$a.
+    yo: function (c, n, d) { return conectar().then(function (N) { return N.F.update(N.F.ref(N.db, "clases/" + c + "/alumnos/" + N.uid), Object.assign({ n: n }, d)); }); },
+    escucharYo: function (c, cb) {
+      var quitar = null, vivo = true;
+      conectar().then(function (N) { if (vivo) quitar = N.F.onValue(N.F.ref(N.db, "clases/" + c + "/alumnos/" + N.uid), function (x) { cb(x.val()); }, function () {}); }).catch(function () {});
+      return function () { vivo = false; if (quitar) quitar(); };
+    },
+    // Docente: varios cambios a la vez dentro de la clase (rutas relativas a clases/<C>, null borra).
+    cambia: function (c, cambios) { return conectar().then(function (N) { return N.F.update(N.F.ref(N.db, "clases/" + c), cambios); }); },
     // «Ya acabé»: clases/<C>/alumnos/<uid>/fin = { t, a: actividad.t, j }.
     acabe: function (c, n, d) { return conectar().then(function (N) { return N.F.update(N.F.ref(N.db, "clases/" + c + "/alumnos/" + N.uid), { n: n, fin: d }); }); },
     vista: function (c, n, d) { return conectar().then(function (N) { return N.F.update(N.F.ref(N.db, "clases/" + c + "/alumnos/" + N.uid), { n: n, v: d }); }); },
