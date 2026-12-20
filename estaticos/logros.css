@@ -1,0 +1,65 @@
+/* Página «Mis logros» (logros.html). El aviso, el carné del menú y los marcos están en estilos.css. */
+.lg-cabeza p { max-width: 46rem; }
+#logros-app { margin-bottom: 2rem; }
+.carne { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; padding: 1.1rem 1.2rem; border-radius: 20px; background: var(--tarjeta); border: 3px solid var(--linea); box-shadow: 0 8px 24px #0001; }
+.carne .carne-av { border-color: inherit; }
+.carne.marco-simple .carne-av { border-color: var(--linea); }
+.carne-datos { flex: 1 1 14rem; min-width: 0; }
+.carne-datos p { margin: 0 0 .2rem; }
+.carne-nombre { font-weight: 800; font-size: 1.15rem; }
+.carne-titulo { color: var(--acento); font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: .05em; }
+.carne-nivel { font-size: 1.05rem; }
+.carne-xp { font-size: .85rem; color: var(--suave); margin-top: .35rem !important; }
+.carne-cuenta { display: flex; flex-direction: column; align-items: center; padding: .4rem .9rem; border-left: 2px solid var(--linea); }
+.carne-cuenta strong { font-size: 2.2rem; line-height: 1; }
+.carne-cuenta span { font-size: .8rem; color: var(--suave); }
+.lg-h2 { margin: 1.6rem 0 .7rem; font-size: 1.25rem; }
+.lg-cerca { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .6rem; }
+.lg-cerca-item { display: flex; align-items: center; gap: .7rem; padding: .7rem .8rem; border-radius: 14px; background: var(--fondo-calido, #fff4e6); color: var(--tinta); text-decoration: none; border: 1px solid var(--linea); }
+.lg-cerca-item > span:first-child { font-size: 1.8rem; }
+.lg-cerca-item > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.lg-cerca-item small { color: var(--suave); font-size: .78rem; }
+.lg-cerca-item b { color: var(--acento); white-space: nowrap; }
+.lg-filtros { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .4rem; }
+.lg-filtros button { font: inherit; font-size: .85rem; padding: .4rem .75rem; border-radius: 99px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); cursor: pointer; }
+.lg-filtros button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo, #fff); border-color: var(--tinta); }
+.lg-filtros small { opacity: .75; }
+.lg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .6rem; }
+.lg-tarjeta { position: relative; display: flex; gap: .75rem; padding: .85rem .85rem 1.6rem; border-radius: 16px; background: var(--tarjeta); border: 2px dashed var(--linea); color: var(--suave); }
+.lg-tarjeta .lg-ico { flex: none; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; font-size: 1.7rem; background: var(--linea); filter: grayscale(1); opacity: .6; }
+.lg-tarjeta.ok { border-style: solid; color: var(--tinta); }
+.lg-tarjeta.ok .lg-ico { filter: none; opacity: 1; background: radial-gradient(circle at 35% 30%, #fff8, transparent 60%), var(--tinte, #f3f0fb); box-shadow: 0 0 0 3px #b08d57; }
+.lg-tarjeta.ok.r-plata { border-color: #b8c2cf; } .lg-tarjeta.ok.r-plata .lg-ico { box-shadow: 0 0 0 3px #b8c2cf; }
+.lg-tarjeta.ok.r-oro { border-color: #e2b007; } .lg-tarjeta.ok.r-oro .lg-ico { box-shadow: 0 0 0 3px #e2b007, 0 0 14px #f4c43066; }
+.lg-tarjeta.ok.r-secreto { border-color: #9775fa; } .lg-tarjeta.ok.r-secreto .lg-ico { box-shadow: 0 0 0 3px #9775fa, 0 0 14px #9775fa66; }
+.lg-tarjeta.ok.r-bronce { border-color: #c9a87a; }
+.lg-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .2rem; font-size: .85rem; }
+.lg-txt strong { color: var(--tinta); font-size: .98rem; }
+.lg-txt small { font-size: .76rem; }
+.lg-fecha { color: #2b8a3e; font-weight: 700; }
+html.oscuro .lg-fecha { color: #69db7c; }
+.lg-ir { font-size: .8rem; font-weight: 700; color: var(--acento); }
+.lg-rango { position: absolute; right: .7rem; bottom: .45rem; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--suave); }
+.lg-tarjeta.brilla { outline: 3px solid #f4c430; outline-offset: 2px; }
+.lg-recs { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .5rem; }
+.lg-recs-ti { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.lg-rec { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .7rem .4rem; border-radius: 14px; border: 2px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; font-size: .85rem; cursor: pointer; text-align: center; }
+.lg-rec small { color: var(--suave); font-size: .72rem; }
+.lg-rec-vista { font-size: 2rem; line-height: 1; }
+.lg-rec-vista.carne-av { font-size: 1.4rem; }
+.lg-rec.bloq { opacity: .55; cursor: not-allowed; }
+.lg-rec.bloq .lg-rec-vista { filter: grayscale(1); }
+.lg-rec.puesto { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento); }
+.lg-nota { margin-top: 1.5rem; }
+@media (max-width: 520px) {
+  .carne { padding: .9rem; }
+  .carne-cuenta { border-left: 0; border-top: 2px solid var(--linea); flex-direction: row; gap: .4rem; align-items: baseline; width: 100%; padding: .5rem 0 0; }
+  .carne-cuenta strong { font-size: 1.5rem; }
+  .lg-grid { grid-template-columns: 1fr 1fr; gap: .45rem; }
+  .lg-tarjeta { flex-direction: column; align-items: center; text-align: center; gap: .35rem; padding: .7rem .5rem 1.9rem; }
+  .lg-tarjeta .lg-ico { width: 2.6rem; height: 2.6rem; font-size: 1.4rem; }
+  .lg-txt { font-size: .78rem; align-items: center; width: 100%; }
+  .lg-txt strong { font-size: .88rem; }
+  .lg-txt .barra-xp { width: 100%; }
+  .lg-rango { left: 0; right: 0; text-align: center; }
+}

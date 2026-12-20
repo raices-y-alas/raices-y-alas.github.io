@@ -1235,3 +1235,44 @@ html.en-app .pie { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
 .frase-dia-inicio .fdi-mo { font-size: .9rem; opacity: .9; }
 .frase-dia-inicio .fdi-ir { font-weight: 700; white-space: nowrap; font-size: .9rem; }
 @media (max-width: 420px) { .frase-dia-inicio { flex-wrap: wrap; } .frase-dia-inicio .fdi-ir { width: 100%; text-align: right; } }
+
+/* ---------- Logros de todo el sitio (logros.js): aviso, carné del menú y marcos ---------- */
+.logro-aviso { position: fixed; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: .75rem; width: min(27rem, 94vw); padding: .7rem .9rem; border-radius: 16px; background: #15171f; color: #fff; text-decoration: none; box-shadow: 0 12px 34px #0007, inset 0 0 0 2px #ffffff22; }
+html.anima .logro-aviso { animation: logro-entra .5s cubic-bezier(.2, 1.4, .4, 1); }
+.logro-aviso.sale { opacity: 0; transform: translate(-50%, 1rem); transition: opacity .4s, transform .4s; }
+.logro-aviso-ico { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; font-size: 1.7rem; background: radial-gradient(circle at 35% 30%, #fff6, transparent 60%), #3a3f50; box-shadow: 0 0 0 3px #b08d57; }
+.logro-aviso.r-plata .logro-aviso-ico { box-shadow: 0 0 0 3px #c9d1dc; }
+.logro-aviso.r-oro .logro-aviso-ico { box-shadow: 0 0 0 3px #f4c430, 0 0 18px #f4c43088; }
+.logro-aviso.r-secreto .logro-aviso-ico { box-shadow: 0 0 0 3px #b98cff, 0 0 18px #b98cff88; }
+.logro-aviso.r-nivel { background: linear-gradient(120deg, #1d3fcf, #6d2fd6); }
+.logro-aviso-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.logro-aviso-txt small { font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: #ffd76a; font-weight: 800; }
+.logro-aviso-txt strong { font-size: 1.02rem; }
+.logro-aviso-txt span { font-size: .8rem; color: #ffffffc4; }
+.logro-aviso-xp { flex: none; font-weight: 900; color: #7ee2a8; font-size: .9rem; }
+body.con-maraton .logro-aviso { bottom: 5.2rem; }
+@keyframes logro-entra { from { opacity: 0; transform: translate(-50%, 2rem) scale(.9); } }
+
+.menu-logros { grid-column: 1 / -1; display: flex; align-items: center; gap: .7rem; padding: .55rem .7rem; margin-bottom: .3rem; border-radius: 14px; background: var(--tinte, #f3f0fb); color: var(--tinta); text-decoration: none; }
+.menu-logros:hover { outline: 2px solid var(--acento); }
+.menu-logros-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.menu-logros-txt strong { font-size: .95rem; }
+.menu-logros-txt small { color: var(--suave); font-size: .78rem; }
+.barra-xp { display: block; height: .45rem; border-radius: 99px; background: var(--linea); overflow: hidden; }
+.barra-xp > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f9e44, #f4c430); }
+.barra-xp.grande { height: .7rem; }
+.carne-av { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-size: 1.45rem; background: var(--tarjeta); border: 3px solid var(--linea); }
+.carne-av.grande { width: 5.2rem; height: 5.2rem; font-size: 2.9rem; border-width: 5px; }
+.marco-bronce { border-color: #b08d57; }
+.marco-plata { border-color: #b8c2cf; box-shadow: 0 0 0 2px #e8edf3 inset; }
+.marco-oro { border-color: #e2b007; box-shadow: 0 0 12px #f4c43066; }
+.marco-selva { border-color: #2f9e44; background: radial-gradient(circle, #d3f9d8, #8ce99a); }
+.marco-lab { border-color: #1c7ed6; background: radial-gradient(circle, #e7f5ff, #a5d8ff); }
+.marco-atardecer { border-color: #f76707; background: linear-gradient(160deg, #ffd8a8, #ff8787); }
+.marco-galaxia { border-color: #7048e8; background: radial-gradient(circle at 30% 30%, #9775fa, #1b1340); }
+.marco-arcoiris { border-color: transparent; background: linear-gradient(var(--tarjeta), var(--tarjeta)) padding-box, conic-gradient(#ff6b6b, #ffd43b, #69db7c, #4dabf7, #b197fc, #ff6b6b) border-box; }
+.carne.marco-galaxia, .carne.marco-selva, .carne.marco-lab, .carne.marco-atardecer { background: var(--tarjeta); }
+.logros-ir { display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; margin: 0 0 1rem; border-radius: 16px; background: linear-gradient(120deg, #1d3fcf, #6d2fd6); color: #fff; text-decoration: none; box-shadow: 0 6px 18px #1d3fcf33; }
+.logros-ir span:last-child { display: flex; flex-direction: column; gap: .15rem; }
+.logros-ir small { color: #ffffffd0; }
+.logros-ir .carne-av { border-color: #ffffff66; background: #ffffff22; }
