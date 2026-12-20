@@ -866,6 +866,7 @@
     var caja = el("details", "de-cero");
     caja.appendChild(el("summary", null, "🧹 Empezar de cero"));
     caja.appendChild(el("p", "nota-reco", "Borra lo que elijas de este celular. Tu cuenta de puntos (cupones, misiones y lo que ve tu maestro) no se borra."));
+    var todo = el("p", "nota-reco"); todo.innerHTML = 'Para borrar todo lo del sitio (no solo Juegos), ve a <a href="perfil.html">👤 Mi perfil</a>.'; caja.appendChild(todo);
     var elegidos = {};
     BORRABLES.forEach(function (b) {
       var lab = el("label", "de-cero-op"), cb = el("input"); cb.type = "checkbox"; cb.checked = b[2]; elegidos[b[0]] = b[2];

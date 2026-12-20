@@ -281,6 +281,7 @@ MENU = [
     ("Tu futuro", [
         ("convocatorias.html", "🏆", "Convocatorias", "Concursos, ferias y becas"),
         ("orientacion.html", "🧭", "Orientación", "Test y carreras para ti"),
+        ("perfil.html", "👤", "Mi perfil", "Insignias, avance y tus datos"),
         ("logros.html", "🏆", "Mis logros", "Retos, niveles y recompensas"),
     ]),
     ("El proyecto", [
@@ -2113,6 +2114,24 @@ def construir_logros():
         encoding="utf-8")
 
 
+def construir_perfil():
+    """Página «Mi perfil»: carné, números de cada sección, insignias recientes, historial de avance, constancias
+    y botón para borrar todo el progreso del teléfono con doble confirmación. Lo arma estaticos/perfil.js
+    (con lo que expone logros.js) dentro de #perfil-app; usa logros.css para el carné."""
+    contenido = f"""<link rel="stylesheet" href="logros.css?v={version("logros.css")}">
+<link rel="stylesheet" href="perfil.css?v={version("perfil.css")}">
+<section class="autor pf-cabeza">
+  <h1>Mi perfil</h1>
+  <p>Tu carné, tus insignias y cómo vas avanzando en todo el sitio, en un solo lugar. Todo se guarda solo en este celular o computadora.</p>
+</section>
+<div id="perfil-app"><p class="nota-reco">Cargando tu perfil…</p></div>
+<noscript><p>Para ver tu perfil necesitas activar JavaScript.</p></noscript>
+<script src="perfil.js?v={version("perfil.js")}" defer></script>"""
+    (SALIDA / "perfil.html").write_text(
+        pagina("Mi perfil", contenido, "", "Mi perfil en Raíces y Alas: carné, insignias, historial de avance y constancias, con opción para borrar el progreso.", indexar=False),
+        encoding="utf-8")
+
+
 def construir_buscar(trabajos, material, noticias, convs, cuentos=()):
     idx = []
     for c in cuentos:
@@ -2552,7 +2571,7 @@ def construir_sw():
     """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet.
     Los JS y CSS se guardan con la misma dirección que piden las páginas (?v=huella) para no bajarlos dos veces.
     No se guardan de antemano firebase.js (solo para salas y cuentas, que necesitan internet) ni clase.js (panel del docente)."""
-    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "cuentos.html", "situaciones.html", "tecnicas.html", "laboratorio.html", "glosario.html", "logros.html", "sin-conexion.html"]
+    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "cuentos.html", "situaciones.html", "tecnicas.html", "laboratorio.html", "glosario.html", "logros.html", "perfil.html", "sin-conexion.html"]
     archivos = ["favicon.svg", "manifest.webmanifest"]
     archivos += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
     for f in sorted(SALIDA.iterdir()):
@@ -2658,6 +2677,7 @@ def main():
     construir_laboratorio(cargar_yaml('laboratorio.yaml', {}))
     construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_logros()
+    construir_perfil()
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs, cuentos)
     construir_app()

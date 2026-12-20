@@ -326,7 +326,7 @@
     ids.forEach(function (id) { o["alumnos/" + id + "/llama"] = { t: t, u: u, m: m || "Regresa a la actividad de la clase." }; });
     return N.clase.cambia(c, o);
   }
-  var SECCIONES_IR = [["juegos.html", "🎮 Juegos (menú)"], ["estudiar.html", "🧠 Estudiar"], ["estudiar/gramatica.html", "📘 Guía de gramática"], ["estudiar/tarjetas.html", "🃏 Tarjetas de repaso"], ["cuentos.html", "📖 Cuentos en inglés"], ["situaciones.html", "🗣️ Situaciones en inglés"], ["laboratorio.html", "🧪 Laboratorio"], ["glosario.html", "🔤 Glosario"], ["tecnicas.html", "💡 Técnicas de estudio"], ["material.html", "📚 Material"], ["juegos.html#avance", "📈 Mi avance"]];
+  var SECCIONES_IR = [["juegos.html", "🎮 Juegos (menú)"], ["estudiar.html", "🧠 Estudiar"], ["estudiar/gramatica.html", "📘 Guía de gramática"], ["estudiar/tarjetas.html", "🃏 Tarjetas de repaso"], ["cuentos.html", "📖 Cuentos en inglés"], ["situaciones.html", "🗣️ Situaciones en inglés"], ["laboratorio.html", "🧪 Laboratorio"], ["glosario.html", "🔤 Glosario"], ["tecnicas.html", "💡 Técnicas de estudio"], ["material.html", "📚 Material"], ["juegos.html#avance", "📈 Mi avance"], ["perfil.html", "👤 Mi perfil"]];
   function conectados(s) { return listaMonitor(s).filter(function (x) { return x.e.k !== "sin"; }); }
   function azar(s, enPantalla) {
     var l = conectados(s); if (!l.length) l = listaMonitor(s);

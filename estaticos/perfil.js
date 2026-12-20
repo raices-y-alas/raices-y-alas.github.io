@@ -1,0 +1,221 @@
+/* Página «Mi perfil» (perfil.html): junta en un solo lugar el carné de logros, los números de cada sección,
+   las insignias recientes, el historial de avance (rap-avance y rap-avance-clases), las últimas constancias
+   (ra-progreso) y un botón para borrar TODO el progreso de este celular con doble confirmación.
+   Lee lo que ya guarda cada sección; no guarda nada propio. Los logros los da window.RALogros (logros.js). */
+(function () {
+  "use strict";
+  var yo0 = document.currentScript && document.currentScript.src;
+  var BASE = yo0 ? yo0.replace(/[^\/]*$/, "") : "";
+
+  function lee(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function dosD(n) { return (n < 10 ? "0" : "") + n; }
+  function clave(d) { return d.getFullYear() + "-" + dosD(d.getMonth() + 1) + "-" + dosD(d.getDate()); }
+  function fecha(t, hora) {
+    var d = new Date(t); if (isNaN(d)) return "";
+    var o = { day: "numeric", month: "short" }; if (hora) { o.hour = "2-digit"; o.minute = "2-digit"; }
+    return d.toLocaleString("es-MX", o);
+  }
+
+  // ---------- Qué se borra y qué se queda ----------
+  // Se borra todo lo que empieza con ra- o rap- salvo lo de esta lista: ajustes de accesibilidad, la app instalada,
+  // la sesión de la cuenta de puntos y de la clase, los identificadores internos, el nombre y lo del docente.
+  var SE_QUEDA = /^(ra-(ajustes|instalar|visitas|cuenta|cuenta-.+|puntos-.+|clase|clase-fin|clase-local-.+|clases|mis-clases|panel-tab|monitor-alertas|docente|docente-local|cartas-nombre|capitulo|tema-hoy|cuentos-aj|.*-id|id-.+|.+-local|sala-.+|__VERSION__)|rap-(presencia|oculto|visto))$/;
+  function clavesDeProgreso() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && /^rap?-/.test(k) && !SE_QUEDA.test(k)) out.push(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function borraTodo() {
+    var ks = clavesDeProgreso();
+    ks.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    // logros.js tiene su estado en memoria: lo reinicia para que no vuelva a guardar lo de antes.
+    if (window.RALogros && RALogros.reinicia) RALogros.reinicia();
+    try { sessionStorage.setItem("rap-perfil-borrado", String(ks.length)); } catch (e) {}
+    return ks.length;
+  }
+
+  // ---------- Partes de la página ----------
+  function cuentaHTML() {
+    var c = lee("ra-cuenta", null);
+    if (c && c.c) {
+      return '<a class="pf-cuenta" href="' + BASE + 'juegos.html#puntos"><span aria-hidden="true">🔑</span><span><strong>Cuenta de puntos: ' + esc(c.c) + "</strong>" +
+        "<small>Cupones, misiones, capítulos del libro y tu tienda. Ver mis puntos ›</small></span></a>";
+    }
+    return '<a class="pf-cuenta sin" href="' + BASE + 'juegos.html#puntos"><span aria-hidden="true">🔑</span><span><strong>¿Tu maestro te dio una clave?</strong>' +
+      "<small>Entra con ella para juntar cupones y misiones. Es opcional ›</small></span></a>";
+  }
+
+  function numerosHTML() {
+    var N = window.RALogros && RALogros.numeros ? RALogros.numeros() : {};
+    var p = lee("ra-progreso", {}) || {}, dias = p.dias || {}, racha = 0, d = new Date();
+    if (!dias[clave(d)]) d.setDate(d.getDate() - 1);
+    while (dias[clave(d)]) { racha++; d.setDate(d.getDate() - 1); }
+    var datos = [
+      ["🎮", p.total || 0, "juegos terminados", "juegos.html"],
+      ["🔥", racha, racha === 1 ? "día seguido jugando" : "días seguidos jugando", "juegos.html"],
+      ["📅", N.dias || 0, "días que has entrado", "index.html"],
+      ["🎒", N.clases || 0, "clases terminadas en Estudiar", "estudiar.html"],
+      ["🃏", N.tarjetas || 0, "tarjetas que ya te sabes", "estudiar/tarjetas.html"],
+      ["📕", N.finales || 0, "finales de cuentos", "cuentos.html"],
+      ["🗣️", N.situaciones || 0, "situaciones en inglés", "situaciones.html"],
+      ["⚗️", N.reacciones || 0, "reacciones descubiertas", "laboratorio.html#mezclas"],
+      ["🧷", N.frases || 0, "frases del día perfectas", "juegos.html#frase"],
+      ["🧱", N.muro || 0, "ladrillos del muro al 90 %", "juegos.html#muro"]
+    ];
+    return '<div class="pf-numeros">' + datos.map(function (x) {
+      return '<a class="pf-num" href="' + BASE + x[3] + '"><span aria-hidden="true">' + x[0] + "</span><strong>" + x[1] + "</strong><small>" + esc(x[2]) + "</small></a>";
+    }).join("") + "</div>";
+  }
+
+  function descubristeHTML() {
+    var N = window.RALogros && RALogros.numeros ? RALogros.numeros() : {};
+    var items = [
+      [N.perfilEstudio, "💡", "Tu forma de estudiar", N.perfilEstudio ? "Ya hiciste el test. Vuelve a ver tus técnicas ›" : "Haz el test de 15 frases ›", "tecnicas.html"],
+      [N.orientacion, "🧭", "Orientación vocacional", N.orientacion ? "Ya tienes tu resultado. Velo otra vez ›" : "Descubre qué carreras van contigo ›", "orientacion.html"]
+    ];
+    return '<div class="pf-tarjetas">' + items.map(function (x) {
+      return '<a class="pf-tarj' + (x[0] ? " hecho" : "") + '" href="' + BASE + x[4] + '"><span aria-hidden="true">' + x[1] + "</span><span><strong>" + (x[0] ? "✓ " : "") + esc(x[2]) + "</strong><small>" + esc(x[3]) + "</small></span></a>";
+    }).join("") + "</div>";
+  }
+
+  function insigniasHTML() {
+    if (!window.RALogros || !RALogros.recientes) return "";
+    var r = RALogros.recientes(8);
+    var cab = '<div class="pf-titulo"><h2>🏅 Mis insignias</h2><a href="' + BASE + 'logros.html">Ver los ' + RALogros.LOGROS.length + " logros ›</a></div>";
+    if (!r.length) return cab + '<p class="nota-reco">Todavía no tienes insignias. Juega, estudia o visita el laboratorio y aquí aparecerán.</p>';
+    return cab + '<div class="pf-insignias">' + r.map(function (o) {
+      var l = o.l;
+      return '<a class="pf-ins r-' + l[5] + '" href="' + BASE + "logros.html#" + l[0] + '" title="' + esc(l[4]) + '"><span class="pf-ins-ico" aria-hidden="true">' + l[2] + "</span><strong>" + esc(l[3]) + "</strong><small>" + fecha(o.t) + "</small></a>";
+    }).join("") + "</div>";
+  }
+
+  function semanas(nSem) {
+    var a = lee("rap-avance", {}) || {}, hoy = new Date(), out = [];
+    for (var w = nSem - 1; w >= 0; w--) {
+      var b = 0, n = 0, j = 0, d = new Date(hoy); d.setDate(d.getDate() - w * 7 - 6);
+      for (var i = 0; i < 7; i++) { var x = a[clave(d)]; if (x) { b += x[0]; n += x[1]; j += x[2]; } d.setDate(d.getDate() + 1); }
+      out.push({ b: b, n: n, j: j, p: n >= 5 ? Math.round(b / n * 100) : null, w: w });
+    }
+    return out;
+  }
+  function avanceHTML() {
+    var sem = semanas(6), hay = sem.some(function (x) { return x.n || x.j; });
+    var h = '<div class="pf-titulo"><h2>📈 Historial de avance</h2><a href="' + BASE + 'juegos.html#avance">Ver detalle ›</a></div>';
+    if (!hay) return h + '<p class="nota-reco">Cuando contestes preguntas en los juegos, aquí verás cómo cambian tus aciertos semana a semana.</p>';
+    var v = sem.filter(function (x) { return x.p != null; }), msg = "";
+    if (v.length >= 2) {
+      var u = v[v.length - 1].p, a = v[v.length - 2].p;
+      msg = u - a >= 3 ? "👏 Subiste de " + a + " % a " + u + " % de aciertos. ¡Muy bien!" : a - u >= 3 ? "💪 Bajaste un poco (de " + a + " % a " + u + " %). Repasa tu cuaderno de errores y vuelve a intentarlo." : "🙂 Vas parejo, con " + u + " % de aciertos.";
+    }
+    h += (msg ? '<p class="pf-msg">' + msg + "</p>" : "") + '<div class="pf-barras" role="img" aria-label="Porcentaje de aciertos en las últimas 6 semanas">' + sem.map(function (x, i) {
+      return '<div class="pf-col' + (i === sem.length - 1 ? " hoy" : "") + '"><strong>' + (x.p == null ? "—" : x.p + " %") + '</strong><div class="pf-barra"><i style="height:' + (x.p || 0) + '%"></i></div>' +
+        "<small>" + (x.w === 0 ? "Esta semana" : x.w === 1 ? "Pasada" : "Hace " + x.w) + "</small><small>" + x.j + (x.j === 1 ? " juego" : " juegos") + "</small></div>";
+    }).join("") + "</div>";
+    var cls = (lee("rap-avance-clases", []) || []).filter(function (x) { return x && (x.n || x.j || x.act); }).slice(-4).reverse();
+    if (cls.length) {
+      h += '<h3 class="pf-h3">Mis últimas clases</h3><ul class="pf-lista">' + cls.map(function (x) {
+        return "<li><strong>" + fecha(x.t) + "</strong><span>" + (x.n ? Math.round(x.b / x.n * 100) + " % de aciertos" : "Sin preguntas") + " · " + (x.j || 0) + ((x.j || 0) === 1 ? " juego" : " juegos") + "</span></li>";
+      }).join("") + "</ul>";
+    }
+    return h;
+  }
+
+  function constanciasHTML() {
+    var hist = ((lee("ra-progreso", {}) || {}).historial || []).slice(0, 6);
+    var h = '<div class="pf-titulo"><h2>🧾 Últimas constancias</h2><a href="' + BASE + 'juegos.html#progreso">Ver todas ›</a></div>';
+    if (!hist.length) return h + '<p class="nota-reco">Todavía no terminas ningún juego.</p>';
+    return h + '<ul class="pf-lista">' + hist.map(function (x) {
+      return "<li><strong>" + esc(x.j) + (x.m ? " · " + esc(x.m) : "") + "</strong><span>" + esc(x.r) + "</span><small>" + fecha(x.t, true) + (x.k ? " · Código " + esc(x.k) : "") + "</small></li>";
+    }).join("") + "</ul>";
+  }
+
+  function peligroHTML() {
+    return '<section class="pf-peligro" aria-labelledby="pf-peligro-t"><h2 id="pf-peligro-t">🗑 Borrar mi progreso</h2>' +
+      "<p>Borra de este celular o computadora <strong>todo</strong> lo que llevas en el sitio: insignias y logros, nivel y recompensas, historial de avance, constancias, récords, " +
+      "clases leídas, tarjetas, cuentos, situaciones, laboratorio, tests y cuaderno de errores.</p>" +
+      '<p class="nota-reco">Se quedan tus ajustes del botón Aa, tu nombre y tu sesión. Tu cuenta de puntos (cupones y misiones que ve tu maestro) no se borra desde aquí.</p>' +
+      '<button type="button" class="pf-borrar" id="pf-borrar">Borrar todo mi progreso</button></section>';
+  }
+
+  // ---------- Ventanas de confirmación (dos pasos) ----------
+  function ventana(html, alAbrir) {
+    var previo = document.activeElement;
+    var capa = document.createElement("div");
+    capa.className = "pf-capa";
+    capa.innerHTML = '<div class="pf-ventana" role="alertdialog" aria-modal="true" aria-labelledby="pf-v-t" aria-describedby="pf-v-d">' + html + "</div>";
+    document.body.appendChild(capa);
+    document.documentElement.classList.add("pf-sin-scroll");
+    function cierra() {
+      capa.remove(); document.documentElement.classList.remove("pf-sin-scroll");
+      document.removeEventListener("keydown", tecla, true);
+      if (previo && previo.focus) previo.focus();
+    }
+    function tecla(e) {
+      if (e.key === "Escape") { e.preventDefault(); cierra(); return; }
+      if (e.key !== "Tab") return;
+      var f = capa.querySelectorAll("button:not([disabled]), input");
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+    document.addEventListener("keydown", tecla, true);
+    capa.addEventListener("click", function (e) { if (e.target === capa) cierra(); });
+    alAbrir(capa, cierra);
+  }
+  function confirma1() {
+    var n = clavesDeProgreso().length;
+    ventana('<p class="pf-v-ico" aria-hidden="true">⚠️</p><h2 id="pf-v-t">¿Borrar todo tu progreso?</h2>' +
+      '<div id="pf-v-d"><p>Vas a perder tus insignias, tu nivel, tu historial de avance y todo lo que has hecho en el sitio desde este aparato.</p>' +
+      (n ? "" : '<p class="nota-reco">Por ahora no hay progreso guardado aquí.</p>') + "</div>" +
+      '<div class="pf-v-botones"><button type="button" class="pf-v-no" data-no>No, conservarlo</button><button type="button" class="pf-v-si" data-si>Sí, quiero borrarlo</button></div>',
+      function (capa, cierra) {
+        capa.querySelector("[data-no]").onclick = cierra;
+        capa.querySelector("[data-si]").onclick = function () { cierra(); confirma2(); };
+        capa.querySelector("[data-no]").focus();
+      });
+  }
+  function confirma2() {
+    ventana('<p class="pf-v-ico" aria-hidden="true">🛑</p><h2 id="pf-v-t">Última confirmación</h2>' +
+      '<div id="pf-v-d"><p><strong>Esto no se puede deshacer.</strong> Para borrar, escribe <b>BORRAR</b> en el cuadro.</p></div>' +
+      '<label class="pf-v-campo">Escribe BORRAR<input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-txt></label>' +
+      '<div class="pf-v-botones"><button type="button" class="pf-v-no" data-no>Cancelar</button><button type="button" class="pf-v-si" data-si disabled>Borrar para siempre</button></div>',
+      function (capa, cierra) {
+        var txt = capa.querySelector("[data-txt]"), si = capa.querySelector("[data-si]");
+        txt.addEventListener("input", function () { si.disabled = txt.value.trim().toUpperCase() !== "BORRAR"; });
+        capa.querySelector("[data-no]").onclick = cierra;
+        si.onclick = function () { if (si.disabled) return; borraTodo(); cierra(); location.reload(); };
+        txt.focus();
+      });
+  }
+
+  // ---------- Arranque ----------
+  function arranca() {
+    var app = document.getElementById("perfil-app"); if (!app) return;
+    var aviso = "";
+    try {
+      var b = sessionStorage.getItem("rap-perfil-borrado");
+      if (b != null) { sessionStorage.removeItem("rap-perfil-borrado"); aviso = '<p class="pf-listo" role="status">🧹 Listo: tu progreso se borró. Empiezas de cero.</p>'; }
+    } catch (e) {}
+    var carne = window.RALogros && RALogros.carne ? RALogros.carne() : "";
+    app.innerHTML = aviso + carne +
+      '<p class="pf-cambiar"><a href="' + BASE + 'logros.html#recompensas">🎨 Cambiar avatar, marco o título</a></p>' +
+      cuentaHTML() +
+      '<h2 class="pf-h2">📊 Lo que llevas</h2>' + numerosHTML() +
+      insigniasHTML() +
+      (window.RALogros && RALogros.cercanos ? RALogros.cercanos() : "") +
+      avanceHTML() +
+      constanciasHTML() +
+      '<h2 class="pf-h2">🧭 Lo que descubriste de ti</h2>' + descubristeHTML() +
+      peligroHTML();
+    document.getElementById("pf-borrar").addEventListener("click", confirma1);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else setTimeout(arranca, 0);
+
+  window.RAPerfil = { claves: clavesDeProgreso, SE_QUEDA: SE_QUEDA };
+})();

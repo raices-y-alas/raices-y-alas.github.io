@@ -328,36 +328,38 @@
   function pintaMenu() {
     var panel = document.getElementById("menu-panel"); if (!panel || DOCENTE) return;
     var c = document.getElementById("menu-logros");
-    if (!c) { c = document.createElement("a"); c.id = "menu-logros"; c.className = "menu-logros"; c.href = BASE + "logros.html"; panel.insertBefore(c, panel.firstChild); }
+    if (!c) { c = document.createElement("a"); c.id = "menu-logros"; c.className = "menu-logros"; c.href = BASE + "perfil.html"; panel.insertBefore(c, panel.firstChild); }
     var x = xp(), nv = nivel(x), av = equipado("av"), ma = equipado("ma"), pct = nv.hasta ? Math.round((x - nv.desde) / (nv.hasta - nv.desde) * 100) : 100;
-    c.innerHTML = '<span class="carne-av marco-' + ma[2] + '" aria-hidden="true">' + av[2] + '</span><span class="menu-logros-txt"><strong>Mis logros · ' + nv.ico + " Nivel " + (nv.i + 1) + " " + esc(nv.n) +
+    c.innerHTML = '<span class="carne-av marco-' + ma[2] + '" aria-hidden="true">' + av[2] + '</span><span class="menu-logros-txt"><strong>Mi perfil · ' + nv.ico + " Nivel " + (nv.i + 1) + " " + esc(nv.n) +
       "</strong><small>" + desbloqueados() + " de " + LOGROS.length + " logros · " + x + ' XP</small><span class="barra-xp"><span style="width:' + pct + '%"></span></span></span>';
+  }
+
+  // ---------- Carné y próximos logros (logros.html y perfil.html) ----------
+  function carne() {
+    var x = xp(), nv = nivel(x), av = equipado("av"), ma = equipado("ma"), ti = equipado("ti");
+    var pct = nv.hasta ? Math.round((x - nv.desde) / (nv.hasta - nv.desde) * 100) : 100;
+    var cuenta = lee("ra-cuenta", null), nom = (cuenta && cuenta.n) || lee("ra-cartas-nombre", "") || "";
+    return '<div class="carne marco-' + ma[2] + '"><span class="carne-av grande" aria-hidden="true">' + av[2] + '</span><div class="carne-datos">' +
+      (nom ? '<p class="carne-nombre">' + esc(nom) + "</p>" : "") + '<p class="carne-titulo">' + esc(ti[2]) + '</p>' +
+      '<p class="carne-nivel">' + nv.ico + " Nivel " + (nv.i + 1) + " · <b>" + esc(nv.n) + "</b></p>" +
+      '<div class="barra-xp grande"><span style="width:' + pct + '%"></span></div>' +
+      '<p class="carne-xp">' + x + " XP" + (nv.hasta ? " · faltan " + (nv.hasta - x) + " para " + nv.sig[1] + " " + esc(nv.sig[2]) : " · ¡Nivel máximo!") + "</p></div>" +
+      '<div class="carne-cuenta"><strong>' + desbloqueados() + "</strong><span>de " + LOGROS.length + " logros</span></div></div>";
+  }
+  function cercanos(S) {
+    var lista = LOGROS.filter(function (l) { return !estado.ok[l[0]] && l[5] !== "secreto"; }).map(function (l) { var p = avance(l, S); return { l: l, r: p[0] / p[1], p: p }; })
+      .sort(function (a, b) { return b.r - a.r; }).slice(0, 3);
+    if (!lista.length) return "";
+    return '<h2 class="lg-h2">🎯 Tus próximos logros</h2><div class="lg-cerca">' + lista.map(function (o) {
+      return '<a class="lg-cerca-item" href="' + BASE + o.l[6] + '"><span aria-hidden="true">' + o.l[2] + "</span><span><strong>" + esc(o.l[3]) + "</strong><small>" + esc(o.l[4]) + "</small>" +
+        (o.p[1] > 1 ? '<span class="barra-xp"><span style="width:' + Math.round(o.r * 100) + '%"></span></span><small>' + o.p[0] + " / " + o.p[1] + "</small>" : "") + "</span><b>Ir ›</b></a>";
+    }).join("") + "</div>";
   }
 
   // ---------- Página logros.html ----------
   function pagina() {
     var app = document.getElementById("logros-app"); if (!app) return;
     var filtro = "todos";
-    function carne() {
-      var x = xp(), nv = nivel(x), av = equipado("av"), ma = equipado("ma"), ti = equipado("ti");
-      var pct = nv.hasta ? Math.round((x - nv.desde) / (nv.hasta - nv.desde) * 100) : 100;
-      var cuenta = lee("ra-cuenta", null), nom = (cuenta && cuenta.n) || lee("ra-cartas-nombre", "") || "";
-      return '<div class="carne marco-' + ma[2] + '"><span class="carne-av grande" aria-hidden="true">' + av[2] + '</span><div class="carne-datos">' +
-        (nom ? '<p class="carne-nombre">' + esc(nom) + "</p>" : "") + '<p class="carne-titulo">' + esc(ti[2]) + '</p>' +
-        '<p class="carne-nivel">' + nv.ico + " Nivel " + (nv.i + 1) + " · <b>" + esc(nv.n) + "</b></p>" +
-        '<div class="barra-xp grande"><span style="width:' + pct + '%"></span></div>' +
-        '<p class="carne-xp">' + x + " XP" + (nv.hasta ? " · faltan " + (nv.hasta - x) + " para " + nv.sig[1] + " " + esc(nv.sig[2]) : " · ¡Nivel máximo!") + "</p></div>" +
-        '<div class="carne-cuenta"><strong>' + desbloqueados() + "</strong><span>de " + LOGROS.length + " logros</span></div></div>";
-    }
-    function cercanos(S) {
-      var lista = LOGROS.filter(function (l) { return !estado.ok[l[0]] && l[5] !== "secreto"; }).map(function (l) { var p = avance(l, S); return { l: l, r: p[0] / p[1], p: p }; })
-        .sort(function (a, b) { return b.r - a.r; }).slice(0, 3);
-      if (!lista.length) return "";
-      return '<h2 class="lg-h2">🎯 Tus próximos logros</h2><div class="lg-cerca">' + lista.map(function (o) {
-        return '<a class="lg-cerca-item" href="' + BASE + o.l[6] + '"><span aria-hidden="true">' + o.l[2] + "</span><span><strong>" + esc(o.l[3]) + "</strong><small>" + esc(o.l[4]) + "</small>" +
-          (o.p[1] > 1 ? '<span class="barra-xp"><span style="width:' + Math.round(o.r * 100) + '%"></span></span><small>' + o.p[0] + " / " + o.p[1] + "</small>" : "") + "</span><b>Ir ›</b></a>";
-      }).join("") + "</div>";
-    }
     function tarjeta(l, S) {
       var ok = estado.ok[l[0]], sec = l[5] === "secreto" && !ok, p = avance(l, S);
       var fecha = ok ? new Date(ok).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }) : "";
@@ -432,6 +434,18 @@
     // «Empezar de cero» en Juegos: borra logros y recompensas; se vuelven a ganar (sin avisos) los que aún cumplan los datos que quedan.
     reinicia: function () { var yo = {}; estado = { ini: 1, ok: {}, v: {}, dias: {}, ev: {}, jg: {}, lab: {}, tr: {}, h: {}, yo: yo }; anotaVisita(); revisa(true); pintaMenu(); }, LOGROS: LOGROS, RECOMPENSAS: RECOMPENSAS, NIVELES: NIVELES,
     xp: xp, nivel: function () { return nivel(xp()); }, desbloqueados: desbloqueados, cuenta: cuenta,
+    // Para perfil.html: carné, próximos logros, últimos desbloqueados y números de cada sección.
+    carne: function () { return carne(); }, cercanos: function () { return cercanos(snap()); },
+    recientes: function (k) {
+      return Object.keys(estado.ok).filter(function (id) { return POR_ID[id]; }).sort(function (a, b) { return estado.ok[b] - estado.ok[a]; })
+        .slice(0, k || 8).map(function (id) { return { l: POR_ID[id], t: estado.ok[id] }; });
+    },
+    numeros: function () {
+      var S = snap();
+      return { dias: n(estado.dias), secciones: secciones(), clases: clasesTerminadas(S), partes: partesLeidas(S), tarjetas: tarjetas(S), finales: finales(S),
+        cuentos: cuentosLeidos(S), situaciones: sits(S), reacciones: (S.lab.hallazgos || []).length, predicciones: labAciertos(S), frases: frasesPerfectas(S),
+        muro: muro(S), tecnicas: n(S.tc.probe), perfilEstudio: !!S.tc.perfil, orientacion: !!S.ov, trabajos: n(estado.tr) };
+    },
     resumen: function () { var x = xp(); return { xp: x, nivel: nivel(x), hechos: desbloqueados(), total: LOGROS.length, av: equipado("av")[2] }; }
   };
 })();
