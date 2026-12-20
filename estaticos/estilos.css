@@ -1338,3 +1338,73 @@ body.con-maraton .logro-aviso { bottom: 5.2rem; }
 .logros-ir span:last-child { display: flex; flex-direction: column; gap: .15rem; }
 .logros-ir small { color: #ffffffd0; }
 .logros-ir .carne-av { border-color: #ffffff66; background: #ffffff22; }
+
+/* ---------- Clase: botón flotante del alumno, avisos del maestro y Mi avance ---------- */
+.clase-flota { position: fixed; right: .8rem; bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: .5rem; }
+.clase-flota-boton { width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 0; font-size: 1.5rem; background: var(--azul, #2f4bd8); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.25); cursor: pointer; }
+.clase-flota-boton.mano { background: #f59f00; animation: claseLatido 1.2s ease-in-out infinite; }
+@keyframes claseLatido { 50% { transform: scale(1.1); } }
+html.sin-anim .clase-flota-boton.mano { animation: none; }
+.clase-flota-panel { width: min(18rem, calc(100vw - 1.6rem)); background: var(--tarjeta, #fff); color: inherit; border: 2px solid var(--linea, #ddd); border-radius: 16px; padding: .8rem; box-shadow: 0 10px 30px rgba(0,0,0,.2); display: grid; gap: .5rem; }
+.clase-flota-tit { margin: 0; font-weight: 800; }
+.clase-flota-sub { margin: .2rem 0 0; font-size: .85rem; font-weight: 700; }
+.clase-flota-link { font-weight: 700; }
+.clase-flota-nota { color: var(--suave, #666); font-size: .75rem; }
+.clase-caras { display: flex; gap: .4rem; justify-content: center; }
+.clase-cara { font-size: 1.8rem; background: var(--tinte, #f2f2f2); border: 2px solid transparent; border-radius: 14px; padding: .25rem .6rem; cursor: pointer; }
+.clase-cara.activa { border-color: var(--azul, #2f4bd8); background: var(--fondo-verde, #e6fcf5); }
+.clase-capa { position: fixed; inset: 0; z-index: 2000; background: rgba(10,12,30,.6); display: grid; place-items: center; padding: 1rem; }
+.clase-capa-caja { background: var(--tarjeta, #fff); border-radius: 20px; padding: 1.4rem 1.2rem; max-width: 24rem; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.35); display: grid; gap: .6rem; }
+.clase-capa-ico { font-size: 3rem; margin: 0; line-height: 1; }
+.clase-capa-tit { font-size: 1.3rem; font-weight: 800; margin: 0; }
+.clase-capa-donde { font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--azul, #2f4bd8); }
+.clase-capa.llama .clase-capa-caja { border: 4px solid #f59f00; }
+body.trivia-proyecta .clase-flota { display: none; }
+
+.avance-mensaje { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem 1rem; border-radius: 14px; background: var(--tinte, #f1f3f5); margin: .6rem 0; }
+.avance-mensaje p { margin: 0; }
+.avance-mensaje.ok { background: #ebfbee; color: #1b5e20; }
+.avance-mensaje.mal { background: #fff4e6; color: #7a3e00; }
+html.oscuro .avance-mensaje.ok { background: #16351d; color: #b2f2bb; }
+html.oscuro .avance-mensaje.mal { background: #3d2a12; color: #ffd8a8; }
+.avance-ico { font-size: 1.8rem; line-height: 1; }
+.avance-barras { display: flex; gap: .4rem; align-items: flex-end; height: 11rem; margin: .8rem 0; }
+.avance-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .2rem; height: 100%; font-size: .75rem; text-align: center; }
+.avance-barra { flex: 1; width: 100%; max-width: 2.6rem; background: var(--tinte, #f1f3f5); border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; }
+.avance-barra i { display: block; width: 100%; background: var(--azul, #2f4bd8); border-radius: 8px 8px 0 0; }
+.avance-col.hoy .avance-barra i { background: #2b8a3e; }
+.avance-j { color: var(--suave, #666); }
+
+/* ---------- Monitor: herramientas del docente ---------- */
+.mon-barra { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .4rem 0 .8rem; }
+.mon-barra .quiz-explica { flex-basis: 100%; margin: 0; }
+.mon-ir { display: flex; gap: .4rem; flex-wrap: wrap; }
+.mon-ir select { max-width: 15rem; }
+.mon-manos { margin: .3rem 0; padding: .5rem .8rem; border-radius: 12px; background: #fff3bf; color: #7a5800; font-weight: 800; }
+html.oscuro .mon-manos { background: #3d3410; color: #ffe066; }
+.mon-termo { display: flex; flex-wrap: wrap; gap: .6rem; margin: .3rem 0; font-weight: 700; }
+.mon-termo span { background: var(--tinte, #f1f3f5); padding: .2rem .6rem; border-radius: 99px; }
+.mon-cara { margin-left: .3rem; }
+.mon-alumno.mon-mano { box-shadow: 0 0 0 3px #f59f00; }
+.mon-pide { margin: .25rem 0 0; font-weight: 800; color: #b35c00; }
+html.oscuro .mon-pide { color: #ffc078; }
+.mon-info { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
+.mon-info span { font-size: .74rem; font-weight: 700; padding: .12rem .45rem; border-radius: 99px; background: #e7f5ff; color: #1864ab; }
+html.oscuro .mon-info span { background: #13314d; color: #a5d8ff; }
+.mon-acciones { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
+.boton.chico { font-size: .8rem; padding: .3rem .6rem; }
+body.modo-grande .monitor-grande .mon-info span { background: #1d3a5c; color: #d0ebff; }
+.azar-capa { position: fixed; inset: 0; z-index: 2000; background: rgba(10,12,30,.7); display: grid; place-items: center; padding: 1rem; }
+.azar-caja { background: var(--tarjeta, #fff); border-radius: 22px; padding: 1.6rem; min-width: min(28rem, 90vw); text-align: center; display: grid; gap: .8rem; }
+.azar-tit { margin: 0; font-weight: 800; }
+.azar-nombre { margin: 0; font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 900; }
+.azar-nombre.listo { color: var(--azul, #2f4bd8); }
+.azar-capa .fila-botones { justify-content: center; }
+.resumen-clase { margin: .8rem 0; }
+.resumen-clase summary { cursor: pointer; font-weight: 800; }
+.tabla-envoltura { overflow-x: auto; margin: .5rem 0; }
+.tabla-clase { border-collapse: collapse; width: 100%; font-size: .85rem; }
+.tabla-clase th, .tabla-clase td { padding: .35rem .5rem; border-bottom: 1px solid var(--linea, #ddd); text-align: left; white-space: nowrap; }
+.errores-grupo ol { margin: .3rem 0 0; padding-left: 1.3rem; }
+.errores-grupo li { margin: .25rem 0; }
+.errores-grupo small { color: var(--suave, #666); }

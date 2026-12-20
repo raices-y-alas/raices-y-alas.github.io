@@ -54,7 +54,8 @@
   var reloj0 = { d: Date.now(), p: performance.now() };
   function estado(c) {
     var e = lee("rap-presencia", null);
-    if (!e || e.c !== c) e = { c: c, x: 0, xs: 0, xc: 0, f: 0, cp: 0, pe: 0, rj: 0, sec: {} };
+    if (!e || e.c !== c) e = { c: c, ini: Date.now(), x: 0, xs: 0, xc: 0, f: 0, cp: 0, pe: 0, rj: 0, sec: {}, b: 0, n: 0, iv: [], j: 0, er: [], of: 0, os: 0, ay: 0 };
+    ["b", "n", "j", "of", "os", "ay"].forEach(function (k) { e[k] = e[k] || 0; }); e.iv = e.iv || []; e.er = e.er || []; e.ini = e.ini || Date.now();
     return e;
   }
   function cuenta() {
@@ -69,14 +70,20 @@
   }
   function datos() {
     var s = Object.keys(est.sec).map(function (k) { return [k, est.sec[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
-    return { p: seccion, u: direccion(), a: document.hidden ? 0 : 1, t: ahora(), e: entro, h: document.hidden ? oculto : 0,
-      x: est.x, xs: Math.round(est.xs), xc: est.xc, f: est.f, cp: est.cp, pe: est.pe, rj: est.rj, s: s };
+    var iv = est.iv.slice(-10).sort(function (a, b) { return a - b; }), md = iv.length >= 4 ? iv[Math.floor(iv.length / 2)] : 0;
+    var d = { p: seccion, u: direccion(), a: document.hidden ? 0 : 1, t: ahora(), e: entro, h: document.hidden ? oculto : 0,
+      x: est.x, xs: Math.round(est.xs), xc: est.xc, f: est.f, cp: est.cp, pe: est.pe, rj: est.rj, s: s,
+      ia: ultimoToque, r: { n: est.n, b: est.b, md: md, u: ultimaResp }, j: est.j, of: est.of, os: Math.round(est.os), ay: est.ay || 0 };
+    if (bateria) { d.bt = bateria.n; d.cg = bateria.c ? 1 : 0; }
+    var cx = navigator.connection; if (cx && cx.effectiveType) d.red = cx.effectiveType;
+    if (est.er.length) d.er = est.er.slice(-12);
+    return d;
   }
   function envia(ya) {
     if (!cl) return;
     if (!ya) { if (!pend) pend = setTimeout(function () { pend = null; envia(true); }, 1500); return; }
     if (pend) { clearTimeout(pend); pend = null; }
-    cuenta(); guarda("rap-presencia", est); ultimoEnvio = Date.now();
+    cuenta(); guarda("rap-presencia", est); ultimoEnvio = Date.now(); resumenClase();
     var d = datos(), c = cl.c, n = cl.n;
     nube().then(function (N) { return N.clase.vista && N.clase.vista(c, n, d); }).catch(function () {});
   }
@@ -87,6 +94,7 @@
   }
   function empieza() {
     est = estado(cl.c);
+    widget(); escuchaYo();
     var t = lee("rap-oculto", 0); localStorage.removeItem("rap-oculto");
     if (t && Date.now() - t > 3000 && Date.now() - t < 36e5) salida((Date.now() - t) / 1000); seccion = etiqueta(); entro = ahora(); tVis = document.hidden ? 0 : performance.now();
     envia(true);
@@ -95,7 +103,7 @@
     var c = clase(), clave = c ? c.c + "|" + c.n : "";
     if (clave === quien) return;
     quien = clave; cl = c;
-    if (c) empieza();
+    if (c) empieza(); else quitaWidget();
   }
   // Etiqueta de los juegos: se lee después de que juegos.js pinta el menú.
   setTimeout(revisa, 1200);
@@ -119,4 +127,139 @@
   document.addEventListener("copy", function () { if (cl) { est.cp++; envia(); } });
   document.addEventListener("paste", function () { if (cl) { est.pe++; envia(); } });
   window.addEventListener("pagehide", function () { if (cl) { cuenta(); guarda("rap-presencia", est); } });
+
+  // ---------- Inactividad: último toque, tecla o desplazamiento (si vuelve después de 2 min, avisa de inmediato) ----------
+  var ultimoToque = Date.now(), ultimaResp = 0;
+  function toque() { var antes = ultimoToque; ultimoToque = ahora(); if (cl && ultimoToque - antes > 110000) envia(); }
+  ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (ev) { window.addEventListener(ev, toque, { passive: true, capture: true }); });
+
+  // ---------- Batería y conexión: para distinguir celular apagado o sin internet de «se salió» ----------
+  var bateria = null;
+  if (navigator.getBattery) navigator.getBattery().then(function (b) {
+    var lee2 = function () { bateria = { n: Math.round(b.level * 100), c: b.charging }; };
+    lee2(); b.addEventListener("levelchange", lee2); b.addEventListener("chargingchange", function () { lee2(); envia(); });
+  }).catch(function () {});
+  var sinRed = 0;
+  window.addEventListener("offline", function () { if (cl) { sinRed = performance.now(); est.of++; guarda("rap-presencia", est); } });
+  window.addEventListener("online", function () { if (cl && sinRed) { est.os += (performance.now() - sinRed) / 1000; sinRed = 0; envia(true); } });
+
+  // ---------- Ritmo de respuestas y errores (los avisan juegos.js y puntos.js) ----------
+  var tResp = 0;
+  document.addEventListener("ra-respuesta", function (e) {
+    var p = performance.now();
+    if (cl) { est.n++; if (e.detail && e.detail.ok) est.b++; if (tResp && p - tResp < 300000) { est.iv.push(Math.round(p - tResp)); est.iv = est.iv.slice(-20); } ultimaResp = ahora(); envia(); }
+    tResp = p;
+  });
+  window.addEventListener("hashchange", function () { tResp = 0; });
+  document.addEventListener("ra-errores", function (e) {
+    if (!cl) return;
+    (e.detail || []).forEach(function (x) { if (x && x.q) est.er.push([String(x.q).slice(0, 90), String(x.a || "").slice(0, 60)]); });
+    est.er = est.er.slice(-12); envia();
+  });
+  document.addEventListener("ra-juego", function () { if (cl) { est.j++; envia(); } });
+
+  // ---------- Resumen de cada clase en el teléfono (para «Mi avance» del alumno) ----------
+  function resumenClase() {
+    if (!cl || !est) return;
+    var l = lee("rap-avance-clases", []), act = 0;
+    Object.keys(est.sec).forEach(function (k) { act += est.sec[k]; });
+    var r = { c: cl.c, t: est.ini, act: act, x: est.x, b: est.b, n: est.n, j: est.j, dur: Math.round((Date.now() - est.ini) / 1000) };
+    var i = -1; l.forEach(function (x, k) { if (x.c === r.c && Math.abs(x.t - r.t) < 12 * 36e5) i = k; });
+    if (i >= 0) l[i] = r; else l.push(r);
+    guarda("rap-avance-clases", l.slice(-30));
+  }
+
+  // ---------- Lo que manda el docente: llamar, ir a una sección, preguntar cómo van, atender la mano ----------
+  var quitarYo = null, yoDatos = null;
+  function visto(k, t) { var v = lee("rap-visto", {}); if (v.c !== cl.c) v = { c: cl.c }; if (v[k] && v[k] >= t) return true; v[k] = t; guarda("rap-visto", v); return false; }
+  function escuchaYo() {
+    if (quitarYo) { quitarYo(); quitarYo = null; }
+    var c = cl.c;
+    nube().then(function (N) {
+      if (!cl || cl.c !== c || !N.clase.escucharYo) return;
+      quitarYo = N.clase.escucharYo(c, function (a) {
+        yoDatos = a || {}; pintaWidget();
+        if (a && a.llama && a.llama.t && !visto("llama", a.llama.t)) avisoLlama(a.llama);
+        if (a && a.ir && a.ir.t && !visto("ir", a.ir.t)) avisoIr(a.ir);
+        if (a && a.pide && a.pide.t && !visto("pide", a.pide.t)) avisoPide();
+      });
+    }).catch(function () {});
+  }
+  function yoManda(d) { var c = cl; return nube().then(function (N) { return N.clase.yo(c.c, c.n, d); }); }
+  function capa(cls) {
+    var v = document.querySelector(".clase-capa"); if (v) v.remove();
+    var f = document.createElement("div"); f.className = "clase-capa " + (cls || ""); f.setAttribute("role", "dialog");
+    var c = document.createElement("div"); c.className = "clase-capa-caja"; f.appendChild(c); document.body.appendChild(f);
+    return c;
+  }
+  function nodo(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function cierraCapa() { var v = document.querySelector(".clase-capa"); if (v) v.remove(); }
+  function avisoLlama(l) {
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    var c = capa("llama");
+    c.appendChild(nodo("p", "clase-capa-ico", "📣"));
+    c.appendChild(nodo("p", "clase-capa-tit", "Tu maestro te llama"));
+    c.appendChild(nodo("p", null, l.m || "Regresa a la actividad de la clase."));
+    var b = nodo("button", "boton", l.u ? "Ir a la actividad" : "Voy");
+    b.onclick = function () { cierraCapa(); yoManda({ vl: ahora() }).catch(function () {}); if (l.u && direccion() !== l.u) location.href = base + l.u; };
+    c.appendChild(b);
+  }
+  function avisoIr(r) {
+    var c = capa("ir"), seg = 4;
+    c.appendChild(nodo("p", "clase-capa-ico", "🚀"));
+    c.appendChild(nodo("p", "clase-capa-tit", "Tu maestro los manda a"));
+    c.appendChild(nodo("p", "clase-capa-donde", r.p || r.u));
+    var cu = nodo("p", "nota-reco"); c.appendChild(cu);
+    var b = nodo("button", "boton", "Ir ahora"); c.appendChild(b);
+    var va = function () { clearInterval(id); cierraCapa(); if (direccion() !== r.u) location.href = base + r.u; };
+    b.onclick = va;
+    var id = setInterval(function () { seg--; cu.textContent = "Te llevamos en " + seg + " s…"; if (seg <= 0) va(); }, 1000); cu.textContent = "Te llevamos en " + seg + " s…";
+  }
+  var CARAS = [[3, "😀", "Le entiendo"], [2, "😐", "Más o menos"], [1, "😕", "No le entiendo"]];
+  function caras(cont, alElegir) {
+    var f = nodo("div", "clase-caras");
+    CARAS.forEach(function (x) {
+      var b = nodo("button", "clase-cara" + (yoDatos && yoDatos.cm && yoDatos.cm.v === x[0] ? " activa" : "")); b.type = "button";
+      b.appendChild(nodo("span", null, x[1])); b.appendChild(nodo("small", null, x[2]));
+      b.onclick = function () { yoManda({ cm: { v: x[0], t: ahora() } }).then(alElegir).catch(function () {}); };
+      f.appendChild(b);
+    });
+    cont.appendChild(f);
+  }
+  function avisoPide() {
+    var c = capa("pide");
+    c.appendChild(nodo("p", "clase-capa-tit", "¿Cómo vas con el tema?"));
+    c.appendChild(nodo("p", "nota-reco", "Contesta con sinceridad: solo lo ve tu maestro."));
+    caras(c, cierraCapa);
+    var b = nodo("button", "boton-claro chico", "Después"); b.onclick = cierraCapa; c.appendChild(b);
+  }
+
+  // ---------- Botón flotante de la clase: pedir ayuda, cómo vas y mi avance ----------
+  var wid = null;
+  function quitaWidget() { if (wid) { wid.remove(); wid = null; } if (quitarYo) { quitarYo(); quitarYo = null; } }
+  function widget() {
+    if (wid) return;
+    wid = nodo("div", "clase-flota");
+    document.body.appendChild(wid); pintaWidget();
+  }
+  var abierto = false;
+  function pintaWidget() {
+    if (!wid || !cl) return;
+    wid.innerHTML = "";
+    var mano = yoDatos && yoDatos.mano;
+    var b = nodo("button", "clase-flota-boton" + (mano ? " mano" : ""), mano ? "✋" : "🏫"); b.type = "button";
+    b.setAttribute("aria-label", "Clase: pedir ayuda y cómo vas"); b.setAttribute("aria-expanded", abierto ? "true" : "false");
+    b.onclick = function () { abierto = !abierto; pintaWidget(); };
+    wid.appendChild(b);
+    if (!abierto) return;
+    var p = nodo("div", "clase-flota-panel"); wid.appendChild(p);
+    p.appendChild(nodo("p", "clase-flota-tit", "🏫 Clase " + cl.c + " · " + cl.n));
+    var bm = nodo("button", "boton" + (mano ? " mano-arriba" : ""), mano ? "✋ Ya pediste ayuda · Bajar la mano" : "✋ Necesito ayuda");
+    bm.onclick = function () { bm.disabled = true; if (!mano) est.ay++; yoManda({ mano: mano ? null : { t: ahora() } }).catch(function () { bm.disabled = false; }); };
+    p.appendChild(bm);
+    p.appendChild(nodo("p", "clase-flota-sub", "¿Cómo vas con el tema?"));
+    caras(p, function () {});
+    var av = nodo("a", "clase-flota-link", "📈 Mi avance"); av.href = base + "juegos.html#avance"; p.appendChild(av);
+    p.appendChild(nodo("small", "clase-flota-nota", "Tu maestro ve en qué sección estás mientras estés en clase."));
+  }
 })();

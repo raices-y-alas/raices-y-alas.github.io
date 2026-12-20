@@ -106,7 +106,8 @@
     var cab = el("div", "papa-config sesion-cab"); raiz.appendChild(cab);
     var tabs = el("div", "panel-tabs"); tabs.setAttribute("role", "tablist"); raiz.appendChild(tabs);
     var act = cajaActividad(c), eqs = cajaEquipos(c);
-    var mon = el("div", "monitor"), cuerpo = el("div"), pro = el("div");
+    var mon = el("div", "monitor"), monCuerpo = el("div"), cuerpo = el("div"), pro = el("div");
+    mon.appendChild(barraMonitor(c, function () { return ultimo; })); mon.appendChild(monCuerpo);
     var secs = { act: act.caja, mon: mon, res: cuerpo, eq: eqs.caja, pro: pro };
     var botones = {}, tab = lee("panel-tab", "act");
     if (!secs[tab]) tab = "act";
@@ -126,7 +127,7 @@
     gp.appendChild(tarjeta("📺", "Marcador de juegos", "Código para entrar, ranking y lo último que terminaron.", "#grande/" + c));
     act.caja.insertBefore(tarjeta("🎯", "¿Trivia en vivo para todos?", "Ábrela aquí: se proyecta y a los alumnos de esta clase les aparece sola.", triviaHref(c), "chica"), act.caja.children[1] || null);
     cab.appendChild(el("p", null, "Cargando…"));
-    var ultimo = null, cada = setInterval(function () { if (ultimo && tab === "mon") pintaMonitor(mon, ultimo, c, {}); }, 15000);
+    var ultimo = null, cada = setInterval(function () { if (ultimo && tab === "mon") pintaMonitor(monCuerpo, ultimo, c, {}); }, 15000);
     var q = N.clase.escuchar(c, function (s) {
       if (!s) { cab.innerHTML = ""; cab.appendChild(el("p", "quiz-explica mal", "No encontré la clase " + c + " o no es de tu cuenta.")); return; }
       ultimo = s;
@@ -139,7 +140,7 @@
       cab.appendChild(el("p", "cartas-codigo", c));
       var r = resumenMonitor(s);
       botones.mon.textContent = "👀 Qué hacen" + (r.total ? " · " + r.ok + "/" + r.total + (r.fin ? " ✅" + r.fin : "") + (r.alerta ? " ⚠" + r.alerta : "") : "");
-      pintaMonitor(mon, s, c, {});
+      pintaMonitor(monCuerpo, s, c, {});
 
       var res = Object.keys(s.resultados || {}).map(function (k) { return s.resultados[k]; }).sort(function (a, b) { return b.t - a.t; });
       var fila = el("div", "fila-botones");
@@ -150,6 +151,9 @@
       csv.onclick = function () { descarga(c, s, res); };
       fila.appendChild(csv);
       cuerpo.appendChild(fila);
+      cuerpo.appendChild(resumenClase(c, s, res));
+      var errs = erroresGrupo(s);
+      if (errs.length) cuerpo.appendChild(cajaErrores(errs));
 
       var alumnos = {};
       res.forEach(function (r) { var k = r.n.toLowerCase().trim(); alumnos[k] = alumnos[k] || { n: r.n, c: 0 }; alumnos[k].c++; });
@@ -209,20 +213,36 @@
     if (v.pe) { l.push("📋 Pegó texto " + v.pe + (v.pe === 1 ? " vez" : " veces")); pts += v.pe * 2; }
     if (v.cp >= 2) { l.push("📄 Copió texto " + v.cp + " veces"); pts += 1; }
     if (v.rj) { l.push("⏰ Cambió la hora del celular"); pts += 3; }
+    var r = v.r || {};
+    if (r.n >= 6 && r.md && r.md < 2500 && r.b / r.n < 0.6) { l.push("⚡ Contesta muy rápido y falla (¿adivina?)"); pts += 2; }
     return { l: l, pts: pts };
+  }
+  // Ritmo, inactividad, batería y conexión: datos que ayudan a entender, no alertas de trampa.
+  function avisosAlumno(v, ah, s) {
+    var l = []; if (!v) return l;
+    var r = v.r || {};
+    if (v.a && v.ia && ah - v.ia > 120000 && ah - v.t < SIN_SENAL) l.push("😴 Sin tocar nada hace " + minSeg((ah - v.ia) / 1000));
+    if (v.a && r.n && r.u && enActividad(v.u, s.actividad) && /^juegos\.html#/.test(v.u || "") && ah - r.u > 90000 && ah - (v.e || 0) > 90000) l.push("🐢 Lleva " + minSeg((ah - r.u) / 1000) + " sin contestar (¿atorado?)");
+    else if (r.n >= 4 && r.md > 40000) l.push("🐢 Contesta lento (" + Math.round(r.md / 1000) + " s por respuesta)");
+    if (v.bt != null && v.bt <= 20 && !v.cg) l.push("🔋 " + v.bt + " % de batería");
+    if (v.of) l.push("📶 Se quedó sin internet " + v.of + (v.of === 1 ? " vez" : " veces") + (v.os ? " (" + minSeg(v.os) + ")" : ""));
+    return l;
   }
   function estadoAlumno(a, s, ah) {
     var v = a.v;
     if (!v) return { k: "sin", txt: "Entró con el código; esperando su primera señal" };
     var edad = ah - (v.t || 0);
     if (!v.a) return { k: "fuera", txt: "Fuera de la página desde hace " + minSeg((ah - (v.h || v.t)) / 1000) };
-    if (edad > SIN_SENAL) return { k: "sin", txt: "Sin señal desde hace " + minSeg(edad / 1000) + " (cerró el sitio o se quedó sin internet)" };
+    if (edad > SIN_SENAL) {
+      var por = v.bt != null && v.bt <= 10 && !v.cg ? "es probable que se le acabó la batería (tenía " + v.bt + " %)" : /2g/.test(v.red || "") || v.of ? "es probable que se quedó sin internet (su señal era mala)" : "cerró el sitio, se apagó el celular o se quedó sin internet";
+      return { k: "sin", txt: "Sin señal desde hace " + minSeg(edad / 1000) + ": " + por };
+    }
     if (enActividad(v.u, s.actividad)) return { k: "ok", txt: s.actividad ? "En la actividad" : "En el sitio" };
     return { k: "otra", txt: "En otra sección: " + (v.p || "?") };
   }
   function listaMonitor(s) {
     var ah = ahoraN(), al = s.alumnos || {};
-    return Object.keys(al).map(function (k) { var a = al[k], e = estadoAlumno(a, s, ah); return { id: k, n: a.n || "?", v: a.v, e: e, al: alertas(a.v), ah: ah, eq: a.e, fin: acabo(a, s) }; });
+    return Object.keys(al).map(function (k) { var a = al[k], e = estadoAlumno(a, s, ah); return { id: k, n: a.n || "?", v: a.v, e: e, al: alertas(a.v), av: avisosAlumno(a.v, ah, s), ah: ah, eq: a.e, fin: acabo(a, s), mano: a.mano, cm: a.cm, llama: a.llama, vl: a.vl }; });
   }
   // «Ya acabé» del alumno: vale si es de la actividad que está puesta ahora (fin.a = actividad.t).
   function acabo(a, s) { return a.fin && s.actividad && a.fin.a === s.actividad.t ? a.fin : null; }
@@ -243,6 +263,16 @@
     box.appendChild(cont);
     var nFin = l.filter(function (x) { return x.fin; }).length;
     if (s.actividad && l.length) box.appendChild(el("p", "mon-acabaron", "✅ Ya acabaron " + nFin + " de " + l.length));
+    // Manos levantadas, termómetro de comprensión e inactivos.
+    var manos = l.filter(function (x) { return x.mano; }), cm = [0, 0, 0, 0], quietos = l.filter(function (x) { return x.av.some(function (t) { return /^😴/.test(t); }); }).length;
+    l.forEach(function (x) { if (x.cm && x.cm.v) cm[x.cm.v]++; });
+    if (manos.length) { var pm = el("p", "mon-manos", "✋ Piden ayuda: " + manos.sort(function (a, b) { return a.mano.t - b.mano.t; }).map(function (x) { return x.n; }).join(", ")); box.appendChild(pm); }
+    if (cm[1] + cm[2] + cm[3] || quietos) {
+      var tm = el("div", "mon-termo");
+      if (cm[1] + cm[2] + cm[3]) { tm.appendChild(el("span", null, "¿Cómo van? 😀 " + cm[3])); tm.appendChild(el("span", null, "😐 " + cm[2])); tm.appendChild(el("span", null, "😕 " + cm[1])); }
+      if (quietos) tm.appendChild(el("span", null, "😴 " + quietos + (quietos === 1 ? " sin tocar nada" : " sin tocar nada")));
+      box.appendChild(tm);
+    }
     if (!op.grande) {
       var fila = el("div", "fila-botones");
       var g = el("a", "boton-claro", "📺 Ver en pantalla grande"); g.href = "#monitor/" + c; fila.appendChild(g);
@@ -250,18 +280,30 @@
     }
     if (!l.length) { box.appendChild(el("p", "nota-reco", "Todavía no entra nadie con el código " + c + ". En cuanto un alumno entre, aparece aquí.")); return; }
     if (op.grande) l.sort(function (a, b) { return !!a.fin - !!b.fin || a.n.localeCompare(b.n, "es"); });
-    else l.sort(function (a, b) { return !!a.fin - !!b.fin || (b.al.pts >= 4) - (a.al.pts >= 4) || ORDEN_K[a.e.k] - ORDEN_K[b.e.k] || b.al.pts - a.al.pts || a.n.localeCompare(b.n, "es"); });
+    else l.sort(function (a, b) { return !!b.mano - !!a.mano || !!a.fin - !!b.fin || (b.al.pts >= 4) - (a.al.pts >= 4) || ORDEN_K[a.e.k] - ORDEN_K[b.e.k] || b.al.pts - a.al.pts || a.n.localeCompare(b.n, "es"); });
     var grid = el("div", "mon-grid"); box.appendChild(grid);
     l.forEach(function (x) {
-      var v = x.v || {}, card = el("div", "mon-alumno mon-" + x.e.k + (x.fin ? " mon-acabo" : "") + (x.al.pts >= 4 && op.alertas !== false ? " mon-revisar" : ""));
+      var v = x.v || {}, card = el("div", "mon-alumno mon-" + x.e.k + (x.fin ? " mon-acabo" : "") + (x.mano ? " mon-mano" : "") + (x.al.pts >= 4 && op.alertas !== false ? " mon-revisar" : ""));
       var top = el("div", "mon-nombre"); top.appendChild(el("span", "mon-punto")); top.appendChild(el("strong", null, x.n));
+      if (x.cm && x.cm.v) top.appendChild(el("span", "mon-cara", ["", "😕", "😐", "😀"][x.cm.v]));
+      if (x.mano) top.appendChild(el("span", "mon-cara", "✋"));
       if (x.eq != null && EQUIPOS[x.eq]) top.appendChild(el("span", "mon-eq", EQUIPOS[x.eq][0]));
       card.appendChild(top);
       if (x.fin) card.appendChild(el("p", "mon-fin", "✅ Ya acabó · " + hora(x.fin.t)));
       card.appendChild(el("p", "mon-donde", "📍 " + (v.p || "—")));
       card.appendChild(el("p", "mon-estado", x.e.txt + (v.a && v.e && x.e.k !== "sin" ? " · aquí desde hace " + minSeg((x.ah - v.e) / 1000) : "")));
+      if (x.mano) card.appendChild(el("p", "mon-pide", "✋ Pide ayuda desde las " + hora(x.mano.t)));
+      if (v.r && v.r.n) card.appendChild(el("p", "mon-estado", "🎯 " + v.r.b + " de " + v.r.n + " bien (" + Math.round(v.r.b / v.r.n * 100) + " %)" + (v.j ? " · 🎮 " + v.j + (v.j === 1 ? " juego" : " juegos") : "")));
+      if (x.av.length && (op.alertas !== false || !op.grande)) { var ci = el("div", "mon-info"); x.av.forEach(function (t) { ci.appendChild(el("span", null, t)); }); card.appendChild(ci); }
       if (op.alertas !== false && x.al.l.length) {
         var ch = el("div", "mon-alertas"); x.al.l.forEach(function (t) { ch.appendChild(el("span", null, t)); }); card.appendChild(ch);
+      }
+      if (x.llama && x.llama.t && !op.grande) card.appendChild(el("p", "mon-estado", "📣 Lo llamaste a las " + hora(x.llama.t) + (x.vl && x.vl >= x.llama.t ? " · ✔ lo vio" : " · aún no lo ve")));
+      if (!op.grande) {
+        var acc = el("div", "mon-acciones");
+        var bl = el("button", "boton-claro chico", "📣 Llamar"); bl.onclick = function () { bl.disabled = true; llamar(c, s, [x.id]).then(function () { bl.textContent = "📣 Llamado"; }); }; acc.appendChild(bl);
+        if (x.mano) { var ba = el("button", "boton chico", "✋ Ya lo atendí"); ba.onclick = function () { ba.disabled = true; var o = {}; o["alumnos/" + x.id + "/mano"] = null; N.clase.cambia(c, o); }; acc.appendChild(ba); }
+        card.appendChild(acc);
       }
       if (!op.grande && v.s && v.s.length) {
         var det = el("details", "mon-tiempos"); det.appendChild(el("summary", null, "⏱ Tiempo por sección"));
@@ -272,6 +314,132 @@
     });
     if (!op.grande) box.appendChild(el("p", "nota-reco mon-nota", "Las alertas son señales, no pruebas. Una «salida rápida» es salir de la página y volver en menos de 25 s (por ejemplo, para consultar otra app o una IA); «otra ventana encima» es una burbuja de chat, una ventana flotante o la pantalla dividida. Solo se ve a quien entró con el código de esta clase, y a ellos se les avisa que su maestro ve en qué sección están."));
   }
+  // ---------- Herramientas del monitor: alumno al azar, llamar, preguntar cómo van y mandar a todos a una sección ----------
+  function urlActividad(a) {
+    if (!a) return "";
+    if (a.tipo === "maraton") return "juegos.html#maraton";
+    if (a.juego) return "juegos.html#" + a.juego + (a.sala ? "/" + a.sala : "");
+    return "juegos.html";
+  }
+  function llamar(c, s, ids, m) {
+    var o = {}, t = ahoraN(), u = urlActividad(s && s.actividad);
+    ids.forEach(function (id) { o["alumnos/" + id + "/llama"] = { t: t, u: u, m: m || "Regresa a la actividad de la clase." }; });
+    return N.clase.cambia(c, o);
+  }
+  var SECCIONES_IR = [["juegos.html", "🎮 Juegos (menú)"], ["estudiar.html", "🧠 Estudiar"], ["estudiar/gramatica.html", "📘 Guía de gramática"], ["estudiar/tarjetas.html", "🃏 Tarjetas de repaso"], ["cuentos.html", "📖 Cuentos en inglés"], ["situaciones.html", "🗣️ Situaciones en inglés"], ["laboratorio.html", "🧪 Laboratorio"], ["glosario.html", "🔤 Glosario"], ["tecnicas.html", "💡 Técnicas de estudio"], ["material.html", "📚 Material"], ["juegos.html#avance", "📈 Mi avance"]];
+  function conectados(s) { return listaMonitor(s).filter(function (x) { return x.e.k !== "sin"; }); }
+  function azar(s, enPantalla) {
+    var l = conectados(s); if (!l.length) l = listaMonitor(s);
+    var f = el("div", "azar-capa" + (enPantalla ? " grande" : "")), caja = el("div", "azar-caja"); f.appendChild(caja); document.body.appendChild(f);
+    var nom = el("p", "azar-nombre", "…"); caja.appendChild(el("p", "azar-tit", "🎲 Alumno al azar")); caja.appendChild(nom);
+    var fila = el("div", "fila-botones"), otra = el("button", "boton", "🎲 Otra vez"), cer = el("button", "boton-claro", "Cerrar");
+    fila.appendChild(otra); fila.appendChild(cer); caja.appendChild(fila);
+    cer.onclick = function () { f.remove(); };
+    function gira() {
+      if (!l.length) { nom.textContent = "Nadie conectado"; return; }
+      var n = 0, vueltas = 14 + Math.floor(Math.random() * 6), elegido = l[Math.floor(Math.random() * l.length)];
+      otra.disabled = true; nom.classList.remove("listo");
+      (function paso() { n++; nom.textContent = n >= vueltas ? elegido.n : l[Math.floor(Math.random() * l.length)].n; if (n < vueltas) setTimeout(paso, 50 + n * 12); else { nom.classList.add("listo"); otra.disabled = false; } })();
+    }
+    otra.onclick = gira; gira();
+  }
+  function barraMonitor(c, ultimo) {
+    var b = el("div", "mon-barra");
+    var msg = el("p", "quiz-explica");
+    var bz = el("button", "boton", "🎲 Alumno al azar"); bz.onclick = function () { if (ultimo()) azar(ultimo(), false); };
+    var bl = el("button", "boton-claro", "📣 Llamar a quien no está en la actividad");
+    bl.onclick = function () {
+      var s = ultimo(); if (!s) return;
+      var ids = listaMonitor(s).filter(function (x) { return !x.fin && (x.e.k === "fuera" || x.e.k === "otra" || x.av.some(function (t) { return /^😴/.test(t); })); }).map(function (x) { return x.id; });
+      if (!ids.length) { msg.textContent = "Todos están en la actividad."; msg.className = "quiz-explica ok"; return; }
+      llamar(c, s, ids).then(function () { msg.textContent = "Listo: se llamó a " + ids.length + (ids.length === 1 ? " alumno." : " alumnos."); msg.className = "quiz-explica ok"; });
+    };
+    var bp = el("button", "boton-claro", "🌡 Preguntar ¿cómo van?");
+    bp.onclick = function () {
+      var s = ultimo(); if (!s) return; var o = {}, t = ahoraN();
+      Object.keys(s.alumnos || {}).forEach(function (id) { o["alumnos/" + id + "/pide"] = { t: t }; o["alumnos/" + id + "/cm"] = null; });
+      N.clase.cambia(c, o).then(function () { msg.textContent = "Les salió la pregunta 😀 😐 😕 en el celular."; msg.className = "quiz-explica ok"; });
+    };
+    var ir = el("div", "mon-ir"), sel = el("select"); sel.setAttribute("aria-label", "Sección a donde mandar a todos");
+    var llena = function () {
+      var s = ultimo(), v = sel.value; sel.innerHTML = "";
+      var ua = urlActividad(s && s.actividad);
+      if (ua && ua !== "juegos.html") { var o0 = el("option", null, "📌 La actividad de hoy"); o0.value = ua; sel.appendChild(o0); }
+      SECCIONES_IR.forEach(function (x) { var o = el("option", null, x[1]); o.value = x[0]; sel.appendChild(o); });
+      var og = el("optgroup"); og.label = "Un juego"; JUEGOS.forEach(function (x) { var o = el("option", null, x[1]); o.value = "juegos.html#" + x[0]; og.appendChild(o); }); sel.appendChild(og);
+      if (v) sel.value = v;
+    };
+    sel.onfocus = llena; llena();
+    var bi = el("button", "boton-claro", "🚀 Mandar a todos");
+    bi.onclick = function () {
+      var s = ultimo(); if (!s) return; var o = {}, t = ahoraN(), p = sel.options[sel.selectedIndex].textContent.replace(/^📌 /, "");
+      Object.keys(s.alumnos || {}).forEach(function (id) { o["alumnos/" + id + "/ir"] = { t: t, u: sel.value, p: p }; });
+      N.clase.cambia(c, o).then(function () { msg.textContent = "Listo: a todos se les abre «" + p + "»."; msg.className = "quiz-explica ok"; });
+    };
+    ir.appendChild(sel); ir.appendChild(bi);
+    [bz, bl, bp].forEach(function (x) { b.appendChild(x); }); b.appendChild(ir); b.appendChild(msg);
+    return b;
+  }
+
+  // ---------- Resumen de la clase (tabla + Excel) y errores más comunes del grupo ----------
+  function filasResumen(s, res) {
+    var porNombre = {};
+    (res || []).forEach(function (r) { var k = sinAcento(r.n); porNombre[k] = (porNombre[k] || 0) + 1; });
+    return listaMonitor(s).map(function (x) {
+      var v = x.v || {}, act = 0; (v.s || []).forEach(function (y) { act += y[1]; });
+      return { n: x.n, act: act, x: v.x || 0, xs: v.xs || 0, xc: v.xc || 0, j: porNombre[sinAcento(x.n)] || v.j || 0, r: v.r || {}, fin: x.fin, cm: x.cm, al: x.al.l.length, of: v.of || 0, ay: v.ay || 0 };
+    }).sort(function (a, b) { return a.n.localeCompare(b.n, "es"); });
+  }
+  function resumenClase(c, s) {
+    var res = Object.keys(s.resultados || {}).map(function (k) { return s.resultados[k]; });
+    var f = filasResumen(s, res), det = el("details", "resumen-clase");
+    det.appendChild(el("summary", null, "📋 Resumen de la clase por alumno (" + f.length + ")"));
+    if (!f.length) { det.appendChild(el("p", "nota-reco", "Todavía no entra nadie con el código.")); return det; }
+    var CM = ["—", "😕", "😐", "😀"];
+    var tabla = el("table", "tabla-clase"), th = el("tr");
+    ["Alumno", "En el sitio", "Salidas", "Tiempo fuera", "Juegos", "Aciertos", "¿Acabó?", "¿Cómo va?", "Pidió ayuda", "Alertas"].forEach(function (h) { th.appendChild(el("th", null, h)); }); tabla.appendChild(th);
+    f.forEach(function (x) {
+      var tr = el("tr");
+      [x.n, minSeg(x.act), String(x.x) + (x.xc ? " (" + x.xc + " rápidas)" : ""), minSeg(x.xs), String(x.j), x.r.n ? x.r.b + "/" + x.r.n + " (" + Math.round(x.r.b / x.r.n * 100) + " %)" : "—", x.fin ? "✅ " + hora(x.fin.t) : "—", CM[(x.cm && x.cm.v) || 0], String(x.ay), String(x.al)].forEach(function (t) { tr.appendChild(el("td", null, t)); });
+      tabla.appendChild(tr);
+    });
+    var env = el("div", "tabla-envoltura"); env.appendChild(tabla); det.appendChild(env);
+    var b = el("button", "boton", "⬇ Descargar resumen (Excel)");
+    b.onclick = function () {
+      var q = function (x) { x = x == null ? "" : String(x); return '"' + x.replace(/"/g, '""') + '"'; };
+      var filas = [["Alumno", "Segundos en el sitio", "Salidas", "Salidas rápidas", "Segundos fuera", "Juegos terminados", "Aciertos", "Respuestas", "Acabó", "Cómo va", "Pidió ayuda", "Alertas", "Veces sin internet"]];
+      f.forEach(function (x) { filas.push([x.n, x.act, x.x, x.xc, x.xs, x.j, x.r.b || 0, x.r.n || 0, x.fin ? hora(x.fin.t) : "", ["", "No le entiende", "Más o menos", "Le entiende"][(x.cm && x.cm.v) || 0], x.ay, x.al, x.of]); });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\ufeff" + filas.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+      a.download = "resumen-clase-" + c + "-" + fecha(s.creado || Date.now()).replace(/\//g, "-") + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    det.appendChild(b);
+    return det;
+  }
+  function erroresGrupo(s) {
+    var m = {};
+    listaMonitor(s).forEach(function (x) {
+      var vistos = {};
+      ((x.v && x.v.er) || []).forEach(function (e) { var k = sinAcento(e[0]); if (vistos[k]) return; vistos[k] = 1; m[k] = m[k] || { q: e[0], a: e[1], n: 0, quien: [] }; m[k].n++; m[k].quien.push(x.n); });
+    });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 10);
+  }
+  function cajaErrores(errs) {
+    var c = el("div", "papa-config errores-grupo");
+    c.appendChild(el("p", "papa-etiqueta", "❌ Errores más comunes del grupo"));
+    c.appendChild(el("p", "nota-reco", "Lo que más fallaron en los juegos de esta clase. Sirve para repasarlo juntos."));
+    var ol = el("ol");
+    errs.forEach(function (e) {
+      var li = el("li"); li.appendChild(el("strong", null, e.q));
+      if (e.a) li.appendChild(el("span", null, " · Respuesta: " + e.a));
+      li.appendChild(el("small", null, " · " + e.n + (e.n === 1 ? " alumno" : " alumnos") + " (" + e.quien.slice(0, 4).join(", ") + (e.quien.length > 4 ? "…" : "") + ")"));
+      ol.appendChild(li);
+    });
+    c.appendChild(ol);
+    return c;
+  }
+
   function monitorGrande(c) {
     document.body.classList.add("modo-grande");
     raiz.innerHTML = "";
@@ -281,7 +449,8 @@
     var bA = el("button", "boton-claro chico", verA ? "⚠ Ocultar alertas" : "⚠ Mostrar alertas");
     var full = el("button", "boton-claro chico", "⛶ Pantalla completa");
     full.onclick = function () { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); };
-    var dch = el("div", "fila-botones"); dch.appendChild(bA); dch.appendChild(full);
+    var bz = el("button", "boton-claro chico", "🎲 Alumno al azar"); bz.onclick = function () { if (ultimo) azar(ultimo, true); };
+    var dch = el("div", "fila-botones"); dch.appendChild(bz); dch.appendChild(bA); dch.appendChild(full);
     top.appendChild(sal); top.appendChild(dch); raiz.appendChild(top);
     var cab = el("div", "grande-cab"); raiz.appendChild(cab);
     var box = el("div", "monitor monitor-grande"); raiz.appendChild(box);
@@ -684,8 +853,17 @@
           var a = alumnos[key] = alumnos[key] || { n: r.n, res: [], ses: {}, grupos: {} };
           a.res.push({ j: r.j, m: r.m, r: r.r, p: r.p, t: r.t, g: g, c: c }); a.ses[c] = 1; a.grupos[g] = 1;
         });
+        // Historial de cada clase: presencia, aciertos, si acabó y cómo dijo que iba.
+        Object.keys(s.alumnos || {}).forEach(function (u) {
+          var al = s.alumnos[u]; if (!al || !al.n) return;
+          var key = sinAcento(al.n), v = al.v || {}, act = 0;
+          (v.s || []).forEach(function (y) { act += y[1]; });
+          var a = alumnos[key] = alumnos[key] || { n: al.n, res: [], ses: {}, grupos: {} };
+          a.ses[c] = 1; a.grupos[g] = 1; a.cl = a.cl || [];
+          a.cl.push({ t: s.creado || v.e || 0, g: g, act: act, x: v.x || 0, r: v.r || {}, fin: !!(al.fin && (!s.actividad || al.fin.a === s.actividad.t)), cm: al.cm && al.cm.v, ay: v.ay || 0 });
+        });
       });
-      var lista = Object.keys(alumnos).map(function (k) { var a = alumnos[k]; a.res.sort(function (x, y) { return x.t - y.t; }); return a; });
+      var lista = Object.keys(alumnos).map(function (k) { var a = alumnos[k]; a.res.sort(function (x, y) { return x.t - y.t; }); if (a.cl) a.cl.sort(function (x, y) { return x.t - y.t; }); return a; });
       if (!lista.length) { caja.appendChild(el("p", "nota-reco", "Todavía no hay resultados en tus sesiones.")); return; }
       var gs = Object.keys(grupos).sort();
       var filtro = el("select"); filtro.setAttribute("aria-label", "Grupo");
@@ -707,7 +885,9 @@
         var porJuego = {};
         a.res.forEach(function (r) { (porJuego[r.j] = porJuego[r.j] || []).push(r); });
         var fav = Object.keys(porJuego).sort(function (x, y) { return porJuego[y].length - porJuego[x].length; })[0];
-        return { porJuego: porJuego, fav: fav, sesiones: Object.keys(a.ses).length, ultima: a.res[a.res.length - 1].t };
+        var ult = a.res.length ? a.res[a.res.length - 1].t : 0;
+        (a.cl || []).forEach(function (x) { if (x.t > ult) ult = x.t; });
+        return { porJuego: porJuego, fav: fav || "—", sesiones: Object.keys(a.ses).length, ultima: ult };
       }
       function pinta() {
         cont.innerHTML = "";
@@ -720,6 +900,22 @@
           sm.appendChild(el("span", null, a.res.length + (a.res.length === 1 ? " juego" : " juegos") + " · " + z.sesiones + (z.sesiones === 1 ? " sesión" : " sesiones") + " · última: " + fecha(z.ultima)));
           d.appendChild(sm);
           d.appendChild(el("p", "nota-reco", "Grupo: " + Object.keys(a.grupos).join(", ") + ". Juego que más jugó: " + z.fav + "."));
+          if (a.cl && a.cl.length) {
+            d.appendChild(el("p", "papa-etiqueta", "🗓 Historial de clases"));
+            var tb = el("table", "tabla-clase"), th = el("tr");
+            ["Fecha", "Grupo", "En el sitio", "Salidas", "Aciertos", "¿Acabó?", "¿Cómo iba?", "Pidió ayuda"].forEach(function (h) { th.appendChild(el("th", null, h)); }); tb.appendChild(th);
+            a.cl.forEach(function (x) {
+              var tr = el("tr");
+              [x.t ? fecha(x.t) : "—", x.g, minSeg(x.act), String(x.x), x.r.n ? Math.round(x.r.b / x.r.n * 100) + " % (" + x.r.n + ")" : "—", x.fin ? "✅" : "—", ["—", "😕", "😐", "😀"][x.cm || 0], x.ay ? x.ay + (x.ay === 1 ? " vez" : " veces") : "—"].forEach(function (t) { tr.appendChild(el("td", null, t)); });
+              tb.appendChild(tr);
+            });
+            var env = el("div", "tabla-envoltura"); env.appendChild(tb); d.appendChild(env);
+            var con = a.cl.filter(function (x) { return x.r.n >= 3; });
+            if (con.length >= 2) {
+              var p1 = con[0].r.b / con[0].r.n, p2 = con[con.length - 1].r.b / con[con.length - 1].r.n, dif = Math.round((p2 - p1) * 100);
+              d.appendChild(el("p", "nota-reco", dif >= 5 ? "📈 Mejoró " + dif + " puntos de aciertos desde su primera clase registrada." : dif <= -5 ? "📉 Bajó " + (-dif) + " puntos de aciertos desde su primera clase registrada." : "➖ Sus aciertos se mantienen parecidos."));
+            }
+          }
           Object.keys(z.porJuego).forEach(function (j) {
             var rs = z.porJuego[j];
             var b = el("div", "est-juego");

@@ -473,6 +473,8 @@
     // ---------- Cuaderno de errores: en el teléfono siempre y, con cuenta, también en la nube ----------
     function anota(items) {
       if (!items || !items.length) return;
+      // Errores más comunes del grupo (presencia.js los manda al panel del docente si hay clase).
+      try { document.dispatchEvent(new CustomEvent("ra-errores", { detail: items })); } catch (e) {}
       var loc = lee("cuaderno", {}), cambios = {}, t = ahora();
       items.forEach(function (x) {
         if (!x || !x.q) return;
