@@ -138,7 +138,7 @@
       cab.appendChild(izq);
       cab.appendChild(el("p", "cartas-codigo", c));
       var r = resumenMonitor(s);
-      botones.mon.textContent = "👀 Qué hacen" + (r.total ? " · " + r.ok + "/" + r.total + (r.alerta ? " ⚠" + r.alerta : "") : "");
+      botones.mon.textContent = "👀 Qué hacen" + (r.total ? " · " + r.ok + "/" + r.total + (r.fin ? " ✅" + r.fin : "") + (r.alerta ? " ⚠" + r.alerta : "") : "");
       pintaMonitor(mon, s, c, {});
 
       var res = Object.keys(s.resultados || {}).map(function (k) { return s.resultados[k]; }).sort(function (a, b) { return b.t - a.t; });
@@ -218,15 +218,17 @@
     if (!v.a) return { k: "fuera", txt: "Fuera de la página desde hace " + minSeg((ah - (v.h || v.t)) / 1000) };
     if (edad > SIN_SENAL) return { k: "sin", txt: "Sin señal desde hace " + minSeg(edad / 1000) + " (cerró el sitio o se quedó sin internet)" };
     if (enActividad(v.u, s.actividad)) return { k: "ok", txt: s.actividad ? "En la actividad" : "En el sitio" };
-    return { k: "otra", txt: "En otra parte del sitio" };
+    return { k: "otra", txt: "En otra sección: " + (v.p || "?") };
   }
   function listaMonitor(s) {
     var ah = ahoraN(), al = s.alumnos || {};
-    return Object.keys(al).map(function (k) { var a = al[k], e = estadoAlumno(a, s, ah); return { id: k, n: a.n || "?", v: a.v, e: e, al: alertas(a.v), ah: ah, eq: a.e }; });
+    return Object.keys(al).map(function (k) { var a = al[k], e = estadoAlumno(a, s, ah); return { id: k, n: a.n || "?", v: a.v, e: e, al: alertas(a.v), ah: ah, eq: a.e, fin: acabo(a, s) }; });
   }
+  // «Ya acabé» del alumno: vale si es de la actividad que está puesta ahora (fin.a = actividad.t).
+  function acabo(a, s) { return a.fin && s.actividad && a.fin.a === s.actividad.t ? a.fin : null; }
   function resumenMonitor(s) {
-    var r = { total: 0, ok: 0, otra: 0, fuera: 0, sin: 0, alerta: 0 };
-    listaMonitor(s).forEach(function (x) { r.total++; r[x.e.k]++; if (x.al.pts >= 4) r.alerta++; });
+    var r = { total: 0, ok: 0, otra: 0, fuera: 0, sin: 0, alerta: 0, fin: 0 };
+    listaMonitor(s).forEach(function (x) { r.total++; r[x.e.k]++; if (x.al.pts >= 4) r.alerta++; if (x.fin) r.fin++; });
     return r;
   }
   var ORDEN_K = { fuera: 0, sin: 1, otra: 2, ok: 3 };
@@ -239,21 +241,24 @@
       var d = el("div", "mon-cuenta mon-" + x[0]); d.appendChild(el("strong", null, String(r[x[0]]))); d.appendChild(el("span", null, x[1] + " " + x[2])); cont.appendChild(d);
     });
     box.appendChild(cont);
+    var nFin = l.filter(function (x) { return x.fin; }).length;
+    if (s.actividad && l.length) box.appendChild(el("p", "mon-acabaron", "✅ Ya acabaron " + nFin + " de " + l.length));
     if (!op.grande) {
       var fila = el("div", "fila-botones");
       var g = el("a", "boton-claro", "📺 Ver en pantalla grande"); g.href = "#monitor/" + c; fila.appendChild(g);
       box.appendChild(fila);
     }
     if (!l.length) { box.appendChild(el("p", "nota-reco", "Todavía no entra nadie con el código " + c + ". En cuanto un alumno entre, aparece aquí.")); return; }
-    if (op.grande) l.sort(function (a, b) { return a.n.localeCompare(b.n, "es"); });
-    else l.sort(function (a, b) { return (b.al.pts >= 4) - (a.al.pts >= 4) || ORDEN_K[a.e.k] - ORDEN_K[b.e.k] || b.al.pts - a.al.pts || a.n.localeCompare(b.n, "es"); });
+    if (op.grande) l.sort(function (a, b) { return !!a.fin - !!b.fin || a.n.localeCompare(b.n, "es"); });
+    else l.sort(function (a, b) { return !!a.fin - !!b.fin || (b.al.pts >= 4) - (a.al.pts >= 4) || ORDEN_K[a.e.k] - ORDEN_K[b.e.k] || b.al.pts - a.al.pts || a.n.localeCompare(b.n, "es"); });
     var grid = el("div", "mon-grid"); box.appendChild(grid);
     l.forEach(function (x) {
-      var v = x.v || {}, card = el("div", "mon-alumno mon-" + x.e.k + (x.al.pts >= 4 && op.alertas !== false ? " mon-revisar" : ""));
+      var v = x.v || {}, card = el("div", "mon-alumno mon-" + x.e.k + (x.fin ? " mon-acabo" : "") + (x.al.pts >= 4 && op.alertas !== false ? " mon-revisar" : ""));
       var top = el("div", "mon-nombre"); top.appendChild(el("span", "mon-punto")); top.appendChild(el("strong", null, x.n));
       if (x.eq != null && EQUIPOS[x.eq]) top.appendChild(el("span", "mon-eq", EQUIPOS[x.eq][0]));
       card.appendChild(top);
-      card.appendChild(el("p", "mon-donde", v.p || "—"));
+      if (x.fin) card.appendChild(el("p", "mon-fin", "✅ Ya acabó · " + hora(x.fin.t)));
+      card.appendChild(el("p", "mon-donde", "📍 " + (v.p || "—")));
       card.appendChild(el("p", "mon-estado", x.e.txt + (v.a && v.e && x.e.k !== "sin" ? " · aquí desde hace " + minSeg((x.ah - v.e) / 1000) : "")));
       if (op.alertas !== false && x.al.l.length) {
         var ch = el("div", "mon-alertas"); x.al.l.forEach(function (t) { ch.appendChild(el("span", null, t)); }); card.appendChild(ch);

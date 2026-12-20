@@ -791,6 +791,15 @@ html.oscuro .mon-alertas span { background: #4a1d1d; color: #ffc9c9; }
 .mon-tiempos summary { cursor: pointer; color: var(--suave); }
 .mon-tiempos ul { margin: .2rem 0 0; padding-left: 1.1rem; }
 .mon-nota { margin-top: .8rem; font-size: .8rem; }
+.mon-acabaron { font-weight: 800; font-size: 1.05rem; margin: .2rem 0 .6rem; color: #2b8a3e; }
+.mon-alumno.mon-acabo { opacity: .75; }
+.mon-alumno.mon-acabo .mon-nombre strong { text-decoration: line-through; text-decoration-thickness: 2px; }
+.mon-fin { margin: .25rem 0 0; font-weight: 800; color: #2b8a3e; }
+body.modo-grande .monitor-grande .mon-acabaron { color: #8ce99a; font-size: clamp(1.2rem, 2.2vw, 2rem); }
+body.modo-grande .monitor-grande .mon-fin { color: #8ce99a; font-size: clamp(1rem, 1.5vw, 1.4rem); }
+.acabe-grande { display: block; width: 100%; margin-top: .6rem; font-size: 1.15rem; background: #2b8a3e; border-color: #2b8a3e; }
+.acabe.chico { background: #2b8a3e; border-color: #2b8a3e; }
+.acabe-listo { font-weight: 800; color: #2b8a3e; display: block; margin-top: .4rem; }
 body.modo-grande .monitor-grande .mon-cuenta { background: #221d45; color: #f1f0ff; }
 body.modo-grande .monitor-grande .mon-cuenta strong { font-size: clamp(2rem, 4vw, 3.4rem); }
 body.modo-grande .monitor-grande .mon-cuenta span { font-size: clamp(.9rem, 1.4vw, 1.3rem); }
