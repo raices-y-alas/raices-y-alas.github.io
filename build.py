@@ -281,6 +281,7 @@ MENU = [
     ("Tu futuro", [
         ("convocatorias.html", "🏆", "Convocatorias", "Concursos, ferias y becas"),
         ("orientacion.html", "🧭", "Orientación", "Test y carreras para ti"),
+        ("logros.html", "🏆", "Mis logros", "Retos, niveles y recompensas"),
     ]),
     ("El proyecto", [
         ("acerca.html", "🌱", "Acerca", "Qué es Raíces y Alas"),
@@ -379,6 +380,8 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 {contenido}
 </main>
 {pie}
+<script>window.RAT={LOGROS_JS}</script>
+<script src="{base}logros.js?v={version('logros.js')}" defer></script>
 <script src="{base}accesibilidad.js?v={version('accesibilidad.js')}" defer></script>
 <script src="{base}animaciones.js?v={version('animaciones.js')}" defer></script>
 <script src="{base}instalar.js?v={version('instalar.js')}" defer></script>
@@ -2063,6 +2066,51 @@ def construir_laboratorio(datos):
         encoding="utf-8")
 
 
+LOGROS_JS = "{}"
+SECCIONES_LOGROS = ["index", "trabajos", "trabajo", "autores", "estudiar", "juegos", "laboratorio", "material", "glosario",
+                    "convocatorias", "orientacion", "noticias", "situaciones", "cuentos", "tecnicas", "acerca", "buscar", "logros"]
+
+
+def preparar_logros():
+    """Totales del sitio que necesita estaticos/logros.js para medir los logros (window.RAT en cada página):
+    reacciones del laboratorio y cuáles explotan, respuestas de «Predice y comprueba», experimentos, finales de
+    cada cuento, clases del libro, técnicas y secciones que cuentan para «Explorador»."""
+    global LOGROS_JS
+    lab = cargar_yaml('laboratorio.yaml', {})
+    reac = lab.get("reacciones") or []
+    lok = {f"{exp}-{i}": m["correcta"] for exp, lista in (lab.get("misiones") or {}).items() for i, m in enumerate(lista)}
+    cu = {}
+    for c in cargar_yaml("cuentos.yaml", {}).get("cuentos", []):
+        cu[c["slug"]] = sum(1 for e in (c.get("escenas") or {}).values() if isinstance(e, dict) and e.get("final"))
+    lecs = cargar_yaml('estudiar.yaml', {}).get("lecciones", [])
+    datos = {
+        "reac": len(reac),
+        "boom": [r["id"] for r in reac if (r.get("efectos") or {}).get("explosion")],
+        "lok": lok,
+        "lexp": [e["id"] for e in lab.get("experimentos") or []],
+        "cu": cu,
+        "lec": sum(1 for l in lecs if l.get("capitulo")) or len(lecs),
+        "tec": len(cargar_yaml('tecnicas.yaml', {}).get("tecnicas", [])),
+        "sec": SECCIONES_LOGROS,
+    }
+    LOGROS_JS = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def construir_logros():
+    """Página «Mis logros»: carné con nivel y XP, próximos logros, todos los logros por sección y recompensas.
+    Todo lo arma estaticos/logros.js (que va en todas las páginas) dentro de #logros-app."""
+    contenido = f"""<link rel="stylesheet" href="logros.css?v={version("logros.css")}">
+<section class="autor lg-cabeza">
+  <h1>Mis logros</h1>
+  <p>Como en un videojuego: cumple retos en todo el sitio (juegos, laboratorio, estudiar, cuentos, situaciones, orientación y más), gana XP, sube de nivel y desbloquea avatares, marcos y títulos para tu carné. Hay logros secretos: sigue explorando para encontrarlos.</p>
+</section>
+<div id="logros-app"><p class="nota-reco">Cargando tus logros…</p></div>
+<noscript><p>Para ver tus logros necesitas activar JavaScript.</p></noscript>"""
+    (SALIDA / "logros.html").write_text(
+        pagina("Mis logros", contenido, "", "Logros de Raíces y Alas: cumple retos en juegos, laboratorio, estudio, inglés y orientación, sube de nivel y desbloquea recompensas."),
+        encoding="utf-8")
+
+
 def construir_buscar(trabajos, material, noticias, convs, cuentos=()):
     idx = []
     for c in cuentos:
@@ -2502,7 +2550,7 @@ def construir_sw():
     """Service worker para que el sitio (y los juegos que no son de sala) funcione sin internet.
     Los JS y CSS se guardan con la misma dirección que piden las páginas (?v=huella) para no bajarlos dos veces.
     No se guardan de antemano firebase.js (solo para salas y cuentas, que necesitan internet) ni clase.js (panel del docente)."""
-    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "cuentos.html", "situaciones.html", "tecnicas.html", "laboratorio.html", "glosario.html", "sin-conexion.html"]
+    paginas = ["./", "index.html", "juegos.html", "estudiar.html", "cuentos.html", "situaciones.html", "tecnicas.html", "laboratorio.html", "glosario.html", "logros.html", "sin-conexion.html"]
     archivos = ["favicon.svg", "manifest.webmanifest"]
     archivos += [f"iconos/{f.name}" for f in sorted((SALIDA / "iconos").glob("*.png"))]
     for f in sorted(SALIDA.iterdir()):
@@ -2583,6 +2631,7 @@ def main():
     (SALIDA / ".nojekyll").write_text("")
     optimizar_imagenes()
     minificar()
+    preparar_logros()
     trabajos = cargar_trabajos()
     construir_inicio(trabajos)
     construir_muro(trabajos)
@@ -2606,6 +2655,7 @@ def main():
     construir_tecnicas(cargar_yaml('tecnicas.yaml', {}))
     construir_laboratorio(cargar_yaml('laboratorio.yaml', {}))
     construir_glosario(cargar_yaml('glosario.yaml', {}))
+    construir_logros()
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs, cuentos)
     construir_app()

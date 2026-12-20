@@ -596,7 +596,7 @@
     var b1 = el("button", "ajuste", "Aa Letra, colores y sonido " + (a.sonido === false ? "🔇" : "🔊"));
     b1.title = "Abre el panel de accesibilidad (también está en el botón Aa de arriba)";
     b1.onclick = function () { if (window.RAAcc) window.RAAcc.abre(); };
-    var b4 = el("a", "ajuste", "🏅 Mis insignias"); b4.href = "#progreso";
+    var b4 = el("a", "ajuste", "🏆 Mis logros"); b4.href = "#progreso";
     var b6 = el("a", "ajuste", "🎟 Mis puntos"); b6.href = "#puntos";
     var b7 = el("a", "ajuste", "📒 Mis errores"); b7.href = "#cuaderno";
     [b1, b4, b6, b7].forEach(function (b) { cont.appendChild(b); });
@@ -666,7 +666,8 @@
     if (p.insignias[id]) return p;
     var ins = INSIGNIAS.filter(function (x) { return x[0] === id; })[0]; if (!ins) return p;
     p.insignias[id] = Date.now(); if (guardar) guarda("progreso", p);
-    aviso(ins[1] + " ¡Nueva insignia! " + ins[2]);
+    // Con logros.js (todas las páginas) el aviso de logro lo da él al guardar; si no está, el aviso sencillo.
+    if (!window.RALogros) aviso(ins[1] + " ¡Nuevo logro! " + ins[2]);
     return p;
   }
   var colaAvisos = [], mostrando = false;
@@ -695,13 +696,24 @@
     guarda("progreso", p);
   }
   function progresoPagina() {
-    cabecera("Mis insignias", "Se guardan en este celular. Si borras los datos del navegador, se pierden.");
+    cabecera("Mis logros", "Se guardan en este celular. Si borras los datos del navegador, se pierden.");
     var p = progreso(), r = rachaDias(p);
+    // Enlace a los logros de todo el sitio (logros.js carga después de este archivo).
+    var ir = el("a", "logros-ir"); ir.href = "logros.html";
+    ir.innerHTML = '<span class="carne-av" aria-hidden="true">🏆</span><span><strong>Mis logros en todo el sitio</strong><small>Juegos, laboratorio, estudiar, inglés y más. Ver todos y mis recompensas ›</small></span>';
+    panel.appendChild(ir);
+    var llenaIr = function () {
+      if (!window.RALogros) return;
+      var R = RALogros.resumen();
+      ir.innerHTML = '<span class="carne-av" aria-hidden="true">' + R.av + '</span><span><strong>' + R.nivel.ico + " Nivel " + (R.nivel.i + 1) + " · " + R.nivel.n + " · " + R.xp + " XP</strong><small>" + R.hechos + " de " + R.total + " logros en todo el sitio: juegos, laboratorio, estudiar, inglés y más. Ver todos y mis recompensas ›</small></span>";
+    };
+    if (window.RALogros) llenaIr(); else document.addEventListener("DOMContentLoaded", llenaIr);
     var res = el("div", "progreso-resumen");
-    [["🔥", r, r === 1 ? "día seguido" : "días seguidos"], ["🎮", p.total, "juegos terminados"], ["🏅", Object.keys(p.insignias).length + "/" + INSIGNIAS.length, "insignias"]].forEach(function (x) {
+    [["🔥", r, r === 1 ? "día seguido" : "días seguidos"], ["🎮", p.total, "juegos terminados"], ["🏆", Object.keys(p.insignias).length + "/" + INSIGNIAS.length, "logros de juegos"]].forEach(function (x) {
       var c = el("div", "progreso-dato"); c.appendChild(el("span", "progreso-ico", x[0])); c.appendChild(el("strong", null, String(x[1]))); c.appendChild(el("span", null, x[2])); res.appendChild(c);
     });
     panel.appendChild(res);
+    panel.appendChild(el("h3", null, "Logros de juegos"));
     var g = el("div", "insignias");
     INSIGNIAS.forEach(function (x) {
       var tiene = p.insignias[x[0]], c = el("div", "insignia" + (tiene ? " lograda" : ""));
@@ -724,8 +736,9 @@
   // Borrar insignias, historial y récords de este celular para empezar de cero.
   // No toca la cuenta de puntos (cupones y misiones las lleva el maestro), ni ajustes, ni el nombre.
   var BORRABLES = [
-    ["progreso", "🏅 Insignias, días seguidos y últimas constancias", true, function (k) { return k === "ra-progreso"; }],
+    ["progreso", "🎮 Logros de juegos, días seguidos y últimas constancias", true, function (k) { return k === "ra-progreso"; }],
     ["records", "🏆 Récords de los juegos y retos hechos", true, function (k) { return /^ra-(memo-|sopa-|retos$|.+-record$|.+-stats$)/.test(k); }],
+    ["logros", "🏆 Logros de todo el sitio, nivel y recompensas", false, function (k) { return k === "ra-logros"; }],
     ["vistas", "👀 Preguntas ya vistas (vuelven a salir desde el principio)", false, function (k) { return /^ra-(vistas$|.+-vistas-)/.test(k); }]
   ];
   function borraDatos(elegidos) {
@@ -736,6 +749,7 @@
       if (BORRABLES.some(function (b) { return elegidos[b[0]] && b[3](k); })) { try { localStorage.removeItem(k); n++; } catch (e) {} }
     });
     if (elegidos.vistas) { clearTimeout(tVistas); VISTAS = null; }
+    if (elegidos.logros && window.RALogros) RALogros.reinicia();
     return n;
   }
   function empezarDeCero() {
