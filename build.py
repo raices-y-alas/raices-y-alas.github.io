@@ -363,8 +363,10 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
     <a class="menu-top" href="{base}trabajos.html">Trabajos</a>
     <a class="menu-top" href="{base}estudiar.html">Estudiar</a>
     <a class="menu-top" href="{base}juegos.html">Juegos</a>
+    <a class="menu-top menu-top-lab" href="{base}laboratorio.html">Laboratorio</a>
     <a class="menu-top" href="{base}material.html">Material</a>
     <button type="button" class="menu-boton" id="boton-menu" aria-expanded="false" aria-controls="menu-panel"><span aria-hidden="true">☰</span> <span class="solo-pc">Más</span><span class="solo-cel">Menú</span></button>
+    <a class="menu-icono solo-cel-ico" href="{base}laboratorio.html" aria-label="Laboratorio" title="Laboratorio">🧪</a>
     <a class="menu-icono" href="{base}buscar.html" aria-label="Buscar" title="Buscar">🔍</a>
     <button type="button" class="menu-icono" id="boton-acc" aria-expanded="false" aria-controls="panel-acc" aria-label="Accesibilidad: letra, colores y sonido" title="Accesibilidad">Aa</button>
   </nav>
@@ -1302,6 +1304,18 @@ def orientacion_inicio():
 </section>"""
 
 
+def laboratorio_inicio():
+    n = len(cargar_yaml('laboratorio.yaml', {}).get("experimentos", []))
+    if not n:
+        return ""
+    return f"""<section class="ov-inicio lab-inicio">
+  <span class="ov-emoji">🧪</span>
+  <div><p class="conv-tema">Laboratorio virtual</p><h2>Experimenta sin peligro</h2>
+  <p>{n} experimentos: mezcla sustancias, calienta gases hasta que revienten, mide el pH y mira de qué color arde cada metal.</p></div>
+  <a class="boton" href="laboratorio.html">Entrar al laboratorio</a>
+</section>"""
+
+
 def glosario_inicio():
     n = len(cargar_yaml('glosario.yaml', {}).get("terminos", []))
     if not n:
@@ -2169,7 +2183,7 @@ def inicio_editorial(trabajos):
     secciones = [
         ("Actualidad", noticia_inicio(cargar_noticias())),
         ("Últimas publicaciones", None),
-        ("Aprende jugando", juegos_inicio()),
+        ("Aprende jugando", juegos_inicio() + laboratorio_inicio()),
         ("Lo mejor del periodo", destacados_html(trabajos, "")),
         ("Tu futuro", orientacion_inicio() + glosario_inicio()),
         ("Oportunidades", convocatorias_inicio(cargar_yaml('convocatorias.yaml', []))),
@@ -2266,6 +2280,7 @@ def construir_inicio(trabajos):
 {naturaleza_inicio()}
 {noticia_inicio(cargar_noticias())}
 {juegos_inicio()}
+{laboratorio_inicio()}
 {destacados_html(trabajos, base)}
 <section class="ultimas">
   <h2 class="titulo-centro">Últimas publicaciones</h2>
