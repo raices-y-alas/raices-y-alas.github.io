@@ -218,6 +218,16 @@
     return { l: l, pts: pts };
   }
   // Ritmo, inactividad, batería y conexión: datos que ayudan a entender, no alertas de trampa.
+  // Historial de nombres del celular del alumno (v.nm = [[nombre, hora], …], lo manda presencia.js). Señal, no prueba.
+  function sinAcentosN(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function cambiosNombre(v) {
+    var l = (v && Array.isArray(v.nm) ? v.nm : []).filter(function (x) { return x && x[0]; });
+    if (l.length < 2) return null;
+    var antes = l.slice(0, -1).filter(function (x) { return sinAcentosN(x[0]) !== sinAcentosN(l[l.length - 1][0]); });
+    var vistos = {}; antes = antes.reverse().filter(function (x) { var k = sinAcentosN(x[0]); if (vistos[k]) return false; vistos[k] = 1; return true; });
+    return antes.length ? { veces: l.length - 1, antes: antes, hoy: l[l.length - 1] } : null;
+  }
+  function fechaCorta(t) { var d = new Date(t); return isNaN(d) ? "" : d.toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
   function avisosAlumno(v, ah, s) {
     var l = []; if (!v) return l;
     var r = v.r || {};
@@ -226,6 +236,7 @@
     else if (r.n >= 4 && r.md > 40000) l.push("🐢 Contesta lento (" + Math.round(r.md / 1000) + " s por respuesta)");
     if (v.bt != null && v.bt <= 20 && !v.cg) l.push("🔋 " + v.bt + " % de batería");
     if (v.of) l.push("📶 Se quedó sin internet " + v.of + (v.of === 1 ? " vez" : " veces") + (v.os ? " (" + minSeg(v.os) + ")" : ""));
+    var cn = cambiosNombre(v); if (cn) l.push("🪪 Cambió de nombre " + cn.veces + (cn.veces === 1 ? " vez" : " veces") + " · antes: " + cn.antes.map(function (x) { return "«" + x[0] + "» (" + fechaCorta(x[1]) + ")"; }).join(", "));
     return l;
   }
   function estadoAlumno(a, s, ah) {
@@ -266,6 +277,8 @@
     // Manos levantadas, termómetro de comprensión e inactivos.
     var manos = l.filter(function (x) { return x.mano; }), cm = [0, 0, 0, 0], quietos = l.filter(function (x) { return x.av.some(function (t) { return /^😴/.test(t); }); }).length;
     l.forEach(function (x) { if (x.cm && x.cm.v) cm[x.cm.v]++; });
+    var renom = l.filter(function (x) { return cambiosNombre(x.v); });
+    if (renom.length && op.alertas !== false) box.appendChild(el("p", "mon-nombres", "🪪 Cambiaron de nombre en su celular: " + renom.map(function (x) { var cn = cambiosNombre(x.v); return x.n + " (antes: " + cn.antes.map(function (y) { return y[0]; }).join(", ") + ")"; }).join(" · ") + ". Puede ser un error al escribir; revisa si alguien se hace pasar por otro."));
     if (manos.length) { var pm = el("p", "mon-manos", "✋ Piden ayuda: " + manos.sort(function (a, b) { return a.mano.t - b.mano.t; }).map(function (x) { return x.n; }).join(", ")); box.appendChild(pm); }
     if (cm[1] + cm[2] + cm[3] || quietos) {
       var tm = el("div", "mon-termo");

@@ -71,3 +71,18 @@ html.anima .pf-ventana { animation: pf-entra .22s ease-out; }
 .pf-v-campo input { font: inherit; font-size: 1.1rem; letter-spacing: .12em; text-transform: uppercase; text-align: center; padding: .6rem; border-radius: 10px; border: 2px solid var(--linea); background: var(--fondo); color: var(--tinta); }
 .pf-v-botones { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
 .pf-v-botones button { flex: 1 1 9rem; }
+
+/* Nombre */
+.pf-nombre { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; padding: .8rem 1rem; margin-bottom: .8rem; border-radius: 14px; background: var(--tarjeta); border: 1px solid var(--linea); }
+.pf-nombre > span { font-size: 1.8rem; }
+.pf-nombre > div { flex: 1; min-width: 10rem; }
+.pf-nombre small { display: block; color: var(--suave); font-size: .78rem; }
+.pf-nombre strong { font-size: 1.15rem; }
+.pf-nombre .nota-reco { margin: .3rem 0 0; }
+.pf-nombre-form { flex-direction: column; align-items: stretch; }
+.pf-nombre-form label { font-weight: 700; }
+.pf-nombre-fila { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pf-nombre-fila input { flex: 1 1 12rem; font: inherit; font-size: 1.05rem; padding: .6rem .7rem; border-radius: 10px; border: 2px solid var(--linea); background: var(--fondo); color: var(--tinta); min-height: 44px; }
+.pf-guardar { background: var(--acento); border-color: var(--acento); }
+.pf-guardar:hover { background: var(--acento) !important; filter: brightness(.92); }
+.pf-nombre .pf-listo { width: 100%; margin: .3rem 0 0; }
