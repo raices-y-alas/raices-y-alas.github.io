@@ -150,6 +150,7 @@ window.RAJuegosTablero = function (H) {
     if (i <= 3 * L) return [1, 1 + (i - 2 * L)];
     return [1 + (i - 3 * L), L + 1];
   }
+  function miles(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function peonEl(c) { var f = document.createElement("span"); f.className = "tab-peon-caja"; f.innerHTML = peonSVG(c); return f; }
   var cacheCeldas = {};
   function celdasDe(tb, g) { var k = tb.id + "|" + g; if (!cacheCeldas[k]) cacheCeldas[k] = casillas(tb).filter(function (c) { return c.tipo === "prop" && c.g === g; }).map(function (c) { return c.i; }); return cacheCeldas[k]; }
@@ -809,7 +810,9 @@ window.RAJuegosTablero = function (H) {
   function vista(s0, op) {
     var s = s0, raiz = el("div", "tab"), m = materiaTab(s.tb); tema(raiz, m); panel.appendChild(raiz);
     var cab = el("div", "tab-cab"), grid = el("div", "tab-grid"), centro = el("div", "tab-centro"), accionZ = el("div", "tab-accion"), jug = el("div", "tab-jugs"), trato = el("div", "tab-trato"), extra = el("div", "fila-botones tab-extra");
-    var gridCaja = el("div", "tab-grid-caja"); gridCaja.appendChild(grid); raiz.appendChild(cab); raiz.appendChild(gridCaja); raiz.appendChild(trato); raiz.appendChild(accionZ); raiz.appendChild(jug); raiz.appendChild(extra);
+    var gridCaja = el("div", "tab-grid-caja"), bolsa = el("div", "tab-bolsa"); gridCaja.appendChild(grid); raiz.appendChild(cab); raiz.appendChild(bolsa); raiz.appendChild(gridCaja);
+    // Animación: posiciones que se ven (vis), dados que ruedan y cambios de dinero.
+    var vis = null, animT = null, animando = false, logVisto = "", dVisto = null; raiz.appendChild(trato); raiz.appendChild(accionZ); raiz.appendChild(jug); raiz.appendChild(extra);
     var chat = null; if (op.sala) chat = chatSala(raiz, op);
     var info = el("div", "tab-modal"); info.hidden = true; raiz.appendChild(info);
     var firmaA = "", errores = [], constHecha = false, qVisto = {};
@@ -836,9 +839,9 @@ window.RAJuegosTablero = function (H) {
         if (!gram || c.tipo !== "prop") d.appendChild(el("span", "tab-ico", c.ico));
         if (c.tipo === "prop") { var pp = prop(s, i); d.appendChild(el("span", "tab-precio", pp ? (pp.n ? iconoObra(s, pp.n) : "✓") : c.precio)); }
         var fichas = el("span", "tab-fichas");
-        s.j.forEach(function (J, k) { if (!J.fuera && J.pos === i) fichas.appendChild(fichaHTML(k)); });
+        s.j.forEach(function (J, k) { if (!J.fuera && posVis(k) === i) { var fk = fichaHTML(k); if (animando && k === saltaK) fk.classList.add("salta"); fichas.appendChild(fk); } });
         d.appendChild(fichas);
-        if (s.j[s.t] && s.j[s.t].pos === i && s.fase !== "fin") d.classList.add("aqui");
+        if (s.j[s.t] && posVis(s.t) === i && s.fase !== "fin") d.classList.add("aqui");
         d.setAttribute("aria-label", c.n);
         (function (i) { d.onclick = function () { verCasilla(i); }; })(i);
         grid.appendChild(d);
@@ -849,7 +852,7 @@ window.RAJuegosTablero = function (H) {
         var ban = el("div", "tab-banner"); ban.appendChild(el("strong", null, TBo.titulo || "GRAMMARLAND")); if (TBo.subtitulo) ban.appendChild(el("small", null, TBo.subtitulo)); centro.appendChild(ban);
         var mazos = el("div", "tab-mazos"); mazos.appendChild(el("span", "tab-mazo m1", "BONUS / OOPS")); mazos.appendChild(el("span", "tab-mazo m2", "CHALLENGE")); centro.appendChild(mazos);
       } else centro.appendChild(el("p", "tab-logo", TBo.titulo || "Raíces en Juego"));
-      if (s.dados) { var dd = el("div", "tab-dados"); s.dados.forEach(function (n) { dd.appendChild(el("span", "tab-dado", "⚀⚁⚂⚃⚄⚅"[n - 1])); }); centro.appendChild(dd); }
+      if (s.dados) { var dd = el("div", "tab-dados" + (rodando ? " rodando" : "")); s.dados.forEach(function (n) { dd.appendChild(el("span", "tab-dado", "⚀⚁⚂⚃⚄⚅"[(rodando ? azar(6) + 1 : n) - 1])); }); if (!rodando && s.dados.length === 2) dd.appendChild(el("span", "tab-suma", "= " + (s.dados[0] + s.dados[1]))); centro.appendChild(dd); }
       var lg = el("div", "tab-log"); arr(s.log).slice(-4).forEach(function (t, k, A) { lg.appendChild(el("p", k === A.length - 1 ? "ultimo" : null, t)); }); centro.appendChild(lg);
       grid.appendChild(centro);
     }
@@ -872,6 +875,15 @@ window.RAJuegosTablero = function (H) {
       cab.appendChild(el("span", "tab-vuelta", "Vuelta " + Math.min(s.vueltas, maxV + 1) + " de " + s.vueltas));
       if (s.fase !== "fin") { var tt = el("span", "tab-turno"); tt.appendChild(fichaHTML(s.t)); tt.appendChild(document.createTextNode(" Turno de " + J.n)); cab.appendChild(tt); }
       if (op.sala) cab.appendChild(el("span", "tab-codigo", "Sala " + op.codigo));
+      bolsa.innerHTML = "";
+      s.j.forEach(function (Jb, k) {
+        var ch = el("div", "tab-bolsa-j" + (k === s.t && s.fase !== "fin" ? " activo" : "") + (Jb.fuera ? " fuera" : "")); ch.style.setProperty("--jc", COLORES[Jb.c]);
+        ch.appendChild(fichaHTML(k));
+        var tx = el("span", "tab-bolsa-tx"); tx.appendChild(el("small", null, Jb.n)); tx.appendChild(el("strong", null, Jb.fuera ? "Fuera" : miles(Jb.d) + " 🪙")); ch.appendChild(tx);
+        var dif = dVisto && dVisto[k] != null && !animando ? Jb.d - dVisto[k] : 0;
+        if (dif) ch.appendChild(el("span", "tab-delta " + (dif > 0 ? "mas" : "menos"), (dif > 0 ? "+" : "−") + miles(Math.abs(dif))));
+        bolsa.appendChild(ch);
+      });
       if (TB(s).recorrido) cab.appendChild(boton(gridCaja.classList.contains("zoom") ? "🔍 Ver completo" : "🔍 Acercar", "boton-claro chico tab-zoom", function () { gridCaja.classList.toggle("zoom"); pintaCab(); }));
     }
     function pintaJugadores() {
@@ -880,7 +892,7 @@ window.RAJuegosTablero = function (H) {
         var d = el("div", "tab-jug" + (i === s.t && s.fase !== "fin" ? " activo" : "") + (J.fuera ? " fuera" : ""));
         d.style.setProperty("--jc", COLORES[J.c]);
         var t = el("div", "tab-jug-nom"); t.appendChild(fichaHTML(i)); t.appendChild(el("strong", null, J.n + (J.cpu ? " 🤖" : "") + (op.sala && J.id === op.yo ? " (tú)" : ""))); d.appendChild(t);
-        d.appendChild(el("p", "tab-dinero", J.fuera ? "Fuera" : J.d + " 🪙"));
+        d.appendChild(el("p", "tab-dinero", J.fuera ? "Fuera" : miles(J.d) + " 🪙 tlacos"));
         var mias = propsDe(s, i);
         d.appendChild(el("p", "tab-mini", "🏡 " + mias.length + " · 🧠 " + (J.ok || 0) + " · 🔄 " + J.v + (J.sq ? " · " + (TB(s).recorrido ? "🔒 " : "🏜️ ") + J.sq : "")));
         var props = el("div", "tab-mis"); mias.sort(function (a, b) { return a - b; }).forEach(function (k) { var c = casilla(TB(s), k), sp = el("span", "tab-mi", c.ico + (prop(s, k).n ? iconoObra(s, prop(s, k).n) : "")); sp.style.setProperty("--g", c.color); sp.title = c.n; props.appendChild(sp); }); d.appendChild(props);
@@ -1182,11 +1194,49 @@ window.RAJuegosTablero = function (H) {
       if (quien < 0 || !s.j[quien] || !s.j[quien].cpu) return;
       timerCpu = setTimeout(function () { timerCpu = null; if (!vivo()) return; var a = cpuDecide(s); if (a) op.act(a); }, s.fase === "reto" ? 1600 : 900);
     }
+    var rodando = false, saltaK = -1;
+    function posVis(k) { return vis && vis[k] != null ? vis[k] : s.j[k].pos; }
+    function sinAnim() { var h = document.documentElement; return h.classList.contains("sin-anim") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+    function pintaTodo() {
+      pintaCab(); pintaGrid(); pintaTrato(); pintaAccion(); pintaJugadores(); pintaExtra();
+      accionZ.classList.remove("tab-anim"); trato.classList.remove("tab-anim");
+      dVisto = s.j.map(function (J) { return J.d; });
+      cpuPaso();
+    }
     function pinta(nuevo, chatDatos) {
       s = nuevo; if (!vivo()) return;
-      pintaCab(); pintaGrid(); pintaTrato(); pintaAccion(); pintaJugadores(); pintaExtra();
       if (chat) chat.pinta(chatDatos);
-      cpuPaso();
+      var tot = NN(s), L = arr(s.log), clave = L.join("§");
+      var nuevas = logVisto ? L.filter(function (x) { return logVisto.indexOf(x) < 0; }) : [];
+      var tiro = nuevas.some(function (x) { return /sacó \d+ \+ \d+/.test(x); });
+      logVisto = clave;
+      if (!vis || vis.length !== s.j.length) vis = s.j.map(function (J) { return J.pos; });
+      if (animT) { clearTimeout(animT); animT = null; }
+      var mueve = s.j.some(function (J, k) { return !J.fuera && vis[k] !== J.pos; });
+      if (sinAnim() || (!mueve && !tiro)) { vis = s.j.map(function (J) { return J.pos; }); animando = false; rodando = false; return pintaTodo(); }
+      // Mientras se anima, los botones se apagan y la computadora espera.
+      if (timerCpu) { clearTimeout(timerCpu); timerCpu = null; }
+      animando = true; accionZ.classList.add("tab-anim"); trato.classList.add("tab-anim");
+      var vueltas = tiro ? 8 : 0;
+      function rueda() {
+        if (!vivo()) return;
+        if (vueltas > 0) { rodando = true; vueltas--; pintaGrid(); animT = setTimeout(rueda, 85); return; }
+        rodando = false; animT = setTimeout(paso, tiro ? 380 : 0); pintaGrid(); pintaCab();
+      }
+      function paso() {
+        if (!vivo()) return;
+        // Un jugador a la vez, casilla por casilla (hacia atrás si retrocede pocas; salto directo si va a la cárcel o muy lejos).
+        var k = -1; for (var z = 0; z < s.j.length; z++) { var o = (s.t + z) % s.j.length; if (!s.j[o].fuera && vis[o] !== s.j[o].pos) { k = o; break; } }
+        if (k < 0) { animando = false; saltaK = -1; return pintaTodo(); }
+        var meta = s.j[k].pos, ade = (meta - vis[k] + tot) % tot, atr = (vis[k] - meta + tot) % tot;
+        var carcel = meta === lugar(s, "sequia") && ade > 12;
+        saltaK = k;
+        if (carcel || Math.min(ade, atr) > 12) vis[k] = meta;
+        else vis[k] = ade <= 12 ? (vis[k] + 1) % tot : (vis[k] - 1 + tot) % tot;
+        pintaGrid();
+        animT = setTimeout(paso, vis[k] === meta ? 350 : 190);
+      }
+      pintaCab(); rueda();
     }
     return { pinta: pinta, vivo: vivo };
   }
