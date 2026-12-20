@@ -2102,7 +2102,7 @@ def construir_logros():
     contenido = f"""<link rel="stylesheet" href="logros.css?v={version("logros.css")}">
 <section class="autor lg-cabeza">
   <h1>Mis logros</h1>
-  <p>Como en un videojuego: cumple retos en todo el sitio (juegos, laboratorio, estudiar, cuentos, situaciones, orientación y más), gana XP, sube de nivel y desbloquea avatares, marcos y títulos para tu carné. Hay logros secretos: sigue explorando para encontrarlos.</p>
+  <p>Todo científico empieza con una pregunta y una libreta para anotar lo que encuentra. Esta es la tuya. Experimenta en el laboratorio, estudia, lee, juega y explora tu futuro: cada descubrimiento queda registrado aquí y te hace crecer, de semilla hasta alas. Algunos hallazgos están escondidos. Para dar con ellos tendrás que observar con atención, como en el trabajo de campo.</p>
 </section>
 <div id="logros-app"><p class="nota-reco">Cargando tus logros…</p></div>
 <noscript><p>Para ver tus logros necesitas activar JavaScript.</p></noscript>"""
