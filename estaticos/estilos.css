@@ -82,6 +82,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .barra nav a.menu-icono { padding: .3rem .6rem; }
 .menu-boton:hover, .menu-icono:hover, .menu-boton.activo, .menu-icono.activo { background: var(--acento); color: var(--sobre-acento); border-color: var(--acento); }
 .menu-boton .solo-cel { display: none; }
+.menu-icono.solo-cel-ico { display: none; }
+@media (max-width: 1219px) { .barra nav a.menu-top-lab { display: none; } }
 #boton-acc { font-family: Georgia, "Times New Roman", serif; letter-spacing: .02em; }
 .menu-panel, .panel-acc { position: absolute; top: 100%; z-index: 20; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 0 0 var(--radio) var(--radio); box-shadow: 0 14px 34px rgba(20, 20, 40, .18); }
 .menu-panel[hidden], .panel-acc[hidden] { display: none; }
@@ -489,6 +491,7 @@ picture { display: contents; } /* <picture> (WebP con respaldo JPG) no cambia el
   .marca-lema { display: none; }
   .barra nav { flex-wrap: nowrap; gap: .35rem; }
   .barra nav a.menu-top { display: none; }
+  .menu-icono.solo-cel-ico { display: inline-flex; }
   .menu-boton .solo-pc { display: none; }
   .menu-boton .solo-cel { display: inline; }
   .menu-panel { grid-template-columns: 1fr 1fr; padding: .7rem; max-height: calc(100vh - 4.5rem); overflow-y: auto; border-radius: 0 0 var(--radio) var(--radio); }
