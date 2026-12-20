@@ -386,7 +386,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <script src="{base}accesibilidad.js?v={version('accesibilidad.js')}" defer></script>
 <script src="{base}animaciones.js?v={version('animaciones.js')}" defer></script>
 <script src="{base}instalar.js?v={version('instalar.js')}" defer></script>
-<script src="{base}presencia.js?v={version('presencia.js')}" data-base="{base}" data-fb="{esc(json.dumps(SITIO.get('firebase') or None))}" defer></script>
+<script src="{base}presencia.js?v={version('presencia.js')}" data-base="{base}" data-fb="{esc(json.dumps(SITIO.get('firebase') or None))}" data-ac="{esc(SITIO.get('appcheck') or '')}" defer></script>
 <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){{navigator.serviceWorker.register("{base}sw.js").catch(function(){{}})}});</script>
 </body>
 </html>

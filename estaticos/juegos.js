@@ -218,6 +218,11 @@
       } else if (c) { est.textContent = "✓ Registrado en la clase " + c.c; est.className = "constancia-dato ok"; }
       else est.textContent = "Enséñale esta pantalla a tu maestro.";
       maratonBoton(caja);
+      if (!op.ajeno && c) {
+        var kj = location.hash.slice(1).split("/")[0];
+        if (acabeElegible(kj) && !acabeEstado()) { guarda("clase-fin", { c: c.c, a: actRaw.t, j: kj, env: 0 }); pintaActividad(); }
+        botonAcabe(caja, true);
+      }
     }
     pinta();
   }
@@ -433,7 +438,30 @@
     cont.appendChild(s);
     cont.appendChild(el("p", "nota-reco", c ? c.tema + ". Todos los juegos de Inglés usan el vocabulario, los verbos, las oraciones y las preguntas de este capítulo hasta mañana" + (info && info.profe ? " (lo eligió tu maestro)." : ".") : "Elige el capítulo que vimos en clase y los juegos de Inglés usarán solo su vocabulario, verbos, oraciones y preguntas."));
   }
-  var quitarAct = null, actClase = null, quitarEq = null, equipo = { cfg: null, e: null };
+  var quitarAct = null, actClase = null, actRaw = null, quitarEq = null, equipo = { cfg: null, e: null };
+  // «Ya acabé»: sale solo cuando el alumno terminó el juego (o el maratón) que puso el docente, o un juego con el capítulo que eligió.
+  // ra-clase-fin = { c, a: actividad.t, j, env } · se avisa en clases/<C>/alumnos/<uid>/fin = { t, a, j }.
+  function acabeElegible(k) {
+    if (!claseActiva() || !actRaw) return false;
+    if (actRaw.tipo === "maraton") return k === "maraton";
+    if (actRaw.tipo === "capitulo") return !!k;
+    return !!actRaw.juego && k === actRaw.juego;
+  }
+  function acabeEstado() { var f = lee("clase-fin", null), c = claseActiva(); return f && c && actRaw && f.c === c.c && f.a === actRaw.t ? f : null; }
+  function botonAcabe(cont, grande) {
+    var f = acabeEstado(); if (!f) return;
+    var c = claseActiva();
+    if (f.env) { cont.appendChild(el("span", "acabe-listo", "✅ Ya le avisaste a tu maestro que acabaste")); return; }
+    var b = el("button", "boton acabe" + (grande ? " acabe-grande" : " chico"), "✅ Ya acabé");
+    b.onclick = function () {
+      b.disabled = true; b.textContent = "Avisando…";
+      window.RANube.clase.acabe(c.c, c.n, { t: window.RANube.ahora ? window.RANube.ahora() : Date.now(), a: f.a, j: f.j || "" }).then(function () {
+        f.env = 1; guarda("clase-fin", f); aviso("✅ Tu maestro ya sabe que acabaste"); pintaActividad();
+        var otros = document.querySelectorAll(".acabe"); Array.prototype.forEach.call(otros, function (x) { var s = el("span", "acabe-listo", "✅ Ya le avisaste a tu maestro que acabaste"); x.replaceWith(s); });
+      }).catch(function () { b.disabled = false; b.textContent = "No se pudo avisar. Toca otra vez."; });
+    };
+    cont.appendChild(b);
+  }
   // ---------- Torneo por equipos ----------
   var EQUIPOS = [["🔴", "Rojo", "#e03131"], ["🔵", "Azul", "#1971c2"], ["🟢", "Verde", "#2f9e44"], ["🟡", "Amarillo", "#f08c00"], ["🟣", "Morado", "#7048e8"], ["🟠", "Naranja", "#e8590c"]];
   function pintaEquipo() {
@@ -542,13 +570,14 @@
   function escuchaActividad(c) {
     if (quitarAct) { quitarAct(); quitarAct = null; }
     if (quitarEq) { quitarEq(); quitarEq = null; }
-    actClase = null; equipo = { cfg: null, e: null }; barraMaraton();
+    actClase = null; actRaw = null; equipo = { cfg: null, e: null }; barraMaraton();
     if (!c || !window.RANube || !window.RANube.clase.escucharActividad) return;
     if (window.RANube.clase.escucharEquipo) quitarEq = window.RANube.clase.escucharEquipo(c.c, function (cfg, e) { equipo = { cfg: cfg, e: cfg && e != null ? e : null }; pintaEquipo(); });
     quitarAct = window.RANube.clase.escucharActividad(c.c, function (a) {
       // Capítulo del libro elegido por el docente: se aplica aunque no haya juego (tipo "capitulo").
       if (a && a.cap && capitulo(+a.cap)) { var ya = lee("capitulo", null); if (!ya || ya.n !== +a.cap || ya.d !== hoyClave() || !ya.profe) { fijaCapitulo(+a.cap, true); if (a.tipo === "capitulo") aviso("📖 Tu maestro eligió el " + nombreCap(capitulo(+a.cap)) + " del libro de inglés"); if (location.hash.length > 1 && a.tipo === "capitulo") ruta(); } }
       capClase = a && a.tipo === "capitulo" && capitulo(+a.cap) ? capitulo(+a.cap) : null;
+      actRaw = a && a.t ? a : null;
       actClase = a && a.juego && juegos[a.juego] ? a : null;
       pintaActividad(); barraMaraton();
       if (!actClase) return;
@@ -562,12 +591,13 @@
   function pintaActividad() {
     var box = $("#clase-act"); if (!box) return;
     box.innerHTML = ""; box.hidden = !actClase && !capClase;
-    if (!actClase) { if (capClase) box.appendChild(el("span", null, "📖 Tu maestro eligió el " + nombreCap(capClase) + " del libro de inglés. Juega lo que quieras: los juegos de Inglés usan ese capítulo.")); return; }
+    if (!actClase) { if (capClase) { box.appendChild(el("span", null, "📖 Tu maestro eligió el " + nombreCap(capClase) + " del libro de inglés. Juega lo que quieras: los juegos de Inglés usan ese capítulo.")); botonAcabe(box); } return; }
     if (actClase.cap && capitulo(+actClase.cap)) box.appendChild(el("span", null, "📖 " + nombreCap(capitulo(+actClase.cap)) + " · "));
     if (actClase.tipo === "maraton") box.appendChild(el("span", null, "🏃 Maratón: " + actClase.juegos.length + " juegos en " + actClase.min + " minutos"));
     else box.appendChild(el("span", null, "📌 Tu maestro eligió: " + nombreJuego(actClase.juego) + (actClase.materia ? " · " + actClase.materia : "") + (actClase.nivel ? " · " + nombreNivel(actClase.nivel) : "")));
     var ir = el("button", "boton chico", "Ir al juego"); ir.onclick = function () { abreActividad(false); };
     box.appendChild(ir);
+    botonAcabe(box);
   }
   function abreActividad(nueva) {
     var a = actClase; if (!a) return;

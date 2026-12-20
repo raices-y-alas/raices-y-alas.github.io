@@ -28,6 +28,8 @@
   function nube() {
     if (window.RANube) return Promise.resolve(window.RANube);
     if (!window.RA_FIREBASE) { var fb = yo && yo.getAttribute("data-fb"); try { window.RA_FIREBASE = fb ? JSON.parse(fb) : null; } catch (e) {} }
+    // App Check: sin la clave, Firebase rechaza lo que se manda desde las páginas que no son Juegos.
+    if (!window.RA_APPCHECK) window.RA_APPCHECK = (yo && yo.getAttribute("data-ac")) || null;
     if (!window.RA_FIREBASE && !/[?&]local=1/.test(location.search)) return Promise.reject(new Error("sin configuración"));
     if (!window.RA_BASE) window.RA_BASE = base;
     return new Promise(function (ok, mal) {
