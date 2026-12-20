@@ -24,83 +24,139 @@ window.RAJuegosTablero = function (H) {
   function arr(x) { if (!x) return []; if (Array.isArray(x)) return x; var o = []; Object.keys(x).forEach(function (k) { o[+k] = x[k]; }); return o; }
 
   // ---------- Reglas fijas ----------
-  var INICIO = 1500, SALIDA = 200, N = 32, SEQ = 8, VETE = 24, OASIS = 16;
-  // Casillas: p = propiedad (número de 0 a 17), reto, ven (ventaja), des (desventaja) y las 4 esquinas.
+  var INICIO = 1500, SALIDA = 200;
+  // Tableros de 32 casillas (Ecología y Sustentable): p = propiedad (de 0 a 17, grupos de 3), reto, ven (ventaja), des (desventaja) y 4 esquinas.
+  // Grammarland (Inglés) trae su propio `recorrido` de 40 casillas en tablero.yaml (12 tiempos con su casilla de ejemplo).
   var LAYOUT = ["salida", 0, "reto", 1, 2, "ven", 3, 4, "sequia", 5, "des", 6, 7, "reto", 8, 9, "oasis", 10, "ven", 11, "reto", 12, 13, "des", "vete", 14, 15, "ven", 16, "reto", 17, "des"];
   var PRECIO_G = [60, 100, 140, 180, 220, 260];
   var COLORES = ["#e03131", "#1c7ed6", "#2b8a3e", "#f08c00", "#7048e8", "#e64980"];
-  var FICHAS = ["🐇", "🦉", "🦎", "🐝", "🦋", "🐢"];
+  // Peones: cada jugador tiene color, símbolo y nombre propios (se distinguen aunque no se vean bien los colores).
+  var PEONES = [["★", "Estrella"], ["●", "Luna"], ["▲", "Pico"], ["◆", "Diamante"], ["♥", "Corazón"], ["✿", "Flor"]];
+  var FICHAS = PEONES.map(function (p) { return p[0]; });
+  function peonSVG(c, chico) {
+    var col = COLORES[c] || "#555", sim = (PEONES[c] || ["●"])[0];
+    return '<svg class="tab-peon' + (chico ? " chico" : "") + '" viewBox="0 0 40 52" aria-hidden="true">' +
+      '<ellipse cx="20" cy="47" rx="16" ry="4.5" fill="rgba(0,0,0,.25)"/>' +
+      '<path d="M6 46 q0-6 6-8 l2-2 q-4-3-3-9 q1-4 5-6 q-5-3-5-9 a9 9 0 0 1 18 0 q0 6-5 9 q4 2 5 6 q1 6-3 9 l2 2 q6 2 6 8z" fill="' + col + '" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<ellipse cx="16" cy="9" rx="3" ry="2" fill="rgba(255,255,255,.45)"/>' +
+      '<text x="20" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="sans-serif">' + sim + '</text></svg>';
+  }
   var VUELTAS = [3, 4, 5, 6, 8, 10, 12];
   var NIV = { facil: { seg: 40, cpu: 0.55 }, medio: { seg: 30, cpu: 0.7 }, dificil: { seg: 20, cpu: 0.85 } };
   var VICTORIAS = [
     ["prop", "🏡 Más propiedades al terminar las vueltas (la principal)"],
     ["retos", "🧠 Más retos contestados bien (desempate o principal si quitas la de propiedades)"],
     ["dinero", "🪙 Más tlacos si hay empate"],
-    ["grupo", "🏆 Gana en el acto quien complete un grupo con construcción máxima en sus 3 casillas"],
+    ["grupo", "🏆 Gana en el acto quien complete un grupo con construcción máxima en todas sus casillas"],
     ["quiebra", "💥 Si alguien se queda sin dinero sale del juego y gana el último que quede"]
   ];
+  // 15 cartas de Bonus (ventajas): ayudan, sobre todo en los retos.
   var VENTAJAS = {
     pista: ["💡", "Pista", "En tu próximo reto se quitan 2 respuestas incorrectas."],
     segunda: ["🔁", "Segunda oportunidad", "Si fallas tu próximo reto, puedes intentarlo otra vez."],
     tiempo: ["⏱️", "Más tiempo", "Tu próximo reto tiene 15 segundos más."],
     doble: ["✨", "Premio doble", "Si aciertas tu próximo reto, ganas el doble de tlacos."],
-    lluvia: ["🌧️", "Lluvia", "Guárdala: te saca de la Sequía sin perder turnos."],
+    lluvia: ["🗝️", "Llave de salida", "Guárdala: te saca de la cárcel sin perder turnos."],
     escudo: ["🛡️", "Escudo", "No pagas la próxima renta."],
     beca: ["🎓", "Beca", "Cobras 150 tlacos ahora."],
-    atajo: ["🏁", "Atajo", "Avanzas hasta la Salida."]
+    atajo: ["🏁", "Atajo", "Avanzas hasta la Salida y cobras."],
+    adelante: ["⏩", "Move forward 2", "Avanzas 2 casillas y vuelves a tirar."],
+    diccionario: ["📖", "Diccionario", "En tu próximo reto de armar oraciones, la primera y la última palabra ya vienen puestas."],
+    rebaja: ["🏷️", "Rebaja", "Tu próxima compra cuesta la mitad."],
+    obra: ["🧱", "Material gratis", "Tu próxima construcción cuesta la mitad."],
+    cobro: ["💰", "Día de cobro", "Cada jugador te paga 30 tlacos."],
+    ayuda: ["🧑‍🏫", "Ayuda del profe", "Si fallas tu próximo reto, no pagas castigo y cobras 50 de consuelo."],
+    otra: ["🎲", "Tira otra vez", "Al terminar tu turno vuelves a tirar."]
   };
+  // 15 cartas de Oops (desventajas): complican, sobre todo los retos.
   var DESVENTAJAS = {
+    oops: ["↩️", "Go back 3", "Regresas 3 casillas y pierdes tu próximo turno."],
     examen: ["📝", "Compra con examen", "Tus próximas 2 compras piden contestar una pregunta. Si fallas, la casilla te cuesta el doble."],
     prisa: ["⌛", "Prisa", "Tu próximo reto tiene 10 segundos menos."],
     multa: ["💸", "Reto con castigo", "Si fallas tu próximo reto, pagas 100 tlacos."],
     dobleRenta: ["📈", "Renta doble", "La próxima renta que pagues cuesta el doble."],
-    sinayuda: ["🙈", "Sin ayudas", "Pierdes tus ventajas guardadas para los retos (pista, más tiempo y segunda oportunidad)."],
+    sinayuda: ["🙈", "Sin ayudas", "Pierdes tus cartas guardadas para los retos (pista, más tiempo, segunda oportunidad y diccionario)."],
     tormenta: ["🌪️", "Tormenta", "Pierdes una construcción, si tienes."],
     multaEco: ["🧾", "Multa", "Pagas 80 tlacos."],
-    atras: ["↩️", "Retrocede", "Regresas 3 casillas."],
-    calor: ["☀️", "Ola de calor", "Vas directo a la Sequía."]
+    calor: ["🚨", "¡A la cárcel!", "Vas directo a la cárcel."],
+    impuesto: ["🏛️", "Impuesto", "Pagas 15 tlacos por cada propiedad que tengas."],
+    pagaCada: ["🤲", "Invitas a todos", "Pagas 25 tlacos a cada jugador."],
+    pierde: ["😴", "Te quedaste dormido", "Pierdes tu próximo turno."],
+    apuntes: ["🗒️", "Perdiste tus apuntes", "Pierdes tus cartas de Escudo y Llave de salida."],
+    retoAtras: ["🔙", "Repite el reto", "Regresas a la casilla de reto anterior y lo contestas."],
+    sinCobro: ["🚫", "Sin cobro", "La próxima vez que pases por la Salida no cobras."]
   };
-  var GUARDA = { pista: 1, segunda: 1, tiempo: 1, doble: 1, lluvia: 1, escudo: 1, examen: 2, prisa: 1, multa: 1, dobleRenta: 1 };
+  var GUARDA = { pista: 1, segunda: 1, tiempo: 1, doble: 1, lluvia: 1, escudo: 1, diccionario: 1, rebaja: 1, obra: 1, ayuda: 1, examen: 2, prisa: 1, multa: 1, dobleRenta: 1, sinCobro: 1 };
+  // 15 cartas Challenge (casillas de reto). k = tipo en Inglés: op (completar), ordena (armar la oración en un tiempo),
+  // tiempo (¿qué tiempo es?), esc (escuchar y elegir), hab (pronunciar). En los tableros de Ecología y Sustentable todas son preguntas.
   var RETOS = [
-    { d: "Si aciertas, cobras 100 tlacos.", ok: 100 },
-    { d: "Si aciertas, cobras 150. Si fallas, pagas 50.", ok: 150, mal: 50 },
-    { d: "Si aciertas, cada jugador te paga 25 tlacos.", cada: 25 },
-    { d: "Reto arriesgado: si aciertas cobras 250; si fallas pagas 100.", ok: 250, mal: 100 },
-    { d: "Si aciertas, cobras 80 y ganas una Pista.", ok: 80, ven: "pista" },
-    { d: "Si aciertas, cobras 100 y ganas un Escudo.", ok: 100, ven: "escudo" },
-    { d: "Si aciertas, cobras 120.", ok: 120 }
+    { n: "Make a sentence", k: "ordena", d: "Arma la oración en el tiempo que te toque. Si aciertas, cobras 100.", ok: 100 },
+    { n: "Fill the gap", k: "op", d: "Completa la oración. Si aciertas, cobras 100.", ok: 100 },
+    { n: "Which tense?", k: "tiempo", d: "Di en qué tiempo está la oración. Si aciertas, cobras 120.", ok: 120 },
+    { n: "Listen and choose", k: "esc", d: "Escucha y elige la oración. Si aciertas, cobras 120.", ok: 120 },
+    { n: "Say it!", k: "hab", d: "Lee la oración en voz alta. Si aciertas, cobras 150.", ok: 150 },
+    { n: "Make a sentence", k: "ordena", d: "Si aciertas, cobras 150. Si fallas, pagas 50.", ok: 150, mal: 50 },
+    { n: "Fill the gap", k: "op", d: "Si aciertas, cada jugador te paga 25.", cada: 25 },
+    { n: "Risky challenge", k: "op", d: "Reto arriesgado: si aciertas cobras 250; si fallas pagas 100.", ok: 250, mal: 100 },
+    { n: "Which tense?", k: "tiempo", d: "Si aciertas, cobras 80 y ganas una Pista.", ok: 80, ven: "pista" },
+    { n: "Listen and choose", k: "esc", d: "Si aciertas, cobras 100 y ganas un Escudo.", ok: 100, ven: "escudo" },
+    { n: "Make a sentence", k: "ordena", d: "Si aciertas, cobras 80 y tu próxima construcción cuesta la mitad.", ok: 80, ven: "obra" },
+    { n: "Fill the gap", k: "op", d: "Si aciertas, cobras 120.", ok: 120 },
+    { n: "Say it!", k: "hab", d: "Si aciertas, cobras 100 y ganas una Segunda oportunidad.", ok: 100, ven: "segunda" },
+    { n: "Which tense?", k: "tiempo", d: "Si aciertas cobras 200; si fallas pagas 50.", ok: 200, mal: 50 },
+    { n: "Make a sentence", k: "ordena", d: "Si aciertas, cobras 180.", ok: 180 }
   ];
 
   // ---------- Tablero ----------
-  function casilla(tb, i) {
-    var x = LAYOUT[i];
-    if (typeof x === "number") {
-      var g = Math.floor(x / 3), gr = tb.grupos[g], c = gr.casillas[x % 3];
-      var precio = PRECIO_G[g] + (x % 3 === 2 ? 20 : 0);
-      return { tipo: "prop", p: x, g: g, n: c[0], ico: c[1] || gr.emoji, dato: c[2] || "", color: gr.color, grupo: gr.nombre, precio: precio };
+  var ESQUINAS = {
+    salida: ["Salida", "🏁", "Al pasar cobras " + SALIDA + " tlacos; si contestas bien un reto, el doble."],
+    sequia: ["Sequía", "🏜️", "Si caes aquí solo estás de visita. Si te mandan, pierdes 2 turnos o sales con un reto bien contestado."],
+    oasis: ["Oasis", "🌴", "Descanso: aquí no pasa nada."],
+    vete: ["¡A la Sequía!", "🔥", "Vas directo a la Sequía."],
+    reto: ["Reto", "❓", "Saca una carta de Reto y contesta una pregunta."],
+    ven: ["Ventaja", "🍀", "Saca una carta de Ventaja: te ayuda en los retos."],
+    des: ["Desventaja", "⚡", "Saca una carta de Desventaja: te complica los retos."]
+  };
+  var cacheCasillas = {};
+  function casillas(tb) {
+    if (cacheCasillas[tb.id]) return cacheCasillas[tb.id];
+    var esq = tb.esquinas || {}, out = [];
+    function especial(x) { var e = esq[x] || ESQUINAS[x]; return { tipo: x, n: e[0], ico: e[1], dato: e[2] || ESQUINAS[x][2] }; }
+    if (tb.recorrido) {
+      tb.recorrido.forEach(function (x) {
+        var m = /^g(\d+)(e?)$/.exec(x);
+        if (!m) return out.push(especial(x));
+        var g = +m[1], gr = tb.grupos[g], ej = !!m[2];
+        out.push({ tipo: "prop", g: g, ej: ej, n: ej ? "Example: " + gr.nombre : gr.nombre, corto: ej ? "EXAMPLE" : (gr.corto || gr.nombre), ico: gr.emoji || (ej ? "✏️" : "📘"), dato: ej ? "«" + gr.ejemplo + "»" : (gr.dato || ""), color: gr.color, grupo: gr.nombre, precio: gr.precio });
+      });
+    } else {
+      LAYOUT.forEach(function (x) {
+        if (typeof x !== "number") return out.push(especial(x));
+        var g = Math.floor(x / 3), gr = tb.grupos[g], c = gr.casillas[x % 3];
+        out.push({ tipo: "prop", p: x, g: g, n: c[0], corto: c[0], ico: c[1] || gr.emoji, dato: c[2] || "", color: gr.color, grupo: gr.nombre, precio: PRECIO_G[g] + (x % 3 === 2 ? 20 : 0) });
+      });
     }
-    var E = {
-      salida: { n: "Salida", ico: "🏁", dato: "Al pasar cobras " + SALIDA + " tlacos; si contestas bien un reto, el doble." },
-      sequia: { n: "Sequía", ico: "🏜️", dato: "Si caes aquí solo estás de visita. Si te mandan, pierdes 2 turnos o sales con un reto bien contestado." },
-      oasis: { n: "Oasis", ico: "🌴", dato: "Descanso: aquí no pasa nada." },
-      vete: { n: "¡A la Sequía!", ico: "🔥", dato: "Vas directo a la Sequía." },
-      reto: { n: "Reto", ico: "❓", dato: "Saca una carta de Reto y contesta una pregunta." },
-      ven: { n: "Ventaja", ico: "🍀", dato: "Saca una carta de Ventaja: te ayuda en los retos." },
-      des: { n: "Desventaja", ico: "⚡", dato: "Saca una carta de Desventaja: te complica los retos." }
-    }[x];
-    E.tipo = x; return E;
+    out.forEach(function (c, i) { c.i = i; });
+    return (cacheCasillas[tb.id] = out);
   }
-  function posGrid(i) {
-    if (i <= 8) return [9, 9 - i];
-    if (i <= 16) return [9 - (i - 8), 1];
-    if (i <= 24) return [1, 1 + (i - 16)];
-    return [1 + (i - 24), 9];
+  function casilla(tb, i) { return casillas(tb)[i]; }
+  function NN(s) { return casillas(TB(s)).length; }
+  function lugar(s, tipo) { var L = casillas(TB(s)); for (var i = 0; i < L.length; i++) if (L[i].tipo === tipo) return i; return 0; }
+  function nombreCarcel(s) { return casilla(TB(s), lugar(s, "sequia")).n; }
+  function lado(s) { return NN(s) / 4; }
+  function posGrid(i, L) {
+    if (i <= L) return [L + 1, L + 1 - i];
+    if (i <= 2 * L) return [L + 1 - (i - L), 1];
+    if (i <= 3 * L) return [1, 1 + (i - 2 * L)];
+    return [1 + (i - 3 * L), L + 1];
   }
-  function celdas(g) { var o = []; for (var i = 0; i < N; i++) if (LAYOUT[i] === g * 3 || LAYOUT[i] === g * 3 + 1 || LAYOUT[i] === g * 3 + 2) o.push(i); return o; }
+  function peonEl(c) { var f = document.createElement("span"); f.className = "tab-peon-caja"; f.innerHTML = peonSVG(c); return f; }
+  var cacheCeldas = {};
+  function celdasDe(tb, g) { var k = tb.id + "|" + g; if (!cacheCeldas[k]) cacheCeldas[k] = casillas(tb).filter(function (c) { return c.tipo === "prop" && c.g === g; }).map(function (c) { return c.i; }); return cacheCeldas[k]; }
   function prop(s, i) { return s.p["c" + i] || null; }
   function grupoCompleto(s, i, dueno) {
     var c = casilla(TB(s), i); if (c.tipo !== "prop") return false;
-    return celdas(c.g).every(function (k) { var p = prop(s, k); return p && p.o === dueno; });
+    return celdasDe(TB(s), c.g).every(function (k) { var p = prop(s, k); return p && p.o === dueno; });
   }
   function renta(s, i) {
     var c = casilla(TB(s), i), p = prop(s, i); if (!p) return 0;
@@ -109,9 +165,9 @@ window.RAJuegosTablero = function (H) {
     var b = Math.round(c.precio / 10);
     return grupoCompleto(s, i, p.o) ? b * 2 : b;
   }
-  function costoObra(s, i) { var c = casilla(TB(s), i), p = prop(s, i); return p && p.n === 0 ? Math.round(c.precio / 2) : c.precio; }
+  function costoObra(s, i, j) { var c = casilla(TB(s), i), p = prop(s, i), x = p && p.n === 0 ? Math.round(c.precio / 2) : c.precio; return j != null && s.j[j].ef.obra ? Math.round(x / 2) : x; }
   function puedeConstruir(s, i, j) {
-    var p = prop(s, i); return !!(p && p.o === j && p.n < 2 && grupoCompleto(s, i, j) && s.j[j].d >= costoObra(s, i));
+    var p = prop(s, i); return !!(p && p.o === j && p.n < 2 && grupoCompleto(s, i, j) && s.j[j].d >= costoObra(s, i, j));
   }
   function TB(s) { return tabPor(s.tb); }
   function nombreObra(s, n) { var t = TB(s); return n === 1 ? t.construye[0] : t.construye[1]; }
@@ -128,6 +184,7 @@ window.RAJuegosTablero = function (H) {
   // ---------- Preguntas ----------
   var bancos = {};
   function normaliza(q) { return { p: q[0], o: q[1].map(String), r: q[2], e: q[3] || "" }; }
+  function norma(x) { return String(x).toLowerCase().replace(/[^a-z0-9' ]/g, "").replace(/\s+/g, " ").trim(); }
   function bancoOpcion(s) {
     var t = TB(s);
     if (bancos[t.id + "|op"] && bancos[t.id + "|op"].n === (D.retos || []).length) return bancos[t.id + "|op"].f;
@@ -158,27 +215,59 @@ window.RAJuegosTablero = function (H) {
     }
     return { p: q.p, o: idx.map(function (i) { return q.o[i]; }), r: idx.indexOf(q.r), e: q.e || "" };
   }
-  // Pregunta de escuchar o de pronunciar: una oración del libro y 2 parecidas para elegir.
-  function preguntaOracion(tipo) {
-    var L = listaOraciones(); if (L.length < 3) return null;
+  // Oraciones de Grammarland con su tiempo (g = grupo): sirven para armar, escuchar, pronunciar y «¿qué tiempo es?».
+  var cacheOr = {};
+  function oracionesTab(s) {
+    var t = TB(s); if (!t.recorrido) return null;
+    if (cacheOr[t.id]) return cacheOr[t.id];
+    var L = [];
+    t.grupos.forEach(function (g, i) { (g.oraciones || []).forEach(function (x) { L.push({ x: String(x).trim(), g: i }); }); });
+    return (cacheOr[t.id] = L);
+  }
+  function sinPunto(x) { return x.replace(/[.!?]+$/, ""); }
+  // Pregunta de escuchar o de pronunciar: una oración y 2 parecidas para elegir.
+  function preguntaOracion(s, tipo) {
+    var T = oracionesTab(s), L = T ? T.map(function (e) { return e.x; }) : listaOraciones(); if (L.length < 3) return null;
     var x = L[azar(L.length)], n = x.split(/\s+/).length;
     var otras = mezcla(L.filter(function (y) { return y !== x && Math.abs(y.split(/\s+/).length - n) <= 2; }));
     if (otras.length < 2) otras = mezcla(L.filter(function (y) { return y !== x; }));
     var o = mezcla([x, otras[0], otras[1]]);
     return { k: tipo, x: x, o: o, r: o.indexOf(x), p: tipo === "hab" ? "Lee en voz alta:" : "Escucha y elige la oración que oíste.", e: "La oración era: " + x };
   }
+  // Make a sentence: las palabras revueltas de una oración en el tiempo que toca.
+  function preguntaOrdena(s) {
+    var T = oracionesTab(s); if (!T || !T.length) return null;
+    var e = T[azar(T.length)], x = sinPunto(e.x).replace(/,/g, ""), w = x.split(/\s+/), r = w.slice();
+    for (var k = 0; k < 6 && r.join(" ") === w.join(" "); k++) r = mezcla(w.slice());
+    return { k: "ordena", x: x, w: r, o: [x], r: 0, p: "Make a sentence in " + TB(s).grupos[e.g].nombre, e: "La oración era: " + x };
+  }
+  // Which tense?: en qué tiempo está la oración.
+  function preguntaTiempo(s) {
+    var T = oracionesTab(s); if (!T || !T.length) return null;
+    var e = T[azar(T.length)], G = TB(s).grupos, otros = mezcla(G.map(function (_, i) { return i; }).filter(function (i) { return i !== e.g; })).slice(0, 3);
+    var o = mezcla([e.g].concat(otros)).map(function (i) { return G[i].nombre; });
+    return { k: "tiempo", x: e.x, o: o, r: o.indexOf(G[e.g].nombre), p: "Which tense? «" + e.x + "»", e: "Está en " + G[e.g].nombre + "." };
+  }
   function nuevaPregunta(s, motivo, extra, voz) {
-    var j = s.j[s.t], ef = j.ef, q = null, ingles = s.tb === "ing", d = Math.random();
-    if (ingles && d < (s.habla && voz ? 0.5 : 0.35)) q = preguntaOracion(s.habla && voz && d < 0.25 ? "hab" : "esc");
+    var j = s.j[s.t], ef = j.ef, q = null, gram = !!oracionesTab(s), ingles = s.tb === "ing", d = Math.random(), tipo = "op";
+    if (gram && extra && extra.rc != null) tipo = RETOS[extra.rc].k;
+    else if (ingles) tipo = gram && d < 0.2 ? "ordena" : d < 0.45 ? "esc" : "op";
+    if (tipo === "hab" && !(s.habla && voz)) tipo = "esc";
+    if (tipo === "esc" && ingles && s.habla && voz && motivo !== "reto" && Math.random() < 0.4) tipo = "hab";
+    if (tipo === "ordena") q = preguntaOrdena(s);
+    else if (tipo === "tiempo") q = preguntaTiempo(s);
+    else if ((tipo === "esc" || tipo === "hab") && ingles) q = preguntaOracion(s, tipo);
     if (!q) { var base = bancoOpcion(s)(); q = base ? preparaOpcion(base, s.nivel) : { p: "¿Listo para seguir?", o: ["Sí", "No"], r: 0, e: "" }; q.k = "op"; }
     q.j = s.t; q.m = motivo; q.t0 = Date.now(); q.id = Math.random().toString(36).slice(2, 8);
-    q.tl = NIV[s.nivel].seg + (q.k === "hab" ? 20 : q.k === "esc" ? 10 : 0);
+    q.tl = NIV[s.nivel].seg + (q.k === "hab" || q.k === "ordena" ? 20 : q.k === "esc" ? 10 : 0);
+    if (q.k === "ordena") { q.fijas = s.nivel === "facil" ? 1 : 0; if (ef.diccionario) { q.fijas = 2; ef.diccionario--; q.av = (q.av || "") + "📖"; } }
     if (ef.tiempo) { q.tl += 15; ef.tiempo--; q.av = (q.av || "") + "⏱️"; }
     if (ef.prisa) { q.tl = Math.max(8, q.tl - 10); ef.prisa--; q.av = (q.av || "") + "⌛"; }
     if (ef.pista && q.o.length > 2) { var malas = mezcla(q.o.map(function (_, i) { return i; }).filter(function (i) { return i !== q.r; })); q.quita = malas.slice(0, q.o.length > 3 ? 2 : 1); ef.pista--; q.av = (q.av || "") + "💡"; }
     if (ef.segunda) { q.seg = 1; ef.segunda--; q.av = (q.av || "") + "🔁"; }
     if (ef.doble && motivo === "reto") { q.doble = 1; ef.doble--; q.av = (q.av || "") + "✨"; }
     if (ef.multa) { q.multa = 1; ef.multa--; q.av = (q.av || "") + "💸"; }
+    if (ef.ayuda) { q.ayuda = 1; ef.ayuda--; q.av = (q.av || "") + "🧑‍🏫"; }
     Object.keys(extra || {}).forEach(function (k) { q[k] = extra[k]; });
     s.q = q; s.fase = "reto";
   }
@@ -201,23 +290,31 @@ window.RAJuegosTablero = function (H) {
   }
   function quiebra(s, j, a) {
     var J = s.j[j];
+    if (J.fuera || s.fase === "fin") return;
     propsDe(s, j).forEach(function (i) { delete s.p["c" + i]; });
     J.d = 0;
     if (!s.vic.quiebra) { log(s, "💥 " + J.n + " se quedó sin tlacos. Se acaba la partida."); J.quebro = 1; return fin(s, "Alguien se quedó sin tlacos"); }
     J.fuera = 1; log(s, "💥 " + J.n + " se quedó sin tlacos y sale del juego.");
     if (activos(s).length <= 1) fin(s, "Todos los demás se quedaron sin tlacos");
   }
+  function precioCompra(J, c) { return J.ef.rebaja ? Math.round(c.precio / 2) : c.precio; }
 
   // ---------- Turnos ----------
   function siguiente(s) {
     if (s.fase === "fin") return;
     var act = activos(s); if (act.length <= 1) return fin(s, "Solo queda un jugador");
-    var t = s.t, n = t;
-    do { n = (n + 1) % s.j.length; } while (s.j[n].fuera);
-    if (n <= t) {
-      // Terminó una ronda: si alguien ya completó las vueltas, se acaba la partida.
-      s.ronda = (s.ronda || 1) + 1;
-      if (act.some(function (i) { return s.j[i].v >= s.vueltas; })) return fin(s, "Se completaron las " + s.vueltas + " vueltas");
+    s.otra = 0;
+    var n = s.t, vuelta = 0;
+    while (vuelta++ < s.j.length * 4) {
+      var prev = n; n = (n + 1) % s.j.length;
+      if (n <= prev) {
+        // Terminó una ronda: si alguien ya completó las vueltas, se acaba la partida.
+        s.ronda = (s.ronda || 1) + 1;
+        if (act.some(function (i) { return s.j[i].v >= s.vueltas; })) return fin(s, "Se completaron las " + s.vueltas + " vueltas");
+      }
+      if (s.j[n].fuera) continue;
+      if (s.j[n].ef.pierde > 0) { s.j[n].ef.pierde--; log(s, "😴 " + s.j[n].n + " pierde este turno."); continue; }
+      break;
     }
     s.t = n; s.fase = "tirar"; s.q = null; s.sub = null; s.carta = null; s.dados = null;
   }
@@ -228,9 +325,13 @@ window.RAJuegosTablero = function (H) {
     mover(s, a + b);
   }
   function mover(s, pasos) {
-    var J = s.j[s.t], antes = J.pos;
-    J.pos = ((J.pos + pasos) % N + N) % N;
-    if (pasos > 0 && J.pos < antes) { J.v++; s.fase = "salida"; return; }
+    var J = s.j[s.t], antes = J.pos, L = NN(s);
+    J.pos = ((J.pos + pasos) % L + L) % L;
+    if (pasos > 0 && J.pos < antes) {
+      J.v++;
+      if (J.ef.sinCobro) { J.ef.sinCobro--; log(s, "🚫 " + J.n + " pasó por la Salida pero no cobra (carta Sin cobro)."); return caer(s); }
+      s.fase = "salida"; return;
+    }
     caer(s);
   }
   function caer(s) {
@@ -239,7 +340,7 @@ window.RAJuegosTablero = function (H) {
     if (c.tipo === "prop") {
       var p = prop(s, J.pos);
       if (!p) {
-        if (J.d >= c.precio) { s.fase = "compra"; return; }
+        if (J.d >= precioCompra(J, c)) { s.fase = "compra"; return; }
         log(s, J.n + " no tiene tlacos para " + c.n + ". ¡Se subasta!"); return subasta(s, J.pos);
       }
       if (p.o === s.t) { log(s, J.n + " llegó a su casilla " + c.n + "."); return; }
@@ -249,21 +350,28 @@ window.RAJuegosTablero = function (H) {
       log(s, J.n + " pagó " + r + " tlacos de renta a " + d.n + " por " + c.n + ".");
       paga(s, s.t, r, p.o); return;
     }
-    if (c.tipo === "reto") { var k = azar(RETOS.length); log(s, J.n + " cayó en Reto: " + RETOS[k].d); return nuevaPregunta(s, "reto", { rc: k }, s.voz); }
+    if (c.tipo === "reto") { var k = azar(RETOS.length); log(s, J.n + " cayó en " + c.n + ": " + (oracionesTab(s) ? RETOS[k].n + ". " : "") + RETOS[k].d); return nuevaPregunta(s, "reto", { rc: k }, s.voz); }
     if (c.tipo === "ven" || c.tipo === "des") return carta(s, c.tipo);
     if (c.tipo === "vete") { aSequia(s); s.carta = { t: "seq" }; s.fase = "carta"; return; }
-    if (c.tipo === "oasis") log(s, J.n + " descansa en el Oasis. 🌴");
-    else if (c.tipo === "sequia") log(s, J.n + " está de visita en la Sequía.");
+    if (c.tipo === "oasis") log(s, J.n + " descansa en " + c.n + "." + (s.tb === "ing" ? " 💬 ¡Platiquen en inglés!" : " 🌴"));
+    else if (c.tipo === "sequia") log(s, J.n + " está de visita en " + c.n + ".");
   }
-  function aSequia(s) { var J = s.j[s.t]; J.pos = SEQ; J.sq = 2; log(s, "🏜️ " + J.n + " se va a la Sequía: pierde 2 turnos o sale con un reto."); }
+  function aSequia(s) { var J = s.j[s.t]; J.pos = lugar(s, "sequia"); J.sq = 2; log(s, "🚨 " + J.n + " se va a " + nombreCarcel(s) + ": pierde 2 turnos o sale con un reto."); }
   function carta(s, tipo) {
     var J = s.j[s.t], L = tipo === "ven" ? VENTAJAS : DESVENTAJAS, ks = Object.keys(L), k = ks[azar(ks.length)], C = L[k];
     s.carta = { t: tipo, k: k }; s.fase = "carta";
-    log(s, J.n + " sacó " + (tipo === "ven" ? "Ventaja" : "Desventaja") + ": " + C[0] + " " + C[1] + ".");
+    log(s, J.n + " sacó " + casilla(TB(s), J.pos).n + ": " + C[0] + " " + C[1] + ".");
     if (GUARDA[k]) { J.ef[k] = (J.ef[k] || 0) + GUARDA[k]; return; }
+    var otros = activos(s).filter(function (i) { return i !== s.t; });
     if (k === "beca") cobra(s, s.t, 150);
     else if (k === "multaEco") paga(s, s.t, 80, -1);
-    else if (k === "sinayuda") { J.ef.pista = 0; J.ef.tiempo = 0; J.ef.segunda = 0; }
+    else if (k === "sinayuda") { J.ef.pista = 0; J.ef.tiempo = 0; J.ef.segunda = 0; J.ef.diccionario = 0; }
+    else if (k === "apuntes") { J.ef.escudo = 0; J.ef.lluvia = 0; }
+    else if (k === "cobro") otros.forEach(function (i) { var m = Math.min(30, s.j[i].d); s.j[i].d -= m; J.d += m; });
+    else if (k === "impuesto") { var imp = 15 * propsDe(s, s.t).length; s.carta.x = imp + " tlacos"; if (imp) paga(s, s.t, imp, -1); }
+    else if (k === "pagaCada") otros.forEach(function (i) { if (!J.fuera && s.fase !== "fin") paga(s, s.t, 25, i); });
+    else if (k === "pierde" || k === "oops") J.ef.pierde = (J.ef.pierde || 0) + 1;
+    else if (k === "otra") s.otra = 1;
     else if (k === "tormenta") {
       var con = propsDe(s, s.t).filter(function (i) { return prop(s, i).n > 0; });
       if (con.length) { var i = con[azar(con.length)]; prop(s, i).n--; s.carta.x = casilla(TB(s), i).n; }
@@ -271,11 +379,15 @@ window.RAJuegosTablero = function (H) {
   }
   // Algunas cartas mueven al jugador: se aplican al tocar «Seguir».
   function sigueCarta(s) {
-    var c = s.carta || {}, J = s.j[s.t]; s.carta = null;
-    if (c.t === "seq") return siguiente(s);
+    var c = s.carta || {}, J = s.j[s.t], L = NN(s); s.carta = null;
+    if (s.fase === "fin") return;
+    if (c.t === "seq" || c.k === "calor") return siguiente(s);
     if (c.k === "atajo") { J.pos = 0; J.v++; s.fase = "salida"; s.atajo = 1; return; }
-    if (c.k === "atras") { J.pos = (J.pos - 3 + N) % N; return caer(s); }
-    if (c.k === "calor") return siguiente(s);
+    if (c.k === "oops") { J.pos = (J.pos - 3 + L) % L; return caer(s); }
+    if (c.k === "adelante") { s.otra = 1; return mover(s, 2); }
+    if (c.k === "retoAtras") {
+      for (var k = 1; k < L; k++) { var x = (J.pos - k + L) % L; if (casilla(TB(s), x).tipo === "reto") { J.pos = x; return caer(s); } }
+    }
     s.fase = "acciones";
   }
   function subasta(s, i) {
@@ -308,12 +420,13 @@ window.RAJuegosTablero = function (H) {
 
   // Resultado de una pregunta.
   function resuelve(s, ok, k) {
-    var q = s.q, J = s.j[q.j], txt;
+    var q = s.q, J = s.j[q.j];
     if (ok) J.ok = (J.ok || 0) + 1;
     s.ult = { id: q.id, ok: ok ? 1 : 0, r: q.o ? q.o[q.r] : "", e: q.e || "", k: k == null ? -1 : k, j: q.j };
-    var bien = ok ? "✓ " + J.n + " acertó. " : "✗ " + J.n + " falló. ";
+    var bien = ok ? "✓ " + J.n + " acertó. " : "✗ " + J.n + " falló. ", consuelo = !ok && q.ayuda;
     s.q = null; s.fase = "acciones";
-    if (!ok && q.multa) { paga(s, q.j, 100, -1); bien += "Pagó 100 por la carta Reto con castigo. "; }
+    if (consuelo) { cobra(s, q.j, 50); bien += "🧑‍🏫 La Ayuda del profe le da 50 de consuelo. "; }
+    else if (!ok && q.multa) { paga(s, q.j, 100, -1); bien += "Pagó 100 por la carta Reto con castigo. "; }
     if (s.fase === "fin") return;
     if (q.m === "salida") {
       var m = ok ? SALIDA * 2 : SALIDA; cobra(s, q.j, m); log(s, bien + "Cobró " + m + " tlacos al pasar por la Salida.");
@@ -321,13 +434,13 @@ window.RAJuegosTablero = function (H) {
       return caer(s);
     }
     if (q.m === "sequia") {
-      if (ok) { J.sq = 0; log(s, bien + "¡Sale de la Sequía y tira los dados!"); s.fase = "tirar"; }
-      else { J.sq = Math.max(0, (J.sq || 0) - 1); log(s, bien + "Se queda en la Sequía."); siguiente(s); }
+      if (ok) { J.sq = 0; log(s, bien + "¡Sale de " + nombreCarcel(s) + " y tira los dados!"); s.fase = "tirar"; }
+      else { J.sq = Math.max(0, (J.sq || 0) - 1); log(s, bien + "Se queda en " + nombreCarcel(s) + "."); siguiente(s); }
       return;
     }
     if (q.m === "compra") {
-      var c = casilla(TB(s), q.c), precio = ok ? c.precio : c.precio * 2;
-      if (J.d >= precio) { J.d -= precio; s.p["c" + q.c] = { o: q.j, n: 0 }; log(s, bien + "Compró " + c.n + " por " + precio + " tlacos."); }
+      var c = casilla(TB(s), q.c), base = precioCompra(J, c), precio = ok ? base : base * 2;
+      if (J.d >= precio) { if (J.ef.rebaja) J.ef.rebaja--; J.d -= precio; s.p["c" + q.c] = { o: q.j, n: 0 }; log(s, bien + "Compró " + c.n + " por " + precio + " tlacos."); }
       else { log(s, bien + "No le alcanzó para pagar el doble. ¡Se subasta " + c.n + "!"); subasta(s, q.c); }
       return;
     }
@@ -339,8 +452,8 @@ window.RAJuegosTablero = function (H) {
         if (R.ven) J.ef[R.ven] = (J.ef[R.ven] || 0) + 1;
         log(s, bien + (R.ok ? "Cobró " + R.ok * x + " tlacos." : R.cada ? "Cada jugador le pagó " + R.cada * x + "." : "") + (R.ven ? " Ganó " + VENTAJAS[R.ven][1] + "." : ""));
       } else {
-        log(s, bien + (R.mal ? "Pagó " + R.mal + " tlacos." : "No ganó nada esta vez."));
-        if (R.mal) paga(s, q.j, R.mal, -1);
+        log(s, bien + (R.mal && !consuelo ? "Pagó " + R.mal + " tlacos." : "No ganó nada esta vez."));
+        if (R.mal && !consuelo) paga(s, q.j, R.mal, -1);
       }
     }
   }
@@ -356,11 +469,11 @@ window.RAJuegosTablero = function (H) {
         tirar(s); return true;
       case "esperar":
         if (!turno || s.fase !== "tirar" || !J.sq) return false;
-        J.sq--; log(s, J.n + " espera en la Sequía" + (J.sq ? " (le falta 1 turno)." : "; el próximo turno sale."));
+        J.sq--; log(s, J.n + " espera en " + nombreCarcel(s) + (J.sq ? " (le falta 1 turno)." : "; el próximo turno sale."));
         siguiente(s); return true;
       case "lluvia":
         if (!turno || s.fase !== "tirar" || !J.sq || !J.ef.lluvia) return false;
-        J.ef.lluvia--; J.sq = 0; log(s, "🌧️ " + J.n + " usó Lluvia y sale de la Sequía."); return true;
+        J.ef.lluvia--; J.sq = 0; log(s, "🗝️ " + J.n + " usó su Llave de salida y sale de " + nombreCarcel(s) + "."); return true;
       case "retoSequia":
         if (!turno || s.fase !== "tirar" || !J.sq) return false;
         nuevaPregunta(s, "sequia", null, a.voz); return true;
@@ -374,8 +487,10 @@ window.RAJuegosTablero = function (H) {
         if (!turno || s.fase !== "compra") return false;
         var c = casilla(TB(s), J.pos);
         if (J.ef.examen) { J.ef.examen--; nuevaPregunta(s, "compra", { c: J.pos }, a.voz); log(s, "📝 " + J.n + " debe contestar para comprar " + c.n + "."); return true; }
-        if (J.d < c.precio) return false;
-        J.d -= c.precio; s.p["c" + J.pos] = { o: s.t, n: 0 }; log(s, J.n + " compró " + c.n + " por " + c.precio + " tlacos.");
+        var pc = precioCompra(J, c);
+        if (J.d < pc) return false;
+        if (J.ef.rebaja) J.ef.rebaja--;
+        J.d -= pc; s.p["c" + J.pos] = { o: s.t, n: 0 }; log(s, J.n + " compró " + c.n + " por " + pc + " tlacos.");
         s.fase = "acciones"; return true;
       case "noComprar":
         if (!turno || s.fase !== "compra") return false;
@@ -393,7 +508,7 @@ window.RAJuegosTablero = function (H) {
         s.sub.tu = sig; return true;
       case "resp":
         if (s.fase !== "reto" || !s.q || quien !== s.q.j || a.id !== s.q.id) return false;
-        var q = s.q, ok = q.k === "hab" && a.ok != null ? !!a.ok : a.k === q.r;
+        var q = s.q, ok = (q.k === "hab" || q.k === "ordena") && a.ok != null ? !!a.ok : a.k === q.r;
         if (!ok && q.seg && a.k !== -1) { q.seg = 0; q.quita = arr(q.quita).concat(a.k != null && a.k >= 0 ? [a.k] : []); q.t0 = Date.now(); q.otra = 1; log(s, "🔁 " + s.j[quien].n + " usa su Segunda oportunidad."); return true; }
         resuelve(s, ok, a.k); return true;
       case "seguir":
@@ -401,12 +516,13 @@ window.RAJuegosTablero = function (H) {
         sigueCarta(s); return true;
       case "construye":
         if (!turno || (s.fase !== "tirar" && s.fase !== "acciones") || !puedeConstruir(s, a.c, quien)) return false;
-        var costo = costoObra(s, a.c), p = prop(s, a.c); J.d -= costo; p.n++;
+        var costo = costoObra(s, a.c, quien), p = prop(s, a.c); J.d -= costo; p.n++; if (J.ef.obra) J.ef.obra--;
         log(s, iconoObra(s, p.n) + " " + J.n + " construyó un" + (/a$/.test(nombreObra(s, p.n)) ? "a " : " ") + nombreObra(s, p.n) + " en " + casilla(TB(s), a.c).n + " (" + costo + " tlacos).");
-        if (s.vic.grupo) { var g = casilla(TB(s), a.c).g; if (celdas(g).every(function (k) { var pp = prop(s, k); return pp && pp.o === quien && pp.n === 2; })) { s.ganaGrupo = quien; fin(s, "Completó el grupo " + TB(s).grupos[g].nombre + " con " + nombreObra(s, 2) + " en sus 3 casillas"); } }
+        if (s.vic.grupo) { var g = casilla(TB(s), a.c).g; if (celdasDe(TB(s), g).every(function (k) { var pp = prop(s, k); return pp && pp.o === quien && pp.n === 2; })) { s.ganaGrupo = quien; fin(s, "Completó el grupo " + TB(s).grupos[g].nombre + " con " + nombreObra(s, 2) + " en todas sus casillas"); } }
         return true;
       case "fin":
         if (!turno || s.fase !== "acciones") return false;
+        if (s.otra && !J.sq && !J.fuera) { s.otra = 0; s.fase = "tirar"; s.dados = null; log(s, "🎲 " + J.n + " vuelve a tirar."); return true; }
         siguiente(s); return true;
       case "trato":
         if (s.tr || s.j[quien].fuera || a.con === quien || !s.j[a.con] || s.j[a.con].fuera) return false;
@@ -456,7 +572,7 @@ window.RAJuegosTablero = function (H) {
     if (s.tr && s.j[s.tr.a].cpu) return { a: tratoCpu(s, s.tr) ? "acepta" : "rechaza", quien: s.tr.a };
     var quien = actor(s); if (quien < 0) return null;
     var J = s.j[quien], prob = NIV[s.nivel].cpu;
-    if (s.fase === "reto") { var q = s.q, ok = Math.random() < prob; if (q.k === "hab") return { a: "resp", id: q.id, ok: ok, k: ok ? q.r : -1, quien: quien }; var malas = q.o.map(function (_, i) { return i; }).filter(function (i) { return i !== q.r && arr(q.quita).indexOf(i) < 0; }); return { a: "resp", id: q.id, k: ok || !malas.length ? q.r : malas[azar(malas.length)], quien: quien }; }
+    if (s.fase === "reto") { var q = s.q, ok = Math.random() < prob; if (q.k === "hab" || q.k === "ordena") return { a: "resp", id: q.id, ok: ok, k: ok ? q.r : -1, quien: quien }; var malas = q.o.map(function (_, i) { return i; }).filter(function (i) { return i !== q.r && arr(q.quita).indexOf(i) < 0; }); return { a: "resp", id: q.id, k: ok || !malas.length ? q.r : malas[azar(malas.length)], quien: quien }; }
     if (s.fase === "subasta") {
       var c = casilla(TB(s), s.sub.c), valor = c.precio * (grupoCasi(s, s.sub.c, quien) ? 1.5 : 1.05);
       var m = s.sub.puja + (s.sub.puja < c.precio / 2 ? 20 : 10);
@@ -466,7 +582,7 @@ window.RAJuegosTablero = function (H) {
     if (s.fase === "compra") { var c2 = casilla(TB(s), J.pos); return J.d - c2.precio >= 120 || grupoCasi(s, J.pos, quien) && J.d >= c2.precio ? { a: "comprar", quien: quien } : { a: "noComprar", quien: quien }; }
     if (s.fase === "carta") return { a: "seguir", quien: quien };
     if (s.fase === "tirar" || s.fase === "acciones") {
-      var obra = propsDe(s, quien).filter(function (i) { return puedeConstruir(s, i, quien) && J.d - costoObra(s, i) >= 250; })[0];
+      var obra = propsDe(s, quien).filter(function (i) { return puedeConstruir(s, i, quien) && J.d - costoObra(s, i, quien) >= 250; })[0];
       if (obra != null) return { a: "construye", c: obra, quien: quien };
       if (s.fase === "acciones") return { a: "fin", quien: quien };
       if (J.sq) return J.ef.lluvia ? { a: "lluvia", quien: quien } : Math.random() < 0.6 ? { a: "retoSequia", quien: quien } : { a: "esperar", quien: quien };
@@ -474,7 +590,7 @@ window.RAJuegosTablero = function (H) {
     }
     return null;
   }
-  function grupoCasi(s, i, j) { var c = casilla(TB(s), i); return celdas(c.g).filter(function (k) { return k !== i; }).every(function (k) { var p = prop(s, k); return p && p.o === j; }); }
+  function grupoCasi(s, i, j) { var c = casilla(TB(s), i); return celdasDe(TB(s), c.g).filter(function (k) { return k !== i; }).every(function (k) { var p = prop(s, k); return p && p.o === j; }); }
   function valorPara(s, i, j) { var c = casilla(TB(s), i); return c.precio * (grupoCasi(s, i, j) ? 2 : 1); }
   function tratoCpu(s, T) {
     if (!tratoValido(s, T)) return false;
@@ -534,7 +650,7 @@ window.RAJuegosTablero = function (H) {
     caja.appendChild(el("p", "papa-etiqueta", "Tablero"));
     caja.appendChild(chips(TABS.map(function (x) { return [x.id, (x.id === "eco" ? "🍃 " : x.id === "sus" ? "🌎 " : "💬 ") + x.nombre]; }), st.tb, function (x) { st.tb = x; tablero(); }));
     var gr = el("div", "tab-grupos-vista");
-    t.grupos.forEach(function (g) { var s = el("span", "tab-grupo-chip", g.emoji + " " + g.nombre); s.style.setProperty("--g", g.color); gr.appendChild(s); });
+    t.grupos.forEach(function (g) { var s = el("span", "tab-grupo-chip", (g.emoji ? g.emoji + " " : "") + g.nombre); s.style.setProperty("--g", g.color); gr.appendChild(s); });
     caja.appendChild(gr);
     caja.appendChild(el("p", "papa-etiqueta", "Dificultad de los retos"));
     caja.appendChild(H.chipsNivel ? H.chipsNivel(st.nivel, function (n) { st.nivel = n; tablero(); }, { facil: NIV.facil.seg + " s y una opción menos", medio: NIV.medio.seg + " s", dificil: NIV.dificil.seg + " s · da cupón" }) : el("span"));
@@ -563,7 +679,7 @@ window.RAJuegosTablero = function (H) {
       lista.innerHTML = "";
       st.jug.forEach(function (x, i) {
         var f = el("div", "tab-jug-fila"); f.style.setProperty("--jc", COLORES[i]);
-        f.appendChild(el("span", "tab-ficha", FICHAS[i]));
+        f.appendChild(peonEl(i));
         var inp = el("input"); inp.maxLength = 16; inp.value = x.n; inp.placeholder = "Nombre"; inp.oninput = function () { x.n = inp.value; };
         f.appendChild(inp);
         f.appendChild(boton(x.cpu ? "🤖 Compu" : "🙋 Persona", "boton-claro chico", function () { x.cpu = x.cpu ? 0 : 1; if (x.cpu && !/compu/i.test(x.n)) x.n = "Computadora " + (i + 1); if (!x.cpu && /^Computadora/.test(x.n)) x.n = "Jugador " + (i + 1); pintaJug(); }));
@@ -665,7 +781,7 @@ window.RAJuegosTablero = function (H) {
         caja.appendChild(el("p", null, tabPor(cfg.tb).nombre + " · " + cfg.vueltas + " vueltas · retos en " + ({ facil: "fácil", medio: "medio", dificil: "difícil" }[cfg.nivel] || cfg.nivel)));
         caja.appendChild(el("p", "constancia-dato", "Cómo se gana: " + VICTORIAS.filter(function (v) { return (cfg.vic || {})[v[0]]; }).map(function (v) { return v[1].replace(/ \(.*\)$/, ""); }).join(" · ")));
         var ul = el("div", "tab-lobby");
-        lob.forEach(function (x, i) { var d = el("div", "tab-jug-fila"); d.style.setProperty("--jc", COLORES[i]); d.appendChild(el("span", "tab-ficha", FICHAS[i])); d.appendChild(el("strong", null, x.n + (x.id === yo ? " (tú)" : "") + (x.id === s.cr ? " · anfitrión" : ""))); ul.appendChild(d); });
+        lob.forEach(function (x, i) { var d = el("div", "tab-jug-fila"); d.style.setProperty("--jc", COLORES[i]); d.appendChild(peonEl(i)); d.appendChild(el("strong", null, x.n + (x.id === yo ? " (tú)" : "") + (x.id === s.cr ? " · anfitrión" : ""))); ul.appendChild(d); });
         caja.appendChild(ul);
         if (!lob.some(function (x) { return x.id === yo; })) {
           // Llegó con el enlace y aún no está anotado: deja escribir el nombre y unirse.
@@ -693,7 +809,7 @@ window.RAJuegosTablero = function (H) {
   function vista(s0, op) {
     var s = s0, raiz = el("div", "tab"), m = materiaTab(s.tb); tema(raiz, m); panel.appendChild(raiz);
     var cab = el("div", "tab-cab"), grid = el("div", "tab-grid"), centro = el("div", "tab-centro"), accionZ = el("div", "tab-accion"), jug = el("div", "tab-jugs"), trato = el("div", "tab-trato"), extra = el("div", "fila-botones tab-extra");
-    raiz.appendChild(cab); raiz.appendChild(grid); raiz.appendChild(trato); raiz.appendChild(accionZ); raiz.appendChild(jug); raiz.appendChild(extra);
+    var gridCaja = el("div", "tab-grid-caja"); gridCaja.appendChild(grid); raiz.appendChild(cab); raiz.appendChild(gridCaja); raiz.appendChild(trato); raiz.appendChild(accionZ); raiz.appendChild(jug); raiz.appendChild(extra);
     var chat = null; if (op.sala) chat = chatSala(raiz, op);
     var info = el("div", "tab-modal"); info.hidden = true; raiz.appendChild(info);
     var firmaA = "", errores = [], constHecha = false, qVisto = {};
@@ -702,16 +818,23 @@ window.RAJuegosTablero = function (H) {
     function act(a) { a.voz = !!(SR && s.habla); op.act(a); }
     function cerrarModal() { info.hidden = true; info.innerHTML = ""; }
     function modal(titulo) { info.innerHTML = ""; info.hidden = false; var c = el("div", "tab-modal-caja"); info.appendChild(c); var x = boton("✕", "tab-cerrar", cerrarModal); c.appendChild(x); if (titulo) c.appendChild(el("h3", null, titulo)); info.onclick = function (e) { if (e.target === info) cerrarModal(); }; return c; }
-    function fichaHTML(i) { var f = el("span", "tab-token", FICHAS[s.j[i].c] || "●"); f.style.setProperty("--jc", COLORES[s.j[i].c]); return f; }
+    function fichaHTML(i) { var f = el("span", "tab-token"); f.innerHTML = peonSVG(s.j[i].c, true); f.style.setProperty("--jc", COLORES[s.j[i].c]); f.title = s.j[i].n; return f; }
 
     function pintaGrid() {
-      var TBo = TB(s); grid.innerHTML = "";
-      for (var i = 0; i < N; i++) {
-        var c = casilla(TBo, i), pg = posGrid(i), d = el("button", "tab-celda tab-" + c.tipo + (i % 8 === 0 ? " esquina" : ""));
+      var TBo = TB(s), L = lado(s), tot = 4 * L, gram = !!TBo.recorrido;
+      grid.innerHTML = "";
+      grid.classList.toggle("tab-grammar", gram);
+      grid.style.setProperty("--L", L);
+      var tpl = "1.55fr repeat(" + (L - 1) + ", 1fr) 1.55fr";
+      grid.style.gridTemplateColumns = tpl; grid.style.gridTemplateRows = tpl;
+      for (var i = 0; i < tot; i++) {
+        var c = casilla(TBo, i), pg = posGrid(i, L), esq = i % L === 0, d = el("button", "tab-celda tab-" + c.tipo + (esq ? " esquina" : "") + " lado" + (esq ? "E" : Math.floor(i / L)));
         d.type = "button"; d.style.gridRow = pg[0]; d.style.gridColumn = pg[1];
-        if (c.tipo === "prop") { d.style.setProperty("--g", c.color); var p = prop(s, i); if (p) { d.classList.add("comprada"); d.style.setProperty("--jc", COLORES[s.j[p.o].c]); } d.appendChild(el("span", "tab-barra")); }
-        d.appendChild(el("span", "tab-ico", c.ico));
-        if (c.tipo === "prop") { var pp = prop(s, i); d.appendChild(el("span", "tab-precio", pp ? (pp.n ? iconoObra(s, pp.n) : "") : c.precio)); }
+        if (c.tipo === "prop") { d.style.setProperty("--g", c.color); var p = prop(s, i); if (p) { d.classList.add("comprada"); d.style.setProperty("--jc", COLORES[s.j[p.o].c]); } d.appendChild(el("span", "tab-barra")); if (c.ej) d.classList.add("ejemplo"); }
+        if (gram && (c.tipo === "prop" || esq)) d.appendChild(el("span", "tab-nom", c.corto || c.n));
+        else if (gram) d.appendChild(el("span", "tab-nom", c.n));
+        if (!gram || c.tipo !== "prop") d.appendChild(el("span", "tab-ico", c.ico));
+        if (c.tipo === "prop") { var pp = prop(s, i); d.appendChild(el("span", "tab-precio", pp ? (pp.n ? iconoObra(s, pp.n) : "✓") : c.precio)); }
         var fichas = el("span", "tab-fichas");
         s.j.forEach(function (J, k) { if (!J.fuera && J.pos === i) fichas.appendChild(fichaHTML(k)); });
         d.appendChild(fichas);
@@ -721,8 +844,11 @@ window.RAJuegosTablero = function (H) {
         grid.appendChild(d);
       }
       centro.innerHTML = "";
-      centro.style.gridRow = "2 / 9"; centro.style.gridColumn = "2 / 9";
-      centro.appendChild(el("p", "tab-logo", "Raíces en Juego"));
+      centro.style.gridRow = "2 / " + (L + 1); centro.style.gridColumn = "2 / " + (L + 1);
+      if (gram) {
+        var ban = el("div", "tab-banner"); ban.appendChild(el("strong", null, TBo.titulo || "GRAMMARLAND")); if (TBo.subtitulo) ban.appendChild(el("small", null, TBo.subtitulo)); centro.appendChild(ban);
+        var mazos = el("div", "tab-mazos"); mazos.appendChild(el("span", "tab-mazo m1", "BONUS / OOPS")); mazos.appendChild(el("span", "tab-mazo m2", "CHALLENGE")); centro.appendChild(mazos);
+      } else centro.appendChild(el("p", "tab-logo", TBo.titulo || "Raíces en Juego"));
       if (s.dados) { var dd = el("div", "tab-dados"); s.dados.forEach(function (n) { dd.appendChild(el("span", "tab-dado", "⚀⚁⚂⚃⚄⚅"[n - 1])); }); centro.appendChild(dd); }
       var lg = el("div", "tab-log"); arr(s.log).slice(-4).forEach(function (t, k, A) { lg.appendChild(el("p", k === A.length - 1 ? "ultimo" : null, t)); }); centro.appendChild(lg);
       grid.appendChild(centro);
@@ -746,6 +872,7 @@ window.RAJuegosTablero = function (H) {
       cab.appendChild(el("span", "tab-vuelta", "Vuelta " + Math.min(s.vueltas, maxV + 1) + " de " + s.vueltas));
       if (s.fase !== "fin") { var tt = el("span", "tab-turno"); tt.appendChild(fichaHTML(s.t)); tt.appendChild(document.createTextNode(" Turno de " + J.n)); cab.appendChild(tt); }
       if (op.sala) cab.appendChild(el("span", "tab-codigo", "Sala " + op.codigo));
+      if (TB(s).recorrido) cab.appendChild(boton(gridCaja.classList.contains("zoom") ? "🔍 Ver completo" : "🔍 Acercar", "boton-claro chico tab-zoom", function () { gridCaja.classList.toggle("zoom"); pintaCab(); }));
     }
     function pintaJugadores() {
       jug.innerHTML = "";
@@ -755,7 +882,7 @@ window.RAJuegosTablero = function (H) {
         var t = el("div", "tab-jug-nom"); t.appendChild(fichaHTML(i)); t.appendChild(el("strong", null, J.n + (J.cpu ? " 🤖" : "") + (op.sala && J.id === op.yo ? " (tú)" : ""))); d.appendChild(t);
         d.appendChild(el("p", "tab-dinero", J.fuera ? "Fuera" : J.d + " 🪙"));
         var mias = propsDe(s, i);
-        d.appendChild(el("p", "tab-mini", "🏡 " + mias.length + " · 🧠 " + (J.ok || 0) + " · 🔄 " + J.v + (J.sq ? " · 🏜️ " + J.sq : "")));
+        d.appendChild(el("p", "tab-mini", "🏡 " + mias.length + " · 🧠 " + (J.ok || 0) + " · 🔄 " + J.v + (J.sq ? " · " + (TB(s).recorrido ? "🔒 " : "🏜️ ") + J.sq : "")));
         var props = el("div", "tab-mis"); mias.sort(function (a, b) { return a - b; }).forEach(function (k) { var c = casilla(TB(s), k), sp = el("span", "tab-mi", c.ico + (prop(s, k).n ? iconoObra(s, prop(s, k).n) : "")); sp.style.setProperty("--g", c.color); sp.title = c.n; props.appendChild(sp); }); d.appendChild(props);
         var efs = Object.keys(J.ef).filter(function (k) { return J.ef[k] > 0; });
         if (efs.length) d.appendChild(el("p", "tab-efectos", efs.map(function (k) { var C = VENTAJAS[k] || DESVENTAJAS[k]; return C[0] + (J.ef[k] > 1 ? "×" + J.ef[k] : ""); }).join(" ")));
@@ -788,7 +915,7 @@ window.RAJuegosTablero = function (H) {
       propsDe(s, yo).filter(function (i) { return grupoCompleto(s, i, yo); }).forEach(function (i) {
         var c = casilla(TB(s), i), p = prop(s, i), f = el("div", "tab-obra-fila");
         f.appendChild(el("span", null, c.ico + " " + c.n + " " + (p.n ? iconoObra(s, p.n) : "")));
-        if (p.n < 2) { var b = boton((p.n ? "Subir a " + TB(s).construye[1] : TB(s).construye[0]) + " · " + costoObra(s, i) + " 🪙", "boton chico", function () { cerrarModal(); act({ a: "construye", c: i }); }); b.disabled = !puedeConstruir(s, i, yo); f.appendChild(b); }
+        if (p.n < 2) { var b = boton((p.n ? "Subir a " + TB(s).construye[1] : TB(s).construye[0]) + " · " + costoObra(s, i, yo) + " 🪙", "boton chico", function () { cerrarModal(); act({ a: "construye", c: i }); }); b.disabled = !puedeConstruir(s, i, yo); f.appendChild(b); }
         else f.appendChild(el("span", "constancia-dato", "Máximo"));
         mc.appendChild(f);
       });
@@ -849,7 +976,7 @@ window.RAJuegosTablero = function (H) {
         "Al pasar por la Salida cobras " + SALIDA + "; si contestas bien un reto, " + SALIDA * 2 + ".",
         "❓ Reto: contesta una pregunta y gana lo que diga la carta." + (s.tb === "ing" ? " En Inglés también hay retos de escuchar (eliges la oración) y de pronunciar." : ""),
         "🍀 Ventajas: te ayudan en los retos (pista, más tiempo, segunda oportunidad…). ⚡ Desventajas: te los complican.",
-        "🏜️ Sequía: pierdes 2 turnos o sales si contestas bien un reto. La carta Lluvia te saca gratis.",
+        "🚨 " + nombreCarcel(s) + ": pierdes 2 turnos o sales si contestas bien un reto. La Llave de salida te saca gratis.",
         "La partida dura " + s.vueltas + " vueltas. " + VICTORIAS.filter(function (v) { return s.vic[v[0]]; }).map(function (v) { return v[1]; }).join(". ") + "."
       ].forEach(function (t) { mc.appendChild(el("p", null, t)); });
     }
@@ -877,10 +1004,10 @@ window.RAJuegosTablero = function (H) {
       if (op.local && s.j.filter(function (x) { return !x.cpu; }).length > 1) accionZ.appendChild(el("p", "tab-pasa", FICHAS[s.j[quien].c] + " " + s.j[quien].n + ", te toca."));
       if (s.fase === "tirar") {
         if (J.sq) {
-          accionZ.appendChild(el("p", null, "🏜️ Estás en la Sequía (" + J.sq + (J.sq === 1 ? " turno" : " turnos") + " por perder)."));
+          accionZ.appendChild(el("p", null, "🚨 Estás en " + nombreCarcel(s) + " (" + J.sq + (J.sq === 1 ? " turno" : " turnos") + " por perder)."));
           var f = el("div", "fila-botones");
           f.appendChild(boton("❓ Contestar un reto para salir", "boton", function () { act({ a: "retoSequia" }); }));
-          if (J.ef.lluvia) f.appendChild(boton("🌧️ Usar Lluvia", "boton", function () { act({ a: "lluvia" }); }));
+          if (J.ef.lluvia) f.appendChild(boton("🗝️ Usar Llave de salida", "boton", function () { act({ a: "lluvia" }); }));
           f.appendChild(boton("Esperar", "boton-claro", function () { act({ a: "esperar" }); }));
           accionZ.appendChild(f); return;
         }
@@ -908,9 +1035,9 @@ window.RAJuegosTablero = function (H) {
       }
       if (s.fase === "subasta") return pintaSubasta(true);
       if (s.fase === "carta") {
-        var C = s.carta.t === "seq" ? ["🔥", "¡A la Sequía!", "Pierdes 2 turnos o sales contestando bien un reto."] : (s.carta.t === "ven" ? VENTAJAS : DESVENTAJAS)[s.carta.k];
+        var C = s.carta.t === "seq" ? ["🚨", casilla(TB(s), lugar(s, "vete")).n, "Vas a " + nombreCarcel(s) + ": pierdes 2 turnos o sales contestando bien un reto."] : (s.carta.t === "ven" ? VENTAJAS : DESVENTAJAS)[s.carta.k];
         var ct = el("div", "tab-carta " + (s.carta.t === "ven" ? "ven" : "des"));
-        ct.appendChild(el("p", "tab-carta-tipo", s.carta.t === "ven" ? "🍀 Ventaja" : s.carta.t === "seq" ? "🏜️ Sequía" : "⚡ Desventaja"));
+        ct.appendChild(el("p", "tab-carta-tipo", s.carta.t === "seq" ? "🚨 " + nombreCarcel(s) : (s.carta.t === "ven" ? "🍀 " : "⚡ ") + casilla(TB(s), lugar(s, s.carta.t)).n + (s.tb === "ing" ? (s.carta.t === "ven" ? " · ventaja" : " · desventaja") : "")));
         ct.appendChild(el("p", "tab-carta-ico", C[0])); ct.appendChild(el("p", "tab-carta-nom", C[1])); ct.appendChild(el("p", null, C[2] + (s.carta.x ? " (" + s.carta.x + ")" : "")));
         if (GUARDA[s.carta.k]) ct.appendChild(el("p", "constancia-dato", "Se guarda y se usa sola cuando toca."));
         accionZ.appendChild(ct);
@@ -936,7 +1063,7 @@ window.RAJuegosTablero = function (H) {
     function pintaPregunta() {
       var q = s.q, quita = arr(q.quita), listo = false, intentosVoz = 0, escuchas = 0;
       var caja = el("div", "tab-reto"); accionZ.appendChild(caja);
-      var titulo = q.m === "reto" ? "❓ Reto: " + RETOS[q.rc].d : q.m === "salida" ? "🏁 Reto de la Salida" : q.m === "sequia" ? "🏜️ Reto para salir de la Sequía" : "📝 Pregunta para comprar";
+      var titulo = q.m === "reto" ? "❓ " + (oracionesTab(s) ? RETOS[q.rc].n + ": " : "Reto: ") + RETOS[q.rc].d : q.m === "salida" ? "🏁 Reto de la Salida" : q.m === "sequia" ? "🚨 Reto para salir de " + nombreCarcel(s) : "📝 Pregunta para comprar";
       caja.appendChild(el("p", "papa-etiqueta", titulo + (q.av ? " · " + q.av : "")));
       var barra = el("div", "cuenta-barra tab-reloj"), lleno = el("span"); barra.appendChild(lleno); caja.appendChild(barra);
       var modo = q.k;
@@ -968,7 +1095,39 @@ window.RAJuegosTablero = function (H) {
         caja.appendChild(mic); caja.appendChild(est); caja.appendChild(oido);
         caja.appendChild(boton("🔊 Oír cómo se dice", "boton-claro chico", function () { habla(q.x); }));
         caja.appendChild(boton("Mejor escuchar (hay ruido)", "boton-claro chico", function () { modo = "esc"; caja.innerHTML = ""; dibujaOpciones(true); }));
-      } else dibujaOpciones(modo !== "op");
+      } else if (modo === "ordena") dibujaOrdena();
+      else dibujaOpciones(modo !== "op" && modo !== "tiempo");
+      function dibujaOrdena() {
+        caja.appendChild(el("p", "quiz-pregunta", "🧩 " + q.p));
+        caja.appendChild(el("p", "constancia-dato", "Toca las palabras en orden." + (q.otra ? " Te queda otro intento." : "")));
+        var meta = q.x.split(/\s+/), fijas = Math.min(q.fijas || 0, meta.length - 1), puestas = [], usadas = {};
+        var linea = el("div", "tab-ordena-linea"), banco = el("div", "tab-ordena-banco"); caja.appendChild(linea); caja.appendChild(banco);
+        var pre = meta.slice(0, fijas), fin = fijas >= 2 ? [meta[meta.length - 1]] : [];
+        if (fijas >= 2) pre = meta.slice(0, 1);
+        // Palabras que ya vienen puestas: la primera (y la última si son 2).
+        var resto = q.w.slice();
+        pre.concat(fin).forEach(function (x) { var k = resto.indexOf(x); if (k >= 0) resto.splice(k, 1); });
+        function dibuja() {
+          linea.innerHTML = ""; banco.innerHTML = "";
+          pre.forEach(function (x) { linea.appendChild(el("span", "tab-palabra fija", x)); });
+          puestas.forEach(function (k, n) { var b = boton(resto[k], "tab-palabra puesta", function () { if (listo) return; puestas.splice(n, 1); delete usadas[k]; dibuja(); }); linea.appendChild(b); });
+          for (var z = puestas.length; z < resto.length; z++) linea.appendChild(el("span", "tab-palabra hueco", "·"));
+          fin.forEach(function (x) { linea.appendChild(el("span", "tab-palabra fija", x)); });
+          resto.forEach(function (x, k) { if (usadas[k]) return; banco.appendChild(boton(x, "tab-palabra", function () { if (listo) return; puestas.push(k); usadas[k] = 1; dibuja(); })); });
+          rev.disabled = puestas.length < resto.length;
+        }
+        var fila = el("div", "fila-botones");
+        var rev = boton("✔️ Revisar", "boton", function () {
+          if (listo) return;
+          var frase = pre.concat(puestas.map(function (k) { return resto[k]; }), fin).join(" ");
+          var ok = norma(frase) === norma(q.x);
+          linea.classList.add(ok ? "correcta" : "incorrecta");
+          setTimeout(function () { responde(ok ? q.r : -2, ok); }, 500);
+        });
+        fila.appendChild(boton("↺ Borrar", "boton-claro", function () { if (listo) return; puestas = []; usadas = {}; dibuja(); }));
+        fila.appendChild(rev); caja.appendChild(fila);
+        dibuja();
+      }
       function dibujaOpciones(escucha) {
         if (escucha) {
           caja.appendChild(el("p", "quiz-pregunta", "🎧 Escucha y elige la oración que oíste."));
@@ -998,7 +1157,7 @@ window.RAJuegosTablero = function (H) {
       c.appendChild(el("p", "trivia-grande", "🏆 ¡Ganó " + G.n + "!"));
       c.appendChild(el("p", "constancia-dato", s.razon + "."));
       var ol = el("ol", "tab-podio");
-      s.rank.forEach(function (i) { var J = s.j[i], li = el("li"); li.style.setProperty("--jc", COLORES[J.c]); li.appendChild(el("strong", null, FICHAS[J.c] + " " + J.n)); li.appendChild(el("span", null, " · 🏡 " + propsDe(s, i).length + " · 🧠 " + (J.ok || 0) + " · 🪙 " + J.d + (J.fuera ? " · sin tlacos" : ""))); ol.appendChild(li); });
+      s.rank.forEach(function (i) { var J = s.j[i], li = el("li"); li.style.setProperty("--jc", COLORES[J.c]); li.appendChild(peonEl(J.c)); li.appendChild(el("strong", null, " " + J.n)); li.appendChild(el("span", null, " · 🏡 " + propsDe(s, i).length + " · 🧠 " + (J.ok || 0) + " · 🪙 " + J.d + (J.fuera ? " · sin tlacos" : ""))); ol.appendChild(li); });
       c.appendChild(ol);
       var humanos = s.j.filter(function (x) { return !x.cpu; });
       var yoI = op.local ? (humanos.length === 1 ? s.j.indexOf(humanos[0]) : -1) : yoIdx(s);
@@ -1067,5 +1226,5 @@ window.RAJuegosTablero = function (H) {
   if (H.fijaMateria) H.fijaMateria.tablero = function (n) { st.tb = MAT_TAB[n] || st.tb; };
   if (H.fijaNivel) H.fijaNivel.tablero = function (n) { st.nivel = n; };
   // Para las pruebas automáticas.
-  window.RATablero = { accion: accion, nuevoJuego: nuevoJuego, cpuDecide: cpuDecide, norm: norm, actor: actor, LAYOUT: LAYOUT };
+  window.RATablero = { accion: accion, nuevoJuego: nuevoJuego, cpuDecide: cpuDecide, norm: norm, actor: actor, LAYOUT: LAYOUT, casillas: function (id) { return casillas(tabPor(id)); }, RETOS: RETOS, VENTAJAS: VENTAJAS, DESVENTAJAS: DESVENTAJAS };
 };
