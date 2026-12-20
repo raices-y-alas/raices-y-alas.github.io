@@ -35,7 +35,7 @@
     var ks = clavesDeProgreso();
     ks.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
     // logros.js tiene su estado en memoria: lo reinicia para que no vuelva a guardar lo de antes.
-    if (window.RALogros && RALogros.reinicia) RALogros.reinicia();
+    if (window.RALogros && RALogros.reinicia) RALogros.reinicia(true);
     try { sessionStorage.setItem("rap-perfil-borrado", String(ks.length)); } catch (e) {}
     return ks.length;
   }
