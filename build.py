@@ -1055,6 +1055,57 @@ def dialogos_json():
     return _DIALOGOS
 
 
+# Ficha de cada juego para su mosaico y los filtros de juegos-menu.js:
+# materia (4 = las cuatro materias), qué practica (vocab | gram | oir | hablar | preg), con quién (solo | grupo | ambos),
+# minutos aproximados de una partida, si tiene niveles y palabras extra para buscar.
+JUEGO_FICHA = {
+    "reto": ("Varias materias", "preg", "solo", 3, False, "cuestionario quiz semanal"),
+    "frase": ("Inglés", "vocab oir", "solo", 5, True, "idiom expresiones frases"),
+    "repaso": ("Inglés", "gram oir hablar", "solo", 10, False, "examen ubicacion verbos pasado participio writing listening"),
+    "ruleta": ("4", "preg", "ambos", 10, True, "girar categorias"),
+    "gallina": ("4", "preg", "solo", 5, True, "calle granja"),
+    "escuadron": ("4", "preg", "solo", 5, True, "naves disparos"),
+    "defensa": ("4", "preg", "solo", 5, True, "meteoritos"),
+    "pesca": ("4", "preg", "solo", 3, True, "peces"),
+    "liebre": ("4", "preg", "solo", 5, True, "correr carrera sin fin"),
+    "carrera": ("4", "preg", "ambos", 5, True, "coches autos sala"),
+    "tablero": ("Inglés y ecología", "gram preg oir hablar", "ambos", 25, True, "grammarland tiempos verbales dados mesa"),
+    "duelo": ("4", "preg", "grupo", 5, False, "reto amigo versus"),
+    "memorama": ("4", "vocab", "solo", 4, True, "memoria parejas cartas"),
+    "palabra": ("4", "vocab", "solo", 4, True, "adivinar ortografia"),
+    "sopa": ("4", "vocab", "solo", 5, True, "buscar palabras letras"),
+    "ordena": ("Inglés", "gram", "solo", 5, True, "oraciones sentence orden estructura"),
+    "escribe": ("Inglés", "vocab", "solo", 5, True, "ortografia spelling escribir"),
+    "muro": ("Inglés", "hablar oir", "solo", 5, False, "speaking pronunciacion voz microfono"),
+    "conversa": ("Inglés", "hablar oir", "grupo", 10, False, "speaking dialogos situaciones equipo microfono"),
+    "pronuncia": ("Inglés", "hablar oir", "solo", 3, False, "speaking pronunciacion voz microfono"),
+    "cartas": ("Varias materias", "preg", "grupo", 15, False, "baraja sala"),
+    "papa": ("4", "vocab", "ambos", 5, False, "bomba palabras letra"),
+    "trivia": ("4", "preg", "grupo", 10, False, "maestro sala proyectar salon"),
+    "ahorcado": ("4", "vocab", "solo", 4, True, "letras adivinar"),
+    "ecuacion": ("Química", "preg", "solo", 8, True, "balanceo reacciones atomos"),
+    "clasifica": ("4", "preg", "solo", 3, False, "deslizar grupos"),
+    "dictado": ("Inglés", "oir", "solo", 10, True, "listening escribir escuchar"),
+    "dibuja": ("4", "vocab", "grupo", 15, False, "dibujar adivinar sala"),
+    "vof": ("4", "preg", "solo", 2, True, "true false rapido"),
+    "habla": ("Inglés", "hablar vocab", "solo", 5, False, "speaking pronunciacion microfono imagenes"),
+}
+PRACTICA = {"vocab": "vocabulario", "gram": "gramática y verbos", "oir": "escuchar", "hablar": "hablar", "preg": "preguntas de clase"}
+
+
+def juego_mosaico(k, ico, titulo, texto):
+    materia, practica, con, minutos, niveles, buscar = JUEGO_FICHA[k]
+    todas = materia == "4"
+    datos = [("4 materias" if todas else materia), f"≈ {minutos} min", {"solo": "Solo", "grupo": "Con otros", "ambos": "Solo o con otros"}[con]] + (["3 niveles"] if niveles else [])
+    objetivo = [PRACTICA[p] for p in practica.split()]
+    buscar += " " + " ".join(objetivo) + (" ingles quimica ecologia sustentable" if todas or materia == "Varias materias" else "")
+    estado = '<span id="reto-estado" class="reto-estado"></span>' if k == "reto" else ""
+    return (f'<a class="juego-tile juego-{k}" href="#{k}" data-p="{practica}" data-c="{con}" data-min="{minutos}" data-b="{esc(buscar)}">'
+            f'<span class="juego-ico" aria-hidden="true">{ico}</span><span><strong>{titulo}</strong><span>{texto}</span>'
+            f'<span class="juego-datos">{" · ".join(datos)}</span><span class="juego-datos">Practicas: {", ".join(objetivo)}</span></span>'
+            f'<b class="juego-ir" aria-hidden="true">Jugar ›</b>{estado}</a>')
+
+
 def construir_juegos(datos):
     datos = dict(datos)
     memo = []
@@ -1076,7 +1127,7 @@ def construir_juegos(datos):
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
     tiles = [
-        ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes. Mantén tu racha."),
+        ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes, con explicación si fallas."),
         ("frase", "💬", "Phrasal verb y modismo del día", "Uno nuevo de cada uno cada día, con audio, ejemplo y un mini reto de 6 preguntas."),
         ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 y repaso de verbos regulares e irregulares. Con constancia."),
         ("ruleta", "🎡", "Ruleta del saber", "Elige la temática, gira la ruleta y junta todas las semillas. Solo o contra otra persona."),
@@ -1107,7 +1158,7 @@ def construir_juegos(datos):
         ("vof", "⚡", "Verdadero o falso relámpago", "60 segundos para responder todas las que puedas. Las rachas valen doble."),
         ("habla", "🗣️", "Habla y gana", "Mira la imagen y dila en inglés con el micrófono."),
     ]
-    menu = "".join(f"""<a class="juego-tile juego-{k}" href="#{k}"><span class="juego-ico">{i}</span><span><strong>{t}</strong><span>{d}</span></span>{'<span id="reto-estado" class="reto-estado"></span>' if k == 'reto' else ''}</a>""" for k, i, t, d in tiles)
+    menu = "".join(juego_mosaico(*t) for t in tiles)
     contenido = f"""<section id="menu-juegos">
   {cabecera_foto("banner-juegos")}<section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tus récords se guardan en tu teléfono. Si tu maestro te dio una clave, entra para ganar cupones de puntos y llevar tu racha.</p>
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
@@ -1117,6 +1168,9 @@ def construir_juegos(datos):
   <div id="juegos-tema" class="juegos-tema"></div>
   <div id="juegos-libro" class="juegos-tema juegos-libro"></div>
   {juego_dia_html("")}
+  <div id="juegos-recientes" class="juegos-recientes" hidden></div>
+  <h2 class="juegos-h2">Elige un juego</h2>
+  <div id="juegos-filtros" class="juegos-filtros"></div>
   <div class="juegos-menu">{menu}</div>
 </section>
 <script>window.AUDIOS = {json.dumps(audios_ingles(), ensure_ascii=False, separators=(",", ":"))};</script><script src="voz.js?v={version('voz.js')}"></script>
@@ -1135,6 +1189,7 @@ def construir_juegos(datos):
 <script src="cartas.js?v={version('cartas.js')}"></script>
 <script src="papa-sala.js?v={version('papa-sala.js')}"></script>
 <script src="puntos.js?v={version('puntos.js')}"></script>
+<script src="juegos-menu.js?v={version('juegos-menu.js')}"></script>
 <script src="juegos.js?v={version('juegos.js')}"></script>"""
     (SALIDA / "juegos.html").write_text(
         pagina("Juegos", contenido, "", "Reto de la semana y juegos para repasar química, sustentabilidad, biología e inglés desde el celular."),

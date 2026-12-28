@@ -655,6 +655,22 @@ html.oscuro .hex:not(.revela):not(.bien):not(.cerca):not(.no) { color: var(--tin
 .res-desc { font-size: .88rem; color: var(--suave); }
 
 /* Papa caliente */
+.juego-tile[hidden] { display: none; }
+.juego-tile { flex-wrap: wrap; }
+.juego-tile > span:nth-child(2) { flex: 1 1 9rem; min-width: 0; }
+.juego-tile > span:nth-child(2) > .juego-datos { display: block; margin-top: .25rem; font-size: .8rem; font-weight: 600; }
+.juego-tile > span:nth-child(2) > .juego-datos + .juego-datos { margin-top: 0; font-weight: 400; }
+.juego-ir { margin-left: auto; color: var(--acento); white-space: nowrap; }
+.juego-reto .juego-ir { color: #fff; }
+.juegos-h2 { margin: 1.4rem 0 .5rem; }
+.juegos-filtros { margin-bottom: 1rem; }
+.juegos-filtros .chips { margin: .5rem 0; }
+.juegos-cuantos { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; min-height: 2.6rem; }
+.juegos-cuantos .nota-reco { margin: 0; }
+.juegos-recientes.oculto { display: none; }
+.juegos-recientes h2 { margin: 1.4rem 0 .5rem; }
+.juegos-rec { display: flex; flex-wrap: wrap; gap: .5rem; }
+.juegos-rec a { padding: .65rem .9rem; border-radius: 12px; background: var(--tarjeta); border: 1px solid var(--linea); color: var(--tinta); font-weight: 700; text-decoration: none; }
 .juego-papa .juego-ico { background: var(--fondo-calido); }
 .papa-config { background: var(--tarjeta); border-radius: 18px; padding: 1rem; box-shadow: 0 1px 3px #0001; }
 .papa-etiqueta { font-weight: 700; margin: .6rem 0 .2rem; color: var(--ct, var(--c)); }
