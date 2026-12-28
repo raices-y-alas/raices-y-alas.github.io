@@ -153,7 +153,7 @@
   function misiones(exp, caja) {
     var lista = (L.misiones || {})[exp] || [];
     if (!lista.length) { caja.hidden = true; return; }
-    caja.innerHTML = '<h3 class="lab-mis-titulo">🔮 Predice y comprueba</h3><p class="lab-nota">Primero elige lo que crees que va a pasar. Luego pruébalo en el simulador y revisa si le atinaste.</p>';
+    caja.innerHTML = '<h3 aria-level="2" class="lab-mis-titulo">🔮 Predice y comprueba</h3><p class="lab-nota">Primero elige lo que crees que va a pasar. Luego pruébalo en el simulador y revisa si le atinaste.</p>';
     lista.forEach(function (m, i) {
       var k = exp + "-" + i, d = el("div", "lab-mision");
       d.innerHTML = '<p class="lab-mis-p"><b>' + (i + 1) + '.</b> ' + esc(m.p) + '</p><div class="lab-mis-op"></div><p class="lab-mis-estado" aria-live="polite"></p><button type="button" class="lab-btn chico lab-mis-ver" hidden>Ya lo probé: ver la respuesta</button><div class="lab-mis-explica" hidden></div>';
@@ -244,7 +244,7 @@
         '  <p class="mz-lista" aria-live="polite">El vaso está vacío. Toca una sustancia para agregarla.</p>' +
         '  <div class="mz-botones"><button type="button" class="lab-btn claro" data-vacia>🚰 Vaciar el vaso</button><button type="button" class="lab-btn claro" data-pista>💡 Pista</button></div>' +
         '</div>' +
-        '<div class="mz-estante"><div class="chips mz-tabs" role="tablist"><button type="button" class="chip activo" data-g="cocina">🍳 Cocina</button><button type="button" class="chip" data-g="lab">⚗️ Laboratorio</button><button type="button" class="chip" data-g="indicador">🎨 Indicadores</button></div><div class="mz-frascos"></div></div>' +
+        '<div class="mz-estante"><div class="chips mz-tabs" role="group" aria-label="Estante"><button type="button" class="chip activo" data-g="cocina">🍳 Cocina</button><button type="button" class="chip" data-g="lab">⚗️ Laboratorio</button><button type="button" class="chip" data-g="indicador">🎨 Indicadores</button></div><div class="mz-frascos"></div></div>' +
         '</div>' +
         '<div class="mz-resultado" aria-live="polite" hidden></div>' +
         '<details class="mz-cuaderno"><summary>📓 Cuaderno de descubrimientos: <b class="mz-cuenta"></b></summary><ul class="mz-hallados"></ul></details>';
@@ -263,7 +263,7 @@
       }
       $$(".mz-tabs .chip", cont).forEach(function (b) {
         b.addEventListener("click", function () {
-          $$(".mz-tabs .chip", cont).forEach(function (x) { x.classList.toggle("activo", x === b); });
+          $$(".mz-tabs .chip", cont).forEach(function (x) { x.classList.toggle("activo", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
           estante(b.dataset.g);
         });
       });
@@ -313,14 +313,14 @@
         if (zona) {
           var nuevoI = hallazgo("ind-" + ind + "-" + zona);
           if (nuevoI || (S[id].indicador && !r)) {
-            mensajes.push('<div class="mz-tarjeta"><p class="mz-etq">' + (nuevoI ? "✨ Nuevo descubrimiento" : "Indicador") + '</p><h3>' + esc(IND[ind].nombre) + ' en ' + (zona === "acido" ? "un ácido" : "una base") + '</h3>' +
+            mensajes.push('<div class="mz-tarjeta"><p class="mz-etq">' + (nuevoI ? "✨ Nuevo descubrimiento" : "Indicador") + '</p><h3 aria-level="2">' + esc(IND[ind].nombre) + ' en ' + (zona === "acido" ? "un ácido" : "una base") + '</h3>' +
               '<p>El pH es de ' + fija(ph, 1) + ', así que el líquido es ' + zonaPh(ph) + '. ' + esc(S[estado.ids.filter(function (x) { return S[x].indicador === ind; })[0]].info) + '</p></div>');
             if (nuevoI && !r) suena("nuevo");
           }
         }
       }
       if (!mensajes.length) {
-        mensajes.push('<div class="mz-tarjeta mz-nada"><p class="mz-etq">Agregaste</p><h3>' + s.emoji + " " + esc(s.nombre) + ' <small>' + esc(s.formula) + '</small></h3><p>' + esc(s.info) + ' ' +
+        mensajes.push('<div class="mz-tarjeta mz-nada"><p class="mz-etq">Agregaste</p><h3 aria-level="2">' + s.emoji + " " + esc(s.nombre) + ' <small>' + esc(s.formula) + '</small></h3><p>' + esc(s.info) + ' ' +
           (estado.ids.length === 1 ? "Ahora agrega otra cosa y mira qué pasa." : "Por ahora no pasa nada que se vea. Prueba con otra sustancia.") + '</p></div>');
       }
       aviso(mensajes.join(""), r && r.efectos && r.efectos.humo ? "mz-peligro" : "");
@@ -335,7 +335,7 @@
       var f = r.efectos || {};
       return '<div class="mz-tarjeta' + (f.humo ? " peligro" : "") + '">' +
         '<p class="mz-etq">' + (nuevoH ? "✨ Nuevo descubrimiento" : "Ya lo habías descubierto") + ' · cambio ' + esc(r.tipo) + '</p>' +
-        '<h3>' + esc(r.titulo) + '</h3>' +
+        '<h3 aria-level="2">' + esc(r.titulo) + '</h3>' +
         '<p class="mz-ecuacion">' + esc(r.ecuacion) + '</p>' +
         '<p><b>Lo que ves:</b> ' + esc(r.ves) + '</p>' +
         '<p><b>¿Por qué pasa?</b> ' + esc(r.explica) + '</p>' +
@@ -511,7 +511,7 @@
         '<div class="gs-solo-embolo" hidden>' + control("🏋️ Pesas sobre el émbolo", "gs-p", 1, 8, 1, st.Pext) + '</div>' +
         '<div class="lab-acciones"><button type="button" class="lab-btn" data-anota>📝 Anotar medición</button><button type="button" class="lab-btn claro" data-borra>Borrar tabla</button></div>' +
         '</div></div>' +
-        '<div class="lab-tabla-caja"><div class="lab-graf-ejes">Gráfica: <select id="gs-y"><option value="P">Presión</option><option value="V">Volumen</option></select> contra <select id="gs-x"><option value="V">Volumen</option><option value="T">Temperatura</option><option value="n">Cantidad de gas</option><option value="iV">1 ÷ Volumen</option></select></div>' +
+        '<div class="lab-tabla-caja"><div class="lab-graf-ejes">Gráfica: <select id="gs-y" aria-label="Eje vertical"><option value="P">Presión</option><option value="V">Volumen</option></select> contra <select id="gs-x" aria-label="Eje horizontal"><option value="V">Volumen</option><option value="T">Temperatura</option><option value="n">Cantidad de gas</option><option value="iV">1 ÷ Volumen</option></select></div>' +
         '<canvas class="gs-graf" role="img" aria-label="Gráfica de tus mediciones"></canvas>' +
         '<div class="lab-tabla-scroll"><table class="lab-tabla"><thead><tr><th>#</th><th>P (atm)</th><th>V (L)</th><th>T (K)</th><th>n (mol)</th><th>Gas</th></tr></thead><tbody></tbody></table></div>' +
         '<p class="lab-nota">Anota varias mediciones cambiando una sola cosa a la vez. Así descubres las leyes de los gases: Boyle (P y V), Charles (V y T) y Gay-Lussac (P y T).</p></div>';
@@ -901,7 +901,7 @@
       $("[data-otra]", raiz).hidden = false;
     }
     function ficha(m) {
-      $(".fl-ficha", raiz).innerHTML = m ? '<h3>' + esc(m.metal) + ' <small>' + esc(m.sal) + '</small></h3><p>Flama <b>' + esc(m.nombre_color) + '</b>. Líneas principales: ' + m.lineas.join(", ") + ' nm.</p><p>' + esc(m.uso) + '</p>'
+      $(".fl-ficha", raiz).innerHTML = m ? '<h3 aria-level="2">' + esc(m.metal) + ' <small>' + esc(m.sal) + '</small></h3><p>Flama <b>' + esc(m.nombre_color) + '</b>. Líneas principales: ' + m.lineas.join(", ") + ' nm.</p><p>' + esc(m.uso) + '</p>'
         : '<p class="lab-nota">Sin sal, la flama del mechero es azul: el gas se quema completo. Ahora acerca una sal.</p>';
     }
     function pon(m) {
@@ -974,7 +974,7 @@
       raiz = cont;
       cont.innerHTML =
         '<div class="lab-dos">' +
-        '<div class="lab-sim de-sim"><div class="de-escala" aria-hidden="true"></div><div class="de-probeta" aria-label="Probeta"><div class="de-capas"></div><div class="de-objs"></div></div><p class="de-vacia lab-nota">La probeta está vacía. Vierte líquidos.</p></div>' +
+        '<div class="lab-sim de-sim"><div class="de-escala" aria-hidden="true"></div><div class="de-probeta" role="img" aria-label="Probeta con los líquidos y objetos que agregues"><div class="de-capas"></div><div class="de-objs"></div></div><p class="de-vacia lab-nota">La probeta está vacía. Vierte líquidos.</p></div>' +
         '<div class="lab-panel"><p class="lab-sub">1. Vierte líquidos (en el orden que quieras)</p><div class="de-liquidos"></div>' +
         '<p class="lab-sub">2. Suelta objetos</p><div class="de-objetos"></div>' +
         '<div class="lab-acciones"><button type="button" class="lab-btn claro" data-vacia>🚰 Vaciar la probeta</button></div>' +

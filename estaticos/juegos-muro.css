@@ -44,7 +44,7 @@
 .muro-paso { border-top: 1px solid var(--m-borde); padding-top: .6rem; margin-top: .8rem; text-align: center; }
 .muro-paso .papa-etiqueta { text-align: left; }
 .muro-paso .fila-botones { justify-content: center; }
-.mpron .muro-mic { width: 5.2rem; height: 5.2rem; border-radius: 50%; border: 0; margin: .4rem auto; display: grid; place-items: center; font-size: 2.1rem; background: var(--azul, var(--acento)); color: #fff; cursor: pointer; box-shadow: 0 4px 14px #0003; }
+.mpron .muro-mic { width: 5.2rem; height: 5.2rem; border-radius: 50%; border: 0; margin: .4rem auto; display: grid; place-items: center; font-size: 2.1rem; background: var(--azul, var(--acento)); color: var(--sobre-acento); cursor: pointer; box-shadow: 0 4px 14px #0003; }
 .mpron .muro-mic.activo { background: var(--m-mal); animation: muro-late 1.1s infinite; }
 @keyframes muro-late { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--m-mal) 55%, transparent); } 50% { box-shadow: 0 0 0 14px transparent; } }
 html.sin-anim .mpron .muro-mic.activo { animation: none; }

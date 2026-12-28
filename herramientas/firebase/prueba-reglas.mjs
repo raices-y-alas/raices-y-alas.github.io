@@ -13,10 +13,10 @@ const now = Date.now(), PIN = 'a'.repeat(64), IMG = 'data:image/jpeg;base64,xx';
 const semilla = () => ({
   salas: { ABCD: { tipo: 'papa', j: { u1: 1 } } },
   clases: {
-    ABCDE: { abierta: true, titulo: 'x', actividad: { juego: 'sopa', t: now }, equipos: { modo: 'elige', n: 3 },
+    ABCDE: { abierta: true, creado: now, titulo: 'x', actividad: { juego: 'sopa', t: now }, equipos: { modo: 'elige', n: 3 },
       alumnos: { u1: { n: 'Ana' }, u2: { n: 'Bo', e: 1 } }, resultados: { r1: { n: 'Ana', j: 'sopa', r: 'ok', t: now } } },
-    CERRA: { abierta: false, equipos: { n: 2 }, alumnos: { u1: { n: 'Ana' } } },
-    AZARR: { abierta: true, equipos: { modo: 'azar', n: 2 }, alumnos: { u1: { n: 'Ana' } } } },
+    CERRA: { abierta: false, creado: now, equipos: { n: 2 }, alumnos: { u1: { n: 'Ana' } } },
+    AZARR: { abierta: true, creado: now, equipos: { modo: 'azar', n: 2 }, alumnos: { u1: { n: 'Ana' } } } },
   puntos: {
     parcial: { n: 'P1', desde: now }, parciales: { x: { n: 'P0', desde: 1 } },
     claves: { ANA27: { n: 'Ana', g: 'A', p: true }, BEN12: { n: 'Ben', g: 'A' }, CIA33: { n: 'Cia' } },
@@ -37,7 +37,7 @@ const semilla = () => ({
 const USERS = [null, 'u1', 'u2', 'u3', DOC];
 const LECTURAS = ['salas', 'salas/ABCD', 'clases', 'clases/ABCDE', 'clases/ABCDE/abierta', 'clases/ABCDE/actividad', 'clases/ABCDE/equipos',
   'clases/ABCDE/alumnos', 'clases/ABCDE/alumnos/u1', 'clases/ABCDE/alumnos/u2/e', 'clases/ABCDE/resultados', 'puntos', 'puntos/parcial', 'puntos/parciales',
-  'puntos/claves', 'puntos/claves/ANA27', 'puntos/pins/ANA27', 'puntos/sesiones/ANA27', 'puntos/sesiones/ANA27/u1', 'puntos/dias/ANA27', 'puntos/dias/BEN12',
+  'puntos/claves', 'puntos/claves/ANA27', 'puntos/claves/ANA27/p', 'puntos/intentos/ANA27', 'puntos/pins/ANA27', 'puntos/sesiones/ANA27', 'puntos/sesiones/ANA27/u1', 'puntos/dias/ANA27', 'puntos/dias/BEN12',
   'puntos/cupones/ANA27', 'puntos/constancias/ANA27', 'puntos/errores/ANA27', 'puntos/misiones', 'puntos/perfil/ANA27', 'puntos/tienda/ANA27',
   'puntos/entregas/ANA27', 'puntos/entregas/ANA27/e1234567890123', 'puntos-img/ANA27', 'puntos-img/ANA27/e1234567890123', 'puntos-img/BEN12',
   'publicados', 'publicados/pabcdef1', 'publicados-img/pabcdef1/m'];
@@ -149,5 +149,5 @@ for (const u of USERS) for (const [op, p, v] of W) etiquetas.push(`${u} ${op} ${
 let dif = 0, permitidos = 0;
 a.forEach((x, i) => { if (x === 'ok') permitidos++; if (x !== b[i]) { dif++; console.log('DIFERENTE:', etiquetas[i], 'viejas=', x, 'nuevas=', b[i]); } });
 console.log(`casos: ${a.length}, permitidos (viejas): ${permitidos}, diferencias: ${dif}`);
-fs.writeFileSync('/tmp/fbtest/detalle.txt', etiquetas.map((e, i) => `${a[i]} ${b[i]} ${e}`).join('\n'));
+fs.writeFileSync('/tmp/detalle-reglas.txt', etiquetas.map((e, i) => `${a[i]} ${b[i]} ${e}`).join('\n'));
 process.exit(0);

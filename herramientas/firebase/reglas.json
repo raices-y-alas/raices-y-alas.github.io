@@ -1,6 +1,8 @@
 {
   "rules": {
     "salas": {
+      ".read": "auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3'",
+      ".write": "auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3'",
       "$codigo": {
         ".read": "auth != null",
         ".write": "auth != null",
@@ -18,14 +20,14 @@
         "alumnos": {
           "$a": {
             ".read": "auth.uid === $a",
-            ".write": "auth.uid === $a && data.parent().parent().child('abierta').val() === true",
+            ".write": "auth.uid === $a && root.child('clases/' + $c).child('abierta').val() === true && (root.child('clases/' + $c).child('creado').val() > now - 43200000 || root.child('clases/' + $c).child('reab').val() > now - 43200000)",
             ".validate": "newData.hasChild('n') && (newData.child('e').val() === data.child('e').val() || auth.uid === 'vofsShErBLN1wYBOOTzCBnqglRC3' || (!data.child('e').exists() && data.parent().parent().child('equipos/modo').val() === 'elige' && newData.child('e').isNumber() && newData.child('e').val() >= 0 && newData.child('e').val() < data.parent().parent().child('equipos/n').val()))",
             "n": { ".validate": "newData.isString() && newData.val().length <= 40" }
           }
         },
         "resultados": {
           "$r": {
-            ".write": "auth != null && !data.exists() && data.parent().parent().child('abierta').val() === true",
+            ".write": "auth != null && !data.exists() && root.child('clases/' + $c).child('abierta').val() === true && (root.child('clases/' + $c).child('creado').val() > now - 43200000 || root.child('clases/' + $c).child('reab').val() > now - 43200000)",
             ".validate": "newData.hasChildren(['n', 'j', 'r', 't'])",
             "n": { ".validate": "newData.isString() && newData.val().length <= 40" }
           }
@@ -43,9 +45,9 @@
       },
       "claves": {
         "$c": {
-          ".read": "auth != null",
+          ".read": "root.child('puntos/sesiones/' + $c + '/' + auth.uid).exists()",
           ".validate": "$c.matches(/^[A-Z]{2,4}[0-9X][0-9]{1,2}$/) && newData.hasChild('n')",
-          "p": { ".write": "auth != null && newData.val() === true && newData.parent().parent().parent().child('pins/' + $c).exists()" },
+          "p": { ".read": "auth != null", ".write": "auth != null && newData.val() === true && newData.parent().parent().parent().child('pins/' + $c).exists()" },
           "n": { ".validate": "newData.isString() && newData.val().length <= 40" }
         }
       },
@@ -55,11 +57,19 @@
           ".validate": "newData.isString() && newData.val().length === 64"
         }
       },
+      "intentos": {
+        "$c": {
+          ".write": "auth != null && newData.exists() && root.child('puntos/claves/' + $c).exists()",
+          ".validate": "newData.hasChildren(['h', 'i', 'n', 't']) && newData.child('t').val() === now && ((newData.child('n').val() === 1 && newData.child('i').val() === now && (!data.exists() || data.child('i').val() < now - 3600000)) || (data.exists() && newData.child('i').val() === data.child('i').val() && data.child('i').val() >= now - 3600000 && newData.child('n').val() === data.child('n').val() + 1 && newData.child('n').val() <= 10))",
+          "h": { ".validate": "newData.isString() && newData.val().length === 64" },
+          "$otro": { ".validate": "$otro === 'i' || $otro === 'n' || $otro === 't'" }
+        }
+      },
       "sesiones": {
         "$c": {
           "$s": {
             ".read": "auth.uid === $s",
-            ".write": "auth.uid === $s && (!newData.exists() || newData.val() === newData.parent().parent().parent().child('pins/' + $c).val())"
+            ".write": "auth.uid === $s && (!newData.exists() || (newData.val() === newData.parent().parent().parent().child('pins/' + $c).val() && root.child('puntos/intentos/' + $c + '/h').val() === newData.val() && root.child('puntos/intentos/' + $c + '/t').val() > now - 120000 && root.child('puntos/claves/' + $c + '/baja').val() !== true))"
           }
         }
       },

@@ -303,7 +303,7 @@ def pie_html(base):
     """Pie del diseño editorial: marca, enlaces y créditos."""
     enlaces = "".join(f'<a href="{base}{h}">{t}</a>' for h, t in (
         ("trabajos.html", "Trabajos"), ("juegos.html", "Juegos"), ("material.html", "Material"),
-        ("glosario.html", "Glosario"), ("acerca.html", "Acerca")))
+        ("glosario.html", "Glosario"), ("acerca.html", "Acerca"), ("privacidad.html", "Privacidad")))
     return f"""<footer class="pie ed-pie">
   <a class="ed-pie-marca" href="{base}index.html">{SITIO['nombre']}</a>
   <span class="ed-raya" aria-hidden="true"></span>
@@ -359,6 +359,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 {extra}<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
 {css_ed}</head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra">
   <a class="marca" href="{base}index.html"><span class="marca-nombre">{SITIO['nombre']}</span><span class="marca-lema">{SITIO['lema']}</span></a>
   <nav class="menu" aria-label="Menú principal">
@@ -378,7 +379,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
   </div>
   <div id="panel-acc" class="panel-acc" role="dialog" aria-label="Accesibilidad" hidden></div>
 </header>
-<main>
+<main id="contenido" tabindex="-1">
 {contenido}
 </main>
 {pie}
@@ -770,6 +771,7 @@ def construir_noticias(noticias):
     lista = "".join(noticia_html(n, grande=False) for n in noticias) or "<p>Todavía no hay noticias.</p>"
     contenido = f"""{cabecera_foto("banner-noticias")}<section class="autor"><h1>Noticias</h1>
   <p>Cada semana, una noticia del mundo académico y escolar que vale la pena conocer.</p></section>
+<h2 class="solo-lector">Todas las noticias</h2>
 <div class="lista-noticias">{lista}</div>"""
     (SALIDA / "noticias.html").write_text(pagina("Noticias", contenido, "", "Noticias de educación, becas y logros de estudiantes en México, explicadas en corto para alumnos de preparatoria y universidad."), encoding="utf-8")
 
@@ -2044,7 +2046,7 @@ def construir_laboratorio(datos):
     secciones = "".join(
         f'<section class="lab-exp" id="lab-{esc(e["id"])}" data-exp="{esc(e["id"])}" hidden>'
         f'<a class="lab-volver" href="#">← Todos los experimentos</a>'
-        f'<h2>{e["emoji"]} {esc(e["nombre"])}</h2><p>{esc(e["texto"])}</p>'
+        f'<h2 aria-level="1">{e["emoji"]} {esc(e["nombre"])}</h2><p>{esc(e["texto"])}</p>'
         f'<div class="lab-zona"></div><div class="lab-misiones"></div></section>'
         for e in exps)
     datos_js = {k: datos.get(k) for k in ("sustancias", "reacciones", "flama", "densidad", "gases", "misiones")}
@@ -2395,6 +2397,7 @@ def construir_muro(trabajos):
 <div class="inicio">
   <section class="muro" aria-label="Publicaciones">
     <div class="filtros" aria-label="Filtros">{filtros}</div>
+    <h2 class="solo-lector">Publicaciones</h2>
     <p class="conteo" id="conteo"></p>
     <div class="feed" id="rejilla">
 {posts}
@@ -2501,6 +2504,7 @@ def construir_autores(trabajos):
   <h1>{esc(autor)}</h1>
   <p>{n} trabajo{'s' if n != 1 else ''} publicado{'s' if n != 1 else ''} en {SITIO['nombre']}.</p>
 </section>
+<h2 class="solo-lector">Publicaciones</h2>
 <section class="rejilla">{tarjetas}</section>"""
         (SALIDA / "autores" / f"{slug(autor)}.html").write_text(
             pagina(autor, contenido, base, f"Trabajos de {autor} en {SITIO['nombre']}."), encoding="utf-8"

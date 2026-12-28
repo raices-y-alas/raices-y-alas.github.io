@@ -75,6 +75,7 @@ window.RANube = (function () {
     escuchar: function (c, cb) { var f = function (e) { if (e.data === c) cb(lLee(c)); }; if (canal) canal.addEventListener("message", f); setTimeout(function () { cb(lLee(c)); }); return function () { if (canal) canal.removeEventListener("message", f); }; },
     borrar: function (c) { localStorage.removeItem("ra-clase-local-" + c); if (canal) canal.postMessage(c); return Promise.resolve(); },
     abrir: function (c, si) { var v = lLee(c); v.abierta = si; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
+    escucharAbierta: function (c, cb) { var f = function (e) { if (e.data === c) { var v = lLee(c); cb(!!(v && v.abierta)); } }; if (canal) canal.addEventListener("message", f); setTimeout(function () { f({ data: c }); }); return function () { if (canal) canal.removeEventListener("message", f); }; },
     // Torneo por equipos: el alumno se anota en clases/<C>/alumnos/<id> y el docente le pone equipo (e).
     unirme: function (c, n) { var id = sessionStorage.getItem("ra-id-local") || ("L" + Math.random().toString(36).slice(2, 8)); sessionStorage.setItem("ra-id-local", id); var v = lLee(c); if (!v) return Promise.reject(new Error("no existe")); v.alumnos = v.alumnos || {}; v.alumnos[id] = Object.assign({}, v.alumnos[id], { n: n, t: Date.now() }); lGuarda(c, v); return Promise.resolve(id); },
     eligeEquipo: function (c, e) { var id = sessionStorage.getItem("ra-id-local"), v = lLee(c); if (!v || !id || !v.alumnos || !v.alumnos[id]) return Promise.reject(new Error("no")); v.alumnos[id].e = e; lGuarda(c, v); setTimeout(function () { canal && canal.dispatchEvent(new MessageEvent("message", { data: c })); }); return Promise.resolve(); },
@@ -105,7 +106,14 @@ window.RANube = (function () {
       return function () { vivo = false; if (quitar) quitar(); };
     },
     borrar: function (c) { return conectar().then(function (N) { return N.F.remove(N.F.ref(N.db, "clases/" + c)); }); },
-    abrir: function (c, si) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/abierta"), si); }); },
+    // reab = hora en que se volvió a abrir: las reglas solo aceptan alumnos durante 12 h desde que se creó o se reabrió la clase.
+    abrir: function (c, si) { return conectar().then(function (N) { return N.F.update(N.F.ref(N.db, "clases/" + c), si ? { abierta: true, reab: Date.now() } : { abierta: false }); }); },
+    // Avisa al alumno cuando el docente cierra o borra la clase (para dejar de mandar presencia).
+    escucharAbierta: function (c, cb) {
+      var quitar = null, vivo = true;
+      conectar().then(function (N) { if (vivo) quitar = N.F.onValue(N.F.ref(N.db, "clases/" + c + "/abierta"), function (x) { cb(x.val() === true); }, function () {}); }).catch(function () {});
+      return function () { vivo = false; if (quitar) quitar(); };
+    },
     unirme: function (c, n) { return conectar().then(function (N) { return N.F.update(N.F.ref(N.db, "clases/" + c + "/alumnos/" + N.uid), { n: n, t: Date.now() }).then(function () { return N.uid; }); }); },
     eligeEquipo: function (c, e) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "clases/" + c + "/alumnos/" + N.uid + "/e"), e); }); },
     equipos: function (c, cambios) { return conectar().then(function (N) { return N.F.update(N.F.ref(N.db, "clases/" + c), cambios); }); },
@@ -183,17 +191,37 @@ window.RANube = (function () {
     get: function (r) { return conectar().then(function (N) { return N.F.get(N.F.ref(N.db, "puntos-img/" + r)).then(function (x) { return x.val(); }); }); },
     put: function (r, v) { return conectar().then(function (N) { return N.F.set(N.F.ref(N.db, "puntos-img/" + r), v); }); }
   };
+  // { h: huella, i: inicio de la hora, n: intentos en esa hora, t }. No se puede leer, así que primero prueba a empezar
+  // una hora nueva y, si no, a sumar uno. Con las reglas anteriores no existe la ruta: se sigue sin contar.
+  function anotaIntento(c, h) {
+    if (local) return Promise.resolve(true);
+    return conectar().then(function (N) {
+      var r = N.F.ref(N.db, "puntos/intentos/" + c), T = { ".sv": "timestamp" }, mas = { ".sv": { increment: 1 } };
+      return N.F.set(r, { h: h, i: T, n: 1, t: T }).then(function () { return true; }, function () {
+        return N.F.update(r, { h: h, n: mas, t: T }).then(function () { return true; }, function () { return false; });
+      });
+    });
+  }
   var puntos = {
     ahora: ahora,
     parcial: function () { return BD.get("parcial"); },
     ponParcial: function (v) { return uno("parcial", v); },
     // Alumno
-    cuenta: function (c) { return BD.get("claves/" + c); },
+    // El nombre de una clave solo lo lee quien ya entró con su PIN. Antes de entrar solo se sabe si existe (p: true | false).
+    cuenta: function (c) {
+      return BD.get("claves/" + c).catch(function (er) {
+        if (!/permission/i.test(String(er && (er.code || er.message)))) throw er;
+        return BD.get("claves/" + c + "/p").then(function (p) { return p == null ? null : { p: p === true, oculta: true }; });
+      });
+    },
     entrar: function (c, pin, primera) {
       return Promise.all([huella(c, pin), BD.uid()]).then(function (r) {
         var o = {}; o["sesiones/" + c + "/" + r[1]] = r[0];
         if (primera) { o["pins/" + c] = r[0]; o["claves/" + c + "/p"] = true; }
-        return BD.upd(o);
+        // Cada intento se anota antes (puntos/intentos/<CLAVE>): máximo 10 por hora, para que nadie adivine un PIN probando.
+        return anotaIntento(c, r[0]).then(function (pudo) {
+          return BD.upd(o).catch(function (er) { er = er instanceof Error ? er : new Error(String(er)); er.sinIntentos = !pudo; throw er; });
+        });
       });
     },
     salir: function (c) { return BD.uid().then(function (u) { return uno("sesiones/" + c + "/" + u, null); }); },
@@ -229,8 +257,8 @@ window.RANube = (function () {
     alta: function (lista) { var o = {}; lista.forEach(function (a) { o["claves/" + a.c] = { n: a.n, g: a.g, ci: a.ci || "", p: false }; }); return BD.upd(o); },
     // Cambios del docente en las claves (grupo, ciclo, baja, historial). cambios = { "claves/ANA27/g": "Inglés IV A", ... }
     cambia: function (cambios) { return BD.upd(cambios); },
-    restablece: function (c) { var o = {}; o["pins/" + c] = null; o["sesiones/" + c] = null; o["claves/" + c + "/p"] = false; return BD.upd(o); },
-    borra: function (c) { var o = {}; ["claves", "pins", "sesiones", "dias", "cupones", "constancias", "errores", "perfil", "tienda", "entregas"].forEach(function (k) { o[k + "/" + c] = null; }); return BD.upd(o).then(function () { return IMG.put(c, null).catch(function () {}); }); },
+    restablece: function (c) { var o = {}; o["intentos/" + c] = null; o["pins/" + c] = null; o["sesiones/" + c] = null; o["claves/" + c + "/p"] = false; return BD.upd(o); },
+    borra: function (c) { var o = {}; ["claves", "pins", "sesiones", "intentos", "dias", "cupones", "constancias", "errores", "perfil", "tienda", "entregas"].forEach(function (k) { o[k + "/" + c] = null; }); return BD.upd(o).then(function () { return IMG.put(c, null).catch(function () {}); }); },
     canjea: function (c, k, si) { return uno("cupones/" + c + "/" + k + "/c", si ? ahora() : null); }
   };
   // Salas de juego multijugador (salas/<CÓDIGO>): cartas y papa caliente.
@@ -316,5 +344,14 @@ window.RANube = (function () {
     borra: function (id) { return cargar().then(function (B) { var o = {}; o["publicados/" + id] = null; o["publicados-img/" + id] = null; return B.F.update(B.F.ref(B.db), o); }); }
   };
 
-  return { conectar: conectar, ahora: function () { return ahora(); }, codigo: codigo, clase: clase, local: local, salas: salas, docente: docente, puntos: puntos, publicados: publicados };
+  // Salas viejas (salas/<CÓDIGO>): solo el docente puede ver la lista y borrarlas (panel → Datos y privacidad).
+  var limpiaSalas = local ? {
+    lista: function () { var o = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^ra-sala-[A-Z]{4}$/.test(k)) { try { o[k.slice(8)] = JSON.parse(localStorage.getItem(k)); } catch (e) {} } } return Promise.resolve(o); },
+    borra: function (l) { l.forEach(function (c) { localStorage.removeItem("ra-sala-" + c); }); return Promise.resolve(); }
+  } : {
+    lista: function () { return conectar().then(function (N) { return N.F.get(N.F.ref(N.db, "salas")).then(function (x) { return x.val() || {}; }); }); },
+    borra: function (l) { return conectar().then(function (N) { var o = {}; l.forEach(function (c) { o[c] = null; }); return N.F.update(N.F.ref(N.db, "salas"), o); }); }
+  };
+
+  return { limpiaSalas: limpiaSalas, conectar: conectar, ahora: function () { return ahora(); }, codigo: codigo, clase: clase, local: local, salas: salas, docente: docente, puntos: puntos, publicados: publicados };
 })();

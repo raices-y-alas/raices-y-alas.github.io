@@ -80,13 +80,13 @@
 .es-traduccion { margin: .4rem 0 .8rem; color: var(--suave); }
 .es-traduccion summary { cursor: pointer; font-weight: 700; }
 .es-acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
-.es-leido[aria-pressed="true"] { background: var(--verde-texto, #2b8a3e) !important; border-color: var(--verde-texto, #2b8a3e) !important; color: #fff !important; }
+.es-leido[aria-pressed="true"] { background: var(--verde-texto, #2b8a3e) !important; border-color: var(--verde-texto, #2b8a3e) !important; color: var(--sobre-acento) !important; }
 html.es-grande .es-escuchar { font-size: 1.1rem; padding: .8rem 1.4rem; background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
 .es-pregunta { margin-top: 1rem; padding: .9rem 1rem; border-radius: var(--radio); background: var(--tinte); }
 .es-pregunta-titulo { margin: 0 0 .3rem; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--acento); }
 .es-ops { display: grid; gap: .4rem; }
 .es-op { font: inherit; text-align: left; padding: .6rem .8rem; min-height: 44px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); border-radius: var(--radio); cursor: pointer; }
-.es-op.ok { background: #2b8a3e; border-color: #2b8a3e; color: #fff; }
+.es-op.ok { background: #237a34; border-color: #237a34; color: #fff; }
 .es-op.mal { background: #c92a2a; border-color: #c92a2a; color: #fff; }
 .es-explica { margin: .6rem 0 0; }
 .es-navega { display: none; justify-content: space-between; gap: .5rem; margin-top: 1rem; }
@@ -165,9 +165,8 @@ html.sin-anim .es-panel, html.sin-anim .es-clase.una-parte .es-parte.actual { an
 .gr-formula td { font-weight: 700; }
 .gr-errores { list-style: none; padding: 0; display: grid; gap: .5rem; }
 .gr-errores li { display: grid; gap: .1rem; padding: .5rem .7rem; border-radius: var(--radio); background: var(--tinte); }
-.gr-mal { color: #c92a2a; text-decoration: line-through; text-decoration-thickness: 1px; }
-.gr-bien { color: #2b8a3e; font-weight: 700; }
-html.oscuro .gr-mal { color: #ff8787; } html.oscuro .gr-bien { color: #8ce99a; }
+.gr-mal { color: var(--mal); text-decoration: line-through; text-decoration-thickness: 1px; }
+.gr-bien { color: var(--bien); font-weight: 700; }
 .gr-errores small { color: var(--suave); }
 .gr-prueba { margin-top: 1rem; padding: .7rem .9rem; border-radius: var(--radio); border: 1px dashed var(--acento); }
 .gr-prueba summary { cursor: pointer; font-weight: 800; }
@@ -181,7 +180,7 @@ html.oscuro .gr-mal { color: #ff8787; } html.oscuro .gr-bien { color: #8ce99a; }
 .tj-fila { margin: .5rem 0; }
 .tj-progreso { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0 .6rem; font-size: .9rem; }
 .tj-barra { flex: 1 1 160px; height: 10px; border-radius: 99px; background: var(--tinte); overflow: hidden; }
-.tj-barra span { display: block; height: 100%; background: #2b8a3e; transition: width .3s; }
+.tj-barra span { display: block; height: 100%; background: #237a34; transition: width .3s; }
 .tj-zona { margin: .6rem 0 1rem; }
 .tj-carta {
   display: grid; place-items: center; min-height: 230px; max-width: 520px; margin: 0 auto; padding: 1.4rem; cursor: pointer; text-align: center;
@@ -202,7 +201,7 @@ html.anima .tj-carta.volteada .tj-atras { animation: es-entra .25s ease-out; }
 .tj-botones[hidden] { display: none; }
 .tj-botones button { font: inherit; font-weight: 800; min-height: 52px; border-radius: var(--radio); cursor: pointer; border: 2px solid; }
 .tj-otra { background: var(--tarjeta); color: #b35c00; border-color: #e8890c !important; }
-.tj-sabe { background: #2b8a3e; color: #fff; border-color: #2b8a3e !important; }
+.tj-sabe { background: #237a34; color: #fff; border-color: #2b8a3e !important; }
 .tj-quedan { text-align: center; font-size: .85rem; color: var(--suave); }
 .tj-lista-caja { overflow-x: auto; }
 .tj-lista { border-collapse: collapse; width: 100%; }

@@ -80,6 +80,7 @@
     g2.appendChild(tarjeta("📊", "Estadísticas por alumno", "Todo lo que ha hecho cada alumno en todas tus clases, con descarga para Excel.", "#estadisticas"));
     g2.appendChild(tarjeta("🎟", "Alumnos, cupones y rachas", "Claves de alumno, cupones de puntos, misiones, entregas de trabajos y reportes en PDF.", "#puntos"));
     g2.appendChild(tarjeta("📰", "Subir trabajos al sitio", "Publica escritos, carteles y proyectos sin tocar código.", "#trabajos"));
+    g2.appendChild(tarjeta("🔐", "Datos y privacidad", "Qué se guarda de tus alumnos y cómo borrar las clases y salas que ya no necesitas.", "#datos"));
 
     var mis = lee("mis-clases", []);
     if (mis.length) {
@@ -127,7 +128,7 @@
     gp.appendChild(tarjeta("📺", "Marcador de juegos", "Código para entrar, ranking y lo último que terminaron.", "#grande/" + c));
     act.caja.insertBefore(tarjeta("🎯", "¿Trivia en vivo para todos?", "Ábrela aquí: se proyecta y a los alumnos de esta clase les aparece sola.", triviaHref(c), "chica"), act.caja.children[1] || null);
     cab.appendChild(el("p", null, "Cargando…"));
-    var ultimo = null, cada = setInterval(function () { if (ultimo && tab === "mon") pintaMonitor(monCuerpo, ultimo, c, {}); }, 15000);
+    var finArmado = 0, ultimo = null, cada = setInterval(function () { if (ultimo && tab === "mon") pintaMonitor(monCuerpo, ultimo, c, {}); }, 15000);
     var q = N.clase.escuchar(c, function (s) {
       if (!s) { cab.innerHTML = ""; cab.appendChild(el("p", "quiz-explica mal", "No encontré la clase " + c + " o no es de tu cuenta.")); return; }
       ultimo = s;
@@ -135,7 +136,7 @@
       act.muestra(s.actividad); eqs.muestra(s);
       var izq = el("div");
       izq.appendChild(el("p", "papa-etiqueta", s.titulo || "Clase"));
-      izq.appendChild(el("p", "nota-reco", s.abierta ? "Los alumnos entran a Juegos → «🏫 ¿Estás en clase?» y escriben este código." : "El registro está cerrado: ya no se reciben resultados."));
+      izq.appendChild(el("p", "nota-reco", s.abierta ? "🟢 Clase activa. Los alumnos entran a Juegos → «🏫 ¿Estás en clase?» y escriben este código. Al terminarla sus celulares dejan de avisarte; si se te olvida, caduca sola a las 12 horas." : "⚪ Clase terminada: ya no llegan resultados ni se ve qué hacen. Si la vuelves a abrir, los alumnos escriben otra vez el código."));
       cab.appendChild(izq);
       cab.appendChild(el("p", "cartas-codigo", c));
       var r = resumenMonitor(s);
@@ -144,9 +145,14 @@
 
       var res = Object.keys(s.resultados || {}).map(function (k) { return s.resultados[k]; }).sort(function (a, b) { return b.t - a.t; });
       var fila = el("div", "fila-botones");
-      var ab = el("button", "boton-claro", s.abierta ? "Cerrar registro" : "Volver a abrir");
-      ab.onclick = function () { ab.disabled = true; N.clase.abrir(c, !s.abierta); };
-      fila.appendChild(ab);
+      // «Terminar clase» siempre a la vista, con un segundo toque para confirmar (la pantalla se redibuja sola con cada aviso).
+      var arma = Date.now() < finArmado;
+      var ab = el("button", "boton-claro chico" + (arma ? " armado" : ""), s.abierta ? (arma ? "¿Terminar? Toca otra vez" : "🏁 Terminar clase") : "Volver a abrir");
+      ab.onclick = function () {
+        if (s.abierta && Date.now() >= finArmado) { finArmado = Date.now() + 5000; ab.textContent = "¿Terminar? Toca otra vez"; ab.classList.add("armado"); return; }
+        finArmado = 0; ab.disabled = true; N.clase.abrir(c, !s.abierta).catch(function () { ab.disabled = false; ab.textContent = "No se pudo. Reintenta"; });
+      };
+      izq.appendChild(ab);
       var csv = el("button", "boton", "⬇ Descargar Excel (CSV)"); csv.disabled = !res.length;
       csv.onclick = function () { descarga(c, s, res); };
       fila.appendChild(csv);
@@ -419,7 +425,7 @@
     var env = el("div", "tabla-envoltura"); env.appendChild(tabla); det.appendChild(env);
     var b = el("button", "boton", "⬇ Descargar resumen (Excel)");
     b.onclick = function () {
-      var q = function (x) { x = x == null ? "" : String(x); return '"' + x.replace(/"/g, '""') + '"'; };
+      var q = function (x) { x = x == null ? "" : String(x); if (/^[=+\-@\t\r]/.test(x) && isNaN(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
       var filas = [["Alumno", "Segundos en el sitio", "Salidas", "Salidas rápidas", "Segundos fuera", "Juegos terminados", "Aciertos", "Respuestas", "Acabó", "Cómo va", "Pidió ayuda", "Alertas", "Veces sin internet"]];
       f.forEach(function (x) { filas.push([x.n, x.act, x.x, x.xc, x.xs, x.j, x.r.b || 0, x.r.n || 0, x.fin ? hora(x.fin.t) : "", ["", "No le entiende", "Más o menos", "Le entiende"][(x.cm && x.cm.v) || 0], x.ay, x.al, x.of]); });
       var a = document.createElement("a");
@@ -756,7 +762,7 @@
   function quitarDeLista(c) { guarda("mis-clases", lee("mis-clases", []).filter(function (m) { return m.c !== c; })); }
 
   function descarga(c, s, res) {
-    var q = function (x) { x = x == null ? "" : String(x); return '"' + x.replace(/"/g, '""') + '"'; };
+    var q = function (x) { x = x == null ? "" : String(x); if (/^[=+\-@\t\r]/.test(x) && isNaN(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
     var filas = [["Fecha", "Hora", "Alumno", "Juego", "Materia", "Resultado", "Puntos", "Código"]];
     res.slice().reverse().forEach(function (r) { filas.push([fecha(r.t), hora(r.t), r.n, r.j, r.m, r.r, r.p, r.k]); });
     var texto = "﻿" + filas.map(function (f) { return f.map(q).join(","); }).join("\r\n");
@@ -843,7 +849,7 @@
       });
       feed.appendChild(ul); cols.appendChild(feed);
       cuerpo.appendChild(cols);
-      cuerpo.appendChild(el("p", "grande-total", lista.length + (lista.length === 1 ? " alumno" : " alumnos") + " · " + res.length + (res.length === 1 ? " juego terminado" : " juegos terminados") + (s.abierta ? "" : " · Registro cerrado")));
+      cuerpo.appendChild(el("p", "grande-total", lista.length + (lista.length === 1 ? " alumno" : " alumnos") + " · " + res.length + (res.length === 1 ? " juego terminado" : " juegos terminados") + (s.abierta ? "" : " · Clase terminada")));
     });
   }
 
@@ -942,7 +948,7 @@
       }
       filtro.onchange = orden.onchange = pinta;
       csv.onclick = function () {
-        var q = function (x) { x = x == null ? "" : String(x); return '"' + x.replace(/"/g, '""') + '"'; };
+        var q = function (x) { x = x == null ? "" : String(x); if (/^[=+\-@\t\r]/.test(x) && isNaN(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
         var filas = [["Alumno", "Grupo", "Juegos terminados", "Sesiones", "Juego que más jugó", "Última vez"]];
         visibles().forEach(function (a) { var z = resumen(a); filas.push([a.n, Object.keys(a.grupos).join(" / "), a.res.length, z.sesiones, z.fav, fecha(z.ultima)]); });
         var a = document.createElement("a");
@@ -1227,7 +1233,7 @@
             f.onsubmit = function (e) { e.preventDefault(); var g2 = i1.value.trim(); if (!g2) return; var o = {}, t = P.ahora(); o["claves/" + a.c + "/h/" + t] = { g: a.g, ci: a.ci || "" }; o["claves/" + a.c + "/g"] = g2; o["claves/" + a.c + "/ci"] = i2.value.trim(); o["claves/" + a.c + "/baja"] = null; ok.disabled = true; P.cambia(o).then(carga); };
           };
           var bj = el("button", "boton-claro chico", a.baja ? "↩ Reactivar" : "🗄 Dar de baja");
-          bj.onclick = function () { var o = {}; o["claves/" + a.c + "/baja"] = a.baja ? null : true; bj.disabled = true; P.cambia(o).then(carga); };
+          bj.onclick = function () { var o = {}; o["claves/" + a.c + "/baja"] = a.baja ? null : true; if (!a.baja) o["sesiones/" + a.c] = null; bj.disabled = true; P.cambia(o).then(carga); };
           var rpdf = el("button", "boton-claro chico", "📄 Reporte PDF"); rpdf.onclick = function () { reporte([a]); };
           acc.appendChild(rpdf); acc.appendChild(cg); acc.appendChild(bj);
           var rp = el("button", "boton-claro chico", a.pin ? "🔑 Restablecer PIN" : "🔑 PIN pendiente");
@@ -1255,7 +1261,7 @@
       }
       fg.onchange = function () { grupoSel = fg.value; guarda("puntos-grupo", grupoSel); tabla(); libro(); cajaPasar(); };
       csv.onclick = function () {
-        var q = function (x) { x = x == null ? "" : String(x); return '"' + x.replace(/"/g, '""') + '"'; };
+        var q = function (x) { x = x == null ? "" : String(x); if (/^[=+\-@\t\r]/.test(x) && isNaN(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
         var filas = [["Alumno", "Grupo", "Clave", "Ya entró", "Racha actual", "Mejor racha", "Puntos de racha", "Puntos de cupones (parcial)", "Cupones canjeados", "Juegos terminados", "Última vez", "Nivel de inglés", "Capítulos dominados", "Errores en su cuaderno", "Ciclo", "Grupos anteriores"]];
         visibles().forEach(function (a) { filas.push([a.n, a.g, a.c, a.pin ? "Sí" : "No", a.ra.actual, a.ra.mejor, a.ra.puntos, a.rev.suma, a.rev.lista.filter(function (x) { return x.c; }).length, a.juegos, a.ult ? fecha(a.ult) : "", a.nivel.alto ? a.nivel.alto.n : "", Object.keys(a.caps).filter(function (n) { return a.caps[n].domina; }).length, Object.keys(a.err).length, a.ci, Object.keys(a.h).sort().map(function (k) { return a.h[k].g; }).join(" / ")]); });
         var b = document.createElement("a");
@@ -1399,7 +1405,10 @@
     if (entrega && entrega.img) preparaImg(entrega.img);
     if (previo && previo.x.im) T.imagen(previo.id, "g").then(function (d) { if (d && !imgCambio) muestraImg(d); }).catch(function () {});
 
-    var msg = el("p", "quiz-explica"); f.appendChild(msg);
+    var lp = el("label", "trabajo-permiso"), pe = el("input"); pe.type = "checkbox"; pe.required = true; pe.checked = !!base.pe;
+    lp.appendChild(pe); lp.appendChild(el("span", null, "Tengo guardada la autorización de los autores (y de su madre, padre o tutor si son menores) para publicar su nombre, el trabajo y sus imágenes. Las imágenes son suyas o llevan su crédito."));
+    f.appendChild(lp);
+    var msg = el("p", "quiz-explica"); msg.setAttribute("role", "status"); f.appendChild(msg);
     var acc = el("div", "trabajo-fila"); f.appendChild(acc);
     var b = el("button", "boton", previo ? "💾 Guardar cambios" : "🌐 Publicar"); b.type = "submit"; acc.appendChild(b);
     if (previo || entrega) { var cx = el("button", "boton-claro", "Cancelar"); cx.type = "button"; cx.onclick = function () { trabajosDocente(); }; acc.appendChild(cx); }
@@ -1422,6 +1431,8 @@
         pc: pc.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 15),
         t: previo ? (previo.x.t || Date.now()) : Date.now(), u: Date.now()
       };
+      if (!pe.checked) return mal("Marca la casilla de autorización antes de publicar.", pe);
+      d.pe = true;
       if (tx.value.trim()) d.tx = tx.value.trim();
       if (l) d.l = l;
       if (tieneImg) d.im = true;
@@ -1476,6 +1487,46 @@
     }).catch(function () { ul.innerHTML = ""; ul.appendChild(el("p", "quiz-explica mal", "No se pudo leer la lista. Revisa tu internet o pega las reglas nuevas de Firebase.")); });
   }
 
+  // ---------- Datos y privacidad (#datos): cuánto hay guardado y borrar lo viejo ----------
+  var DIA = 864e5;
+  function datosDocente() {
+    raiz.innerHTML = "";
+    barraDocente();
+    var v = el("a", "volver", "← Panel del docente"); v.href = "#"; raiz.appendChild(v);
+    raiz.appendChild(el("h2", null, "🔐 Datos y privacidad"));
+    var p = el("p", "nota-reco", "Conserva solo lo que uses. El detalle de qué se guarda, dónde y quién lo ve está en el "), a = el("a", null, "aviso de privacidad"); a.href = "privacidad.html"; p.appendChild(a); p.appendChild(document.createTextNode(".")); raiz.appendChild(p);
+    var cc = el("div", "papa-config"); raiz.appendChild(cc);
+    function clases() {
+      cc.innerHTML = ""; cc.appendChild(el("p", "papa-etiqueta", "🏫 Clases guardadas"));
+      var m = el("p", "nota-reco", "Contando…"); cc.appendChild(m);
+      N.clase.todas().then(function (t) {
+        var ks = Object.keys(t || {}), vie = function (dias) { return ks.filter(function (k) { return Date.now() - Math.max(t[k].creado || 0, t[k].reab || 0) > dias * DIA; }); };
+        m.textContent = ks.length ? "Hay " + ks.length + (ks.length === 1 ? " clase" : " clases") + " con nombres, resultados y presencia. " + vie(180).length + " con más de 6 meses. Descarga antes el Excel de las que quieras conservar: también salen de Estadísticas." : "No hay clases guardadas.";
+        [[180, "más de 6 meses"], [30, "más de 30 días"]].forEach(function (x) {
+          var l = vie(x[0]); if (!l.length) return;
+          cc.appendChild(botonBorrar("🗑 Borrar las " + l.length + " con " + x[1], function (b) {
+            Promise.all(l.map(function (k) { return N.clase.borrar(k).then(function () { quitarDeLista(k); }); })).then(clases).catch(function () { b.disabled = false; b.textContent = "No se pudieron borrar todas. Reintenta"; });
+          }));
+        });
+      }).catch(function () { m.className = "quiz-explica mal"; m.textContent = "No se pudieron leer las clases. Revisa tu internet."; });
+    }
+    clases();
+    var cs = el("div", "papa-config"); raiz.appendChild(cs);
+    function salas() {
+      cs.innerHTML = ""; cs.appendChild(el("p", "papa-etiqueta", "🎮 Salas de juego"));
+      var m = el("p", "nota-reco", "Contando…"); cs.appendChild(m);
+      N.limpiaSalas.lista().then(function (t) {
+        var ks = Object.keys(t), l = ks.filter(function (k) { var s = t[k] || {}; return Date.now() - Math.max(s.creado || 0, s.t || 0, s.ts || 0) > DIA; });
+        m.textContent = ks.length ? "Hay " + ks.length + (ks.length === 1 ? " sala" : " salas") + " con los nombres que escribieron los jugadores; " + l.length + " de hace más de un día, que ya no sirven." : "No hay salas guardadas.";
+        if (l.length) cs.appendChild(botonBorrar("🗑 Borrar las " + l.length + " salas viejas", function (b) { N.limpiaSalas.borra(l).then(salas).catch(function () { b.disabled = false; b.textContent = "No se pudo. Reintenta"; }); }));
+      }).catch(function (er) { m.className = "quiz-explica mal"; m.textContent = /permission/i.test(String(er && (er.code || er.message))) ? "Para limpiar las salas, pega las reglas nuevas en Firebase (Realtime Database → Reglas)." : "No se pudieron leer las salas. Revisa tu internet."; });
+    }
+    salas();
+    var ca = el("div", "papa-config"); raiz.appendChild(ca);
+    ca.appendChild(el("p", "papa-etiqueta", "👤 Un alumno pide su copia o que borres sus datos"));
+    ca.appendChild(el("p", "nota-reco", "Copia: en «Alumnos, cupones y rachas», abre su ficha y usa «📄 Reporte PDF». Borrado: en la misma ficha, «Borrar alumno» quita su clave, PIN, cupones, constancias, errores, perfil y entregas. Lo que hizo en clases con código se borra al borrar esas clases, y un trabajo publicado se quita en «Subir trabajos al sitio»."));
+  }
+
   function ruta() {
     if (quitar) { quitar(); quitar = null; }
     document.body.classList.remove("modo-grande");
@@ -1485,6 +1536,7 @@
     else if (h === "ESTADISTICAS") estadisticas();
     else if (h === "PUNTOS") puntosDocente();
     else if (h === "TRABAJOS") trabajosDocente();
+    else if (h === "DATOS") datosDocente();
     else if (/^MONITOR\/[A-Z0-9]{5}$/.test(h)) monitorGrande(h.slice(8));
     else if (/^[A-Z0-9]{5}$/.test(h)) sesion(h); else inicio();
   }

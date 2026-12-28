@@ -117,9 +117,35 @@
     if (nueva === seccion) return;
     cuenta(); seccion = nueva; entro = ahora(); envia(true);
   }
+  // Al salir, o cuando el docente cierra la clase, se deja de escuchar y de mandar presencia, y se borra la clase del teléfono.
+  var quitarAb = null;
+  function termina(aviso) {
+    var c = cl; if (!c) return;
+    if (pend) { clearTimeout(pend); pend = null; }
+    cuenta(); guarda("rap-presencia", est); resumenClase();
+    cl = null; quien = ""; quitaWidget(); cierraCapa();
+    try { localStorage.removeItem("ra-clase"); localStorage.removeItem("rap-oculto"); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("ra-clase-fin"));
+    if (aviso) avisoFin(c.c);
+  }
+  function avisoFin(c) {
+    var n = nodo("div", "clase-fin-aviso"); n.setAttribute("role", "status");
+    n.appendChild(nodo("span", null, "🏁 La clase " + c + " terminó. Tu maestro ya no ve lo que haces."));
+    var x = nodo("button", "boton-claro chico", "Entendido"); x.type = "button"; x.onclick = function () { n.remove(); }; n.appendChild(x);
+    document.body.appendChild(n);
+  }
+  function vigilaCierre() {
+    if (quitarAb) { quitarAb(); quitarAb = null; }
+    var c = cl.c;
+    nube().then(function (N) {
+      if (!cl || cl.c !== c || !N.clase.escucharAbierta) return;
+      quitarAb = N.clase.escucharAbierta(c, function (si) { if (!si && cl && cl.c === c) termina(true); });
+    }).catch(function () {});
+  }
+  document.addEventListener("ra-clase", function () { revisa(); });
   function empieza() {
     est = estado(cl.c);
-    widget(); escuchaYo();
+    widget(); escuchaYo(); vigilaCierre();
     var t = lee("rap-oculto", 0); localStorage.removeItem("rap-oculto");
     if (t && Date.now() - t > 3000 && Date.now() - t < 36e5) salida((Date.now() - t) / 1000); seccion = etiqueta(); entro = ahora(); tVis = document.hidden ? 0 : performance.now();
     envia(true);
@@ -213,7 +239,7 @@
   function yoManda(d) { var c = cl; return nube().then(function (N) { return N.clase.yo(c.c, c.n, d); }); }
   function capa(cls) {
     var v = document.querySelector(".clase-capa"); if (v) v.remove();
-    var f = document.createElement("div"); f.className = "clase-capa " + (cls || ""); f.setAttribute("role", "dialog");
+    var f = document.createElement("div"); f.className = "clase-capa " + (cls || ""); f.setAttribute("role", "dialog"); f.setAttribute("aria-modal", "true"); f.setAttribute("aria-label", "Aviso de tu maestro"); f.tabIndex = -1; setTimeout(function () { var b = f.querySelector("button"); (b || f).focus(); }, 50);
     var c = document.createElement("div"); c.className = "clase-capa-caja"; f.appendChild(c); document.body.appendChild(f);
     return c;
   }
@@ -261,7 +287,7 @@
 
   // ---------- Botón flotante de la clase: pedir ayuda, cómo vas y mi avance ----------
   var wid = null;
-  function quitaWidget() { if (wid) { wid.remove(); wid = null; } if (quitarYo) { quitarYo(); quitarYo = null; } }
+  function quitaWidget() { if (wid) { wid.remove(); wid = null; } if (quitarYo) { quitarYo(); quitarYo = null; } if (quitarAb) { quitarAb(); quitarAb = null; } }
   function widget() {
     if (wid) return;
     wid = nodo("div", "clase-flota");
@@ -285,6 +311,8 @@
     p.appendChild(nodo("p", "clase-flota-sub", "¿Cómo vas con el tema?"));
     caras(p, function () {});
     var av = nodo("a", "clase-flota-link", "📈 Mi avance"); av.href = base + "juegos.html#avance"; p.appendChild(av);
-    p.appendChild(nodo("small", "clase-flota-nota", "Tu maestro ve en qué sección estás mientras estés en clase."));
+    var sal = nodo("button", "boton-claro chico", "Salir de la clase"); sal.type = "button"; sal.onclick = function () { abierto = false; termina(false); }; p.appendChild(sal);
+    var nt = nodo("small", "clase-flota-nota", "Tu maestro ve en qué sección estás mientras estés en clase. Al salir o cuando la cierre, deja de verlo. ");
+    var pv = nodo("a", null, "Qué se guarda"); pv.href = base + "privacidad.html"; nt.appendChild(pv); p.appendChild(nt);
   }
 })();

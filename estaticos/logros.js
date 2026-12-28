@@ -262,12 +262,17 @@
       });
     } catch (e) {}
   }
+  // El lector de pantalla solo lee lo que cambia dentro de una zona que ya existía.
+  var viva = null;
+  function zonaViva() {
+    if (!viva) { viva = document.createElement("div"); viva.className = "logro-zona"; viva.setAttribute("role", "status"); document.body.appendChild(viva); }
+    return viva;
+  }
   function sigue() {
     var x = cola.shift(); if (!x) { mostrando = false; return; }
     mostrando = true;
     var a = document.createElement("a");
     a.href = BASE + "logros.html" + (x.l ? "#" + x.l[0] : "");
-    a.setAttribute("role", "status");
     if (x.l) {
       var l = x.l;
       a.className = "logro-aviso r-" + l[5];
@@ -277,7 +282,7 @@
       a.className = "logro-aviso" + (x.nivel ? " r-nivel" : "");
       a.innerHTML = '<span class="logro-aviso-txt"><strong>' + esc(x.t) + "</strong><span>" + esc(x.s) + "</span></span>";
     }
-    document.body.appendChild(a);
+    zonaViva().appendChild(a);
     sonido(x.nivel);
     var fuera = function () { a.classList.add("sale"); setTimeout(function () { a.remove(); sigue(); }, 450); };
     var t = setTimeout(fuera, 3800);
@@ -452,6 +457,7 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 
+  zonaViva();
   window.RALogros = {
     revisa: function () { return revisa(); },
     // «Empezar de cero» en Juegos: borra logros y recompensas; se vuelven a ganar (sin avisos) los que aún cumplan los datos que quedan.
