@@ -339,12 +339,12 @@
       cont.className = "juegos-cuenta activa";
       var h = lee("cuenta-hoy", null), hoyK = dia(), j = h && h.d === hoyK ? h.j : 0;
       var nm = el("span", "cuenta-yo"); nm.appendChild(nodoAvatar(lee("cuenta-perfil", null), "chico")); nm.appendChild(document.createTextNode(" " + c.n)); cont.appendChild(nm);
-      var rr = h ? h.r : 0; cont.appendChild(el("span", null, "🔥 " + rr + (rr === 1 ? " día" : " días")));
+      var rr = h ? h.r : 0; if (rr) cont.appendChild(el("span", null, "🔥 " + rr + (rr === 1 ? " día" : " días")));
       cont.appendChild(el("span", null, "🎯 Hoy " + Math.min(j, REGLAS.mision) + "/" + REGLAS.mision));
       var l = el("a", "boton-claro chico", "🎟 Mis puntos"); l.href = "#puntos"; cont.appendChild(l);
       // Avisos personales: lo más urgente primero.
       var av = [], r0 = h && h.d === hoyK ? h.r : (h ? h.r : 0), mis = lee("cuenta-misiones", []) || [];
-      if (j < REGLAS.mision) av.push(["🎯 Te " + (REGLAS.mision - j === 1 ? "falta 1 juego" : "faltan " + (REGLAS.mision - j) + " juegos") + " para cumplir la misión de hoy" + (r0 ? " y no perder tu racha de " + r0 + (r0 === 1 ? " día" : " días") : ""), ""]);
+      if (j < REGLAS.mision) av.push(["🎯 Te " + (REGLAS.mision - j === 1 ? "falta 1 juego" : "faltan " + (REGLAS.mision - j) + " juegos") + " para cumplir la misión de hoy", ""]);
       if (pend) av.push(["🧠 Tienes " + pend + (pend === 1 ? " repaso" : " repasos") + " para hoy", "#repasa"]);
       mis.forEach(function (m) { if (m.a < m.n) av.push(["🗓 Misión de la semana: " + m.txt + " (" + m.a + "/" + m.n + ")", "#puntos"]); else if (!m.ya) av.push(["🎁 ¡Cumpliste una misión! Reclama tu cupón de " + m.p + (m.p === 1 ? " punto" : " puntos"), "#puntos"]); });
       if (r0) { var falta = REGLAS.cada - r0 % REGLAS.cada; av.push(["⭐ Te " + (falta === 1 ? "falta 1 día" : "faltan " + falta + " días") + " para tu siguiente punto de racha", "#puntos"]); }
@@ -391,7 +391,7 @@
         // Misión del día
         var m = el("div", "cuenta-caja");
         m.appendChild(el("h3", null, "🎯 Misión de hoy"));
-        m.appendChild(el("p", null, ra.hoy >= REGLAS.mision ? "¡Cumplida! Tu racha sigue viva." : "Termina " + REGLAS.mision + " juegos hoy (cualquiera cuenta). Llevas " + ra.hoy + "."));
+        m.appendChild(el("p", null, ra.hoy >= REGLAS.mision ? "¡Cumplida! El día de hoy ya cuenta." : "Termina " + REGLAS.mision + " juegos hoy (cualquiera cuenta). Llevas " + ra.hoy + "."));
         var bar = el("div", "cuenta-barra"), lleno = el("span"); lleno.style.width = Math.min(100, 100 * ra.hoy / REGLAS.mision) + "%"; bar.appendChild(lleno); m.appendChild(bar);
         cuerpo.appendChild(m);
         // Racha

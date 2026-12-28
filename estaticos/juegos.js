@@ -216,6 +216,7 @@
       var visto = false, tick = function () { if (hora.isConnected) visto = true; else if (visto) return clearInterval(id); var d = new Date(); hora.textContent = "Hora actual: " + dosD(d.getHours()) + ":" + dosD(d.getMinutes()) + ":" + dosD(d.getSeconds()); };
       var id = setInterval(tick, 1000); tick();
       caja.appendChild(el("p", "constancia-codigo", "Código: " + window.RANube.codigo(n, juego, resultado, t)));
+      caja.appendChild(el("p", "constancia-dato", "Comprueba que terminaste esta práctica. No es un certificado de estudios."));
       if (!registrado) { registrado = true; if (!op.ajeno) { maratonMarca(); registraJuego(juego, materiaN, resultado, window.RANube.codigo(n, juego, resultado, t), n, t, op.cupon); } }
       // Cupón de puntos (solo una vez por constancia) si el juego se ganó en difícil. Ver puntos.js.
       if (!cuponHecho && P && !op.ajeno) { cuponHecho = true; nodoCupon = P.cupon(op.cupon, juego); }

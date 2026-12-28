@@ -33,7 +33,8 @@
 .pf-ins small { color: var(--suave); font-size: .72rem; }
 
 .pf-msg { margin: 0 0 .7rem; padding: .6rem .8rem; border-radius: 12px; background: var(--fondo-calido); }
-.pf-barras { display: grid; grid-template-columns: repeat(6, 1fr); gap: .4rem; align-items: end; }
+.pf-barras { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; align-items: end; margin-bottom: .7rem; }
+@media (max-width: 480px) { html.letra-xl .pf-barras { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem .4rem; } }
 .pf-col { display: flex; flex-direction: column; align-items: center; gap: .2rem; text-align: center; }
 .pf-col strong { font-size: .8rem; }
 .pf-col small { color: var(--suave); font-size: .7rem; line-height: 1.2; }
@@ -100,3 +101,23 @@ html.anima .pf-ventana { animation: pf-entra .22s ease-out; }
   html:is(.letra-xl, .facil) .pf-tarjetas { grid-template-columns: minmax(0, 1fr); }
   html:is(.letra-xl, .facil) .pf-tarj > * { min-width: 0; }
 }
+
+/* Qué puedes hacer hoy */
+.pf-hoy { display: grid; gap: .5rem; margin: 1.2rem 0 0; }
+.pf-hoy h2 { margin: 0; font-size: 1.35rem; }
+.pf-hoy .nota-reco { margin: 0; }
+.pf-paso { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding: .8rem 1rem; border-radius: 14px; background: var(--tarjeta); border: 1px solid var(--linea); color: var(--tinta); text-decoration: none; }
+.pf-paso-ico { font-size: 1.7rem; }
+.pf-paso-txt { flex: 1 1 11rem; min-width: 0; display: flex; flex-direction: column; }
+.pf-paso-txt small { color: var(--suave); font-weight: 700; }
+.pf-paso-txt > span { font-size: .9rem; color: var(--suave); }
+.pf-paso-b { color: var(--acento); white-space: nowrap; }
+.pf-paso.primero { padding: 1.1rem; border: 2px solid var(--acento); }
+.pf-paso.primero strong { font-size: 1.2rem; line-height: 1.25; }
+.pf-paso.primero .pf-paso-b { padding: .6rem 1.1rem; border-radius: 10px; background: var(--acento); color: var(--sobre-acento); }
+.pf-paso:hover { border-color: var(--acento); }
+.pf-estrena { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pf-estrena a { padding: .6rem .9rem; border-radius: 12px; border: 1px dashed var(--suave); color: var(--tinta); text-decoration: none; font-size: .92rem; }
+.pf-config.pf-editar { margin-top: .8rem; }
+.pf-muestra { display: flex; flex-direction: column; gap: .15rem; padding: .8rem 1rem; border: 1px dashed var(--suave); border-radius: 12px; }
+.pf-muestra small { color: var(--suave); }

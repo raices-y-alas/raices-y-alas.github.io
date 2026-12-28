@@ -74,7 +74,7 @@ window.RAFraseDia = function (H) {
     reto.appendChild(el("p", "nota-reco", "6 preguntas: los de hoy y uno de días anteriores. Con 6 de 6 en difícil ganas un cupón si tienes cuenta."));
     var r = racha(h);
     if (hoy != null) reto.appendChild(el("p", "racha", "✓ Hoy ya lo hiciste: " + hoy + " de 6 · 🔥 " + r + (r === 1 ? " día" : " días seguidos")));
-    else if (r) reto.appendChild(el("p", "racha", "🔥 Racha: " + r + (r === 1 ? " día" : " días seguidos") + ". Haz el de hoy para no perderla."));
+    else if (r) reto.appendChild(el("p", "racha", "🔥 Racha: " + r + (r === 1 ? " día" : " días seguidos") + "."));
     reto.appendChild(H.chipsNivel ? H.chipsNivel(st.nivel, function (nv) { st.nivel = nv; frase(); }, NIVEL_TXT) : el("span"));
     reto.appendChild(boton(hoy != null ? "Hacerlo otra vez" : "Empezar el reto", "boton", function () { jugar(d); }));
 

@@ -357,5 +357,14 @@
     }
 
     pinta(); pintaUna(); pintaEnfoque();
+
+    // Mi perfil → «Continuar aprendiendo»: recuerda la última clase y #sigue abre la primera parte sin leer.
+    cambia("ult", slug);
+    if (location.hash === "#sigue") {
+      var ya = leidas(), falta = 0; while (falta < total - 1 && ya.indexOf(falta) >= 0) falta++;
+      irA(falta, false);
+      var ts = $("h2", partes[falta]); if (ts) { ts.tabIndex = -1; ts.focus({ preventScroll: true }); }
+      setTimeout(function () { partes[falta].scrollIntoView({ block: "start" }); }, 60);
+    }
   }
 })();
