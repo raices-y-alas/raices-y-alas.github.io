@@ -61,9 +61,12 @@
   panel(document.getElementById("boton-menu"), menuPanel);
   // Marca la página actual en el menú
   var aqui = location.pathname.replace(/\/$/, "/index.html");
-  document.querySelectorAll(".barra nav a, .menu-panel a").forEach(function (a) {
+  document.querySelectorAll(".barra nav a, .menu-panel a, .accesos a").forEach(function (a) {
     var ruta = a.pathname.replace(/\/$/, "/index.html");
-    if (ruta === aqui) a.setAttribute("aria-current", "page");
+    if (ruta === aqui) { a.setAttribute("aria-current", "page"); return; }
+    // Dentro de una sección (una clase de Estudiar, un trabajo, un autor) se marca la sección.
+    var dentro = [["/estudiar/", "/estudiar.html"], ["/trabajos/", "/trabajos.html"], ["/autores/", "/trabajos.html"], ["/trabajo.html", "/trabajos.html"]];
+    if (dentro.some(function (x) { return aqui.indexOf(x[0]) >= 0 && ruta.slice(-x[1].length) === x[1]; })) a.setAttribute("aria-current", "true");
   });
 
   // «Instalar la app» dentro del menú (instalar.js carga después; se agrega al terminar de cargar)
@@ -73,7 +76,7 @@
     var b = document.createElement("a"); b.href = "#"; b.className = "menu-instalar";
     b.innerHTML = '<span class="menu-ico" aria-hidden="true">📲</span><span><strong>Instalar la app</strong><small>Ícono en tu celular y sin internet</small></span>';
     b.onclick = function (e) { e.preventDefault(); window.RAInstalar.instalar(); };
-    grupos[grupos.length - 1].appendChild(b);
+    grupos[Math.max(0, grupos.length - 2)].appendChild(b);
   });
 
   // ---------- Leer en voz alta ----------

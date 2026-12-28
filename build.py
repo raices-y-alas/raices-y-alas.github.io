@@ -263,37 +263,38 @@ def recortar(texto, n=158):
 
 
 MENU = [
-    ("Descubre", [
-        ("index.html", "🏠", "Inicio", "La portada y lo más nuevo"),
-        ("trabajos.html", "📰", "Trabajos", "Escritos, carteles y proyectos"),
-        ("autores/index.html", "✍️", "Autores", "Quiénes escriben aquí"),
-    ]),
-    ("Aprende", [
+    ("Estudiar", [
         ("estudiar.html", "🧠", "Estudiar", "Aprende a tu manera"),
+        ("juegos.html", "🎮", "Juegos", "Repasa jugando desde el celular"),
         ("situaciones.html", "🗣️", "Situaciones en inglés", "Habla como en la vida real"),
         ("cuentos.html", "📖", "Cuentos en inglés", "Historias donde tú eliges"),
-        ("tecnicas.html", "💡", "Técnicas de estudio", "Descubre cómo estudias mejor"),
-        ("juegos.html", "🎮", "Juegos", "Repasa jugando desde el celular"),
         ("laboratorio.html", "🧪", "Laboratorio", "Experimenta sin peligro"),
         ("material.html", "📚", "Material", "Libros, apuntes y guías"),
         ("glosario.html", "🔤", "Glosario", "Palabras de ciencia explicadas"),
+        ("tecnicas.html", "💡", "Técnicas de estudio", "Descubre cómo estudias mejor"),
     ]),
-    ("Tu futuro", [
-        ("convocatorias.html", "🏆", "Convocatorias", "Concursos, ferias y becas"),
+    ("Explorar", [
+        ("index.html", "🏠", "Inicio", "La portada y lo más nuevo"),
+        ("trabajos.html", "📰", "Trabajos", "Escritos, carteles y proyectos"),
+        ("convocatorias.html", "📣", "Convocatorias", "Concursos, ferias y becas"),
         ("orientacion.html", "🧭", "Orientación", "Test y carreras para ti"),
-        ("perfil.html", "👤", "Mi perfil", "Insignias, avance y tus datos"),
+        ("noticias.html", "🗞️", "Noticias", "La noticia de la semana"),
+        ("acerca.html", "🌱", "Acerca", "Qué es Raíces y Alas"),
+    ]),
+    ("Mis avances", [
+        ("perfil.html", "👤", "Mi perfil", "Qué hacer hoy, avance y tus datos"),
         ("logros.html", "🏆", "Mis logros", "Retos, niveles y recompensas"),
     ]),
-    ("El proyecto", [
-        ("acerca.html", "🌱", "Acerca", "Qué es Raíces y Alas"),
-        ("noticias.html", "🗞️", "Noticias", "La noticia de la semana"),
-        ("buscar.html", "🔍", "Buscar", "Encuentra cualquier tema"),
+    ("Docencia", [
         ("clase.html", "🧑‍🏫", "Panel del docente", "Clase en vivo, trivia y monitor"),
     ]),
 ]
+# Lo que ya se ve en la barra de arriba no se repite en el menú de computadora (clase en-barra).
+MENU_BARRA = [("trabajos.html", "Trabajos"), ("estudiar.html", "Estudiar"), ("juegos.html", "Juegos"), ("laboratorio.html", "Laboratorio"), ("material.html", "Material")]
+MENU_EN_BARRA = {h: " en-barra-lab" if h == "laboratorio.html" else " en-barra" for h, _ in MENU_BARRA}
 MENU_GRUPOS = "\n".join(
-    f'    <div class="menu-grupo"><p class="menu-titulo">{g}</p>'
-    + "".join(f'<a href="{{{{base}}}}{h}"><span class="menu-ico" aria-hidden="true">{i}</span><span><strong>{t}</strong><small>{d}</small></span></a>' for h, i, t, d in links)
+    f'    <div class="menu-grupo" role="group" aria-label="{g}"><p class="menu-titulo">{g}</p>'
+    + "".join(f'<a class="menu-ir{MENU_EN_BARRA.get(h, "")}" href="{{{{base}}}}{h}"><span class="menu-ico" aria-hidden="true">{i}</span><span><strong>{t}</strong><small>{d}</small></span></a>' for h, i, t, d in links)
     + "</div>"
     for g, links in MENU
 )
@@ -363,22 +364,18 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <header class="barra">
   <a class="marca" href="{base}index.html"><span class="marca-nombre">{SITIO['nombre']}</span><span class="marca-lema">{SITIO['lema']}</span></a>
   <nav class="menu" aria-label="Menú principal">
-    <a class="menu-top" href="{base}index.html">Inicio</a>
-    <a class="menu-top" href="{base}trabajos.html">Trabajos</a>
-    <a class="menu-top" href="{base}estudiar.html">Estudiar</a>
-    <a class="menu-top" href="{base}juegos.html">Juegos</a>
-    <a class="menu-top menu-top-lab" href="{base}laboratorio.html">Laboratorio</a>
-    <a class="menu-top" href="{base}material.html">Material</a>
-    <button type="button" class="menu-boton" id="boton-menu" aria-expanded="false" aria-controls="menu-panel"><span aria-hidden="true">☰</span> <span class="solo-pc">Más</span><span class="solo-cel">Menú</span></button>
-    <a class="menu-icono solo-cel-ico" href="{base}laboratorio.html" aria-label="Laboratorio" title="Laboratorio">🧪</a>
+    {"".join(f'<a class="menu-top{" menu-top-lab" if h == "laboratorio.html" else ""}" href="{base}{h}">{t}</a>' for h, t in MENU_BARRA)}
+    <button type="button" class="menu-boton" id="boton-menu" aria-expanded="false" aria-controls="menu-panel"><span aria-hidden="true">☰</span> <span class="solo-pc">Menú</span><span class="solo-cel">Menú</span></button>
     <a class="menu-icono" href="{base}buscar.html" aria-label="Buscar" title="Buscar">🔍</a>
     <button type="button" class="menu-icono" id="boton-acc" aria-expanded="false" aria-controls="panel-acc" aria-label="Accesibilidad: letra, colores y sonido" title="Accesibilidad">Aa</button>
+    <a class="menu-perfil" href="{base}perfil.html" aria-label="Mi perfil" title="Mi perfil"><span class="menu-perfil-av" aria-hidden="true">🌱</span><span class="menu-perfil-txt" aria-hidden="true">Perfil</span></a>
   </nav>
   <div id="menu-panel" class="menu-panel" hidden>
 {MENU_GRUPOS.replace("{{base}}", base)}
   </div>
   <div id="panel-acc" class="panel-acc" role="dialog" aria-label="Accesibilidad" hidden></div>
 </header>
+<nav class="accesos" aria-label="Accesos directos"><a href="{base}estudiar.html">Estudiar</a><a href="{base}juegos.html">Juegos</a><a href="{base}laboratorio.html">Laboratorio</a><a href="{base}perfil.html">Mi perfil</a></nav>
 <main id="contenido" tabindex="-1">
 {contenido}
 </main>
@@ -2451,6 +2448,7 @@ def construir_muro(trabajos):
     )
     posts = "\n".join(publicacion(t, base) for t in trabajos)
     contenido = f"""{cabecera_foto("banner-trabajos")}<h1 class="titulo-muro">Trabajos</h1>
+<p><a href="{base}autores/index.html">✍️ Ver a los autores ›</a></p>
 <p class="nota-reco">Escritos, carteles y proyectos de alumnos. Lee, descarga y comparte.</p>
 <div class="inicio">
   <section class="muro" aria-label="Publicaciones">
