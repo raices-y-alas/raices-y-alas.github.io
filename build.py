@@ -2120,6 +2120,8 @@ def construir_perfil():
     """Página «Mi perfil»: carné, números de cada sección, insignias recientes, historial de avance, constancias
     y botón para borrar todo el progreso del teléfono con doble confirmación. Lo arma estaticos/perfil.js
     (con lo que expone logros.js) dentro de #perfil-app; usa logros.css para el carné."""
+    # Para «Qué puedes hacer hoy»: [slug, título, número de partes] de las clases de Inglés, en orden.
+    lecciones = [[l["slug"], l["titulo"], len(l.get("partes") or [])] for l in cargar_yaml("estudiar.yaml", {}).get("lecciones", []) if l.get("materia") == "ingles"]
     contenido = f"""<link rel="stylesheet" href="logros.css?v={version("logros.css")}">
 <link rel="stylesheet" href="perfil.css?v={version("perfil.css")}">
 <section class="autor pf-cabeza">
@@ -2128,6 +2130,7 @@ def construir_perfil():
 </section>
 <div id="perfil-app"><p class="nota-reco">Cargando tu perfil…</p></div>
 <noscript><p>Para ver tu perfil necesitas activar JavaScript.</p></noscript>
+<script>window.RAPF = {json.dumps({"lecciones": lecciones}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};</script>
 <script src="perfil.js?v={version("perfil.js")}" defer></script>"""
     (SALIDA / "perfil.html").write_text(
         pagina("Mi perfil", contenido, "", "Mi perfil en Raíces y Alas: carné, insignias, historial de avance y constancias, con opción para borrar el progreso.", indexar=False),

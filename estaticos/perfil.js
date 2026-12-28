@@ -71,6 +71,7 @@
     var caja = document.getElementById("pf-nombre-caja"); if (!caja) return;
     function pinta(ed) {
       caja.innerHTML = nombreHTML(ed);
+      var mu = document.getElementById("pf-muestra-n"); if (mu) mu.textContent = miNombre() || "Escribe tu nombre para verlo aquí";
       var f = caja.querySelector("#pf-nombre-form"), b = caja.querySelector("[data-cambia]");
       if (b) b.onclick = function () { pinta(true); var i = caja.querySelector("input"); i.focus(); i.select(); };
       if (f) {
@@ -79,7 +80,7 @@
           e.preventDefault();
           var i = f.querySelector("input");
           if (!guardaNombre(i.value)) { i.focus(); return; }
-          arranca(); var ok = document.getElementById("pf-nombre-caja"); if (ok) { var m = document.createElement("p"); m.className = "pf-listo"; m.setAttribute("role", "status"); m.textContent = "✓ Listo, tu nombre se guardó."; ok.appendChild(m); }
+          arranca(); document.getElementById("editar").open = true; var ok = document.getElementById("pf-nombre-caja"); if (ok) { var m = document.createElement("p"); m.className = "pf-listo"; m.setAttribute("role", "status"); m.textContent = "✓ Listo, tu nombre se guardó."; ok.appendChild(m); }
         };
       }
     }
@@ -97,26 +98,76 @@
       "<small>Entra con ella para juntar cupones y misiones. Es opcional ›</small></span></a>";
   }
 
+  // ---------- Qué hacer hoy ----------
+  // Tres caminos opcionales (repasar, aprender y aplicar) según lo que ya hay guardado; con el perfil vacío también
+  // dice por dónde empezar. Lo primero de la lista sale en grande. window.RAPF.lecciones: [slug, título, partes].
+  function hoyHTML() {
+    var ops = [], es = lee("ra-estudiar", {}) || {}, leido = es.leido || {}, L = (window.RAPF || {}).lecciones || [], c = claseActiva();
+    function suma(ico, tipo, titulo, texto, url, boton) { ops.push({ i: ico, k: tipo, t: titulo, d: texto, u: url, b: boton }); }
+    function faltan(l) { return l[2] - (leido[l[0]] || []).length; }
+    if (c) suma("🏫", "Tu clase", "Estás en la clase " + c.c, "Abre Juegos para ver la actividad que puso tu maestro.", "juegos.html", "Ir a mi clase");
+    // Repasar: errores del cuaderno que tocan hoy.
+    var cu = lee("ra-cuaderno", {}) || {}, hoy = clave(new Date()), pend = Object.keys(cu).filter(function (k) { return cu[k] && (cu[k].p || "0") <= hoy; }).length;
+    var repasa = pend ? ["🧠", "Repasar · 5 min", pend === 1 ? "Tienes 1 error por repasar" : "Tienes " + pend + " errores por repasar", "Son preguntas que fallaste y que hoy conviene volver a ver.", "juegos.html#repasa", "Repasar"] : null;
+    // Aprender: la clase empezada más reciente o la siguiente que no ha abierto.
+    var emp = L.filter(function (l) { return (leido[l[0]] || []).length && faltan(l) > 0; });
+    var act = emp.filter(function (l) { return l[0] === es.ult; })[0] || emp[emp.length - 1];
+    var hechas = L.filter(function (l) { return faltan(l) <= 0; }), sig = L[0];
+    if (hechas.length) { var u = L.indexOf(hechas[hechas.length - 1]); sig = L.slice(u + 1).concat(L).filter(function (l) { return faltan(l) > 0; })[0]; }
+    if (act) suma("📖", "Continuar aprendiendo", act[1], "Llevas " + (act[2] - faltan(act)) + " de " + act[2] + " partes.", "estudiar/" + act[0] + ".html#sigue", "Continuar");
+    if (repasa) suma.apply(null, repasa);
+    if (!act && sig) suma("📖", "Aprender · 10 min", hechas.length ? "Sigue con: " + sig[1] : "Completa tu primera clase", hechas.length ? "Ya terminaste " + hechas.length + (hechas.length === 1 ? " clase." : " clases.") : sig[1] + ". Va en partes cortas y puedes parar cuando quieras.", "estudiar/" + sig[0] + ".html", hechas.length ? "Abrir la clase" : "Empezar");
+    // Aplicar: el reto de la semana la primera vez; después, usar el inglés en una situación.
+    var p = lee("ra-progreso", {}) || {};
+    if (!p.total) suma("🎮", "Aplicar · 3 min", "Haz tu primer reto", "Son 5 preguntas. Al terminar te sale tu constancia.", "juegos.html#reto", "Jugar");
+    else suma("🗣️", "Aplicar · 5 min", "Usa tu inglés en una situación", "Practica un diálogo de la vida real a tu nivel.", "situaciones.html", "Practicar");
+    return '<section class="pf-hoy" aria-labelledby="pf-hoy-t"><h2 id="pf-hoy-t">Qué puedes hacer hoy</h2>' + ops.slice(0, 3).map(function (o, i) {
+      return '<a class="pf-paso' + (i ? "" : " primero") + '" href="' + BASE + o.u + '"><span class="pf-paso-ico" aria-hidden="true">' + o.i + '</span><span class="pf-paso-txt"><small>' + esc(o.k) + "</small><strong>" + esc(o.t) + "</strong><span>" + esc(o.d) + '</span></span><b class="pf-paso-b">' + esc(o.b) + " ›</b></a>";
+    }).join("") + '<p class="nota-reco">Elige lo que quieras; nada es obligatorio.</p></section>';
+  }
+
+  // Días jugados: la racha de hoy y la más larga. La más larga no baja si el alumno falta.
+  function rachas(dias) {
+    var hoy = 0, d = new Date(), mejor = 0, va = 0, antes = null;
+    if (!dias[clave(d)]) d.setDate(d.getDate() - 1);
+    while (dias[clave(d)]) { hoy++; d.setDate(d.getDate() - 1); }
+    Object.keys(dias).sort().forEach(function (k) {
+      var t = Date.parse(k + "T12:00:00Z"); va = antes != null && Math.round((t - antes) / 864e5) === 1 ? va + 1 : 1; antes = t; mejor = Math.max(mejor, va);
+    });
+    return { hoy: hoy, mejor: mejor, total: Object.keys(dias).length };
+  }
+
+  // Solo salen en números las secciones empezadas; las demás dicen cómo se estrenan.
   function numerosHTML() {
     var N = window.RALogros && RALogros.numeros ? RALogros.numeros() : {};
-    var p = lee("ra-progreso", {}) || {}, dias = p.dias || {}, racha = 0, d = new Date();
-    if (!dias[clave(d)]) d.setDate(d.getDate() - 1);
-    while (dias[clave(d)]) { racha++; d.setDate(d.getDate() - 1); }
+    var p = lee("ra-progreso", {}) || {}, r = rachas(p.dias || {});
     var datos = [
-      ["🎮", p.total || 0, "juegos terminados", "juegos.html"],
-      ["🔥", racha, racha === 1 ? "día seguido jugando" : "días seguidos jugando", "juegos.html"],
-      ["📅", N.dias || 0, "días que has entrado", "index.html"],
-      ["🎒", N.clases || 0, "clases terminadas en Estudiar", "estudiar.html"],
-      ["🃏", N.tarjetas || 0, "tarjetas que ya te sabes", "estudiar/tarjetas.html"],
-      ["📕", N.finales || 0, "finales de cuentos", "cuentos.html"],
-      ["🗣️", N.situaciones || 0, "situaciones en inglés", "situaciones.html"],
-      ["⚗️", N.reacciones || 0, "reacciones descubiertas", "laboratorio.html#mezclas"],
-      ["🧷", N.frases || 0, "frases del día perfectas", "juegos.html#frase"],
-      ["🧱", N.muro || 0, "ladrillos del muro al 90 %", "juegos.html#muro"]
+      ["🎮", p.total || 0, "juego terminado", "juegos terminados", "juegos.html", "Termina un juego"],
+      ["📅", r.total, "día de práctica", "días de práctica", "juegos.html", ""],
+      ["🔥", r.mejor > 1 ? r.mejor : 0, "", "días seguidos, tu mejor racha" + (r.hoy > 1 ? " (ahora vas en " + r.hoy + ")" : ""), "juegos.html", ""],
+      ["🎒", N.clases || 0, "clase terminada en Estudiar", "clases terminadas en Estudiar", "estudiar.html", "Completa una clase"],
+      ["🃏", N.tarjetas || 0, "tarjeta que ya te sabes", "tarjetas que ya te sabes", "estudiar/tarjetas.html", "Marca una tarjeta como «Ya me la sé»"],
+      ["📕", N.finales || 0, "final de cuento", "finales de cuentos", "cuentos.html", "Llega al final de un cuento"],
+      ["🗣️", N.situaciones || 0, "situación en inglés", "situaciones en inglés", "situaciones.html", "Practica un diálogo"],
+      ["⚗️", N.reacciones || 0, "reacción descubierta", "reacciones descubiertas", "laboratorio.html#mezclas", "Descubre una reacción"],
+      ["🧷", N.frases || 0, "frase del día perfecta", "frases del día perfectas", "juegos.html#frase", "Saca 6 de 6 en la frase del día"],
+      ["🧱", N.muro || 0, "ladrillo del muro al 90 %", "ladrillos del muro al 90 %", "juegos.html#muro", "Pronuncia una frase al 90 %"]
     ];
-    return '<div class="pf-numeros">' + datos.map(function (x) {
-      return '<a class="pf-num" href="' + BASE + x[3] + '"><span aria-hidden="true">' + x[0] + "</span><strong>" + x[1] + "</strong><small>" + esc(x[2]) + "</small></a>";
+    var si = datos.filter(function (x) { return x[1]; }), no = datos.filter(function (x) { return !x[1] && x[5]; });
+    var h = si.length ? '<h2 class="pf-h2">📊 Lo que llevas</h2><div class="pf-numeros">' + si.map(function (x) {
+      return '<a class="pf-num" href="' + BASE + x[4] + '"><span aria-hidden="true">' + x[0] + "</span><strong>" + x[1] + "</strong><small>" + esc(x[1] === 1 ? x[2] : x[3]) + "</small></a>";
+    }).join("") + "</div>" : "";
+    if (no.length) h += '<h2 class="pf-h2">🌱 Por estrenar</h2><div class="pf-estrena">' + no.slice(0, 4).map(function (x) {
+      return '<a href="' + BASE + x[4] + '"><span aria-hidden="true">' + x[0] + "</span> " + esc(x[5]) + " ›</a>";
     }).join("") + "</div>";
+    return h;
+  }
+
+  // Nombre, avatar, marco y título van aparte para no competir con el estudio.
+  function identidadHTML() {
+    return '<details id="editar" class="pf-config pf-editar"><summary>✏️ Editar perfil: nombre, avatar y título</summary>' +
+      '<div id="pf-nombre-caja"></div><p class="pf-cambiar"><a href="' + BASE + 'logros.html#recompensas">🎨 Cambiar avatar, marco o título</a></p>' +
+      '<div class="pf-muestra"><small>Así sale tu nombre en las constancias</small><strong>📋 Constancia</strong><span id="pf-muestra-n"></span></div></details>';
   }
 
   function descubristeHTML() {
@@ -134,7 +185,7 @@
     if (!window.RALogros || !RALogros.recientes) return "";
     var r = RALogros.recientes(8);
     var cab = '<div class="pf-titulo"><h2>🏅 Mis insignias</h2><a href="' + BASE + 'logros.html">Ver los ' + RALogros.LOGROS.length + " logros ›</a></div>";
-    if (!r.length) return cab + '<p class="nota-reco">Todavía no tienes insignias. Juega, estudia o visita el laboratorio y aquí aparecerán.</p>';
+    if (!r.length) return cab + '<p class="nota-reco">La primera llega al terminar un juego, una clase o un experimento del laboratorio.</p>';
     return cab + '<div class="pf-insignias">' + r.map(function (o) {
       var l = o.l;
       return '<a class="pf-ins r-' + l[5] + '" href="' + BASE + "logros.html#" + l[0] + '" title="' + esc(l[4]) + '"><span class="pf-ins-ico" aria-hidden="true">' + l[2] + "</span><strong>" + esc(l[3]) + "</strong><small>" + fecha(o.t) + "</small></a>";
@@ -157,12 +208,13 @@
     var v = sem.filter(function (x) { return x.p != null; }), msg = "";
     if (v.length >= 2) {
       var u = v[v.length - 1].p, a = v[v.length - 2].p;
-      msg = u - a >= 3 ? "👏 Subiste de " + a + " % a " + u + " % de aciertos. ¡Muy bien!" : a - u >= 3 ? "💪 Bajaste un poco (de " + a + " % a " + u + " %). Repasa tu cuaderno de errores y vuelve a intentarlo." : "🙂 Vas parejo, con " + u + " % de aciertos.";
+      msg = u - a >= 3 ? "👏 Subiste de " + a + " % a " + u + " % de aciertos. ¡Muy bien!" : a - u >= 3 ? "💪 Esta vez fueron menos (de " + a + " % a " + u + " %). Repasa tu cuaderno de errores y vuelve a intentarlo." : "🙂 Vas parejo, con " + u + " % de aciertos.";
     }
     h += (msg ? '<p class="pf-msg">' + msg + "</p>" : "") + '<div class="pf-barras" role="img" aria-label="Porcentaje de aciertos en las últimas 6 semanas">' + sem.map(function (x, i) {
       return '<div class="pf-col' + (i === sem.length - 1 ? " hoy" : "") + '"><strong>' + (x.p == null ? "—" : x.p + " %") + '</strong><div class="pf-barra"><i style="height:' + (x.p || 0) + '%"></i></div>' +
         "<small>" + (x.w === 0 ? "Esta semana" : x.w === 1 ? "Pasada" : "Hace " + x.w) + "</small><small>" + x.j + (x.j === 1 ? " juego" : " juegos") + "</small></div>";
     }).join("") + "</div>";
+    h += '<p class="nota-reco">Cada barra es una semana y mide qué parte de tus respuestas en los juegos fue correcta. «—» significa que hubo menos de 5 respuestas: son muy pocas para sacar un porcentaje, no quiere decir que te fue mal.</p>';
     var cls = (lee("rap-avance-clases", []) || []).filter(function (x) { return x && (x.n || x.j || x.act); }).slice(-4).reverse();
     if (cls.length) {
       h += '<h3 class="pf-h3">Mis últimas clases</h3><ul class="pf-lista">' + cls.map(function (x) {
@@ -175,7 +227,7 @@
   function constanciasHTML() {
     var hist = ((lee("ra-progreso", {}) || {}).historial || []).slice(0, 6);
     var h = '<div class="pf-titulo"><h2>🧾 Últimas constancias</h2><a href="' + BASE + 'juegos.html#progreso">Ver todas ›</a></div>';
-    if (!hist.length) return h + '<p class="nota-reco">Todavía no terminas ningún juego.</p>';
+    if (!hist.length) return h + '<p class="nota-reco">Al terminar un juego, aquí queda su constancia con la fecha y el resultado.</p>';
     return h + '<ul class="pf-lista">' + hist.map(function (x) {
       return "<li><strong>" + esc(x.j) + (x.m ? " · " + esc(x.m) : "") + "</strong><span>" + esc(x.r) + "</span><small>" + fecha(x.t, true) + (x.k ? " · Código " + esc(x.k) : "") + "</small></li>";
     }).join("") + "</ul>";
@@ -301,6 +353,7 @@
   }
 
   // ---------- Arranque ----------
+  function abreEditar() { var e = document.getElementById("editar"); if (e) { e.open = true; e.scrollIntoView(); } }
   function arranca() {
     var app = document.getElementById("perfil-app"); if (!app) return;
     var aviso = "";
@@ -313,16 +366,15 @@
     catch (e) { aviso += '<p class="pf-listo pf-mal" role="alert">⚠️ Este navegador no está guardando tu avance: está lleno o en modo privado. Ábrelo en una ventana normal o libera espacio.</p>'; }
     var carne = window.RALogros && RALogros.carne ? RALogros.carne() : "";
     app.innerHTML = aviso + carne +
-      '<p class="pf-cambiar"><a href="' + BASE + 'logros.html#recompensas">🎨 Cambiar avatar, marco o título</a></p>' +
-      '<div id="pf-nombre-caja"></div>' +
-      cuentaHTML() +
-      '<h2 class="pf-h2">📊 Lo que llevas</h2>' + numerosHTML() +
+      hoyHTML() +
+      numerosHTML() +
       insigniasHTML() +
       (window.RALogros && RALogros.cercanos ? RALogros.cercanos() : "") +
       avanceHTML() +
       constanciasHTML() +
       '<h2 class="pf-h2">🧭 Lo que descubriste de ti</h2>' + descubristeHTML() +
-      configHTML();
+      '<h2 class="pf-h2">🪪 Tu cuenta y tus datos</h2>' + cuentaHTML() + identidadHTML() + configHTML();
+    if (location.hash === "#editar") abreEditar();
     document.getElementById("pf-borrar").addEventListener("click", confirma1);
     document.getElementById("pf-copia").addEventListener("click", function () {
       var m = document.getElementById("pf-copia-msg"), n = clavesDeProgreso().length; m.className = "pf-msg";
@@ -335,8 +387,9 @@
     if (location.hash === "#configuracion") { var cf = document.getElementById("configuracion"); cf.open = true; cf.scrollIntoView(); }
     conectaNombre(app);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else setTimeout(arranca, 0);
+  // logros.js también va con defer y puede cargar después: DOMContentLoaded espera a los dos (si no, a veces faltaba el carné).
+  if (document.readyState !== "complete") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 
-  window.addEventListener("hashchange", function () { var c = document.getElementById("configuracion"); if (c && location.hash === "#configuracion") { c.open = true; c.scrollIntoView(); } });
+  window.addEventListener("hashchange", function () { if (location.hash === "#editar") abreEditar(); var c = document.getElementById("configuracion"); if (c && location.hash === "#configuracion") { c.open = true; c.scrollIntoView(); } });
   window.RAPerfil = { claves: clavesDeProgreso, SE_QUEDA: SE_QUEDA };
 })();
