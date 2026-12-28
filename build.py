@@ -304,7 +304,7 @@ def pie_html(base):
     """Pie del diseño editorial: marca, enlaces y créditos."""
     enlaces = "".join(f'<a href="{base}{h}">{t}</a>' for h, t in (
         ("trabajos.html", "Trabajos"), ("juegos.html", "Juegos"), ("material.html", "Material"),
-        ("glosario.html", "Glosario"), ("acerca.html", "Acerca"), ("privacidad.html", "Privacidad")))
+        ("glosario.html", "Glosario"), ("acerca.html", "Acerca"), ("privacidad.html", "Privacidad"), ("cambios.html", "Cambios")))
     return f"""<footer class="pie ed-pie">
   <a class="ed-pie-marca" href="{base}index.html">{SITIO['nombre']}</a>
   <span class="ed-raya" aria-hidden="true"></span>
@@ -2168,6 +2168,32 @@ def construir_logros():
         encoding="utf-8")
 
 
+def construir_cambios():
+    """cambios.html: registro de cambios (contenido/cambios.yaml) y reporte de fallas para dárselo al maestro."""
+    lista = cargar_yaml("cambios.yaml", [])
+    if not lista:
+        return
+    ver = f"{lista[0]['fecha']}.{lista[0]['pr']}"
+    filas = "".join(
+        f'<section class="cambio"><h2>{esc(c["titulo"])}</h2><p class="nota-reco">{fecha_texto(c["fecha"])} · cambio {c["pr"]}</p>'
+        f'<ul>{"".join(f"<li>{esc(x)}</li>" for x in c["cambios"])}</ul></section>' for c in lista)
+    contenido = f"""<article class="texto"><h1>Qué ha cambiado</h1>
+<p>Versión del sitio: <strong>{ver}</strong></p>
+<section class="falla" id="falla"><h2>¿Algo no funciona?</h2>
+<p>Escribe qué pasó, copia el reporte y dáselo a tu maestro. Lleva la versión del sitio, tu navegador y el tamaño de tu pantalla. No lleva tu nombre ni tu avance, y no se envía solo.</p>
+<label for="falla-que">Qué estabas haciendo y qué salió mal</label>
+<textarea id="falla-que" rows="3" maxlength="600"></textarea>
+<p><button type="button" class="boton" id="falla-copia">Copiar reporte</button></p>
+<p id="falla-msg" role="status"></p><textarea id="falla-texto" rows="6" readonly hidden aria-label="Texto del reporte"></textarea></section>
+{filas}</article>
+<script>(function(){{var b=document.getElementById("falla-copia"),m=document.getElementById("falla-msg"),c=document.getElementById("falla-texto");
+b.addEventListener("click",function(){{var a={{}};try{{a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}")}}catch(e){{}}
+var t=["Reporte de Raíces y Alas","Versión: {ver}","Qué pasó: "+(document.getElementById("falla-que").value.trim()||"(sin descripción)"),"Navegador: "+navigator.userAgent,"Pantalla: "+innerWidth+" x "+innerHeight,"Ajustes Aa: "+(Object.keys(a).filter(function(k){{return a[k]}}).join(", ")||"ninguno"),"Con internet: "+(navigator.onLine?"sí":"no")].join("\\n");
+function mano(){{c.hidden=false;c.value=t;c.focus();c.select();m.textContent="Tu navegador no dejó copiarlo. Mantén presionado el texto de abajo y cópialo."}}
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){{m.textContent="Reporte copiado. Pégalo en un mensaje para tu maestro."}},mano);else mano()}})}})();</script>"""
+    (SALIDA / "cambios.html").write_text(pagina("Qué ha cambiado", contenido, "", "Registro de cambios de Raíces y Alas: qué se agregó o se arregló en cada versión del sitio y cómo reportar una falla."), encoding="utf-8")
+
+
 def construir_perfil():
     """Página «Mi perfil»: carné, números de cada sección, insignias recientes, historial de avance, constancias
     y botón para borrar todo el progreso del teléfono con doble confirmación. Lo arma estaticos/perfil.js
@@ -2738,6 +2764,7 @@ def main():
     construir_glosario(cargar_yaml('glosario.yaml', {}))
     construir_logros()
     construir_perfil()
+    construir_cambios()
     construir_clase()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs, cuentos)
     construir_app()

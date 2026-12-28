@@ -1,0 +1,50 @@
+# Registro de cambios (cambios.html). La publicación más reciente va arriba.
+# fecha: AAAA-MM-DD · pr: número del cambio en GitHub (sirve para revertirlo) · titulo · cambios: lo que nota quien usa el sitio.
+- fecha: 2026-12-28
+  pr: 84
+  titulo: Registro de cambios
+  cambios:
+    - Esta página dice qué cambió en el sitio y cuándo.
+    - Si algo falla, puedes copiar un reporte para dárselo a tu maestro.
+- fecha: 2026-12-28
+  pr: 83
+  titulo: Menú más corto
+  cambios:
+    - "El menú tiene cuatro grupos: Estudiar, Explorar, Mis avances y Docencia."
+    - Mi perfil se abre desde cualquier página con tu avatar.
+    - En el celular hay accesos directos a Estudiar, Juegos, Laboratorio y Mi perfil.
+    - "Arreglo: con letra grande, el menú y el panel Aa se abrían fuera de la pantalla."
+- fecha: 2026-12-28
+  pr: 82
+  titulo: Buscador de juegos
+  cambios:
+    - Busca un juego por nombre o tema, o filtra por lo que quieres practicar.
+    - Cada juego dice la materia, el tiempo aproximado y con quién se juega.
+    - Los últimos juegos que abriste salen en «Jugados hace poco».
+- fecha: 2026-12-28
+  pr: 81
+  titulo: Mi perfil dice qué hacer hoy
+  cambios:
+    - Continúa una clase justo en la parte donde te quedaste.
+    - Se muestra lo que ya llevas, sin filas de ceros.
+    - Se ve tu mejor racha, y faltar un día ya no la borra de tu perfil.
+- fecha: 2026-12-28
+  pr: 80
+  titulo: Privacidad, copias y juegos sin prisa
+  cambios:
+    - Hay una página que explica qué se guarda y quién lo ve.
+    - Puedes descargar una copia de tu avance y restaurarla.
+    - Los juegos con reloj se pueden jugar sin prisa.
+- fecha: 2026-12-20
+  pr: 76
+  titulo: Mi perfil, logros y panel del docente
+  cambios:
+    - Los logros funcionan en todo el sitio y desbloquean avatares y marcos.
+    - Mi perfil junta tu avance, tus logros y tus constancias.
+    - El docente puede ver en vivo cómo va la clase.
+- fecha: 2026-12-19
+  pr: 62
+  titulo: Laboratorio y más inglés
+  cambios:
+    - Laboratorio virtual con seis experimentos.
+    - Situaciones, cuentos, muro de pronunciación y tarjetas de repaso en inglés.
