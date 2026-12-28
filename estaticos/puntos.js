@@ -265,7 +265,7 @@
     function formEntrar(cont, alEntrar) {
       cont.innerHTML = "";
       var f = el("form", "clase-form cuenta-form"), msg = el("p", "quiz-explica");
-      var k = el("input"); k.placeholder = "Tu clave (ej. ANA27)"; k.maxLength = 6; k.setAttribute("autocapitalize", "characters"); k.autocomplete = "off";
+      var k = el("input"); k.placeholder = "Tu clave (ej. ANA27)"; k.setAttribute("aria-label", "Tu clave de alumno"); k.maxLength = 6; k.setAttribute("autocapitalize", "characters"); k.autocomplete = "off";
       var b = el("button", "boton", "Siguiente"); b.type = "submit";
       f.appendChild(k); f.appendChild(b); cont.appendChild(f); cont.appendChild(msg);
       k.focus();
@@ -284,9 +284,9 @@
     function pidePin(cont, clave, a, alEntrar) {
       cont.innerHTML = "";
       var primera = !a.p;
-      cont.appendChild(el("p", null, "Hola, " + a.n + "." + (primera ? " Es tu primera vez: elige un PIN de 4 números y no se lo digas a nadie." : " Escribe tu PIN.")));
+      cont.appendChild(el("p", null, (a.n ? "Hola, " + a.n + "." : "Clave " + clave + ".") + (primera ? " Es tu primera vez: elige un PIN de 4 números y no se lo digas a nadie." : " Escribe tu PIN.")));
       var f = el("form", "clase-form cuenta-form"), msg = el("p", "quiz-explica");
-      var pin = function (ph) { var i = el("input"); i.type = "password"; i.inputMode = "numeric"; i.maxLength = 4; i.placeholder = ph; i.autocomplete = primera ? "new-password" : "current-password"; return i; };
+      var pin = function (ph) { var i = el("input"); i.type = "password"; i.inputMode = "numeric"; i.maxLength = 4; i.placeholder = ph; i.setAttribute("aria-label", ph); i.autocomplete = primera ? "new-password" : "current-password"; return i; };
       var p1 = pin("PIN de 4 números"), p2 = primera ? pin("Repite tu PIN") : null;
       var b = el("button", "boton", primera ? "Guardar y entrar" : "Entrar"); b.type = "submit";
       f.appendChild(p1); if (p2) f.appendChild(p2); f.appendChild(b); cont.appendChild(f); cont.appendChild(msg);
@@ -298,12 +298,16 @@
         if (p2 && p2.value !== p1.value) { msg.className = "quiz-explica mal"; msg.textContent = "Los dos PIN no son iguales."; return p2.focus(); }
         b.disabled = true; msg.className = "quiz-explica"; msg.textContent = "Entrando…";
         nube().entrar(clave, p1.value, primera).then(function () {
+          // Con el PIN correcto ya se puede leer el nombre.
+          return a.n ? a : nube().cuenta(clave);
+        }).then(function (x) {
+          a = x && x.n ? x : { n: clave, g: "" };
           guarda("cuenta", { c: clave, n: a.n, g: a.g || "" }); guarda("cartas-nombre", a.n);
           H.aviso("👋 ¡Hola, " + a.n + "! Ya ganas cupones y llevas tu racha.");
           barra(); if (alEntrar) alEntrar();
-        }).catch(function () {
+        }).catch(function (er) {
           b.disabled = false; msg.className = "quiz-explica mal";
-          msg.textContent = primera ? "No se pudo guardar el PIN. Puede que alguien ya lo haya elegido: pídele a tu maestro que lo restablezca." : "PIN incorrecto. Si lo olvidaste, tu maestro puede restablecerlo.";
+          msg.textContent = !/permission/i.test(String(er && (er.code || er.message))) ? "No se pudo conectar. Revisa tu internet e inténtalo otra vez." : er.sinIntentos ? "No se pudo entrar. Revisa tu PIN; si ya fallaste varias veces, espera una hora o pídele a tu maestro que lo restablezca." : primera ? "No se pudo guardar el PIN. Puede que alguien ya lo haya elegido: pídele a tu maestro que lo restablezca." : "PIN incorrecto. Si lo olvidaste, tu maestro puede restablecerlo.";
           p1.value = ""; p1.focus();
         });
       };

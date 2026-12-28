@@ -68,7 +68,7 @@
 .si-cuerpo { padding: .6rem .85rem; border-radius: 16px; background: var(--tarjeta); border: 1px solid var(--linea); }
 .si-ella .si-cuerpo { border-bottom-left-radius: 4px; }
 .si-yo { align-self: flex-end; }
-.si-yo .si-cuerpo { background: var(--azul, var(--acento)); color: #fff; border-color: transparent; border-bottom-right-radius: 4px; }
+.si-yo .si-cuerpo { background: var(--azul, var(--acento)); color: var(--sobre-acento); border-color: transparent; border-bottom-right-radius: 4px; }
 .si-yo.masomenos .si-cuerpo { background: var(--fondo-calido); color: var(--tinta); border-color: var(--naranja, #f2683a); }
 .si-yo.mal .si-cuerpo { background: transparent; color: var(--suave); border: 1px dashed var(--linea); }
 .si-yo.tachada .si-texto { text-decoration: line-through; }

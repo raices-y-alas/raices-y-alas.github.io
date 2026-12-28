@@ -169,6 +169,7 @@
     lista.appendChild(interruptor("lectura", "📖", "Lectura cómoda", "Más espacio entre letras y renglones", !!a.lectura, function (v) { cambia("lectura", v); }));
     lista.appendChild(interruptor("enlaces", "🔗", "Subrayar enlaces", "Para distinguir dónde se puede tocar", !!a.enlaces, function (v) { cambia("enlaces", v); }));
     lista.appendChild(interruptor("sonido", "🔊", "Sonidos", "Efectos al acertar o fallar en los juegos", a.sonido !== false, function (v) { cambia("sonido", v); }));
+    lista.appendChild(interruptor("calma", "⏳", "Sin prisa en los juegos", "Quita el reloj o va más despacio (las salas en vivo sí llevan tiempo)", !!a.calma, function (v) { cambia("calma", v); }));
     lista.appendChild(interruptor("anim", "✨", "Animaciones", "Movimientos y transiciones de la página", a.anim !== false, function (v) { cambia("anim", v); }));
     cajaAcc.appendChild(lista);
 
@@ -195,6 +196,10 @@
   }
   // Otra pestaña cambió los ajustes
   window.addEventListener("storage", function (e) { if (e.key === CLAVE) { aplica(); if (cajaAcc && !cajaAcc.hidden) pinta(); } });
+
+  // «Saltar al contenido»: se mueve el foco sin tocar la dirección (varias secciones usan #algo para abrir cosas).
+  var salta = document.querySelector(".saltar"), cont = document.getElementById("contenido");
+  if (salta && cont) salta.addEventListener("click", function (e) { e.preventDefault(); cont.focus(); });
 
   window.RAAcc = { cambia: function (k, v) { var a = lee(); a[k] = v; guarda(a); aplica(); if (cajaAcc && !cajaAcc.hidden) pinta(); }, abre: function () { if (acc) setTimeout(function () { acc.abre(); window.scrollTo({ top: 0 }); }, 0); }, aplica: aplica, lee: lee };
 })();

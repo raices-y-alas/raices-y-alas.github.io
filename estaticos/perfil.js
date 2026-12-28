@@ -181,11 +181,70 @@
     }).join("") + "</ul>";
   }
 
+  // ---------- Copia del progreso: descargar y restaurar ----------
+  // Archivo: { app, v (versión del formato), f (fecha), datos: { clave: texto tal como está en localStorage } }.
+  // Lleva las mismas claves que borra «Borrar mi progreso»; nunca la sesión de la cuenta, la clase ni el nombre.
+  var COPIA_V = 1;
+  function valida(o) {
+    if (!o || o.app !== "raices-y-alas" || !o.datos || typeof o.datos !== "object") throw new Error("Ese archivo no es una copia de Raíces y Alas.");
+    if (!(o.v >= 1 && o.v <= COPIA_V)) throw new Error("Esa copia es de una versión más nueva del sitio. Recarga la página e inténtalo otra vez.");
+    var d = {};
+    Object.keys(o.datos).forEach(function (k) {
+      var v = o.datos[k];
+      if (!/^rap?-[\w|áéíóúñü .-]{1,80}$/i.test(k) || SE_QUEDA.test(k) || typeof v !== "string") return;
+      try { JSON.parse(v); } catch (e) { return; }
+      d[k] = v.replace(/</g, "‹"); // una copia ajena no puede meter HTML en la página
+    });
+    if (!Object.keys(d).length) throw new Error("Esa copia no trae progreso.");
+    return d;
+  }
+  function hazCopia() {
+    var datos = {}; clavesDeProgreso().forEach(function (k) { datos[k] = localStorage.getItem(k); });
+    return { app: "raices-y-alas", v: COPIA_V, f: new Date().toISOString(), datos: datos };
+  }
+  function descargaCopia() {
+    var a = document.createElement("a"), url = URL.createObjectURL(new Blob([JSON.stringify(hazCopia())], { type: "application/json" }));
+    a.href = url; a.download = "mi-progreso-raices-y-alas-" + clave(new Date()) + ".json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+  // Cambia el progreso de este aparato por el de la copia. Si no cabe, deja todo como estaba.
+  function restaura(d) {
+    var antes = hazCopia().datos;
+    function pon(x) { clavesDeProgreso().forEach(function (k) { localStorage.removeItem(k); }); Object.keys(x).forEach(function (k) { localStorage.setItem(k, x[k]); }); }
+    try { pon(d); } catch (e) { try { pon(antes); } catch (e2) {} throw new Error("No hay espacio en este navegador para restaurar la copia. Tu progreso quedó como estaba."); }
+    try { sessionStorage.setItem("rap-perfil-restaurado", "1"); } catch (e) {}
+  }
+  function eligeCopia(archivo, msg) {
+    function mal(t) { msg.className = "pf-msg pf-mal"; msg.textContent = t; }
+    if (archivo.size > 6e6) return mal("Ese archivo es demasiado grande para ser una copia.");
+    archivo.text().then(function (t) {
+      var o, d; try { o = JSON.parse(t); } catch (e) { return mal("Ese archivo no es una copia de Raíces y Alas."); }
+      try { d = valida(o); } catch (e) { return mal(e.message); }
+      var hay = clavesDeProgreso().length;
+      ventana('<p class="pf-v-ico" aria-hidden="true">📂</p><h2 id="pf-v-t">¿Restaurar esta copia?</h2><div id="pf-v-d"><p>Es del ' + esc(new Date(o.f).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" })) + ".</p>" +
+        (hay ? "<p>Va a <strong>reemplazar</strong> el progreso que tienes ahora en este aparato; no se suman.</p>" : "") + "</div>" +
+        '<div class="pf-v-botones"><button type="button" class="pf-v-no" data-no>Cancelar</button><button type="button" class="pf-v-si pf-guardar" data-si>Restaurar</button></div>',
+        function (capa, cierra) {
+          capa.querySelector("[data-no]").onclick = cierra; capa.querySelector("[data-no]").focus();
+          capa.querySelector("[data-si]").onclick = function () { try { restaura(d); } catch (e) { cierra(); return mal(e.message); } location.reload(); };
+        });
+    }).catch(function () { mal("No se pudo leer el archivo."); });
+  }
+
+  function configHTML() {
+    return '<details class="pf-config" id="configuracion"><summary>⚙️ Configuración: copia y borrado de mis datos</summary>' +
+      '<section class="pf-copia" aria-labelledby="pf-copia-t"><h2 id="pf-copia-t">💾 Copia de mi progreso</h2>' +
+      "<p>Tu progreso vive solo en este aparato. Descarga una copia para no perderlo si cambias de celular o se borran los datos del navegador.</p>" +
+      '<div class="pf-v-botones"><button type="button" class="pf-v-si pf-guardar" id="pf-copia">Descargar copia</button>' +
+      '<button type="button" class="pf-v-no" id="pf-restaura">Restaurar una copia</button></div><input type="file" id="pf-archivo" accept=".json,application/json" hidden>' +
+      '<p id="pf-copia-msg" class="pf-msg" role="status"></p>' +
+      '<p class="nota-reco">La copia no lleva tu clave ni tu PIN. <a href="' + BASE + 'privacidad.html">Qué se guarda y quién lo ve ›</a></p></section>' + peligroHTML() + "</details>";
+  }
   function peligroHTML() {
     return '<section class="pf-peligro" aria-labelledby="pf-peligro-t"><h2 id="pf-peligro-t">🗑 Borrar mi progreso</h2>' +
-      "<p>Borra de este celular o computadora <strong>todo</strong> lo que llevas en el sitio: insignias y logros, nivel y recompensas, historial de avance, constancias, récords, " +
+      "<p><strong>Se borra</strong> de este celular o computadora todo lo que llevas en el sitio: insignias y logros, nivel y recompensas, historial de avance, constancias, récords, " +
       "clases leídas, tarjetas, cuentos, situaciones, laboratorio, tests y cuaderno de errores.</p>" +
-      '<p class="nota-reco">Se quedan tus ajustes del botón Aa, tu nombre y tu sesión. Tu cuenta de puntos (cupones y misiones que ve tu maestro) no se borra desde aquí.</p>' +
+      '<p class="nota-reco"><strong>Se queda aquí:</strong> tus ajustes del botón Aa, tu nombre y tu sesión. <strong>Se queda en internet:</strong> tu cuenta de puntos y lo que mandaste en clase, que ve tu maestro. Para borrar eso, pídeselo a tu maestro.</p>' +
       '<button type="button" class="pf-borrar" id="pf-borrar">Borrar todo mi progreso</button></section>';
   }
 
@@ -218,17 +277,18 @@
     var n = clavesDeProgreso().length;
     ventana('<p class="pf-v-ico" aria-hidden="true">⚠️</p><h2 id="pf-v-t">¿Borrar todo tu progreso?</h2>' +
       '<div id="pf-v-d"><p>Vas a perder tus insignias, tu nivel, tu historial de avance y todo lo que has hecho en el sitio desde este aparato.</p>' +
-      (n ? "" : '<p class="nota-reco">Por ahora no hay progreso guardado aquí.</p>') + "</div>" +
+      (n ? '<p><button type="button" class="pf-v-no" data-copia>💾 Descargar una copia antes</button></p>' : '<p class="nota-reco">Por ahora no hay progreso guardado aquí.</p>') + "</div>" +
       '<div class="pf-v-botones"><button type="button" class="pf-v-no" data-no>No, conservarlo</button><button type="button" class="pf-v-si" data-si>Sí, quiero borrarlo</button></div>',
       function (capa, cierra) {
         capa.querySelector("[data-no]").onclick = cierra;
         capa.querySelector("[data-si]").onclick = function () { cierra(); confirma2(); };
+        var cp = capa.querySelector("[data-copia]"); if (cp) cp.onclick = function () { descargaCopia(); cp.textContent = "✓ Copia descargada"; };
         capa.querySelector("[data-no]").focus();
       });
   }
   function confirma2() {
     ventana('<p class="pf-v-ico" aria-hidden="true">🛑</p><h2 id="pf-v-t">Última confirmación</h2>' +
-      '<div id="pf-v-d"><p><strong>Esto no se puede deshacer.</strong> Para borrar, escribe <b>BORRAR</b> en el cuadro.</p></div>' +
+      '<div id="pf-v-d"><p><strong>Sin una copia, esto no se puede deshacer.</strong> Para borrar, escribe <b>BORRAR</b> en el cuadro.</p></div>' +
       '<label class="pf-v-campo">Escribe BORRAR<input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-txt></label>' +
       '<div class="pf-v-botones"><button type="button" class="pf-v-no" data-no>Cancelar</button><button type="button" class="pf-v-si" data-si disabled>Borrar para siempre</button></div>',
       function (capa, cierra) {
@@ -246,8 +306,11 @@
     var aviso = "";
     try {
       var b = sessionStorage.getItem("rap-perfil-borrado");
+      if (sessionStorage.getItem("rap-perfil-restaurado")) { sessionStorage.removeItem("rap-perfil-restaurado"); aviso = '<p class="pf-listo" role="status">📂 Listo: tu copia se restauró.</p>'; }
       if (b != null) { sessionStorage.removeItem("rap-perfil-borrado"); aviso = '<p class="pf-listo" role="status">🧹 Listo: tu progreso se borró. Empiezas de cero.</p>'; }
     } catch (e) {}
+    try { localStorage.setItem("rap-prueba", "1"); localStorage.removeItem("rap-prueba"); }
+    catch (e) { aviso += '<p class="pf-listo pf-mal" role="alert">⚠️ Este navegador no está guardando tu avance: está lleno o en modo privado. Ábrelo en una ventana normal o libera espacio.</p>'; }
     var carne = window.RALogros && RALogros.carne ? RALogros.carne() : "";
     app.innerHTML = aviso + carne +
       '<p class="pf-cambiar"><a href="' + BASE + 'logros.html#recompensas">🎨 Cambiar avatar, marco o título</a></p>' +
@@ -259,11 +322,21 @@
       avanceHTML() +
       constanciasHTML() +
       '<h2 class="pf-h2">🧭 Lo que descubriste de ti</h2>' + descubristeHTML() +
-      peligroHTML();
+      configHTML();
     document.getElementById("pf-borrar").addEventListener("click", confirma1);
+    document.getElementById("pf-copia").addEventListener("click", function () {
+      var m = document.getElementById("pf-copia-msg"), n = clavesDeProgreso().length; m.className = "pf-msg";
+      if (!n) { m.textContent = "Todavía no hay progreso que guardar."; return; }
+      descargaCopia(); m.textContent = "✓ Copia descargada. Guárdala en un lugar que recuerdes.";
+    });
+    var ar = document.getElementById("pf-archivo");
+    document.getElementById("pf-restaura").addEventListener("click", function () { ar.value = ""; ar.click(); });
+    ar.addEventListener("change", function () { if (ar.files[0]) eligeCopia(ar.files[0], document.getElementById("pf-copia-msg")); });
+    if (location.hash === "#configuracion") { var cf = document.getElementById("configuracion"); cf.open = true; cf.scrollIntoView(); }
     conectaNombre(app);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else setTimeout(arranca, 0);
 
+  window.addEventListener("hashchange", function () { var c = document.getElementById("configuracion"); if (c && location.hash === "#configuracion") { c.open = true; c.scrollIntoView(); } });
   window.RAPerfil = { claves: clavesDeProgreso, SE_QUEDA: SE_QUEDA };
 })();

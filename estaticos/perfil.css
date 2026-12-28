@@ -50,7 +50,7 @@
 .pf-tarj.hecho { background: var(--fondo-verde); }
 
 .pf-peligro { margin-top: 2.6rem; padding: 1.1rem 1.2rem; border-radius: 16px; border: 2px solid #e03131; background: var(--tarjeta); }
-.pf-peligro h2 { margin: 0 0 .5rem; font-size: 1.2rem; color: #c92a2a; }
+.pf-peligro h2 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--mal); }
 html.oscuro .pf-peligro h2 { color: #ff8787; }
 .pf-peligro p { margin: 0 0 .6rem; }
 .pf-borrar, .pf-v-si { font: inherit; font-weight: 700; padding: .7rem 1.1rem; border-radius: 12px; border: 2px solid #c92a2a; background: #e03131; color: #fff; cursor: pointer; min-height: 44px; }
@@ -86,3 +86,17 @@ html.anima .pf-ventana { animation: pf-entra .22s ease-out; }
 .pf-guardar { background: var(--acento); border-color: var(--acento); }
 .pf-guardar:hover { background: var(--acento) !important; filter: brightness(.92); }
 .pf-nombre .pf-listo { width: 100%; margin: .3rem 0 0; }
+
+/* Configuración: copia de seguridad y borrado */
+.pf-config { margin-top: 2.6rem; border: 1px solid var(--linea); border-radius: 16px; background: var(--tarjeta); padding: 0 1.1rem; }
+.pf-config > summary { padding: 1rem 0; font-weight: 800; font-size: 1.15rem; cursor: pointer; min-height: 44px; }
+.pf-config[open] { padding-bottom: 1.1rem; }
+.pf-config .pf-peligro { margin-top: 1.4rem; }
+.pf-copia h2, .pf-copia h3 { margin: .4rem 0; font-size: 1.1rem; }
+.pf-copia button { margin: .2rem .4rem .4rem 0; }
+.pf-mal { padding: .8rem 1rem; border-radius: 12px; background: var(--fondo-calido); color: var(--mal); font-weight: 700; }
+.pf-v-si.pf-guardar { color: var(--sobre-acento); }
+@media (max-width: 480px) {
+  html:is(.letra-xl, .facil) .pf-tarjetas { grid-template-columns: minmax(0, 1fr); }
+  html:is(.letra-xl, .facil) .pf-tarj > * { min-width: 0; }
+}

@@ -11,19 +11,19 @@
 .cu-bloque h2 { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; text-transform: uppercase; }
 .cu-nivel {
   display: inline-grid; place-items: center; min-width: 2.6rem; height: 2.6rem; padding: 0 .3rem; border-radius: 50%;
-  background: var(--azul, var(--acento)); color: #fff; font-size: .95rem; font-weight: 900; letter-spacing: 0; text-transform: none;
+  background: var(--acento); color: var(--sobre-acento); font-size: .95rem; font-weight: 900; letter-spacing: 0; text-transform: none;
 }
 .cu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .8rem; }
 .cu-tarjeta {
   position: relative; display: flex; flex-direction: column; gap: .3rem; padding: 1.1rem 1rem 1rem;
   background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); color: var(--tinta); text-decoration: none;
 }
-.cu-tarjeta:hover, .cu-tarjeta:focus-visible { border-color: var(--azul, var(--acento)); }
+.cu-tarjeta:hover, .cu-tarjeta:focus-visible { border-color: var(--acento); }
 .cu-tarjeta .cu-emoji { font-size: 2.2rem; line-height: 1; }
 .cu-tarjeta strong { font-size: 1.25rem; line-height: 1.15; }
 .cu-tarjeta em { font-style: normal; color: var(--suave); font-size: .9rem; margin-top: -.2rem; }
 .cu-tarjeta small { color: var(--suave); font-size: .9rem; line-height: 1.4; }
-.cu-etq { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--azul, var(--acento)); }
+.cu-etq { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--acento); }
 .cu-avance { margin-top: auto; padding-top: .5rem; font-size: .8rem; font-weight: 700; color: var(--suave); border-top: 1px solid var(--linea); }
 .cu-completo .cu-avance { color: var(--verde-texto); }
 
@@ -41,10 +41,10 @@
 }
 .cu-herr button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
 .cu-pasos { display: flex; gap: .3rem; margin-bottom: .8rem; }
-.cu-pasos span { width: 1.6rem; height: 6px; border-radius: 99px; background: var(--azul, var(--acento)); opacity: .35; }
+.cu-pasos span { width: 1.6rem; height: 6px; border-radius: 99px; background: var(--acento); opacity: .35; }
 .cu-pasos span.act { opacity: 1; }
 
-.cu-escena { padding: 1.2rem 1rem; background: var(--tarjeta); border: 1px solid var(--linea); border-left: 6px solid var(--azul, var(--acento)); border-radius: var(--radio); scroll-margin-top: 1rem; }
+.cu-escena { padding: 1.2rem 1rem; background: var(--tarjeta); border: 1px solid var(--linea); border-left: 6px solid var(--acento); border-radius: var(--radio); scroll-margin-top: 1rem; }
 .cu-es-final { border-left-color: var(--naranja, #f2683a); }
 .cu-f-bueno { border-left-color: var(--proyecto); }
 .cu-final-etq { margin: 0; font-size: .8rem; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; color: var(--suave); }
@@ -70,8 +70,8 @@
 .cu-op span { display: flex; flex-direction: column; }
 .cu-op strong { font-size: 1.05rem; }
 .cu-op small { color: var(--suave); font-size: .85rem; }
-.cu-op:hover, .cu-op:focus-visible { background: var(--azul, var(--acento)); border-color: var(--azul, var(--acento)); color: #fff; }
-.cu-op:hover b, .cu-op:focus-visible b { background: #fff; color: var(--azul, var(--acento)); }
+.cu-op:hover, .cu-op:focus-visible { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.cu-op:hover b, .cu-op:focus-visible b { background: #fff; color: var(--acento); }
 .cu-op:hover small, .cu-op:focus-visible small { color: #fff; }
 .cu-atras { margin-top: 1rem; }
 
@@ -95,7 +95,7 @@
 .cu-q-ops { display: grid; gap: .4rem; }
 .cu-q-op { font: inherit; text-align: left; min-height: 44px; padding: .55rem .8rem; cursor: pointer; border: 1px solid var(--linea); background: var(--fondo); color: var(--tinta); border-radius: var(--radio); }
 .cu-q-op:disabled { cursor: default; }
-.cu-q-op.ok { background: #2b8a3e; border-color: #2b8a3e; color: #fff; }
+.cu-q-op.ok { background: #237a34; border-color: #237a34; color: #fff; }
 .cu-q-op.mal { background: #c92a2a; border-color: #c92a2a; color: #fff; }
 .cu-q-expl { margin-top: .5rem !important; font-size: .9rem; color: var(--suave); }
 .cu-q-total { font-weight: 800; margin: 1rem 0 0; }
@@ -105,7 +105,7 @@
 .cu-oir { font: inherit; background: none; border: 0; cursor: pointer; min-width: 40px; min-height: 40px; }
 .cu-enlaces { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .5rem; }
 .cu-enlaces a { display: flex; flex-direction: column; gap: .15rem; padding: .8rem .9rem; border: 1px solid var(--linea); border-radius: var(--radio); color: var(--tinta); text-decoration: none; background: var(--fondo); }
-.cu-enlaces a:hover { border-color: var(--azul, var(--acento)); }
+.cu-enlaces a:hover { border-color: var(--acento); }
 .cu-enlaces small { color: var(--suave); }
 
 html.letra-grande .cu-texto { font-size: 1.3rem; }

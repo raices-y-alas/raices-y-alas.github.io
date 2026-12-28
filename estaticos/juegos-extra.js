@@ -179,7 +179,7 @@ window.RAJuegosExtra = function (H) {
         p.appendChild(up); p.appendChild(c); p.appendChild(dn); p.appendChild(formula(f));
         fila.appendChild(p); cajas.push(c);
       });
-      var tabla = el("table", "ecu-tabla"); caja.appendChild(tabla);
+      var tabla = el("table", "ecu-tabla"), cajaT = el("div", "ecu-tabla-caja"); cajaT.appendChild(tabla); caja.appendChild(cajaT);
       var fb = el("p", "quiz-explica"); caja.appendChild(fb);
       var acciones = el("div", "fila-botones"); caja.appendChild(acciones);
       var revisa = boton("Revisar", "boton", revisar), sol = boton("Ver solución", "boton-claro", verSol);
@@ -899,8 +899,8 @@ window.RAJuegosExtra = function (H) {
   function vof() {
     var st = vofEstado, m = materia(st.materia);
     VOF_SEG = { facil: 90, medio: 60, dificil: 40 }[st.nivel] || 60;
-    var recK = st.materia + (st.nivel === "medio" ? "" : "|" + st.nivel);
-    cabecera("Verdadero o falso relámpago", "Tienes " + VOF_SEG + " segundos. Cada 3 aciertos seguidos, cada respuesta vale un punto más.");
+    var calma = H.calma(), recK = st.materia + (st.nivel === "medio" ? "" : "|" + st.nivel) + (calma ? "|calma" : "");
+    cabecera("Verdadero o falso relámpago", (calma ? "Sin reloj: son 20 afirmaciones." : "Tienes " + VOF_SEG + " segundos.") + " Cada 3 aciertos seguidos, cada respuesta vale un punto más.");
     panel.appendChild(chipsMaterias(st.materia, function (n) { st.materia = n; vof(); }));
     panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; vof(); }, { facil: "90 s", medio: "60 s", dificil: "40 s" }));
     var banco = (D.vof || {})[st.materia] || [];
@@ -911,22 +911,23 @@ window.RAJuegosExtra = function (H) {
     zona.appendChild(el("p", null, "Lee cada afirmación y toca Verdadero o Falso lo más rápido que puedas."));
     if (rec[recK]) zona.appendChild(el("p", "racha", "🏆 Récord en " + m.corto + ": " + rec[recK] + " puntos"));
     zona.appendChild(boton("⚡ ¡Empezar!", "boton vof-empezar", jugar));
+    H.notaCalma(zona);
     function jugar() {
       zona.innerHTML = "";
       var revuelve = H.fresca || mezcla;
       var orden = revuelve(banco), i = 0, pts = 0, racha = 0, mejorRacha = 0, bien = 0, total = 0, errores = [], ocupado = false;
       var barra = el("div", "barra-juego"); tema(barra, m); zona.appendChild(barra);
       var bT = el("span"), bP = el("span"); barra.appendChild(bT); barra.appendChild(bP);
-      var tiempo = el("div", "vof-tiempo"); var relleno = el("i"); tiempo.appendChild(relleno); zona.appendChild(tiempo);
+      var tiempo = el("div", "vof-tiempo"); var relleno = el("i"); tiempo.appendChild(relleno); zona.appendChild(tiempo); tiempo.hidden = calma;
       var carta = el("div", "vof-carta"); zona.appendChild(carta);
       var fb = el("p", "vof-fb"); zona.appendChild(fb);
       var bots = el("div", "vof-botones"); zona.appendChild(bots);
       var bF = boton("✗ Falso", "vof-b falso", function () { responde(false); });
       var bV = boton("✓ Verdadero", "vof-b verdadero", function () { responde(true); });
       bots.appendChild(bF); bots.appendChild(bV);
-      var fin = Date.now() + VOF_SEG * 1000;
+      var fin = calma ? Infinity : Date.now() + VOF_SEG * 1000;
       function pintaBarra() { bP.textContent = pts + " pts" + (racha >= 3 ? " · 🔥" + racha : ""); }
-      function muestra() { if (i >= orden.length) { orden = revuelve(banco); i = 0; } if (H.marca) H.marca(orden[i]); carta.textContent = orden[i][0]; carta.className = "vof-carta entra"; pintaBarra(); }
+      function muestra() { if (calma && total >= 20) { clearInterval(id); return termina(); } if (i >= orden.length) { orden = revuelve(banco); i = 0; } if (H.marca) H.marca(orden[i]); carta.textContent = orden[i][0]; carta.className = "vof-carta entra"; pintaBarra(); }
       function responde(v) {
         if (ocupado || Date.now() >= fin) return;
         var a = orden[i], ok = a[1] === v; total++;
@@ -952,6 +953,7 @@ window.RAJuegosExtra = function (H) {
       var id = setInterval(function () {
         if (!zona.isConnected) return clearInterval(id);
         var resta = fin - Date.now();
+        if (calma) { bT.textContent = Math.min(20, total + 1) + " de 20"; return; }
         bT.textContent = "⏱ " + Math.max(0, Math.ceil(resta / 1000)) + " s";
         relleno.style.width = Math.max(0, resta / (VOF_SEG * 1000) * 100) + "%";
         tiempo.classList.toggle("urgente", resta < 10000);
@@ -974,7 +976,7 @@ window.RAJuegosExtra = function (H) {
           if (H.cuaderno) H.cuaderno(errores.map(function (a) { return { q: a[0], a: a[1] ? "Verdadera" : "Falsa", e: a[2] || "", m: m.n }; }));
           c.appendChild(ul);
         }
-        constancia(c, "Verdadero o falso relámpago", m.n, pts + " puntos (" + bien + " de " + total + " correctas, racha de " + mejorRacha + ")", pts, { cupon: { id: "vof", gano: bien >= 10 && bien >= total * 0.8, dif: st.nivel === "dificil", bono: mejorRacha >= 10 } });
+        constancia(c, "Verdadero o falso relámpago", m.n, pts + " puntos (" + bien + " de " + total + " correctas, racha de " + mejorRacha + ")", pts, { calma: calma, cupon: { id: "vof", gano: bien >= 10 && bien >= total * 0.8, dif: st.nivel === "dificil", bono: mejorRacha >= 10 } });
         c.appendChild(boton("Jugar otra vez", "boton", jugar));
       }
     }

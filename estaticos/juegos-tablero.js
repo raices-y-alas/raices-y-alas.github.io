@@ -1157,7 +1157,8 @@ window.RAJuegosTablero = function (H) {
       }
       // Reloj
       var total = q.tl * 1000, ini = Date.now();
-      if (relojQ) clearInterval(relojQ);
+      if (relojQ) { clearInterval(relojQ); relojQ = null; }
+      if (H.calma() && !op.sala) { barra.hidden = true; return; } // sin prisa: solo en partidas de un celular
       relojQ = setInterval(function () {
         var r = Math.max(0, total - (Date.now() - ini)); lleno.style.width = (100 * r / total) + "%";
         if (r <= 0) { clearInterval(relojQ); relojQ = null; if (!listo) responde(-1); }
@@ -1181,7 +1182,7 @@ window.RAJuegosTablero = function (H) {
         constHecha = true;
         var J = yoI >= 0 ? s.j[yoI] : null;
         var res = J ? (gane ? "Ganó" : "Quedó en " + (s.rank.indexOf(yoI) + 1) + ".º lugar") + " con " + propsDe(s, yoI).length + " propiedades y " + (J.ok || 0) + " retos bien" : "Ganó " + G.n + " con " + propsDe(s, g).length + " propiedades";
-        if (typeof H.constancia === "function") H.constancia(c, "Raíces en Juego (" + TB(s).nombre + ")", TB(s).materia, res, J ? propsDe(s, yoI).length : 0, { cupon: { id: "tablero", gano: gane && contra, dif: s.nivel === "dificil" } });
+        if (typeof H.constancia === "function") H.constancia(c, "Raíces en Juego (" + TB(s).nombre + ")", TB(s).materia, res, J ? propsDe(s, yoI).length : 0, { calma: H.calma() && !op.sala, cupon: { id: "tablero", gano: gane && contra, dif: s.nivel === "dificil" } });
       }
       if (gane && !contra) c.appendChild(el("p", "constancia-dato", "El cupón de +5 puntos sale al ganar en difícil contra la computadora o contra 2 personas o más."));
       c.appendChild(boton("🎲 Otra partida", "boton", function () { guarda("tablero-partida", null); location.hash = "tablero"; if (op.local) tablero(); }));

@@ -18,7 +18,7 @@
 .tab-fichas { position: absolute; top: 1px; left: 1px; right: 1px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0; pointer-events: none; }
 .tab-token { display: inline-flex; align-items: center; justify-content: center; width: clamp(.75rem, 3.4vw, 1.2rem); height: clamp(.75rem, 3.4vw, 1.2rem); font-size: clamp(.5rem, 2.3vw, .8rem); border-radius: 50%; background: var(--jc); box-shadow: 0 0 0 1.5px #fff; }
 .tab-centro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; padding: .4rem; border-radius: 10px; background: var(--tabfondo); text-align: center; overflow: hidden; min-height: 0; }
-.tab-logo { margin: 0; font-weight: 800; letter-spacing: .02em; font-size: clamp(.85rem, 4vw, 1.35rem); color: var(--c); }
+.tab-logo { margin: 0; font-weight: 800; letter-spacing: .02em; font-size: clamp(.85rem, 4vw, 1.35rem); color: var(--ct, var(--c)); }
 .tab-dados { display: flex; gap: .3rem; font-size: clamp(1.6rem, 9vw, 2.8rem); line-height: 1; color: var(--tinta); }
 .tab-log { width: 100%; font-size: clamp(.6rem, 2.6vw, .85rem); line-height: 1.25; overflow: hidden; }
 .tab-log p { margin: .1rem 0; color: var(--suave); }
@@ -30,7 +30,7 @@
 .tab-pasa { text-align: center; font-weight: 800; font-size: 1.1rem; margin: .2rem 0 .5rem; }
 .quiz-pregunta.chica { font-size: .95rem; text-align: center; }
 .tab-tarjeta { border-radius: 14px; border: 2px solid var(--g); background: var(--tarjeta); padding: .2rem .8rem .6rem; margin-bottom: .6rem; overflow: hidden; }
-.tab-tarjeta-grupo { margin: 0 -.8rem .4rem; padding: .3rem .8rem; background: var(--g); color: #fff; font-weight: 800; font-size: .85rem; }
+.tab-tarjeta-grupo { margin: 0 -.8rem .4rem; padding: .3rem .8rem; background: color-mix(in srgb, var(--g) 62%, #000); color: #fff; font-weight: 800; font-size: .85rem; }
 .tab-tarjeta-nom { font-size: 1.2rem; font-weight: 800; margin: .2rem 0; }
 .tab-carta { text-align: center; border-radius: 16px; padding: .6rem 1rem; margin-bottom: .6rem; border: 2px solid; }
 .tab-carta.ven { border-color: #2b8a3e; background: var(--fondo-verde, #ebfbee); }
@@ -67,15 +67,15 @@
 .tab-tabla { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .4rem 0; }
 .tab-tabla td { padding: .25rem .3rem; border-bottom: 1px solid var(--linea); }
 .tab-tabla td:last-child { text-align: right; font-weight: 700; }
-.tab-grupo-chip { display: inline-block; padding: .15rem .6rem; border-radius: 99px; background: var(--g); color: #fff; font-weight: 700; font-size: .82rem; }
+.tab-grupo-chip { display: inline-block; padding: .15rem .6rem; border-radius: 99px; background: color-mix(in srgb, var(--g) 62%, #000); color: #fff; font-weight: 700; font-size: .82rem; }
 .tab-grupos-vista { display: flex; flex-wrap: wrap; gap: .3rem; margin: -.4rem 0 .8rem; }
 .tab-vic { display: grid; gap: .3rem; margin-bottom: .6rem; }
 .tab-check { display: flex; align-items: flex-start; gap: .5rem; padding: .25rem 0; font-size: .95rem; cursor: pointer; }
 .tab-check input[type=checkbox] { width: 1.2rem; height: 1.2rem; margin-top: .1rem; flex: none; accent-color: var(--c); }
 .tab-num { width: 6rem; }
 .tab-jugadores-config, .tab-lobby { display: grid; gap: .4rem; margin-bottom: .6rem; }
-.tab-jug-fila { display: flex; align-items: center; gap: .4rem; padding: .3rem .4rem; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--jc) 40%, var(--linea)); }
-.tab-jug-fila input { flex: 1; min-width: 0; }
+.tab-jug-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .3rem .4rem; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--jc) 40%, var(--linea)); }
+.tab-jug-fila input { flex: 1 1 8rem; min-width: 0; }
 .tab-ficha { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--jc); font-size: 1.1rem; flex: none; }
 .tab-continua { padding: .6rem .8rem; border-radius: 12px; background: var(--tinte); margin-bottom: .6rem; }
 .tab-obra-fila { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid var(--linea); }
@@ -156,7 +156,7 @@
 .tab-bolsa-tx small { font-size: .7rem; color: var(--suave); max-width: 6.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tab-bolsa-tx strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .tab-delta { position: absolute; right: -.2rem; top: -.75rem; font-size: .8rem; font-weight: 800; padding: 0 .35rem; border-radius: 999px; color: #fff; animation: tab-delta 2.2s ease-out forwards; pointer-events: none; }
-.tab-delta.mas { background: #2b8a3e; }
+.tab-delta.mas { background: #237a34; }
 .tab-delta.menos { background: #c92a2a; }
 @keyframes tab-delta { 0% { opacity: 0; transform: translateY(6px); } 12% { opacity: 1; transform: translateY(0); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
 html.sin-anim .tab-delta, html.sin-anim .tab-token.salta, html.sin-anim .tab-dados.rodando .tab-dado { animation: none; }

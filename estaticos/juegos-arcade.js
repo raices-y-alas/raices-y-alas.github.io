@@ -66,6 +66,7 @@ window.RAJuegosArcade = function (H) {
     var rec = lee(recClave, {});
     if (rec[recK]) zona.appendChild(el("p", "racha", "🏆 Récord en " + m.corto + ": " + rec[recK] + " puntos"));
     zona.appendChild(boton("▶ ¡Empezar!", "boton vof-empezar", alEmpezar));
+    H.notaCalma(zona);
   }
 
   // ======================================================================
@@ -83,6 +84,7 @@ window.RAJuegosArcade = function (H) {
     '<circle class="ojo" cx="33.5" cy="13.5" r="1.7"/></svg>';
   var COLORES_AUTO = ["#e03131", "#1c7ed6", "#f59f00", "#7048e8", "#0ca678", "#e64980", "#495057"];
   function autoSVG(color, camion) {
+    if (!/^#[0-9a-f]{3,8}$/i.test(color)) color = "#e03131"; // el color puede venir de una sala: solo se acepta un color
     if (camion) return '<svg viewBox="0 0 80 32" aria-hidden="true"><rect x="2" y="4" width="52" height="22" rx="3" fill="' + color + '"/><rect x="54" y="9" width="22" height="17" rx="4" fill="#dee2e6"/><rect x="62" y="11" width="11" height="7" rx="2" fill="#a5d8ff"/><circle cx="16" cy="27" r="5" fill="#212529"/><circle cx="64" cy="27" r="5" fill="#212529"/><circle cx="16" cy="27" r="2" fill="#adb5bd"/><circle cx="64" cy="27" r="2" fill="#adb5bd"/></svg>';
     return '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M4 22 v-7 q0 -4 5 -4 h6 l7 -7 h17 l8 7 h5 q5 0 5 5 v6z" fill="' + color + '"/><path d="M24 6 h6 v6 h-12z M33 6 h5 l6 6 h-11z" fill="#d0ebff"/><rect x="51" y="14" width="4" height="3" rx="1" fill="#ffe066"/><circle cx="15" cy="23" r="5" fill="#212529"/><circle cx="45" cy="23" r="5" fill="#212529"/><circle cx="15" cy="23" r="2" fill="#adb5bd"/><circle cx="45" cy="23" r="2" fill="#adb5bd"/></svg>';
   }
@@ -96,18 +98,18 @@ window.RAJuegosArcade = function (H) {
   };
   function gallina() {
     var st = galEstado, m = materia(st.materia), N = GAL_NIV[st.nivel] || GAL_NIV.medio;
-    var recK = st.materia + "|" + st.nivel;
+    var recK = st.materia + "|" + st.nivel + (H.calma() ? "|calma" : "");
     cabecera("Gallina al otro lado", "Ayuda a la gallina a llegar a la granja. Cada respuesta correcta la hace cruzar una calle.");
     panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; gallina(); }));
     panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; gallina(); }, { facil: GAL_NIV.facil.calles + " calles", medio: GAL_NIV.medio.calles + " calles", dificil: GAL_NIV.dificil.calles + " y si fallas retrocede" }));
     var preguntas = banco(st.materia);
     var zona = el("div", "quiz gal"); tema(zona, m); panel.appendChild(zona);
     if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
-    inicio(zona, m, "🐔 ¿Lista para cruzar?", "Tienes " + N.seg + " segundos por pregunta y " + N.vidas + " plumas. Si fallas, se asusta y pierde una pluma" + (N.atras ? " y regresa una calle." : "."), "gal-record", recK, jugar);
+    inicio(zona, m, "🐔 ¿Lista para cruzar?", (H.calma() ? "Sin reloj y con " : "Tienes " + N.seg + " segundos por pregunta y ") + N.vidas + " plumas. Si fallas, se asusta y pierde una pluma" + (N.atras ? " y regresa una calle." : "."), "gal-record", recK, jugar);
 
     function jugar() {
       zona.innerHTML = "";
-      var sig = cola(preguntas), fila = 0, vidas = N.vidas, pts = 0, bien = 0, total = 0, errores = [], t0 = Date.now(), fin = false;
+      var sig = cola(preguntas), fila = 0, vidas = N.vidas, pts = 0, bien = 0, total = 0, errores = [], t0 = Date.now(), fin = false, calma = H.calma();
       var barra = el("div", "barra-juego"); tema(barra, m); zona.appendChild(barra);
       var bV = el("span"), bA = el("span"), bP = el("span"); barra.appendChild(bV); barra.appendChild(bA); barra.appendChild(bP);
       // Tablero: franjas seguras y calles (o río) alternadas, de abajo hacia arriba.
@@ -143,7 +145,7 @@ window.RAJuegosArcade = function (H) {
         gal.style.bottom = pos[fila] + "px";
       }
       camara();
-      var tiempo = el("div", "vof-tiempo"); var relleno = el("i"); tiempo.appendChild(relleno); zona.appendChild(tiempo);
+      var tiempo = el("div", "vof-tiempo"); var relleno = el("i"); tiempo.appendChild(relleno); zona.appendChild(tiempo); tiempo.hidden = calma;
       var preg = el("p", "quiz-pregunta"); zona.appendChild(preg);
       var ops = el("div", "quiz-opciones"); zona.appendChild(ops);
       var fb = el("p", "quiz-explica"); zona.appendChild(fb);
@@ -167,7 +169,7 @@ window.RAJuegosArcade = function (H) {
         var botones = ops.querySelectorAll("button");
         botones.forEach(function (x, j) { x.disabled = true; if (j === q.r) x.classList.add("correcta"); });
         if (i === q.r) {
-          bien++; var resta = Math.max(0, (limite - Date.now()) / 1000);
+          bien++; var resta = calma ? 0 : Math.max(0, (limite - Date.now()) / 1000);
           var gana = 10 + Math.round(resta / N.seg * 10); pts += gana;
           fb.textContent = "¡Bien! +" + gana; fb.className = "quiz-explica ok";
           salta(1);
@@ -200,7 +202,7 @@ window.RAJuegosArcade = function (H) {
       }
       id = setInterval(function () {
         if (!zona.isConnected) return clearInterval(id);
-        if (fin || contestada) return;
+        if (fin || contestada || calma) return;
         var resta = limite - Date.now();
         relleno.style.width = Math.max(0, resta / (N.seg * 1000) * 100) + "%";
         tiempo.classList.toggle("urgente", resta < 4000);
@@ -226,7 +228,7 @@ window.RAJuegosArcade = function (H) {
         c.appendChild(el("p", null, bien + " de " + total + " correctas · " + mmss((Date.now() - t0) / 1000) + " min" + (llego ? " · 🪶 " + vidas + " plumas de sobra" : "")));
         record("gal-record", recK, pts, c);
         listaRepaso(c, errores, m.n);
-        constancia(c, "Gallina al otro lado", m.n, (llego ? "Cruzó las " + N.calles + " calles" : "Llegó a la calle " + fila + " de " + N.calles) + " (" + bien + " de " + total + " correctas)", pts, { cupon: { id: "gallina", gano: llego, dif: st.nivel === "dificil", bono: bien === total } });
+        constancia(c, "Gallina al otro lado", m.n, (llego ? "Cruzó las " + N.calles + " calles" : "Llegó a la calle " + fila + " de " + N.calles) + " (" + bien + " de " + total + " correctas)", pts, { calma: calma, cupon: { id: "gallina", gano: llego, dif: st.nivel === "dificil", bono: bien === total } });
         c.appendChild(boton("Jugar otra vez", "boton", jugar));
       }
       nueva();
@@ -250,7 +252,7 @@ window.RAJuegosArcade = function (H) {
   function numero(n) { return Math.max(0, Math.ceil(n)).toLocaleString("es-MX"); }
   function escuadron() {
     var st = escEstado, m = materia(st.materia), N = ESC_NIV[st.nivel] || ESC_NIV.medio;
-    var recK = st.materia + "|" + st.nivel;
+    var recK = st.materia + "|" + st.nivel + (H.calma() ? "|calma" : "");
     cabecera("Escuadrón del saber", "Junta naves y derriba los muros con números. Entre más naves tengas, más rápido disparas.");
     panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; escuadron(); }));
     panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; escuadron(); }, { facil: ESC_NIV.facil.muros + " muros", medio: ESC_NIV.medio.muros + " muros", dificil: ESC_NIV.dificil.muros + " muros y minas" }));
@@ -263,7 +265,7 @@ window.RAJuegosArcade = function (H) {
 
     function jugar() {
       zona.innerHTML = "";
-      var sig = cola(preguntas), naves = N.naves, maxNaves = naves, pts = 0, bien = 0, mal = 0, saltadas = 0, capsulas = 0, errores = [], t0 = Date.now();
+      var sig = cola(preguntas), naves = N.naves, maxNaves = naves, pts = 0, bien = 0, mal = 0, saltadas = 0, capsulas = 0, errores = [], t0 = Date.now(), calma = H.calma();
       var fin = false, pausa = false, preguntando = false, entre = 0;
       var campo = el("div", "esc-campo esc2-campo"); zona.appendChild(campo);
       var L = lienzo(campo, 1.35, 0.72), c = L.ctx;
@@ -406,6 +408,8 @@ window.RAJuegosArcade = function (H) {
       function mantener(b, d) {
         b.addEventListener("pointerdown", function (e) { e.preventDefault(); mueve = d; });
         ["pointerup", "pointerleave", "pointercancel"].forEach(function (t) { b.addEventListener(t, function () { if (mueve === d) mueve = 0; }); });
+        b.setAttribute("aria-label", d < 0 ? "Izquierda" : "Derecha");
+        b.addEventListener("click", function (e) { if (e.detail === 0) meta = Math.max(0.06, Math.min(0.94, meta + d * 0.12)); });
       }
       mantener(bIzq, -1); mantener(bDer, 1);
       function alterna() {
@@ -434,7 +438,7 @@ window.RAJuegosArcade = function (H) {
       function sigue() { ultimo = performance.now(); requestAnimationFrame(cuadro); }
       function cuadro(ahora) {
         if (!campo.isConnected) return quita();
-        var dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
+        var dt = Math.min(0.05, (ahora - ultimo) / 1000) * (calma ? 0.5 : 1); ultimo = ahora;
         if (quieto() && !fin) { dibuja(0); return; }
         if (mueve) meta = Math.max(0.06, Math.min(0.94, meta + mueve * dt * 1.1));
         var F = formacion(), borde = Math.min(0.45, F.ancho / 2 / L.W + 0.02);
@@ -578,7 +582,7 @@ window.RAJuegosArcade = function (H) {
         cf.appendChild(el("p", null, derribados + " de " + N.muros + " muros · " + bien + " de " + (bien + mal) + " correctas" + (saltadas ? " · " + saltadas + " saltadas" : "") + " · " + (gano ? numero(naves) + " naves al final · " : "") + "flota más grande: " + numero(maxNaves) + " · " + mmss((Date.now() - t0) / 1000) + " min"));
         record("esc-record", recK, pts, cf);
         listaRepaso(cf, errores, m.n);
-        constancia(cf, "Escuadrón del saber", m.n, (gano ? "Derribó los " + N.muros + " muros con " + naves + " naves" : "Derribó " + derribados + " de " + N.muros + " muros") + " (" + bien + " de " + (bien + mal) + " correctas)", pts, { cupon: { id: "escuadron", gano: gano, dif: st.nivel === "dificil", bono: false } });
+        constancia(cf, "Escuadrón del saber", m.n, (gano ? "Derribó los " + N.muros + " muros con " + naves + " naves" : "Derribó " + derribados + " de " + N.muros + " muros") + " (" + bien + " de " + (bien + mal) + " correctas)", pts, { calma: calma, cupon: { id: "escuadron", gano: gano, dif: st.nivel === "dificil", bono: false } });
         cf.appendChild(boton("Jugar otra vez", "boton", jugar));
       }
       termina.hecho = false;
@@ -620,18 +624,18 @@ window.RAJuegosArcade = function (H) {
   var defEstado = { materia: MATERIAS[0].n, nivel: "medio" };
   var DEF_NIV = { facil: { seg: 16, escudos: 5, acel: 0.04 }, medio: { seg: 12, escudos: 3, acel: 0.06 }, dificil: { seg: 9, escudos: 3, acel: 0.08 } };
   function defensa() {
-    var st = defEstado, m = materia(st.materia), N = DEF_NIV[st.nivel] || DEF_NIV.medio, recK = st.materia + "|" + st.nivel;
-    cabecera("Defensa de la Tierra", "Caen meteoritos con respuestas. Toca el que tiene la respuesta correcta para destruirlo antes de que choque.");
+    var st = defEstado, m = materia(st.materia), N = DEF_NIV[st.nivel] || DEF_NIV.medio, recK = st.materia + "|" + st.nivel + (H.calma() ? "|calma" : "");
+    cabecera("Defensa de la Tierra", "Caen meteoritos con respuestas. Toca el que tiene la respuesta correcta (o teclea su número) para destruirlo antes de que choque.");
     panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; defensa(); }));
     panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; defensa(); }, { facil: "5 escudos", medio: "3 escudos", dificil: "más rápido" }));
     var preguntas = banco(st.materia, { max: 34 });
     var zona = el("div", "quiz esc-zona def"); tema(zona, m); panel.appendChild(zona);
     if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
-    inicio(zona, m, "🌎 ¡Defiende la Tierra!", "Tienes " + N.escudos + " escudos. Pierdes uno si disparas al meteorito equivocado o si el correcto llega al suelo. Cada oleada cae un poco más rápido. ¿Cuántas aguantas?", "def-record", recK, jugar);
+    inicio(zona, m, "🌎 ¡Defiende la Tierra!", "Tienes " + N.escudos + " escudos. Pierdes uno si disparas al meteorito equivocado o si el correcto llega al suelo. " + (H.calma() ? "Los meteoritos te esperan antes de llegar al suelo." : "Cada oleada cae un poco más rápido.") + " ¿Cuántas aguantas?", "def-record", recK, jugar);
 
     function jugar() {
       zona.innerHTML = "";
-      var sig = cola(preguntas), ola = 0, escudos = N.escudos, pts = 0, bien = 0, errores = [], t0 = Date.now(), fin = false, pausa = true;
+      var sig = cola(preguntas), ola = 0, escudos = N.escudos, pts = 0, bien = 0, errores = [], t0 = Date.now(), fin = false, pausa = true, calma = H.calma();
       var P = panelPregunta(zona);
       var campo = el("div", "esc-campo"); zona.appendChild(campo);
       var L = lienzo(campo, 1.2), c = L.ctx;
@@ -653,7 +657,7 @@ window.RAJuegosArcade = function (H) {
         c.font = "800 14px system-ui, sans-serif";
         mets = q.o.map(function (o, i) {
           var r = Math.min(ancho * 0.44, 62);
-          return { i: i, txt: o, x: ancho * (i + 0.5), y: r * 0.6 + Math.random() * L.H * 0.1, r: r, giro: Math.random() * 6, vivo: true, lin: lineas(c, o, ancho * 0.84 - 14) };
+          return { i: i, txt: o, x: ancho * (i + 0.5), y: r * 0.6 + Math.random() * L.H * 0.1, r: r, giro: Math.random() * 6, vivo: true, lin: lineas(c, (i + 1) + ". " + o, ancho * 0.84 - 14) };
         });
         pausa = false;
       }
@@ -662,10 +666,16 @@ window.RAJuegosArcade = function (H) {
         var rc = L.cv.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top, mejor = null, d = 1e9;
         mets.forEach(function (mt) { if (!mt.vivo) return; var dd = Math.hypot(mt.x - x, mt.y - y); if (dd < mt.r * 1.25 && dd < d) { d = dd; mejor = mt; } });
         if (!mejor) return;
-        rayos.push({ x: mejor.x, y: mejor.y, vida: 1 });
-        sonido(900, 0.08, "square", 0.04);
-        golpe(mejor);
+        tira(mejor);
       }
+      function tira(mt) { rayos.push({ x: mt.x, y: mt.y, vida: 1 }); sonido(900, 0.08, "square", 0.04); golpe(mt); }
+      // Con teclado: el número que trae cada meteorito.
+      function tecla(e) {
+        if (!campo.isConnected) return document.removeEventListener("keydown", tecla);
+        if (pausa || fin || e.ctrlKey || e.altKey || e.metaKey) return;
+        var mt = mets[parseInt(e.key, 10) - 1]; if (mt && mt.vivo) tira(mt);
+      }
+      document.addEventListener("keydown", tecla);
       L.cv.addEventListener("pointerdown", function (e) { e.preventDefault(); dispara(e); });
       function golpe(mt) {
         mt.vivo = false;
@@ -690,7 +700,9 @@ window.RAJuegosArcade = function (H) {
         if (!pausa && !fin) {
           mets.forEach(function (mt) {
             if (!mt.vivo) return;
-            mt.y += (suelo() / N.seg) * vel * dt; mt.giro += dt * 0.8;
+            mt.y += (suelo() / N.seg) * vel * dt * (calma ? 0.4 : 1); mt.giro += dt * 0.8;
+            // Sin prisa: el meteorito se queda flotando y espera la respuesta.
+            if (calma) mt.y = Math.min(mt.y, suelo() * 0.72 - mt.r * 0.6);
             if (mt.y + mt.r * 0.6 >= suelo()) {
               mt.vivo = false; explota(mt.x, suelo(), "#ffa94d", 26);
               if (mt.i === q.r) {
@@ -749,7 +761,7 @@ window.RAJuegosArcade = function (H) {
         if (record("def-record", recK, pts, cj)) fiesta();
         if (bien >= 10) logro("defensa");
         listaRepaso(cj, errores, m.n);
-        constancia(cj, "Defensa de la Tierra", m.n, "Aguantó " + (ola - 1) + " oleadas (" + bien + " correctas)", pts, { cupon: { id: "defensa", gano: ola - 1 >= 5, dif: st.nivel === "dificil", bono: ola - 1 >= 8 } });
+        constancia(cj, "Defensa de la Tierra", m.n, "Aguantó " + (ola - 1) + " oleadas (" + bien + " correctas)", pts, { calma: calma, cupon: { id: "defensa", gano: ola - 1 >= 5, dif: st.nivel === "dificil", bono: ola - 1 >= 8 } });
         cj.appendChild(boton("Jugar otra vez", "boton", jugar));
       }
       nueva();
@@ -764,18 +776,18 @@ window.RAJuegosArcade = function (H) {
   var PES_NIV = { facil: { seg: 120, vel: 0.6 }, medio: { seg: 90, vel: 0.85 }, dificil: { seg: 60, vel: 1.15 } };
   var COLORES_PEZ = ["#ff922b", "#f06595", "#20c997", "#fab005", "#845ef7"];
   function pesca() {
-    var st = pesEstado, m = materia(st.materia), N = PES_NIV[st.nivel] || PES_NIV.medio, recK = st.materia + "|" + st.nivel;
+    var st = pesEstado, m = materia(st.materia), N = PES_NIV[st.nivel] || PES_NIV.medio, recK = st.materia + "|" + st.nivel + (H.calma() ? "|calma" : "");
     cabecera("Pesca de conceptos", "Mueve la lancha, toca el agua para bajar el anzuelo y pesca el pez que trae la respuesta correcta.");
     panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; pesca(); }));
     panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; pesca(); }, { facil: "2 min", medio: "90 s", dificil: "60 s" }));
     var preguntas = banco(st.materia, { max: 30 });
     var zona = el("div", "quiz esc-zona pes"); tema(zona, m); panel.appendChild(zona);
     if (!preguntas.length) { zona.appendChild(el("p", "aviso", "Todavía no hay preguntas de esta materia.")); return; }
-    inicio(zona, m, "🎣 ¡A pescar!", "Tienes " + mmss(N.seg) + " minutos. Cada pez correcto suma puntos; si pescas uno equivocado pierdes 5 segundos. ¿Cuántos sacas?", "pes-record", recK, jugar);
+    inicio(zona, m, "🎣 ¡A pescar!", H.calma() ? "Sin reloj: van 15 peces, uno por pregunta, y nadan más despacio. ¿Cuántos sacas bien?" : "Tienes " + mmss(N.seg) + " minutos. Cada pez correcto suma puntos; si pescas uno equivocado pierdes 5 segundos. ¿Cuántos sacas?", "pes-record", recK, jugar);
 
     function jugar() {
       zona.innerHTML = "";
-      var sig = cola(preguntas), num = 0, pts = 0, bien = 0, mal = 0, errores = [], fin = false, finT = Date.now() + N.seg * 1000;
+      var sig = cola(preguntas), num = 0, pts = 0, bien = 0, mal = 0, errores = [], fin = false, calma = H.calma(), finT = calma ? Infinity : Date.now() + N.seg * 1000;
       var P = panelPregunta(zona);
       var campo = el("div", "esc-campo"); zona.appendChild(campo);
       var L = lienzo(campo, 1.15), c = L.ctx;
@@ -790,6 +802,7 @@ window.RAJuegosArcade = function (H) {
       function agua() { return L.H * 0.2; }
       function avisa(txt, cls) { aviso.textContent = txt; aviso.className = "esc-aviso ver " + cls; clearTimeout(avisa.t); avisa.t = setTimeout(function () { aviso.className = "esc-aviso"; }, 1100); }
       function nueva() {
+        if (calma && num >= 15) return termina();
         num++; q = prepara(sig(), st.nivel);
         P.num.textContent = "Pez " + num; P.preg.textContent = q.p;
         var k = q.o.length, alto = (L.H - agua() - 30) / k;
@@ -798,7 +811,7 @@ window.RAJuegosArcade = function (H) {
         peces = q.o.map(function (o, i) {
           var lin = lineas(c, o, L.W * 0.32), ancho = 0; lin.forEach(function (l) { ancho = Math.max(ancho, c.measureText(l).width); });
           var dir = Math.random() < 0.5 ? -1 : 1;
-          return { i: i, lin: lin, w: Math.max(80, ancho + 46), h: Math.max(34, lin.length * 15 + 16), y: agua() + 24 + alto * (filas[i] + 0.5), x: Math.random() * L.W, dir: dir, v: (35 + Math.random() * 35) * N.vel, col: COLORES_PEZ[i % COLORES_PEZ.length], vivo: true };
+          return { i: i, lin: lin, w: Math.max(80, ancho + 46), h: Math.max(34, lin.length * 15 + 16), y: agua() + 24 + alto * (filas[i] + 0.5), x: Math.random() * L.W, dir: dir, v: (35 + Math.random() * 35) * N.vel * (calma ? 0.4 : 1), col: COLORES_PEZ[i % COLORES_PEZ.length], vivo: true };
         });
       }
       function lanza() { if (anz.est === "arriba" && !fin) { anz.est = "baja"; anz.x = lanchaX * L.W; sonido(500, 0.08, "sine", 0.05); } }
@@ -810,6 +823,8 @@ window.RAJuegosArcade = function (H) {
       function mantener(b, d) {
         b.addEventListener("pointerdown", function (e) { e.preventDefault(); mueve = d; });
         ["pointerup", "pointerleave", "pointercancel"].forEach(function (x) { b.addEventListener(x, function () { if (mueve === d) mueve = 0; }); });
+        b.setAttribute("aria-label", d < 0 ? "Izquierda" : "Derecha");
+        b.addEventListener("click", function (e) { if (e.detail === 0) meta = Math.max(0.06, Math.min(0.94, meta + d * 0.12)); });
       }
       mantener(bI, -1); mantener(bD, 1); bL.onclick = lanza;
       function tecla(e) {
@@ -824,7 +839,7 @@ window.RAJuegosArcade = function (H) {
           bien++; var gana = 100; pts += gana; avisa("¡Correcto! +" + gana, "ok"); efecto("bien");
           fb.textContent = q.e ? "✓ " + q.e : ""; fb.className = "quiz-explica ok";
         } else {
-          mal++; finT -= 5000; errores.push(q); avisa("−5 s", "mal"); efecto("mal");
+          mal++; finT -= 5000; errores.push(q); avisa(calma ? "Ese no era" : "−5 s", "mal"); efecto("mal");
           fb.textContent = "Ese pez decía «" + q.o[p.i] + "». La respuesta era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal";
         }
         nueva();
@@ -855,7 +870,7 @@ window.RAJuegosArcade = function (H) {
         }
         if (Math.random() < dt * 3) burbujas.push({ x: Math.random() * L.W, y: L.H, r: 2 + Math.random() * 3 });
         pinta(dt);
-        hT.textContent = "⏱ " + mmss(resta / 1000); hP.textContent = "🐟 " + bien + " · ★ " + pts;
+        hT.textContent = calma ? num + " de 15" : "⏱ " + mmss(resta / 1000); hP.textContent = "🐟 " + bien + " · ★ " + pts;
         if (!fin) requestAnimationFrame(cuadro);
       }
       function pinta(dt) {
@@ -901,7 +916,7 @@ window.RAJuegosArcade = function (H) {
         if (record("pes-record", recK, pts, cj)) fiesta();
         if (bien >= 10) logro("pesca");
         listaRepaso(cj, errores, m.n);
-        constancia(cj, "Pesca de conceptos", m.n, bien + " correctos y " + mal + " equivocados", pts, { cupon: { id: "pesca", gano: bien >= 10 && mal <= 2, dif: st.nivel === "dificil", bono: bien >= 15 } });
+        constancia(cj, "Pesca de conceptos", m.n, bien + " correctos y " + mal + " equivocados", pts, { calma: calma, cupon: { id: "pesca", gano: bien >= 10 && mal <= 2, dif: st.nivel === "dificil", bono: bien >= 15 } });
         cj.appendChild(boton("Jugar otra vez", "boton", jugar));
       }
       nueva();
@@ -1056,7 +1071,8 @@ window.RAJuegosArcade = function (H) {
     function practica() {
       caja.innerHTML = "";
       var meta = 12, t0 = Date.now(), fin = false, bien = 0, errores = [];
-      var vel = { facil: 0.1, medio: 0.15, dificil: 0.22 }[st.nivel] || 0.17;
+      var vel = { facil: 0.1, medio: 0.15, dificil: 0.22 }[st.nivel] || 0.17, calma = H.calma();
+      if (calma) vel *= 0.35;
       var js = [{ id: "yo", n: lee("cartas-nombre", "") || "Tú", c: "#e03131", p: 0 }, { id: "b1", n: "Cometa", c: "#1c7ed6", p: 0 }, { id: "b2", n: "Neutrón", c: "#f59f00", p: 0 }, { id: "b3", n: "Ajolote", c: "#0ca678", p: 0 }];
       var vista = el("div"); caja.appendChild(vista);
       var semaforo = el("p", "car-semaforo", "🔴🔴🔴"); caja.appendChild(semaforo);
@@ -1092,7 +1108,7 @@ window.RAJuegosArcade = function (H) {
           if (lugar === 1) { fiesta(); logro("carrera"); }
           semaforo.textContent = "";
           listaRepaso(c, errores, m.n);
-          constancia(c, "Carrera de autos", m.n, "Lugar " + lugar + " de 4 contra la computadora (" + bien + " correctas)", Math.max(0, 5 - lugar), { cupon: { id: "carrera", gano: lugar === 1, dif: st.nivel === "dificil", bono: !errores.length } });
+          constancia(c, "Carrera de autos", m.n, "Lugar " + lugar + " de 4 contra la computadora (" + bien + " correctas)", Math.max(0, 5 - lugar), { calma: calma, cupon: { id: "carrera", gano: lugar === 1, dif: st.nivel === "dificil", bono: !errores.length } });
           c.appendChild(boton("Otra carrera", "boton", practica));
           c.appendChild(boton("← Menú de la carrera", "boton-claro", function () { carrera(); }));
         }
@@ -1302,8 +1318,8 @@ window.RAJuegosArcade = function (H) {
       var ops = el("div", "quiz-opciones" + (q.vf ? " dos" : "")); zona.appendChild(ops);
       var fb = el("p", "quiz-explica"); zona.appendChild(fb);
       q.o.forEach(function (o, k) { ops.appendChild(boton(o, "opcion", function () { contesta(k, this); })); });
-      var limite = Date.now() + seg * 1000;
-      var id = setInterval(function () {
+      var limite = Date.now() + seg * 1000, calma = H.calma(); tiempo.hidden = calma;
+      var id = calma ? null : setInterval(function () {
         if (!zona.isConnected || resp) return clearInterval(id);
         var r = limite - Date.now(); rel.style.width = Math.max(0, r / (seg * 1000) * 100) + "%"; tiempo.classList.toggle("urgente", r < 4000);
         if (r <= 0) { clearInterval(id); contesta(-1, null); }
@@ -1349,7 +1365,7 @@ window.RAJuegosArcade = function (H) {
         c.appendChild(el("p", null, "⏱ " + tiempoTxt));
         fiesta(); logro("ruleta");
         listaRepaso(c, errores, mat);
-        constancia(c, "Ruleta del saber (2 jugadores)", mat, "Ganó " + ganador.n + " a " + js[ganador === js[0] ? 1 : 0].n + " (" + semillas(js[0]) + " a " + semillas(js[1]) + " semillas)", ganador.bien);
+        constancia(c, "Ruleta del saber (2 jugadores)", mat, "Ganó " + ganador.n + " a " + js[ganador === js[0] ? 1 : 0].n + " (" + semillas(js[0]) + " a " + semillas(js[1]) + " semillas)", ganador.bien, { calma: H.calma() });
       } else {
         var j = js[0], pts = j.bien * 100 + (ganador ? vidas * 150 + 300 : 0);
         c.appendChild(el("p", "trivia-grande", ganador ? "🌳 ¡Juntaste todas las semillas!" : "💔 Te quedaste sin corazones"));
@@ -1358,7 +1374,7 @@ window.RAJuegosArcade = function (H) {
         if (record("rul-record", st.tema + "|" + st.nivel, pts, c) || ganador) fiesta();
         if (ganador) logro("ruleta");
         listaRepaso(c, errores, mat);
-        constancia(c, "Ruleta del saber", mat, semillas(j) + " de " + cats.length + " semillas (" + j.bien + " correctas, " + j.mal + " errores)", pts, { cupon: { id: "ruleta", gano: !!ganador, dif: st.nivel === "dificil", bono: j.mal === 0 } });
+        constancia(c, "Ruleta del saber", mat, semillas(j) + " de " + cats.length + " semillas (" + j.bien + " correctas, " + j.mal + " errores)", pts, { calma: H.calma(), cupon: { id: "ruleta", gano: !!ganador, dif: st.nivel === "dificil", bono: j.mal === 0 } });
       }
       c.appendChild(boton("Jugar otra vez", "boton", function () { ruletaJuego(cats); }));
       c.appendChild(boton("Cambiar temática", "boton-claro", ruleta));
@@ -1502,7 +1518,7 @@ window.RAJuegosArcade = function (H) {
     doble: { ico: "🌻", n: "Cosecha doble", d: "cada semilla vale el doble" }
   };
   function liebre() {
-    var st = liebreEstado, m = materia(st.materia), N = LIE_NIV[st.nivel] || LIE_NIV.medio, recK = st.materia + "|" + st.nivel;
+    var st = liebreEstado, m = materia(st.materia), N = LIE_NIV[st.nivel] || LIE_NIV.medio, recK = st.materia + "|" + st.nivel + (H.calma() ? "|calma" : "");
     cabecera("Corre, liebre", "Carrera libre por la sierra. Esquiva, junta semillas y gana poderes respondiendo preguntas.");
     panel.appendChild(H.chipsMaterias(st.materia, function (n) { st.materia = n; liebre(); }));
     panel.appendChild(chipsNivel(st.nivel, function (nv) { st.nivel = nv; liebre(); }, { facil: "4 vidas, más lento", medio: "3 vidas", dificil: "más rápido y más obstáculos" }));
@@ -1515,7 +1531,7 @@ window.RAJuegosArcade = function (H) {
 
     function jugar() {
       zona.innerHTML = "";
-      var sig = cola(preguntas), bien = 0, mal = 0, saltadas = 0, errores = [], pts = 0, semillas = 0, dist = 0, fin = false, pausa = false, preguntando = false;
+      var sig = cola(preguntas), bien = 0, mal = 0, saltadas = 0, errores = [], pts = 0, semillas = 0, dist = 0, fin = false, pausa = false, preguntando = false, calma = H.calma();
       var vidas = N.vidas, v = N.v0, t = 0, inv = 0, activos = {}, mult = 0;
       var campo = el("div", "esc-campo lie-campo"); zona.appendChild(campo);
       var L = lienzo(campo, 1.35, 0.72), c = L.ctx;
@@ -1671,7 +1687,7 @@ window.RAJuegosArcade = function (H) {
       function cuadro(ahora) {
         if (!campo.isConnected) return quita();
         if (pausa || preguntando || fin) return;
-        var dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora; t += dt;
+        var dt = Math.min(0.05, (ahora - ultimo) / 1000) * (calma ? 0.5 : 1); ultimo = ahora; t += dt;
         var antes = Math.floor(v / 3);
         v = Math.min(N.vmax, v + N.acel * dt);
         if (Math.floor(v / 3) > antes) { avisa(v >= N.vmax ? "🔥 ¡Velocidad máxima!" : "⚡ ¡Más rápido!", "ok"); sonido(520, 0.08, "square", 0.04); setTimeout(function () { sonido(780, 0.1, "square", 0.04); }, 90); }
@@ -1848,7 +1864,7 @@ window.RAJuegosArcade = function (H) {
         if (record("lie-record", recK, total, cj)) fiesta();
         if (bien >= LIE_GANA) logro("liebre");
         listaRepaso(cj, errores, m.n);
-        constancia(cj, "Corre, liebre", m.n, metros + " m y " + bien + " de " + (bien + mal) + " preguntas correctas", total, { cupon: { id: "liebre", gano: gano, dif: st.nivel === "dificil", bono: bien >= LIE_BONO } });
+        constancia(cj, "Corre, liebre", m.n, metros + " m y " + bien + " de " + (bien + mal) + " preguntas correctas", total, { calma: calma, cupon: { id: "liebre", gano: gano, dif: st.nivel === "dificil", bono: bien >= LIE_BONO } });
         cj.appendChild(boton("Correr otra vez", "boton", jugar));
       }
       requestAnimationFrame(function (a) { ultimo = a; cuadro(a); });

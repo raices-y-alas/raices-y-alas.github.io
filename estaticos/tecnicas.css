@@ -43,7 +43,7 @@
 .tc-etqs { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
 .tc-resp, .tc-tuya, .tc-probada { display: inline-block; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 99px; }
 .tc-tuya[hidden], .tc-probada[hidden] { display: none; }
-.tc-alto { background: var(--verde-texto, #2b8a3e); color: #fff; }
+.tc-alto { background: var(--verde-texto, #2b8a3e); color: var(--sobre-acento); }
 .tc-medio { background: var(--acento); color: var(--sobre-acento, #fff); }
 .tc-apoyo { background: var(--tinte); color: var(--tinta); }
 .tc-tuya { background: var(--naranja, #f2683a); color: #fff; }
@@ -59,7 +59,7 @@
 .tc-acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .7rem; }
 .tc-enlace { font-weight: 700; }
 .tc-probe { font: inherit; font-weight: 700; font-size: .9rem; padding: .55rem 1rem; min-height: 44px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); border-radius: var(--radio); cursor: pointer; margin-left: auto; }
-.tc-probe[aria-pressed="true"] { background: var(--verde-texto, #2b8a3e); border-color: var(--verde-texto, #2b8a3e); color: #fff; }
+.tc-probe[aria-pressed="true"] { background: var(--verde-texto, #2b8a3e); border-color: var(--verde-texto, #2b8a3e); color: var(--sobre-acento); }
 
 /* Sesión guiada */
 .tc-receta { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .4rem; }
