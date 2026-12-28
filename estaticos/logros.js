@@ -352,11 +352,12 @@
 
   // ---------- Carné en el menú de todas las páginas ----------
   function pintaMenu() {
+    var pa = document.querySelector(".menu-perfil-av"); if (pa) pa.textContent = equipado("av")[2];
     var panel = document.getElementById("menu-panel"); if (!panel || DOCENTE) return;
     var c = document.getElementById("menu-logros");
     if (!c) { c = document.createElement("a"); c.id = "menu-logros"; c.className = "menu-logros"; c.href = BASE + "perfil.html"; panel.insertBefore(c, panel.firstChild); }
     var x = xp(), nv = nivel(x), av = equipado("av"), ma = equipado("ma"), pct = nv.hasta ? Math.round((x - nv.desde) / (nv.hasta - nv.desde) * 100) : 100;
-    c.innerHTML = '<span class="carne-av marco-' + ma[2] + '" aria-hidden="true">' + av[2] + '</span><span class="menu-logros-txt"><strong>Mi perfil · ' + nv.ico + " Nivel " + (nv.i + 1) + " " + esc(nv.n) +
+    c.innerHTML = '<span class="carne-av marco-' + ma[2] + '" aria-hidden="true">' + av[2] + '</span><span class="menu-logros-txt"><strong>' + nv.ico + " Nivel " + (nv.i + 1) + " " + esc(nv.n) +
       "</strong><small>" + desbloqueados() + " de " + LOGROS.length + " logros · " + x + ' XP</small><span class="barra-xp"><span style="width:' + pct + '%"></span></span></span>';
   }
 
