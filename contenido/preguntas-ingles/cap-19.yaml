@@ -56,78 +56,78 @@ preguntas:
   - A participle after 's means has.
   - Gramática
 - - 'Complete: I''ve lived here ___ 2016.'
-  - [since, during, for, ago]
+  - [since, ago, for, during]
   - 0
   - for + period of time; since + starting point.
   - Gramática
 - - 'Complete: I''ve lived here ___ ten years.'
-  - [during, for, since, ago]
-  - 1
+  - [during, since, for, ago]
+  - 2
   - for + period of time; since + starting point.
   - Gramática
 - - 'Complete: I''ve lived here ___ Monday.'
-  - [since, during, for, ago]
-  - 0
+  - [for, during, ago, since]
+  - 3
   - for + period of time; since + starting point.
   - Gramática
 - - 'Complete: I''ve lived here ___ a long time.'
+  - [during, since, for, ago]
+  - 2
+  - for + period of time; since + starting point.
+  - Gramática
+- - 'Complete: I''ve lived here ___ I was a child.'
+  - [for, since, ago, during]
+  - 1
+  - for + period of time; since + starting point.
+  - Gramática
+- - 'Complete: I''ve lived here ___ three hours.'
   - [for, since, ago, during]
   - 0
   - for + period of time; since + starting point.
   - Gramática
-- - 'Complete: I''ve lived here ___ I was a child.'
-  - [during, ago, since, for]
-  - 2
-  - for + period of time; since + starting point.
-  - Gramática
-- - 'Complete: I''ve lived here ___ three hours.'
-  - [during, for, ago, since]
-  - 1
-  - for + period of time; since + starting point.
-  - Gramática
 - - 'Complete: I''ve lived here ___ last summer.'
-  - [for, during, ago, since]
-  - 3
+  - [during, for, since, ago]
+  - 2
   - for + period of time; since + starting point.
   - Gramática
 - - 'Complete: I''ve lived here ___ ages.'
-  - [for, during, since, ago]
-  - 0
-  - for + period of time; since + starting point.
-  - Gramática
-- - 'Complete: I''ve lived here ___ 8 o''clock.'
-  - [for, during, ago, since]
-  - 3
-  - for + period of time; since + starting point.
-  - Gramática
-- - 'Complete: I''ve lived here ___ two weeks.'
-  - [during, ago, for, since]
-  - 2
-  - for + period of time; since + starting point.
-  - Gramática
-- - 'Complete: I''ve lived here ___ January.'
-  - [ago, for, during, since]
-  - 3
-  - for + period of time; since + starting point.
-  - Gramática
-- - 'Complete: I''ve lived here ___ a month.'
   - [during, for, since, ago]
   - 1
   - for + period of time; since + starting point.
   - Gramática
+- - 'Complete: I''ve lived here ___ 8 o''clock.'
+  - [during, for, ago, since]
+  - 3
+  - for + period of time; since + starting point.
+  - Gramática
+- - 'Complete: I''ve lived here ___ two weeks.'
+  - [for, during, ago, since]
+  - 0
+  - for + period of time; since + starting point.
+  - Gramática
+- - 'Complete: I''ve lived here ___ January.'
+  - [during, since, for, ago]
+  - 1
+  - for + period of time; since + starting point.
+  - Gramática
+- - 'Complete: I''ve lived here ___ a month.'
+  - [ago, for, during, since]
+  - 1
+  - for + period of time; since + starting point.
+  - Gramática
 - - 'Complete: I''ve lived here ___ my birthday.'
-  - [for, ago, since, during]
-  - 2
+  - [since, during, ago, for]
+  - 0
   - for + period of time; since + starting point.
   - Gramática
 - - 'Complete: I''ve lived here ___ five minutes.'
-  - [ago, during, since, for]
+  - [since, during, ago, for]
   - 3
   - for + period of time; since + starting point.
   - Gramática
 - - 'Complete: I''ve lived here ___ the beginning of the year.'
-  - [ago, during, for, since]
-  - 3
+  - [since, ago, during, for]
+  - 0
   - for + period of time; since + starting point.
   - Gramática
 - - 'Complete: I''ve lived here ___ several days.'
@@ -136,293 +136,303 @@ preguntas:
   - for + period of time; since + starting point.
   - Gramática
 - - 'Complete: I''ve lived here ___ yesterday.'
-  - [for, since, during, ago]
-  - 1
+  - [ago, for, during, since]
+  - 3
   - for + period of time; since + starting point.
   - Gramática
 - - 'Complete: I''ve lived here ___ half an hour.'
-  - [ago, for, during, since]
-  - 1
+  - [for, ago, since, during]
+  - 0
   - for + period of time; since + starting point.
   - Gramática
-- - 'Complete: They ___ to Canada three times.'
-  - [have was, has been, have be, have been]
-  - 3
-  - 'Present perfect: have/has + past participle (be → been).'
+- - 'Complete: My brother ___ in a plane three times.'
+  - [has fly, have flown, has flown, has flew]
+  - 2
+  - 'Present perfect: have/has + past participle (fly → flown).'
   - Gramática
-- - 'Complete: My brother ___ tacos al pastor three times.'
+- - 'Complete: Ana ___ tacos al pastor three times.'
+  - [has tried, have tried, has tryed, has try]
+  - 0
+  - 'Present perfect: have/has + past participle (try → tried).'
+  - Gramática
+- - 'Complete: He ___ tacos al pastor three times.'
   - [has tried, have tried, has try, has tryed]
   - 0
   - 'Present perfect: have/has + past participle (try → tried).'
   - Gramática
 - - 'Complete: He ___ in a plane three times.'
-  - [has fly, has flew, have flown, has flown]
-  - 3
+  - [has flew, has fly, has flown, have flown]
+  - 2
   - 'Present perfect: have/has + past participle (fly → flown).'
   - Gramática
-- - 'Complete: He ___ tacos al pastor three times.'
-  - [has tried, has try, has tryed, have tried]
-  - 0
+- - 'Complete: My brother ___ tacos al pastor three times.'
+  - [has tryed, has tried, has try, have tried]
+  - 1
   - 'Present perfect: have/has + past participle (try → tried).'
   - Gramática
-- - 'Complete: Ana ___ a poem three times.'
-  - [has wrote, has written, have written, has write]
-  - 1
+- - 'Complete: We ___ to Canada three times.'
+  - [has been, have was, have be, have been]
+  - 3
+  - 'Present perfect: have/has + past participle (be → been).'
+  - Gramática
+- - 'Complete: They ___ a poem three times.'
+  - [have written, have wrote, has written, have write]
+  - 0
   - 'Present perfect: have/has + past participle (write → written).'
   - Gramática
-- - 'Complete: I ___ a poem three times.'
-  - [have write, have wrote, have written, has written]
+- - 'Complete: We ___ sushi three times.'
+  - [has eaten, have ate, have eat, have eaten]
+  - 3
+  - 'Present perfect: have/has + past participle (eat → eaten).'
+  - Gramática
+- - 'Complete: They ___ sushi three times.'
+  - [have ate, have eat, have eaten, has eaten]
   - 2
-  - 'Present perfect: have/has + past participle (write → written).'
+  - 'Present perfect: have/has + past participle (eat → eaten).'
   - Gramática
-- - 'Complete: Ana ___ to Canada three times.'
+- - 'Complete: You ___ to Canada three times.'
+  - [have be, has been, have was, have been]
+  - 3
+  - 'Present perfect: have/has + past participle (be → been).'
+  - Gramática
+- - 'Complete: You ___ that movie three times.'
+  - [have saw, have seen, has seen, have see]
+  - 1
+  - 'Present perfect: have/has + past participle (see → seen).'
+  - Gramática
+- - 'Complete: Ana ___ that movie three times.'
+  - [have seen, has see, has seen, has saw]
+  - 2
+  - 'Present perfect: have/has + past participle (see → seen).'
+  - Gramática
+- - 'Complete: They ___ that movie three times.'
+  - [have see, have saw, has seen, have seen]
+  - 3
+  - 'Present perfect: have/has + past participle (see → seen).'
+  - Gramática
+- - 'Complete: They ___ tacos al pastor three times.'
+  - [have try, have tryed, has tried, have tried]
+  - 3
+  - 'Present perfect: have/has + past participle (try → tried).'
+  - Gramática
+- - 'Complete: He ___ to Canada three times.'
   - [has be, have been, has been, has was]
   - 2
   - 'Present perfect: have/has + past participle (be → been).'
   - Gramática
-- - 'Complete: Ana ___ sushi three times.'
-  - [has ate, have eaten, has eaten, has eat]
-  - 2
-  - 'Present perfect: have/has + past participle (eat → eaten).'
-  - Gramática
-- - 'Complete: You ___ tacos al pastor three times.'
-  - [have tryed, have try, have tried, has tried]
-  - 2
-  - 'Present perfect: have/has + past participle (try → tried).'
-  - Gramática
-- - 'Complete: I ___ in a plane three times.'
-  - [have flown, have flew, has flown, have fly]
-  - 0
-  - 'Present perfect: have/has + past participle (fly → flown).'
-  - Gramática
-- - 'Complete: You ___ to Canada three times.'
-  - [have been, has been, have was, have be]
-  - 0
-  - 'Present perfect: have/has + past participle (be → been).'
-  - Gramática
-- - 'Complete: She ___ that movie three times.'
-  - [has seen, has see, has saw, have seen]
-  - 0
-  - 'Present perfect: have/has + past participle (see → seen).'
-  - Gramática
-- - 'Complete: I ___ tacos al pastor three times.'
-  - [have try, have tried, have tryed, has tried]
-  - 1
-  - 'Present perfect: have/has + past participle (try → tried).'
-  - Gramática
 - - 'Complete: She ___ a prize three times.'
-  - [have won, has win, has wined, has won]
-  - 3
+  - [have won, has won, has wined, has win]
+  - 1
   - 'Present perfect: have/has + past participle (win → won).'
   - Gramática
-- - 'Complete: He ___ that movie three times.'
-  - [has saw, has seen, have seen, has see]
+- - 'Complete: I ___ sushi three times.'
+  - [have eat, have eaten, have ate, has eaten]
   - 1
-  - 'Present perfect: have/has + past participle (see → seen).'
+  - 'Present perfect: have/has + past participle (eat → eaten).'
   - Gramática
-- - 'Complete: We ___ in a plane three times.'
-  - [have fly, have flown, has flown, have flew]
-  - 1
-  - 'Present perfect: have/has + past participle (fly → flown).'
-  - Gramática
-- - 'Complete: They ___ that movie three times.'
-  - [have see, have seen, has seen, have saw]
-  - 1
-  - 'Present perfect: have/has + past participle (see → seen).'
-  - Gramática
-- - 'Past participle of «win» (ganar):'
-  - [won, woned, wined, winen]
-  - 0
-  - win → won → won.
-  - Verbos
-- - 'Past participle of «come» (venir):'
-  - [comeen, come, came, comeed]
-  - 1
-  - come → came → come.
-  - Verbos
-- - 'Past participle of «drink» (beber):'
-  - [drink, drank, drinked, drunk]
+- - 'Complete: Ana ___ a poem three times.'
+  - [has wrote, have written, has write, has written]
   - 3
+  - 'Present perfect: have/has + past participle (write → written).'
+  - Gramática
+- - 'Past participle of «drink» (beber):'
+  - [drunk, drank, drinken, drinked]
+  - 0
   - drink → drank → drunk.
   - Verbos
-- - 'Past participle of «bring» (traer):'
-  - [bring, brought, bringen, bringed]
-  - 1
-  - bring → brought → brought.
+- - 'Past participle of «build» (construir):'
+  - [build, builded, builden, built]
+  - 3
+  - build → built → built.
   - Verbos
-- - 'Past participle of «make» (hacer):'
-  - [makeen, made, makeed, madeed]
-  - 1
-  - make → made → made.
-  - Verbos
-- - 'Past participle of «wake» (despertar):'
-  - [wakeed, woken, wakeen, woke]
-  - 1
-  - wake → woke → woken.
-  - Verbos
-- - 'Past participle of «spend» (gastar):'
-  - [spent, spended, spenden, spenen]
+- - 'Past participle of «keep» (guardar):'
+  - [kept, keeped, keep, kepen]
   - 0
-  - spend → spent → spent.
+  - keep → kept → kept.
   - Verbos
-- - 'Past participle of «break» (romper):'
-  - [broken, broke, break, breaken]
-  - 0
-  - break → broke → broken.
-  - Verbos
-- - 'Past participle of «sing» (cantar):'
-  - [sang, sung, singen, singed]
+- - 'Past participle of «forget» (olvidar):'
+  - [forgot, forgotten, forgeten, forgeted]
   - 1
-  - sing → sang → sung.
+  - forget → forgot → forgotten.
   - Verbos
-- - 'Past participle of «see» (ver):'
-  - [seened, saw, seen, see]
+- - 'Past participle of «hear» (oír):'
+  - [hear, hearen, heard, heared]
   - 2
-  - see → saw → seen.
-  - Verbos
-- - 'Past participle of «give» (dar):'
-  - [give, given, gave, giveed]
-  - 1
-  - give → gave → given.
-  - Verbos
-- - 'Past participle of «send» (enviar):'
-  - [sended, sent, send, senden]
-  - 1
-  - send → sent → sent.
+  - hear → heard → heard.
   - Verbos
 - - 'Past participle of «grow» (crecer):'
-  - [growen, growed, grown, grow]
+  - [growed, grow, grown, growen]
   - 2
   - grow → grew → grown.
   - Verbos
-- - 'Past participle of «leave» (salir):'
-  - [leave, lefen, leaveed, left]
+- - 'Past participle of «teach» (enseñar):'
+  - [taughen, teachen, taught, teach]
+  - 2
+  - teach → taught → taught.
+  - Verbos
+- - 'Past participle of «sell» (vender):'
+  - [sellen, selled, sold, solded]
+  - 2
+  - sell → sold → sold.
+  - Verbos
+- - 'Past participle of «lose» (perder):'
+  - [lost, loseed, losen, lose]
+  - 0
+  - lose → lost → lost.
+  - Verbos
+- - 'Past participle of «do» (hacer):'
+  - [done, doed, did, doen]
+  - 0
+  - do → did → done.
+  - Verbos
+- - 'Past participle of «fall» (caer):'
+  - [fallen, fall, falled, fell]
+  - 0
+  - fall → fell → fallen.
+  - Verbos
+- - 'Past participle of «say» (decir):'
+  - [sayen, said, say, sayed]
+  - 1
+  - say → said → said.
+  - Verbos
+- - 'Past participle of «wear» (llevar puesto):'
+  - [wear, wore, weared, worn]
   - 3
+  - wear → wore → worn.
+  - Verbos
+- - 'Past participle of «leave» (salir):'
+  - [leaveed, left, leaveen, lefen]
+  - 1
   - leave → left → left.
   - Verbos
-- - 'Past participle of «steal» (robar):'
-  - [steal, stolen, stole, stealed]
+- - 'Past participle of «take» (tomar):'
+  - [took, taken, takeed, takeen]
   - 1
-  - steal → stole → stolen.
+  - take → took → taken.
   - Verbos
-- - 'Past participle of «find» (encontrar):'
-  - [finden, founded, find, found]
-  - 3
-  - find → found → found.
+- - 'Past participle of «send» (enviar):'
+  - [senden, sent, send, senen]
+  - 1
+  - send → sent → sent.
   - Verbos
-- - 'Past participle of «forget» (olvidar):'
-  - [forgotten, forgeted, forgeten, forget]
+- - 'Past participle of «know» (saber):'
+  - [known, knowen, know, knew]
   - 0
-  - forget → forgot → forgotten.
+  - know → knew → known.
+  - Verbos
+- - 'Past participle of «drive» (manejar):'
+  - [drove, driven, driveen, drive]
+  - 1
+  - drive → drove → driven.
   - Verbos
 - - 'Complete: Have you finished ___?'
-  - [since, yet, for, ever]
-  - 1
+  - [for, ever, since, yet]
+  - 3
   - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
   - Gramática
 - - 'Complete: I''ve ___ finished. (ya)'
-  - [yet, already, ever, since]
+  - [ever, already, yet, since]
   - 1
   - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
   - Gramática
 - - 'Complete: I''ve ___ eaten. (acabo de)'
-  - [ever, yet, since, just]
-  - 3
-  - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
-  - Gramática
-- - 'Complete: Have you ___ been to New York?'
-  - [since, already ever, ever, yet]
-  - 2
-  - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
-  - Gramática
-- - 'Complete: I''ve ___ tried sushi. (nunca)'
-  - [yet, not, never, ever]
-  - 2
-  - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
-  - Gramática
-- - 'Complete: She hasn''t called ___.'
-  - [yet, just, already, ever]
-  - 0
-  - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
-  - Gramática
-- - 'Complete: We''ve ___ arrived. Sorry we''re late!'
   - [ever, just, since, yet]
   - 1
   - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
   - Gramática
-- - 'Complete: Is it ready? — Yes, I''ve ___ done it.'
-  - [already, since, ever, yet]
+- - 'Complete: Have you ___ been to New York?'
+  - [since, ever, yet, already ever]
+  - 1
+  - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
+  - Gramática
+- - 'Complete: I''ve ___ tried sushi. (nunca)'
+  - [never, ever, yet, not]
   - 0
   - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
   - Gramática
+- - 'Complete: She hasn''t called ___.'
+  - [yet, ever, just, already]
+  - 0
+  - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
+  - Gramática
+- - 'Complete: We''ve ___ arrived. Sorry we''re late!'
+  - [since, just, ever, yet]
+  - 1
+  - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
+  - Gramática
+- - 'Complete: Is it ready? — Yes, I''ve ___ done it.'
+  - [since, yet, already, ever]
+  - 2
+  - 'yet: questions and negatives (at the end); already: sooner than expected; just: very recently; ever/never: in your life.'
+  - Gramática
 - - 'Complete: She has ___ to Paris. (fue y regresó)'
-  - [was, been, gone, went]
+  - [went, been, was, gone]
   - 1
   - been = went and came back; gone = went and is still there.
   - Gramática
 - - 'Complete: She has ___ to Paris. (está allá ahora)'
-  - [been, was, gone, went]
-  - 2
+  - [went, gone, was, been]
+  - 1
   - been = went and came back; gone = went and is still there.
   - Gramática
 - - 'Complete: Have you ever ___ to Oaxaca?'
-  - [was, been, went, gone]
-  - 1
+  - [went, gone, been, was]
+  - 2
   - been = went and came back; gone = went and is still there.
   - Gramática
 - - 'Complete: Where''s Luis? — He''s ___ to the store.'
-  - [went, gone, been, was]
-  - 1
+  - [went, been, was, gone]
+  - 3
   - been = went and came back; gone = went and is still there.
   - Gramática
 - - 'Complete: I ___ Canada in 2019.'
-  - [have visit, have visited, visit, visited]
-  - 3
-  - Past simple with a finished time (yesterday, in 2019, ago); present perfect with no time, ever/never, for/since.
-  - Gramática
-- - 'Complete: I ___ Canada three times.'
-  - [visit, have visited, am visiting, visited in]
+  - [have visit, visited, have visited, visit]
   - 1
   - Past simple with a finished time (yesterday, in 2019, ago); present perfect with no time, ever/never, for/since.
   - Gramática
+- - 'Complete: I ___ Canada three times.'
+  - [am visiting, visit, visited in, have visited]
+  - 3
+  - Past simple with a finished time (yesterday, in 2019, ago); present perfect with no time, ever/never, for/since.
+  - Gramática
 - - 'Complete: She ___ here two years ago.'
-  - [came, comes, has come, has came]
+  - [came, has came, comes, has come]
   - 0
   - Past simple with a finished time (yesterday, in 2019, ago); present perfect with no time, ever/never, for/since.
   - Gramática
 - - 'Complete: We ___ each other since 2015.'
-  - [know, are knowing, have known, knew]
-  - 2
+  - [knew, have known, know, are knowing]
+  - 1
   - Past simple with a finished time (yesterday, in 2019, ago); present perfect with no time, ever/never, for/since.
   - Gramática
 - - 'Complete: They ___ the game yesterday.'
-  - [has won, have won, won, win]
-  - 2
+  - [have won, won, has won, win]
+  - 1
   - Past simple with a finished time (yesterday, in 2019, ago); present perfect with no time, ever/never, for/since.
   - Gramática
 - - 'Complete: ___ you ever ___ a famous person?'
-  - [Have / met, Did / met, Did / meeting, Have / meet]
-  - 0
+  - [Have / meet, Did / met, Did / meeting, Have / met]
+  - 3
   - Past simple with a finished time (yesterday, in 2019, ago); present perfect with no time, ever/never, for/since.
   - Gramática
 - - 'Complete: I ___ my keys. I can''t find them.'
-  - [have lost, losing, lost ago, lose]
-  - 0
+  - [lose, losing, have lost, lost ago]
+  - 2
   - Past simple with a finished time (yesterday, in 2019, ago); present perfect with no time, ever/never, for/since.
   - Gramática
 - - 'Complete: He ___ to the gym last Monday.'
-  - [goes, has gone, went, has went]
+  - [has went, goes, went, has gone]
   - 2
   - Past simple with a finished time (yesterday, in 2019, ago); present perfect with no time, ever/never, for/since.
   - Gramática
 - - A scholarship is…
-  - [una beca, un título, un barco escolar, una escuela]
+  - [una beca, un barco escolar, una escuela, un título]
   - 0
   - una beca.
   - Vocabulario
 - - A résumé is…
-  - [una renuncia, una carta, un currículum, un resumen]
-  - 2
+  - [una renuncia, un currículum, una carta, un resumen]
+  - 1
   - un currículum.
   - Vocabulario
 - - A raise is…
@@ -431,352 +441,357 @@ preguntas:
   - un aumento de sueldo.
   - Vocabulario
 - - A lecture is…
-  - [una lectura, una conferencia, un sermón corto, un libro]
+  - [un libro, una conferencia, una lectura, un sermón corto]
   - 1
   - una conferencia.
   - Vocabulario
-- - 'Complete: They ___ their wallet last year.'
-  - [has lost, lost, lose, have lost]
-  - 1
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: They ___ Oaxaca two days ago.'
-  - [visited, have visited, visit, has visited]
-  - 0
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: She ___ a medal in 2019.'
-  - [won, wins, have won, has won]
-  - 0
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: I ___ my phone in 2019.'
-  - [break, broke, has broken, have broken]
-  - 1
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: She ___ her wallet two days ago.'
-  - [has lost, loses, lost, have lost]
+- - 'Complete: They ___ Oaxaca in 2019.'
+  - [have visited, visit, visited, has visited]
   - 2
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: He ___ mole this week.'
-  - [is eating, has eaten, has ate, have eaten]
+- - 'Complete: We ___ a famous singer in 2019.'
+  - [meet, met, has met, have met]
   - 1
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: We ___ Oaxaca last year.'
-  - [has visited, visited, visit, have visited]
+- - 'Complete: You ___ Oaxaca this week.'
+  - [have visit, have visited, has visited, are visiting]
   - 1
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: I ___ that movie yesterday.'
-  - [saw, has seen, have seen, see]
-  - 0
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: We ___ a famous singer last year.'
-  - [met, has met, have met, meet]
-  - 0
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: He ___ a medal this week.'
-  - [is winning, has win, has won, have won]
-  - 2
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: He ___ mole in 2019.'
-  - [have eaten, eats, has eaten, ate]
+- - 'Complete: She ___ her wallet many times.'
+  - [has lose, have lost, is losing, has lost]
   - 3
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: I ___ mole many times.'
-  - [am eating, have eaten, has eaten, have ate]
-  - 1
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: I ___ a medal many times.'
-  - [has won, have won, am winning, have win]
-  - 1
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: You ___ that movie yesterday.'
-  - [see, has seen, saw, have seen]
-  - 2
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: She ___ her wallet in 2019.'
-  - [lost, has lost, loses, have lost]
-  - 0
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: You ___ your phone last year.'
-  - [has broken, broke, break, have broken]
-  - 1
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
 - - 'Complete: He ___ his wallet three times.'
-  - [has lose, has lost, have lost, is losing]
+  - [has lose, has lost, is losing, have lost]
   - 1
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: They ___ Oaxaca many times.'
-  - [are visiting, has visited, have visit, have visited]
-  - 3
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: They ___ mole many times.'
-  - [have ate, has eaten, are eating, have eaten]
-  - 3
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: You ___ that movie in 2019.'
-  - [see, saw, has seen, have seen]
-  - 1
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: You ___ a medal last year.'
-  - [win, won, have won, has won]
-  - 1
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: They ___ a famous singer this week.'
-  - [have met, have meet, has met, are meeting]
+- - 'Complete: I ___ a medal yesterday.'
+  - [won, win, have won, has won]
   - 0
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: They ___ mole last year.'
-  - [eat, ate, have eaten, has eaten]
-  - 1
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: They ___ their phone three times.'
-  - [are breaking, has broken, have broken, have broke]
+- - 'Complete: I ___ Oaxaca three times.'
+  - [have visit, am visiting, have visited, has visited]
   - 2
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: You ___ your phone two days ago.'
-  - [broke, have broken, break, has broken]
+- - 'Complete: We ___ our wallet two days ago.'
+  - [has lost, have lost, lost, lose]
+  - 2
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: They ___ mole last year.'
+  - [ate, have eaten, eat, has eaten]
   - 0
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: He ___ his wallet last year.'
-  - [loses, lost, has lost, have lost]
+- - 'Complete: I ___ my phone two days ago.'
+  - [broke, break, have broken, has broken]
+  - 0
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: He ___ that movie many times.'
+  - [is seeing, have seen, has seen, has saw]
+  - 2
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: They ___ a famous singer two days ago.'
+  - [met, meet, has met, have met]
+  - 0
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: She ___ that movie yesterday.'
+  - [have seen, sees, saw, has seen]
+  - 2
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: They ___ mole yesterday.'
+  - [ate, eat, has eaten, have eaten]
+  - 0
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: She ___ a famous singer yesterday.'
+  - [has met, met, have met, meets]
   - 1
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: You ___ a famous singer three times.'
-  - [are meeting, has met, have met, have meet]
+- - 'Complete: They ___ their wallet three times.'
+  - [have lose, have lost, are losing, has lost]
+  - 1
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: She ___ Oaxaca last year.'
+  - [visited, has visited, visits, have visited]
+  - 0
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: She ___ mole two days ago.'
+  - [ate, eats, have eaten, has eaten]
+  - 0
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: He ___ Oaxaca yesterday.'
+  - [visits, visited, have visited, has visited]
+  - 1
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: You ___ mole two days ago.'
+  - [have eaten, eat, ate, has eaten]
+  - 2
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: They ___ that movie many times.'
+  - [are seeing, have seen, have saw, has seen]
+  - 1
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: You ___ a famous singer last year.'
+  - [has met, met, meet, have met]
+  - 1
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: You ___ your phone in 2019.'
+  - [broke, has broken, have broken, break]
+  - 0
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: I ___ a famous singer this week.'
+  - [have met, have meet, has met, am meeting]
+  - 0
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: She ___ a famous singer in 2019.'
+  - [meets, have met, met, has met]
   - 2
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
 - - 'Complete: They ___ that movie this week.'
-  - [have seen, have saw, has seen, are seeing]
-  - 0
+  - [have saw, are seeing, has seen, have seen]
+  - 3
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: He ___ that movie yesterday.'
-  - [sees, has seen, saw, have seen]
+- - 'Complete: She ___ a medal two days ago.'
+  - [wins, won, has won, have won]
+  - 1
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: We ___ Oaxaca many times.'
+  - [has visited, have visited, are visiting, have visit]
+  - 1
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: I ___ Oaxaca many times.'
+  - [am visiting, have visit, have visited, has visited]
   - 2
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: I ___ my wallet yesterday.'
+- - 'Complete: You ___ that movie two days ago.'
+  - [saw, have seen, see, has seen]
+  - 0
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: I ___ a famous singer in 2019.'
+  - [has met, met, meet, have met]
+  - 1
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: We ___ our phone last year.'
+  - [has broken, broke, have broken, break]
+  - 1
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: He ___ Oaxaca two days ago.'
+  - [visits, has visited, have visited, visited]
+  - 3
+  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
+  - Gramática
+- - 'Complete: They ___ their wallet last year.'
   - [has lost, have lost, lose, lost]
   - 3
   - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
   - Gramática
-- - 'Complete: They ___ Oaxaca yesterday.'
-  - [visited, have visited, has visited, visit]
-  - 0
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: They ___ a medal yesterday.'
-  - [won, win, has won, have won]
-  - 0
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
-- - 'Complete: You ___ mole yesterday.'
-  - [ate, has eaten, eat, have eaten]
-  - 0
-  - Finished time (yesterday, ago, in 2019) → past simple. No finished time (three times, this week) → present perfect.
-  - Gramática
 - - Which sentence has the correct word order?
-  - [have you been ever New to York, have you been New ever to York, have you ever been to New York, have you ever to York been New]
-  - 2
+  - [have been you ever New to York, have you ever been to New York, have ever you to been York New, have ever you been to York New]
+  - 1
   - 'Have you ever been to New York? Ever en preguntas: alguna vez.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I've lived here for ten years, I've here lived for years ten, I've here lived ten for years, I've lived ten for here years]
-  - 0
+  - [I've here lived ten for years, I've lived here for ten years, I've lived ten here years for, I've lived ten for here years]
+  - 1
   - I've lived here for ten years. For + periodo de tiempo.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I've lived here since 2016, I've here lived 2016 since, I've here 2016 lived since, I've lived 2016 since here]
+  - [I've lived here since 2016, I've since here lived 2016, I've here lived 2016 since, I've lived 2016 since here]
   - 0
   - I've lived here since 2016. Since + punto de inicio.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I've finished just course a, I've a finished just course, I've just finished a course, I've finished course just a]
-  - 2
+  - [I've finished course just a, I've just finished a course, I've a finished just course, I've finished just course a]
+  - 1
   - 'I''ve just finished a course. Just: acabo de.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [she has gone to Paris, she gone Paris has to, she gone has Paris to, she has Paris to gone]
-  - 0
+  - [she gone has Paris to, she gone Paris has to, she has gone to Paris, she to gone has Paris]
+  - 2
   - 'She has gone to Paris. Gone: se fue y sigue allá.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I went to Canada in 2019, I to went 2019 Canada in, I Canada went to 2019 in, I went in Canada to 2019]
+  - [I went to Canada in 2019, I to in went Canada 2019, I went in Canada to 2019, I to went Canada 2019 in]
   - 0
   - I went to Canada in 2019. Con tiempo específico se usa pasado simple.
   - Oraciones
 - - 'Past simple of «be»:'
-  - [was/were, been, being, bed]
-  - 0
+  - [be, was/were, bes, being]
+  - 1
   - be → was/were → been (irregular).
   - Verbos
 - - 'Past participle of «be»:'
-  - [bed, be, been, bes]
+  - [being, bed, been, be]
   - 2
   - be → was/were → been.
   - Verbos
 - - What does the verb «be» mean?
-  - [solicitar, comer, escribir, ser/estar]
-  - 3
+  - [ser/estar, hacer, comer, ver]
+  - 0
   - be = ser/estar.
   - Verbos
 - - 'Past simple of «go»:'
-  - [going, gone, went, goed]
+  - [gos, god, went, gooed]
   - 2
   - go → went → gone (irregular).
   - Verbos
 - - 'Past participle of «go»:'
-  - [go, went, gone, goen]
-  - 2
+  - [gooed, goed, going, gone]
+  - 3
   - go → went → gone.
   - Verbos
 - - «went» is the past of…
-  - [apply, eat, go, try]
-  - 2
+  - [go, see, fire, write]
+  - 0
   - go → went.
   - Verbos
 - - What does the verb «go» mean?
-  - [hacer, ir, solicitar, probar]
-  - 1
+  - [ir, contratar, ver, despedir]
+  - 0
   - go = ir.
   - Verbos
 - - '-ing form of «go»:'
-  - [gooing, goeing, gos, going]
-  - 3
+  - [going, gooing, gos, goeing]
+  - 0
   - go → going.
   - Verbos
 - - '«go» with he/she/it:'
-  - [gos, goes, go, goies]
-  - 1
+  - [gos, go, goes, goies]
+  - 2
   - he/she/it goes.
   - Verbos
 - - 'Past simple of «see»:'
-  - [sees, seeing, seen, saw]
-  - 3
+  - [saw, seed, see, seen]
+  - 0
   - see → saw → seen (irregular).
   - Verbos
 - - 'Past participle of «see»:'
-  - [seeing, seed, see, seen]
-  - 3
+  - [seen, seed, seeing, saw]
+  - 0
   - see → saw → seen.
   - Verbos
 - - «saw» is the past of…
-  - [eat, see, write, hire]
-  - 1
+  - [do, hire, see, eat]
+  - 2
   - see → saw.
   - Verbos
 - - What does the verb «see» mean?
-  - [ser/estar, contratar, hacer, ver]
-  - 3
+  - [ver, despedir, solicitar, contratar]
+  - 0
   - see = ver.
   - Verbos
 - - 'Past simple of «eat»:'
-  - [eaten, ate, eatd, eating]
-  - 1
+  - [ate, eatted, eatd, eating]
+  - 0
   - eat → ate → eaten (irregular).
   - Verbos
 - - 'Past participle of «eat»:'
-  - [ate, eated, eat, eaten]
-  - 3
+  - [eaten, ate, eats, eating]
+  - 0
   - eat → ate → eaten.
   - Verbos
 - - «ate» is the past of…
-  - [eat, apply, write, go]
-  - 0
+  - [fire, see, eat, be]
+  - 2
   - eat → ate.
   - Verbos
 - - What does the verb «eat» mean?
-  - [probar, ser/estar, hacer, comer]
+  - [ver, ser/estar, escribir, comer]
   - 3
   - eat = comer.
   - Verbos
 - - '-ing form of «eat»:'
-  - [eateing, eats, eatting, eating]
-  - 3
+  - [eats, eateing, eating, eatting]
+  - 2
   - eat → eating.
   - Verbos
 - - '«eat» with he/she/it:'
-  - [eat, eats, eates, eaties]
-  - 1
+  - [eat, eates, eats, eaties]
+  - 2
   - he/she/it eats.
   - Verbos
 - - 'Past simple of «do»:'
-  - [done, do, did, doing]
+  - [dod, done, did, dos]
   - 2
   - do → did → done (irregular).
   - Verbos
 - - 'Past participle of «do»:'
-  - [doed, do, dos, done]
-  - 3
+  - [dooed, done, dos, doed]
+  - 1
   - do → did → done.
   - Verbos
 - - «did» is the past of…
-  - [do, go, write, be]
-  - 0
+  - [try, go, apply, do]
+  - 3
   - do → did.
   - Verbos
 - - What does the verb «do» mean?
-  - [probar, hacer, escribir, despedir]
+  - [ver, hacer, ser/estar, comer]
   - 1
   - do = hacer.
   - Verbos
 - - '-ing form of «do»:'
-  - [dooing, doing, dos, doeing]
-  - 1
+  - [doeing, dos, dooing, doing]
+  - 3
   - do → doing.
   - Verbos
 - - '«do» with he/she/it:'
-  - [doies, do, dos, does]
+  - [doies, dos, do, does]
   - 3
   - he/she/it does.
   - Verbos
 - - 'Past simple of «write»:'
-  - [writed, wrote, writeed, written]
+  - [writeing, wrote, write, writeed]
   - 1
   - write → wrote → written (irregular).
   - Verbos
 - - 'Past participle of «write»:'
-  - [write, writed, written, writeen]
-  - 2
+  - [writeen, writeed, writes, written]
+  - 3
   - write → wrote → written.
   - Verbos
 - - «wrote» is the past of…
-  - [go, write, be, eat]
+  - [hire, write, fire, do]
   - 1
   - write → wrote.
   - Verbos
 - - What does the verb «write» mean?
-  - [solicitar, escribir, ver, ser/estar]
-  - 1
+  - [ver, ser/estar, ir, escribir]
+  - 3
   - write = escribir.
   - Verbos
 - - '-ing form of «write»:'
-  - [writing, writes, writeeing, writeing]
+  - [writing, writeeing, writes, writeing]
   - 0
   - write → writing.
   - Verbos
@@ -786,63 +801,63 @@ preguntas:
   - he/she/it writes.
   - Verbos
 - - 'Past simple of «try»:'
-  - [trys, trying, tryyed, tried]
+  - [trying, tryyed, tryd, tried]
   - 3
   - try → tried → tried (regular).
   - Verbos
 - - 'Past participle of «try»:'
-  - [tried, tryen, tryyed, tryed]
-  - 0
+  - [tryen, tried, tryed, trys]
+  - 1
   - try → tried → tried.
   - Verbos
 - - «tried» is the past of…
-  - [be, fire, try, hire]
+  - [eat, apply, try, see]
   - 2
   - try → tried.
   - Verbos
 - - What does the verb «try» mean?
-  - [contratar, probar, ver, comer]
-  - 1
+  - [ver, comer, solicitar, probar]
+  - 3
   - try = probar.
   - Verbos
 - - '-ing form of «try»:'
-  - [tryeing, trying, trys, tryying]
-  - 1
+  - [trying, tryeing, tryying, trys]
+  - 0
   - try → trying.
   - Verbos
 - - '«try» with he/she/it:'
-  - [try, tries, tryes, trys]
+  - [tryes, tries, try, trys]
   - 1
   - he/she/it tries.
   - Verbos
 - - 'Past simple of «hire»:'
-  - [hire, hired, hireed, hireing]
+  - [hireing, hired, hire, hireed]
   - 1
   - hire → hired → hired (regular).
   - Verbos
 - - 'Past participle of «hire»:'
-  - [hireing, hired, hire, hires]
-  - 1
+  - [hire, hires, hireing, hired]
+  - 3
   - hire → hired → hired.
   - Verbos
 - - «hired» is the past of…
-  - [hire, fire, try, go]
-  - 0
+  - [try, hire, do, apply]
+  - 1
   - hire → hired.
   - Verbos
 - - What does the verb «hire» mean?
-  - [hacer, comer, contratar, probar]
+  - [ver, probar, contratar, ser/estar]
   - 2
   - hire = contratar.
   - Verbos
 - - '-ing form of «hire»:'
-  - [hires, hireing, hiring, hireeing]
-  - 2
+  - [hires, hiring, hireeing, hireing]
+  - 1
   - hire → hiring.
   - Verbos
 - - '«hire» with he/she/it:'
-  - [hires, hirees, hireies, hire]
-  - 0
+  - [hire, hires, hirees, hireies]
+  - 1
   - he/she/it hires.
   - Verbos
 - - 'Past simple of «fire»:'
@@ -851,434 +866,419 @@ preguntas:
   - fire → fired → fired (regular).
   - Verbos
 - - 'Past participle of «fire»:'
-  - [fire, fires, fireing, fired]
+  - [fire, fireen, fireed, fired]
   - 3
   - fire → fired → fired.
   - Verbos
 - - «fired» is the past of…
-  - [write, eat, fire, hire]
-  - 2
+  - [apply, see, do, fire]
+  - 3
   - fire → fired.
   - Verbos
 - - What does the verb «fire» mean?
-  - [ir, comer, despedir, ver]
-  - 2
+  - [despedir, ver, comer, probar]
+  - 0
   - fire = despedir.
   - Verbos
 - - '-ing form of «fire»:'
-  - [fireing, firing, fires, fireeing]
-  - 1
+  - [fires, fireing, firing, fireeing]
+  - 2
   - fire → firing.
   - Verbos
 - - '«fire» with he/she/it:'
-  - [firees, fires, fire, fireies]
+  - [fireies, fires, fire, firees]
   - 1
   - he/she/it fires.
   - Verbos
 - - 'Past simple of «apply»:'
-  - [applyd, applys, applyed, applied]
-  - 3
+  - [applys, applied, apply, applyd]
+  - 1
   - apply → applied → applied (regular).
   - Verbos
 - - 'Past participle of «apply»:'
-  - [applyed, applied, applying, applyyed]
+  - [applyd, applied, applyen, applyyed]
   - 1
   - apply → applied → applied.
   - Verbos
 - - «applied» is the past of…
-  - [apply, try, be, eat]
-  - 0
+  - [fire, apply, do, be]
+  - 1
   - apply → applied.
   - Verbos
 - - What does the verb «apply» mean?
-  - [hacer, contratar, probar, solicitar]
-  - 3
+  - [despedir, solicitar, hacer, escribir]
+  - 1
   - apply = solicitar.
   - Verbos
 - - '-ing form of «apply»:'
-  - [applyeing, applyying, applys, applying]
-  - 3
+  - [applying, applys, applyeing, applyying]
+  - 0
   - apply → applying.
   - Verbos
 - - '«apply» with he/she/it:'
-  - [applies, applyes, applys, apply]
-  - 0
+  - [apply, applys, applies, applyes]
+  - 2
   - he/she/it applies.
   - Verbos
 - - What does «town hall» mean?
-  - [estacionamiento, ayuntamiento, mantequilla, sushi]
-  - 1
+  - [mantequilla, sushi, ayuntamiento, estacionamiento]
+  - 2
   - town hall = ayuntamiento.
   - Vocabulario
 - - How do you say «ayuntamiento» in English?
-  - [bridge, parking lot, town hall, promise]
-  - 2
+  - [town hall, promise, parking lot, bridge]
+  - 0
   - ayuntamiento = town hall.
   - Vocabulario
 - - What does «courthouse» mean?
-  - [guantes, misterio, recordar a alguien, juzgado]
-  - 3
+  - [juzgado, guantes, misterio, recordar a alguien]
+  - 0
   - courthouse = juzgado.
   - Vocabulario
 - - How do you say «juzgado» in English?
-  - [helmet, courthouse, warn, knitting]
-  - 1
+  - [warn, helmet, knitting, courthouse]
+  - 3
   - juzgado = courthouse.
   - Vocabulario
 - - Which word is spelled correctly? (juzgado)
-  - [ceurthouse, courthouse, courthhouse, coarthouse]
-  - 1
+  - [courthhouse, coarthouse, courthouse, ceurthouse]
+  - 2
   - Se escribe courthouse.
   - Ortografía
 - - Which letter is missing? courthous_ (juzgado)
-  - [m, r, k, e]
-  - 3
+  - [r, k, e, m]
+  - 2
   - Se escribe courthouse.
   - Ortografía
 - - What does «embassy» mean?
-  - [ladrón de casas, conferencia, embajada, rebanada]
-  - 2
+  - [conferencia, embajada, ladrón de casas, rebanada]
+  - 1
   - embassy = embajada.
   - Vocabulario
 - - How do you say «embajada» in English?
-  - [embassy, complain, dairy, clue]
-  - 0
+  - [dairy, embassy, complain, clue]
+  - 1
   - embajada = embassy.
   - Vocabulario
 - - Which word is spelled correctly? (embajada)
-  - [embussy, embassi, embassy, embissy]
-  - 2
+  - [embussy, embissy, embassi, embassy]
+  - 3
   - Se escribe embassy.
   - Ortografía
 - - Which letter is missing? embass_ (embajada)
-  - [y, o, n, b]
-  - 0
+  - [n, y, o, b]
+  - 1
   - Se escribe embassy.
   - Ortografía
 - - What does «playground» mean?
-  - [área de juegos, langosta, nueces, advertir]
+  - [área de juegos, langosta, advertir, nueces]
   - 0
   - playground = área de juegos.
   - Vocabulario
 - - How do you say «área de juegos» in English?
-  - [playground, lecture, loaf, bottle]
-  - 0
+  - [lecture, bottle, loaf, playground]
+  - 3
   - área de juegos = playground.
   - Vocabulario
 - - What is this in English? 🛝
-  - [playground, sushi, parking lot, certificate]
-  - 0
+  - [certificate, sushi, parking lot, playground]
+  - 3
   - 🛝 = playground (área de juegos).
   - Vocabulario
 - - Which word is spelled correctly? (área de juegos)
-  - [playgroand, playgrounnd, ployground, playground]
-  - 3
+  - [playground, playgroand, playgrounnd, ployground]
+  - 0
   - Se escribe playground.
   - Ortografía
 - - Which letter is missing? pla_ground (área de juegos)
-  - [w, l, y, k]
-  - 2
+  - [w, y, l, k]
+  - 1
   - Se escribe playground.
   - Ortografía
 - - What does «parking lot» mean?
-  - [ya, estacionamiento, dijo, miel]
-  - 1
+  - [miel, dijo, estacionamiento, ya]
+  - 2
   - parking lot = estacionamiento.
   - Vocabulario
 - - How do you say «estacionamiento» in English?
-  - [parking lot, scar, ankle, regret]
-  - 0
+  - [ankle, scar, regret, parking lot]
+  - 3
   - estacionamiento = parking lot.
   - Vocabulario
 - - What is this in English? 🅿️
-  - [parking lot, certificate, sushi, playground]
-  - 0
+  - [sushi, parking lot, playground, certificate]
+  - 1
   - 🅿️ = parking lot (estacionamiento).
   - Vocabulario
 - - What does «scholarship» mean?
-  - [beca, trayectoria profesional, barra de pan, avena]
-  - 0
+  - [trayectoria profesional, beca, barra de pan, avena]
+  - 1
   - scholarship = beca.
   - Vocabulario
 - - How do you say «beca» in English?
-  - [forehead, made in, alibi, scholarship]
+  - [alibi, forehead, made in, scholarship]
   - 3
   - beca = scholarship.
   - Vocabulario
 - - Which word is spelled correctly? (beca)
-  - [scholirship, scholarsihp, ssholarship, scholarship]
-  - 3
+  - [scholarsihp, scholirship, scholarship, ssholarship]
+  - 2
   - Se escribe scholarship.
   - Ortografía
 - - Which letter is missing? scho_arship (beca)
-  - [g, l, e, p]
-  - 1
+  - [l, e, g, p]
+  - 0
   - Se escribe scholarship.
   - Ortografía
 - - What does «degree» mean?
-  - [título, ayuntamiento, asalto, miel]
-  - 0
+  - [asalto, ayuntamiento, título, miel]
+  - 2
   - degree = título.
   - Vocabulario
 - - How do you say «título» in English?
-  - [degree, mystery, fine, apologize]
+  - [degree, mystery, apologize, fine]
   - 0
   - título = degree.
   - Vocabulario
 - - Which word is spelled correctly? (título)
-  - [degree, degrue, degroe, degrree]
+  - [degree, degrue, degrree, degroe]
   - 0
   - Se escribe degree.
   - Ortografía
 - - Which letter is missing? d_gree (título)
-  - [e, f, s, g]
+  - [e, s, g, f]
   - 0
   - Se escribe degree.
   - Ortografía
 - - What does «major» mean?
-  - [certificado, carrera, hecho en, mermelada]
-  - 1
+  - [carrera, mermelada, certificado, hecho en]
+  - 0
   - major = carrera.
   - Vocabulario
 - - How do you say «carrera» in English?
-  - [size, major, furniture, said]
-  - 1
+  - [furniture, size, said, major]
+  - 3
   - carrera = major.
   - Vocabulario
 - - Which word is spelled correctly? (carrera)
-  - [major, maojr, majjor, mujor]
-  - 0
+  - [maojr, mujor, major, majjor]
+  - 2
   - Se escribe major.
   - Ortografía
 - - Which letter is missing? maj_r (carrera)
-  - [n, o, g, l]
+  - [l, o, n, g]
   - 1
   - Se escribe major.
   - Ortografía
 - - What does «résumé» mean?
-  - [currículum, quejarse, para cuando, sushi]
+  - [currículum, para cuando, sushi, quejarse]
   - 0
   - résumé = currículum.
   - Vocabulario
 - - How do you say «currículum» in English?
-  - [fine, steam, résumé, train]
-  - 2
+  - [résumé, fine, steam, train]
+  - 0
   - currículum = résumé.
   - Vocabulario
 - - What does «interview» mean?
-  - [sushi, disculparse, barra de pan, entrevista]
-  - 3
+  - [entrevista, disculparse, barra de pan, sushi]
+  - 0
   - interview = entrevista.
   - Vocabulario
 - - How do you say «entrevista» in English?
-  - [certificate, interview, carton, mystery]
-  - 1
+  - [mystery, carton, certificate, interview]
+  - 3
   - entrevista = interview.
   - Vocabulario
 - - Which word is spelled correctly? (entrevista)
-  - [interview, interviwe, innterview, intervaew]
-  - 0
+  - [interviwe, intervaew, innterview, interview]
+  - 3
   - Se escribe interview.
   - Ortografía
 - - Which letter is missing? in_erview (entrevista)
-  - [t, n, h, g]
-  - 0
+  - [g, t, h, n]
+  - 1
   - Se escribe interview.
   - Ortografía
 - - What does «raise» mean?
-  - [conferencia, pista, aumento de sueldo, barbilla]
-  - 2
+  - [aumento de sueldo, pista, barbilla, conferencia]
+  - 0
   - raise = aumento de sueldo.
   - Vocabulario
 - - How do you say «aumento de sueldo» in English?
-  - [degree, deny, station, raise]
-  - 3
+  - [raise, degree, deny, station]
+  - 0
   - aumento de sueldo = raise.
   - Vocabulario
 - - Which word is spelled correctly? (aumento de sueldo)
-  - [rayse, reise, raise, raase]
-  - 2
+  - [raise, raase, rayse, reise]
+  - 0
   - Se escribe raise.
   - Ortografía
 - - Which letter is missing? r_ise (aumento de sueldo)
-  - [h, t, d, a]
-  - 3
+  - [a, d, h, t]
+  - 0
   - Se escribe raise.
   - Ortografía
 - - What does «lecture» mean?
-  - [avena, policía, cartón, conferencia]
-  - 3
+  - [cartón, conferencia, policía, avena]
+  - 1
   - lecture = conferencia.
   - Vocabulario
 - - How do you say «conferencia» in English?
-  - [lecture, loaf, playground, forehead]
-  - 0
+  - [playground, lecture, forehead, loaf]
+  - 1
   - conferencia = lecture.
   - Vocabulario
 - - Which word is spelled correctly? (conferencia)
-  - [lecture, lacture, lecutre, lceture]
+  - [lecture, lceture, lecutre, lacture]
   - 0
   - Se escribe lecture.
   - Ortografía
 - - Which letter is missing? l_cture (conferencia)
-  - [u, w, n, e]
-  - 3
+  - [n, e, w, u]
+  - 1
   - Se escribe lecture.
   - Ortografía
 - - What does «career» mean?
-  - [quejarse, ojalá, negarse, trayectoria profesional]
-  - 3
+  - [trayectoria profesional, negarse, quejarse, ojalá]
+  - 0
   - career = trayectoria profesional.
   - Vocabulario
 - - How do you say «trayectoria profesional» in English?
-  - [bridge, ghost, career, nuts]
+  - [ghost, bridge, career, nuts]
   - 2
   - trayectoria profesional = career.
   - Vocabulario
 - - Which word is spelled correctly? (trayectoria profesional)
-  - [caraer, caroer, career, cereer]
-  - 2
+  - [cereer, caraer, caroer, career]
+  - 3
   - Se escribe career.
   - Ortografía
 - - Which letter is missing? caree_ (trayectoria profesional)
-  - [y, v, r, b]
-  - 2
+  - [b, r, y, v]
+  - 1
   - Se escribe career.
   - Ortografía
 - - What does «grill» mean?
-  - [asar a la parrilla, cicatriz, explicar, detective]
+  - [asar a la parrilla, detective, explicar, cicatriz]
   - 0
   - grill = asar a la parrilla.
   - Vocabulario
 - - How do you say «asar a la parrilla» in English?
-  - [carton, results, chin, grill]
-  - 3
+  - [grill, carton, chin, results]
+  - 0
   - asar a la parrilla = grill.
   - Vocabulario
 - - Which word is spelled correctly? (asar a la parrilla)
-  - [grrill, grell, grlil, grill]
-  - 3
+  - [grrill, grell, grill, grlil]
+  - 2
   - Se escribe grill.
   - Ortografía
 - - Which letter is missing? g_ill (asar a la parrilla)
-  - [b, k, v, r]
+  - [b, v, k, r]
   - 3
   - Se escribe grill.
   - Ortografía
 - - What does «roast» mean?
-  - [rostizar, explicar, puente, fantasma]
-  - 0
+  - [puente, fantasma, rostizar, explicar]
+  - 2
   - roast = rostizar.
   - Vocabulario
 - - How do you say «rostizar» in English?
-  - [steam, roast, helmet, haunted]
-  - 1
+  - [haunted, steam, helmet, roast]
+  - 3
   - rostizar = roast.
   - Vocabulario
 - - Which word is spelled correctly? (rostizar)
-  - [rosat, raast, roast, raost]
-  - 2
+  - [rosat, raost, raast, roast]
+  - 3
   - Se escribe roast.
   - Ortografía
 - - Which letter is missing? roa_t (rostizar)
-  - [g, d, s, h]
-  - 2
+  - [s, g, h, d]
+  - 0
   - Se escribe roast.
   - Ortografía
 - - What does «steam» mean?
-  - [embrujado, pelar, cocer al vapor, mejilla]
-  - 2
+  - [cocer al vapor, mejilla, pelar, embrujado]
+  - 0
   - steam = cocer al vapor.
   - Vocabulario
 - - How do you say «cocer al vapor» in English?
-  - [exhausted, steam, made in, yogurt]
-  - 1
+  - [exhausted, made in, yogurt, steam]
+  - 3
   - cocer al vapor = steam.
   - Vocabulario
 - - Which word is spelled correctly? (cocer al vapor)
-  - [steam, setam, steim, cteam]
-  - 0
-  - Se escribe steam.
-  - Ortografía
-- - Which letter is missing? ste_m (cocer al vapor)
-  - [l, w, u, a]
+  - [steim, setam, cteam, steam]
   - 3
   - Se escribe steam.
   - Ortografía
+- - Which letter is missing? ste_m (cocer al vapor)
+  - [w, u, a, l]
+  - 2
+  - Se escribe steam.
+  - Ortografía
 - - What does «peel» mean?
-  - [pelar, botella, negar, tren]
-  - 0
+  - [tren, botella, pelar, negar]
+  - 2
   - peel = pelar.
   - Vocabulario
 - - How do you say «pelar» in English?
-  - [ankle, peel, alibi, explain]
-  - 1
+  - [alibi, explain, peel, ankle]
+  - 2
   - pelar = peel.
   - Vocabulario
 - - Which word is spelled correctly? (pelar)
-  - [puel, peel, poel, piel]
-  - 1
+  - [peel, piel, puel, poel]
+  - 0
   - Se escribe peel.
   - Ortografía
 - - Which letter is missing? pee_ (pelar)
-  - [e, l, y, c]
-  - 1
+  - [e, c, y, l]
+  - 3
   - Se escribe peel.
   - Ortografía
 - - What does «stir» mean?
-  - [galletas, revolver, resultados, guantes]
-  - 1
+  - [resultados, guantes, galletas, revolver]
+  - 3
   - stir = revolver.
   - Vocabulario
 - - How do you say «revolver» in English?
-  - [promise, slice, refuse, stir]
+  - [refuse, promise, slice, stir]
   - 3
   - revolver = stir.
   - Vocabulario
 - - Which word is spelled correctly? (revolver)
-  - [stur, stir, sttir, stor]
-  - 1
+  - [stir, sttir, stur, stor]
+  - 0
   - Se escribe stir.
   - Ortografía
 - - Which letter is missing? s_ir (revolver)
-  - [v, t, i, w]
+  - [w, t, v, i]
   - 1
   - Se escribe stir.
   - Ortografía
-- - What does «sushi» mean?
-  - [sushi, tejer, frasco, negar]
-  - 0
-  - sushi = sushi.
-  - Vocabulario
-- - How do you say «sushi» in English?
-  - [furniture, clue, oats, sushi]
-  - 3
-  - sushi = sushi.
-  - Vocabulario
 - - What is this in English? 🍣
-  - [sushi, parking lot, playground, certificate]
-  - 0
+  - [playground, parking lot, sushi, certificate]
+  - 2
   - 🍣 = sushi (sushi).
   - Vocabulario
 - - Which word is spelled correctly? (sushi)
-  - [sushhi, sushi, suhsi, cushi]
-  - 1
+  - [ssuhi, suhsi, sushi, susih]
+  - 2
   - Se escribe sushi.
   - Ortografía
-- - Which letter is missing? su_hi (sushi)
-  - [s, f, b, c]
-  - 0
+- - Which letter is missing? s_shi (sushi)
+  - [n, t, u, v]
+  - 2
   - Se escribe sushi.
   - Ortografía
 - - What does «certificate» mean?
-  - [frasco, fantasma, entrevista, certificado]
-  - 3
+  - [ladrón, certificado, racimo, asar a la parrilla]
+  - 1
   - certificate = certificado.
-  - Vocabulario
-- - How do you say «certificado» in English?
-  - [tickets, courthouse, certificate, if only]
-  - 2
-  - certificado = certificate.
   - Vocabulario
 vof:
 - [The present perfect is have/has + past participle., true, 'I''ve worked, she has worked.']
@@ -1291,32 +1291,32 @@ vof:
 - [Already usually goes before the participle., true, I've already finished.]
 - [College in the US means colegio., false, It means universidad.]
 - [Hire means contratar., true, Fire is despedir.]
-- [We say «I've lived here since a long time»., false, for a long time.]
-- [We say «I've lived here for my birthday»., false, since my birthday.]
-- [We say «I've lived here for Monday»., false, since Monday.]
-- [We say «I've lived here for 2016»., false, since 2016.]
-- [We say «I've lived here for January»., false, since January.]
-- [We say «I've lived here for the beginning of the year»., false, since the beginning of the year.]
 - [We say «I've lived here since ages»., false, for ages.]
+- [We say «I've lived here for my birthday»., false, since my birthday.]
+- [We say «I've lived here for last summer»., false, since last summer.]
+- [We say «I've lived here since half an hour»., false, for half an hour.]
+- [We say «I've lived here for 2016»., false, since 2016.]
+- [We say «I've lived here for Monday»., false, since Monday.]
+- [We say «I've lived here since a month»., false, for a month.]
 - [We say «I've lived here since ten years»., false, for ten years.]
 - [«He's gone» can mean «he has gone»., true, He's = he has / he is.]
 - [We can say «I have visited Canada in 2019»., false, 'With a finished time use past simple: I visited Canada in 2019.']
 - [Yet usually goes at the end of questions and negatives., true, 'Have you finished yet?']
 - [«Attend class» means «asistir a clase»., true, Assist = ayudar (false friend).]
 - [«Career» means «carrera universitaria»., false, Career = trayectoria profesional; university major = carrera.]
-- [The past of «be» is «been»., false, Es was/were.]
+- [The past of «be» is «bes»., false, Es was/were.]
 - [The past participle of «be» is «been»., true, be → was/were → been.]
 - [«go» is a regular verb., false, 'go → went: irregular, no se forma con -ed.']
 - [The past of «go» is «went»., true, go → went.]
 - [The past participle of «go» is «gone»., true, go → went → gone.]
 - [«see» is a regular verb., false, 'see → saw: irregular, no se forma con -ed.']
-- [The past of «see» is «sees»., false, Es saw.]
+- [The past of «see» is «see»., false, Es saw.]
 - [The past participle of «see» is «seen»., true, see → saw → seen.]
 - [«eat» is a regular verb., false, 'eat → ate: irregular, no se forma con -ed.']
 - [The past of «eat» is «ate»., true, eat → ate.]
 - [The past participle of «eat» is «eaten»., true, eat → ate → eaten.]
 - [«do» is a regular verb., false, 'do → did: irregular, no se forma con -ed.']
-- [The past of «do» is «do»., false, Es did.]
+- [The past of «do» is «done»., false, Es did.]
 - [The past participle of «do» is «done»., true, do → did → done.]
 - [«write» is a regular verb., false, 'write → wrote: irregular, no se forma con -ed.']
 - [The past of «write» is «wrote»., true, write → wrote.]

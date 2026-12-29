@@ -57,12 +57,60 @@
     if (sub) panel.appendChild(el("p", "nota-reco", sub));
   }
 
+  // ---------- El porqué del error y el segundo intento (estaticos/porque.js) ----------
+  if (window.RAPorque) RAPorque.aprende(D.libro);
+  // q: {p, o | opciones, r, e | explica}. Devuelve una frase sobre la opción elegida, con espacio al final, o "".
+  function porque(q, i) {
+    var t = window.RAPorque ? RAPorque.de({ p: q.p, o: q.o || q.opciones, r: q.r, e: q.e || q.explica || "", vf: q.vf }, i) : "";
+    return t ? t + " " : "";
+  }
+  // Al final de un juego: volver a contestar lo que falló, sin reloj y con pista. No cambia el puntaje ni la constancia.
+  function segunda(cont, fallas) {
+    fallas = fallas.filter(function (q, i) { return q.o && fallas.indexOf(q) === i; }).slice(0, 8);
+    if (!fallas.length || !window.RAPorque) return;
+    var caja = el("div", "segunda"), b = el("button", "boton", fallas.length === 1 ? "🔁 Intentar otra vez la que fallé" : "🔁 Intentar otra vez las " + fallas.length + " que fallé");
+    b.type = "button"; caja.appendChild(b); caja.appendChild(el("p", "segunda-nota", "Sin reloj y con una pista. Tu puntaje no cambia.")); cont.appendChild(caja);
+    b.onclick = function () {
+      var n = 0, bien = 0;
+      function una() {
+        var q = fallas[n], vf = q.vf || q.o.length < 3, idx = q.o.map(function (_, i) { return i; }), intentos = 0;
+        if (!vf) idx = mezcla(idx);
+        caja.textContent = "";
+        caja.appendChild(el("p", "quiz-avance", "Otra vez: " + (n + 1) + " de " + fallas.length));
+        var p = el("p", "quiz-pregunta", q.p); p.tabIndex = -1; caja.appendChild(p);
+        if (!vf) caja.appendChild(el("p", "segunda-pista", "💡 Pista: " + RAPorque.pista(q)));
+        var ops = el("div", "quiz-opciones"), fb = el("p", "quiz-explica"); fb.setAttribute("role", "status"); caja.appendChild(ops); caja.appendChild(fb);
+        idx.forEach(function (k) {
+          var o = el("button", "opcion", q.o[k]); o.type = "button"; ops.appendChild(o);
+          o.onclick = function () {
+            var ok = k === q.r; intentos++; o.disabled = true; o.classList.add(ok ? "correcta" : "incorrecta");
+            if (!ok && intentos < 2 && !vf) { fb.textContent = "Todavía no. " + porque(q, k) + "Te queda un intento."; fb.className = "quiz-explica mal"; return; }
+            if (ok) bien++;
+            [].forEach.call(ops.children, function (x, j) { x.disabled = true; if (idx[j] === q.r) x.classList.add("correcta"); });
+            fb.textContent = (ok ? "¡Eso es! " : "La respuesta es «" + q.o[q.r] + "». ") + (q.e || ""); fb.className = "quiz-explica " + (ok ? "ok" : "mal");
+            var s = el("button", "boton", n + 1 < fallas.length ? "Siguiente →" : "Terminar"); s.type = "button";
+            s.onclick = function () { n++; if (n < fallas.length) una(); else fin(); };
+            caja.appendChild(s); s.scrollIntoView({ block: "nearest" });
+          };
+        });
+        p.focus({ preventScroll: true }); caja.scrollIntoView({ block: "nearest" });
+      }
+      function fin() {
+        caja.textContent = "";
+        var t = el("p", "segunda-fin", "En el segundo intento te salieron " + bien + " de " + fallas.length + "."); t.tabIndex = -1; caja.appendChild(t);
+        caja.appendChild(el("p", "segunda-nota", "Se quedan en tu cuaderno de errores para que las repases otro día."));
+        t.focus({ preventScroll: true });
+      }
+      una();
+    };
+  }
+
   // ---------- Reto de la semana (cuestionario) ----------
   function reto(indice, practica) {
     var r = RS[indice];
     cabecera((practica ? "Práctica: " : "Reto de la semana: ") + r.titulo, r.materia + " · " + r.preguntas.length + " preguntas");
     var caja = el("div", "quiz"); panel.appendChild(caja);
-    var n = 0, bien = 0;
+    var n = 0, bien = 0, fallas = [];
     function pregunta() {
       var q = r.preguntas[n];
       caja.innerHTML = "";
@@ -75,7 +123,7 @@
         b.onclick = function () {
           ops.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === q.r) x.classList.add("correcta"); });
           if (i === q.r) { bien++; fb.textContent = "¡Correcto! " + q.explica; }
-          else { b.classList.add("incorrecta"); fb.textContent = "Casi. " + q.explica; }
+          else { b.classList.add("incorrecta"); fallas.push({ p: q.p, o: q.opciones, r: q.r, e: q.explica }); fb.textContent = "Casi. " + porque(q, i) + q.explica; }
           caja.appendChild(fb);
           var sig = el("button", "boton", n + 1 < r.preguntas.length ? "Siguiente →" : "Ver resultado");
           sig.onclick = function () { n++; n < r.preguntas.length ? pregunta() : final(); };
@@ -98,6 +146,8 @@
         caja.appendChild(el("p", "racha", "🔥 Racha: " + racha + (racha === 1 ? " semana" : " semanas seguidas")));
       }
       if (bien === total) logro("reto5");
+      if (P && fallas.length) P.anota(fallas.map(function (q) { return { q: q.p, a: q.o[q.r], e: q.e || "", m: r.materia }; }));
+      segunda(caja, fallas);
       constancia(caja, (practica ? "Práctica: " : "Reto de la semana: ") + r.titulo, r.materia, bien + " de " + total + " correctas", bien);
       var otra = el("button", "boton", "Practicar con otro tema");
       otra.onclick = function () { var k; do { k = Math.floor(Math.random() * RS.length); } while (k === indice && RS.length > 1); reto(k, true); };
@@ -1188,7 +1238,7 @@
           caja.appendChild(el("p", null, (gano ? "La adivinaste en " + fila + (fila === 1 ? " intento. " : " intentos. ") : "") + (ingles ? meta + " significa: " : meta + ": ") + elegida[1]));
           caja.appendChild(el("p", "racha", "🔥 Racha: " + stats.racha + " · Ganadas: " + stats.ganadas));
           if (gano && fila <= 2) logro("palabra2");
-          if (!gano && P) P.anota([{ q: elegida[1], a: meta, e: "", m: m.n }]);
+          if (!gano && P) P.anota([{ q: elegida[1], a: meta, e: ingles ? meta + " significa: " + elegida[1] : "", m: m.n }]);
           constancia(caja, "Palabra secreta", m.n, gano ? "Adivinó " + meta + " en " + fila + " de " + INT + " intentos" : "No adivinó " + meta, gano ? INT + 1 - fila : 0, { cupon: { id: "palabra", gano: gano, dif: st.nivel === "dificil", bono: fila <= 3 } });
           var otra = el("button", "boton", "Otra palabra"); otra.onclick = palabra; caja.appendChild(otra);
           msg.textContent = ""; pistaB.hidden = true; teclado.hidden = true;
@@ -1812,7 +1862,7 @@
   var cerrarCartas = null;
   // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
   var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, fijaExtra: fijaExtra, chipsNivel: chipsNivel, cuaderno: function (l) { if (P) P.anota(l); },
-    fresca: fresca, marca: marca, cola: colaFresca, saca: saca, bancoIngles: bancoIngles, aviso: aviso, dice: dice, calma: calma, notaCalma: notaCalma };
+    fresca: fresca, marca: marca, cola: colaFresca, saca: saca, bancoIngles: bancoIngles, aviso: aviso, dice: dice, porque: porque, segunda: segunda, calma: calma, notaCalma: notaCalma };
   // Cuenta opcional de alumno, cupones y racha diaria (estaticos/puntos.js).
   P = window.RAPuntos ? window.RAPuntos({ el: el, lee: lee, guarda: guarda, aviso: aviso, cabecera: cabecera, panel: panel, efecto: efecto, libro: LIBRO.map(function (c) { return [c.n, c.titulo]; }), MATERIAS: MATERIAS }) : null;
   if (window.RAJuegosExtra) window.RAJuegosExtra(herramientas);

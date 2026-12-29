@@ -172,10 +172,11 @@ def vocabulario(c, n, rnd, vecinos):
 
     for v in V:
         en, es = v[0], v[1]
-        q = mc(L(n, f"¿Qué significa «{en}»?", f"What does «{en}» mean?"), es, malas_es(v), f"{en} = {es}.", "Vocabulario")
+        igual = en.lower() == es.lower()  # «taxi», «laptop»: preguntar su traducción regala la respuesta
+        q = None if igual else mc(L(n, f"¿Qué significa «{en}»?", f"What does «{en}» mean?"), es, malas_es(v), f"{en} = {es}.", "Vocabulario")
         if q:
             out.append(q)
-        q = mc(L(n, f"¿Cómo se dice «{es}» en inglés?", f"How do you say «{es}» in English?"), en, malas_en(v), f"{es} = {en}.", "Vocabulario")
+        q = None if igual else mc(L(n, f"¿Cómo se dice «{es}» en inglés?", f"How do you say «{es}» in English?"), en, malas_en(v), f"{es} = {en}.", "Vocabulario")
         if q:
             out.append(q)
         if len(v) > 2 and v[2]:

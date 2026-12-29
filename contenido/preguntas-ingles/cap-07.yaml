@@ -56,607 +56,607 @@ preguntas:
   - En Reino Unido se dice autumn.
   - Gramática
 - - 'Completa: The party is ___ 8 o''clock.'
-  - ['on', in, at, to]
-  - 2
+  - ['on', in, to, at]
+  - 3
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
 - - 'Completa: The party is ___ noon.'
-  - [at, in, to, 'on']
+  - [at, 'on', in, to]
   - 0
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
 - - 'Completa: The party is ___ night.'
-  - [at, 'on', in, to]
-  - 0
+  - [to, at, in, 'on']
+  - 1
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
 - - 'Completa: The party is ___ midnight.'
-  - [at, to, 'on', in]
-  - 0
+  - [to, at, in, 'on']
+  - 1
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
 - - 'Completa: The party is ___ Monday.'
-  - [at, to, 'on', in]
-  - 2
+  - [to, 'on', in, at]
+  - 1
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
 - - 'Completa: The party is ___ March 5th.'
-  - [to, in, 'on', at]
-  - 2
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ my birthday.'
   - [to, at, 'on', in]
   - 2
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
-- - 'Completa: The party is ___ 2010.'
-  - [in, at, to, 'on']
-  - 0
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ July.'
-  - [in, 'on', at, to]
-  - 0
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ the morning.'
-  - ['on', at, to, in]
-  - 3
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ summer.'
-  - ['on', to, in, at]
+- - 'Completa: The party is ___ my birthday.'
+  - [in, at, 'on', to]
   - 2
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
+- - 'Completa: The party is ___ 2010.'
+  - ['on', at, in, to]
+  - 2
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
+- - 'Completa: The party is ___ July.'
+  - [at, in, 'on', to]
+  - 1
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
+- - 'Completa: The party is ___ the morning.'
+  - [to, 'on', in, at]
+  - 2
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
+- - 'Completa: The party is ___ summer.'
+  - [to, in, 'on', at]
+  - 1
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
 - - 'Completa: The party is ___ the afternoon.'
-  - ['on', in, to, at]
-  - 1
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ Friday night.'
-  - [at, 'on', in, to]
-  - 1
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ the evening.'
-  - [in, at, to, 'on']
-  - 0
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ 7:30.'
-  - [at, in, to, 'on']
-  - 0
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ Independence Day.'
-  - [to, in, at, 'on']
-  - 3
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ the 90s.'
-  - [in, to, at, 'on']
-  - 0
-  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
-  - Gramática
-- - 'Completa: The party is ___ winter.'
   - [to, at, in, 'on']
   - 2
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
+- - 'Completa: The party is ___ Friday night.'
+  - [to, 'on', in, at]
+  - 1
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
+- - 'Completa: The party is ___ the evening.'
+  - ['on', in, at, to]
+  - 1
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
+- - 'Completa: The party is ___ 7:30.'
+  - [to, 'on', at, in]
+  - 2
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
+- - 'Completa: The party is ___ Independence Day.'
+  - [in, to, at, 'on']
+  - 3
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
+- - 'Completa: The party is ___ the 90s.'
+  - [in, at, to, 'on']
+  - 0
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
+- - 'Completa: The party is ___ winter.'
+  - [to, 'on', in, at]
+  - 2
+  - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
+  - Gramática
 - - 'Completa: The party is ___ Sundays.'
-  - ['on', in, to, at]
+  - ['on', at, in, to]
   - 0
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
 - - 'Completa: The party is ___ lunchtime.'
-  - [to, in, 'on', at]
-  - 3
+  - [at, 'on', to, in]
+  - 0
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
 - - 'Completa: The party is ___ December.'
-  - [to, in, 'on', at]
-  - 1
+  - [in, at, to, 'on']
+  - 0
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
 - - 'Completa: The party is ___ May 10th.'
-  - [in, to, 'on', at]
-  - 2
+  - [in, 'on', at, to]
+  - 1
   - at + hora; on + día o fecha; in + mes, año, estación o parte del día (pero at night).
   - Gramática
-- - ¿Cómo se dice la hora 2:45?
-  - [a quarter past three, a quarter to two, a quarter past two, a quarter to three]
+- - ¿Cómo se dice la hora 2:05?
+  - [five past three, five to two, five to three, five past two]
   - 3
-  - 2:45 = a quarter to three. Past = después de la hora; to = antes de la siguiente.
+  - 2:05 = five past two. Past = después de la hora; to = antes de la siguiente.
   - Vocabulario
-- - ¿Cómo se dice la hora 2:55?
-  - [five to two, five past two, five to three, fifty-five past three]
-  - 2
-  - 2:55 = five to three. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 10:10?
-  - [ten past eleven, ten past ten, ten to eleven, ten to ten]
-  - 1
-  - 10:10 = ten past ten. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 10:15?
-  - [a quarter to eleven, a quarter past ten, a quarter past eleven, a quarter to ten]
-  - 1
-  - 10:15 = a quarter past ten. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 7:50?
-  - [ten to seven, fifty past eight, ten past seven, ten to eight]
-  - 3
-  - 7:50 = ten to eight. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 7:55?
-  - [five to eight, fifty-five past eight, five to seven, five past seven]
+- - ¿Cómo se dice la hora 2:15?
+  - [a quarter past two, a quarter to three, a quarter past three, a quarter to two]
   - 0
-  - 7:55 = five to eight. Past = después de la hora; to = antes de la siguiente.
+  - 2:15 = a quarter past two. Past = después de la hora; to = antes de la siguiente.
   - Vocabulario
-- - ¿Cómo se dice la hora 1:55?
-  - [five to one, five past one, fifty-five past two, five to two]
+- - ¿Cómo se dice la hora 11:10?
+  - [ten to eleven, ten to twelve, ten past twelve, ten past eleven]
   - 3
-  - 1:55 = five to two. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 1:15?
-  - [a quarter past one, a quarter to two, a quarter past two, a quarter to one]
-  - 0
-  - 1:15 = a quarter past one. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 11:05?
-  - [five to eleven, five past eleven, five to twelve, five past twelve]
-  - 1
-  - 11:05 = five past eleven. Past = después de la hora; to = antes de la siguiente.
+  - 11:10 = ten past eleven. Past = después de la hora; to = antes de la siguiente.
   - Vocabulario
 - - ¿Cómo se dice la hora 11:20?
-  - [twenty to twelve, twenty to eleven, twenty past twelve, twenty past eleven]
+  - [twenty to eleven, twenty to twelve, twenty past twelve, twenty past eleven]
   - 3
   - 11:20 = twenty past eleven. Past = después de la hora; to = antes de la siguiente.
   - Vocabulario
-- - ¿Cómo se dice la hora 3:55?
-  - [five to three, five past three, fifty-five past four, five to four]
-  - 3
-  - 3:55 = five to four. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 3:10?
-  - [ten past three, ten to four, ten past four, ten to three]
-  - 0
-  - 3:10 = ten past three. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 5:45?
-  - [a quarter past six, a quarter past five, a quarter to five, a quarter to six]
-  - 3
-  - 5:45 = a quarter to six. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 5:15?
-  - [a quarter to five, a quarter to six, a quarter past six, a quarter past five]
-  - 3
-  - 5:15 = a quarter past five. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 9:10?
-  - [ten to ten, ten past ten, ten past nine, ten to nine]
-  - 2
-  - 9:10 = ten past nine. Past = después de la hora; to = antes de la siguiente.
-  - Vocabulario
-- - ¿Cómo se dice la hora 9:45?
-  - [a quarter past nine, a quarter to ten, a quarter past ten, a quarter to nine]
+- - ¿Cómo se dice la hora 8:00?
+  - [half past eight, eight o'clock, eight hours, nine o'clock]
   - 1
-  - 9:45 = a quarter to ten. Past = después de la hora; to = antes de la siguiente.
+  - 8:00 = eight o'clock. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 8:30?
+  - [half to nine, half past nine, half past eight, a quarter past eight]
+  - 2
+  - 8:30 = half past eight. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 10:45?
+  - [a quarter to eleven, a quarter past ten, a quarter past eleven, a quarter to ten]
+  - 0
+  - 10:45 = a quarter to eleven. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 10:30?
+  - [half to eleven, half past ten, half past eleven, a quarter past ten]
+  - 1
+  - 10:30 = half past ten. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 6:00?
+  - [six o'clock, seven o'clock, half past six, six hours]
+  - 0
+  - 6:00 = six o'clock. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 6:45?
+  - [a quarter past six, a quarter past seven, a quarter to six, a quarter to seven]
+  - 3
+  - 6:45 = a quarter to seven. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 7:40?
+  - [twenty past seven, twenty to eight, forty past eight, twenty to seven]
+  - 1
+  - 7:40 = twenty to eight. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 7:50?
+  - [fifty past eight, ten to seven, ten to eight, ten past seven]
+  - 2
+  - 7:50 = ten to eight. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 1:45?
+  - [a quarter past two, a quarter to one, a quarter to two, a quarter past one]
+  - 2
+  - 1:45 = a quarter to two. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 1:40?
+  - [twenty past one, twenty to one, twenty to two, forty past two]
+  - 2
+  - 1:40 = twenty to two. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 9:20?
+  - [twenty to ten, twenty past nine, twenty past ten, twenty to nine]
+  - 1
+  - 9:20 = twenty past nine. Past = después de la hora; to = antes de la siguiente.
+  - Vocabulario
+- - ¿Cómo se dice la hora 9:30?
+  - [half past nine, half to ten, a quarter past nine, half past ten]
+  - 0
+  - 9:30 = half past nine. Past = después de la hora; to = antes de la siguiente.
   - Vocabulario
 - - «No llegues tarde.» se dice…
-  - [No be late., Don't be late., Don't late., Not be late.]
-  - 1
+  - [No be late., Don't late., Don't be late., Not be late.]
+  - 2
   - 'Imperativo: verbo base. Negativo: Don''t + verbo. Para proponer: Let''s + verbo.'
   - Gramática
 - - «Da vuelta a la izquierda.» se dice…
-  - [Turn left., Turning left., You turn to left., Turns left.]
-  - 0
+  - [You turn to left., Turns left., Turning left., Turn left.]
+  - 3
   - 'Imperativo: verbo base. Negativo: Don''t + verbo. Para proponer: Let''s + verbo.'
   - Gramática
 - - «No des vuelta a la derecha.» se dice…
-  - [Don't turn right., Not turn right., Doesn't turn right., No turn right.]
-  - 0
+  - [Not turn right., Doesn't turn right., Don't turn right., No turn right.]
+  - 2
   - 'Imperativo: verbo base. Negativo: Don''t + verbo. Para proponer: Let''s + verbo.'
   - Gramática
 - - «Vamos al parque.» se dice…
-  - [Lets go the park., Let's to go to the park., Let's going to the park., Let's go to the park.]
+  - [Let's going to the park., Lets go the park., Let's to go to the park., Let's go to the park.]
   - 3
   - 'Imperativo: verbo base. Negativo: Don''t + verbo. Para proponer: Let''s + verbo.'
   - Gramática
 - - «Sigue derecho dos cuadras.» se dice…
-  - [Go straight for two blocks., Go straight for two block., Going straight two blocks., Go right for two blocks.]
-  - 0
+  - [Going straight two blocks., Go straight for two blocks., Go straight for two block., Go right for two blocks.]
+  - 1
   - 'Imperativo: verbo base. Negativo: Don''t + verbo. Para proponer: Let''s + verbo.'
   - Gramática
 - - «Cruza la calle.» se dice…
-  - [To cross the street., Cross the street., Crosses the street., Crossing the street.]
+  - [To cross the street., Cross the street., Crossing the street., Crosses the street.]
   - 1
   - 'Imperativo: verbo base. Negativo: Don''t + verbo. Para proponer: Let''s + verbo.'
   - Gramática
 - - «No corras.» se dice…
-  - [Not running., No run., Don't run., Don't running.]
-  - 2
+  - [Don't running., Not running., No run., Don't run.]
+  - 3
   - 'Imperativo: verbo base. Negativo: Don''t + verbo. Para proponer: Let''s + verbo.'
   - Gramática
 - - «Vamos a comer.» se dice…
-  - [Lets us eating., Let's eat., Let's eating., Let's to eat.]
+  - [Lets us eating., Let's eat., Let's to eat., Let's eating.]
   - 1
   - 'Imperativo: verbo base. Negativo: Don''t + verbo. Para proponer: Let''s + verbo.'
   - Gramática
 - - ¿Qué día va después de Monday?
-  - [Tuesday, Saturday, Friday, Wednesday]
-  - 0
+  - [Sunday, Wednesday, Friday, Tuesday]
+  - 3
   - Monday → Tuesday.
   - Vocabulario
 - - ¿Qué día va después de Tuesday?
-  - [Saturday, Monday, Wednesday, Sunday]
-  - 2
+  - [Thursday, Wednesday, Saturday, Monday]
+  - 1
   - Tuesday → Wednesday.
   - Vocabulario
 - - ¿Qué día va después de Wednesday?
-  - [Tuesday, Thursday, Monday, Sunday]
-  - 1
+  - [Saturday, Tuesday, Sunday, Thursday]
+  - 3
   - Wednesday → Thursday.
   - Vocabulario
 - - ¿Qué día va después de Thursday?
-  - [Wednesday, Sunday, Friday, Saturday]
-  - 2
+  - [Friday, Sunday, Saturday, Monday]
+  - 0
   - Thursday → Friday.
   - Vocabulario
 - - ¿Qué día va después de Friday?
-  - [Thursday, Wednesday, Saturday, Sunday]
-  - 2
+  - [Saturday, Monday, Sunday, Thursday]
+  - 0
   - Friday → Saturday.
   - Vocabulario
 - - ¿Qué día va después de Saturday?
-  - [Monday, Sunday, Wednesday, Tuesday]
-  - 1
+  - [Friday, Monday, Sunday, Tuesday]
+  - 2
   - Saturday → Sunday.
   - Vocabulario
 - - ¿Qué día va después de Sunday?
-  - [Thursday, Tuesday, Monday, Saturday]
-  - 2
+  - [Monday, Saturday, Wednesday, Thursday]
+  - 0
   - Sunday → Monday.
   - Vocabulario
-- - ¿Cómo se dice «junio»?
-  - [May, June, March, November]
-  - 1
-  - junio = June (con mayúscula).
-  - Vocabulario
 - - ¿Cómo se dice «octubre»?
-  - [October, September, June, February]
+  - [October, August, January, July]
   - 0
   - octubre = October (con mayúscula).
   - Vocabulario
-- - ¿Cómo se dice «mayo»?
-  - [April, May, October, September]
-  - 1
-  - mayo = May (con mayúscula).
-  - Vocabulario
-- - ¿Cómo se dice «agosto»?
-  - [September, May, July, August]
-  - 3
-  - agosto = August (con mayúscula).
-  - Vocabulario
-- - ¿Cómo se dice «diciembre»?
-  - [June, December, February, November]
-  - 1
-  - diciembre = December (con mayúscula).
-  - Vocabulario
-- - ¿Cómo se dice «febrero»?
-  - [November, February, June, March]
-  - 1
-  - febrero = February (con mayúscula).
+- - ¿Cómo se dice «marzo»?
+  - [March, July, December, May]
+  - 0
+  - marzo = March (con mayúscula).
   - Vocabulario
 - - ¿Cómo se dice «noviembre»?
-  - [July, September, November, March]
-  - 2
+  - [February, November, January, September]
+  - 1
   - noviembre = November (con mayúscula).
   - Vocabulario
-- - ¿Cómo se dice «enero»?
-  - [August, September, May, January]
+- - ¿Cómo se dice «febrero»?
+  - [November, June, December, February]
   - 3
+  - febrero = February (con mayúscula).
+  - Vocabulario
+- - ¿Cómo se dice «julio»?
+  - [March, July, May, December]
+  - 1
+  - julio = July (con mayúscula).
+  - Vocabulario
+- - ¿Cómo se dice «enero»?
+  - [March, January, May, June]
+  - 1
   - enero = January (con mayúscula).
   - Vocabulario
 - - ¿Cómo se dice «septiembre»?
-  - [September, July, November, April]
-  - 0
+  - [January, August, October, September]
+  - 3
   - septiembre = September (con mayúscula).
   - Vocabulario
-- - ¿Cómo se dice «julio»?
-  - [April, June, March, July]
-  - 3
-  - julio = July (con mayúscula).
+- - ¿Cómo se dice «abril»?
+  - [April, January, March, February]
+  - 0
+  - abril = April (con mayúscula).
+  - Vocabulario
+- - ¿Cómo se dice «mayo»?
+  - [October, December, May, November]
+  - 2
+  - mayo = May (con mayúscula).
+  - Vocabulario
+- - ¿Cómo se dice «diciembre»?
+  - [April, October, December, August]
+  - 2
+  - diciembre = December (con mayúscula).
   - Vocabulario
 - - En EE. UU., la fecha 05/06 es…
-  - [5 de mayo, 6 de mayo, 7 de mayo, 5 de junio]
+  - [5 de junio, 6 de mayo, 7 de mayo, 5 de mayo]
   - 1
   - En EE. UU. se escribe primero el mes y luego el día.
   - Gramática
 - - En EE. UU., la fecha 12/01 es…
-  - [12 de enero, 1 de diciembre, 12 de diciembre, 2 de diciembre]
+  - [2 de diciembre, 1 de diciembre, 12 de diciembre, 12 de enero]
   - 1
   - En EE. UU. se escribe primero el mes y luego el día.
   - Gramática
 - - En EE. UU., la fecha 03/10 es…
-  - [3 de octubre, 11 de marzo, 10 de marzo, 3 de marzo]
-  - 2
-  - En EE. UU. se escribe primero el mes y luego el día.
-  - Gramática
-- - En EE. UU., la fecha 07/04 es…
-  - [4 de julio, 7 de abril, 5 de julio, 7 de julio]
+  - [10 de marzo, 3 de octubre, 11 de marzo, 3 de marzo]
   - 0
   - En EE. UU. se escribe primero el mes y luego el día.
   - Gramática
+- - En EE. UU., la fecha 07/04 es…
+  - [7 de julio, 4 de julio, 5 de julio, 7 de abril]
+  - 1
+  - En EE. UU. se escribe primero el mes y luego el día.
+  - Gramática
 - - En EE. UU., la fecha 11/02 es…
-  - [11 de febrero, 3 de noviembre, 11 de noviembre, 2 de noviembre]
-  - 3
+  - [3 de noviembre, 11 de noviembre, 2 de noviembre, 11 de febrero]
+  - 2
   - En EE. UU. se escribe primero el mes y luego el día.
   - Gramática
 - - Compras pan en la…
-  - [bank, bakery, supermarket, post office]
-  - 1
+  - [bakery, post office, hospital, drugstore]
+  - 0
   - bakery.
   - Vocabulario
 - - Compras medicinas en la…
-  - [bank, post office, hospital, drugstore]
-  - 3
+  - [gas station, drugstore, movie theater, post office]
+  - 1
   - drugstore.
   - Vocabulario
 - - Ves una película en el…
-  - [post office, library, bank, movie theater]
-  - 3
+  - [movie theater, bank, post office, supermarket]
+  - 0
   - movie theater.
   - Vocabulario
 - - Pones gasolina en la…
-  - [gas station, bank, post office, supermarket]
+  - [gas station, post office, movie theater, bakery]
   - 0
   - gas station.
   - Vocabulario
 - - Mandas una carta en la…
-  - [bakery, bank, drugstore, post office]
-  - 3
+  - [hospital, supermarket, post office, bakery]
+  - 2
   - post office.
   - Vocabulario
 - - Pides un libro prestado en la…
-  - [library, drugstore, bakery, post office]
+  - [library, bakery, hospital, gas station]
   - 0
   - library.
   - Vocabulario
 - - Sacas dinero del…
-  - [library, drugstore, hospital, bank]
-  - 3
+  - [bank, drugstore, gas station, library]
+  - 0
   - bank.
   - Vocabulario
 - - Vas al doctor en el…
-  - [library, movie theater, hospital, drugstore]
+  - [bank, movie theater, hospital, bakery]
   - 2
   - hospital.
   - Vocabulario
 - - Compras comida para la semana en el…
-  - [gas station, bank, movie theater, supermarket]
+  - [bakery, hospital, bank, supermarket]
   - 3
   - supermarket.
   - Vocabulario
 - - ¿Cuál oración está en el orden correcto?
-  - [go for blocks straight two, go straight blocks two for, go straight for two blocks, go two straight blocks for]
-  - 2
+  - [go straight for two blocks, go for blocks straight two, go two straight blocks for, go for straight blocks two]
+  - 0
   - 'Go straight for two blocks. Imperativo: verbo en forma base, sin sujeto.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [turn left at the traffic lights, turn at the left lights traffic, turn at left the lights traffic, turn at left lights the traffic]
-  - 0
+  - [turn at left traffic the lights, turn left at the traffic lights, turn at traffic left the lights, turn the left at lights traffic]
+  - 1
   - 'Turn left at the traffic lights. At para puntos concretos: at the traffic lights.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [the is museum on right the, the is museum the right on, the is museum the on right, the museum is on the right]
+  - [the is on museum right the, the is museum on right the, the museum on is right the, the museum is on the right]
   - 3
   - 'The museum is on the right. Las indicaciones van con on: on the right.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [let's go to the park, let's the go park to, let's go park the to, let's to go park the]
-  - 0
+  - [let's the to go park, let's to go park the, let's go to the park, let's to park go the]
+  - 2
   - Let's go to the park. Let's + verbo para incluirte.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [the at bank nine opens, the bank nine at opens, the at opens bank nine, the bank opens at nine]
+  - [the opens nine bank at, the opens bank nine at, the bank nine at opens, the bank opens at nine]
   - 3
   - The bank opens at nine. At con horas exactas.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [my in birthday October is, my birthday is in October, my is birthday October in, my is October birthday in]
-  - 1
+  - [my birthday is in October, my is birthday October in, my birthday October in is, my in birthday October is]
+  - 0
   - My birthday is in October. In con meses, años y estaciones.
   - Oraciones
 - - 'Pasado de «turn»:'
-  - [turning, turn, turnned, turned]
-  - 3
+  - [turned, turns, turn, turnned]
+  - 0
   - turn → turned → turned (regular).
   - Verbos
 - - 'Participio de «turn»:'
-  - [turnd, turns, turned, turning]
-  - 2
+  - [turnd, turnen, turning, turned]
+  - 3
   - turn → turned → turned.
   - Verbos
 - - «turned» es el pasado de…
-  - [turn, see, open, close]
+  - [turn, see, go, open]
   - 0
   - turn → turned.
   - Verbos
 - - ¿Qué significa el verbo «turn»?
-  - [dar vuelta, ir, abrir, cerrar]
-  - 0
+  - [ir, abrir, dar vuelta, ver]
+  - 2
   - turn = dar vuelta.
   - Verbos
 - - 'Forma -ing de «turn»:'
-  - [turnning, turneing, turns, turning]
-  - 3
+  - [turning, turnning, turns, turneing]
+  - 0
   - turn → turning.
   - Verbos
 - - '«turn» con he/she/it:'
-  - [turn, turns, turnies, turnes]
-  - 1
+  - [turn, turnies, turns, turnes]
+  - 2
   - he/she/it turns.
   - Verbos
 - - 'Pasado de «cross»:'
-  - [crossed, cross, crossd, crossing]
+  - [crossed, cross, crossing, crossd]
   - 0
   - cross → crossed → crossed (regular).
   - Verbos
 - - 'Participio de «cross»:'
-  - [crossen, cross, crossed, crossing]
-  - 2
+  - [crossed, cross, crossing, crossd]
+  - 0
   - cross → crossed → crossed.
   - Verbos
 - - «crossed» es el pasado de…
-  - [cross, see, go, look]
+  - [cross, open, look, go]
   - 0
   - cross → crossed.
   - Verbos
 - - ¿Qué significa el verbo «cross»?
-  - [cruzar, dar vuelta, cerrar, abrir]
-  - 0
+  - [abrir, ver, ir, cruzar]
+  - 3
   - cross = cruzar.
   - Verbos
 - - 'Forma -ing de «cross»:'
-  - [crossing, crosss, crosssing, crosseing]
-  - 0
+  - [crosss, crosssing, crossing, crosseing]
+  - 2
   - cross → crossing.
   - Verbos
 - - '«cross» con he/she/it:'
-  - [cross, crosss, crosses, crossies]
+  - [crosss, crossies, crosses, cross]
   - 2
   - he/she/it crosses.
   - Verbos
 - - 'Pasado de «go»:'
-  - [gooed, went, gos, goed]
-  - 1
+  - [went, going, gos, gone]
+  - 0
   - go → went → gone (irregular).
   - Verbos
 - - 'Participio de «go»:'
-  - [goed, gone, went, gos]
+  - [go, gone, god, went]
   - 1
   - go → went → gone.
   - Verbos
 - - «went» es el pasado de…
-  - [close, open, go, see]
-  - 2
+  - [close, go, look, see]
+  - 1
   - go → went.
   - Verbos
 - - ¿Qué significa el verbo «go»?
-  - [cerrar, dar vuelta, ir, ver]
+  - [ver, mirar, ir, cerrar]
   - 2
   - go = ir.
   - Verbos
 - - 'Forma -ing de «go»:'
-  - [gos, going, gooing, goeing]
+  - [gos, going, goeing, gooing]
   - 1
   - go → going.
   - Verbos
 - - '«go» con he/she/it:'
-  - [go, goes, goies, gos]
-  - 1
+  - [goes, goies, go, gos]
+  - 0
   - he/she/it goes.
   - Verbos
 - - 'Pasado de «open»:'
-  - [opens, open, openned, opened]
-  - 3
+  - [opened, opens, openned, opening]
+  - 0
   - open → opened → opened (regular).
   - Verbos
 - - 'Participio de «open»:'
-  - [openned, openen, open, opened]
-  - 3
+  - [opened, openned, opening, opens]
+  - 0
   - open → opened → opened.
   - Verbos
 - - «opened» es el pasado de…
-  - [open, cross, see, turn]
-  - 0
+  - [see, go, open, look]
+  - 2
   - open → opened.
   - Verbos
 - - ¿Qué significa el verbo «open»?
-  - [mirar, cruzar, ver, abrir]
-  - 3
+  - [ver, cerrar, abrir, dar vuelta]
+  - 2
   - open = abrir.
   - Verbos
 - - 'Forma -ing de «open»:'
-  - [openning, opens, opening, openeing]
+  - [opens, openning, opening, openeing]
   - 2
   - open → opening.
   - Verbos
 - - '«open» con he/she/it:'
-  - [opens, open, openies, openes]
+  - [opens, openes, openies, open]
   - 0
   - he/she/it opens.
   - Verbos
 - - 'Pasado de «close»:'
-  - [closed, closeing, closeed, closes]
+  - [closed, closes, closeed, close]
   - 0
   - close → closed → closed (regular).
   - Verbos
 - - 'Participio de «close»:'
-  - [closes, closeed, closed, close]
-  - 2
+  - [closeed, closes, closeing, closed]
+  - 3
   - close → closed → closed.
   - Verbos
 - - «closed» es el pasado de…
-  - [open, cross, look, close]
-  - 3
+  - [go, cross, close, turn]
+  - 2
   - close → closed.
   - Verbos
 - - ¿Qué significa el verbo «close»?
-  - [ir, cerrar, cruzar, ver]
+  - [cruzar, cerrar, ir, mirar]
   - 1
   - close = cerrar.
   - Verbos
 - - 'Forma -ing de «close»:'
-  - [closing, closeeing, closes, closeing]
-  - 0
+  - [closeing, closing, closeeing, closes]
+  - 1
   - close → closing.
   - Verbos
 - - '«close» con he/she/it:'
-  - [closeies, closes, closees, close]
-  - 1
+  - [closes, closees, closeies, close]
+  - 0
   - he/she/it closes.
   - Verbos
 - - 'Pasado de «see»:'
-  - [seed, sees, saw, see]
-  - 2
+  - [saw, seen, see, seeing]
+  - 0
   - see → saw → seen (irregular).
   - Verbos
 - - 'Participio de «see»:'
-  - [seed, see, seen, seeing]
-  - 2
+  - [see, sees, saw, seen]
+  - 3
   - see → saw → seen.
   - Verbos
 - - «saw» es el pasado de…
-  - [turn, see, open, go]
-  - 1
+  - [see, close, turn, open]
+  - 0
   - see → saw.
   - Verbos
 - - ¿Qué significa el verbo «see»?
-  - [mirar, abrir, ver, ir]
+  - [abrir, cerrar, ver, ir]
   - 2
   - see = ver.
   - Verbos
 - - 'Pasado de «look»:'
-  - [looking, lookd, look, looked]
-  - 3
+  - [looked, look, lookked, looks]
+  - 0
   - look → looked → looked (regular).
   - Verbos
 - - 'Participio de «look»:'
-  - [looking, looked, lookked, lookd]
-  - 1
+  - [lookked, looken, lookd, looked]
+  - 3
   - look → looked → looked.
   - Verbos
 - - «looked» es el pasado de…
-  - [look, open, cross, see]
-  - 0
+  - [turn, look, cross, go]
+  - 1
   - look → looked.
   - Verbos
 - - ¿Qué significa el verbo «look»?
-  - [cerrar, abrir, mirar, dar vuelta]
+  - [dar vuelta, cruzar, mirar, ir]
   - 2
   - look = mirar.
   - Verbos
@@ -666,620 +666,620 @@ preguntas:
   - look → looking.
   - Verbos
 - - '«look» con he/she/it:'
-  - [lookies, lookes, looks, look]
+  - [lookes, look, looks, lookies]
   - 2
   - he/she/it looks.
   - Verbos
 - - ¿Qué significa «museum»?
-  - [museo, caluroso, pintar, otoño]
-  - 0
+  - [caluroso, museo, pintar, otoño]
+  - 1
   - museum = museo.
   - Vocabulario
 - - ¿Cómo se dice «museo» en inglés?
-  - [museum, trumpet, carrot, police station]
-  - 0
+  - [police station, museum, trumpet, carrot]
+  - 1
   - museo = museum.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🏛️
-  - [right, left, monument, museum]
+  - [monument, right, left, museum]
   - 3
   - 🏛️ = museum (museo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (museo)
-  - [musoum, museum, museam, moseum]
-  - 1
+  - [museum, musoum, museam, moseum]
+  - 0
   - Se escribe museum.
   - Ortografía
 - - ¿Qué letra falta? museu_ (museo)
-  - [a, m, h, d]
-  - 1
+  - [d, a, h, m]
+  - 3
   - Se escribe museum.
   - Ortografía
 - - ¿Qué significa «bank»?
-  - [verano, banco, jefe, esquina]
-  - 1
+  - [banco, jefe, verano, esquina]
+  - 0
   - bank = banco.
   - Vocabulario
 - - ¿Cómo se dice «banco» en inglés?
-  - [first, bank, fish, noon]
+  - [noon, bank, first, fish]
   - 1
   - banco = bank.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🏦
-  - [left, winter, bank, park]
-  - 2
+  - [left, winter, park, bank]
+  - 3
   - 🏦 = bank (banco).
   - Vocabulario
 - - ¿Cuál está bien escrita? (banco)
-  - [vank, bank, bakn, benk]
-  - 1
+  - [benk, vank, bakn, bank]
+  - 3
   - Se escribe bank.
   - Ortografía
 - - ¿Qué letra falta? b_nk (banco)
-  - [a, c, b, f]
+  - [a, b, c, f]
   - 0
   - Se escribe bank.
   - Ortografía
 - - ¿Qué significa «church»?
-  - [iglesia, estudiar, farmacia, pavo]
-  - 0
+  - [farmacia, estudiar, pavo, iglesia]
+  - 3
   - church = iglesia.
   - Vocabulario
 - - ¿Cómo se dice «iglesia» en inglés?
-  - [church, salty, orange, eighth]
-  - 0
+  - [salty, eighth, orange, church]
+  - 3
   - iglesia = church.
   - Vocabulario
 - - ¿Qué es esto en inglés? ⛪
-  - [post office, church, park, bakery]
-  - 1
+  - [post office, bakery, church, park]
+  - 2
   - ⛪ = church (iglesia).
   - Vocabulario
 - - ¿Cuál está bien escrita? (iglesia)
-  - [churhc, churrch, chucrh, church]
-  - 3
+  - [churhc, church, chucrh, churrch]
+  - 1
   - Se escribe church.
   - Ortografía
 - - ¿Qué letra falta? chur_h (iglesia)
-  - [l, m, c, n]
-  - 2
+  - [m, c, l, n]
+  - 1
   - Se escribe church.
   - Ortografía
-- - ¿Qué significa «hospital»?
-  - [mediodía, de quién, árbol de Navidad, hospital]
-  - 3
-  - hospital = hospital.
-  - Vocabulario
-- - ¿Cómo se dice «hospital» en inglés?
-  - [straight, gas station, summer, hospital]
-  - 3
-  - hospital = hospital.
-  - Vocabulario
 - - ¿Qué es esto en inglés? 🏥
-  - [supermarket, church, hospital, police station]
-  - 2
+  - [hospital, drugstore, gas station, spring]
+  - 0
   - 🏥 = hospital (hospital).
   - Vocabulario
 - - ¿Cuál está bien escrita? (hospital)
-  - [hosputal, hospital, hospotal, hespital]
-  - 1
+  - [hospital, huspital, hosppital, hospiatl]
+  - 0
   - Se escribe hospital.
   - Ortografía
 - - ¿Qué letra falta? hospit_l (hospital)
-  - [g, a, y, h]
-  - 1
+  - [u, r, p, a]
+  - 3
   - Se escribe hospital.
   - Ortografía
 - - ¿Qué significa «library»?
-  - [con niebla, zanahoria, pintar, biblioteca]
-  - 3
+  - [biblioteca, tenedor, pollo, saxofón]
+  - 0
   - library = biblioteca.
   - Vocabulario
 - - ¿Cómo se dice «biblioteca» en inglés?
-  - [midnight, listen, snowy, library]
-  - 3
+  - [pumpkin, library, movie theater, yoga]
+  - 1
   - biblioteca = library.
   - Vocabulario
 - - ¿Cuál está bien escrita? (biblioteca)
-  - [library, librury, lobrary, lebrary]
-  - 0
+  - [libriry, lirbary, library, librarry]
+  - 2
   - Se escribe library.
   - Ortografía
-- - ¿Qué letra falta? l_brary (biblioteca)
-  - [i, o, y, v]
-  - 0
+- - ¿Qué letra falta? li_rary (biblioteca)
+  - [w, b, i, p]
+  - 1
   - Se escribe library.
   - Ortografía
 - - ¿Qué significa «park»?
-  - [de quién, derecho, pan, parque]
-  - 3
+  - [parque, barrer, bici, gasolinera]
+  - 0
   - park = parque.
   - Vocabulario
 - - ¿Cómo se dice «parque» en inglés?
-  - [fireworks, lettuce, Thursday, park]
-  - 3
+  - [left, bread, park, fall]
+  - 2
   - parque = park.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🏞️
-  - [spring, park, church, police station]
+  - [noon, park, winter, monument]
   - 1
   - 🏞️ = park (parque).
   - Vocabulario
 - - ¿Cuál está bien escrita? (parque)
-  - [purk, pakr, park, parc]
+  - [pirk, parrk, park, parc]
   - 2
   - Se escribe park.
   - Ortografía
 - - ¿Qué letra falta? par_ (parque)
-  - [k, f, c, l]
-  - 0
+  - [m, o, k, f]
+  - 2
   - Se escribe park.
   - Ortografía
 - - ¿Qué significa «supermarket»?
-  - [estación de policía, plato, supermercado, lechuga]
-  - 2
+  - [cumpleaños, supermercado, caminar, qué tan seguido]
+  - 1
   - supermarket = supermercado.
   - Vocabulario
 - - ¿Cómo se dice «supermercado» en inglés?
-  - [laundry, plate, dry, supermarket]
-  - 3
+  - [rice, Easter egg, supermarket, block]
+  - 2
   - supermercado = supermarket.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🛒
-  - [noon, supermarket, fall, right]
+  - [post office, supermarket, church, winter]
   - 1
   - 🛒 = supermarket (supermercado).
   - Vocabulario
 - - ¿Cuál está bien escrita? (supermercado)
-  - [supemrarket, supermarkit, supermarket, supremarket]
-  - 2
+  - [supermarket, supermirket, sueprmarket, supremarket]
+  - 0
   - Se escribe supermarket.
   - Ortografía
-- - ¿Qué letra falta? supermar_et (supermercado)
-  - [w, k, u, y]
+- - ¿Qué letra falta? superma_ket (supermercado)
+  - [f, r, n, d]
   - 1
   - Se escribe supermarket.
   - Ortografía
 - - ¿Qué significa «bakery»?
-  - [bailar, cuadra, natación, panadería]
+  - [izquierda, cuchara, noveno, panadería]
   - 3
   - bakery = panadería.
   - Vocabulario
 - - ¿Cómo se dice «panadería» en inglés?
-  - [drums, costume, bakery, snowy]
-  - 2
+  - [sweep, bakery, birthday, chores]
+  - 1
   - panadería = bakery.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥐
-  - [right, police station, bus station, bakery]
-  - 3
+  - [left, bakery, monument, traffic lights]
+  - 1
   - 🥐 = bakery (panadería).
   - Vocabulario
 - - ¿Cuál está bien escrita? (panadería)
-  - [bekery, bakury, bakery, vakery]
+  - [bekery, bokery, bakery, bkaery]
   - 2
   - Se escribe bakery.
   - Ortografía
-- - ¿Qué letra falta? bake_y (panadería)
-  - [y, g, n, r]
+- - ¿Qué letra falta? b_kery (panadería)
+  - [n, c, p, a]
   - 3
   - Se escribe bakery.
   - Ortografía
 - - ¿Qué significa «post office»?
-  - [oficina de correos, febrero, salado, salir]
+  - [oficina de correos, supermercado, soleado, aburrido]
   - 0
   - post office = oficina de correos.
   - Vocabulario
 - - ¿Cómo se dice «oficina de correos» en inglés?
-  - [post office, breakfast, plate, storm]
-  - 0
+  - [dinner, soap, whose, post office]
+  - 3
   - oficina de correos = post office.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🏤
-  - [supermarket, post office, bank, bus station]
+  - [police station, post office, bank, church]
   - 1
   - 🏤 = post office (oficina de correos).
   - Vocabulario
 - - ¿Qué significa «drugstore»?
-  - [té, jefe, farmacia, naranja]
-  - 2
+  - [quinto, farmacia, derecha, nevado]
+  - 1
   - drugstore = farmacia.
   - Vocabulario
 - - ¿Cómo se dice «farmacia» en inglés?
-  - [finish, grapes, drugstore, trash]
+  - [hospital, cool, drugstore, second]
   - 2
   - farmacia = drugstore.
   - Vocabulario
 - - ¿Qué es esto en inglés? 💊
-  - [church, drugstore, bakery, bus station]
-  - 1
+  - [drugstore, right, bakery, summer]
+  - 0
   - 💊 = drugstore (farmacia).
   - Vocabulario
 - - ¿Cuál está bien escrita? (farmacia)
-  - [dragstore, drugsttore, drugstore, drugsture]
-  - 2
-  - Se escribe drugstore.
-  - Ortografía
-- - ¿Qué letra falta? drugst_re (farmacia)
-  - [w, d, h, o]
+  - [durgstore, dragstore, drrugstore, drugstore]
   - 3
   - Se escribe drugstore.
   - Ortografía
-- - ¿Qué significa «movie theater»?
-  - [ajedrez, cine, biblioteca, tormenta]
+- - ¿Qué letra falta? drugst_re (farmacia)
+  - [v, o, n, w]
   - 1
+  - Se escribe drugstore.
+  - Ortografía
+- - ¿Qué significa «movie theater»?
+  - [plátano, bailar, mediodía, cine]
+  - 3
   - movie theater = cine.
   - Vocabulario
 - - ¿Cómo se dice «cine» en inglés?
-  - [apple, movie theater, traffic lights, water]
-  - 1
+  - [grapes, how often, them, movie theater]
+  - 3
   - cine = movie theater.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🎬
-  - [movie theater, spring, traffic lights, drugstore]
+  - [movie theater, park, post office, police station]
   - 0
   - 🎬 = movie theater (cine).
   - Vocabulario
 - - ¿Qué significa «gas station»?
-  - [monumento, corazón, desayuno, gasolinera]
+  - [estudiar, nublado, naranja, gasolinera]
   - 3
   - gas station = gasolinera.
   - Vocabulario
 - - ¿Cómo se dice «gasolinera» en inglés?
-  - [spoon, address, humid, gas station]
-  - 3
+  - [gas station, finish, trumpet, bus station]
+  - 0
   - gasolinera = gas station.
   - Vocabulario
 - - ¿Qué es esto en inglés? ⛽
-  - [church, left, gas station, spring]
-  - 2
+  - [noon, church, right, gas station]
+  - 3
   - ⛽ = gas station (gasolinera).
   - Vocabulario
 - - ¿Qué significa «police station»?
-  - [calabaza, con niebla, natación, estación de policía]
-  - 3
+  - [papa, cansado, estación de policía, llegar]
+  - 2
   - police station = estación de policía.
   - Vocabulario
 - - ¿Cómo se dice «estación de policía» en inglés?
-  - [camping, salty, police station, yoga]
-  - 2
+  - [walk, them, snowy, police station]
+  - 3
   - estación de policía = police station.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🚓
-  - [gas station, winter, police station, summer]
+  - [noon, gas station, police station, traffic lights]
   - 2
   - 🚓 = police station (estación de policía).
   - Vocabulario
 - - ¿Qué significa «bus station»?
-  - [picante, salir, central de autobuses, fotos]
-  - 2
+  - [central de autobuses, pan, panadería, otoño]
+  - 0
   - bus station = central de autobuses.
   - Vocabulario
 - - ¿Cómo se dice «central de autobuses» en inglés?
-  - [fun, birthday cake, bus station, cheese]
-  - 2
+  - [them, soap, foggy, bus station]
+  - 3
   - central de autobuses = bus station.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🚌
-  - [bank, drugstore, church, bus station]
-  - 3
+  - [bus station, left, noon, hospital]
+  - 0
   - 🚌 = bus station (central de autobuses).
   - Vocabulario
 - - ¿Qué significa «monument»?
-  - [escuchar, monumento, cebolla, miércoles]
-  - 1
+  - [regalo, templado, plato, monumento]
+  - 3
   - monument = monumento.
   - Vocabulario
 - - ¿Cómo se dice «monumento» en inglés?
-  - [Monday, monument, spicy, relaxing]
+  - [fork, monument, relaxing, whose]
   - 1
   - monumento = monument.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🗽
-  - [traffic lights, monument, noon, movie theater]
-  - 1
+  - [summer, bank, gas station, monument]
+  - 3
   - 🗽 = monument (monumento).
   - Vocabulario
 - - ¿Cuál está bien escrita? (monumento)
-  - [menument, monumment, monuemnt, monument]
-  - 3
+  - [minument, monoment, monument, monumint]
+  - 2
   - Se escribe monument.
   - Ortografía
 - - ¿Qué letra falta? monumen_ (monumento)
-  - [v, t, w, s]
-  - 1
+  - [t, p, b, o]
+  - 0
   - Se escribe monument.
   - Ortografía
 - - ¿Qué significa «traffic lights»?
-  - [panadería, semáforo, segundo, fresco]
-  - 1
+  - [semáforo, nevado, café, soleado]
+  - 0
   - traffic lights = semáforo.
   - Vocabulario
 - - ¿Cómo se dice «semáforo» en inglés?
-  - [third, water, paint, traffic lights]
+  - [dance, winter, fish, traffic lights]
   - 3
   - semáforo = traffic lights.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🚦
-  - [traffic lights, park, hospital, right]
-  - 0
+  - [right, traffic lights, left, church]
+  - 1
   - 🚦 = traffic lights (semáforo).
   - Vocabulario
 - - ¿Qué significa «corner»?
-  - [esquina, batería, corazón, leche]
+  - [esquina, plato, plantas, regalo]
   - 0
   - corner = esquina.
   - Vocabulario
 - - ¿Cómo se dice «esquina» en inglés?
-  - [chess, sweep, corner, left]
+  - [fall, cheese, corner, them]
   - 2
   - esquina = corner.
   - Vocabulario
 - - ¿Cuál está bien escrita? (esquina)
-  - [corner, cornner, curner, corenr]
+  - [corner, cornor, conrer, croner]
   - 0
   - Se escribe corner.
   - Ortografía
 - - ¿Qué letra falta? corn_r (esquina)
-  - [e, t, m, y]
+  - [e, s, d, b]
   - 0
   - Se escribe corner.
   - Ortografía
 - - ¿Qué significa «block»?
-  - [té, cuadra, ropa para lavar, lechuga]
-  - 1
+  - [cuadra, tenedor, aspirar, batería]
+  - 0
   - block = cuadra.
   - Vocabulario
 - - ¿Cómo se dice «cuadra» en inglés?
-  - [coffee, block, how often, orange]
-  - 1
+  - [know, freezing, block, sweep]
+  - 2
   - cuadra = block.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cuadra)
-  - [blok, block, blocck, blocc]
+  - [bleck, block, blick, bllock]
   - 1
   - Se escribe block.
   - Ortografía
-- - ¿Qué letra falta? bloc_ (cuadra)
-  - [f, d, n, k]
-  - 3
+- - ¿Qué letra falta? b_ock (cuadra)
+  - [c, l, e, m]
+  - 1
   - Se escribe block.
   - Ortografía
 - - ¿Qué significa «straight»?
-  - [derecho, desfile, dulce, ropa para lavar]
-  - 0
+  - [parque, gimnasio, derecho, lunes]
+  - 2
   - straight = derecho.
   - Vocabulario
 - - ¿Cómo se dice «derecho» en inglés?
-  - [eighth, straight, Christmas tree, piano]
-  - 1
+  - [finish, soap, straight, corner]
+  - 2
   - derecho = straight.
   - Vocabulario
 - - ¿Cuál está bien escrita? (derecho)
-  - [straigght, striight, straight, strraight]
-  - 2
+  - [strraight, straight, stroight, straeght]
+  - 1
   - Se escribe straight.
   - Ortografía
-- - ¿Qué letra falta? st_aight (derecho)
-  - [r, d, a, y]
-  - 0
+- - ¿Qué letra falta? str_ight (derecho)
+  - [o, a, d, l]
+  - 1
   - Se escribe straight.
   - Ortografía
 - - ¿Qué significa «left»?
-  - [videojuegos, llegar, vigésimo, izquierda]
+  - [pan, fresco, árbol de Navidad, izquierda]
   - 3
   - left = izquierda.
   - Vocabulario
 - - ¿Cómo se dice «izquierda» en inglés?
-  - [soap, eighth, ninth, left]
+  - [candles, floor, traffic lights, left]
   - 3
   - izquierda = left.
   - Vocabulario
 - - ¿Qué es esto en inglés? ⬅️
-  - [church, museum, left, gas station]
-  - 2
+  - [left, bank, traffic lights, bus station]
+  - 0
   - ⬅️ = left (izquierda).
   - Vocabulario
 - - ¿Cuál está bien escrita? (izquierda)
-  - [left, laft, elft, lefft]
-  - 0
-  - Se escribe left.
-  - Ortografía
-- - ¿Qué letra falta? l_ft (izquierda)
-  - [y, b, m, e]
+  - [luft, lfet, letf, left]
   - 3
   - Se escribe left.
   - Ortografía
+- - ¿Qué letra falta? lef_ (izquierda)
+  - [r, u, t, g]
+  - 2
+  - Se escribe left.
+  - Ortografía
 - - ¿Qué significa «right»?
-  - [derecha, fuegos artificiales, mediodía, octavo]
+  - [derecha, desayuno, pavo, iglesia]
   - 0
   - right = derecha.
   - Vocabulario
 - - ¿Cómo se dice «derecha» en inglés?
-  - [boring, right, heart, skull]
-  - 1
+  - [right, summer, know, swimming]
+  - 0
   - derecha = right.
   - Vocabulario
 - - ¿Qué es esto en inglés? ➡️
-  - [drugstore, noon, fall, right]
-  - 3
+  - [spring, left, right, fall]
+  - 2
   - ➡️ = right (derecha).
   - Vocabulario
 - - ¿Cuál está bien escrita? (derecha)
-  - [right, raght, rigth, righht]
-  - 0
+  - [rgiht, rught, reght, right]
+  - 3
   - Se escribe right.
   - Ortografía
-- - ¿Qué letra falta? ri_ht (derecha)
-  - [e, g, f, d]
+- - ¿Qué letra falta? righ_ (derecha)
+  - [m, t, h, s]
   - 1
   - Se escribe right.
   - Ortografía
 - - ¿Qué significa «Monday»?
-  - [lunes, pavo, con niebla, templado]
+  - [lunes, gimnasio, divertido, ventoso]
   - 0
   - Monday = lunes.
   - Vocabulario
 - - ¿Cómo se dice «lunes» en inglés?
-  - [winter, foggy, Monday, tomato]
-  - 2
+  - [tea, Monday, block, study]
+  - 1
   - lunes = Monday.
   - Vocabulario
 - - ¿Cuál está bien escrita? (lunes)
-  - [minday, monduy, mondiy, Monday]
-  - 3
+  - [mondai, mnoday, Monday, mondday]
+  - 2
   - Se escribe Monday.
   - Ortografía
-- - ¿Qué letra falta? mon_ay (lunes)
-  - [d, y, c, u]
-  - 0
+- - ¿Qué letra falta? mond_y (lunes)
+  - [r, d, a, b]
+  - 2
   - Se escribe monday.
   - Ortografía
 - - ¿Qué significa «Wednesday»?
-  - [miércoles, monumento, húmedo, cebolla]
-  - 0
+  - [papa, miércoles, tenedor, me (objeto)]
+  - 1
   - Wednesday = miércoles.
   - Vocabulario
 - - ¿Cómo se dice «miércoles» en inglés?
-  - [rice, Wednesday, Thursday, juice]
-  - 1
+  - [church, straight, Wednesday, skull]
+  - 2
   - miércoles = Wednesday.
   - Vocabulario
 - - ¿Cuál está bien escrita? (miércoles)
-  - [wednusday, Wednesday, wednessday, wednesdey]
-  - 1
+  - [wednesdiy, wednesdday, wednasday, Wednesday]
+  - 3
   - Se escribe Wednesday.
   - Ortografía
-- - ¿Qué letra falta? wedne_day (miércoles)
-  - [i, d, s, v]
-  - 2
+- - ¿Qué letra falta? wedn_sday (miércoles)
+  - [c, e, k, p]
+  - 1
   - Se escribe wednesday.
   - Ortografía
 - - ¿Qué significa «Thursday»?
-  - [estudiar, fresco, qué tan seguido, jueves]
-  - 3
+  - [jueves, museo, cumpleaños, templado]
+  - 0
   - Thursday = jueves.
   - Vocabulario
 - - ¿Cómo se dice «jueves» en inglés?
-  - [quarter, Thursday, violin, block]
-  - 1
+  - [third, cold, Thursday, supermarket]
+  - 2
   - jueves = Thursday.
   - Vocabulario
 - - ¿Cuál está bien escrita? (jueves)
-  - [Thursday, thrusday, thurrsday, tuhrsday]
-  - 0
+  - [thursdday, thursdey, thursdiy, Thursday]
+  - 3
   - Se escribe Thursday.
   - Ortografía
-- - ¿Qué letra falta? t_ursday (jueves)
-  - [h, k, n, v]
-  - 0
+- - ¿Qué letra falta? thursd_y (jueves)
+  - [w, o, a, r]
+  - 2
   - Se escribe thursday.
   - Ortografía
 - - ¿Qué significa «February»?
-  - [terminar, arroz, primero, febrero]
-  - 3
+  - [febrero, velas, octavo, hospital]
+  - 0
   - February = febrero.
   - Vocabulario
 - - ¿Cómo se dice «febrero» en inglés?
-  - [potato, how often, February, hot]
-  - 2
+  - [February, carrot, onion, humid]
+  - 0
   - febrero = February.
   - Vocabulario
 - - ¿Cuál está bien escrita? (febrero)
-  - [February, fibruary, februury, febbruary]
-  - 0
+  - [ferbuary, februarry, februery, February]
+  - 3
   - Se escribe February.
   - Ortografía
 - - ¿Qué letra falta? febru_ry (febrero)
-  - [t, a, i, l]
+  - [y, a, m, w]
   - 1
   - Se escribe february.
   - Ortografía
 - - ¿Qué significa «spring»?
-  - [huevo de Pascua, primavera, café, bici]
+  - [jabón, primavera, terminar, frío]
   - 1
   - spring = primavera.
   - Vocabulario
 - - ¿Cómo se dice «primavera» en inglés?
-  - [spring, violin, lettuce, beach]
-  - 0
+  - [bus station, spring, Easter egg, left]
+  - 1
   - primavera = spring.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🌸
-  - [bus station, fall, spring, gas station]
-  - 2
+  - [fall, spring, left, winter]
+  - 1
   - 🌸 = spring (primavera).
   - Vocabulario
 - - ¿Cuál está bien escrita? (primavera)
-  - [sprring, spring, sprinng, sprnig]
-  - 1
-  - Se escribe spring.
-  - Ortografía
-- - ¿Qué letra falta? spr_ng (primavera)
-  - [b, r, i, v]
+  - [sprring, sppring, spring, sprinng]
   - 2
   - Se escribe spring.
   - Ortografía
+- - ¿Qué letra falta? sprin_ (primavera)
+  - [a, g, f, v]
+  - 1
+  - Se escribe spring.
+  - Ortografía
 - - ¿Qué significa «summer»?
-  - [verano, caminar, bailar, me (objeto)]
+  - [verano, oficina de correos, guitarra, lluvioso]
   - 0
   - summer = verano.
   - Vocabulario
 - - ¿Cómo se dice «verano» en inglés?
-  - [first, dinner, summer, left]
-  - 2
+  - [summer, sweet, hospital, snowy]
+  - 0
   - verano = summer.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🌞
-  - [summer, right, gas station, museum]
+  - [summer, movie theater, fall, supermarket]
   - 0
   - 🌞 = summer (verano).
   - Vocabulario
 - - ¿Cuál está bien escrita? (verano)
-  - [summir, summur, summer, sommer]
-  - 2
+  - [sumemr, summer, sumer, smumer]
+  - 1
   - Se escribe summer.
   - Ortografía
 - - ¿Qué letra falta? sum_er (verano)
-  - [m, c, g, a]
-  - 0
+  - [l, n, s, m]
+  - 3
   - Se escribe summer.
   - Ortografía
 - - ¿Qué significa «fall»?
-  - [otoño, lluvioso, guitarra, esquina]
-  - 0
+  - [pavo, dulce, otoño, cuál]
+  - 2
   - fall = otoño.
   - Vocabulario
 - - ¿Cómo se dice «otoño» en inglés?
-  - [egg, fall, windy, Christmas tree]
-  - 1
+  - [juice, grapes, warm, fall]
+  - 3
   - otoño = fall.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍂
-  - [fall, right, bus station, supermarket]
-  - 0
+  - [spring, museum, police station, fall]
+  - 3
   - 🍂 = fall (otoño).
   - Vocabulario
 - - ¿Cuál está bien escrita? (otoño)
-  - [flal, foll, fal, fall]
-  - 3
-  - Se escribe fall.
-  - Ortografía
-- - ¿Qué letra falta? f_ll (otoño)
-  - [p, v, a, k]
+  - [fal, flal, fall, foll]
   - 2
   - Se escribe fall.
   - Ortografía
+- - ¿Qué letra falta? f_ll (otoño)
+  - [k, a, w, d]
+  - 1
+  - Se escribe fall.
+  - Ortografía
 - - ¿Qué significa «winter»?
-  - [leche, soleado, salado, invierno]
-  - 3
+  - [tenedor, invierno, noveno, caminar]
+  - 1
   - winter = invierno.
   - Vocabulario
 - - ¿Cómo se dice «invierno» en inglés?
-  - [winter, tiring, trumpet, skull]
-  - 0
+  - [carrot, birthday cake, water, winter]
+  - 3
   - invierno = winter.
   - Vocabulario
+- - ¿Qué es esto en inglés? ⛄
+  - [movie theater, bus station, left, winter]
+  - 3
+  - ⛄ = winter (invierno).
+  - Vocabulario
+- - ¿Cuál está bien escrita? (invierno)
+  - [winter, wintor, wintre, wniter]
+  - 0
+  - Se escribe winter.
+  - Ortografía
 vof:
 - [En inglés los días y meses llevan mayúscula., true, 'Monday, January.']
 - ['On se usa con meses: on May.', false, 'Con meses se usa in: in May.']
@@ -1291,16 +1291,16 @@ vof:
 - ['A quarter to eight son las 8:15.', false, 'Son las 7:45: faltan quince para las ocho.']
 - [At the traffic lights usa at porque es un punto concreto., true, Igual que at the end of the street.]
 - [Thursday empieza con sonido de t., false, Empieza con th /θ/.]
-- [Se dice «in Friday night»., false, Se dice on Friday night.]
-- [Se dice «in lunchtime»., false, Se dice at lunchtime.]
-- [Se dice «in my birthday»., false, Se dice on my birthday.]
-- [Se dice «in Sundays»., false, Se dice on Sundays.]
-- [Se dice «in May 10th»., false, Se dice on May 10th.]
-- [Se dice «in March 5th»., false, Se dice on March 5th.]
-- [Se dice «in Monday»., false, Se dice on Monday.]
-- [Se dice «in 8 o'clock»., false, Se dice at 8 o'clock.]
-- [Se dice «in night»., false, Se dice at night.]
 - [Se dice «on the 90s»., false, Se dice in the 90s.]
+- [Se dice «in 8 o'clock»., false, Se dice at 8 o'clock.]
+- ['Se dice «in 7:30».', false, 'Se dice at 7:30.']
+- [Se dice «in Friday night»., false, Se dice on Friday night.]
+- [Se dice «in Sundays»., false, Se dice on Sundays.]
+- [Se dice «in midnight»., false, Se dice at midnight.]
+- [Se dice «on the morning»., false, Se dice in the morning.]
+- [Se dice «on the evening»., false, Se dice in the evening.]
+- [Se dice «on summer»., false, Se dice in summer.]
+- [Se dice «in my birthday»., false, Se dice on my birthday.]
 - ['7:45 se dice «a quarter to eight».', true, Faltan 15 minutos para las 8.]
 - ['2:30 se dice «half past three».', false, '2:30 = half past two.']
 - [Los días de la semana se escriben con mayúscula en inglés., true, 'Monday, Tuesday…']
@@ -1310,19 +1310,19 @@ vof:
 - [El pasado de «turn» es «turned»., true, turn → turned.]
 - [El participio de «turn» es «turned»., true, turn → turned → turned.]
 - [«cross» es un verbo regular., true, 'cross → crossed: regular, termina en -ed.']
-- [El pasado de «cross» es «cross»., false, Es crossed.]
+- [El pasado de «cross» es «crosssed»., false, Es crossed.]
 - [El participio de «cross» es «crossed»., true, cross → crossed → crossed.]
 - [«go» es un verbo regular., false, 'go → went: irregular, no se forma con -ed.']
 - [El pasado de «go» es «went»., true, go → went.]
 - [El participio de «go» es «gone»., true, go → went → gone.]
 - [«open» es un verbo regular., true, 'open → opened: regular, termina en -ed.']
-- [El pasado de «open» es «opens»., false, Es opened.]
+- [El pasado de «open» es «openned»., false, Es opened.]
 - [El participio de «open» es «opened»., true, open → opened → opened.]
 - [«close» es un verbo regular., true, 'close → closed: regular, termina en -ed.']
 - [El pasado de «close» es «closed»., true, close → closed.]
 - [El participio de «close» es «closed»., true, close → closed → closed.]
 - [«see» es un verbo regular., false, 'see → saw: irregular, no se forma con -ed.']
-- [El pasado de «see» es «sees»., false, Es saw.]
+- [El pasado de «see» es «seen»., false, Es saw.]
 - [El participio de «see» es «seen»., true, see → saw → seen.]
 - [«look» es un verbo regular., true, 'look → looked: regular, termina en -ed.']
 - [El pasado de «look» es «looked»., true, look → looked.]

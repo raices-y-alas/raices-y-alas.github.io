@@ -273,42 +273,42 @@ preguntas:
 - - 'Complete: It''s too ___. (apretado)'
   - [light, tight, large, loose]
   - 1
-  - tight.
+  - tight = apretado; loose = flojo.
   - Gramática
 - - 'Complete: Can I ___ it on?'
   - [test, try, prove, probe]
   - 1
-  - try.
+  - 'try on = probarse ropa. The pronoun goes in the middle: try it on.'
   - Gramática
 - - 'Complete: I''d like to ___ this. (devolver)'
   - [return, give back it, devolve, turn]
   - 0
-  - return.
+  - return = devolver un producto. Devolve is a false friend.
   - Gramática
 - - 'Complete: Here''s your ___. (ticket de compra)'
   - [receipt, recipe, ticket of buy, bill of buy]
   - 0
-  - receipt.
+  - receipt = ticket de compra; recipe = receta de cocina.
   - Gramática
 - - 'Complete: Can I get a ___? (reembolso)'
   - [refound, refund, reimburse, repay of]
   - 1
-  - refund.
+  - refund = your money back (reembolso).
   - Gramática
 - - 'Complete: What ___ are you? (talla)'
   - [number, height, size, measure]
   - 2
-  - size.
+  - Clothes have a size (talla).
   - Gramática
 - - 'Complete: That color really ___ you. (te queda bien)'
   - [fits, stays, matches to, suits]
   - 3
-  - suits.
+  - It suits you = te queda bien (looks good). It fits = es tu talla.
   - Gramática
 - - 'Complete: These jeans don''t ___ me. (no son mi talla)'
   - [match, fit, stay, suit]
   - 1
-  - fit.
+  - It fits = es tu talla. It suits you = se te ve bien.
   - Gramática
 - - 'Plural of «loaf»:'
   - [loafes, loavees, loavess, loaves]
@@ -353,17 +353,17 @@ preguntas:
 - - In American English, «chips» are…
   - [galletas, papas a la francesa, fichas, papas de bolsa]
   - 3
-  - papas de bolsa.
+  - In the U.S., chips come in a bag; fries are hot.
   - Gramática
 - - In American English, «fries» are…
   - [papas de bolsa, papas a la francesa, fritanga, frituras de maíz]
   - 1
-  - papas a la francesa.
+  - In the U.S., fries are hot potatoes; chips come in a bag.
   - Gramática
 - - A pound is about…
   - [one kilo, one liter, a gram, half a kilo]
   - 3
-  - half a kilo.
+  - One pound is 454 grams, close to half a kilo.
   - Gramática
 - - 'Complete: There are too ___ apples.'
   - [many, lot, much, few of]

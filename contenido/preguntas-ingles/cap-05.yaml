@@ -488,22 +488,22 @@ preguntas:
 - - ¿Qué es más cortés para pedir?
   - ['I''d like a coffee, please.', Coffee., I want a coffee., Give me a coffee.]
   - 0
-  - 'Lo correcto es: I''d like a coffee, please.'
+  - I'd like (quisiera) y please suenan más corteses que I want.
   - Gramática
 - - ¿Cómo pides la cuenta?
   - [We want to pay the account., 'Can we have the check, please?', 'Can we have the count?', Give me the bill.]
   - 1
-  - 'Lo correcto es: Can we have the check, please?'
+  - La cuenta es the check, y se pide con Can we have…?
   - Gramática
 - - 'El mesero pregunta: Anything else? Tú no quieres más.'
   - ['Nothing, please.', 'Yes, no.', 'No, that''s everything nothing.', 'No, thank you. That''s all.']
   - 3
-  - 'Lo correcto es: No, thank you. That''s all.'
+  - That's all = es todo. Se usa para decir que ya no quieres nada más.
   - Gramática
 - - ¿Cómo preguntas el precio de la sopa?
   - ['How much costs the soup?', 'How many is the soup?', 'How much is the soup?', 'How much the soup is?']
   - 2
-  - 'Lo correcto es: How much is the soup?'
+  - El precio se pregunta con How much is…? (How many es para contar cosas).
   - Gramática
 - - ¿Qué significa «For here or to go?»?
   - ['¿Para aquí o para llevar?', '¿Te quedas o te vas?', '¿Pagas aquí o allá?', '¿Para ti o para ella?']

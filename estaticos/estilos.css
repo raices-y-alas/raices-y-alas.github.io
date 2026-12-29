@@ -1508,3 +1508,10 @@ html.oscuro .avatar:not([style]) { color: var(--sobre-acento); }
 .falla h2 { margin-top: 0; }
 .falla label { display: block; font-weight: 700; margin-bottom: .3rem; }
 .falla textarea { width: 100%; box-sizing: border-box; padding: .7rem; font: inherit; color: var(--tinta); background: var(--fondo); border: 1px solid var(--suave); border-radius: 10px; }
+
+/* Segundo intento al final de un juego (juegos.js, segunda()) */
+.segunda { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--linea); border-radius: 12px; background: var(--fondo-calido); color: var(--tinta); text-align: left; }
+.segunda .boton { font: inherit; font-weight: 800; border: 0; cursor: pointer; min-height: 44px; }
+.segunda-nota { margin: .5rem 0 0; color: var(--suave); font-size: .92rem; } .segunda-pista, .segunda-fin { font-weight: 700; margin: .3rem 0 .8rem; }
+.segunda .quiz-pregunta:focus, .segunda-fin:focus { outline: none; }
+.para-repasar { text-align: left; margin: .6rem 0; } .para-repasar summary { cursor: pointer; font-weight: 800; min-height: 32px; }

@@ -65,24 +65,39 @@
     } catch (err) {}
   });
 
-  // Preguntas de opción (las de cada parte y la prueba de práctica): respuesta inmediata con explicación.
-  // Solo cuenta el primer intento; "contestada" sirve para el total de la prueba.
+  // Preguntas de opción (las de cada parte, la prueba de práctica y la guía de gramática). Al primer error salen
+  // el porqué y una pista (porque.js) y se puede intentar otra vez; al segundo, la respuesta con su explicación.
+  // Para el total de la prueba solo cuenta el primer intento.
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".es-op"); if (!b) return;
-    var caja = b.closest(".es-op-caja"), ops = $$(".es-op", caja), bien = +b.dataset.i === +caja.dataset.correcta;
-    if (!caja.dataset.r) caja.dataset.r = bien ? "1" : "0";
-    ops.forEach(function (x) { x.classList.remove("ok", "mal"); });
+    var caja = b.closest(".es-op-caja"); if (!caja || caja.dataset.fin || b.getAttribute("aria-disabled") === "true") return;
+    var ops = $$(".es-op", caja), i = +b.dataset.i, r = +caja.dataset.correcta, bien = i === r, primero = !caja.dataset.r, expl = $(".es-explica", caja), P = window.RAPorque;
+    if (P && E.sentidos) P.baja((/\/estudiar\//.test(location.pathname) ? "../" : "") + E.sentidos);
+    if (primero) caja.dataset.r = bien ? "1" : "0";
     b.classList.add(bien ? "ok" : "mal");
-    if (!bien) ops[+caja.dataset.correcta].classList.add("ok");
-    $(".es-explica", caja).hidden = false;
+    var pista = $(".es-pista", caja);
+    if (!pista) { pista = document.createElement("div"); pista.className = "es-pista"; pista.setAttribute("role", "status"); caja.insertBefore(pista, expl); }
+    pista.textContent = "";
+    function linea(t) { var x = document.createElement("p"); x.textContent = t; pista.appendChild(x); }
+    if (!bien && primero && P && ops.length > 2) {
+      var q = { p: $("p", caja).textContent, o: ops.map(function (x) { return x.textContent; }), r: r, e: expl.textContent }, por = P.de(q, i);
+      b.setAttribute("aria-disabled", "true");
+      linea("Todavía no. " + (por ? por + " " : "") + "Intenta otra vez.");
+      linea("💡 Pista: " + P.pista(q));
+      return;
+    }
+    caja.dataset.fin = "1";
+    ops.forEach(function (x) { x.setAttribute("aria-disabled", "true"); });
+    ops[r].classList.add("ok"); expl.hidden = false;
+    linea(bien ? (primero ? "¡Correcto!" : "¡Eso es! Lo sacaste con la pista.") : "La respuesta es «" + ops[r].textContent + "».");
     var prueba = caja.closest(".es-prueba");
     if (prueba) {
-      var todas = $$(".es-op-caja", prueba), hechas = todas.filter(function (x) { return x.dataset.r; });
+      var todas = $$(".es-op-caja", prueba), hechas = todas.filter(function (x) { return x.dataset.fin; });
       var bienes = hechas.filter(function (x) { return x.dataset.r === "1"; }).length;
       $(".es-prueba-total", prueba).textContent = hechas.length < todas.length
         ? "Llevas " + hechas.length + " de " + todas.length + "."
         : (bienes >= todas.length * 0.8 ? "🎉 " : "💪 ") + "Te salieron " + bienes + " de " + todas.length + " a la primera." +
-          (bienes >= todas.length * 0.8 ? " ¡Muy bien! Ya dominas este tema." : " Lee otra vez las partes donde fallaste y vuelve a intentarlo mañana.");
+          (bienes >= todas.length * 0.8 ? " ¡Muy bien! Para comprobar que no se te olvida, haz el cierre y el repaso en la ruta de este tema." : " Lee otra vez las partes donde fallaste y vuelve a intentarlo mañana.");
     }
   });
 

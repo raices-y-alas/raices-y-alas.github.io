@@ -49,10 +49,12 @@ window.RAJuegosArcade = function (H) {
     if (!errores.length) return;
     // Cuaderno de errores del alumno (puntos.js).
     if (H.cuaderno) H.cuaderno(errores.map(function (q) { return { q: q.p, a: q.o[q.r], e: q.e || "", m: mat || "" }; }));
-    c.appendChild(el("p", "papa-etiqueta", "Para repasar"));
+    // Primero se puede volver a intentar; la lista con las respuestas va cerrada para no decirlas antes.
+    if (H.segunda) H.segunda(c, errores);
+    var det = el("details", "para-repasar"); det.appendChild(el("summary", null, "Para repasar: ver las respuestas (" + Math.min(8, errores.length) + ")"));
     var ul = el("ul", "clas-errores");
     errores.slice(0, 8).forEach(function (q) { ul.appendChild(el("li", null, q.p + " → " + q.o[q.r] + (q.e ? ". " + q.e : ""))); });
-    c.appendChild(ul);
+    det.appendChild(ul); c.appendChild(det);
   }
   function record(clave, k, pts, c) {
     var r = lee(clave, {}), antes = r[k] || 0;
@@ -177,7 +179,7 @@ window.RAJuegosArcade = function (H) {
         } else {
           if (b) b.classList.add("incorrecta");
           errores.push(q); susto();
-          fb.textContent = (i < 0 ? "Se acabó el tiempo. " : "Casi. ") + "Era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal";
+          fb.textContent = (i < 0 ? "Se acabó el tiempo. " : "Casi. ") + "Era: " + q.o[q.r] + ". " + H.porque(q, i) + q.e; fb.className = "quiz-explica mal";
           if (vidas <= 0) { setTimeout(pierde, 1600); return; }
           var s = boton("Seguir →", "boton", function () { s.remove(); nueva(); }); zona.appendChild(s);
         }
@@ -840,7 +842,7 @@ window.RAJuegosArcade = function (H) {
           fb.textContent = q.e ? "✓ " + q.e : ""; fb.className = "quiz-explica ok";
         } else {
           mal++; finT -= 5000; errores.push(q); avisa(calma ? "Ese no era" : "−5 s", "mal"); efecto("mal");
-          fb.textContent = "Ese pez decía «" + q.o[p.i] + "». La respuesta era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal";
+          fb.textContent = "Ese pez decía «" + q.o[p.i] + "». La respuesta era: " + q.o[q.r] + ". " + H.porque(q, p.i) + q.e; fb.className = "quiz-explica mal";
         }
         nueva();
       }
@@ -1341,7 +1343,7 @@ window.RAJuegosArcade = function (H) {
         } else {
           if (b) b.classList.add("incorrecta");
           j.mal++; errores.push(q);
-          fb.textContent = (k < 0 ? "Se acabó el tiempo. " : "Casi. ") + "Era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica mal";
+          fb.textContent = (k < 0 ? "Se acabó el tiempo. " : "Casi. ") + "Era: " + q.o[q.r] + ". " + H.porque(q, k) + q.e; fb.className = "quiz-explica mal";
           if (!duo) {
             vidas--; pintaMarcador();
             if (vidas <= 0) { setTimeout(function () { final(null); }, 1800); return; }
@@ -1474,7 +1476,7 @@ window.RAJuegosArcade = function (H) {
             if (respondiendo) return; respondiendo = true;
             var ok = k === q.r; bt.classList.add(ok ? "correcta" : "incorrecta");
             if (!ok) { ops.children[q.r].classList.add("correcta"); errores.push({ p: q.p, o: q.o, r: q.r, e: q.e }); }
-            fb.textContent = ok ? "¡Bien!" : (q.e || "La correcta era: " + q.o[q.r]); fb.className = "quiz-explica " + (ok ? "ok" : "mal");
+            fb.textContent = ok ? "¡Bien!" : "Era: " + q.o[q.r] + ". " + q.e; fb.className = "quiz-explica " + (ok ? "ok" : "mal");
             var me = s.j[yo], nuevo = { n: me.n, i: i + 1, ok: (me.ok || 0) + (ok ? 1 : 0), ms: Date.now() - t0 };
             if (i + 1 >= s.q.length) nuevo.f = Date.now();
             setTimeout(function () { respondiendo = false; sala.poner("j/" + yo, nuevo); }, ok ? 500 : 1400);

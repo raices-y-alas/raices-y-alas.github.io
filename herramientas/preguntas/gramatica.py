@@ -8,6 +8,8 @@ Las incorrectas deben serlo SIEMPRE (no solo «menos naturales»): así cada pre
 """
 import re
 
+from porques import porque
+
 T = "Gramática"
 
 
@@ -28,6 +30,7 @@ class G:
         if len(malas) > 3:
             malas = self.rnd.sample(malas, 3)
         if len(malas) == 3:
+            e = porque(self.n, p, ok, e)
             self.q.append({"p": p, "o": [ok] + malas, "e": e, "t": t})
 
     def hueco(self, frase, ok, malas, e, t=T):

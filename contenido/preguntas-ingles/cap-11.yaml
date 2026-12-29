@@ -55,739 +55,739 @@ preguntas:
   - 1
   - Hay = there is / there are.
   - Gramática
-- - 'Complete: They ___ very nice.'
-  - [are, be, am, is]
-  - 0
-  - With «They» we use «are».
+- - 'Complete: I ___ in the classroom.'
+  - [is, be, are, am]
+  - 3
+  - With «I» we use «am».
   - Gramática
-- - 'Complete: They ___ from Mexico.'
+- - 'Complete: I ___ at school today.'
+  - [are, be, is, am]
+  - 3
+  - With «I» we use «am».
+  - Gramática
+- - 'Complete: Ana and Luis ___ from Mexico.'
+  - [are, is, am, be]
+  - 0
+  - With «Ana and Luis» we use «are».
+  - Gramática
+- - 'Complete: We ___ late again.'
   - [be, is, am, are]
   - 3
-  - With «They» we use «are».
+  - With «We» we use «are».
   - Gramática
-- - 'Complete: It ___ busy right now.'
-  - [are, am, be, is]
-  - 3
-  - With «It» we use «is».
+- - 'Complete: Ana and Luis ___ happy today.'
+  - [are, is, am, be]
+  - 0
+  - With «Ana and Luis» we use «are».
   - Gramática
-- - 'Complete: The dog ___ busy right now.'
-  - [are, am, be, is]
-  - 3
-  - With «The dog» we use «is».
+- - 'Complete: He ___ busy right now.'
+  - [be, am, is, are]
+  - 2
+  - With «He» we use «is».
   - Gramática
-- - 'Complete: My cousins ___ thirsty.'
-  - [am, are, be, is]
+- - 'Complete: My cousins ___ from Zacatecas.'
+  - [be, are, is, am]
   - 1
   - With «My cousins» we use «are».
   - Gramática
-- - 'Complete: The teacher ___ at school today.'
+- - 'Complete: My cousins ___ hungry.'
   - [am, be, are, is]
+  - 2
+  - With «My cousins» we use «are».
+  - Gramática
+- - 'Complete: Your brother ___ from Mexico.'
+  - [am, is, are, be]
+  - 1
+  - With «Your brother» we use «is».
+  - Gramática
+- - 'Complete: My mother ___ very nice.'
+  - [is, am, be, are]
+  - 0
+  - With «My mother» we use «is».
+  - Gramática
+- - 'Complete: We ___ happy today.'
+  - [is, are, be, am]
+  - 1
+  - With «We» we use «are».
+  - Gramática
+- - 'Complete: We ___ thirsty.'
+  - [am, are, be, is]
+  - 1
+  - With «We» we use «are».
+  - Gramática
+- - 'Complete: She ___ from Zacatecas.'
+  - [be, am, is, are]
+  - 2
+  - With «She» we use «is».
+  - Gramática
+- - 'Complete: They ___ busy right now.'
+  - [am, are, be, is]
+  - 1
+  - With «They» we use «are».
+  - Gramática
+- - 'Complete: The teacher ___ late again.'
+  - [be, are, am, is]
   - 3
   - With «The teacher» we use «is».
   - Gramática
-- - 'Complete: Ana and Luis ___ happy today.'
-  - [am, are, be, is]
-  - 1
-  - With «Ana and Luis» we use «are».
-  - Gramática
-- - 'Complete: We ___ ready for the exam.'
-  - [am, is, be, are]
-  - 3
-  - With «We» we use «are».
-  - Gramática
-- - 'Complete: Our parents ___ from Zacatecas.'
-  - [be, am, are, is]
-  - 2
-  - With «Our parents» we use «are».
-  - Gramática
-- - 'Complete: He ___ ready for the exam.'
-  - [are, be, am, is]
-  - 3
-  - With «He» we use «is».
-  - Gramática
-- - 'Complete: We ___ at the park.'
-  - [is, am, be, are]
-  - 3
-  - With «We» we use «are».
-  - Gramática
-- - 'Complete: My friends ___ very nice.'
-  - [are, is, am, be]
+- - 'Complete: My friends ___ from Zacatecas.'
+  - [are, am, be, is]
   - 0
   - With «My friends» we use «are».
   - Gramática
-- - 'Complete: My mother ___ at home.'
-  - [is, am, are, be]
-  - 0
-  - With «My mother» we use «is».
-  - Gramática
-- - 'Complete: The dog ___ in the classroom.'
-  - [am, be, is, are]
+- - 'Complete: The students ___ in the kitchen.'
+  - [is, be, are, am]
   - 2
-  - With «The dog» we use «is».
-  - Gramática
-- - 'Complete: I ___ from Mexico.'
-  - [am, be, are, is]
-  - 0
-  - With «I» we use «am».
-  - Gramática
-- - 'Complete: My mother ___ ready for the exam.'
-  - [is, am, be, are]
-  - 0
-  - With «My mother» we use «is».
-  - Gramática
-- - 'Complete: The teacher ___ in the kitchen.'
-  - [is, are, am, be]
-  - 0
-  - With «The teacher» we use «is».
-  - Gramática
-- - 'Complete: The students ___ at school today.'
-  - [am, are, be, is]
-  - 1
   - With «The students» we use «are».
   - Gramática
-- - 'Complete: She ___ happy today.'
-  - [isn't, don't, am not, doesn't]
+- - 'Complete: My mother ___ ready for the exam.'
+  - [be, is, are, am]
+  - 1
+  - With «My mother» we use «is».
+  - Gramática
+- - 'Complete: She ___ at the park.'
+  - [doesn't, am not, isn't, aren't]
+  - 2
+  - 'Negative of «is»: «isn''t».'
+  - Gramática
+- - 'Complete: Our parents ___ very tired.'
+  - [aren't, don't, am not, isn't]
+  - 0
+  - 'Negative of «are»: «aren''t».'
+  - Gramática
+- - 'Complete: She ___ from Zacatecas.'
+  - [isn't, aren't, doesn't, don't]
   - 0
   - 'Negative of «is»: «isn''t».'
   - Gramática
-- - 'Complete: Your brother ___ in the classroom.'
-  - [aren't, isn't, doesn't, am not]
-  - 1
-  - 'Negative of «is»: «isn''t».'
-  - Gramática
-- - 'Complete: They ___ late again.'
-  - [aren't, isn't, doesn't, am not]
-  - 0
-  - 'Negative of «are»: «aren''t».'
-  - Gramática
-- - 'Complete: We ___ very tired.'
-  - [doesn't, aren't, don't, am not]
-  - 1
-  - 'Negative of «are»: «aren''t».'
-  - Gramática
-- - 'Complete: My cousins ___ very tired.'
-  - [don't, aren't, isn't, am not]
-  - 1
-  - 'Negative of «are»: «aren''t».'
-  - Gramática
-- - 'Complete: Ana ___ at the park.'
-  - [doesn't, don't, aren't, isn't]
+- - 'Complete: Our parents ___ busy right now.'
+  - [don't, doesn't, am not, aren't]
   - 3
-  - 'Negative of «is»: «isn''t».'
+  - 'Negative of «are»: «aren''t».'
   - Gramática
-- - 'Complete: You ___ ready for the exam.'
-  - [doesn't, don't, aren't, am not]
+- - 'Complete: We ___ very nice.'
+  - [isn't, doesn't, aren't, am not]
   - 2
   - 'Negative of «are»: «aren''t».'
   - Gramática
-- - 'Complete: They ___ happy today.'
-  - [isn't, don't, aren't, doesn't]
+- - 'Complete: My cousins ___ very nice.'
+  - [am not, don't, isn't, aren't]
+  - 3
+  - 'Negative of «are»: «aren''t».'
+  - Gramática
+- - 'Complete: Ana and Luis ___ very nice.'
+  - [doesn't, isn't, aren't, don't]
   - 2
   - 'Negative of «are»: «aren''t».'
   - Gramática
-- - 'Complete: I ___ late again.'
-  - ['''m not', don't, aren't, isn't]
-  - 0
-  - With I, the negative is I'm not.
-  - Gramática
-- - 'Complete: ___ your brother at home?'
-  - [Is, Does, Do, Am]
-  - 0
-  - 'Questions with «be» start with the verb: Is your brother…?'
-  - Gramática
-- - 'Complete: ___ the dog late again?'
-  - [Does, Am, Are, Is]
+- - 'Complete: He ___ very nice.'
+  - [don't, aren't, doesn't, isn't]
   - 3
-  - 'Questions with «be» start with the verb: Is the dog…?'
+  - 'Negative of «is»: «isn''t».'
   - Gramática
-- - 'Complete: ___ the students in the kitchen?'
-  - [Do, Are, Does, Is]
+- - 'Complete: The dog ___ very tired.'
+  - [aren't, am not, isn't, doesn't]
+  - 2
+  - 'Negative of «is»: «isn''t».'
+  - Gramática
+- - 'Complete: ___ she very tired?'
+  - [Do, Am, Is, Are]
+  - 2
+  - 'Questions with «be» start with the verb: Is she…?'
+  - Gramática
+- - 'Complete: ___ the teacher ready for the exam?'
+  - [Do, Does, Am, Is]
+  - 3
+  - 'Questions with «be» start with the verb: Is the teacher…?'
+  - Gramática
+- - 'Complete: ___ they very tired?'
+  - [Are, Is, Am, Do]
+  - 0
+  - 'Questions with «be» start with the verb: Are they…?'
+  - Gramática
+- - 'Complete: ___ Ana thirsty?'
+  - [Does, Are, Do, Is]
+  - 3
+  - 'Questions with «be» start with the verb: Is Ana…?'
+  - Gramática
+- - 'Complete: ___ we hungry?'
+  - [Are, Does, Am, Is]
+  - 0
+  - 'Questions with «be» start with the verb: Are we…?'
+  - Gramática
+- - 'Complete: ___ Ana and Luis very tired?'
+  - [Are, Do, Does, Is]
+  - 0
+  - 'Questions with «be» start with the verb: Are Ana and Luis…?'
+  - Gramática
+- - 'Complete: ___ we ready for the exam?'
+  - [Do, Are, Am, Is]
   - 1
+  - 'Questions with «be» start with the verb: Are we…?'
+  - Gramática
+- - 'Complete: ___ Ana very tired?'
+  - [Am, Are, Is, Does]
+  - 2
+  - 'Questions with «be» start with the verb: Is Ana…?'
+  - Gramática
+- - 'Complete: ___ the students very nice?'
+  - [Am, Is, Does, Are]
+  - 3
   - 'Questions with «be» start with the verb: Are the students…?'
   - Gramática
-- - 'Complete: ___ the students busy right now?'
-  - [Does, Do, Are, Am]
+- - 'Complete: My friends ___ to music.'
+  - [listen, are listen, listening, listens]
+  - 0
+  - 'With «My friends» we use the base form: listen.'
+  - Gramática
+- - 'Complete: The teacher ___ the news.'
+  - [read, reading, reads, is read]
   - 2
-  - 'Questions with «be» start with the verb: Are the students…?'
+  - 'With «The teacher» the verb takes -s: reads.'
   - Gramática
-- - 'Complete: ___ you thirsty?'
-  - [Am, Does, Is, Are]
-  - 3
-  - 'Questions with «be» start with the verb: Are you…?'
-  - Gramática
-- - 'Complete: ___ my cousins from Zacatecas?'
-  - [Do, Are, Is, Does]
+- - 'Complete: Ana ___ pizza.'
+  - [liking, likes, like, is like]
   - 1
-  - 'Questions with «be» start with the verb: Are my cousins…?'
+  - 'With «Ana» the verb takes -s: likes.'
   - Gramática
-- - 'Complete: ___ the dog hungry?'
-  - [Do, Are, Is, Am]
+- - 'Complete: Our teachers ___ a big backpack.'
+  - [carrying, carry, carries, are carry]
+  - 1
+  - 'With «Our teachers» we use the base form: carry.'
+  - Gramática
+- - 'Complete: She ___ coffee.'
+  - [drink, is drink, drinking, drinks]
+  - 3
+  - 'With «She» the verb takes -s: drinks.'
+  - Gramática
+- - 'Complete: Ana ___ soccer.'
+  - [is play, playing, plays, play]
   - 2
-  - 'Questions with «be» start with the verb: Is the dog…?'
+  - 'With «Ana» the verb takes -s: plays.'
   - Gramática
-- - 'Complete: ___ your brother happy today?'
-  - [Are, Does, Do, Is]
+- - 'Complete: I ___ the dishes.'
+  - [washes, washing, are wash, wash]
   - 3
-  - 'Questions with «be» start with the verb: Is your brother…?'
+  - 'With «I» we use the base form: wash.'
   - Gramática
-- - 'Complete: ___ my mother in the classroom?'
-  - [Are, Is, Do, Am]
+- - 'Complete: Ana and Luis ___ a lot of vegetables.'
+  - [are eat, eat, eats, eating]
   - 1
-  - 'Questions with «be» start with the verb: Is my mother…?'
+  - 'With «Ana and Luis» we use the base form: eat.'
   - Gramática
-- - 'Complete: Luis ___ a cat.'
-  - [having, have, is have, has]
-  - 3
-  - 'With «Luis» the verb takes -s: has.'
-  - Gramática
-- - 'Complete: My parents ___ to work.'
-  - [walking, walks, walk, are walk]
-  - 2
-  - 'With «My parents» we use the base form: walk.'
-  - Gramática
-- - 'Complete: She ___ math.'
-  - [is teach, teaches, teaching, teach]
+- - 'Complete: The students ___ TV at night.'
+  - [are watch, watch, watches, watching]
   - 1
-  - 'With «She» the verb takes -s: teaches.'
+  - 'With «The students» we use the base form: watch.'
   - Gramática
-- - 'Complete: Your friend ___ to music.'
-  - [listening, listen, listens, is listen]
-  - 2
-  - 'With «Your friend» the verb takes -s: listens.'
-  - Gramática
-- - 'Complete: The teacher ___ math.'
-  - [is teach, teaches, teach, teaching]
+- - 'Complete: Our teachers ___ the dishes.'
+  - [washes, wash, washing, are wash]
   - 1
-  - 'With «The teacher» the verb takes -s: teaches.'
+  - 'With «Our teachers» we use the base form: wash.'
   - Gramática
-- - 'Complete: The teacher ___ in a hospital.'
-  - [is work, works, working, work]
+- - 'Complete: Our neighbor ___ to music.'
+  - [listens, listen, is listen, listening]
+  - 0
+  - 'With «Our neighbor» the verb takes -s: listens.'
+  - Gramática
+- - 'Complete: The doctor ___ pizza.'
+  - [likes, is like, like, liking]
+  - 0
+  - 'With «The doctor» the verb takes -s: likes.'
+  - Gramática
+- - 'Complete: My friends ___ soccer.'
+  - [play, playing, are play, plays]
+  - 0
+  - 'With «My friends» we use the base form: play.'
+  - Gramática
+- - 'Complete: My friends ___ English.'
+  - [studies, study, are study, studying]
   - 1
-  - 'With «The teacher» the verb takes -s: works.'
-  - Gramática
-- - 'Complete: Our teachers ___ in Zacatecas.'
-  - [are live, living, live, lives]
-  - 2
-  - 'With «Our teachers» we use the base form: live.'
-  - Gramática
-- - 'Complete: We ___ a big backpack.'
-  - [carries, carry, are carry, carrying]
-  - 1
-  - 'With «We» we use the base form: carry.'
-  - Gramática
-- - 'Complete: Ana and Luis ___ TV at night.'
-  - [watches, are watch, watching, watch]
-  - 3
-  - 'With «Ana and Luis» we use the base form: watch.'
-  - Gramática
-- - 'Complete: He ___ English.'
-  - [studying, study, is study, studies]
-  - 3
-  - 'With «He» the verb takes -s: studies.'
-  - Gramática
-- - 'Complete: The students ___ English.'
-  - [studies, are study, study, studying]
-  - 2
-  - 'With «The students» we use the base form: study.'
-  - Gramática
-- - 'Complete: Our neighbor ___ English.'
-  - [study, studying, is study, studies]
-  - 3
-  - 'With «Our neighbor» the verb takes -s: studies.'
+  - 'With «My friends» we use the base form: study.'
   - Gramática
 - - 'Complete: I ___ homework after lunch.'
-  - [doing, do, does, are do]
-  - 1
+  - [does, doing, do, are do]
+  - 2
   - 'With «I» we use the base form: do.'
   - Gramática
-- - 'Complete: My parents ___ a lot of vegetables.'
-  - [eat, are eat, eating, eats]
+- - 'Complete: The teacher ___ to music.'
+  - [listen, listens, listening, is listen]
+  - 1
+  - 'With «The teacher» the verb takes -s: listens.'
+  - Gramática
+- - 'Complete: Luis ___ the dishes.'
+  - [wash, washes, washing, is wash]
+  - 1
+  - 'With «Luis» the verb takes -s: washes.'
+  - Gramática
+- - 'Complete: My mother ___ in Zacatecas.'
+  - [lives, live, living, is live]
   - 0
-  - 'With «My parents» we use the base form: eat.'
+  - 'With «My mother» the verb takes -s: lives.'
   - Gramática
-- - 'Complete: Ana ___ to school by bus.'
-  - [goes, go, going, is go]
-  - 0
-  - 'With «Ana» the verb takes -s: goes.'
-  - Gramática
-- - 'Complete: My parents ___ the news.'
-  - [reading, are read, reads, read]
-  - 3
-  - 'With «My parents» we use the base form: read.'
-  - Gramática
-- - 'Complete: My mother ___ English.'
-  - [studying, study, is study, studies]
-  - 3
-  - 'With «My mother» the verb takes -s: studies.'
-  - Gramática
-- - 'Complete: Our teachers ___ the news.'
-  - [read, reading, are read, reads]
-  - 0
-  - 'With «Our teachers» we use the base form: read.'
-  - Gramática
-- - 'Complete: She ___ live in Zacatecas.'
-  - [doesn't, not, don't, isn't]
-  - 0
+- - 'Complete: Luis ___ watch TV at night.'
+  - [isn't, doesn't, don't, not]
+  - 1
   - 'Present simple negative: doesn''t + base verb.'
   - Gramática
-- - 'Complete: My parents ___ cry at sad movies.'
-  - [aren't, doesn't, don't, not]
-  - 2
-  - 'Present simple negative: don''t + base verb.'
-  - Gramática
-- - 'Complete: Our teachers ___ fix computers.'
-  - [aren't, doesn't, not, don't]
-  - 3
-  - 'Present simple negative: don''t + base verb.'
-  - Gramática
-- - 'Complete: The doctor ___ read the news.'
-  - [doesn't, not, isn't, don't]
-  - 0
-  - 'Present simple negative: doesn''t + base verb.'
-  - Gramática
-- - 'Complete: The teacher ___ read the news.'
-  - [don't, isn't, doesn't, not]
-  - 2
-  - 'Present simple negative: doesn''t + base verb.'
-  - Gramática
-- - 'Complete: I ___ wash the dishes.'
-  - [not, don't, aren't, doesn't]
+- - 'Complete: We ___ fix computers.'
+  - [not, don't, doesn't, aren't]
   - 1
   - 'Present simple negative: don''t + base verb.'
   - Gramática
-- - 'Complete: Luis ___ fix computers.'
-  - [don't, not, isn't, doesn't]
-  - 3
-  - 'Present simple negative: doesn''t + base verb.'
-  - Gramática
-- - 'Complete: Luis ___ eat a lot of vegetables.'
+- - 'Complete: Our neighbor ___ study English.'
   - [isn't, not, don't, doesn't]
   - 3
   - 'Present simple negative: doesn''t + base verb.'
   - Gramática
-- - 'Complete: Ana and Luis ___ study English.'
-  - [don't, not, aren't, doesn't]
-  - 0
+- - 'Complete: Ana and Luis ___ speak French.'
+  - [not, aren't, doesn't, don't]
+  - 3
   - 'Present simple negative: don''t + base verb.'
   - Gramática
-- - 'Complete: ___ Ana cry at sad movies?'
-  - [Do, Has, Is, Does]
+- - 'Complete: They ___ listen to music.'
+  - [doesn't, not, aren't, don't]
+  - 3
+  - 'Present simple negative: don''t + base verb.'
+  - Gramática
+- - 'Complete: Ana and Luis ___ like pizza.'
+  - [aren't, not, doesn't, don't]
+  - 3
+  - 'Present simple negative: don''t + base verb.'
+  - Gramática
+- - 'Complete: I ___ live in Zacatecas.'
+  - [doesn't, aren't, not, don't]
+  - 3
+  - 'Present simple negative: don''t + base verb.'
+  - Gramática
+- - 'Complete: Luis ___ listen to music.'
+  - [not, don't, doesn't, isn't]
+  - 2
+  - 'Present simple negative: doesn''t + base verb.'
+  - Gramática
+- - 'Complete: Our teachers ___ listen to music.'
+  - [aren't, not, doesn't, don't]
+  - 3
+  - 'Present simple negative: don''t + base verb.'
+  - Gramática
+- - 'Complete: ___ my mother study English?'
+  - [Is, Do, Has, Does]
   - 3
   - 'Present simple question: Does + subject + base verb.'
   - Gramática
-- - 'Complete: ___ he like pizza?'
-  - [Has, Does, Do, Is]
-  - 1
-  - 'Present simple question: Does + subject + base verb.'
-  - Gramática
-- - 'Complete: ___ Luis walk to work?'
-  - [Does, Has, Is, Do]
-  - 0
-  - 'Present simple question: Does + subject + base verb.'
-  - Gramática
-- - 'Complete: ___ they speak French?'
-  - [Do, Are, Have, Does]
-  - 0
-  - 'Present simple question: Do + subject + base verb.'
-  - Gramática
-- - 'Complete: ___ our neighbor work in a hospital?'
-  - [Does, Do, Has, Is]
-  - 0
-  - 'Present simple question: Does + subject + base verb.'
-  - Gramática
-- - 'Complete: ___ you do homework after lunch?'
-  - [Do, Have, Are, Does]
-  - 0
-  - 'Present simple question: Do + subject + base verb.'
-  - Gramática
-- - 'Complete: ___ they read the news?'
-  - [Does, Do, Have, Are]
-  - 1
-  - 'Present simple question: Do + subject + base verb.'
-  - Gramática
-- - 'Complete: ___ my brother have a cat?'
-  - [Has, Do, Is, Does]
-  - 3
-  - 'Present simple question: Does + subject + base verb.'
-  - Gramática
-- - 'Complete: ___ Ana like pizza?'
+- - 'Complete: ___ the teacher do homework after lunch?'
   - [Does, Is, Do, Has]
   - 0
   - 'Present simple question: Does + subject + base verb.'
   - Gramática
-- - 'Complete: My brother doesn''t ___ coffee.'
-  - [to drink, drinks, drink, drinking]
+- - 'Complete: ___ the students go to school by bus?'
+  - [Do, Does, Are, Have]
+  - 0
+  - 'Present simple question: Do + subject + base verb.'
+  - Gramática
+- - 'Complete: ___ my friends play soccer?'
+  - [Does, Have, Do, Are]
   - 2
+  - 'Present simple question: Do + subject + base verb.'
+  - Gramática
+- - 'Complete: ___ you fix computers?'
+  - [Do, Have, Are, Does]
+  - 0
+  - 'Present simple question: Do + subject + base verb.'
+  - Gramática
+- - 'Complete: ___ they cry at sad movies?'
+  - [Do, Does, Have, Are]
+  - 0
+  - 'Present simple question: Do + subject + base verb.'
+  - Gramática
+- - 'Complete: ___ your friend read the news?'
+  - [Does, Is, Do, Has]
+  - 0
+  - 'Present simple question: Does + subject + base verb.'
+  - Gramática
+- - 'Complete: ___ your friend go to school by bus?'
+  - [Do, Does, Has, Is]
+  - 1
+  - 'Present simple question: Does + subject + base verb.'
+  - Gramática
+- - 'Complete: ___ Ana and Luis like pizza?'
+  - [Do, Does, Have, Are]
+  - 0
+  - 'Present simple question: Do + subject + base verb.'
+  - Gramática
+- - 'Complete: Your friend doesn''t ___ French.'
+  - [speaking, speak, to speak, speaks]
+  - 1
+  - After «doesn't» use the base form (no -s).
+  - Gramática
+- - 'Complete: My mother doesn''t ___ pizza.'
+  - [like, to like, likes, liking]
+  - 0
+  - After «doesn't» use the base form (no -s).
+  - Gramática
+- - 'Complete: She doesn''t ___ in a hospital.'
+  - [works, work, to work, working]
+  - 1
+  - After «doesn't» use the base form (no -s).
+  - Gramática
+- - 'Complete: She doesn''t ___ the news.'
+  - [to read, read, reads, reading]
+  - 1
+  - After «doesn't» use the base form (no -s).
+  - Gramática
+- - 'Complete: The teacher doesn''t ___ pizza.'
+  - [likes, to like, liking, like]
+  - 3
   - After «doesn't» use the base form (no -s).
   - Gramática
 - - 'Complete: Ana doesn''t ___ pizza.'
-  - [to like, likes, liking, like]
-  - 3
-  - After «doesn't» use the base form (no -s).
-  - Gramática
-- - 'Complete: Luis doesn''t ___ a big backpack.'
-  - [carry, to carry, carries, carrying]
-  - 0
-  - After «doesn't» use the base form (no -s).
-  - Gramática
-- - 'Complete: Your friend doesn''t ___ at sad movies.'
-  - [cries, crying, to cry, cry]
-  - 3
-  - After «doesn't» use the base form (no -s).
-  - Gramática
-- - 'Complete: Luis doesn''t ___ the news.'
-  - [reading, to read, read, reads]
+  - [liking, likes, like, to like]
   - 2
   - After «doesn't» use the base form (no -s).
-  - Gramática
-- - 'Complete: She doesn''t ___ a cat.'
-  - [have, has, having, to have]
-  - 0
-  - After «doesn't» use the base form (no -s).
-  - Gramática
-- - 'Comparative of «thin»:'
-  - [thinr, more thinner, more thin, thinner]
-  - 3
-  - thin → thinner → the thinnest.
-  - Gramática
-- - 'Superlative of «thin»:'
-  - [the more thinnest, the thinnest, the thinner, the most thin]
-  - 1
-  - thin → thinner → the thinnest.
-  - Gramática
-- - 'Comparative of «big»:'
-  - [bigger, more big, biger, more bigger]
-  - 0
-  - big → bigger → the biggest.
-  - Gramática
-- - 'Superlative of «big»:'
-  - [the more biggest, the most big, the biggest, the bigger]
-  - 2
-  - big → bigger → the biggest.
-  - Gramática
-- - 'Comparative of «bad»:'
-  - [bader, more bad, worse, more worse]
-  - 2
-  - bad → worse → the worst.
-  - Gramática
-- - 'Superlative of «bad»:'
-  - [the worst, the more worst, the most bad, the worse]
-  - 0
-  - bad → worse → the worst.
   - Gramática
 - - 'Superlative of «good»:'
-  - [the best, the more best, the better, the most good]
-  - 0
+  - [the better, the most good, the best, the more best]
+  - 2
   - good → better → the best.
   - Gramática
 - - 'Comparative of «beautiful»:'
-  - [most beautiful, more beautiful, beautifuler, more beautifuler]
-  - 1
+  - [more beautiful, most beautiful, more beautifuler, beautifuler]
+  - 0
   - beautiful → more beautiful → the most beautiful.
   - Gramática
 - - 'Superlative of «beautiful»:'
-  - [most beautiful, the most beautiful, the more beautiful, the beautifulest]
-  - 1
-  - beautiful → more beautiful → the most beautiful.
-  - Gramática
-- - 'Comparative of «pretty»:'
-  - [prettyer, more prettier, more pretty, prettier]
-  - 3
-  - pretty → prettier → the prettiest.
-  - Gramática
-- - 'Superlative of «pretty»:'
-  - [the prettiest, the most pretty, the prettier, the more prettiest]
+  - [the most beautiful, the beautifulest, most beautiful, the more beautiful]
   - 0
-  - pretty → prettier → the prettiest.
+  - 'beautiful → more beautiful → the most beautiful. Long adjective: the most.'
   - Gramática
-- - 'Comparative of «busy»:'
-  - [busyr, more busy, busyer, busier]
+- - 'Comparative of «happy»:'
+  - [more happy, happyr, happyer, happier]
   - 3
-  - busy → busier → the busiest.
+  - happy → happier → the happiest.
   - Gramática
-- - 'Superlative of «busy»:'
-  - [the busier, the busiest, the most busy, the more busiest]
+- - 'Superlative of «happy»:'
+  - [the most happy, the happiest, the happier, the more happiest]
   - 1
-  - busy → busier → the busiest.
+  - 'happy → happier → the happiest. Short adjective: the …-est.'
+  - Gramática
+- - 'Comparative of «easy»:'
+  - [more easy, easyr, easier, easyer]
+  - 2
+  - easy → easier → the easiest.
+  - Gramática
+- - 'Superlative of «easy»:'
+  - [the most easy, the more easiest, the easier, the easiest]
+  - 3
+  - 'easy → easier → the easiest. Short adjective: the …-est.'
+  - Gramática
+- - 'Comparative of «small»:'
+  - [smallr, smaller, more smaller, more small]
+  - 1
+  - small → smaller → the smallest.
+  - Gramática
+- - 'Superlative of «small»:'
+  - [the more smallest, the smaller, the smallest, the most small]
+  - 2
+  - 'small → smaller → the smallest. Short adjective: the …-est.'
+  - Gramática
+- - 'Comparative of «nice»:'
+  - [more nicer, more nice, niceer, nicer]
+  - 3
+  - nice → nicer → the nicest.
+  - Gramática
+- - 'Superlative of «nice»:'
+  - [the more nicest, the nicest, the most nice, the nicer]
+  - 1
+  - 'nice → nicer → the nicest. Short adjective: the …-est.'
   - Gramática
 - - 'Comparative of «dangerous»:'
-  - [most dangerous, more dangerous, dangerouser, more dangerouser]
-  - 1
+  - [more dangerouser, dangerouser, most dangerous, more dangerous]
+  - 3
   - dangerous → more dangerous → the most dangerous.
   - Gramática
 - - 'Superlative of «dangerous»:'
-  - [most dangerous, the more dangerous, the most dangerous, the dangerousest]
+  - [the more dangerous, the dangerousest, the most dangerous, most dangerous]
   - 2
-  - dangerous → more dangerous → the most dangerous.
+  - 'dangerous → more dangerous → the most dangerous. Long adjective: the most.'
   - Gramática
-- - 'Comparative of «funny»:'
-  - [more funnier, funnyer, more funny, funnier]
+- - 'Comparative of «hot»:'
+  - [hotr, hotter, more hot, more hotter]
+  - 1
+  - hot → hotter → the hottest.
+  - Gramática
+- - 'Superlative of «hot»:'
+  - [the hotter, the most hot, the hottest, the more hottest]
+  - 2
+  - 'hot → hotter → the hottest. Short adjective: the …-est.'
+  - Gramática
+- - 'Comparative of «modern»:'
+  - [most modern, more modern, moderner, more moderner]
+  - 1
+  - modern → more modern → the most modern.
+  - Gramática
+- - 'Superlative of «modern»:'
+  - [most modern, the most modern, the more modern, the modernest]
+  - 1
+  - 'modern → more modern → the most modern. Long adjective: the most.'
+  - Gramática
+- - 'Comparative of «cheap»:'
+  - [cheapr, more cheaper, cheaper, more cheap]
+  - 2
+  - cheap → cheaper → the cheapest.
+  - Gramática
+- - 'Superlative of «cheap»:'
+  - [the most cheap, the cheapest, the more cheapest, the cheaper]
+  - 1
+  - 'cheap → cheaper → the cheapest. Short adjective: the …-est.'
+  - Gramática
+- - 'Comparative of «big»:'
+  - [more big, biger, bigr, bigger]
   - 3
-  - funny → funnier → the funniest.
+  - big → bigger → the biggest.
   - Gramática
-- - 'Superlative of «funny»:'
-  - [the funnier, the funniest, the most funny, the more funniest]
-  - 1
-  - funny → funnier → the funniest.
-  - Gramática
-- - 'Comparative of «dry»:'
-  - [drier, more drier, more dry, dryest]
-  - 0
-  - dry → drier → the driest.
-  - Gramática
-- - 'Superlative of «dry»:'
-  - [the most dry, the more driest, the drier, the driest]
+- - 'Superlative of «big»:'
+  - [the bigger, the most big, the more biggest, the biggest]
   - 3
-  - dry → drier → the driest.
+  - 'big → bigger → the biggest. Short adjective: the …-est.'
   - Gramática
-- - 'Comparative of «cold»:'
-  - [coldr, more colder, colder, more cold]
+- - 'Comparative of «famous»:'
+  - [famouser, most famous, more famous, more famouser]
   - 2
-  - cold → colder → the coldest.
+  - famous → more famous → the most famous.
   - Gramática
-- - 'Superlative of «cold»:'
-  - [the most cold, the colder, the coldest, the more coldest]
-  - 2
-  - cold → colder → the coldest.
-  - Gramática
-- - 'Comparative of «interesting»:'
-  - [more interesting, more interestinger, interestinger, most interesting]
-  - 0
-  - interesting → more interesting → the most interesting.
-  - Gramática
-- - 'Superlative of «interesting»:'
-  - [the more interesting, the most interesting, most interesting, the interestingest]
-  - 1
-  - interesting → more interesting → the most interesting.
-  - Gramática
-- - Which is correct?
-  - [I'm hungry., I have hungry., I'm hunger., I have hunger.]
-  - 0
-  - 'Correct: I''m hungry.'
-  - Gramática
-- - Which is correct?
-  - [Is important., Its important., It's important., It important.]
-  - 2
-  - 'Correct: It''s important.'
-  - Gramática
-- - Which is correct?
-  - [I living in Zacatecas., I live on Zacatecas., I live in Zacatecas., I lives in Zacatecas.]
-  - 2
-  - 'Correct: I live in Zacatecas.'
-  - Gramática
-- - Which is correct?
-  - ['Do she work here?', 'Does she work here?', 'Does she works here?', 'She works here?']
-  - 1
-  - 'Correct: Does she work here?'
-  - Gramática
-- - Which is correct?
-  - [I didn't went., I didn't go., I don't went., I no went.]
-  - 1
-  - 'Correct: I didn''t go.'
-  - Gramática
-- - Which is correct?
-  - [My sister is doctor., My sister is an doctor., My sister is a doctor., My sister are a doctor.]
-  - 2
-  - 'Correct: My sister is a doctor.'
-  - Gramática
-- - Which is correct?
-  - [He haves two brothers., He have two brothers., He has two brother., He has two brothers.]
+- - 'Superlative of «famous»:'
+  - [the famousest, the more famous, most famous, the most famous]
   - 3
-  - 'Correct: He has two brothers.'
+  - 'famous → more famous → the most famous. Long adjective: the most.'
   - Gramática
 - - Which is correct?
-  - [We are going to study., We are going to studying., We going to study., We are go to study.]
+  - [I have hunger., I'm hungry., I have hungry., I'm hunger.]
+  - 1
+  - 'English uses to be for hunger, thirst and cold: I''m hungry (tengo hambre).'
+  - Gramática
+- - Which is correct?
+  - [It's important., Its important., It important., Is important.]
   - 0
-  - 'Correct: We are going to study.'
+  - 'English needs a subject: It''s… (Its, without apostrophe, means su).'
   - Gramática
 - - Which is correct?
-  - [I like listen music., I like listening music., I like to listening music., I like listening to music.]
-  - 3
-  - 'Correct: I like listening to music.'
-  - Gramática
-- - Which is correct?
-  - [She can speaks English., She can speak English., She can to speak English., She cans speak English.]
-  - 1
-  - 'Correct: She can speak English.'
-  - Gramática
-- - Which is correct?
-  - [The news is good., The news are good., The newses are good., The new is good.]
+  - [I live in Zacatecas., I live on Zacatecas., I lives in Zacatecas., I living in Zacatecas.]
   - 0
-  - 'Correct: The news is good.'
+  - Use in with cities, and no -s with I.
   - Gramática
 - - Which is correct?
-  - [I'm marry with Luis., I'm married to Luis., I'm married with Luis., I married to Luis.]
-  - 1
-  - 'Correct: I''m married to Luis.'
-  - Gramática
-- - Which is correct?
-  - [Depends of the weather., It depends on the weather., It depend on the weather., It depends of the weather.]
-  - 1
-  - 'Correct: It depends on the weather.'
-  - Gramática
-- - Which is correct?
-  - [I arrive to school late., I arrived to school late., I arrived in school lately., I arrived at school late.]
+  - ['Does she works here?', 'She works here?', 'Do she work here?', 'Does she work here?']
   - 3
-  - 'Correct: I arrived at school late.'
+  - Does already shows the third person, so work has no -s.
+  - Gramática
+- - Which is correct?
+  - [I no went., I didn't went., I don't went., I didn't go.]
+  - 3
+  - 'After didn''t, use the base form: go, not went.'
+  - Gramática
+- - Which is correct?
+  - [My sister is a doctor., My sister is an doctor., My sister are a doctor., My sister is doctor.]
+  - 0
+  - 'Jobs need a or an: a doctor.'
+  - Gramática
+- - Which is correct?
+  - [He has two brothers., He haves two brothers., He have two brothers., He has two brother.]
+  - 0
+  - With he, have changes to has; after two, the noun is plural.
+  - Gramática
+- - Which is correct?
+  - [We are going to studying., We going to study., We are going to study., We are go to study.]
+  - 2
+  - are + going to + base form.
+  - Gramática
+- - Which is correct?
+  - [I like listening music., I like listen music., I like to listening music., I like listening to music.]
+  - 3
+  - 'Before a thing or a person, listen needs to: listen to music.'
+  - Gramática
+- - Which is correct?
+  - [She can speak English., She can to speak English., She cans speak English., She can speaks English.]
+  - 0
+  - After can, use the base form, without -s or to.
+  - Gramática
+- - Which is correct?
+  - [The news are good., The new is good., The news is good., The newses are good.]
+  - 2
+  - News ends in -s but it is singular.
+  - Gramática
+- - Which is correct?
+  - [I married to Luis., I'm married to Luis., I'm marry with Luis., I'm married with Luis.]
+  - 1
+  - Married to someone, not with.
+  - Gramática
+- - Which is correct?
+  - [It depends of the weather., Depends of the weather., It depend on the weather., It depends on the weather.]
+  - 3
+  - Depend goes with on, and with it the verb takes -s.
+  - Gramática
+- - Which is correct?
+  - [I arrive to school late., I arrived in school lately., I arrived to school late., I arrived at school late.]
+  - 3
+  - Arrive at a place (not to); the past is arrived.
   - Gramática
 - - Best answer to «How was your weekend?»
-  - [Don't worry about it., 'Pretty good, thanks.', I'm from Zacatecas., 'It was great, thanks. And yours?']
-  - 3
-  - «How was your weekend?» → «It was great, thanks. And yours?»
+  - ['It was great, thanks. And yours?', Likewise., 'Pretty good, thanks.', Don't worry about it.]
+  - 0
+  - The question is about the past (was), so the answer uses was.
   - Gramática
 - - Best answer to «Nice to meet you.»
-  - ['Pretty good, thanks.', Nice to meet you too., You're welcome., Likewise.]
-  - 1
-  - «Nice to meet you.» → «Nice to meet you too.»
+  - ['It was great, thanks. And yours?', Don't worry about it., You're welcome., Nice to meet you too.]
+  - 3
+  - Add too (también) to say the same back.
   - Gramática
 - - Best answer to «How's it going?»
-  - [Likewise., I'm from Zacatecas., 'Pretty good, thanks.', 'It was great, thanks. And yours?']
-  - 2
-  - «How's it going?» → «Pretty good, thanks.»
+  - ['It was great, thanks. And yours?', 'Pretty good, thanks.', Don't worry about it., Likewise.]
+  - 1
+  - How's it going? asks how you are.
   - Gramática
 - - Best answer to «What do you do?»
-  - [I'm a student., Nice to meet you too., Don't worry about it., You're welcome.]
+  - [I'm a student., You're welcome., Likewise., Don't worry about it.]
   - 0
-  - «What do you do?» → «I'm a student.»
+  - What do you do? asks about your job or studies.
   - Gramática
 - - Best answer to «Where are you from?»
-  - [Don't worry about it., I'm from Zacatecas., 'Pretty good, thanks.', You're welcome.]
-  - 1
-  - «Where are you from?» → «I'm from Zacatecas.»
+  - [I'm from Zacatecas., Nice to meet you too., 'It was great, thanks. And yours?', You're welcome.]
+  - 0
+  - Where… from? asks about the place you come from.
   - Gramática
 - - Best answer to «It's a pleasure to meet you.»
-  - [I'm from Zacatecas., Likewise., I'm a student., Don't worry about it.]
-  - 1
-  - «It's a pleasure to meet you.» → «Likewise.»
+  - [Likewise., 'Pretty good, thanks.', Nice to meet you too., I'm from Zacatecas.]
+  - 0
+  - Likewise = igualmente. It returns the same nice words.
   - Gramática
 - - Best answer to «Thank you so much!»
-  - ['Pretty good, thanks.', Don't worry about it., 'It was great, thanks. And yours?', You're welcome.]
-  - 3
-  - «Thank you so much!» → «You're welcome.»
+  - [You're welcome., 'It was great, thanks. And yours?', Likewise., I'm from Zacatecas.]
+  - 0
+  - 'It''s the usual answer to thank you: de nada.'
   - Gramática
 - - Best answer to «Sorry I'm late.»
-  - ['Pretty good, thanks.', Don't worry about it., I'm a student., You're welcome.]
+  - [Likewise., Don't worry about it., I'm from Zacatecas., 'Pretty good, thanks.']
   - 1
-  - «Sorry I'm late.» → «Don't worry about it.»
+  - 'Use it to accept an apology: no te preocupes.'
   - Gramática
 - - What does «I didn't catch that» mean?
-  - [No lo atrapé, No alcancé a oír, No me gustó, No lo compré]
-  - 1
-  - No alcancé a oír.
+  - [No me gustó, No lo atrapé, No lo compré, No alcancé a oír]
+  - 3
+  - I didn't catch that = no entendí o no oí lo que dijiste.
   - Gramática
 - - What does «Hand in your homework» mean?
-  - [Guarda tu tarea, Entrega tu tarea, Levanta la mano, Haz tu tarea a mano]
-  - 1
-  - Entrega tu tarea.
+  - [Entrega tu tarea, Levanta la mano, Haz tu tarea a mano, Guarda tu tarea]
+  - 0
+  - hand in = entregar.
   - Gramática
 - - What does «Put away your phones» mean?
-  - [Guarden sus celulares, Enciendan sus celulares, Tiren sus celulares, Presten sus celulares]
-  - 0
-  - Guarden sus celulares.
+  - [Enciendan sus celulares, Tiren sus celulares, Guarden sus celulares, Presten sus celulares]
+  - 2
+  - put away = guardar algo en su lugar.
   - Gramática
 - - How do you ask someone to speak slowly?
-  - ['Could you speak more slow please?', Speak slow!, 'Can you speaking slowly?', 'Could you speak more slowly, please?']
+  - ['Can you speaking slowly?', Speak slow!, 'Could you speak more slow please?', 'Could you speak more slowly, please?']
   - 3
-  - Could you speak more slowly, please?.
+  - Speak needs an adverb (slowly), and after could the verb is in base form.
   - Gramática
 - - 'Complete: Which shoes? — The black ___.'
-  - [ones, one, them, it]
+  - [ones, them, one, it]
   - 0
   - one reemplaza a un sustantivo singular; ones a uno plural.
   - Gramática
 - - 'Complete: Which jacket? — The red ___.'
-  - [one, it, ones, them]
-  - 0
+  - [ones, it, them, one]
+  - 3
   - one reemplaza a un sustantivo singular; ones a uno plural.
   - Gramática
 - - 'Complete: I don''t like these glasses. I prefer the old ___.'
-  - [it, ones, one, them]
-  - 1
+  - [it, them, ones, one]
+  - 2
   - one reemplaza a un sustantivo singular; ones a uno plural.
   - Gramática
 - - 'Complete: My phone is old. I need a new ___.'
-  - [them, one, it, ones]
-  - 1
+  - [one, ones, it, them]
+  - 0
   - one reemplaza a un sustantivo singular; ones a uno plural.
   - Gramática
 - - 'Complete: Which pens are yours? — The blue ___.'
-  - [them, it, one, ones]
+  - [one, them, it, ones]
   - 3
   - one reemplaza a un sustantivo singular; ones a uno plural.
   - Gramática
-- - 'Complete: He ___ at school today.'
-  - [am, be, are, is]
-  - 3
-  - With «He» we use «is».
+- - 'Complete: They ___ from Mexico.'
+  - [be, are, is, am]
+  - 1
+  - With «They» we use «are».
   - Gramática
-- - 'Complete: The dog ___ from Zacatecas.'
-  - [are, be, am, is]
-  - 3
-  - With «The dog» we use «is».
+- - 'Complete: It ___ busy right now.'
+  - [is, be, are, am]
+  - 0
+  - With «It» we use «is».
   - Gramática
 - - Which sentence has the correct word order?
-  - [it's a pleasure to meet you, it's pleasure a you to meet, it's pleasure a meet to you, it's pleasure a meet you to]
-  - 0
+  - [it's pleasure a meet to you, it's a meet to pleasure you, it's a pleasure to meet you, it's pleasure a you to meet]
+  - 2
   - It's a pleasure to meet you. Forma formal de nice to meet you.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [could you speak more slowly please, could speak you slowly more please, could speak slowly you more please, could speak you more please slowly]
-  - 0
+  - [could you more please speak slowly, could speak you more please slowly, could you speak more slowly please, could speak you slowly more please]
+  - 2
   - Could you speak more slowly, please? Could es más cortés que can.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I'm sorry I didn't catch that, I'm didn't sorry I that catch, I'm I sorry didn't that catch, I'm I sorry catch that didn't]
+  - [I'm sorry I didn't catch that, I'm I sorry catch didn't that, I'm I catch sorry didn't that, I'm sorry didn't that I catch]
   - 0
   - I'm sorry, I didn't catch that. Así dices que no alcanzaste a oír.
   - Oraciones
 - - Which sentence has the correct word order?
-  - ['which shoes? ones black The', 'which The ones shoes? black', 'which shoes? The black ones', 'which black shoes? ones The']
-  - 2
+  - ['which shoes? The black ones', 'which black shoes? ones The', 'which shoes? ones black The', 'which The shoes? ones black']
+  - 0
   - Which shoes? The black ones. One/ones evitan repetir el sustantivo.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [people nice are here very, people are very nice here, people nice very are here, people very are here nice]
+  - [people nice are here very, people are very nice here, people very are here nice, people very here are nice]
   - 1
   - 'People are very nice here. People es plural: people are.'
   - Oraciones
 - - What does «headphones» mean?
-  - [audífonos, árbitro, nubes, laptop]
-  - 0
+  - [nubes, audífonos, árbitro, laptop]
+  - 1
   - headphones = audífonos.
   - Vocabulario
 - - How do you say «audífonos» in English?
-  - [job, headphones, hiking, birthday cake]
-  - 1
+  - [job, birthday cake, hiking, headphones]
+  - 3
   - audífonos = headphones.
   - Vocabulario
 - - What is this in English? 🎧
-  - [ID card, weather, wallet, headphones]
-  - 3
+  - [headphones, ID card, weather, wallet]
+  - 0
   - 🎧 = headphones (audífonos).
   - Vocabulario
 - - Which word is spelled correctly? (audífonos)
-  - [headphones, headphoens, heodphones, headphines]
-  - 0
+  - [heodphones, headphoens, headphines, headphones]
+  - 3
   - Se escribe headphones.
   - Ortografía
 - - Which letter is missing? headp_ones (audífonos)
-  - [h, i, l, r]
-  - 0
+  - [i, h, r, l]
+  - 1
   - Se escribe headphones.
   - Ortografía
 - - What does «charger» mean?
-  - [nevado, cargador, peor, cuatrimestre]
+  - [nevado, cargador, cuatrimestre, peor]
   - 1
   - charger = cargador.
   - Vocabulario
 - - How do you say «cargador» in English?
-  - [cave, zoo, cheaper, charger]
-  - 3
+  - [cave, cheaper, charger, zoo]
+  - 2
   - cargador = charger.
   - Vocabulario
 - - What is this in English? 🔌
-  - [notebook, headphones, charger, weather]
-  - 2
+  - [weather, headphones, notebook, charger]
+  - 3
   - 🔌 = charger (cargador).
   - Vocabulario
 - - Which word is spelled correctly? (cargador)
@@ -796,53 +796,53 @@ preguntas:
   - Se escribe charger.
   - Ortografía
 - - Which letter is missing? charg_r (cargador)
-  - [p, u, e, f]
-  - 2
+  - [e, u, p, f]
+  - 0
   - Se escribe charger.
   - Ortografía
 - - What does «wallet» mean?
-  - [cartera, velas, cebra, lobo]
-  - 0
+  - [lobo, cebra, velas, cartera]
+  - 3
   - wallet = cartera.
   - Vocabulario
 - - How do you say «cartera» in English?
-  - [next year, wallet, mountain, snorkeling]
-  - 1
+  - [next year, mountain, wallet, snorkeling]
+  - 2
   - cartera = wallet.
   - Vocabulario
 - - What is this in English? 👛
-  - [ID card, sunglasses, wallet, headphones]
+  - [headphones, ID card, wallet, sunglasses]
   - 2
   - 👛 = wallet (cartera).
   - Vocabulario
 - - Which word is spelled correctly? (cartera)
-  - [walelt, wallte, wallet, wellet]
-  - 2
+  - [wallet, walelt, wellet, wallte]
+  - 0
   - Se escribe wallet.
   - Ortografía
 - - Which letter is missing? walle_ (cartera)
-  - [o, g, m, t]
-  - 3
+  - [o, t, m, g]
+  - 1
   - Se escribe wallet.
   - Ortografía
 - - What does «ID card» mean?
-  - [mejor, venta de pasteles, credencial, calavera]
-  - 2
+  - [credencial, venta de pasteles, calavera, mejor]
+  - 0
   - ID card = credencial.
   - Vocabulario
 - - How do you say «credencial» in English?
-  - [costume, next year, ID card, cool]
+  - [costume, cool, ID card, next year]
   - 2
   - credencial = ID card.
   - Vocabulario
 - - What is this in English? 🪪
-  - [ID card, weather, keys, wallet]
-  - 0
+  - [keys, weather, ID card, wallet]
+  - 2
   - 🪪 = ID card (credencial).
   - Vocabulario
 - - What does «keys» mean?
-  - [ballena, océano, llaves, cueva]
-  - 2
+  - [ballena, llaves, océano, cueva]
+  - 1
   - keys = llaves.
   - Vocabulario
 - - How do you say «llaves» in English?
@@ -851,434 +851,434 @@ preguntas:
   - llaves = keys.
   - Vocabulario
 - - What is this in English? 🔑
-  - [sunglasses, keys, notebook, wallet]
-  - 1
+  - [wallet, sunglasses, keys, notebook]
+  - 2
   - 🔑 = keys (llaves).
   - Vocabulario
 - - Which word is spelled correctly? (llaves)
-  - [ceys, keyc, kuys, keys]
+  - [keyc, ceys, kuys, keys]
   - 3
   - Se escribe keys.
   - Ortografía
 - - Which letter is missing? key_ (llaves)
-  - [s, h, e, t]
+  - [s, e, h, t]
   - 0
   - Se escribe keys.
   - Ortografía
 - - What does «water bottle» mean?
-  - [cohete, botella de agua, desierto, océano]
-  - 1
+  - [océano, desierto, cohete, botella de agua]
+  - 3
   - water bottle = botella de agua.
   - Vocabulario
 - - How do you say «botella de agua» in English?
-  - [wolf, art gallery, water bottle, water park]
-  - 2
+  - [wolf, water bottle, water park, art gallery]
+  - 1
   - botella de agua = water bottle.
   - Vocabulario
 - - What does «sunglasses» mean?
-  - [lentes de sol, cine, tormenta, velas]
+  - [lentes de sol, velas, tormenta, cine]
   - 0
   - sunglasses = lentes de sol.
   - Vocabulario
 - - How do you say «lentes de sol» in English?
-  - [sunglasses, score, bear, crocodile]
-  - 0
+  - [crocodile, sunglasses, score, bear]
+  - 1
   - lentes de sol = sunglasses.
   - Vocabulario
 - - What is this in English? 🕶️
-  - [sheet of paper, homework, sunglasses, weather]
-  - 2
+  - [weather, sunglasses, homework, sheet of paper]
+  - 1
   - 🕶️ = sunglasses (lentes de sol).
   - Vocabulario
 - - Which word is spelled correctly? (lentes de sol)
-  - [sunglassos, sunglasses, cunglasses, sungalsses]
-  - 1
+  - [cunglasses, sungalsses, sunglassos, sunglasses]
+  - 3
   - Se escribe sunglasses.
   - Ortografía
 - - Which letter is missing? sunglas_es (lentes de sol)
-  - [c, g, v, s]
+  - [v, g, c, s]
   - 3
   - Se escribe sunglasses.
   - Ortografía
 - - What does «lunch box» mean?
-  - [lonchera, cine, nubes, velas]
-  - 0
+  - [nubes, lonchera, velas, cine]
+  - 1
   - lunch box = lonchera.
   - Vocabulario
 - - How do you say «lonchera» in English?
-  - [business, lunch box, hotter, octopus]
-  - 1
+  - [business, hotter, lunch box, octopus]
+  - 2
   - lonchera = lunch box.
   - Vocabulario
-- - What does «laptop» mean?
-  - [fuegos artificiales, cuatrimestre, laptop, cañón]
-  - 2
-  - laptop = laptop.
-  - Vocabulario
-- - How do you say «laptop» in English?
-  - [better, laptop, worse, whale]
-  - 1
-  - laptop = laptop.
-  - Vocabulario
 - - What is this in English? 💻
-  - [notebook, ID card, laptop, headphones]
-  - 2
+  - [laptop, weather, notebook, charger]
+  - 0
   - 💻 = laptop (laptop).
   - Vocabulario
 - - Which word is spelled correctly? (laptop)
-  - [lapptop, laptop, luptop, laptip]
+  - [liptop, laptop, laptpo, lapttop]
   - 1
   - Se escribe laptop.
   - Ortografía
-- - Which letter is missing? lap_op (laptop)
-  - [h, a, t, p]
-  - 2
+- - Which letter is missing? la_top (laptop)
+  - [v, p, m, f]
+  - 1
   - Se escribe laptop.
   - Ortografía
 - - What does «USB drive» mean?
-  - [parque acuático, tormenta, fin de semana, memoria USB]
+  - [cueva, regalo, águila, memoria USB]
   - 3
   - USB drive = memoria USB.
   - Vocabulario
 - - How do you say «memoria USB» in English?
-  - [snowy, drive, USB drive, the worst]
-  - 2
+  - [headphones, USB drive, volcano, rocket]
+  - 1
   - memoria USB = USB drive.
   - Vocabulario
 - - What does «cell phone» mean?
-  - [velas, parque de diversiones, celular, frío]
-  - 2
+  - [parque acuático, celular, fin de semana, tormenta]
+  - 1
   - cell phone = celular.
   - Vocabulario
 - - How do you say «celular» in English?
-  - [humid, desert, cell phone, bat]
-  - 2
+  - [drive, cell phone, snowy, the worst]
+  - 1
   - celular = cell phone.
   - Vocabulario
 - - What is this in English? 📱
-  - [homework, charger, weather, cell phone]
-  - 3
+  - [cell phone, ID card, wallet, headphones]
+  - 0
   - 📱 = cell phone (celular).
   - Vocabulario
 - - What does «notebook» mean?
-  - [nublado, negocio, celular, cuaderno]
+  - [aburrido, desfile, mañana, cuaderno]
   - 3
   - notebook = cuaderno.
   - Vocabulario
 - - How do you say «cuaderno» in English?
-  - [notebook, snowy, souvenir, canyon]
+  - [notebook, fireworks, bake sale, college]
   - 0
   - cuaderno = notebook.
   - Vocabulario
 - - What is this in English? 📓
-  - [notebook, weather, charger, keys]
+  - [notebook, charger, keys, sheet of paper]
   - 0
   - 📓 = notebook (cuaderno).
   - Vocabulario
 - - Which word is spelled correctly? (cuaderno)
-  - [notebook, noetbook, notebuk, noteboik]
-  - 0
+  - [notebuok, notebook, notobook, notebooc]
+  - 1
   - Se escribe notebook.
   - Ortografía
-- - Which letter is missing? notebo_k (cuaderno)
-  - [o, y, g, d]
-  - 0
+- - Which letter is missing? not_book (cuaderno)
+  - [r, e, h, s]
+  - 1
   - Se escribe notebook.
   - Ortografía
 - - What does «weekend» mean?
-  - [fin de semana, galería de arte, confundido, esnórquel]
-  - 0
+  - [helado, corazón, lentes de sol, fin de semana]
+  - 3
   - weekend = fin de semana.
   - Vocabulario
 - - How do you say «fin de semana» in English?
-  - [giraffe, cheaper, weekend, quickly]
-  - 2
+  - [waterfall, windy, present, weekend]
+  - 3
   - fin de semana = weekend.
   - Vocabulario
 - - Which word is spelled correctly? (fin de semana)
-  - [weekand, woekend, weekend, waekend]
-  - 2
+  - [weeeknd, weikend, weekind, weekend]
+  - 3
   - Se escribe weekend.
   - Ortografía
-- - Which letter is missing? weeken_ (fin de semana)
-  - [i, t, f, d]
-  - 3
+- - Which letter is missing? w_ekend (fin de semana)
+  - [e, s, g, a]
+  - 0
   - Se escribe weekend.
   - Ortografía
 - - What does «weather» mean?
-  - [el peor, parque acuático, lonchera, clima]
-  - 3
+  - [clima, playa, el peor, zoológico]
+  - 0
   - weather = clima.
   - Vocabulario
 - - How do you say «clima» in English?
-  - [cold, weather, tomorrow, warm]
-  - 1
+  - [weather, giraffe, souvenir, warm]
+  - 0
   - clima = weather.
   - Vocabulario
 - - What is this in English? 🌦️
-  - [homework, weather, cell phone, sunglasses]
-  - 1
+  - [cell phone, charger, weather, sunglasses]
+  - 2
   - 🌦️ = weather (clima).
   - Vocabulario
 - - Which word is spelled correctly? (clima)
-  - [wetaher, weather, waether, weathar]
+  - [weatther, weather, weathor, weahter]
   - 1
   - Se escribe weather.
   - Ortografía
 - - Which letter is missing? weathe_ (clima)
-  - [o, r, w, f]
-  - 1
+  - [r, k, p, v]
+  - 0
   - Se escribe weather.
   - Ortografía
 - - What does «term» mean?
-  - [confundido, entrenador, cuatrimestre, sorprendido]
-  - 2
+  - [cuaderno, cuatrimestre, templado, soleado]
+  - 1
   - term = cuatrimestre.
   - Vocabulario
 - - How do you say «cuatrimestre» in English?
-  - [term, cheaper, fair, ocean]
-  - 0
+  - [tomorrow, snake, heart, term]
+  - 3
   - cuatrimestre = term.
   - Vocabulario
 - - Which word is spelled correctly? (cuatrimestre)
-  - [tirm, term, terrm, trem]
-  - 1
+  - [term, torm, tarm, temr]
+  - 0
   - Se escribe term.
   - Ortografía
-- - Which letter is missing? ter_ (cuatrimestre)
-  - [b, l, p, m]
-  - 3
+- - Which letter is missing? t_rm (cuatrimestre)
+  - [e, w, d, k]
+  - 0
   - Se escribe term.
   - Ortografía
 - - What does «small talk» mean?
-  - [lago, plática ligera, isla, nublado]
+  - [fresco, plática ligera, pavo, tarea]
   - 1
   - small talk = plática ligera.
   - Vocabulario
 - - How do you say «plática ligera» in English?
-  - [keys, college, small talk, freezing]
-  - 2
+  - [souvenir, fair, costume, small talk]
+  - 3
   - plática ligera = small talk.
   - Vocabulario
 - - What does «likewise» mean?
-  - [caluroso, volcán, igualmente, corazón]
+  - [disfraz, dinero, igualmente, más lejos]
   - 2
   - likewise = igualmente.
   - Vocabulario
 - - How do you say «igualmente» in English?
-  - [storm, likewise, skull, car wash]
+  - [hot, likewise, money, volcano]
   - 1
   - igualmente = likewise.
   - Vocabulario
 - - Which word is spelled correctly? (igualmente)
-  - [likewise, likewese, likewisse, likewuse]
-  - 0
+  - [likewies, lekewise, likewise, lukewise]
+  - 2
   - Se escribe likewise.
   - Ortografía
-- - Which letter is missing? likew_se (igualmente)
-  - [i, v, m, f]
+- - Which letter is missing? likewi_e (igualmente)
+  - [s, d, b, h]
   - 0
   - Se escribe likewise.
   - Ortografía
 - - What does «partner» mean?
-  - [galería de arte, lentes de sol, disfraz, compañero]
-  - 3
+  - [lonchera, compañero, lentes de sol, fuegos artificiales]
+  - 1
   - partner = compañero.
   - Vocabulario
 - - How do you say «compañero» in English?
-  - [drive, canyon, quickly, partner]
-  - 3
+  - [exciting, bake sale, partner, crocodile]
+  - 2
   - compañero = partner.
   - Vocabulario
 - - Which word is spelled correctly? (compañero)
-  - [partner, partnar, purtner, portner]
-  - 0
+  - [pirtner, partnir, partner, pertner]
+  - 2
   - Se escribe partner.
   - Ortografía
 - - Which letter is missing? partn_r (compañero)
-  - [f, e, a, u]
-  - 1
+  - [n, p, o, e]
+  - 3
   - Se escribe partner.
   - Ortografía
 - - What does «homework» mean?
-  - [tarea, nubes, rápidamente, venado]
-  - 0
+  - [águila, río, tarea, jirafa]
+  - 2
   - homework = tarea.
   - Vocabulario
 - - How do you say «tarea» in English?
-  - [bored, wallet, heart, homework]
-  - 3
+  - [rocket, the best, homework, butterfly]
+  - 2
   - tarea = homework.
   - Vocabulario
 - - What is this in English? 📝
-  - [homework, sheet of paper, wallet, charger]
+  - [homework, weather, charger, headphones]
   - 0
   - 📝 = homework (tarea).
   - Vocabulario
 - - Which word is spelled correctly? (tarea)
-  - [homewrok, homowork, homiwork, homework]
-  - 3
+  - [homeworrk, homewerk, homework, homewirk]
+  - 2
   - Se escribe homework.
   - Ortografía
-- - Which letter is missing? hom_work (tarea)
-  - [e, n, h, d]
-  - 0
+- - Which letter is missing? h_mework (tarea)
+  - [f, o, n, e]
+  - 1
   - Se escribe homework.
   - Ortografía
 - - What does «sheet of paper» mean?
-  - [hoja de papel, desierto, océano, esnórquel]
-  - 0
+  - [lobo, hoja de papel, emocionante, memoria USB]
+  - 1
   - sheet of paper = hoja de papel.
   - Vocabulario
 - - How do you say «hoja de papel» in English?
-  - [score, sheet of paper, cell phone, coach]
-  - 1
+  - [art gallery, score, laptop, sheet of paper]
+  - 3
   - hoja de papel = sheet of paper.
   - Vocabulario
 - - What is this in English? 📄
-  - [headphones, cell phone, sheet of paper, weather]
-  - 2
+  - [sheet of paper, wallet, notebook, headphones]
+  - 0
   - 📄 = sheet of paper (hoja de papel).
   - Vocabulario
-- - 'Complete: Your brother ___ at home.'
-  - [is, are, be, am]
-  - 0
-  - With «Your brother» we use «is».
-  - Gramática
-- - 'Complete: She ___ late again.'
-  - [am, be, are, is]
-  - 3
-  - With «She» we use «is».
-  - Gramática
-- - 'Complete: The dog ___ hungry.'
-  - [is, are, be, am]
-  - 0
+- - 'Complete: The dog ___ busy right now.'
+  - [be, is, are, am]
+  - 1
   - With «The dog» we use «is».
   - Gramática
-- - 'Complete: You ___ very tired.'
-  - [be, is, am, are]
-  - 3
-  - With «You» we use «are».
-  - Gramática
-- - 'Complete: She ___ at home.'
-  - [are, am, be, is]
-  - 3
-  - With «She» we use «is».
-  - Gramática
-- - 'Complete: My friends ___ in the kitchen.'
-  - [is, are, am, be]
-  - 1
-  - With «My friends» we use «are».
-  - Gramática
-- - 'Complete: My mother ___ in the kitchen.'
-  - [are, be, am, is]
-  - 3
-  - With «My mother» we use «is».
-  - Gramática
-- - 'Complete: My cousins ___ hungry.'
-  - [am, are, be, is]
-  - 1
+- - 'Complete: My cousins ___ thirsty.'
+  - [am, is, are, be]
+  - 2
   - With «My cousins» we use «are».
   - Gramática
-- - 'Complete: He ___ busy right now.'
-  - [doesn't, isn't, don't, am not]
-  - 1
-  - 'Negative of «is»: «isn''t».'
-  - Gramática
-- - 'Complete: Ana ___ busy right now.'
-  - [doesn't, isn't, aren't, am not]
-  - 1
-  - 'Negative of «is»: «isn''t».'
-  - Gramática
-- - 'Complete: The teacher ___ from Mexico.'
-  - [isn't, doesn't, aren't, am not]
+- - 'Complete: The teacher ___ at school today.'
+  - [is, are, be, am]
   - 0
+  - With «The teacher» we use «is».
+  - Gramática
+- - 'Complete: We ___ ready for the exam.'
+  - [are, am, be, is]
+  - 0
+  - With «We» we use «are».
+  - Gramática
+- - 'Complete: Our parents ___ from Zacatecas.'
+  - [am, is, are, be]
+  - 2
+  - With «Our parents» we use «are».
+  - Gramática
+- - 'Complete: He ___ ready for the exam.'
+  - [be, is, are, am]
+  - 1
+  - With «He» we use «is».
+  - Gramática
+- - 'Complete: We ___ at the park.'
+  - [be, am, is, are]
+  - 3
+  - With «We» we use «are».
+  - Gramática
+- - 'Complete: My friends ___ very nice.'
+  - [aren't, doesn't, don't, isn't]
+  - 0
+  - 'Negative of «are»: «aren''t».'
+  - Gramática
+- - 'Complete: Our parents ___ from Zacatecas.'
+  - [am not, aren't, don't, isn't]
+  - 1
+  - 'Negative of «are»: «aren''t».'
+  - Gramática
+- - 'Complete: My mother ___ at home.'
+  - [aren't, don't, isn't, am not]
+  - 2
   - 'Negative of «is»: «isn''t».'
   - Gramática
-- - 'Complete: The dog ___ hungry.'
-  - [doesn't, isn't, don't, aren't]
+- - 'Complete: The dog ___ in the classroom.'
+  - [don't, isn't, aren't, doesn't]
   - 1
   - 'Negative of «is»: «isn''t».'
   - Gramática
-- - 'Complete: ___ the students late again?'
-  - [Are, Is, Am, Does]
-  - 0
+- - 'Complete: I ___ from Mexico.'
+  - [aren't, isn't, '''m not', don't]
+  - 2
+  - With I, the negative is I'm not.
+  - Gramática
+- - 'Complete: ___ he happy today?'
+  - [Are, Is, Does, Am]
+  - 1
+  - 'Questions with «be» start with the verb: Is he…?'
+  - Gramática
+- - 'Complete: ___ the dog busy right now?'
+  - [Are, Does, Is, Do]
+  - 2
+  - 'Questions with «be» start with the verb: Is the dog…?'
+  - Gramática
+- - 'Complete: ___ the students happy today?'
+  - [Am, Is, Do, Are]
+  - 3
   - 'Questions with «be» start with the verb: Are the students…?'
   - Gramática
-- - 'Complete: ___ she very nice?'
-  - [Am, Is, Are, Do]
-  - 1
-  - 'Questions with «be» start with the verb: Is she…?'
+- - 'Complete: ___ Ana at home?'
+  - [Am, Do, Is, Does]
+  - 2
+  - 'Questions with «be» start with the verb: Is Ana…?'
   - Gramática
-- - 'Complete: ___ he at the park?'
-  - [Am, Are, Does, Is]
+- - 'Complete: ___ my cousins ready for the exam?'
+  - [Do, Does, Are, Is]
+  - 2
+  - 'Questions with «be» start with the verb: Are my cousins…?'
+  - Gramática
+- - 'Complete: Our neighbor ___ the dishes.'
+  - [is wash, washing, washes, wash]
+  - 2
+  - 'With «Our neighbor» the verb takes -s: washes.'
+  - Gramática
+- - 'Complete: Luis ___ soccer.'
+  - [play, playing, is play, plays]
   - 3
-  - 'Questions with «be» start with the verb: Is he…?'
+  - 'With «Luis» the verb takes -s: plays.'
   - Gramática
-- - 'Complete: ___ It very tired?'
-  - [Are, Do, Am, Is]
+- - 'Complete: You ___ a big backpack.'
+  - [carrying, are carry, carries, carry]
   - 3
-  - 'Questions with «be» start with the verb: Is It…?'
+  - 'With «You» we use the base form: carry.'
   - Gramática
-- - 'Complete: ___ he from Zacatecas?'
-  - [Is, Do, Does, Are]
+- - 'Complete: You ___ French.'
+  - [speak, are speak, speaks, speaking]
   - 0
-  - 'Questions with «be» start with the verb: Is he…?'
+  - 'With «You» we use the base form: speak.'
   - Gramática
-- - 'Complete: The students ___ a lot of vegetables.'
-  - [eating, are eat, eat, eats]
-  - 2
-  - 'With «The students» we use the base form: eat.'
-  - Gramática
-- - 'Complete: Our teachers ___ soccer.'
-  - [playing, are play, plays, play]
-  - 3
-  - 'With «Our teachers» we use the base form: play.'
-  - Gramática
-- - 'Complete: Ana ___ to music.'
-  - [listen, listening, is listen, listens]
-  - 3
-  - 'With «Ana» the verb takes -s: listens.'
-  - Gramática
-- - 'Complete: We ___ in Zacatecas.'
-  - [living, are live, lives, live]
-  - 3
-  - 'With «We» we use the base form: live.'
-  - Gramática
-- - 'Complete: Your friend ___ at sad movies.'
-  - [cry, is cry, cries, crying]
-  - 2
-  - 'With «Your friend» the verb takes -s: cries.'
-  - Gramática
-- - 'Complete: The doctor ___ pizza.'
-  - [is like, likes, liking, like]
-  - 1
-  - 'With «The doctor» the verb takes -s: likes.'
-  - Gramática
-- - 'Complete: I ___ to work.'
-  - [are walk, walks, walking, walk]
-  - 3
-  - 'With «I» we use the base form: walk.'
-  - Gramática
-- - 'Complete: Ana ___ French.'
-  - [speaking, speak, speaks, is speak]
-  - 2
-  - 'With «Ana» the verb takes -s: speaks.'
-  - Gramática
-- - 'Complete: My parents ___ pizza.'
-  - [liking, are like, like, likes]
-  - 2
-  - 'With «My parents» we use the base form: like.'
-  - Gramática
-- - 'Complete: He ___ to work.'
-  - [walking, walks, is walk, walk]
-  - 1
-  - 'With «He» the verb takes -s: walks.'
-  - Gramática
-- - 'Complete: The students ___ cry at sad movies.'
-  - [don't, not, doesn't, aren't]
+- - 'Complete: You ___ TV at night.'
+  - [watch, watching, watches, are watch]
   - 0
+  - 'With «You» we use the base form: watch.'
+  - Gramática
+- - 'Complete: She ___ French.'
+  - [speaks, is speak, speak, speaking]
+  - 0
+  - 'With «She» the verb takes -s: speaks.'
+  - Gramática
+- - 'Complete: I ___ TV at night.'
+  - [watch, are watch, watching, watches]
+  - 0
+  - 'With «I» we use the base form: watch.'
+  - Gramática
+- - 'Complete: The doctor ___ a cat.'
+  - [has, having, is have, have]
+  - 0
+  - 'With «The doctor» the verb takes -s: has.'
+  - Gramática
+- - 'Complete: You ___ to work.'
+  - [walks, walking, walk, are walk]
+  - 2
+  - 'With «You» we use the base form: walk.'
+  - Gramática
+- - 'Complete: We ___ do homework after lunch.'
+  - [doesn't, not, don't, aren't]
+  - 2
   - 'Present simple negative: don''t + base verb.'
+  - Gramática
+- - 'Complete: The teacher ___ teach math.'
+  - [don't, not, isn't, doesn't]
+  - 3
+  - 'Present simple negative: doesn''t + base verb.'
+  - Gramática
+- - 'Complete: Ana ___ have a cat.'
+  - [not, isn't, don't, doesn't]
+  - 3
+  - 'Present simple negative: doesn''t + base verb.'
+  - Gramática
+- - 'Complete: She ___ drink coffee.'
+  - [isn't, doesn't, don't, not]
+  - 1
+  - 'Present simple negative: doesn''t + base verb.'
   - Gramática
 vof:
 - [Small talk is light conversation after a greeting., true, Like talking about the weather or the weekend.]
@@ -1291,38 +1291,38 @@ vof:
 - ['Could you…? is more polite than Can you…?', true, Use could with teachers and strangers.]
 - [Is very interesting is correct English., false, 'The subject is required: It''s very interesting.']
 - [The black one means el negro., true, One replaces the noun.]
-- [«He have two brothers.» is correct., false, 'Correct: He has two brothers.']
-- [«He has two brothers.» is correct., true, This sentence is correct.]
-- [«He is more tall.» is correct., false, 'Correct: He is taller.']
-- [«He is taller.» is correct., true, This sentence is correct.]
-- [«The news are good.» is correct., false, 'Correct: The news is good.']
-- [«The news is good.» is correct., true, This sentence is correct.]
-- [«I arrived to school late.» is correct., false, 'Correct: I arrived at school late.']
-- [«I arrived at school late.» is correct., true, This sentence is correct.]
-- [«My sister is doctor.» is correct., false, 'Correct: My sister is a doctor.']
-- [«My sister is a doctor.» is correct., true, This sentence is correct.]
 - [«I have hungry.» is correct., false, 'Correct: I''m hungry.']
 - [«I'm hungry.» is correct., true, This sentence is correct.]
-- [«I'm married with Luis.» is correct., false, 'Correct: I''m married to Luis.']
-- [«I'm married to Luis.» is correct., true, This sentence is correct.]
-- [«We going to study.» is correct., false, 'Correct: We are going to study.']
-- [«We are going to study.» is correct., true, This sentence is correct.]
 - [«She don't like it.» is correct., false, 'Correct: She doesn''t like it.']
 - [«She doesn't like it.» is correct., true, This sentence is correct.]
+- ['«Do she work here?» is correct.', false, 'Correct: Does she work here?']
+- ['«Does she work here?» is correct.', true, This sentence is correct.]
+- [«She can speaks English.» is correct., false, 'Correct: She can speak English.']
+- [«She can speak English.» is correct., true, This sentence is correct.]
+- [«Is important.» is correct., false, 'Correct: It''s important.']
+- [«It's important.» is correct., true, This sentence is correct.]
+- [«The news are good.» is correct., false, 'Correct: The news is good.']
+- [«The news is good.» is correct., true, This sentence is correct.]
+- [«It depends of the weather.» is correct., false, 'Correct: It depends on the weather.']
+- [«It depends on the weather.» is correct., true, This sentence is correct.]
+- [«I live on Zacatecas.» is correct., false, 'Correct: I live in Zacatecas.']
+- [«I live in Zacatecas.» is correct., true, This sentence is correct.]
 - [«People is nice.» is correct., false, 'Correct: People are nice.']
 - [«People are nice.» is correct., true, This sentence is correct.]
+- [«I arrived to school late.» is correct., false, 'Correct: I arrived at school late.']
+- [«I arrived at school late.» is correct., true, This sentence is correct.]
 - [«headphones» means «audífonos»., true, headphones = audífonos.]
-- [«charger» means «desierto»., false, charger significa cargador.]
+- [«charger» means «el peor»., false, charger significa cargador.]
 - [«wallet» means «cartera»., true, wallet = cartera.]
-- [«ID card» means «acuario»., false, ID card significa credencial.]
+- [«ID card» means «cebra»., false, ID card significa credencial.]
 - [«keys» means «llaves»., true, keys = llaves.]
-- [«water bottle» means «lonchera»., false, water bottle significa botella de agua.]
+- [«water bottle» means «universidad»., false, water bottle significa botella de agua.]
 - [«sunglasses» means «lentes de sol»., true, sunglasses = lentes de sol.]
-- [«lunch box» means «cohete»., false, lunch box significa lonchera.]
+- [«lunch box» means «tiburón»., false, lunch box significa lonchera.]
 - [«laptop» means «laptop»., true, laptop = laptop.]
-- [«USB drive» means «cartera»., false, USB drive significa memoria USB.]
+- [«USB drive» means «rifa»., false, USB drive significa memoria USB.]
 - [«cell phone» means «celular»., true, cell phone = celular.]
-- [«notebook» means «jirafa»., false, notebook significa cuaderno.]
+- [«notebook» means «manejar»., false, notebook significa cuaderno.]
 - [«weekend» means «fin de semana»., true, weekend = fin de semana.]
-- [«weather» means «compañero»., false, weather significa clima.]
+- [«weather» means «cuatrimestre»., false, weather significa clima.]
 - [«term» means «cuatrimestre»., true, term = cuatrimestre.]

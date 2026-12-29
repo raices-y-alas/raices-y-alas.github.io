@@ -59,6 +59,8 @@ def revisa():
                 falla("sin explicación", p)
             iguales[p].add((ok, frozenset(ops)))
             m = re.search(r"«(.+?)»", p)
+            if tipo == "Vocabulario" and m and m[1].lower() == ok.lower():
+                falla("la pregunta dice la respuesta", p)
             for o in ops:
                 if o == ok:
                     continue

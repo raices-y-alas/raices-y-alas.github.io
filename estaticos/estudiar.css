@@ -215,3 +215,42 @@ html.anima .tj-carta.volteada .tj-atras { animation: es-entra .25s ease-out; }
 @media (max-width: 600px) { .gr-filtros { position: static; } }
 /* Enlace a Técnicas de estudio en la cabecera */
 .es-tecnicas { max-width: 520px; margin-top: .6rem; }
+
+/* Rutas de Inglés (estudiar/ruta.html) */
+.rt-pagina { max-width: 860px; margin: 0 auto; }
+.rt-criterio { margin: .8rem 0 1.2rem; padding: .8rem 1rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); }
+.rt-criterio summary { cursor: pointer; font-weight: 800; min-height: 28px; }
+.rt-criterio dl { margin: .6rem 0 0; } .rt-criterio dt { font-weight: 800; margin-top: .4rem; } .rt-criterio dd { margin: 0; }
+#rt-zona { scroll-margin-top: 1rem; } #rt-zona[aria-busy="true"] { opacity: .6; }
+.rt-hoy { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin: 0 0 1rem; padding: .8rem 1rem; border-radius: var(--radio); background: var(--fondo-verde); }
+.rt-hoy .es-herramientas { margin: 0; }
+.rt-tarjeta .rt-estado { justify-self: start; margin-top: .3rem; }
+.rt-estado { display: inline-block; font-size: .78rem; font-weight: 800; padding: .15rem .6rem; border: 1px solid var(--linea); border-radius: 99px; color: var(--suave); }
+.rt-estado.pr { color: var(--ojo); border-color: currentColor; } .rt-estado.ok, .rt-estado.dom { color: var(--bien); border-color: currentColor; } .rt-estado.dom { background: var(--fondo-verde); }
+.rt-cab .rt-titulo { margin: .1rem 0 .5rem; font-size: clamp(1.5rem, 6vw, 2.2rem); }
+.rt-titulo:focus, .rt-pregunta:focus, .rt-fin h2:focus, #rt-intro h1:focus { outline: none; }
+.rt-objetivos { margin: 1rem 0; padding: .8rem 1rem; border-radius: var(--radio); background: var(--fondo-calido); }
+.rt-objetivos h3 { margin: 0 0 .3rem; font-size: 1rem; } .rt-objetivos ul { margin: 0; padding-left: 1.2rem; }
+.rt-pasos { list-style: none; counter-reset: paso; margin: 1rem 0; padding: 0; display: grid; gap: .8rem; }
+.rt-paso { counter-increment: paso; position: relative; padding: 1rem 1rem 1rem 3.6rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); }
+.rt-paso::before { content: counter(paso); position: absolute; left: .9rem; top: 1rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--linea); font-weight: 800; }
+.rt-paso.hecho::before { border-color: var(--bien); color: var(--bien); }
+.rt-paso.toca { border: 2px solid var(--acento); } .rt-paso.toca::before { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.rt-paso h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin: .15rem 0 .4rem; font-size: 1.1rem; }
+.rt-paso p { margin: 0; } .rt-paso .es-herramientas { margin: .7rem 0 0; } .rt-paso .boton-claro { white-space: normal; max-width: 100%; height: auto; }
+.rt-hecho { font-size: .82rem; color: var(--bien); } .rt-aqui { font-size: .74rem; font-weight: 800; padding: .1rem .55rem; border-radius: 99px; background: var(--acento); color: var(--sobre-acento); }
+.rt-mas { margin-top: .7rem; } .rt-mas summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+.rt-quiz, .rt-fin { padding: 1.1rem 1.2rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); }
+.rt-quiz-cab { display: flex; justify-content: space-between; align-items: center; gap: .8rem; } .rt-quiz-cab h2, .rt-fin h2 { margin: 0; }
+.rt-nota, .rt-cuenta { color: var(--suave); margin: .4rem 0; } .rt-cuenta { margin-top: 1rem; font-size: .88rem; font-weight: 700; }
+.rt-pregunta { margin: .2rem 0 .9rem; font-size: 1.2rem; line-height: 1.35; text-transform: none; }
+.rt-quiz .es-op:disabled { cursor: default; } .rt-quiz .es-op:disabled:not(.ok):not(.mal) { opacity: .6; }
+.rt-nose { margin-top: .8rem; } .rt-fb p { margin: .7rem 0; } .rt-fb.mal p:first-child { color: var(--mal); font-weight: 700; } .rt-fb.bien p:first-child { color: var(--bien); font-weight: 700; }
+.rt-puntos { font-size: 2rem; font-weight: 900; margin: .3rem 0; }
+.rt-corrige ul { list-style: none; margin: 0; padding: 0; } .rt-corrige li { display: grid; gap: .15rem; padding: .7rem 0; border-top: 1px solid var(--linea); }
+.rt-tu { color: var(--mal); } .rt-era { color: var(--bien); font-weight: 700; } .rt-aviso { color: var(--mal); font-weight: 700; }
+@media (max-width: 480px) { .rt-paso { padding: 3.3rem .9rem .9rem; } .rt-paso::before { top: .9rem; } .rt-paso h3 { margin-top: 0; } }
+
+/* Pista y segundo intento en las preguntas de Estudiar */
+.es-op[aria-disabled="true"] { cursor: default; } .es-op[aria-disabled="true"]:not(.ok):not(.mal) { opacity: .6; }
+.es-pista p { margin: .6rem 0 0; font-weight: 700; }

@@ -1,5 +1,13 @@
 # Registro de cambios (cambios.html). La publicación más reciente va arriba.
 # fecha: AAAA-MM-DD · pr: número del cambio en GitHub (sirve para revertirlo) · titulo · cambios: lo que nota quien usa el sitio.
+- fecha: 2026-12-29
+  pr: 85
+  titulo: Rutas de Inglés y el porqué de cada error
+  cambios:
+    - Cada capítulo de Inglés tiene una ruta en Estudiar. Ves qué ya sabes, lees la clase, practicas con pistas, haces una prueba de cierre y repasas días después.
+    - En las clases, si fallas una pregunta, sale una pista y puedes intentar otra vez.
+    - Al terminar un juego puedes volver a contestar las que fallaste, sin reloj.
+    - Se corrigieron preguntas de Inglés que tenían dos respuestas correctas, también en los cuadernillos.
 - fecha: 2026-12-28
   pr: 84
   titulo: Registro de cambios

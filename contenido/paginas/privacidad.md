@@ -9,7 +9,7 @@ Puedes leer, estudiar y jugar sin dar tu nombre ni crear una cuenta. El sitio no
 
 ## Lo que se queda en tu celular o computadora
 
-Tu avance (logros, récords, clases leídas, cuaderno de errores, constancias y resultados de los tests), el nombre que escribes y tus ajustes del botón Aa. Yo no lo veo, salvo lo que mandas en clase o con tu cuenta.
+Tu avance (logros, récords, clases leídas, rutas, cuaderno de errores, constancias y resultados de los tests), el nombre que escribes y tus ajustes del botón Aa. Yo no lo veo, salvo lo que mandas en clase o con tu cuenta.
 
 Dura hasta que lo borras o limpias los datos del navegador. En [Mi perfil → Configuración](perfil.html#configuracion) puedes descargar una copia, restaurarla o borrarlo.
 

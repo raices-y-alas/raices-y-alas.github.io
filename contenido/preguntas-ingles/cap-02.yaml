@@ -398,77 +398,77 @@ preguntas:
 - - ¿Qué pronombre usas para «Ana»?
   - [I, You, She, We]
   - 2
-  - Ana → She.
+  - 'She = una mujer: Ana → She.'
   - Gramática
 - - ¿Qué pronombre usas para «Luis»?
   - [He, You, I, She]
   - 0
-  - Luis → He.
+  - 'He = un hombre: Luis → He.'
   - Gramática
 - - ¿Qué pronombre usas para «el libro»?
   - [I, You, It, He]
   - 2
-  - el libro → It.
+  - 'It = una cosa o un lugar: el libro → It.'
   - Gramática
 - - ¿Qué pronombre usas para «Ana y Luis»?
   - [They, It, She, We]
   - 0
-  - Ana y Luis → They.
+  - 'They = varias personas o cosas: Ana y Luis → They.'
   - Gramática
 - - ¿Qué pronombre usas para «tú y yo»?
   - [They, We, You, She]
   - 1
-  - tú y yo → We.
+  - 'We = tú o alguien más y yo: tú y yo → We.'
   - Gramática
 - - ¿Qué pronombre usas para «la mesa»?
   - [It, They, I, He]
   - 0
-  - la mesa → It.
+  - 'It = una cosa o un lugar: la mesa → It.'
   - Gramática
 - - ¿Qué pronombre usas para «los libros»?
   - [I, You, It, They]
   - 3
-  - los libros → They.
+  - 'They = varias personas o cosas: los libros → They.'
   - Gramática
 - - ¿Qué pronombre usas para «mi mamá»?
   - [She, We, They, He]
   - 0
-  - mi mamá → She.
+  - 'She = una mujer: mi mamá → She.'
   - Gramática
 - - ¿Qué pronombre usas para «mi papá»?
   - [We, I, It, He]
   - 3
-  - mi papá → He.
+  - 'He = un hombre: mi papá → He.'
   - Gramática
 - - ¿Qué pronombre usas para «Pedro y yo»?
   - [They, She, We, He]
   - 2
-  - Pedro y yo → We.
+  - 'We = tú o alguien más y yo: Pedro y yo → We.'
   - Gramática
 - - ¿Qué pronombre usas para «la escuela»?
   - [It, I, She, We]
   - 0
-  - la escuela → It.
+  - 'It = una cosa o un lugar: la escuela → It.'
   - Gramática
 - - ¿Qué pronombre usas para «mis amigas»?
   - [She, They, We, It]
   - 1
-  - mis amigas → They.
+  - 'They = varias personas o cosas: mis amigas → They.'
   - Gramática
 - - ¿Qué pronombre usas para «el maestro»?
   - [He, You, They, We]
   - 0
-  - el maestro → He.
+  - 'He = un hombre: el maestro → He.'
   - Gramática
 - - ¿Qué pronombre usas para «la computadora»?
   - [They, You, I, It]
   - 3
-  - la computadora → It.
+  - 'It = una cosa o un lugar: la computadora → It.'
   - Gramática
 - - ¿Qué pronombre usas para «mis primos y yo»?
   - [He, You, We, I]
   - 2
-  - mis primos y yo → We.
+  - 'We = tú o alguien más y yo: mis primos y yo → We.'
   - Gramática
 - - «tu nombre» se dice…
   - [their name, her name, his name, your name]
