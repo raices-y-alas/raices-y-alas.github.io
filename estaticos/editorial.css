@@ -245,3 +245,4 @@ html.ed .juegos-inicio .frase-dia-inicio { background: color-mix(in srgb, var(--
 html.ed .frase-dia-inicio .fdi-ir { color: var(--naranja); }
 
 @media (max-width: 480px) { html:is(.letra-xl, .facil) .ed-cabeza { flex-wrap: wrap; } html:is(.letra-xl, .facil) .ed-bloque * { min-width: 0; } }
+@media (max-width: 480px) { html:is(.letra-xl, .facil) .ed-explora-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } html:is(.letra-xl, .facil) .ed-explora-fila :is(span, small) { letter-spacing: 0 !important; } }

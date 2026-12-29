@@ -1502,3 +1502,9 @@ html.oscuro .avatar:not([style]) { color: var(--sobre-acento); }
 }
 @media (max-width: 400px) { .juego-panel .boton-claro, .juego-panel .boton { white-space: normal; } }
 .ecu-tabla-caja { overflow-x: auto; max-width: 100%; }
+
+/* Registro de cambios y reporte de fallas (cambios.html) */
+.falla { margin: 1.2rem 0 2rem; padding: 1rem 1.2rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--tarjeta); }
+.falla h2 { margin-top: 0; }
+.falla label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.falla textarea { width: 100%; box-sizing: border-box; padding: .7rem; font: inherit; color: var(--tinta); background: var(--fondo); border: 1px solid var(--suave); border-radius: 10px; }
