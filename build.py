@@ -292,6 +292,7 @@ MENU = [
     ]),
     ("Docencia", [
         ("clase.html", "🧑‍🏫", "Panel del docente", "Clase en vivo, trivia y monitor"),
+        ("proyectar.html", "📽", "Proyectar la página", "En el salón, sin datos personales"),
     ]),
 ]
 # Lo que ya se ve en la barra de arriba no se repite en el menú de computadora (clase en-barra).
@@ -361,6 +362,7 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="{SITIO['nombre']}">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>try{{if(parent!==window&&parent.RA_PROYECTA)document.write('<script src="{base}proyecta-dentro.js?v={version('proyecta-dentro.js')}"><\\/script>')}}catch(e){{}}</script>
 <script>try{{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{{}}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.facil)h.classList.add("facil");if(a.facil==="od")h.classList.add("facil-od");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}}catch(e){{}}</script>
 {extra}<link rel="stylesheet" href="{base}estilos.css?v={version('estilos.css')}">
 {css_ed}</head>
@@ -1283,8 +1285,37 @@ def construir_clase():
 <script>window.CONVERSA_SITS = {json.dumps([[x["id"], x.get("emoji", "") + " " + x["titulo"], x["nivel"], x["tema"]] for x in situaciones()[1]], ensure_ascii=False, separators=(",", ":"))}; window.CONVERSA_TEMAS = {json.dumps([[x["id"], x["emoji"] + " " + x["nombre"]] for x in situaciones()[0]], ensure_ascii=False)};</script>
 {script_nube()}
 <script src="puntos.js?v={version('puntos.js')}"></script>
+<script src="candado.js?v={version('candado.js')}"></script>
 <script src="clase.js?v={version('clase.js')}"></script>"""
     (SALIDA / "clase.html").write_text(pagina("Panel del docente", contenido, "", "Panel del docente: clase en vivo, trivia para proyectar y seguimiento del grupo.", indexar=False), encoding="utf-8")
+
+
+# Lo que se puede elegir en proyectar.html (dirección, ícono, nombre, qué es).
+PROYECTAR = [
+    ("index.html", "🏠", "Portada", "El sitio completo, desde el inicio"),
+    ("estudiar.html", "🧠", "Estudiar", "Las clases del libro de inglés"),
+    ("estudiar/gramatica.html", "📐", "Guía de gramática", "Temas de A1 a C2 con ejemplos"),
+    ("juegos.html", "🎮", "Juegos", "Para jugar con todo el grupo"),
+    ("situaciones.html", "🗣️", "Situaciones en inglés", "Diálogos de la vida real"),
+    ("cuentos.html", "📖", "Cuentos en inglés", "El grupo elige qué pasa"),
+    ("laboratorio.html", "🧪", "Laboratorio", "Los seis experimentos"),
+    ("glosario.html", "🔤", "Glosario", "Palabras de ciencia explicadas"),
+    ("material.html", "📚", "Material", "Libros, apuntes y guías"),
+    ("trabajos.html", "📰", "Trabajos", "Escritos, carteles y proyectos"),
+    ("convocatorias.html", "📣", "Convocatorias", "Concursos, ferias y becas"),
+    ("orientacion.html", "🧭", "Orientación", "Test y carreras"),
+]
+
+
+def construir_proyectar():
+    """Proyectar el sitio en el salón: proyectar.js lo muestra en un marco y proyecta-dentro.js lo aísla de los datos del docente."""
+    contenido = f"""<section class="autor"><h1>Proyectar la página</h1>
+<p>Muestra el sitio en el proyector o la televisión del salón sin enseñar datos tuyos ni de tus alumnos. Elige dónde empezar; después puedes ir a cualquier sección desde el menú.</p></section>
+<section id="proyectar" class="juego-panel"></section>
+<script>window.RA_PROY_SECCIONES = {json.dumps(PROYECTAR, ensure_ascii=False)};</script>
+<script src="candado.js?v={version('candado.js')}"></script>
+<script src="proyectar.js?v={version('proyectar.js')}"></script>"""
+    (SALIDA / "proyectar.html").write_text(pagina("Proyectar la página", contenido, "", "Muestra Raíces y Alas en el proyector del salón sin enseñar datos personales.", indexar=False), encoding="utf-8")
 
 
 SCRIPT_ORIENTACION = """<script>
@@ -2888,6 +2919,7 @@ def main():
     construir_perfil()
     construir_cambios()
     construir_clase()
+    construir_proyectar()
     construir_buscar(trabajos, cargar_material(), cargar_noticias(), convs, cuentos)
     construir_app()
     finalizar_seo()
