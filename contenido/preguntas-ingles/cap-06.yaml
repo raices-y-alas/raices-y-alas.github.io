@@ -55,133 +55,143 @@ preguntas:
   - 1
   - Las cosas se sustituyen por it.
   - Gramática
-- - 'Ordinal de 22:'
-  - [twenty-first, twenty-twoth, twenty-second, twenty-third]
-  - 2
-  - 22 → twenty-second (22nd).
-  - Vocabulario
-- - 'Ordinal de 9:'
-  - [nineth, ninth, eighth, tenth]
-  - 1
-  - 9 → ninth (9th).
-  - Vocabulario
 - - 'Ordinal de 20:'
-  - [twentieth, twenty-first, nineteenth, twentyth]
-  - 0
+  - [nineteenth, twentyth, twentieth, twenty-first]
+  - 2
   - 20 → twentieth (20th).
   - Vocabulario
-- - 'Ordinal de 8:'
-  - [seventh, ninth, eighth, eightth]
+- - 'Ordinal de 28:'
+  - [twenty-ninth, twenty-seventh, twenty-eighth, twenty-eightth]
   - 2
+  - 28 → twenty-eighth (28th).
+  - Vocabulario
+- - 'Ordinal de 8:'
+  - [ninth, eighth, seventh, eightth]
+  - 1
   - 8 → eighth (8th).
   - Vocabulario
+- - 'Ordinal de 31:'
+  - [thirty-oneth, thirty-first, thirtieth, thirty-second]
+  - 1
+  - 31 → thirty-first (31st).
+  - Vocabulario
+- - 'Ordinal de 22:'
+  - [twenty-second, twenty-third, twenty-twoth, twenty-first]
+  - 0
+  - 22 → twenty-second (22nd).
+  - Vocabulario
+- - 'Ordinal de 1:'
+  - [first, second, oneth, third]
+  - 0
+  - 1 → first (1st).
+  - Vocabulario
+- - 'Ordinal de 25:'
+  - [twenty-fifth, twenty-sixth, twenty-fiveth, twenty-fourth]
+  - 0
+  - 25 → twenty-fifth (25th).
+  - Vocabulario
+- - 'Ordinal de 12:'
+  - [twelveth, eleventh, twelfth, thirteenth]
+  - 2
+  - 12 → twelfth (12th).
+  - Vocabulario
+- - 'Ordinal de 2:'
+  - [third, second, first, twoth]
+  - 1
+  - 2 → second (2nd).
+  - Vocabulario
+- - 'Ordinal de 5:'
+  - [fiveth, fourth, fifth, sixth]
+  - 2
+  - 5 → fifth (5th).
+  - Vocabulario
 - - 'Ordinal de 30:'
-  - [thirty-first, thirtyth, twenty-ninth, thirtieth]
+  - [thirtyth, thirty-first, twenty-ninth, thirtieth]
   - 3
   - 30 → thirtieth (30th).
   - Vocabulario
-- - 'Ordinal de 1:'
-  - [oneth, first, third, second]
-  - 1
-  - 1 → first (1st).
-  - Vocabulario
 - - 'Ordinal de 23:'
-  - [twenty-second, twenty-third, twenty-threeth, twenty-fourth]
-  - 1
+  - [twenty-threeth, twenty-second, twenty-fourth, twenty-third]
+  - 3
   - 23 → twenty-third (23rd).
   - Vocabulario
-- - 'Ordinal de 12:'
-  - [twelveth, thirteenth, eleventh, twelfth]
+- - 'Abreviatura de «fourth»:'
+  - [4st, 4nd, 4th, 4rd]
+  - 2
+  - fourth = 4th.
+  - Ortografía
+- - 'Abreviatura de «thirty-first»:'
+  - [31nd, 31th, 31rd, 31st]
   - 3
-  - 12 → twelfth (12th).
-  - Vocabulario
-- - 'Ordinal de 5:'
-  - [sixth, fourth, fiveth, fifth]
-  - 3
-  - 5 → fifth (5th).
-  - Vocabulario
-- - 'Ordinal de 2:'
-  - [third, first, twoth, second]
-  - 3
-  - 2 → second (2nd).
-  - Vocabulario
+  - thirty-first = 31st.
+  - Ortografía
+- - 'Abreviatura de «third»:'
+  - [3rd, 3st, 3nd, 3th]
+  - 0
+  - third = 3rd.
+  - Ortografía
+- - 'Abreviatura de «twenty-second»:'
+  - [22th, 22nd, 22rd, 22st]
+  - 1
+  - twenty-second = 22nd.
+  - Ortografía
+- - 'Abreviatura de «first»:'
+  - [1st, 1th, 1rd, 1nd]
+  - 0
+  - first = 1st.
+  - Ortografía
+- - 'Abreviatura de «twenty-third»:'
+  - [23rd, 23st, 23th, 23nd]
+  - 0
+  - twenty-third = 23rd.
+  - Ortografía
+- - 'Abreviatura de «one hundred oneth»:'
+  - [101nd, 101st, 101th, 101rd]
+  - 1
+  - one hundred oneth = 101st.
+  - Ortografía
 - - 'Abreviatura de «second»:'
-  - [2rd, 2th, 2st, 2nd]
-  - 3
+  - [2rd, 2nd, 2th, 2st]
+  - 1
   - second = 2nd.
   - Ortografía
-- - 'Abreviatura de «fifteenth»:'
-  - [15nd, 15st, 15rd, 15th]
-  - 3
-  - fifteenth = 15th.
+- - 'Abreviatura de «twelfth»:'
+  - [12th, 12st, 12nd, 12rd]
+  - 0
+  - twelfth = 12th.
+  - Ortografía
+- - 'Abreviatura de «thirteenth»:'
+  - [13rd, 13th, 13st, 13nd]
+  - 1
+  - thirteenth = 13th.
   - Ortografía
 - - 'Abreviatura de «eleventh»:'
   - [11th, 11nd, 11st, 11rd]
   - 0
   - eleventh = 11th.
   - Ortografía
-- - 'Abreviatura de «twenty-third»:'
-  - [23nd, 23st, 23rd, 23th]
-  - 2
-  - twenty-third = 23rd.
-  - Ortografía
-- - 'Abreviatura de «third»:'
-  - [3rd, 3nd, 3th, 3st]
-  - 0
-  - third = 3rd.
-  - Ortografía
 - - 'Abreviatura de «thirtieth»:'
-  - [30th, 30nd, 30st, 30rd]
-  - 0
+  - [30rd, 30st, 30th, 30nd]
+  - 2
   - thirtieth = 30th.
   - Ortografía
-- - 'Abreviatura de «one hundred oneth»:'
-  - [101nd, 101rd, 101st, 101th]
-  - 2
-  - one hundred oneth = 101st.
-  - Ortografía
-- - 'Abreviatura de «thirteenth»:'
-  - [13rd, 13nd, 13st, 13th]
-  - 3
-  - thirteenth = 13th.
-  - Ortografía
-- - 'Abreviatura de «twenty-first»:'
-  - [21th, 21rd, 21nd, 21st]
-  - 3
-  - twenty-first = 21st.
-  - Ortografía
-- - 'Abreviatura de «twenty-second»:'
-  - [22st, 22th, 22nd, 22rd]
-  - 2
-  - twenty-second = 22nd.
-  - Ortografía
-- - 'Abreviatura de «thirty-first»:'
-  - [31st, 31nd, 31rd, 31th]
-  - 0
-  - thirty-first = 31st.
-  - Ortografía
-- - 'Abreviatura de «twelfth»:'
-  - [12th, 12rd, 12nd, 12st]
-  - 0
-  - twelfth = 12th.
-  - Ortografía
 - - 'Completa: ___ you like jazz?'
-  - [Do, Are, Does, Is]
+  - [Do, Am, Is, Does]
   - 0
   - 'Do: do/does + sujeto + verbo base.'
   - Gramática
 - - 'Completa: ___ you swim? (poder)'
-  - [Are, Am, Is, Can]
+  - [Am, Are, Is, Can]
   - 3
   - Can + sujeto + verbo para preguntar por habilidad o permiso.
   - Gramática
 - - 'Completa: ___ she a doctor?'
-  - [Is, Does, Do, Are]
-  - 0
+  - [Do, Is, Are, Does]
+  - 1
   - 'Is: to be + adjetivo o sustantivo.'
   - Gramática
 - - 'Completa: ___ he live here?'
-  - [Do, Is, Does, Are]
+  - [Is, Are, Does, Do]
   - 2
   - 'Does: do/does + sujeto + verbo base.'
   - Gramática
@@ -191,493 +201,498 @@ preguntas:
   - 'Are: to be + adjetivo o sustantivo.'
   - Gramática
 - - 'Completa: ___ your mom speak English?'
-  - [Do, Are, Does, Is]
-  - 2
+  - [Do, Does, Is, Are]
+  - 1
   - 'Does: do/does + sujeto + verbo base.'
   - Gramática
 - - 'Completa: ___ we go now? (poder)'
-  - [Is, Can, Are, Am]
-  - 1
+  - [Am, Are, Can, Is]
+  - 2
   - Can + sujeto + verbo para preguntar por habilidad o permiso.
   - Gramática
 - - 'Completa: ___ you hungry?'
-  - [Are, Does, Do, Is]
+  - [Are, Does, Am, Is]
   - 0
   - 'Are: to be + adjetivo o sustantivo.'
   - Gramática
 - - 'Completa: ___ your friends play soccer?'
-  - [Am, Do, Is, Are]
-  - 1
+  - [Does, Is, Do, Are]
+  - 2
   - 'Do: do/does + sujeto + verbo base.'
   - Gramática
 - - 'Completa: ___ it expensive?'
-  - [Is, Are, Does, Do]
-  - 0
+  - [Am, Are, Does, Is]
+  - 3
   - 'Is: to be + adjetivo o sustantivo.'
   - Gramática
 - - 'Completa: ___ Luis work on Saturdays?'
-  - [Does, Do, Are, Is]
-  - 0
+  - [Do, Are, Does, Am]
+  - 2
   - 'Does: do/does + sujeto + verbo base.'
   - Gramática
 - - 'Completa: ___ I come in? (poder)'
-  - [Is, Are, Am, Can]
+  - [Is, Am, Are, Can]
   - 3
   - Can + sujeto + verbo para preguntar por habilidad o permiso.
   - Gramática
-- - 'Completa: She loves ___ a lot (a eso)'
-  - [me, her, it, him]
-  - 2
+- - 'Completa: Look at ___! (a mí)'
+  - [us, I, her, me]
+  - 3
+  - 'Después del verbo va el pronombre objeto: I → me.'
+  - Gramática
+- - 'Completa: I call ___ every day (a él)'
+  - [him, us, he, her]
+  - 0
+  - 'Después del verbo va el pronombre objeto: he → him.'
+  - Gramática
+- - 'Completa: Look at ___! (a eso)'
+  - [it, me, her, him]
+  - 0
   - 'Después del verbo va el pronombre objeto: it → it.'
   - Gramática
-- - 'Completa: Look at ___! (a mí)'
-  - [us, I, me, her]
+- - 'Completa: She loves ___ a lot (a ella)'
+  - [me, her, him, us]
+  - 1
+  - 'Después del verbo va el pronombre objeto: she → her.'
+  - Gramática
+- - 'Completa: We visit ___ on Sundays (a mí)'
+  - [me, us, I, him]
+  - 0
+  - 'Después del verbo va el pronombre objeto: I → me.'
+  - Gramática
+- - 'Completa: She loves ___ a lot (a mí)'
+  - [us, her, me, him]
   - 2
   - 'Después del verbo va el pronombre objeto: I → me.'
   - Gramática
-- - 'Completa: I call ___ every day (a ella)'
+- - 'Completa: Look at ___! (a ella)'
+  - [her, me, she, him]
+  - 0
+  - 'Después del verbo va el pronombre objeto: she → her.'
+  - Gramática
+- - 'Completa: Can you help ___? (a nosotros)'
+  - [we, him, us, her]
+  - 2
+  - 'Después del verbo va el pronombre objeto: we → us.'
+  - Gramática
+- - 'Completa: We visit ___ on Sundays (a ella)'
   - [us, her, him, she]
   - 1
   - 'Después del verbo va el pronombre objeto: she → her.'
   - Gramática
-- - 'Completa: We visit ___ on Sundays (a nosotros)'
-  - [we, us, me, her]
-  - 1
-  - 'Después del verbo va el pronombre objeto: we → us.'
-  - Gramática
-- - 'Completa: We visit ___ on Sundays (a ella)'
-  - [us, him, her, me]
-  - 2
-  - 'Después del verbo va el pronombre objeto: she → her.'
-  - Gramática
-- - 'Completa: Can you help ___? (a ella)'
-  - [she, her, him, me]
-  - 1
-  - 'Después del verbo va el pronombre objeto: she → her.'
-  - Gramática
-- - 'Completa: I call ___ every day (a él)'
-  - [him, us, me, her]
-  - 0
-  - 'Después del verbo va el pronombre objeto: he → him.'
-  - Gramática
-- - 'Completa: I call ___ every day (a ellos)'
-  - [him, her, them, me]
-  - 2
-  - 'Después del verbo va el pronombre objeto: they → them.'
-  - Gramática
-- - 'Completa: She loves ___ a lot (a nosotros)'
-  - [me, her, us, we]
-  - 2
-  - 'Después del verbo va el pronombre objeto: we → us.'
-  - Gramática
-- - 'Completa: We visit ___ on Sundays (a ellos)'
-  - [me, them, they, her]
-  - 1
-  - 'Después del verbo va el pronombre objeto: they → them.'
-  - Gramática
-- - 'Completa: Please listen to ___ (a nosotros)'
-  - [her, us, me, him]
-  - 1
-  - 'Después del verbo va el pronombre objeto: we → us.'
-  - Gramática
-- - 'Completa: Look at ___! (a nosotros)'
-  - [us, we, him, her]
-  - 0
-  - 'Después del verbo va el pronombre objeto: we → us.'
-  - Gramática
-- - 'Completa: Can you help ___? (a nosotros)'
-  - [us, me, him, we]
-  - 0
-  - 'Después del verbo va el pronombre objeto: we → us.'
-  - Gramática
-- - 'Completa: Please listen to ___ (a ellos)'
-  - [them, they, him, her]
-  - 0
-  - 'Después del verbo va el pronombre objeto: they → them.'
-  - Gramática
-- - 'Completa: Can you help ___? (a él)'
-  - [us, me, him, he]
-  - 2
-  - 'Después del verbo va el pronombre objeto: he → him.'
-  - Gramática
-- - 'Completa: She loves ___ a lot (a ella)'
-  - [us, her, she, him]
-  - 1
-  - 'Después del verbo va el pronombre objeto: she → her.'
-  - Gramática
-- - 'Completa: I call ___ every day (a nosotros)'
-  - [her, him, us, we]
-  - 2
-  - 'Después del verbo va el pronombre objeto: we → us.'
-  - Gramática
-- - 'Completa: I call ___ every day (a eso)'
-  - [him, her, me, it]
-  - 3
-  - 'Después del verbo va el pronombre objeto: it → it.'
-  - Gramática
-- - 'Completa: Look at ___! (a eso)'
-  - [me, her, him, it]
-  - 3
-  - 'Después del verbo va el pronombre objeto: it → it.'
-  - Gramática
-- - 'Completa: Please listen to ___ (a ella)'
-  - [she, us, her, him]
-  - 2
-  - 'Después del verbo va el pronombre objeto: she → her.'
-  - Gramática
-- - 'Completa: We visit ___ on Sundays (a mí)'
-  - [her, I, him, me]
+- - 'Completa: I call ___ every day (a mí)'
+  - [I, us, her, me]
   - 3
   - 'Después del verbo va el pronombre objeto: I → me.'
   - Gramática
-- - 'Completa: Who ___ here?'
-  - [lives, live, does live, do live]
+- - 'Completa: Look at ___! (a ellos)'
+  - [him, me, they, them]
+  - 3
+  - 'Después del verbo va el pronombre objeto: they → them.'
+  - Gramática
+- - 'Completa: Please listen to ___ (a nosotros)'
+  - [us, her, we, him]
   - 0
+  - 'Después del verbo va el pronombre objeto: we → us.'
+  - Gramática
+- - 'Completa: I call ___ every day (a ella)'
+  - [us, me, her, she]
+  - 2
+  - 'Después del verbo va el pronombre objeto: she → her.'
+  - Gramática
+- - 'Completa: We visit ___ on Sundays (a eso)'
+  - [it, him, her, me]
+  - 0
+  - 'Después del verbo va el pronombre objeto: it → it.'
+  - Gramática
+- - 'Completa: Please listen to ___ (a mí)'
+  - [I, me, us, her]
+  - 1
+  - 'Después del verbo va el pronombre objeto: I → me.'
+  - Gramática
+- - 'Completa: She loves ___ a lot (a eso)'
+  - [her, it, me, him]
+  - 1
+  - 'Después del verbo va el pronombre objeto: it → it.'
+  - Gramática
+- - 'Completa: We visit ___ on Sundays (a nosotros)'
+  - [me, her, us, him]
+  - 2
+  - 'Después del verbo va el pronombre objeto: we → us.'
+  - Gramática
+- - 'Completa: Can you help ___? (a ella)'
+  - [her, she, us, me]
+  - 0
+  - 'Después del verbo va el pronombre objeto: she → her.'
+  - Gramática
+- - 'Completa: Can you help ___? (a él)'
+  - [he, her, him, us]
+  - 2
+  - 'Después del verbo va el pronombre objeto: he → him.'
+  - Gramática
+- - 'Completa: Can you help ___? (a ellos)'
+  - [them, him, her, me]
+  - 0
+  - 'Después del verbo va el pronombre objeto: they → them.'
+  - Gramática
+- - 'Completa: Can you help ___? (a mí)'
+  - [I, me, her, us]
+  - 1
+  - 'Después del verbo va el pronombre objeto: I → me.'
+  - Gramática
+- - 'Completa: Please listen to ___ (a él)'
+  - [he, us, her, him]
+  - 3
+  - 'Después del verbo va el pronombre objeto: he → him.'
+  - Gramática
+- - 'Completa: Who ___ here?'
+  - [live, does live, lives, do live]
+  - 2
   - 'Si Who es el sujeto no se usa do/does: Who lives here? En los demás casos: do/does + sujeto + verbo.'
   - Gramática
 - - 'Completa: Who ___ you? (a quién llamas)'
-  - [you call, do you call, does you call, calls you]
+  - [does you call, do you call, you call, calls you]
   - 1
   - 'Si Who es el sujeto no se usa do/does: Who lives here? En los demás casos: do/does + sujeto + verbo.'
   - Gramática
 - - 'Completa: Who ___ the guitar in your family?'
-  - [plays, do plays, play, does play]
-  - 0
+  - [play, do plays, plays, does play]
+  - 2
   - 'Si Who es el sujeto no se usa do/does: Who lives here? En los demás casos: do/does + sujeto + verbo.'
   - Gramática
 - - 'Completa: What ___ for breakfast? (tú)'
-  - [do you eat, eats you, you eat, does you eat]
-  - 0
+  - [does you eat, do you eat, you eat, eats you]
+  - 1
   - 'Si Who es el sujeto no se usa do/does: Who lives here? En los demás casos: do/does + sujeto + verbo.'
   - Gramática
 - - 'Completa: Where ___ your father work?'
-  - [do, does, are, is]
-  - 1
+  - [does, is, are, do]
+  - 0
   - 'Si Who es el sujeto no se usa do/does: Who lives here? En los demás casos: do/does + sujeto + verbo.'
   - Gramática
 - - 'Completa: What time ___ you get up?'
-  - [does, do, is, are]
-  - 1
+  - [are, does, is, do]
+  - 3
   - 'Si Who es el sujeto no se usa do/does: Who lives here? En los demás casos: do/does + sujeto + verbo.'
   - Gramática
 - - 'Completa: ___ is your favorite color? (de entre azul y rojo)'
-  - [Which, Whose, Who, Where]
-  - 0
+  - [Who, Which, Whose, Where]
+  - 1
   - Which = cuál (entre opciones).
   - Gramática
 - - 'Completa: ___ do you go to the gym? — Twice a week.'
-  - [Who, How often, Where, Whose]
+  - [Who, How often, Whose, Where]
   - 1
   - How often = qué tan seguido.
   - Gramática
 - - 'Completa: ___ bag is that? — It''s Ana''s.'
-  - [Whose, How often, Which, Who]
-  - 0
+  - [Who, Which, How often, Whose]
+  - 3
   - Whose = de quién.
   - Gramática
 - - 'Completa: ___ bus do you take, the 5 or the 7?'
-  - [Who, Whose, Which, Where]
-  - 2
+  - [Who, Which, How often, Whose]
+  - 1
   - Which = cuál (entre opciones).
   - Gramática
 - - 'Completa: ___ do you see your cousins? — Every weekend.'
-  - [How often, Whose, Which, Who]
-  - 0
+  - [Whose, Who, Where, How often]
+  - 3
   - How often = qué tan seguido.
   - Gramática
 - - «Me levanto a las siete.» se dice…
-  - [I gets up at seven., I up get at seven., I get up in seven., I get up at seven.]
-  - 3
+  - [I up get at seven., I get up at seven., I get up in seven., I gets up at seven.]
+  - 1
   - 'Correcto: I get up at seven.'
   - Gramática
 - - «Ella sale de la casa a las 8.» se dice…
-  - [She leaves of home at 8., She leaves home at 8., She leave home at 8., She leaves home in 8.]
+  - [She leave home at 8., She leaves home at 8., She leaves of home at 8., She leaves home in 8.]
   - 1
   - 'Correcto: She leaves home at 8.'
   - Gramática
 - - «Llegamos a la escuela temprano.» se dice…
-  - [We arrives at school early., We arrive at school earlier early., We arrive at school early., We arrive to school early.]
+  - [We arrive at school earlier early., We arrives at school early., We arrive at school early., We arrive to school early.]
   - 2
   - 'Correcto: We arrive at school early.'
   - Gramática
 - - «¿A qué hora empieza la clase?» se dice…
-  - ['What time does the class begin?', 'What time does the class begins?', 'What time do the class begin?', 'What time begins the class?']
-  - 0
+  - ['What time do the class begin?', 'What time begins the class?', 'What time does the class begins?', 'What time does the class begin?']
+  - 3
   - 'Correcto: What time does the class begin?'
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [my birthday is twenty-first March on, my birthday is on March twenty-first, my birthday on is twenty-first March, my is birthday March twenty-first on]
-  - 1
+  - [my birthday is twenty-first March on, my is birthday on twenty-first March, my birthday is on March twenty-first, my birthday on is twenty-first March]
+  - 2
   - 'My birthday is on March twenty-first. Para fechas el inglés usa ordinales: twenty-first.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [the library is second the on floor, the on library is second the floor, the library is on the second floor, the is library on second the floor]
-  - 2
+  - [the is on library the floor second, the on is library the second floor, the library on the is floor second, the library is on the second floor]
+  - 3
   - The library is on the second floor. Pisos con ordinal y on.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [where does your father work, where your does work father, where father does work your, where your work does father]
-  - 0
-  - Where does your father work. Wh-word + does + sujeto + verbo base.
+  - [where your work does father, where does your father work, where father does work your, where your does work father]
+  - 1
+  - Where does your father work? Wh-word + does + sujeto + verbo base.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [can play you guitar the, can play guitar you the, can you play the guitar, can the you guitar play]
+  - [can play you guitar the, can the you guitar play, can you play the guitar, can play guitar you the]
   - 2
-  - 'Can you play the guitar. Pregunta con can: Can + sujeto + verbo base.'
+  - 'Can you play the guitar? Pregunta con can: Can + sujeto + verbo base.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [she with helps my me homework, she helps my me homework with, she me my helps with homework, she helps me with my homework]
-  - 3
+  - [she me helps homework with my, she me helps with homework my, she helps me with my homework, she me helps my with homework]
+  - 2
   - She helps me with my homework. Me es objeto; my es posesivo.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [I at get seven up, I get seven at up, I get up at seven, I up get seven at]
-  - 2
+  - [I get seven at up, I get up at seven, I at get seven up, I up get seven at]
+  - 1
   - 'I get up at seven. Get up no es reflexivo en inglés: no lleva myself.'
   - Oraciones
 - - 'Pasado de «get up»:'
-  - [geting up, getd up, gets up, got up]
-  - 3
+  - [geted up, got up, getd up, geting up]
+  - 1
   - get up → got up → gotten up (irregular).
   - Verbos
 - - 'Participio de «get up»:'
-  - [getd up, geten up, got up, gotten up]
-  - 3
+  - [gotten up, gets up, geting up, getted up]
+  - 0
   - get up → got up → gotten up.
   - Verbos
 - - «got up» es el pasado de…
-  - [get up, study, know, understand]
-  - 0
+  - [take, understand, get up, know]
+  - 2
   - get up → got up.
   - Verbos
 - - ¿Qué significa el verbo «get up»?
-  - [levantarse, saber, llegar, estudiar]
+  - [levantarse, saber, entender, salir]
   - 0
   - get up = levantarse.
   - Verbos
 - - 'Forma -ing de «get up»:'
-  - [geting up, getting up, gets up, geteing up]
+  - [gets up, getting up, geteing up, geting up]
   - 1
   - get up → getting up.
   - Verbos
 - - '«get up» con he/she/it:'
-  - [gets up, get up, getes up, geties up]
-  - 0
+  - [getes up, get up, geties up, gets up]
+  - 3
   - he/she/it gets up.
   - Verbos
 - - 'Pasado de «take»:'
-  - [taken, takeeed, took, takes]
+  - [takes, takeing, took, taked]
   - 2
   - take → took → taken (irregular).
   - Verbos
 - - 'Participio de «take»:'
-  - [taken, takes, taked, takeeed]
-  - 0
+  - [takeed, takeing, took, taken]
+  - 3
   - take → took → taken.
   - Verbos
 - - «took» es el pasado de…
-  - [begin, study, take, know]
-  - 2
+  - [know, take, get up, leave]
+  - 1
   - take → took.
   - Verbos
 - - ¿Qué significa el verbo «take»?
-  - [levantarse, tomar, salir, llegar]
+  - [saber, tomar, empezar, estudiar]
   - 1
   - take = tomar.
   - Verbos
 - - 'Forma -ing de «take»:'
-  - [takeing, takeeing, takes, taking]
-  - 3
+  - [takeeing, taking, takeing, takes]
+  - 1
   - take → taking.
   - Verbos
 - - '«take» con he/she/it:'
-  - [takees, takeies, take, takes]
+  - [takeies, take, takees, takes]
   - 3
   - he/she/it takes.
   - Verbos
 - - 'Pasado de «begin»:'
-  - [began, begins, begined, beginned]
-  - 0
+  - [begin, begun, began, begined]
+  - 2
   - begin → began → begun (irregular).
   - Verbos
 - - 'Participio de «begin»:'
-  - [begin, begining, begun, beginned]
-  - 2
+  - [begun, begins, beginen, begin]
+  - 0
   - begin → began → begun.
   - Verbos
 - - «began» es el pasado de…
-  - [begin, study, arrive, know]
+  - [begin, leave, understand, get up]
   - 0
   - begin → began.
   - Verbos
 - - ¿Qué significa el verbo «begin»?
-  - [levantarse, empezar, salir, saber]
-  - 1
+  - [empezar, estudiar, salir, levantarse]
+  - 0
   - begin = empezar.
   - Verbos
 - - 'Forma -ing de «begin»:'
-  - [beginning, begining, begins, begineing]
-  - 1
+  - [begins, begineing, begining, beginning]
+  - 2
   - begin → begining.
   - Verbos
 - - '«begin» con he/she/it:'
-  - [begines, begin, begins, beginies]
-  - 2
+  - [begines, begins, beginies, begin]
+  - 1
   - he/she/it begins.
   - Verbos
 - - 'Pasado de «leave»:'
-  - [left, leaveeed, leaved, leaveing]
-  - 0
+  - [leaves, leaved, left, leaveed]
+  - 2
   - leave → left → left (irregular).
   - Verbos
 - - 'Participio de «leave»:'
-  - [leave, leaves, left, leaved]
-  - 2
+  - [leaveen, leave, leaveing, left]
+  - 3
   - leave → left → left.
   - Verbos
 - - «left» es el pasado de…
-  - [leave, know, begin, take]
-  - 0
+  - [take, study, leave, begin]
+  - 2
   - leave → left.
   - Verbos
 - - ¿Qué significa el verbo «leave»?
-  - [levantarse, salir, tomar, saber]
+  - [saber, salir, estudiar, llegar]
   - 1
   - leave = salir.
   - Verbos
 - - 'Forma -ing de «leave»:'
-  - [leaves, leaveing, leaveeing, leaving]
-  - 3
+  - [leaveing, leaving, leaves, leaveeing]
+  - 1
   - leave → leaving.
   - Verbos
 - - '«leave» con he/she/it:'
-  - [leave, leavees, leaves, leaveies]
-  - 2
+  - [leavees, leaves, leaveies, leave]
+  - 1
   - he/she/it leaves.
   - Verbos
 - - 'Pasado de «know»:'
-  - [know, knew, knows, knowing]
-  - 1
+  - [knowing, know, knows, knew]
+  - 3
   - know → knew → known (irregular).
   - Verbos
 - - 'Participio de «know»:'
-  - [knowed, knowen, known, knowd]
-  - 2
+  - [knowen, knowing, know, known]
+  - 3
   - know → knew → known.
   - Verbos
 - - «knew» es el pasado de…
-  - [begin, know, take, get up]
+  - [arrive, know, take, begin]
   - 1
   - know → knew.
   - Verbos
 - - ¿Qué significa el verbo «know»?
-  - [saber, levantarse, entender, llegar]
+  - [saber, empezar, entender, tomar]
   - 0
   - know = saber.
   - Verbos
 - - 'Forma -ing de «know»:'
-  - [knoweing, knows, knowwing, knowing]
-  - 3
+  - [knowing, knoweing, knows, knowwing]
+  - 0
   - know → knowing.
   - Verbos
 - - '«know» con he/she/it:'
-  - [know, knows, knowies, knowes]
-  - 1
+  - [knows, know, knowes, knowies]
+  - 0
   - he/she/it knows.
   - Verbos
 - - 'Pasado de «understand»:'
-  - [understandd, understood, understanded, understand]
-  - 1
+  - [understandded, understandd, understood, understand]
+  - 2
   - understand → understood → understood (irregular).
   - Verbos
 - - 'Participio de «understand»:'
-  - [understand, understandded, understands, understood]
-  - 3
+  - [understanden, understand, understood, understanding]
+  - 2
   - understand → understood → understood.
   - Verbos
 - - «understood» es el pasado de…
-  - [begin, understand, arrive, leave]
-  - 1
+  - [get up, leave, understand, begin]
+  - 2
   - understand → understood.
   - Verbos
 - - ¿Qué significa el verbo «understand»?
-  - [tomar, levantarse, empezar, entender]
+  - [estudiar, tomar, levantarse, entender]
   - 3
   - understand = entender.
   - Verbos
 - - 'Forma -ing de «understand»:'
-  - [understandeing, understanding, understands, understandding]
+  - [understandding, understanding, understands, understandeing]
   - 1
   - understand → understanding.
   - Verbos
 - - '«understand» con he/she/it:'
-  - [understandes, understands, understandies, understand]
-  - 1
+  - [understandes, understandies, understands, understand]
+  - 2
   - he/she/it understands.
   - Verbos
 - - 'Pasado de «study»:'
-  - [studyed, studys, studied, studyyed]
-  - 2
+  - [studied, studyed, study, studying]
+  - 0
   - study → studied → studied (regular).
   - Verbos
 - - 'Participio de «study»:'
-  - [studyen, studying, studyd, studied]
-  - 3
+  - [studyed, studied, studyd, study]
+  - 1
   - study → studied → studied.
   - Verbos
 - - «studied» es el pasado de…
-  - [begin, know, study, take]
-  - 2
+  - [arrive, begin, know, study]
+  - 3
   - study → studied.
   - Verbos
 - - ¿Qué significa el verbo «study»?
-  - [llegar, salir, levantarse, estudiar]
-  - 3
+  - [llegar, estudiar, levantarse, salir]
+  - 1
   - study = estudiar.
   - Verbos
 - - 'Forma -ing de «study»:'
-  - [studys, studying, studyying, studyeing]
+  - [studys, studying, studyeing, studyying]
   - 1
   - study → studying.
   - Verbos
 - - '«study» con he/she/it:'
-  - [studyes, study, studies, studys]
+  - [study, studyes, studies, studys]
   - 2
   - he/she/it studies.
   - Verbos
 - - 'Pasado de «arrive»:'
-  - [arrive, arriveed, arrived, arriveeed]
-  - 2
+  - [arriveed, arrive, arriveing, arrived]
+  - 3
   - arrive → arrived → arrived (regular).
   - Verbos
 - - 'Participio de «arrive»:'
-  - [arriveed, arrived, arriveen, arriveeed]
-  - 1
+  - [arriveed, arrive, arrived, arrives]
+  - 2
   - arrive → arrived → arrived.
   - Verbos
 - - «arrived» es el pasado de…
-  - [study, arrive, know, understand]
+  - [take, arrive, leave, get up]
   - 1
   - arrive → arrived.
   - Verbos
 - - ¿Qué significa el verbo «arrive»?
-  - [llegar, estudiar, salir, tomar]
+  - [llegar, entender, salir, tomar]
   - 0
   - arrive = llegar.
   - Verbos
 - - 'Forma -ing de «arrive»:'
-  - [arriveing, arrives, arriving, arriveeing]
-  - 2
+  - [arrives, arriveing, arriveeing, arriving]
+  - 3
   - arrive → arriving.
   - Verbos
 - - '«arrive» con he/she/it:'
-  - [arrives, arriveies, arrive, arrivees]
-  - 0
+  - [arrive, arrives, arrivees, arriveies]
+  - 1
   - he/she/it arrives.
   - Verbos
 - - ¿Qué significa «first»?
-  - [invierno, primero, tina, piso]
-  - 1
+  - [tina, invierno, piso, primero]
+  - 3
   - first = primero.
   - Vocabulario
 - - ¿Cómo se dice «primero» en inglés?
@@ -686,43 +701,43 @@ preguntas:
   - primero = first.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥇
-  - [guitar, listen, first, third]
-  - 2
+  - [first, listen, third, guitar]
+  - 0
   - 🥇 = first (primero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (primero)
-  - [firrst, fisrt, firct, first]
-  - 3
+  - [first, furst, forst, firsst]
+  - 0
   - Se escribe first.
   - Ortografía
 - - ¿Qué letra falta? f_rst (primero)
-  - [g, i, s, d]
-  - 1
+  - [s, d, i, g]
+  - 2
   - Se escribe first.
   - Ortografía
 - - ¿Qué significa «second»?
-  - [papa, segundo, arroz, jitomate]
-  - 1
+  - [arroz, papa, segundo, jitomate]
+  - 2
   - second = segundo.
   - Vocabulario
 - - ¿Cómo se dice «segundo» en inglés?
-  - [house, second, bathroom, egg]
-  - 1
+  - [second, house, egg, bathroom]
+  - 0
   - segundo = second.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥈
-  - [walk, birthday, listen, second]
+  - [birthday, listen, walk, second]
   - 3
   - 🥈 = second (segundo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (segundo)
-  - [secind, secend, second, sucond]
+  - [sacond, secnod, second, socond]
   - 2
   - Se escribe second.
   - Ortografía
 - - ¿Qué letra falta? sec_nd (segundo)
-  - [o, w, k, e]
-  - 0
+  - [k, w, o, e]
+  - 2
   - Se escribe second.
   - Ortografía
 - - ¿Qué significa «third»?
@@ -731,253 +746,253 @@ preguntas:
   - third = tercero.
   - Vocabulario
 - - ¿Cómo se dice «tercero» en inglés?
-  - [third, trumpet, bus station, straight]
-  - 0
+  - [bus station, third, trumpet, straight]
+  - 1
   - tercero = third.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥉
-  - [listen, birthday, third, first]
-  - 2
+  - [third, first, listen, birthday]
+  - 0
   - 🥉 = third (tercero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (tercero)
-  - [thidr, third, thyrd, thard]
-  - 1
+  - [thurd, thidr, third, thard]
+  - 2
   - Se escribe third.
   - Ortografía
 - - ¿Qué letra falta? th_rd (tercero)
-  - [y, n, i, m]
-  - 2
+  - [n, i, y, m]
+  - 1
   - Se escribe third.
   - Ortografía
 - - ¿Qué significa «fifth»?
-  - [trompeta, cochera, piso, quinto]
-  - 3
+  - [quinto, piso, cochera, trompeta]
+  - 0
   - fifth = quinto.
   - Vocabulario
 - - ¿Cómo se dice «quinto» en inglés?
-  - [me, banana, fifth, sofa]
-  - 2
+  - [fifth, sofa, banana, me]
+  - 0
   - quinto = fifth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (quinto)
-  - [fafth, fifth, fufth, ffith]
-  - 1
+  - [fofth, fitfh, fifth, fifht]
+  - 2
   - Se escribe fifth.
   - Ortografía
 - - ¿Qué letra falta? fi_th (quinto)
-  - [a, f, n, g]
-  - 1
+  - [f, a, n, g]
+  - 0
   - Se escribe fifth.
   - Ortografía
 - - ¿Qué significa «eighth»?
-  - [otoño, octavo, aburrido, vigésimo]
-  - 1
+  - [vigésimo, aburrido, octavo, otoño]
+  - 2
   - eighth = octavo.
   - Vocabulario
 - - ¿Cómo se dice «octavo» en inglés?
-  - [banana, noon, kitchen, eighth]
+  - [kitchen, banana, noon, eighth]
   - 3
   - octavo = eighth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (octavo)
-  - [egihth, eeghth, eightth, eighth]
+  - [eigghth, eighhth, eeghth, eighth]
   - 3
   - Se escribe eighth.
   - Ortografía
 - - ¿Qué letra falta? eig_th (octavo)
-  - [t, h, y, s]
-  - 1
+  - [h, s, t, y]
+  - 0
   - Se escribe eighth.
   - Ortografía
 - - ¿Qué significa «ninth»?
-  - [noveno, picante, bici, jardín]
-  - 0
+  - [picante, jardín, noveno, bici]
+  - 2
   - ninth = noveno.
   - Vocabulario
 - - ¿Cómo se dice «noveno» en inglés?
-  - [ninth, chess, trash, banana]
-  - 0
+  - [chess, trash, banana, ninth]
+  - 3
   - noveno = ninth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (noveno)
-  - [ninth, ninnth, nunth, nanth]
-  - 0
+  - [nynth, nitnh, ninht, ninth]
+  - 3
   - Se escribe ninth.
   - Ortografía
 - - ¿Qué letra falta? ni_th (noveno)
-  - [e, l, n, h]
-  - 2
+  - [e, n, h, l]
+  - 1
   - Se escribe ninth.
   - Ortografía
 - - ¿Qué significa «twelfth»?
-  - [pintar, parque, duodécimo, jabón]
-  - 2
+  - [pintar, duodécimo, jabón, parque]
+  - 1
   - twelfth = duodécimo.
   - Vocabulario
 - - ¿Cómo se dice «duodécimo» en inglés?
-  - [window, leave, twelfth, curtains]
+  - [curtains, leave, twelfth, window]
   - 2
   - duodécimo = twelfth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (duodécimo)
-  - [twalfth, twelftth, twulfth, twelfth]
-  - 3
+  - [twelfth, twellfth, twulfth, twalfth]
+  - 0
   - Se escribe twelfth.
   - Ortografía
 - - ¿Qué letra falta? twel_th (duodécimo)
-  - [g, f, a, p]
-  - 1
+  - [f, a, g, p]
+  - 0
   - Se escribe twelfth.
   - Ortografía
 - - ¿Qué significa «twentieth»?
-  - [regadera, lámpara, vigésimo, quinto]
-  - 2
+  - [lámpara, vigésimo, regadera, quinto]
+  - 1
   - twentieth = vigésimo.
   - Vocabulario
 - - ¿Cómo se dice «vigésimo» en inglés?
-  - [twentieth, winter, eighth, ninth]
-  - 0
+  - [ninth, winter, eighth, twentieth]
+  - 3
   - vigésimo = twentieth.
   - Vocabulario
 - - ¿Cuál está bien escrita? (vigésimo)
-  - [twentiuth, twentieth, tewntieth, twentietth]
-  - 1
+  - [twentioth, twintieth, twenteeth, twentieth]
+  - 3
   - Se escribe twentieth.
   - Ortografía
 - - ¿Qué letra falta? twenti_th (vigésimo)
-  - [n, r, t, e]
+  - [t, n, r, e]
   - 3
   - Se escribe twentieth.
   - Ortografía
 - - ¿Qué significa «birthday»?
-  - [saber, cumpleaños, terminar, naranja]
-  - 1
+  - [cumpleaños, naranja, saber, terminar]
+  - 0
   - birthday = cumpleaños.
   - Vocabulario
 - - ¿Cómo se dice «cumpleaños» en inglés?
-  - [plants, birthday, Thursday, midnight]
-  - 1
+  - [plants, midnight, Thursday, birthday]
+  - 3
   - cumpleaños = birthday.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🎂
-  - [walk, listen, birthday, guitar]
-  - 2
+  - [birthday, guitar, listen, walk]
+  - 0
   - 🎂 = birthday (cumpleaños).
   - Vocabulario
 - - ¿Cuál está bien escrita? (cumpleaños)
-  - [birthhday, byrthday, birthady, birthday]
-  - 3
+  - [birthday, birtthday, birtdhay, byrthday]
+  - 0
   - Se escribe birthday.
   - Ortografía
 - - ¿Qué letra falta? birth_ay (cumpleaños)
-  - [p, t, d, i]
-  - 2
+  - [t, p, i, d]
+  - 3
   - Se escribe birthday.
   - Ortografía
 - - ¿Qué significa «address»?
-  - [semáforo, dirección, tina, saber]
-  - 1
+  - [tina, saber, dirección, semáforo]
+  - 2
   - address = dirección.
   - Vocabulario
 - - ¿Cómo se dice «dirección» en inglés?
-  - [address, walk, fish, monument]
+  - [address, monument, fish, walk]
   - 0
   - dirección = address.
   - Vocabulario
 - - ¿Cuál está bien escrita? (dirección)
-  - [adderss, addriss, addrecs, address]
-  - 3
+  - [address, addres, addross, addrass]
+  - 0
   - Se escribe address.
   - Ortografía
 - - ¿Qué letra falta? addres_ (dirección)
-  - [f, s, u, e]
+  - [e, s, u, f]
   - 1
   - Se escribe address.
   - Ortografía
 - - ¿Qué significa «floor»?
-  - [ajedrez, bici, sillón, piso]
+  - [sillón, bici, ajedrez, piso]
   - 3
   - floor = piso.
   - Vocabulario
 - - ¿Cómo se dice «piso» en inglés?
-  - [bus station, laundry, violin, floor]
-  - 3
+  - [floor, violin, bus station, laundry]
+  - 0
   - piso = floor.
   - Vocabulario
 - - ¿Cuál está bien escrita? (piso)
-  - [floor, flaor, floar, floir]
-  - 0
+  - [flaor, folor, floor, fleor]
+  - 2
   - Se escribe floor.
   - Ortografía
 - - ¿Qué letra falta? fl_or (piso)
-  - [o, i, d, l]
-  - 0
+  - [d, l, i, o]
+  - 3
   - Se escribe floor.
   - Ortografía
 - - ¿Qué significa «guitar»?
-  - [picante, debajo de, guitarra, uvas]
+  - [uvas, debajo de, guitarra, picante]
   - 2
   - guitar = guitarra.
   - Vocabulario
 - - ¿Cómo se dice «guitarra» en inglés?
-  - [chores, post office, guitar, yoga]
-  - 2
+  - [yoga, post office, chores, guitar]
+  - 3
   - guitarra = guitar.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🎸
-  - [guitar, first, listen, third]
-  - 0
+  - [first, third, guitar, listen]
+  - 2
   - 🎸 = guitar (guitarra).
   - Vocabulario
 - - ¿Cuál está bien escrita? (guitarra)
-  - [guitra, giutar, giitar, guitar]
-  - 3
+  - [guitar, guitur, guetar, guutar]
+  - 0
   - Se escribe guitar.
   - Ortografía
 - - ¿Qué letra falta? guita_ (guitarra)
-  - [a, b, r, m]
-  - 2
+  - [a, b, m, r]
+  - 3
   - Se escribe guitar.
   - Ortografía
 - - ¿Qué significa «walk»?
-  - [picante, piso, caminar, cocina]
-  - 2
+  - [caminar, picante, cocina, piso]
+  - 0
   - walk = caminar.
   - Vocabulario
 - - ¿Cómo se dice «caminar» en inglés?
-  - [walk, milk, living room, photos]
-  - 0
+  - [photos, living room, milk, walk]
+  - 3
   - caminar = walk.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🚶
-  - [listen, walk, third, first]
+  - [listen, walk, first, third]
   - 1
   - 🚶 = walk (caminar).
   - Vocabulario
 - - ¿Cuál está bien escrita? (caminar)
-  - [walk, wolk, walc, wlak]
+  - [walk, walc, wilk, wallk]
   - 0
   - Se escribe walk.
   - Ortografía
 - - ¿Qué letra falta? wal_ (caminar)
-  - [o, r, k, w]
-  - 2
+  - [o, w, r, k]
+  - 3
   - Se escribe walk.
   - Ortografía
 - - ¿Qué significa «study»?
-  - [uvas, estudiar, manzana, cuchara]
-  - 1
+  - [estudiar, manzana, uvas, cuchara]
+  - 0
   - study = estudiar.
   - Vocabulario
 - - ¿Cómo se dice «estudiar» en inglés?
-  - [study, bathtub, third, noisy]
-  - 0
+  - [bathtub, study, third, noisy]
+  - 1
   - estudiar = study.
   - Vocabulario
 - - ¿Cuál está bien escrita? (estudiar)
-  - [study, ctudy, stedy, stduy]
-  - 0
+  - [ctudy, sttudy, studi, study]
+  - 3
   - Se escribe study.
   - Ortografía
 - - ¿Qué letra falta? stu_y (estudiar)
@@ -986,53 +1001,53 @@ preguntas:
   - Se escribe study.
   - Ortografía
 - - ¿Qué significa «watch»?
-  - [ver, baño, jitomate, plato]
-  - 0
+  - [baño, plato, ver, jitomate]
+  - 2
   - watch = ver.
   - Vocabulario
 - - ¿Cómo se dice «ver» en inglés?
-  - [movie theater, twelfth, watch, next to]
-  - 2
+  - [twelfth, movie theater, next to, watch]
+  - 3
   - ver = watch.
   - Vocabulario
 - - ¿Cuál está bien escrita? (ver)
-  - [watsh, wutch, wathc, watch]
+  - [wattch, wathc, watsh, watch]
   - 3
   - Se escribe watch.
   - Ortografía
 - - ¿Qué letra falta? wat_h (ver)
-  - [b, k, w, c]
-  - 3
+  - [c, w, k, b]
+  - 0
   - Se escribe watch.
   - Ortografía
 - - ¿Qué significa «listen»?
-  - [escuchar, saber, monumento, queso]
-  - 0
+  - [monumento, queso, saber, escuchar]
+  - 3
   - listen = escuchar.
   - Vocabulario
 - - ¿Cómo se dice «escuchar» en inglés?
-  - [park, summer, listen, noon]
-  - 2
+  - [noon, listen, park, summer]
+  - 1
   - escuchar = listen.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🎧
-  - [birthday, first, guitar, listen]
+  - [guitar, birthday, first, listen]
   - 3
   - 🎧 = listen (escuchar).
   - Vocabulario
 - - ¿Cuál está bien escrita? (escuchar)
-  - [lisetn, lasten, listten, listen]
-  - 3
+  - [lesten, listen, lisetn, lissten]
+  - 1
   - Se escribe listen.
   - Ortografía
 - - ¿Qué letra falta? li_ten (escuchar)
-  - [v, s, g, r]
-  - 1
+  - [r, g, s, v]
+  - 2
   - Se escribe listen.
   - Ortografía
 - - ¿Qué significa «know»?
-  - [tercero, saber, estudiar, gimnasio]
-  - 1
+  - [tercero, gimnasio, saber, estudiar]
+  - 2
   - know = saber.
   - Vocabulario
 - - ¿Cómo se dice «saber» en inglés?
@@ -1041,38 +1056,38 @@ preguntas:
   - saber = know.
   - Vocabulario
 - - ¿Cuál está bien escrita? (saber)
-  - [know, knaw, knnow, cnow]
-  - 0
+  - [knwo, know, knaw, cnow]
+  - 1
   - Se escribe know.
   - Ortografía
 - - ¿Qué letra falta? kno_ (saber)
-  - [w, l, u, f]
-  - 0
+  - [f, w, u, l]
+  - 1
   - Se escribe know.
   - Ortografía
 - - ¿Qué significa «understand»?
-  - [plato, entender, lámpara, tercero]
-  - 1
+  - [entender, lámpara, plato, tercero]
+  - 0
   - understand = entender.
   - Vocabulario
 - - ¿Cómo se dice «entender» en inglés?
-  - [photos, banana, saxophone, understand]
-  - 3
+  - [saxophone, photos, understand, banana]
+  - 2
   - entender = understand.
   - Vocabulario
 - - ¿Cuál está bien escrita? (entender)
-  - [undarstand, understond, undderstand, understand]
-  - 3
+  - [understand, udnerstand, understund, underctand]
+  - 0
   - Se escribe understand.
   - Ortografía
 - - ¿Qué letra falta? underst_nd (entender)
-  - [c, r, h, a]
-  - 3
+  - [h, r, a, c]
+  - 2
   - Se escribe understand.
   - Ortografía
 - - ¿Qué significa «arrive»?
-  - [llegar, iglesia, parque, terminar]
-  - 0
+  - [parque, terminar, llegar, iglesia]
+  - 2
   - arrive = llegar.
   - Vocabulario
 - - ¿Cómo se dice «llegar» en inglés?
@@ -1081,73 +1096,73 @@ preguntas:
   - llegar = arrive.
   - Vocabulario
 - - ¿Cuál está bien escrita? (llegar)
-  - [arrive, errive, arriv, arrove]
-  - 0
+  - [arrave, errive, arrive, arrvie]
+  - 2
   - Se escribe arrive.
   - Ortografía
 - - ¿Qué letra falta? a_rive (llegar)
-  - [r, l, n, y]
-  - 0
+  - [y, n, l, r]
+  - 3
   - Se escribe arrive.
   - Ortografía
 - - ¿Qué significa «leave»?
-  - [jitomate, huevo, picante, salir]
-  - 3
+  - [salir, picante, huevo, jitomate]
+  - 0
   - leave = salir.
   - Vocabulario
 - - ¿Cómo se dice «salir» en inglés?
-  - [Wednesday, second, leave, bathroom]
-  - 2
+  - [leave, Wednesday, second, bathroom]
+  - 0
   - salir = leave.
   - Vocabulario
 - - ¿Cuál está bien escrita? (salir)
-  - [leave, laave, leaev, leeve]
-  - 0
+  - [elave, leaev, liave, leave]
+  - 3
   - Se escribe leave.
   - Ortografía
 - - ¿Qué letra falta? l_ave (salir)
-  - [e, b, w, g]
-  - 0
+  - [b, w, g, e]
+  - 3
   - Se escribe leave.
   - Ortografía
 - - ¿Qué significa «finish»?
-  - [saxofón, terminar, tenedor, sucio]
-  - 1
+  - [tenedor, saxofón, sucio, terminar]
+  - 3
   - finish = terminar.
   - Vocabulario
 - - ¿Cómo se dice «terminar» en inglés?
-  - [water, arrive, knife, finish]
+  - [water, knife, arrive, finish]
   - 3
   - terminar = finish.
   - Vocabulario
 - - ¿Cuál está bien escrita? (terminar)
-  - [finish, finosh, fniish, fanish]
-  - 0
+  - [fynish, fiinsh, finish, finich]
+  - 2
   - Se escribe finish.
   - Ortografía
 - - ¿Qué letra falta? fin_sh (terminar)
-  - [b, r, i, t]
-  - 2
+  - [r, i, t, b]
+  - 1
   - Se escribe finish.
   - Ortografía
 - - ¿Qué significa «whose»?
-  - [plato, salado, entender, de quién]
-  - 3
+  - [entender, de quién, salado, plato]
+  - 1
   - whose = de quién.
   - Vocabulario
 - - ¿Cómo se dice «de quién» en inglés?
-  - [hospital, monument, whose, chores]
-  - 2
+  - [whose, hospital, chores, monument]
+  - 0
   - de quién = whose.
   - Vocabulario
 - - ¿Cuál está bien escrita? (de quién)
-  - [whoce, whese, whhose, whose]
+  - [whosse, whese, whase, whose]
   - 3
   - Se escribe whose.
   - Ortografía
 - - ¿Qué letra falta? wh_se (de quién)
-  - [y, g, o, w]
-  - 2
+  - [g, y, w, o]
+  - 3
   - Se escribe whose.
   - Ortografía
 - - ¿Qué significa «which»?
@@ -1156,58 +1171,58 @@ preguntas:
   - which = cuál.
   - Vocabulario
 - - ¿Cómo se dice «cuál» en inglés?
-  - [clean, banana, coffee, which]
-  - 3
+  - [which, coffee, clean, banana]
+  - 0
   - cuál = which.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cuál)
-  - [which, whuch, whoch, whych]
-  - 0
+  - [wihch, which, whicch, whoch]
+  - 1
   - Se escribe which.
   - Ortografía
 - - ¿Qué letra falta? whi_h (cuál)
-  - [v, e, l, c]
-  - 3
+  - [c, l, e, v]
+  - 0
   - Se escribe which.
   - Ortografía
 - - ¿Qué significa «how often»?
-  - [esquina, qué tan seguido, limpio, almohada]
-  - 1
+  - [almohada, limpio, qué tan seguido, esquina]
+  - 2
   - how often = qué tan seguido.
   - Vocabulario
 - - ¿Cómo se dice «qué tan seguido» en inglés?
-  - [how often, supermarket, spring, Wednesday]
+  - [how often, Wednesday, spring, supermarket]
   - 0
   - qué tan seguido = how often.
   - Vocabulario
 - - ¿Qué significa «me»?
-  - [quehaceres, café, violín, me (objeto)]
-  - 3
+  - [me (objeto), quehaceres, violín, café]
+  - 0
   - me = me (objeto).
   - Vocabulario
 - - ¿Cómo se dice «me (objeto)» en inglés?
-  - [me, ninth, first, dirty]
-  - 0
+  - [first, ninth, me, dirty]
+  - 2
   - me (objeto) = me.
   - Vocabulario
 - - ¿Qué significa «them»?
-  - [derecha, 'los, las (objeto)', ventana, toalla]
-  - 1
+  - ['los, las (objeto)', ventana, toalla, derecha]
+  - 0
   - them = los, las (objeto).
   - Vocabulario
 - - ¿Cómo se dice «los, las (objeto)» en inglés?
-  - [bedroom, left, egg, them]
-  - 3
+  - [left, egg, them, bedroom]
+  - 2
   - los, las (objeto) = them.
   - Vocabulario
 - - ¿Cuál está bien escrita? (los, las (objeto))
-  - [tehm, thim, them, thhem]
-  - 2
+  - [thhem, thim, thum, them]
+  - 3
   - Se escribe them.
   - Ortografía
 - - ¿Qué letra falta? th_m (los, las (objeto))
-  - [y, w, e, i]
-  - 2
+  - [e, y, w, i]
+  - 0
   - Se escribe them.
   - Ortografía
 vof:
@@ -1221,38 +1236,38 @@ vof:
 - [Take a shower es un verbo reflexivo en inglés., false, 'No lleva myself: I take a shower.']
 - [21st se lee twenty-first., true, En compuestos solo cambia el último número.]
 - [How often pregunta por la frecuencia., true, 'How often do you exercise?']
-- [4th se lee «fourth»., true, 4th = fourth.]
-- [27th se lee «twenty-seventh»., true, 27th = twenty-seventh.]
 - [12th se lee «twelfth»., true, 12th = twelfth.]
-- [28th se lee «twenty-eighth»., true, 28th = twenty-eighth.]
+- [23rd se lee «twenty-third»., true, 23rd = twenty-third.]
 - [22nd se lee «twenty-second»., true, 22nd = twenty-second.]
 - [2nd se lee «second»., true, 2nd = second.]
-- [26th se lee «twenty-sixth»., true, 26th = twenty-sixth.]
-- [19th se lee «nineteenth»., true, 19th = nineteenth.]
+- [8th se lee «eighth»., true, 8th = eighth.]
+- [11th se lee «eleventh»., true, 11th = eleventh.]
+- [20th se lee «twentieth»., true, 20th = twentieth.]
+- [10th se lee «tenth»., true, 10th = tenth.]
 - [El ordinal de 3 es «threeth»., false, Es third.]
 - [El ordinal de 12 es «twelfth»., true, twelve → twelfth (la ve cambia a f).]
 - ['Se dice «Who does live here?».', false, 'Si who es el sujeto: Who lives here?']
 - [Him es el pronombre objeto de he., true, he → him.]
 - [Us es el pronombre objeto de they., false, they → them; we → us.]
-- [El pasado de «get up» es «geting up»., false, Es got up.]
+- [El pasado de «get up» es «getd up»., false, Es got up.]
 - [El participio de «get up» es «gotten up»., true, get up → got up → gotten up.]
 - [«take» es un verbo regular., false, 'take → took: irregular, no se forma con -ed.']
 - [El pasado de «take» es «took»., true, take → took.]
 - [El participio de «take» es «taken»., true, take → took → taken.]
 - [«begin» es un verbo regular., false, 'begin → began: irregular, no se forma con -ed.']
-- [El pasado de «begin» es «begins»., false, Es began.]
+- [El pasado de «begin» es «begined»., false, Es began.]
 - [El participio de «begin» es «begun»., true, begin → began → begun.]
 - [«leave» es un verbo regular., false, 'leave → left: irregular, no se forma con -ed.']
 - [El pasado de «leave» es «left»., true, leave → left.]
 - [El participio de «leave» es «left»., true, leave → left → left.]
 - [«know» es un verbo regular., false, 'know → knew: irregular, no se forma con -ed.']
-- [El pasado de «know» es «knowing»., false, Es knew.]
+- [El pasado de «know» es «know»., false, Es knew.]
 - [El participio de «know» es «known»., true, know → knew → known.]
 - [«understand» es un verbo regular., false, 'understand → understood: irregular, no se forma con -ed.']
 - [El pasado de «understand» es «understood»., true, understand → understood.]
 - [El participio de «understand» es «understood»., true, understand → understood → understood.]
 - [«study» es un verbo regular., true, 'study → studied: regular, termina en -ed.']
-- [El pasado de «study» es «studyyed»., false, Es studied.]
+- [El pasado de «study» es «studying»., false, Es studied.]
 - [El participio de «study» es «studied»., true, study → studied → studied.]
 - [«arrive» es un verbo regular., true, 'arrive → arrived: regular, termina en -ed.']
 - [El pasado de «arrive» es «arrived»., true, arrive → arrived.]
@@ -1267,6 +1282,3 @@ vof:
 - [«twentieth» significa «alacena»., false, twentieth significa vigésimo.]
 - [«birthday» significa «cumpleaños»., true, birthday = cumpleaños.]
 - [«address» significa «batería»., false, address significa dirección.]
-- [«floor» significa «piso»., true, floor = piso.]
-- [«guitar» significa «salir»., false, guitar significa guitarra.]
-- [«walk» significa «caminar»., true, walk = caminar.]

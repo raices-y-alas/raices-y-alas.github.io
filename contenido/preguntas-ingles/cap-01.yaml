@@ -61,17 +61,17 @@ preguntas:
   - La A se dice «ei».
   - Vocabulario
 - - ¿Cómo suena la letra B en inglés?
-  - [«bi», «i», «zi», «el»]
+  - [«bi», «di», «yei», «i»]
   - 0
   - La B se dice «bi».
   - Vocabulario
 - - ¿Cómo suena la letra C en inglés?
-  - [«ti», «si», «em», «eich»]
+  - [«zi», «si», «ti», «el»]
   - 1
   - La C se dice «si».
   - Vocabulario
 - - ¿Cómo suena la letra D en inglés?
-  - [«uai», «di», «es», «dábol-iu»]
+  - [«dábol-iu», «di», «em», «eich»]
   - 1
   - La D se dice «di».
   - Vocabulario
@@ -81,7 +81,7 @@ preguntas:
   - La E se dice «i».
   - Vocabulario
 - - ¿Cómo suena la letra F en inglés?
-  - [«eich», «el», «ti», «ef»]
+  - [«es», «eich», «uai», «ef»]
   - 3
   - La F se dice «ef».
   - Vocabulario
@@ -106,22 +106,22 @@ preguntas:
   - La J se dice «yei».
   - Vocabulario
 - - ¿Cómo suena la letra K en inglés?
-  - [«ai», «eich», «i», «kei»]
+  - [«i», «el», «ti», «kei»]
   - 3
   - La K se dice «kei».
   - Vocabulario
 - - ¿Cómo suena la letra L en inglés?
-  - [«ai», «pi», «ou», «el»]
+  - [«eich», «ou», «ai», «el»]
   - 3
   - La L se dice «el».
   - Vocabulario
 - - ¿Cómo suena la letra M en inglés?
-  - [«yei», «ar», «em», «vi»]
+  - [«ar», «vi», «em», «pi»]
   - 2
   - La M se dice «em».
   - Vocabulario
 - - ¿Cómo suena la letra N en inglés?
-  - [«i», «ti», «vi», «en»]
+  - [«ti», «yei», «vi», «en»]
   - 3
   - La N se dice «en».
   - Vocabulario
@@ -131,7 +131,7 @@ preguntas:
   - La O se dice «ou».
   - Vocabulario
 - - ¿Cómo suena la letra P en inglés?
-  - [«pi», «em», «es», «bi»]
+  - [«pi», «i», «bi», «em»]
   - 0
   - La P se dice «pi».
   - Vocabulario
@@ -146,7 +146,7 @@ preguntas:
   - La R se dice «ar».
   - Vocabulario
 - - ¿Cómo suena la letra S en inglés?
-  - [«es», «ei», «em», «kiu»]
+  - [«es», «kiu», «ar», «em»]
   - 0
   - La S se dice «es».
   - Vocabulario
@@ -186,172 +186,172 @@ preguntas:
   - La Z se dice «zi».
   - Vocabulario
 - - ¿Cómo se escribe 68 en inglés?
-  - [sixty-nine, sixty-eight, seventy-eight, eighty-six]
+  - [sixty-seven, sixty-eight, sixty-nine, eighty-six]
   - 1
   - 68 = sixty-eight.
   - Vocabulario
 - - ¿Qué número es «seventy-one»?
-  - ['61', '72', '71', '81']
+  - ['70', '61', '71', '72']
   - 2
   - seventy-one = 71.
   - Vocabulario
 - - ¿Cómo se escribe 58 en inglés?
-  - [fifty-nine, fifty-eight, sixty-eight, fifty-seven]
+  - [eighty-five, fifty-eight, sixty-eight, fifty-seven]
   - 1
   - 58 = fifty-eight.
   - Vocabulario
 - - ¿Qué número es «fifty-seven»?
-  - ['56', '58', '57', '47']
+  - ['47', '58', '57', '56']
   - 2
   - fifty-seven = 57.
   - Vocabulario
 - - ¿Cómo se escribe 35 en inglés?
-  - [thirty-six, forty-five, thirty-five, thirty-four]
+  - [thirty-four, fifty-three, thirty-five, thirty-six]
   - 2
   - 35 = thirty-five.
   - Vocabulario
 - - ¿Qué número es «fifty-two»?
-  - ['53', '52', '42', '62']
+  - ['42', '52', '51', '53']
   - 1
   - fifty-two = 52.
   - Vocabulario
 - - ¿Cómo se escribe 72 en inglés?
-  - [eighty-two, twenty-seven, seventy-two, seventy-three]
+  - [twenty-seven, seventy-three, seventy-two, eighty-two]
   - 2
   - 72 = seventy-two.
   - Vocabulario
 - - ¿Qué número es «eighty-one»?
-  - ['81', '80', '82', '71']
+  - ['81', '82', '80', '71']
   - 0
   - eighty-one = 81.
   - Vocabulario
 - - ¿Cómo se escribe 80 en inglés?
-  - [eighteen, eighty, seventy-nine, ninety]
+  - [ninety, eighty, eighteen, seventy-nine]
   - 1
   - 80 = eighty.
   - Vocabulario
 - - ¿Qué número es «ninety-seven»?
-  - ['96', '107', '98', '97']
+  - ['96', '107', '87', '97']
   - 3
   - ninety-seven = 97.
   - Vocabulario
 - - ¿Cómo se escribe 73 en inglés?
-  - [eighty-three, seventy-four, thirty-seven, seventy-three]
+  - [thirty-seven, eighty-three, seventy-four, seventy-three]
   - 3
   - 73 = seventy-three.
   - Vocabulario
 - - ¿Qué número es «sixty-three»?
-  - ['64', '63', '73', '53']
+  - ['62', '63', '53', '64']
   - 1
   - sixty-three = 63.
   - Vocabulario
 - - ¿Cómo se escribe 24 en inglés?
-  - [twenty-three, twenty-five, twenty-four, forty-two]
+  - [twenty-five, thirty-four, twenty-four, forty-two]
   - 2
   - 24 = twenty-four.
   - Vocabulario
 - - ¿Qué número es «thirty-seven»?
-  - ['38', '27', '37', '36']
+  - ['27', '38', '37', '36']
   - 2
   - thirty-seven = 37.
   - Vocabulario
 - - ¿Cómo se escribe 91 en inglés?
-  - [ninety-two, one hundred one, ninety-one, ninety-three]
+  - [ninty-one, ninety-three, ninety-one, ninety]
   - 2
   - 91 = ninety-one.
   - Vocabulario
 - - ¿Qué número es «forty-four»?
-  - ['34', '45', '44', '54']
+  - ['45', '34', '44', '43']
   - 2
   - forty-four = 44.
   - Vocabulario
 - - ¿Cómo se escribe 34 en inglés?
-  - [thirty-three, forty-four, thirty-four, forty-three]
+  - [thirty-five, forty-four, thirty-four, thirty-three]
   - 2
   - 34 = thirty-four.
   - Vocabulario
 - - ¿Qué número es «thirty-six»?
-  - ['46', '26', '36', '37']
+  - ['35', '26', '36', '37']
   - 2
   - thirty-six = 36.
   - Vocabulario
 - - ¿Cómo se escribe 100 en inglés?
-  - [one hundred, ninety-nine, one hundred one, one hundred ten]
+  - [one hundred, one hundred ten, ninety-nine, one hundred one]
   - 0
   - 100 = one hundred.
   - Vocabulario
 - - ¿Qué número es «eighty-two»?
-  - ['72', '81', '92', '82']
+  - ['81', '83', '72', '82']
   - 3
   - eighty-two = 82.
   - Vocabulario
 - - ¿Cómo se escribe 13 en inglés?
-  - [thirteen, thirty, twenty-three, fourteen]
+  - [thirteen, thirty, twelve, twenty-three]
   - 0
   - 13 = thirteen.
   - Vocabulario
 - - ¿Qué número es «twenty-two»?
-  - ['12', '23', '22', '32']
+  - ['12', '23', '22', '21']
   - 2
   - twenty-two = 22.
   - Vocabulario
 - - ¿Cómo se escribe 49 en inglés?
-  - [fifty-nine, forty-eight, forty-nine, fifty]
+  - [fifty-nine, fourty-nine, forty-nine, ninety-four]
   - 2
   - 49 = forty-nine.
   - Vocabulario
 - - ¿Qué número es «forty-seven»?
-  - ['47', '37', '46', '57']
+  - ['47', '46', '37', '48']
   - 0
   - forty-seven = 47.
   - Vocabulario
 - - ¿Cómo se escribe 75 en inglés?
-  - [fifty-seven, seventy-four, seventy-six, seventy-five]
+  - [seventy-four, eighty-five, seventy-six, seventy-five]
   - 3
   - 75 = seventy-five.
   - Vocabulario
 - - ¿Qué número es «forty-five»?
-  - ['35', '44', '46', '45']
+  - ['46', '44', '35', '45']
   - 3
   - forty-five = 45.
   - Vocabulario
 - - ¿Cómo se escribe 51 en inglés?
-  - [fifty, fifty-one, sixty-one, fifty-three]
+  - [sixty-one, fifty-one, fifty-two, fifty-three]
   - 1
   - 51 = fifty-one.
   - Vocabulario
 - - ¿Qué número es «ninety-six»?
-  - ['106', '96', '86', '97']
+  - ['95', '96', '106', '86']
   - 1
   - ninety-six = 96.
   - Vocabulario
 - - ¿Cómo se escribe 87 en inglés?
-  - [eighty-eight, eighty-seven, ninety-seven, seventy-eight]
+  - [ninety-seven, eighty-seven, seventy-eight, eighty-six]
   - 1
   - 87 = eighty-seven.
   - Vocabulario
 - - ¿Qué número es «eighteen»?
-  - ['28', '18', '80', '17']
+  - ['19', '18', '80', '17']
   - 1
   - eighteen = 18.
   - Vocabulario
 - - ¿Cómo se escribe 50 en inglés?
-  - [fifteen, fifty, fifty-one, sixty]
+  - [sixty, fifty, fifteen, forty-nine]
   - 1
   - 50 = fifty.
   - Vocabulario
 - - ¿Qué número es «eighty-nine»?
-  - ['79', '99', '89', '90']
+  - ['79', '90', '89', '88']
   - 2
   - eighty-nine = 89.
   - Vocabulario
 - - ¿Cómo se escribe 20 en inglés?
-  - [twenty-one, twenty, thirty, nineteen]
+  - [twenty-one, twenty, nineteen, thirty]
   - 1
   - 20 = twenty.
   - Vocabulario
 - - ¿Qué número es «twenty-five»?
-  - ['25', '26', '24', '35']
+  - ['25', '15', '24', '26']
   - 0
   - twenty-five = 25.
   - Vocabulario
@@ -375,7 +375,7 @@ preguntas:
   - 2
   - En esa situación se dice Good night!
   - Gramática
-- - ¿Qué dices? Te despides de un amigo.
+- - ¿Qué dices? Te despides de un amigo al mediodía.
   - [Good evening!, Goodbye!, Good night!, 'I''m fine, thank you.']
   - 1
   - En esa situación se dice Goodbye!
@@ -706,27 +706,27 @@ preguntas:
   - Miss se usa para una niña o mujer soltera, a veces con el nombre de pila.
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [nice you to too meet, nice meet to too you, nice meet too to you, nice to meet you too]
+  - [nice meet to too you, nice you to too meet, nice meet too to you, nice to meet you too]
   - 3
   - 'Nice to meet you too. Así se responde a Nice to meet you: igualmente.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [how you do spell name your, how do spell you name your, how do spell name you your, how do you spell your name]
+  - [how do spell you name your, how spell do you name your, how do spell name you your, how do you spell your name]
   - 3
-  - 'How do you spell your name. Pregunta para pedir que deletreen: How do you spell + lo que quieres?'
+  - 'How do you spell your name? Pregunta para pedir que deletreen: How do you spell + lo que quieres?'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [can repeat please you that, can you repeat that please, can you please that repeat, can repeat you please that]
+  - [can you please that repeat, can you repeat that please, can repeat please you that, can repeat you please that]
   - 1
-  - Can you repeat that, please. Can you + verbo para pedir algo con cortesía. Please va al final.
+  - Can you repeat that, please? Can you + verbo para pedir algo con cortesía. Please va al final.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [open books your page to ten, open your books to page ten, open books your ten to page, open to your books ten page]
+  - [open books page your to ten, open your books to page ten, open books your ten to page, open books your page to ten]
   - 1
   - 'Open your books to page ten. Instrucción del profesor: verbo (Open) + qué + a qué página.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [I a car have red, I have a red car, I a have car red, I have car red a]
+  - [I have car red a, I have a red car, I a have car red, I a car have red]
   - 1
   - I have a red car. El adjetivo (red) va antes del sustantivo (car) y nunca cambia.
   - Oraciones
@@ -761,7 +761,7 @@ preguntas:
   - adiós = goodbye.
   - Vocabulario
 - - ¿Cuál está bien escrita? (adiós)
-  - [godobye, guodbye, goodbye, goodbey]
+  - [goodvye, gaodbye, goodbye, goodbey]
   - 2
   - Se escribe goodbye.
   - Ortografía
@@ -801,7 +801,7 @@ preguntas:
   - 🔵 = blue (azul).
   - Vocabulario
 - - ¿Cuál está bien escrita? (azul)
-  - [vlue, bule, blue, blie]
+  - [blie, bllue, blue, bloe]
   - 2
   - Se escribe blue.
   - Ortografía
@@ -826,7 +826,7 @@ preguntas:
   - 🟡 = yellow (amarillo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (amarillo)
-  - [yellaw, yellow, ylelow, yelliw]
+  - [yelow, yellow, yellaw, yellew]
   - 1
   - Se escribe yellow.
   - Ortografía
@@ -851,7 +851,7 @@ preguntas:
   - 🟢 = green (verde).
   - Vocabulario
 - - ¿Cuál está bien escrita? (verde)
-  - [grien, green, grean, greon]
+  - [groen, green, greun, greon]
   - 1
   - Se escribe green.
   - Ortografía
@@ -876,7 +876,7 @@ preguntas:
   - 🟣 = purple (morado).
   - Vocabulario
 - - ¿Cuál está bien escrita? (morado)
-  - [parple, puprle, purpl, purple]
+  - [pirple, parple, perple, purple]
   - 3
   - Se escribe purple.
   - Ortografía
@@ -901,7 +901,7 @@ preguntas:
   - 🟤 = brown (café).
   - Vocabulario
 - - ¿Cuál está bien escrita? (café)
-  - [brown, brrown, bronw, brewn]
+  - [brown, borwn, briwn, brrown]
   - 0
   - Se escribe brown.
   - Ortografía
@@ -926,7 +926,7 @@ preguntas:
   - ⚫ = black (negro).
   - Vocabulario
 - - ¿Cuál está bien escrita? (negro)
-  - [balck, bleck, blak, black]
+  - [blick, bllack, blakc, black]
   - 3
   - Se escribe black.
   - Ortografía
@@ -951,7 +951,7 @@ preguntas:
   - ⚪ = white (blanco).
   - Vocabulario
 - - ¿Cuál está bien escrita? (blanco)
-  - [whtie, white, whute, whete]
+  - [whtie, white, whote, wihte]
   - 1
   - Se escribe white.
   - Ortografía
@@ -976,7 +976,7 @@ preguntas:
   - 🟠 = orange (naranja).
   - Vocabulario
 - - ¿Cuál está bien escrita? (naranja)
-  - [orrange, orangge, orange, ornage]
+  - [orangge, oringe, orange, erange]
   - 2
   - Se escribe orange.
   - Ortografía
@@ -1001,7 +1001,7 @@ preguntas:
   - 📕 = book (libro).
   - Vocabulario
 - - ¿Cuál está bien escrita? (libro)
-  - [baok, boek, vook, book]
+  - [vook, baok, buok, book]
   - 3
   - Se escribe book.
   - Ortografía
@@ -1026,7 +1026,7 @@ preguntas:
   - ✏️ = pencil (lápiz).
   - Vocabulario
 - - ¿Cuál está bien escrita? (lápiz)
-  - [pencul, pencli, pencil, pencol]
+  - [pnecil, penicl, pencil, pencul]
   - 2
   - Se escribe pencil.
   - Ortografía
@@ -1066,7 +1066,7 @@ preguntas:
   - 📓 = notebook (cuaderno).
   - Vocabulario
 - - ¿Cuál está bien escrita? (cuaderno)
-  - [notevook, notebuok, notebook, notebouk]
+  - [notebbook, nutebook, notebook, nottebook]
   - 2
   - Se escribe notebook.
   - Ortografía
@@ -1091,7 +1091,7 @@ preguntas:
   - 🎒 = backpack (mochila).
   - Vocabulario
 - - ¿Cuál está bien escrita? (mochila)
-  - [baccpack, buckpack, backpack, backpcak]
+  - [backpakc, bockpack, backpack, backapck]
   - 2
   - Se escribe backpack.
   - Ortografía
@@ -1116,7 +1116,7 @@ preguntas:
   - 📏 = ruler (regla).
   - Vocabulario
 - - ¿Cuál está bien escrita? (regla)
-  - [ruler, roler, reler, rulre]
+  - [ruler, rulir, rular, roler]
   - 0
   - Se escribe ruler.
   - Ortografía
@@ -1141,7 +1141,7 @@ preguntas:
   - ✂️ = scissors (tijeras).
   - Vocabulario
 - - ¿Cuál está bien escrita? (tijeras)
-  - [scissers, ccissors, scissors, scissorrs]
+  - [ssissors, scossors, scissors, scissros]
   - 2
   - Se escribe scissors.
   - Ortografía
@@ -1166,7 +1166,7 @@ preguntas:
   - 🧮 = calculator (calculadora).
   - Vocabulario
 - - ¿Cuál está bien escrita? (calculadora)
-  - [calculatir, calculator, calcalator, calculattor]
+  - [calcullator, calculator, callculator, calculatur]
   - 1
   - Se escribe calculator.
   - Ortografía
@@ -1191,7 +1191,7 @@ preguntas:
   - 💻 = computer (computadora).
   - Vocabulario
 - - ¿Cuál está bien escrita? (computadora)
-  - [compoter, computer, computter, cmoputer]
+  - [computar, computer, cmoputer, commputer]
   - 1
   - Se escribe computer.
   - Ortografía
@@ -1216,7 +1216,7 @@ preguntas:
   - 🕰️ = clock (reloj de pared).
   - Vocabulario
 - - ¿Cuál está bien escrita? (reloj de pared)
-  - [clok, clocc, clock, clcok]
+  - [clokc, clocc, clock, colck]
   - 2
   - Se escribe clock.
   - Ortografía
@@ -1241,7 +1241,7 @@ preguntas:
   - 🚪 = door (puerta).
   - Vocabulario
 - - ¿Cuál está bien escrita? (puerta)
-  - [duor, door, deor, dior]
+  - [dior, door, dur, doro]
   - 1
   - Se escribe door.
   - Ortografía
@@ -1266,7 +1266,7 @@ preguntas:
   - 🪟 = window (ventana).
   - Vocabulario
 - - ¿Cuál está bien escrita? (ventana)
-  - [wnidow, windiw, winddow, window]
+  - [winndow, windew, wnidow, window]
   - 3
   - Se escribe window.
   - Ortografía

@@ -56,32 +56,32 @@ preguntas:
   - How many + plural + are there?
   - Gramática
 - - 'Completa: There ___ a sofa in the house.'
-  - [am, are, be, is]
-  - 3
+  - [are, be, is, am]
+  - 2
   - There is + singular o incontable; there are + plural.
   - Gramática
 - - 'Completa: There ___ two chairs in the house.'
-  - [is, are, am, be]
+  - [am, are, be, is]
   - 1
   - There is + singular o incontable; there are + plural.
   - Gramática
 - - 'Completa: There ___ some milk in the house.'
-  - [am, be, is, are]
-  - 2
-  - There is + singular o incontable; there are + plural.
-  - Gramática
-- - 'Completa: There ___ a lot of books in the house.'
-  - [is, be, am, are]
+  - [are, am, be, is]
   - 3
   - There is + singular o incontable; there are + plural.
   - Gramática
+- - 'Completa: There ___ a lot of books in the house.'
+  - [be, is, are, am]
+  - 2
+  - There is + singular o incontable; there are + plural.
+  - Gramática
 - - 'Completa: There ___ a lamp in the house.'
-  - [am, is, be, are]
-  - 1
+  - [is, be, am, are]
+  - 0
   - There is + singular o incontable; there are + plural.
   - Gramática
 - - 'Completa: There ___ three bedrooms in the house.'
-  - [is, am, be, are]
+  - [be, is, am, are]
   - 3
   - There is + singular o incontable; there are + plural.
   - Gramática
@@ -91,123 +91,123 @@ preguntas:
   - There is + singular o incontable; there are + plural.
   - Gramática
 - - 'Completa: There ___ some towels in the house.'
-  - [are, be, am, is]
+  - [are, am, be, is]
   - 0
   - There is + singular o incontable; there are + plural.
   - Gramática
 - - 'Completa: There ___ an old mirror in the house.'
-  - [be, are, am, is]
+  - [are, am, be, is]
   - 3
   - There is + singular o incontable; there are + plural.
   - Gramática
 - - 'Completa: There ___ many plants in the house.'
-  - [be, is, are, am]
-  - 2
+  - [are, be, is, am]
+  - 0
   - There is + singular o incontable; there are + plural.
   - Gramática
 - - 'Completa: There ___ a TV in the house.'
-  - [is, am, be, are]
-  - 0
-  - There is + singular o incontable; there are + plural.
-  - Gramática
-- - 'Completa: There ___ five windows in the house.'
-  - [is, am, be, are]
-  - 3
-  - There is + singular o incontable; there are + plural.
-  - Gramática
-- - 'Completa: There ___ some water in the house.'
-  - [is, be, are, am]
-  - 0
-  - There is + singular o incontable; there are + plural.
-  - Gramática
-- - 'Completa: There ___ two bathrooms in the house.'
-  - [is, am, are, be]
+  - [are, am, is, be]
   - 2
   - There is + singular o incontable; there are + plural.
   - Gramática
+- - 'Completa: There ___ five windows in the house.'
+  - [are, is, am, be]
+  - 0
+  - There is + singular o incontable; there are + plural.
+  - Gramática
+- - 'Completa: There ___ some water in the house.'
+  - [are, is, be, am]
+  - 1
+  - There is + singular o incontable; there are + plural.
+  - Gramática
+- - 'Completa: There ___ two bathrooms in the house.'
+  - [am, are, is, be]
+  - 1
+  - There is + singular o incontable; there are + plural.
+  - Gramática
 - - 'Completa: There ___ a key on the table in the house.'
-  - [is, are, am, be]
+  - [is, am, are, be]
   - 0
   - There is + singular o incontable; there are + plural.
   - Gramática
 - - 'Completa: There ___ some cups in the house.'
-  - [is, are, be, am]
-  - 1
+  - [are, be, is, am]
+  - 0
   - There is + singular o incontable; there are + plural.
   - Gramática
-- - 'Completa: There ___ two bathrooms in the kitchen.'
-  - [don't, aren't, isn't, doesn't]
-  - 1
-  - 'Negativo: there aren''t.'
-  - Gramática
-- - 'Completa: ___ there two bathrooms in your room?'
-  - [Are, Do, Is, Does]
-  - 0
-  - 'Pregunta: Are there…?'
-  - Gramática
-- - 'Completa: There ___ a TV in the kitchen.'
-  - [isn't, doesn't, aren't, don't]
-  - 0
-  - 'Negativo: there isn''t.'
-  - Gramática
-- - 'Completa: ___ there a TV in your room?'
-  - [Do, Does, Are, Is]
-  - 3
-  - 'Pregunta: Is there…?'
-  - Gramática
-- - 'Completa: There ___ five windows in the kitchen.'
-  - [aren't, doesn't, don't, isn't]
-  - 0
-  - 'Negativo: there aren''t.'
-  - Gramática
-- - 'Completa: ___ there five windows in your room?'
-  - [Are, Does, Is, Do]
-  - 0
-  - 'Pregunta: Are there…?'
-  - Gramática
-- - 'Completa: There ___ an old mirror in the kitchen.'
-  - [aren't, isn't, doesn't, don't]
-  - 1
-  - 'Negativo: there isn''t.'
-  - Gramática
-- - 'Completa: ___ there an old mirror in your room?'
-  - [Do, Are, Is, Does]
-  - 2
-  - 'Pregunta: Is there…?'
-  - Gramática
-- - 'Completa: There ___ a key on the table in the kitchen.'
-  - [doesn't, isn't, don't, aren't]
-  - 1
-  - 'Negativo: there isn''t.'
-  - Gramática
-- - 'Completa: ___ there a key on the table in your room?'
-  - [Are, Do, Is, Does]
-  - 2
-  - 'Pregunta: Is there…?'
-  - Gramática
 - - 'Completa: There ___ two chairs in the kitchen.'
-  - [don't, isn't, doesn't, aren't]
+  - [don't, doesn't, isn't, aren't]
   - 3
   - 'Negativo: there aren''t.'
   - Gramática
 - - 'Completa: ___ there two chairs in your room?'
-  - [Is, Does, Are, Do]
-  - 2
+  - [Are, Does, Do, Is]
+  - 0
   - 'Pregunta: Are there…?'
   - Gramática
-- - 'Completa: There ___ a sofa in the kitchen.'
+- - 'Completa: There ___ an old mirror in the kitchen.'
+  - [isn't, doesn't, aren't, don't]
+  - 0
+  - 'Negativo: there isn''t.'
+  - Gramática
+- - 'Completa: ___ there an old mirror in your room?'
+  - [Are, Is, Does, Do]
+  - 1
+  - 'Pregunta: Is there…?'
+  - Gramática
+- - 'Completa: There ___ a TV in the kitchen.'
+  - [don't, aren't, isn't, doesn't]
+  - 2
+  - 'Negativo: there isn''t.'
+  - Gramática
+- - 'Completa: ___ there a TV in your room?'
+  - [Does, Is, Do, Are]
+  - 1
+  - 'Pregunta: Is there…?'
+  - Gramática
+- - 'Completa: There ___ a big garden in the kitchen.'
+  - [aren't, don't, isn't, doesn't]
+  - 2
+  - 'Negativo: there isn''t.'
+  - Gramática
+- - 'Completa: ___ there a big garden in your room?'
+  - [Do, Are, Does, Is]
+  - 3
+  - 'Pregunta: Is there…?'
+  - Gramática
+- - 'Completa: There ___ a key on the table in the kitchen.'
   - [aren't, doesn't, isn't, don't]
   - 2
   - 'Negativo: there isn''t.'
   - Gramática
-- - 'Completa: ___ there a sofa in your room?'
-  - [Is, Are, Do, Does]
-  - 0
+- - 'Completa: ___ there a key on the table in your room?'
+  - [Are, Does, Is, Do]
+  - 2
   - 'Pregunta: Is there…?'
   - Gramática
-- - 'Completa: There aren''t ___ chairs.'
-  - [some, an, any, a]
+- - 'Completa: There ___ a sofa in the kitchen.'
+  - [isn't, aren't, don't, doesn't]
+  - 0
+  - 'Negativo: there isn''t.'
+  - Gramática
+- - 'Completa: ___ there a sofa in your room?'
+  - [Are, Does, Is, Do]
   - 2
+  - 'Pregunta: Is there…?'
+  - Gramática
+- - 'Completa: There ___ three bedrooms in the kitchen.'
+  - [aren't, isn't, don't, doesn't]
+  - 0
+  - 'Negativo: there aren''t.'
+  - Gramática
+- - 'Completa: ___ there three bedrooms in your room?'
+  - [Are, Is, Does, Do]
+  - 0
+  - 'Pregunta: Are there…?'
+  - Gramática
+- - 'Completa: There aren''t ___ chairs.'
+  - [any, some, an, a]
+  - 0
   - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
   - Gramática
 - - 'Completa: I want ___ juice.'
@@ -216,323 +216,323 @@ preguntas:
   - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
   - Gramática
 - - 'Completa: There are ___ apples on the table.'
-  - [some, any, an, a]
-  - 0
-  - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
-  - Gramática
-- - 'Completa: Is there ___ bread?'
-  - [any, some, an, a]
-  - 0
-  - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
-  - Gramática
-- - 'Completa: We have ___ cookies.'
-  - [some, any, a, an]
-  - 0
-  - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
-  - Gramática
-- - 'Completa: There isn''t ___ sugar.'
-  - [some, an, a, any]
+  - [any, an, a, some]
   - 3
   - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
   - Gramática
-- - 'Completa: I don''t have ___ pens.'
+- - 'Completa: Is there ___ bread?'
   - [some, a, any, an]
   - 2
   - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
   - Gramática
-- - 'Completa: Can I have ___ water, please?'
+- - 'Completa: We have ___ cookies.'
   - [an, any, a, some]
   - 3
   - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
   - Gramática
-- - «La lámpara está junto al sillón» se dice…
-  - [The lamp is on the sofa., The lamp is under the sofa., The lamp is in the sofa., The lamp is next to the sofa.]
+- - 'Completa: There isn''t ___ sugar.'
+  - [an, a, some, any]
   - 3
-  - junto a = next to.
+  - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
   - Gramática
-- - «La mochila está junto a la silla» se dice…
-  - [The backpack is behind the chair., The backpack is next to the chair., The backpack is on the chair., The backpack is under the chair.]
+- - 'Completa: I don''t have ___ pens.'
+  - [some, any, an, a]
   - 1
-  - junto a = next to.
+  - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
   - Gramática
-- - «El perro está detrás de la puerta» se dice…
-  - [The dog is behind the door., The dog is under the door., The dog is in the door., The dog is next to the door.]
+- - 'Completa: Can I have ___ water, please?'
+  - [some, an, a, any]
   - 0
-  - detrás de = behind.
+  - Some en afirmativas y ofrecimientos; any en negativas y preguntas.
   - Gramática
-- - «El celular está detrás del refrigerador» se dice…
-  - [The phone is behind the fridge., The phone is in the fridge., The phone is under the fridge., The phone is on the fridge.]
+- - «La mochila está sobre la silla» se dice…
+  - [The backpack is on the chair., The backpack is in the chair., The backpack is in front of the chair., The backpack is under the chair.]
   - 0
-  - detrás de = behind.
-  - Gramática
-- - «La toalla está junto a la regadera» se dice…
-  - [The towel is next to the shower., The towel is in the shower., The towel is under the shower., The towel is on the shower.]
-  - 0
-  - junto a = next to.
-  - Gramática
-- - «El gato está sobre la cama» se dice…
-  - [The cat is in the bed., The cat is in front of the bed., The cat is behind the bed., The cat is on the bed.]
-  - 3
   - sobre = on.
-  - Gramática
-- - «La llave está sobre la caja» se dice…
-  - [The key is next to the box., The key is in the box., The key is on the box., The key is behind the box.]
-  - 2
-  - sobre = on.
-  - Gramática
-- - «El perro está enfrente de la puerta» se dice…
-  - [The dog is in front of the door., The dog is in the door., The dog is under the door., The dog is behind the door.]
-  - 0
-  - enfrente de = in front of.
-  - Gramática
-- - «El celular está junto al refrigerador» se dice…
-  - [The phone is in the fridge., The phone is in front of the fridge., The phone is on the fridge., The phone is next to the fridge.]
-  - 3
-  - junto a = next to.
-  - Gramática
-- - «El celular está sobre el refrigerador» se dice…
-  - [The phone is in the fridge., The phone is in front of the fridge., The phone is next to the fridge., The phone is on the fridge.]
-  - 3
-  - sobre = on.
-  - Gramática
-- - «La toalla está dentro de la regadera» se dice…
-  - [The towel is in front of the shower., The towel is in the shower., The towel is on the shower., The towel is behind the shower.]
-  - 1
-  - dentro de = in.
-  - Gramática
-- - «El libro está debajo de la mesa» se dice…
-  - [The book is in the table., The book is behind the table., The book is next to the table., The book is under the table.]
-  - 3
-  - debajo de = under.
   - Gramática
 - - «El gato está debajo de la cama» se dice…
-  - [The cat is under the bed., The cat is on the bed., The cat is in front of the bed., The cat is behind the bed.]
+  - [The cat is under the bed., The cat is in the bed., The cat is behind the bed., The cat is in front of the bed.]
   - 0
   - debajo de = under.
   - Gramática
-- - «La llave está dentro de la caja» se dice…
-  - [The key is behind the box., The key is under the box., The key is in the box., The key is next to the box.]
+- - «El perro está junto a la puerta» se dice…
+  - [The dog is in front of the door., The dog is on the door., The dog is in the door., The dog is next to the door.]
+  - 3
+  - junto a = next to.
+  - Gramática
+- - «La llave está detrás de la caja» se dice…
+  - [The key is next to the box., The key is on the box., The key is behind the box., The key is in the box.]
   - 2
+  - detrás de = behind.
+  - Gramática
+- - «El libro está detrás de la mesa» se dice…
+  - [The book is behind the table., The book is in the table., The book is under the table., The book is next to the table.]
+  - 0
+  - detrás de = behind.
+  - Gramática
+- - «La lámpara está sobre el sillón» se dice…
+  - [The lamp is behind the sofa., The lamp is in front of the sofa., The lamp is in the sofa., The lamp is on the sofa.]
+  - 3
+  - sobre = on.
+  - Gramática
+- - «El libro está junto a la mesa» se dice…
+  - [The book is on the table., The book is in front of the table., The book is behind the table., The book is next to the table.]
+  - 3
+  - junto a = next to.
+  - Gramática
+- - «La toalla está junto a la regadera» se dice…
+  - [The towel is in front of the shower., The towel is next to the shower., The towel is on the shower., The towel is in the shower.]
+  - 1
+  - junto a = next to.
+  - Gramática
+- - «La llave está dentro de la caja» se dice…
+  - [The key is on the box., The key is behind the box., The key is next to the box., The key is in the box.]
+  - 3
   - dentro de = in.
   - Gramática
 - - «El libro está sobre la mesa» se dice…
-  - [The book is behind the table., The book is on the table., The book is next to the table., The book is in front of the table.]
-  - 1
-  - sobre = on.
-  - Gramática
-- - «El gato está junto a la cama» se dice…
-  - [The cat is next to the bed., The cat is on the bed., The cat is in front of the bed., The cat is under the bed.]
-  - 0
-  - junto a = next to.
-  - Gramática
-- - «El libro está detrás de la mesa» se dice…
-  - [The book is behind the table., The book is next to the table., The book is in the table., The book is under the table.]
-  - 0
-  - detrás de = behind.
-  - Gramática
-- - «El perro está junto a la puerta» se dice…
-  - [The dog is in front of the door., The dog is next to the door., The dog is on the door., The dog is behind the door.]
-  - 1
-  - junto a = next to.
-  - Gramática
-- - «La lámpara está detrás del sillón» se dice…
-  - [The lamp is next to the sofa., The lamp is behind the sofa., The lamp is in the sofa., The lamp is under the sofa.]
-  - 1
-  - detrás de = behind.
-  - Gramática
-- - «La mochila está sobre la silla» se dice…
-  - [The backpack is on the chair., The backpack is in the chair., The backpack is next to the chair., The backpack is behind the chair.]
+  - [The book is on the table., The book is under the table., The book is in front of the table., The book is behind the table.]
   - 0
   - sobre = on.
-  - Gramática
-- - «La llave está detrás de la caja» se dice…
-  - [The key is under the box., The key is next to the box., The key is in the box., The key is behind the box.]
-  - 3
-  - detrás de = behind.
-  - Gramática
-- - «El libro está junto a la mesa» se dice…
-  - [The book is under the table., The book is behind the table., The book is in the table., The book is next to the table.]
-  - 3
-  - junto a = next to.
-  - Gramática
-- - «La mochila está debajo de la silla» se dice…
-  - [The backpack is under the chair., The backpack is in the chair., The backpack is on the chair., The backpack is behind the chair.]
-  - 0
-  - debajo de = under.
   - Gramática
 - - «La llave está junto a la caja» se dice…
-  - [The key is in front of the box., The key is behind the box., The key is in the box., The key is next to the box.]
-  - 3
+  - [The key is in the box., The key is under the box., The key is next to the box., The key is behind the box.]
+  - 2
   - junto a = next to.
   - Gramática
-- - «La lámpara está sobre el sillón» se dice…
-  - [The lamp is in the sofa., The lamp is on the sofa., The lamp is next to the sofa., The lamp is in front of the sofa.]
+- - «El perro está detrás de la puerta» se dice…
+  - [The dog is in the door., The dog is behind the door., The dog is next to the door., The dog is in front of the door.]
+  - 1
+  - detrás de = behind.
+  - Gramática
+- - «El celular está junto al refrigerador» se dice…
+  - [The phone is next to the fridge., The phone is on the fridge., The phone is in front of the fridge., The phone is under the fridge.]
+  - 0
+  - junto a = next to.
+  - Gramática
+- - «El celular está sobre el refrigerador» se dice…
+  - [The phone is on the fridge., The phone is next to the fridge., The phone is behind the fridge., The phone is under the fridge.]
+  - 0
+  - sobre = on.
+  - Gramática
+- - «La mochila está detrás de la silla» se dice…
+  - [The backpack is in front of the chair., The backpack is behind the chair., The backpack is on the chair., The backpack is next to the chair.]
+  - 1
+  - detrás de = behind.
+  - Gramática
+- - «El gato está sobre la cama» se dice…
+  - [The cat is next to the bed., The cat is on the bed., The cat is behind the bed., The cat is under the bed.]
   - 1
   - sobre = on.
   - Gramática
+- - «La mochila está junto a la silla» se dice…
+  - [The backpack is next to the chair., The backpack is on the chair., The backpack is behind the chair., The backpack is in the chair.]
+  - 0
+  - junto a = next to.
+  - Gramática
+- - «La llave está sobre la caja» se dice…
+  - [The key is under the box., The key is next to the box., The key is behind the box., The key is on the box.]
+  - 3
+  - sobre = on.
+  - Gramática
+- - «La lámpara está detrás del sillón» se dice…
+  - [The lamp is under the sofa., The lamp is next to the sofa., The lamp is in the sofa., The lamp is behind the sofa.]
+  - 3
+  - detrás de = behind.
+  - Gramática
+- - «La lámpara está junto al sillón» se dice…
+  - [The lamp is next to the sofa., The lamp is on the sofa., The lamp is under the sofa., The lamp is in the sofa.]
+  - 0
+  - junto a = next to.
+  - Gramática
+- - «La toalla está dentro de la regadera» se dice…
+  - [The towel is in front of the shower., The towel is next to the shower., The towel is behind the shower., The towel is in the shower.]
+  - 3
+  - dentro de = in.
+  - Gramática
+- - «La mochila está debajo de la silla» se dice…
+  - [The backpack is in the chair., The backpack is under the chair., The backpack is next to the chair., The backpack is in front of the chair.]
+  - 1
+  - debajo de = under.
+  - Gramática
+- - «El gato está junto a la cama» se dice…
+  - [The cat is in front of the bed., The cat is next to the bed., The cat is under the bed., The cat is behind the bed.]
+  - 1
+  - junto a = next to.
+  - Gramática
+- - «El celular está detrás del refrigerador» se dice…
+  - [The phone is under the fridge., The phone is next to the fridge., The phone is in the fridge., The phone is behind the fridge.]
+  - 3
+  - detrás de = behind.
+  - Gramática
 - - «La lámpara está enfrente del sillón» se dice…
-  - [The lamp is next to the sofa., The lamp is in front of the sofa., The lamp is under the sofa., The lamp is behind the sofa.]
+  - [The lamp is under the sofa., The lamp is in front of the sofa., The lamp is behind the sofa., The lamp is next to the sofa.]
   - 1
   - enfrente de = in front of.
   - Gramática
+- - «El celular está dentro del refrigerador» se dice…
+  - [The phone is in the fridge., The phone is under the fridge., The phone is on the fridge., The phone is next to the fridge.]
+  - 0
+  - dentro de = in.
+  - Gramática
 - - «El sillón está entre la mesa y la lámpara» se dice…
-  - [The sofa is behind of the table and the lamp., The sofa is among the table and the lamp., The sofa is next the table and the lamp., The sofa is between the table and the lamp.]
-  - 3
+  - [The sofa is behind of the table and the lamp., The sofa is between the table and the lamp., The sofa is among the table and the lamp., The sofa is next the table and the lamp.]
+  - 1
   - Entre dos cosas = between.
   - Gramática
 - - 'Completa: ___ books (aquí, cerca)'
-  - [Those, These, This, That]
-  - 1
-  - 'This/these: cerca; that/those: lejos. These y those son plurales.'
-  - Gramática
-- - 'Completa: ___ book (aquí, cerca)'
-  - [This, Those, That, These]
-  - 0
-  - 'This/these: cerca; that/those: lejos. These y those son plurales.'
-  - Gramática
-- - 'Completa: ___ house (allá, lejos)'
   - [Those, That, This, These]
-  - 1
-  - 'This/these: cerca; that/those: lejos. These y those son plurales.'
-  - Gramática
-- - 'Completa: ___ cars (allá, lejos)'
-  - [These, That, This, Those]
   - 3
   - 'This/these: cerca; that/those: lejos. These y those son plurales.'
   - Gramática
-- - 'Completa: ___ pen (en mi mano)'
+- - 'Completa: ___ book (aquí, cerca)'
   - [That, This, Those, These]
   - 1
   - 'This/these: cerca; that/those: lejos. These y those son plurales.'
   - Gramática
+- - 'Completa: ___ house (allá, lejos)'
+  - [These, That, This, Those]
+  - 1
+  - 'This/these: cerca; that/those: lejos. These y those son plurales.'
+  - Gramática
+- - 'Completa: ___ cars (allá, lejos)'
+  - [Those, This, These, That]
+  - 0
+  - 'This/these: cerca; that/those: lejos. These y those son plurales.'
+  - Gramática
+- - 'Completa: ___ pen (en mi mano)'
+  - [This, That, These, Those]
+  - 0
+  - 'This/these: cerca; that/those: lejos. These y those son plurales.'
+  - Gramática
 - - 'Completa: ___ mountains (a lo lejos)'
-  - [That, Those, This, These]
+  - [These, Those, This, That]
   - 1
   - 'This/these: cerca; that/those: lejos. These y those son plurales.'
   - Gramática
 - - 'Completa: ___ keys (aquí en la mesa)'
-  - [These, This, Those, That]
-  - 0
+  - [That, This, Those, These]
+  - 3
   - 'This/these: cerca; that/those: lejos. These y those son plurales.'
   - Gramática
 - - 'Completa: ___ girl (al otro lado de la calle)'
-  - [That, This, These, Those]
-  - 0
+  - [Those, That, This, These]
+  - 1
   - 'This/these: cerca; that/those: lejos. These y those son plurales.'
   - Gramática
 - - 'Completa: ___ shoes (los que traigo puestos)'
-  - [Those, These, This, That]
+  - [That, These, Those, This]
   - 1
   - 'This/these: cerca; that/those: lejos. These y those son plurales.'
   - Gramática
 - - 'Completa: ___ birds (en el cielo)'
-  - [That, This, These, Those]
-  - 3
+  - [Those, This, These, That]
+  - 0
   - 'This/these: cerca; that/those: lejos. These y those son plurales.'
   - Gramática
 - - 'Completa: ___ chair (aquí junto a mí)'
-  - [Those, This, That, These]
-  - 1
+  - [This, That, These, Those]
+  - 0
   - 'This/these: cerca; that/those: lejos. These y those son plurales.'
   - Gramática
 - - 'Completa: ___ building (allá, lejos)'
-  - [These, That, Those, This]
+  - [This, That, These, Those]
   - 1
   - 'This/these: cerca; that/those: lejos. These y those son plurales.'
   - Gramática
 - - ¿En qué parte de la casa está normalmente el refrigerador?
-  - [kitchen, garage, bedroom, living room]
-  - 0
+  - [garden, bedroom, living room, kitchen]
+  - 3
   - el refrigerador → kitchen.
   - Vocabulario
 - - ¿En qué parte de la casa está normalmente la cama?
-  - [bedroom, garage, garden, kitchen]
-  - 0
+  - [living room, kitchen, garage, bedroom]
+  - 3
   - la cama → bedroom.
   - Vocabulario
 - - ¿En qué parte de la casa está normalmente la regadera?
-  - [bedroom, bathroom, garage, kitchen]
-  - 1
+  - [bathroom, bedroom, living room, garden]
+  - 0
   - la regadera → bathroom.
   - Vocabulario
 - - ¿En qué parte de la casa está normalmente el sillón y la tele?
-  - [garden, kitchen, bathroom, living room]
+  - [kitchen, garage, bedroom, living room]
   - 3
   - el sillón y la tele → living room.
   - Vocabulario
 - - ¿En qué parte de la casa está normalmente el carro?
-  - [bathroom, kitchen, living room, garage]
-  - 3
+  - [bedroom, kitchen, garage, garden]
+  - 2
   - el carro → garage.
   - Vocabulario
 - - ¿En qué parte de la casa está normalmente las plantas y el pasto?
-  - [garden, bedroom, bathroom, garage]
-  - 0
+  - [bedroom, garden, garage, kitchen]
+  - 1
   - las plantas y el pasto → garden.
   - Vocabulario
 - - ¿En qué parte de la casa está normalmente el inodoro?
-  - [kitchen, garage, bedroom, bathroom]
-  - 3
+  - [bathroom, living room, garage, kitchen]
+  - 0
   - el inodoro → bathroom.
   - Vocabulario
 - - ¿En qué parte de la casa está normalmente la estufa?
-  - [bathroom, bedroom, kitchen, garden]
-  - 2
+  - [garden, living room, bathroom, kitchen]
+  - 3
   - la estufa → kitchen.
   - Vocabulario
 - - ¿En qué parte de la casa está normalmente la almohada?
-  - [bathroom, bedroom, garden, kitchen]
-  - 1
+  - [bedroom, garden, garage, kitchen]
+  - 0
   - la almohada → bedroom.
   - Vocabulario
 - - 'Lo contrario de «clean»:'
-  - [dirty, uncomfortable, tidy, small]
-  - 0
+  - [quiet, dirty, hot, dark]
+  - 1
   - clean ↔ dirty.
   - Vocabulario
 - - 'Lo contrario de «noisy»:'
-  - [cold, bright, open, quiet]
+  - [messy, small, cheap, quiet]
   - 3
   - noisy ↔ quiet.
   - Vocabulario
 - - 'Lo contrario de «cheap»:'
-  - [expensive, new, comfortable, dirty]
-  - 0
+  - [closed, tidy, expensive, dirty]
+  - 2
   - cheap ↔ expensive.
   - Vocabulario
 - - 'Lo contrario de «big»:'
-  - [dark, small, noisy, open]
-  - 1
+  - [cheap, dark, messy, small]
+  - 3
   - big ↔ small.
   - Vocabulario
 - - 'Lo contrario de «bright»:'
-  - [expensive, dirty, messy, dark]
-  - 3
+  - [quiet, dark, small, noisy]
+  - 1
   - bright ↔ dark.
   - Vocabulario
 - - 'Lo contrario de «tidy»:'
-  - [bright, dark, messy, closed]
-  - 2
+  - [messy, big, noisy, dark]
+  - 0
   - tidy ↔ messy.
   - Vocabulario
 - - 'Lo contrario de «old»:'
-  - [open, cheap, small, new]
-  - 3
+  - [clean, dark, new, hot]
+  - 2
   - old ↔ new.
   - Vocabulario
 - - 'Lo contrario de «comfortable»:'
-  - [noisy, uncomfortable, quiet, hot]
-  - 1
+  - [new, messy, dark, uncomfortable]
+  - 3
   - comfortable ↔ uncomfortable.
   - Vocabulario
 - - 'Lo contrario de «hot»:'
-  - [cold, dark, big, clean]
-  - 0
+  - [messy, open, noisy, cold]
+  - 3
   - hot ↔ cold.
   - Vocabulario
 - - 'Lo contrario de «open»:'
-  - [dark, comfortable, closed, hot]
-  - 2
+  - [big, closed, comfortable, clean]
+  - 1
   - open ↔ closed.
   - Vocabulario
 - - ¿Cuál está bien?
@@ -541,63 +541,63 @@ preguntas:
   - Hay + plural = there are + sustantivo en plural.
   - Gramática
 - - ¿Cuál está bien?
-  - ['How many bedroom are there?', 'How much bedrooms are there?', 'How many bedrooms there are?', 'How many bedrooms are there?']
-  - 3
+  - ['How many bedrooms are there?', 'How much bedrooms are there?', 'How many bedrooms there are?', 'How many bedroom are there?']
+  - 0
   - How many + plural + are there?
   - Gramática
 - - ¿Cuál está bien?
-  - ['Are there a balcony?', 'Is there a balcony?', 'There is a balcony?', 'Is a balcony there is?']
+  - ['Is a balcony there is?', 'Is there a balcony?', 'Are there a balcony?', 'There is a balcony?']
   - 1
   - 'Pregunta: Is there + singular?'
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [the under is cat the bed, the cat the is bed under, the is cat under bed the, the cat is under the bed]
+  - [the is cat under bed the, the under is cat the bed, the cat the is bed under, the cat is under the bed]
   - 3
   - 'The cat is under the bed. Under: debajo de.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [the lamp is next to the sofa, the lamp next is to sofa the, the lamp next is the sofa to, the is lamp to the next sofa]
-  - 0
+  - [the lamp next is to sofa the, the lamp is next to the sofa, the is lamp next the to sofa, the is lamp next the sofa to]
+  - 1
   - 'The lamp is next to the sofa. Next to: junto a.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [my bright bedroom and is comfortable, my bedroom is bright and comfortable, my bedroom is comfortable and bright, my bedroom bright is comfortable and]
-  - 1
+  - [my bedroom bright is comfortable and, my bright bedroom and is comfortable, my is bedroom bright comfortable and, my bedroom is bright and comfortable]
+  - 3
   - My bedroom is bright and comfortable. To be + adjetivos para describir.
   - Oraciones
 - - ¿Qué significa «kitchen»?
-  - [plato, junto a, entender, cocina]
-  - 3
+  - [plato, cocina, entender, junto a]
+  - 1
   - kitchen = cocina.
   - Vocabulario
 - - ¿Cómo se dice «cocina» en inglés?
-  - [tennis, kitchen, farmer, ninth]
-  - 1
+  - [kitchen, farmer, tennis, ninth]
+  - 0
   - cocina = kitchen.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cocina)
-  - [kytchen, kitchun, kicthen, kitchen]
-  - 3
+  - [kitchen, ktichen, kitshen, kotchen]
+  - 0
   - Se escribe kitchen.
   - Ortografía
 - - ¿Qué letra falta? kitch_n (cocina)
-  - [y, e, f, i]
-  - 1
+  - [i, f, y, e]
+  - 3
   - Se escribe kitchen.
   - Ortografía
 - - ¿Qué significa «bedroom»?
-  - [recámara, zanahoria, nariz, manzana]
-  - 0
+  - [nariz, zanahoria, manzana, recámara]
+  - 3
   - bedroom = recámara.
   - Vocabulario
 - - ¿Cómo se dice «recámara» en inglés?
-  - [bedroom, boxing, sink, jeans]
+  - [bedroom, sink, boxing, jeans]
   - 0
   - recámara = bedroom.
   - Vocabulario
 - - ¿Cuál está bien escrita? (recámara)
-  - [bedruom, bedroam, bedorom, bedroom]
-  - 3
+  - [bedruom, budroom, bedroom, berdoom]
+  - 2
   - Se escribe bedroom.
   - Ortografía
 - - ¿Qué letra falta? bedro_m (recámara)
@@ -606,92 +606,92 @@ preguntas:
   - Se escribe bedroom.
   - Ortografía
 - - ¿Qué significa «bathroom»?
-  - [baño, soltero, dentista, pierna]
-  - 0
+  - [dentista, baño, pierna, soltero]
+  - 1
   - bathroom = baño.
   - Vocabulario
 - - ¿Cómo se dice «baño» en inglés?
-  - [shirt, arrive, bathroom, potato]
-  - 2
+  - [bathroom, potato, shirt, arrive]
+  - 0
   - baño = bathroom.
   - Vocabulario
 - - ¿Cuál está bien escrita? (baño)
-  - [vathroom, bathrroom, bathraom, bathroom]
+  - [bothroom, bithroom, batthroom, bathroom]
   - 3
   - Se escribe bathroom.
   - Ortografía
 - - ¿Qué letra falta? ba_hroom (baño)
-  - [y, t, g, n]
+  - [n, t, g, y]
   - 1
   - Se escribe bathroom.
   - Ortografía
 - - ¿Qué significa «living room»?
-  - [sala, ventana, qué tan seguido, tercero]
-  - 0
+  - [qué tan seguido, sala, tercero, ventana]
+  - 1
   - living room = sala.
   - Vocabulario
 - - ¿Cómo se dice «sala» en inglés?
-  - [finish, orange, window, living room]
-  - 3
+  - [orange, living room, finish, window]
+  - 1
   - sala = living room.
   - Vocabulario
 - - ¿Qué significa «garden»?
-  - [tenis, jardín, ingeniero, leche]
+  - [leche, jardín, ingeniero, tenis]
   - 1
   - garden = jardín.
   - Vocabulario
 - - ¿Cómo se dice «jardín» en inglés?
-  - [aunt, garden, stove, breakfast]
-  - 1
+  - [aunt, breakfast, garden, stove]
+  - 2
   - jardín = garden.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🏡
-  - [shower, garden, house, door]
+  - [door, garden, house, shower]
   - 1
   - 🏡 = garden (jardín).
   - Vocabulario
 - - ¿Cuál está bien escrita? (jardín)
-  - [gardne, garden, gerden, graden]
-  - 1
+  - [garden, gardon, gardne, gardan]
+  - 0
   - Se escribe garden.
   - Ortografía
 - - ¿Qué letra falta? ga_den (jardín)
-  - [y, e, r, o]
+  - [e, y, r, o]
   - 2
   - Se escribe garden.
   - Ortografía
 - - ¿Qué significa «garage»?
-  - [cumpleaños, cochera, estufa, vestido]
-  - 1
+  - [cochera, estufa, vestido, cumpleaños]
+  - 0
   - garage = cochera.
   - Vocabulario
 - - ¿Cómo se dice «cochera» en inglés?
-  - [garage, sofa, fish, bathroom]
+  - [garage, bathroom, fish, sofa]
   - 0
   - cochera = garage.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cochera)
-  - [garagge, gaarge, garage, garaeg]
-  - 2
+  - [gaarge, garage, garige, gargae]
+  - 1
   - Se escribe garage.
   - Ortografía
 - - ¿Qué letra falta? g_rage (cochera)
-  - [a, c, v, y]
-  - 0
+  - [y, c, v, a]
+  - 3
   - Se escribe garage.
   - Ortografía
 - - ¿Qué significa «bed»?
-  - [cama, papa, ingeniero, estudiar]
-  - 0
+  - [estudiar, cama, ingeniero, papa]
+  - 1
   - bed = cama.
   - Vocabulario
 - - ¿Cómo se dice «cama» en inglés?
-  - [eighth, bed, single, basketball]
-  - 1
+  - [eighth, single, basketball, bed]
+  - 3
   - cama = bed.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🛏️
-  - [garden, window, bathtub, bed]
+  - [window, bathtub, garden, bed]
   - 3
   - 🛏️ = bed (cama).
   - Vocabulario
@@ -701,358 +701,358 @@ preguntas:
   - pillow = almohada.
   - Vocabulario
 - - ¿Cómo se dice «almohada» en inglés?
-  - [bed, second, door, pillow]
-  - 3
+  - [bed, second, pillow, door]
+  - 2
   - almohada = pillow.
   - Vocabulario
 - - ¿Cuál está bien escrita? (almohada)
-  - [pilluw, plilow, pilolw, pillow]
-  - 3
-  - Se escribe pillow.
-  - Ortografía
-- - ¿Qué letra falta? pi_low (almohada)
-  - [p, l, k, b]
+  - [pilolw, pillow, pilliw, plilow]
   - 1
   - Se escribe pillow.
   - Ortografía
+- - ¿Qué letra falta? pi_low (almohada)
+  - [k, p, b, l]
+  - 3
+  - Se escribe pillow.
+  - Ortografía
 - - ¿Qué significa «lamp»?
-  - [mono, tía, lámpara, feliz]
+  - [tía, mono, lámpara, feliz]
   - 2
   - lamp = lámpara.
   - Vocabulario
 - - ¿Cómo se dice «lámpara» en inglés?
-  - [potato, lamp, egg, Japanese]
-  - 1
+  - [egg, potato, lamp, Japanese]
+  - 2
   - lámpara = lamp.
   - Vocabulario
 - - ¿Qué es esto en inglés? 💡
-  - [garden, window, shower, lamp]
+  - [window, garden, shower, lamp]
   - 3
   - 💡 = lamp (lámpara).
   - Vocabulario
 - - ¿Cuál está bien escrita? (lámpara)
-  - [lmap, lemp, lamp, lammp]
-  - 2
+  - [lomp, lapm, lammp, lamp]
+  - 3
   - Se escribe lamp.
   - Ortografía
 - - ¿Qué letra falta? la_p (lámpara)
-  - [n, k, m, w]
+  - [w, k, m, n]
   - 2
   - Se escribe lamp.
   - Ortografía
 - - ¿Qué significa «sofa»?
-  - [cama, cuchillo, junto a, sillón]
-  - 3
+  - [junto a, cuchillo, sillón, cama]
+  - 2
   - sofa = sillón.
   - Vocabulario
 - - ¿Cómo se dice «sillón» en inglés?
-  - [grandmother, twentieth, dinner, sofa]
-  - 3
+  - [sofa, grandmother, twentieth, dinner]
+  - 0
   - sillón = sofa.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🛋️
-  - [bed, shower, sofa, toilet]
-  - 2
+  - [toilet, bed, shower, sofa]
+  - 3
   - 🛋️ = sofa (sillón).
   - Vocabulario
 - - ¿Cuál está bien escrita? (sillón)
-  - [soffa, soaf, sofa, sifa]
-  - 2
+  - [soffa, sfoa, sefa, sofa]
+  - 3
   - Se escribe sofa.
   - Ortografía
 - - ¿Qué letra falta? sof_ (sillón)
-  - [a, k, w, u]
-  - 0
+  - [w, a, k, u]
+  - 1
   - Se escribe sofa.
   - Ortografía
 - - ¿Qué significa «mirror»?
-  - [leche, perico, abogado, espejo]
-  - 3
+  - [espejo, abogado, perico, leche]
+  - 0
   - mirror = espejo.
   - Vocabulario
 - - ¿Cómo se dice «espejo» en inglés?
-  - [spicy, dirty, bed, mirror]
-  - 3
+  - [bed, dirty, mirror, spicy]
+  - 2
   - espejo = mirror.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🪞
-  - [shower, mirror, lamp, toilet]
-  - 1
+  - [toilet, shower, lamp, mirror]
+  - 3
   - 🪞 = mirror (espejo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (espejo)
-  - [mirror, mirrro, miror, mriror]
-  - 0
+  - [mriror, myrror, mirrar, mirror]
+  - 3
   - Se escribe mirror.
   - Ortografía
 - - ¿Qué letra falta? mir_or (espejo)
-  - [d, n, r, c]
-  - 2
+  - [r, d, n, c]
+  - 0
   - Se escribe mirror.
   - Ortografía
 - - ¿Qué significa «shower»?
-  - [fregadero, cocinero, picante, regadera]
-  - 3
+  - [regadera, picante, cocinero, fregadero]
+  - 0
   - shower = regadera.
   - Vocabulario
 - - ¿Cómo se dice «regadera» en inglés?
-  - [them, teacher, glasses, shower]
-  - 3
+  - [shower, teacher, glasses, them]
+  - 0
   - regadera = shower.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🚿
-  - [shower, house, garden, lamp]
-  - 0
+  - [house, shower, garden, lamp]
+  - 1
   - 🚿 = shower (regadera).
   - Vocabulario
 - - ¿Cuál está bien escrita? (regadera)
-  - [shower, showir, shawer, showwer]
-  - 0
+  - [showre, shower, showor, showwer]
+  - 1
   - Se escribe shower.
   - Ortografía
 - - ¿Qué letra falta? show_r (regadera)
-  - [e, k, i, p]
-  - 0
+  - [k, i, p, e]
+  - 3
   - Se escribe shower.
   - Ortografía
 - - ¿Qué significa «bathtub»?
-  - [historia, tina, sucio, cuchara]
-  - 1
+  - [sucio, historia, cuchara, tina]
+  - 3
   - bathtub = tina.
   - Vocabulario
 - - ¿Cómo se dice «tina» en inglés?
-  - [finish, bathtub, lamp, apple]
-  - 1
+  - [lamp, finish, apple, bathtub]
+  - 3
   - tina = bathtub.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🛁
-  - [mirror, shower, lamp, bathtub]
-  - 3
+  - [bathtub, shower, mirror, lamp]
+  - 0
   - 🛁 = bathtub (tina).
   - Vocabulario
 - - ¿Cuál está bien escrita? (tina)
-  - [btahtub, bathttub, bahttub, bathtub]
-  - 3
+  - [bathtub, bahttub, bathteb, bathutb]
+  - 0
   - Se escribe bathtub.
   - Ortografía
 - - ¿Qué letra falta? bathtu_ (tina)
-  - [c, t, d, b]
-  - 3
+  - [b, t, d, c]
+  - 0
   - Se escribe bathtub.
   - Ortografía
 - - ¿Qué significa «toilet»?
-  - [inodoro, música, café, cumpleaños]
+  - [inodoro, café, cumpleaños, música]
   - 0
   - toilet = inodoro.
   - Vocabulario
 - - ¿Cómo se dice «inodoro» en inglés?
-  - [toilet, first, towel, tennis]
-  - 0
+  - [tennis, towel, toilet, first]
+  - 2
   - inodoro = toilet.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🚽
-  - [toilet, key, shower, window]
-  - 0
+  - [window, shower, toilet, key]
+  - 2
   - 🚽 = toilet (inodoro).
   - Vocabulario
 - - ¿Cuál está bien escrita? (inodoro)
-  - [toilet, teilet, tailet, toilat]
-  - 0
-  - Se escribe toilet.
-  - Ortografía
-- - ¿Qué letra falta? toil_t (inodoro)
-  - [p, o, e, w]
+  - [toulet, tiilet, toilet, toylet]
   - 2
   - Se escribe toilet.
   - Ortografía
+- - ¿Qué letra falta? toil_t (inodoro)
+  - [w, o, p, e]
+  - 3
+  - Se escribe toilet.
+  - Ortografía
 - - ¿Qué significa «towel»?
-  - [mexicano, cena, toalla, biología]
+  - [biología, cena, toalla, mexicano]
   - 2
   - towel = toalla.
   - Vocabulario
 - - ¿Cómo se dice «toalla» en inglés?
-  - [fork, soap, towel, waiter]
-  - 2
+  - [waiter, fork, soap, towel]
+  - 3
   - toalla = towel.
   - Vocabulario
 - - ¿Cuál está bien escrita? (toalla)
-  - [toewl, towle, towal, towel]
-  - 3
-  - Se escribe towel.
-  - Ortografía
-- - ¿Qué letra falta? tow_l (toalla)
-  - [c, a, e, l]
+  - [tiwel, tawel, towel, towal]
   - 2
   - Se escribe towel.
   - Ortografía
+- - ¿Qué letra falta? tow_l (toalla)
+  - [c, e, a, l]
+  - 1
+  - Se escribe towel.
+  - Ortografía
 - - ¿Qué significa «fridge»?
-  - [fútbol, nariz, cabeza, refrigerador]
+  - [fútbol, cabeza, nariz, refrigerador]
   - 3
   - fridge = refrigerador.
   - Vocabulario
 - - ¿Cómo se dice «refrigerador» en inglés?
-  - [address, carrot, fridge, horse]
-  - 2
+  - [fridge, horse, address, carrot]
+  - 0
   - refrigerador = fridge.
   - Vocabulario
 - - ¿Cuál está bien escrita? (refrigerador)
-  - [frdige, fridge, frydge, fridgge]
+  - [frudge, fridge, friddge, fredge]
   - 1
   - Se escribe fridge.
   - Ortografía
 - - ¿Qué letra falta? fridg_ (refrigerador)
-  - [u, d, r, e]
-  - 3
+  - [u, d, e, r]
+  - 2
   - Se escribe fridge.
   - Ortografía
 - - ¿Qué significa «stove»?
-  - [estufa, ventana, tenedor, lentes]
-  - 0
+  - [ventana, lentes, estufa, tenedor]
+  - 2
   - stove = estufa.
   - Vocabulario
 - - ¿Cómo se dice «estufa» en inglés?
-  - [egg, stove, doctor, history]
+  - [doctor, stove, egg, history]
   - 1
   - estufa = stove.
   - Vocabulario
 - - ¿Cuál está bien escrita? (estufa)
-  - [stuve, stvoe, stove, ctove]
-  - 2
+  - [stov, stobe, stoev, stove]
+  - 3
   - Se escribe stove.
   - Ortografía
 - - ¿Qué letra falta? sto_e (estufa)
-  - [c, f, v, y]
+  - [y, c, v, f]
   - 2
   - Se escribe stove.
   - Ortografía
 - - ¿Qué significa «sink»?
-  - [japonés, fregadero, estufa, leche]
+  - [estufa, fregadero, leche, japonés]
   - 1
   - sink = fregadero.
   - Vocabulario
 - - ¿Cómo se dice «fregadero» en inglés?
-  - [horse, single, them, sink]
-  - 3
+  - [sink, them, horse, single]
+  - 0
   - fregadero = sink.
   - Vocabulario
 - - ¿Cuál está bien escrita? (fregadero)
-  - [sinc, sonk, sink, sinnk]
+  - [senk, snik, sink, sikn]
   - 2
   - Se escribe sink.
   - Ortografía
 - - ¿Qué letra falta? sin_ (fregadero)
-  - [b, k, l, p]
-  - 1
+  - [k, b, p, l]
+  - 0
   - Se escribe sink.
   - Ortografía
 - - ¿Qué significa «cupboard»?
-  - [alacena, historia, Canadá, cocinero]
-  - 0
+  - [historia, cocinero, alacena, Canadá]
+  - 2
   - cupboard = alacena.
   - Vocabulario
 - - ¿Cómo se dice «alacena» en inglés?
-  - [uncle, head, cupboard, chicken]
-  - 2
+  - [chicken, cupboard, uncle, head]
+  - 1
   - alacena = cupboard.
   - Vocabulario
 - - ¿Cuál está bien escrita? (alacena)
-  - [cupboard, cupbourd, cupboadr, copboard]
-  - 0
+  - [cupboord, cupvoard, cupborad, cupboard]
+  - 3
   - Se escribe cupboard.
   - Ortografía
 - - ¿Qué letra falta? cupb_ard (alacena)
-  - [e, r, o, h]
-  - 2
+  - [o, h, e, r]
+  - 0
   - Se escribe cupboard.
   - Ortografía
 - - ¿Qué significa «curtains»?
-  - [café, cortinas, me (objeto), hermana]
-  - 1
+  - [me (objeto), café, cortinas, hermana]
+  - 2
   - curtains = cortinas.
   - Vocabulario
 - - ¿Cómo se dice «cortinas» en inglés?
-  - [guitar, sweet, under, curtains]
-  - 3
+  - [under, curtains, sweet, guitar]
+  - 1
   - cortinas = curtains.
   - Vocabulario
 - - ¿Cuál está bien escrita? (cortinas)
-  - [curtains, curtainns, curtaens, curtians]
-  - 0
+  - [curtoins, curtaons, curttains, curtains]
+  - 3
   - Se escribe curtains.
   - Ortografía
 - - ¿Qué letra falta? cur_ains (cortinas)
-  - [e, h, t, y]
+  - [h, y, t, e]
   - 2
   - Se escribe curtains.
   - Ortografía
 - - ¿Qué significa «door»?
-  - [perico, puerta, 'los, las (objeto)', pescado]
-  - 1
+  - ['los, las (objeto)', perico, puerta, pescado]
+  - 2
   - door = puerta.
   - Vocabulario
 - - ¿Cómo se dice «puerta» en inglés?
-  - [bread, clean, teacher, door]
-  - 3
+  - [door, teacher, clean, bread]
+  - 0
   - puerta = door.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🚪
-  - [house, shower, door, toilet]
+  - [shower, toilet, door, house]
   - 2
   - 🚪 = door (puerta).
   - Vocabulario
 - - ¿Cuál está bien escrita? (puerta)
-  - [dior, deor, door, doar]
+  - [deor, doro, door, dur]
   - 2
   - Se escribe door.
   - Ortografía
 - - ¿Qué letra falta? doo_ (puerta)
-  - [r, y, t, v]
+  - [r, t, y, v]
   - 0
   - Se escribe door.
   - Ortografía
 - - ¿Qué significa «window»?
-  - [zanahoria, cama, ventana, cocinero]
+  - [cama, zanahoria, ventana, cocinero]
   - 2
   - window = ventana.
   - Vocabulario
 - - ¿Cómo se dice «ventana» en inglés?
-  - [history, shirt, window, banana]
-  - 2
+  - [banana, shirt, history, window]
+  - 3
   - ventana = window.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🪟
-  - [window, bed, house, garden]
-  - 0
+  - [garden, house, window, bed]
+  - 2
   - 🪟 = window (ventana).
   - Vocabulario
 - - ¿Cuál está bien escrita? (ventana)
-  - [windiw, wandow, window, wnidow]
-  - 2
-  - Se escribe window.
-  - Ortografía
-- - ¿Qué letra falta? win_ow (ventana)
-  - [i, l, u, d]
+  - [winndow, windaw, windew, window]
   - 3
   - Se escribe window.
   - Ortografía
+- - ¿Qué letra falta? win_ow (ventana)
+  - [d, l, i, u]
+  - 0
+  - Se escribe window.
+  - Ortografía
 - - ¿Qué significa «house»?
-  - [espejo, fresa, casa, salir]
-  - 2
+  - [casa, espejo, fresa, salir]
+  - 0
   - house = casa.
   - Vocabulario
 - - ¿Cómo se dice «casa» en inglés?
-  - [garden, dinner, single, house]
+  - [garden, single, dinner, house]
   - 3
   - casa = house.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🏠
-  - [house, mirror, bathtub, garden]
+  - [house, mirror, garden, bathtub]
   - 0
   - 🏠 = house (casa).
   - Vocabulario
 - - ¿Cuál está bien escrita? (casa)
-  - [house, hiuse, huuse, huose]
-  - 0
+  - [hiuse, hoose, hous, house]
+  - 3
   - Se escribe house.
   - Ortografía
 - - ¿Qué letra falta? h_use (casa)
@@ -1061,168 +1061,168 @@ preguntas:
   - Se escribe house.
   - Ortografía
 - - ¿Qué significa «key»?
-  - [llave, vestido, cumpleaños, cortinas]
-  - 0
+  - [vestido, cumpleaños, llave, cortinas]
+  - 2
   - key = llave.
   - Vocabulario
 - - ¿Cómo se dice «llave» en inglés?
-  - [fork, teacher, glasses, key]
-  - 3
+  - [glasses, teacher, key, fork]
+  - 2
   - llave = key.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🔑
-  - [bed, lamp, bathtub, key]
-  - 3
+  - [bathtub, key, lamp, bed]
+  - 1
   - 🔑 = key (llave).
   - Vocabulario
 - - ¿Qué significa «under»?
-  - [hermana, caballo, debajo de, rizado]
-  - 2
+  - [hermana, debajo de, rizado, caballo]
+  - 1
   - under = debajo de.
   - Vocabulario
 - - ¿Cómo se dice «debajo de» en inglés?
-  - [third, bedroom, under, understand]
-  - 2
+  - [bedroom, under, third, understand]
+  - 1
   - debajo de = under.
   - Vocabulario
 - - ¿Cuál está bien escrita? (debajo de)
-  - [undre, under, undder, unedr]
+  - [unedr, under, udner, undder]
   - 1
   - Se escribe under.
   - Ortografía
 - - ¿Qué letra falta? un_er (debajo de)
-  - [b, d, r, o]
-  - 1
+  - [d, b, o, r]
+  - 0
   - Se escribe under.
   - Ortografía
 - - ¿Qué significa «behind»?
-  - [ventana, detrás de, calcetines, pescado]
-  - 1
+  - [pescado, ventana, calcetines, detrás de]
+  - 3
   - behind = detrás de.
   - Vocabulario
 - - ¿Cómo se dice «detrás de» en inglés?
-  - [fork, behind, nurse, dentist]
+  - [fork, behind, dentist, nurse]
   - 1
   - detrás de = behind.
   - Vocabulario
 - - ¿Cuál está bien escrita? (detrás de)
-  - [behind, behynd, behend, behond]
-  - 0
+  - [bahind, behinnd, behnid, behind]
+  - 3
   - Se escribe behind.
   - Ortografía
 - - ¿Qué letra falta? b_hind (detrás de)
-  - [m, y, o, e]
-  - 3
+  - [y, e, o, m]
+  - 1
   - Se escribe behind.
   - Ortografía
 - - ¿Qué significa «between»?
-  - [papá, entre, biología, tenis]
-  - 1
+  - [biología, papá, entre, tenis]
+  - 2
   - between = entre.
   - Vocabulario
 - - ¿Cómo se dice «entre» en inglés?
-  - [study, behind, mouth, between]
-  - 3
+  - [between, mouth, study, behind]
+  - 0
   - entre = between.
   - Vocabulario
 - - ¿Cuál está bien escrita? (entre)
-  - [betewen, between, betweun, betwuen]
-  - 1
+  - [between, betweun, bettween, batween]
+  - 0
   - Se escribe between.
   - Ortografía
 - - ¿Qué letra falta? betwee_ (entre)
-  - [i, y, n, k]
+  - [y, i, n, k]
   - 2
   - Se escribe between.
   - Ortografía
 - - ¿Qué significa «next to»?
-  - [junto a, perro, natación, segundo]
-  - 0
+  - [segundo, natación, perro, junto a]
+  - 3
   - next to = junto a.
   - Vocabulario
 - - ¿Cómo se dice «junto a» en inglés?
-  - [next to, toothbrush, socks, water]
-  - 0
+  - [socks, toothbrush, next to, water]
+  - 2
   - junto a = next to.
   - Vocabulario
 - - ¿Qué significa «clean»?
-  - [enojado, entre, limpio, zanahoria]
-  - 2
+  - [zanahoria, entre, enojado, limpio]
+  - 3
   - clean = limpio.
   - Vocabulario
 - - ¿Cómo se dice «limpio» en inglés?
-  - [basketball, them, sofa, clean]
-  - 3
+  - [basketball, clean, them, sofa]
+  - 1
   - limpio = clean.
   - Vocabulario
 - - ¿Cuál está bien escrita? (limpio)
-  - [clein, celan, clean, cloan]
+  - [clein, cleon, clean, slean]
   - 2
   - Se escribe clean.
   - Ortografía
 - - ¿Qué letra falta? cl_an (limpio)
-  - [u, w, s, e]
-  - 3
+  - [e, u, s, w]
+  - 0
   - Se escribe clean.
   - Ortografía
 - - ¿Qué significa «dirty»?
-  - [primo, sucio, cuchillo, detrás de]
-  - 1
+  - [sucio, primo, cuchillo, detrás de]
+  - 0
   - dirty = sucio.
   - Vocabulario
 - - ¿Cómo se dice «sucio» en inglés?
-  - [strawberry, listen, dirty, grandmother]
-  - 2
+  - [grandmother, listen, strawberry, dirty]
+  - 3
   - sucio = dirty.
   - Vocabulario
 - - ¿Cuál está bien escrita? (sucio)
-  - [dirty, dyrty, durty, derty]
-  - 0
+  - [dirti, darty, dirty, dyrty]
+  - 2
   - Se escribe dirty.
   - Ortografía
 - - ¿Qué letra falta? dirt_ (sucio)
-  - [y, a, n, h]
+  - [y, h, a, n]
   - 0
   - Se escribe dirty.
   - Ortografía
 - - ¿Qué significa «noisy»?
-  - [cuchara, soltero, abogado, ruidoso]
-  - 3
+  - [cuchara, abogado, ruidoso, soltero]
+  - 2
   - noisy = ruidoso.
   - Vocabulario
 - - ¿Cómo se dice «ruidoso» en inglés?
-  - [them, father, noisy, happy]
-  - 2
+  - [happy, noisy, them, father]
+  - 1
   - ruidoso = noisy.
   - Vocabulario
 - - ¿Cuál está bien escrita? (ruidoso)
-  - [noisy, naisy, niisy, noosy]
-  - 0
+  - [noesy, noisy, nosiy, naisy]
+  - 1
   - Se escribe noisy.
   - Ortografía
 - - ¿Qué letra falta? nois_ (ruidoso)
-  - [v, g, y, m]
-  - 2
+  - [g, m, v, y]
+  - 3
   - Se escribe noisy.
   - Ortografía
 - - ¿Qué significa «cheap»?
-  - [me (objeto), barato, terminar, plato]
-  - 1
+  - [barato, terminar, plato, me (objeto)]
+  - 0
   - cheap = barato.
   - Vocabulario
 - - ¿Cómo se dice «barato» en inglés?
-  - [bathroom, cheap, chemistry, aunt]
-  - 1
+  - [aunt, chemistry, cheap, bathroom]
+  - 2
   - barato = cheap.
   - Vocabulario
 - - ¿Cuál está bien escrita? (barato)
-  - [chiap, cheop, chheap, cheap]
-  - 3
+  - [cheap, cehap, cheip, choap]
+  - 0
   - Se escribe cheap.
   - Ortografía
 - - ¿Qué letra falta? chea_ (barato)
-  - [p, s, e, v]
-  - 0
+  - [s, p, v, e]
+  - 1
   - Se escribe cheap.
   - Ortografía
 vof:
@@ -1236,20 +1236,20 @@ vof:
 - [Room solo significa cuarto., false, 'También es espacio: There''s no room in the car.']
 - [This is Ben al teléfono significa «habla Ben»., true, Así te presentas por teléfono.]
 - [Cheap significa caro., false, Cheap es barato; expensive es caro.]
-- [Se dice «There is three bedrooms»., false, Se dice There are three bedrooms.]
 - [Se dice «There is a lot of books»., false, Se dice There are a lot of books.]
-- [Se dice «There is five windows»., false, Se dice There are five windows.]
-- [Se dice «There are some water»., false, Se dice There is some water.]
-- [Se dice «There are some milk»., false, Se dice There is some milk.]
-- [Se dice «There is some cups»., false, Se dice There are some cups.]
+- [Se dice «There are a lamp»., false, Se dice There is a lamp.]
 - [Se dice «There are a TV»., false, Se dice There is a TV.]
-- [Se dice «There is two bathrooms»., false, Se dice There are two bathrooms.]
-- [«The dog is next to the door» significa «el perro está junto a la puerta»., true, next to = junto a.]
-- [«The key is behind the box» significa «la llave está detrás de la caja»., true, behind = detrás de.]
-- [«The backpack is under the chair» significa «la mochila está debajo de la silla»., true, under = debajo de.]
-- [«The lamp is behind the sofa» significa «la lámpara está detrás de el sillón»., true, behind = detrás de.]
-- [«The book is under the table» significa «el libro está debajo de la mesa»., true, under = debajo de.]
-- [«The key is in the box» significa «la llave está dentro de la caja»., true, in = dentro de.]
+- [Se dice «There are an old mirror»., false, Se dice There is an old mirror.]
+- [Se dice «There are a sofa»., false, Se dice There is a sofa.]
+- [Se dice «There are some milk»., false, Se dice There is some milk.]
+- [Se dice «There are some water»., false, Se dice There is some water.]
+- [Se dice «There are a key on the table»., false, Se dice There is a key on the table.]
+- [«The dog is behind the door» significa «el perro está detrás de la puerta»., true, behind = detrás de.]
+- [«The backpack is on the chair» significa «la mochila está sobre la silla»., true, on = sobre.]
+- [«The cat is next to the bed» significa «el gato está junto a la cama»., true, next to = junto a.]
+- [«The backpack is next to the chair» significa «la mochila está junto a la silla»., true, next to = junto a.]
+- [«The book is behind the table» significa «el libro está detrás de la mesa»., true, behind = detrás de.]
+- [«The cat is on the bed» significa «el gato está sobre la cama»., true, on = sobre.]
 - [These es el plural de this., true, this → these; that → those.]
 - [Those se usa para cosas que están cerca., false, 'Those = aquellos (lejos). Para cerca: these.']
 - ['En preguntas se usa any: Are there any chairs?', true, Any en preguntas y negativas.]

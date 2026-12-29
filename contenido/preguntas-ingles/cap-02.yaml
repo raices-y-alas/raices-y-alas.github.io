@@ -55,634 +55,634 @@ preguntas:
   - 1
   - En el estado civil, single es soltero.
   - Gramática
-- - 'Completa: It ___ happy today.'
-  - [be, is, are, am]
-  - 1
-  - 'Con It se usa is: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: You ___ happy today.'
-  - [be, am, is, are]
-  - 3
-  - 'Con You se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: She ___ at home.'
-  - [am, are, is, be]
-  - 2
-  - 'Con She se usa is: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: They ___ in the classroom.'
-  - [be, is, am, are]
-  - 3
-  - 'Con They se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: It ___ very tired.'
-  - [be, am, is, are]
-  - 2
-  - 'Con It se usa is: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: They ___ thirsty.'
-  - [are, is, am, be]
-  - 0
-  - 'Con They se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: My cousins ___ at home.'
-  - [am, are, is, be]
-  - 1
-  - 'Con My cousins se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: My cousins ___ very tired.'
+- - 'Completa: The students ___ happy today.'
   - [am, be, is, are]
   - 3
-  - 'Con My cousins se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: My mother ___ in the classroom.'
-  - [be, am, is, are]
-  - 2
-  - 'Con My mother se usa is: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: The students ___ in the kitchen.'
-  - [is, be, are, am]
-  - 2
   - 'Con The students se usa are: I am, you/we/they are, he/she/it is.'
   - Gramática
-- - 'Completa: We ___ at the park.'
+- - 'Completa: It ___ happy today.'
+  - [are, am, be, is]
+  - 3
+  - 'Con It se usa is: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: She ___ hungry.'
+  - [be, am, are, is]
+  - 3
+  - 'Con She se usa is: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: Our parents ___ in the classroom.'
+  - [are, is, be, am]
+  - 0
+  - 'Con Our parents se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: It ___ very tired.'
+  - [are, am, is, be]
+  - 2
+  - 'Con It se usa is: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: Ana ___ at the park.'
+  - [be, are, is, am]
+  - 2
+  - 'Con Ana se usa is: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: My cousins ___ hungry.'
+  - [are, am, be, is]
+  - 0
+  - 'Con My cousins se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: The teacher ___ late again.'
+  - [be, am, are, is]
+  - 3
+  - 'Con The teacher se usa is: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: It ___ late again.'
   - [is, are, be, am]
+  - 0
+  - 'Con It se usa is: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: You ___ from Mexico.'
+  - [is, be, are, am]
+  - 2
+  - 'Con You se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: I ___ in the kitchen.'
+  - [am, be, are, is]
+  - 0
+  - 'Con I se usa am: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: We ___ at home.'
+  - [is, are, am, be]
   - 1
   - 'Con We se usa are: I am, you/we/they are, he/she/it is.'
   - Gramática
 - - 'Completa: The students ___ at home.'
-  - [are, am, is, be]
-  - 0
-  - 'Con The students se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: The teacher ___ very nice.'
-  - [is, are, be, am]
-  - 0
-  - 'Con The teacher se usa is: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: The teacher ___ at school today.'
-  - [is, are, be, am]
-  - 0
-  - 'Con The teacher se usa is: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: The students ___ from Mexico.'
-  - [be, are, is, am]
-  - 1
-  - 'Con The students se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: The dog ___ in the classroom.'
-  - [be, am, is, are]
+  - [is, be, are, am]
   - 2
+  - 'Con The students se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: The dog ___ hungry.'
+  - [is, are, am, be]
+  - 0
   - 'Con The dog se usa is: I am, you/we/they are, he/she/it is.'
   - Gramática
-- - 'Completa: Our parents ___ from Zacatecas.'
-  - [be, are, is, am]
-  - 1
-  - 'Con Our parents se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: Ana and Luis ___ ready for the exam.'
-  - [is, are, am, be]
-  - 1
-  - 'Con Ana and Luis se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: The teacher ___ busy right now.'
-  - [is, am, are, be]
+- - 'Completa: The teacher ___ at home.'
+  - [is, be, are, am]
   - 0
   - 'Con The teacher se usa is: I am, you/we/they are, he/she/it is.'
   - Gramática
-- - 'Completa: I ___ thirsty.'
-  - [are, is, am, be]
+- - 'Completa: Our parents ___ from Zacatecas.'
+  - [am, be, are, is]
   - 2
-  - 'Con I se usa am: I am, you/we/they are, he/she/it is.'
+  - 'Con Our parents se usa are: I am, you/we/they are, he/she/it is.'
   - Gramática
-- - 'Completa: Ana ___ at school today.'
-  - [is, am, are, be]
+- - 'Completa: You ___ at home.'
+  - [am, be, is, are]
+  - 3
+  - 'Con You se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: They ___ at home.'
+  - [be, am, are, is]
+  - 2
+  - 'Con They se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: Ana and Luis ___ from Mexico.'
+  - [are, am, be, is]
   - 0
+  - 'Con Ana and Luis se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: The students ___ ready for the exam.'
+  - [are, am, be, is]
+  - 0
+  - 'Con The students se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: The students ___ very tired.'
+  - [be, are, is, am]
+  - 1
+  - 'Con The students se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: Ana ___ thirsty.'
+  - [are, be, am, is]
+  - 3
   - 'Con Ana se usa is: I am, you/we/they are, he/she/it is.'
   - Gramática
-- - 'Completa: Your brother ___ at the park.'
-  - [am, are, is, be]
-  - 2
+- - 'Completa: Your brother ___ at home.'
+  - [is, am, are, be]
+  - 0
   - 'Con Your brother se usa is: I am, you/we/they are, he/she/it is.'
   - Gramática
 - - 'Completa: Our parents ___ late again.'
-  - [is, am, be, are]
-  - 3
+  - [is, be, are, am]
+  - 2
   - 'Con Our parents se usa are: I am, you/we/they are, he/she/it is.'
   - Gramática
-- - 'Completa: They ___ happy today.'
-  - [are, am, is, be]
-  - 0
-  - 'Con They se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: My mother ___ from Mexico.'
-  - [are, is, be, am]
-  - 1
-  - 'Con My mother se usa is: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: Ana and Luis ___ late again.'
-  - [is, am, are, be]
-  - 2
-  - 'Con Ana and Luis se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: Ana and Luis ___ happy today.'
-  - [are, is, be, am]
-  - 0
-  - 'Con Ana and Luis se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: Your brother ___ happy today.'
-  - [are, am, be, is]
-  - 3
-  - 'Con Your brother se usa is: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: My friends ___ late again.'
-  - [is, be, am, are]
+- - 'Completa: My friends ___ thirsty.'
+  - [am, be, is, are]
   - 3
   - 'Con My friends se usa are: I am, you/we/they are, he/she/it is.'
   - Gramática
-- - 'Completa: Your brother ___ in the kitchen.'
+- - 'Completa: The students ___ very nice.'
+  - [am, is, are, be]
+  - 2
+  - 'Con The students se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: The teacher ___ in the kitchen.'
   - [be, am, are, is]
   - 3
-  - 'Con Your brother se usa is: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: Ana and Luis ___ very nice.'
-  - [are, am, is, be]
-  - 0
-  - 'Con Ana and Luis se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: My friends ___ from Mexico.'
-  - [be, am, is, are]
-  - 3
-  - 'Con My friends se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: My friends ___ at the park.'
-  - [be, is, am, are]
-  - 3
-  - 'Con My friends se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: My friends ___ very nice.'
-  - [be, is, am, are]
-  - 3
-  - 'Con My friends se usa are: I am, you/we/they are, he/she/it is.'
-  - Gramática
-- - 'Completa: The dog ___ ready for the exam.'
-  - [doesn't, don't, aren't, isn't]
-  - 3
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: It ___ busy right now.'
-  - [doesn't, am not, isn't, don't]
-  - 2
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: He ___ happy today.'
-  - [isn't, doesn't, don't, aren't]
-  - 0
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: He ___ at the park.'
-  - [am not, don't, isn't, aren't]
-  - 2
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: The teacher ___ from Mexico.'
-  - [don't, isn't, doesn't, am not]
-  - 1
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: My mother ___ hungry.'
-  - [isn't, doesn't, aren't, am not]
-  - 0
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: We ___ hungry.'
-  - [don't, aren't, isn't, doesn't]
-  - 1
-  - 'Negativo de are: aren''t.'
-  - Gramática
-- - 'Completa: Your brother ___ busy right now.'
-  - [don't, am not, doesn't, isn't]
-  - 3
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: You ___ in the kitchen.'
-  - [aren't, don't, isn't, am not]
-  - 0
-  - 'Negativo de are: aren''t.'
-  - Gramática
-- - 'Completa: My mother ___ at school today.'
-  - [am not, don't, isn't, doesn't]
-  - 2
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: The students ___ hungry.'
-  - [aren't, isn't, doesn't, am not]
-  - 0
-  - 'Negativo de are: aren''t.'
-  - Gramática
-- - 'Completa: She ___ ready for the exam.'
-  - [don't, doesn't, isn't, aren't]
-  - 2
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: He ___ in the classroom.'
-  - [isn't, don't, aren't, am not]
-  - 0
-  - 'Negativo de is: isn''t.'
-  - Gramática
-- - 'Completa: He ___ hungry.'
-  - [am not, isn't, aren't, doesn't]
-  - 1
-  - 'Negativo de is: isn''t.'
+  - 'Con The teacher se usa is: I am, you/we/they are, he/she/it is.'
   - Gramática
 - - 'Completa: The students ___ from Zacatecas.'
+  - [am, is, are, be]
+  - 2
+  - 'Con The students se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: My cousins ___ late again.'
+  - [be, is, am, are]
+  - 3
+  - 'Con My cousins se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: Your brother ___ busy right now.'
+  - [be, am, is, are]
+  - 2
+  - 'Con Your brother se usa is: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: Our parents ___ at school today.'
+  - [are, is, am, be]
+  - 0
+  - 'Con Our parents se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: Your brother ___ very nice.'
+  - [am, is, are, be]
+  - 1
+  - 'Con Your brother se usa is: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: I ___ at school today.'
+  - [is, be, are, am]
+  - 3
+  - 'Con I se usa am: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: Our parents ___ busy right now.'
+  - [be, am, are, is]
+  - 2
+  - 'Con Our parents se usa are: I am, you/we/they are, he/she/it is.'
+  - Gramática
+- - 'Completa: My mother ___ busy right now.'
+  - [don't, am not, isn't, aren't]
+  - 2
+  - 'Negativo de is: isn''t.'
+  - Gramática
+- - 'Completa: My cousins ___ in the classroom.'
+  - [doesn't, aren't, don't, am not]
+  - 1
+  - 'Negativo de are: aren''t.'
+  - Gramática
+- - 'Completa: They ___ from Mexico.'
   - [aren't, don't, am not, doesn't]
   - 0
   - 'Negativo de are: aren''t.'
   - Gramática
-- - 'Completa: She ___ at school today.'
+- - 'Completa: My cousins ___ from Zacatecas.'
+  - [aren't, isn't, am not, don't]
+  - 0
+  - 'Negativo de are: aren''t.'
+  - Gramática
+- - 'Completa: Ana ___ hungry.'
+  - [isn't, don't, am not, aren't]
+  - 0
+  - 'Negativo de is: isn''t.'
+  - Gramática
+- - 'Completa: I ___ very nice.'
+  - [don't, '''m not', aren't, isn't]
+  - 1
+  - Con I el negativo es I'm not (no existe I amn't).
+  - Gramática
+- - 'Completa: Our parents ___ from Zacatecas.'
+  - [am not, isn't, aren't, don't]
+  - 2
+  - 'Negativo de are: aren''t.'
+  - Gramática
+- - 'Completa: Our parents ___ hungry.'
+  - [doesn't, aren't, don't, isn't]
+  - 1
+  - 'Negativo de are: aren''t.'
+  - Gramática
+- - 'Completa: It ___ very tired.'
+  - [am not, isn't, aren't, doesn't]
+  - 1
+  - 'Negativo de is: isn''t.'
+  - Gramática
+- - 'Completa: Ana and Luis ___ in the kitchen.'
+  - [aren't, isn't, don't, doesn't]
+  - 0
+  - 'Negativo de are: aren''t.'
+  - Gramática
+- - 'Completa: The dog ___ from Mexico.'
+  - [doesn't, aren't, isn't, am not]
+  - 2
+  - 'Negativo de is: isn''t.'
+  - Gramática
+- - 'Completa: He ___ busy right now.'
+  - [isn't, doesn't, am not, aren't]
+  - 0
+  - 'Negativo de is: isn''t.'
+  - Gramática
+- - 'Completa: The teacher ___ very tired.'
+  - [don't, am not, isn't, aren't]
+  - 2
+  - 'Negativo de is: isn''t.'
+  - Gramática
+- - 'Completa: The dog ___ happy today.'
   - [aren't, am not, don't, isn't]
   - 3
   - 'Negativo de is: isn''t.'
   - Gramática
-- - 'Completa: The teacher ___ late again.'
-  - [isn't, aren't, am not, doesn't]
+- - 'Completa: Ana and Luis ___ from Mexico.'
+  - [aren't, don't, isn't, am not]
   - 0
-  - 'Negativo de is: isn''t.'
+  - 'Negativo de are: aren''t.'
   - Gramática
-- - 'Completa: ___ you at home?'
-  - [Do, Is, Am, Are]
-  - 3
-  - 'En preguntas con to be el verbo va primero: Are you…?'
-  - Gramática
-- - 'Completa: ___ she ready for the exam?'
-  - [Does, Do, Is, Are]
-  - 2
-  - 'En preguntas con to be el verbo va primero: Is she…?'
-  - Gramática
-- - 'Completa: ___ we ready for the exam?'
-  - [Are, Am, Do, Is]
-  - 0
-  - 'En preguntas con to be el verbo va primero: Are we…?'
-  - Gramática
-- - 'Completa: ___ my friends hungry?'
-  - [Is, Are, Does, Do]
+- - 'Completa: Our parents ___ at the park.'
+  - [don't, aren't, am not, doesn't]
   - 1
+  - 'Negativo de are: aren''t.'
+  - Gramática
+- - 'Completa: My cousins ___ ready for the exam.'
+  - [don't, isn't, aren't, am not]
+  - 2
+  - 'Negativo de are: aren''t.'
+  - Gramática
+- - 'Completa: ___ my friends from Mexico?'
+  - [Are, Is, Does, Am]
+  - 0
   - 'En preguntas con to be el verbo va primero: Are my friends…?'
   - Gramática
-- - 'Completa: ___ the dog at school today?'
-  - [Is, Are, Am, Do]
-  - 0
-  - 'En preguntas con to be el verbo va primero: Is the dog…?'
-  - Gramática
-- - 'Completa: ___ Ana and Luis busy right now?'
-  - [Do, Is, Does, Are]
+- - 'Completa: ___ the teacher late again?'
+  - [Am, Are, Do, Is]
   - 3
-  - 'En preguntas con to be el verbo va primero: Are Ana and Luis…?'
-  - Gramática
-- - 'Completa: ___ my cousins very tired?'
-  - [Do, Is, Are, Am]
-  - 2
-  - 'En preguntas con to be el verbo va primero: Are my cousins…?'
-  - Gramática
-- - 'Completa: ___ my cousins hungry?'
-  - [Do, Am, Is, Are]
-  - 3
-  - 'En preguntas con to be el verbo va primero: Are my cousins…?'
-  - Gramática
-- - 'Completa: ___ the teacher from Zacatecas?'
-  - [Does, Do, Is, Are]
-  - 2
   - 'En preguntas con to be el verbo va primero: Is the teacher…?'
   - Gramática
-- - 'Completa: ___ my mother busy right now?'
-  - [Are, Am, Is, Does]
-  - 2
-  - 'En preguntas con to be el verbo va primero: Is my mother…?'
+- - 'Completa: ___ the teacher happy today?'
+  - [Does, Do, Am, Is]
+  - 3
+  - 'En preguntas con to be el verbo va primero: Is the teacher…?'
   - Gramática
-- - 'Completa: ___ she thirsty?'
+- - 'Completa: ___ our parents happy today?'
+  - [Does, Is, Do, Are]
+  - 3
+  - 'En preguntas con to be el verbo va primero: Are our parents…?'
+  - Gramática
+- - 'Completa: ___ Ana late again?'
+  - [Is, Does, Am, Do]
+  - 0
+  - 'En preguntas con to be el verbo va primero: Is Ana…?'
+  - Gramática
+- - 'Completa: ___ our parents in the kitchen?'
+  - [Do, Is, Am, Are]
+  - 3
+  - 'En preguntas con to be el verbo va primero: Are our parents…?'
+  - Gramática
+- - 'Completa: ___ the teacher very nice?'
+  - [Does, Are, Do, Is]
+  - 3
+  - 'En preguntas con to be el verbo va primero: Is the teacher…?'
+  - Gramática
+- - 'Completa: ___ Ana from Mexico?'
+  - [Does, Are, Am, Is]
+  - 3
+  - 'En preguntas con to be el verbo va primero: Is Ana…?'
+  - Gramática
+- - 'Completa: ___ Ana at the park?'
+  - [Am, Does, Do, Is]
+  - 3
+  - 'En preguntas con to be el verbo va primero: Is Ana…?'
+  - Gramática
+- - 'Completa: ___ Ana very nice?'
+  - [Are, Do, Is, Does]
+  - 2
+  - 'En preguntas con to be el verbo va primero: Is Ana…?'
+  - Gramática
+- - 'Completa: ___ my cousins ready for the exam?'
+  - [Are, Do, Is, Am]
+  - 0
+  - 'En preguntas con to be el verbo va primero: Are my cousins…?'
+  - Gramática
+- - 'Completa: ___ we ready for the exam?'
+  - [Do, Is, Are, Does]
+  - 2
+  - 'En preguntas con to be el verbo va primero: Are we…?'
+  - Gramática
+- - 'Completa: ___ she happy today?'
+  - [Does, Is, Are, Am]
+  - 1
+  - 'En preguntas con to be el verbo va primero: Is she…?'
+  - Gramática
+- - 'Completa: ___ she at the park?'
   - [Is, Am, Do, Does]
   - 0
   - 'En preguntas con to be el verbo va primero: Is she…?'
   - Gramática
-- - 'Completa: ___ the students at the park?'
-  - [Is, Am, Do, Are]
-  - 3
+- - 'Completa: ___ the students from Mexico?'
+  - [Am, Are, Do, Is]
+  - 1
   - 'En preguntas con to be el verbo va primero: Are the students…?'
   - Gramática
-- - 'Completa: ___ my friends very nice?'
-  - [Is, Do, Are, Does]
-  - 2
+- - 'Completa: ___ my friends hungry?'
+  - [Am, Is, Does, Are]
+  - 3
   - 'En preguntas con to be el verbo va primero: Are my friends…?'
   - Gramática
-- - 'Completa: ___ she busy right now?'
-  - [Is, Are, Am, Do]
+- - 'Completa: ___ they hungry?'
+  - [Are, Do, Is, Does]
   - 0
-  - 'En preguntas con to be el verbo va primero: Is she…?'
-  - Gramática
-- - 'Completa: ___ the students hungry?'
-  - [Is, Am, Do, Are]
-  - 3
-  - 'En preguntas con to be el verbo va primero: Are the students…?'
-  - Gramática
-- - 'Completa: ___ she from Zacatecas?'
-  - [Is, Am, Are, Do]
-  - 0
-  - 'En preguntas con to be el verbo va primero: Is she…?'
-  - Gramática
-- - 'Completa: ___ my mother at home?'
-  - [Does, Do, Is, Are]
-  - 2
-  - 'En preguntas con to be el verbo va primero: Is my mother…?'
+  - 'En preguntas con to be el verbo va primero: Are they…?'
   - Gramática
 - - ¿Qué pronombre usas para «Ana»?
-  - [He, We, She, They]
+  - [I, You, She, We]
   - 2
   - Ana → She.
   - Gramática
 - - ¿Qué pronombre usas para «Luis»?
-  - [She, He, You, We]
-  - 1
+  - [He, You, I, She]
+  - 0
   - Luis → He.
   - Gramática
 - - ¿Qué pronombre usas para «el libro»?
-  - [It, They, He, I]
-  - 0
+  - [I, You, It, He]
+  - 2
   - el libro → It.
   - Gramática
 - - ¿Qué pronombre usas para «Ana y Luis»?
-  - [He, It, We, They]
-  - 3
+  - [They, It, She, We]
+  - 0
   - Ana y Luis → They.
   - Gramática
 - - ¿Qué pronombre usas para «tú y yo»?
-  - [It, We, I, They]
+  - [They, We, You, She]
   - 1
   - tú y yo → We.
   - Gramática
-- - ¿Qué pronombre usas para «mi perro»?
-  - [You, We, They, It]
-  - 3
-  - mi perro → It.
+- - ¿Qué pronombre usas para «la mesa»?
+  - [It, They, I, He]
+  - 0
+  - la mesa → It.
   - Gramática
 - - ¿Qué pronombre usas para «los libros»?
-  - [She, You, They, It]
-  - 2
+  - [I, You, It, They]
+  - 3
   - los libros → They.
   - Gramática
 - - ¿Qué pronombre usas para «mi mamá»?
-  - [She, You, It, They]
+  - [She, We, They, He]
   - 0
   - mi mamá → She.
   - Gramática
 - - ¿Qué pronombre usas para «mi papá»?
-  - [We, He, It, I]
-  - 1
+  - [We, I, It, He]
+  - 3
   - mi papá → He.
   - Gramática
 - - ¿Qué pronombre usas para «Pedro y yo»?
-  - [It, He, I, We]
-  - 3
+  - [They, She, We, He]
+  - 2
   - Pedro y yo → We.
   - Gramática
 - - ¿Qué pronombre usas para «la escuela»?
-  - [It, You, We, She]
+  - [It, I, She, We]
   - 0
   - la escuela → It.
   - Gramática
 - - ¿Qué pronombre usas para «mis amigas»?
-  - [It, We, They, He]
-  - 2
+  - [She, They, We, It]
+  - 1
   - mis amigas → They.
   - Gramática
 - - ¿Qué pronombre usas para «el maestro»?
-  - [They, He, We, You]
-  - 1
+  - [He, You, They, We]
+  - 0
   - el maestro → He.
   - Gramática
 - - ¿Qué pronombre usas para «la computadora»?
-  - [We, They, She, It]
+  - [They, You, I, It]
   - 3
   - la computadora → It.
   - Gramática
 - - ¿Qué pronombre usas para «mis primos y yo»?
-  - [He, It, We, She]
+  - [He, You, We, I]
   - 2
   - mis primos y yo → We.
   - Gramática
-- - «la escuela de ellos» se dice…
-  - [his school, their school, they school, her school]
-  - 1
-  - de ellos → their. El posesivo va antes del sustantivo.
-  - Gramática
-- - «tu carro» se dice…
-  - [your car, her car, you car, our car]
-  - 0
-  - tu → your. El posesivo va antes del sustantivo.
-  - Gramática
-- - «el nombre de ella» se dice…
-  - [my name, her name, she name, their name]
-  - 1
-  - de ella → her. El posesivo va antes del sustantivo.
-  - Gramática
-- - «tu cuarto» se dice…
-  - [my room, your room, his room, you room]
-  - 1
-  - tu → your. El posesivo va antes del sustantivo.
-  - Gramática
-- - «nuestro cuarto» se dice…
-  - [my room, their room, his room, our room]
+- - «tu nombre» se dice…
+  - [their name, her name, his name, your name]
   - 3
-  - nuestro → our. El posesivo va antes del sustantivo.
+  - tu → your. El posesivo va antes del sustantivo.
+  - Gramática
+- - «la escuela de nosotros» se dice…
+  - [their school, we school, our school, your school]
+  - 2
+  - de nosotros → our. El posesivo va antes del sustantivo.
   - Gramática
 - - «la mamá de ellos» se dice…
-  - [their mother, your mother, his mother, they mother]
-  - 0
-  - de ellos → their. El posesivo va antes del sustantivo.
-  - Gramática
-- - «la hermana de ella» se dice…
-  - [our sister, she sister, her sister, my sister]
-  - 2
-  - de ella → her. El posesivo va antes del sustantivo.
-  - Gramática
-- - «la mamá de nosotros» se dice…
-  - [their mother, we mother, his mother, our mother]
-  - 3
-  - de nosotros → our. El posesivo va antes del sustantivo.
-  - Gramática
-- - «tu perro» se dice…
-  - [their dog, you dog, our dog, your dog]
-  - 3
-  - tu → your. El posesivo va antes del sustantivo.
-  - Gramática
-- - «nuestro perro» se dice…
-  - [their dog, our dog, we dog, your dog]
-  - 1
-  - nuestro → our. El posesivo va antes del sustantivo.
-  - Gramática
-- - «la casa de él» se dice…
-  - [his house, our house, her house, he house]
-  - 0
-  - de él → his. El posesivo va antes del sustantivo.
-  - Gramática
-- - «mi casa» se dice…
-  - [your house, my house, her house, his house]
-  - 1
-  - mi → my. El posesivo va antes del sustantivo.
-  - Gramática
-- - «la hermana de él» se dice…
-  - [he sister, her sister, his sister, their sister]
-  - 2
-  - de él → his. El posesivo va antes del sustantivo.
-  - Gramática
-- - «mi mamá» se dice…
-  - [my mother, our mother, their mother, me mother]
-  - 0
-  - mi → my. El posesivo va antes del sustantivo.
-  - Gramática
-- - «el libro de él» se dice…
-  - [my book, their book, your book, his book]
-  - 3
-  - de él → his. El posesivo va antes del sustantivo.
-  - Gramática
-- - «el perro de ella» se dice…
-  - [her dog, his dog, she dog, our dog]
-  - 0
-  - de ella → her. El posesivo va antes del sustantivo.
-  - Gramática
-- - «el maestro de ellos» se dice…
-  - [my teacher, her teacher, their teacher, they teacher]
+  - [our mother, my mother, their mother, her mother]
   - 2
   - de ellos → their. El posesivo va antes del sustantivo.
   - Gramática
-- - «el maestro de nosotros» se dice…
-  - [their teacher, his teacher, we teacher, our teacher]
-  - 3
-  - de nosotros → our. El posesivo va antes del sustantivo.
-  - Gramática
-- - «nuestro nombre» se dice…
-  - [my name, our name, we name, their name]
-  - 1
-  - nuestro → our. El posesivo va antes del sustantivo.
-  - Gramática
-- - «tu nombre» se dice…
-  - [your name, my name, their name, you name]
+- - «tu cuarto» se dice…
+  - [your room, you room, their room, his room]
   - 0
   - tu → your. El posesivo va antes del sustantivo.
   - Gramática
 - - «nuestro carro» se dice…
-  - [my car, our car, her car, your car]
+  - [your car, we car, their car, our car]
+  - 3
+  - nuestro → our. El posesivo va antes del sustantivo.
+  - Gramática
+- - «nuestro cuarto» se dice…
+  - [we room, his room, our room, your room]
+  - 2
+  - nuestro → our. El posesivo va antes del sustantivo.
+  - Gramática
+- - «nuestro perro» se dice…
+  - [our dog, her dog, your dog, we dog]
+  - 0
+  - nuestro → our. El posesivo va antes del sustantivo.
+  - Gramática
+- - «la mamá de ella» se dice…
+  - [our mother, their mother, your mother, her mother]
+  - 3
+  - de ella → her. El posesivo va antes del sustantivo.
+  - Gramática
+- - «nuestro libro» se dice…
+  - [our book, her book, my book, we book]
+  - 0
+  - nuestro → our. El posesivo va antes del sustantivo.
+  - Gramática
+- - «nuestro casa» se dice…
+  - [your house, his house, our house, my house]
+  - 2
+  - nuestro → our. El posesivo va antes del sustantivo.
+  - Gramática
+- - «el cuarto de él» se dice…
+  - [her room, our room, his room, my room]
+  - 2
+  - de él → his. El posesivo va antes del sustantivo.
+  - Gramática
+- - «la casa de ellos» se dice…
+  - [your house, their house, her house, our house]
+  - 1
+  - de ellos → their. El posesivo va antes del sustantivo.
+  - Gramática
+- - «la hermana de él» se dice…
+  - [his sister, our sister, he sister, my sister]
+  - 0
+  - de él → his. El posesivo va antes del sustantivo.
+  - Gramática
+- - «mi nombre» se dice…
+  - [me name, our name, her name, my name]
+  - 3
+  - mi → my. El posesivo va antes del sustantivo.
+  - Gramática
+- - «el maestro de nosotros» se dice…
+  - [your teacher, our teacher, my teacher, we teacher]
+  - 1
+  - de nosotros → our. El posesivo va antes del sustantivo.
+  - Gramática
+- - «el perro de él» se dice…
+  - [our dog, my dog, your dog, his dog]
+  - 3
+  - de él → his. El posesivo va antes del sustantivo.
+  - Gramática
+- - «mi escuela» se dice…
+  - [their school, your school, my school, his school]
+  - 2
+  - mi → my. El posesivo va antes del sustantivo.
+  - Gramática
+- - «tu mamá» se dice…
+  - [your mother, you mother, my mother, our mother]
+  - 0
+  - tu → your. El posesivo va antes del sustantivo.
+  - Gramática
+- - «nuestro hermana» se dice…
+  - [her sister, our sister, their sister, his sister]
   - 1
   - nuestro → our. El posesivo va antes del sustantivo.
   - Gramática
-- - «el perro de ellos» se dice…
-  - [his dog, my dog, their dog, they dog]
+- - «tu maestro» se dice…
+  - [you teacher, my teacher, her teacher, your teacher]
+  - 3
+  - tu → your. El posesivo va antes del sustantivo.
+  - Gramática
+- - «mi cuarto» se dice…
+  - [my room, your room, her room, their room]
+  - 0
+  - mi → my. El posesivo va antes del sustantivo.
+  - Gramática
+- - «tu hermana» se dice…
+  - [you sister, his sister, your sister, their sister]
   - 2
-  - de ellos → their. El posesivo va antes del sustantivo.
+  - tu → your. El posesivo va antes del sustantivo.
   - Gramática
 - - 'Nacionalidad de alguien de Mexico:'
-  - [Mexican, Mexicoish, Mexicoese, Spanish]
-  - 0
+  - [Portuguese, Mexican, Mexicoese, Mexicoish]
+  - 1
   - Mexico → Mexican. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Canada:'
-  - [Canadaese, Canadaish, Canadian, French]
-  - 2
+  - [Canadaese, Chilean, Canadaish, Canadian]
+  - 3
   - Canada → Canadian. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Japan:'
-  - [Japanese, Chilean, Japanan, Japanish]
-  - 0
+  - [Japanan, German, Japanese, Japanish]
+  - 2
   - Japan → Japanese. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de France:'
-  - [Franceish, French, Franceese, Canadian]
+  - [Franceese, French, Peruvian, Franceish]
   - 1
   - France → French. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Spain:'
-  - [Spainese, Spanish, Spainish, Canadian]
-  - 1
+  - [Spanish, Spainese, Italian, Spainish]
+  - 0
   - Spain → Spanish. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Brazil:'
-  - [Brazilish, Greek, Brazilese, Brazilian]
-  - 3
+  - [Brazilish, Brazilian, Colombian, Brazilese]
+  - 1
   - Brazil → Brazilian. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Italy:'
-  - [Korean, Italyish, Italian, Italyese]
-  - 2
+  - [German, Italian, Italyese, Italyish]
+  - 1
   - Italy → Italian. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Germany:'
-  - [Germanyese, Germanyish, German, French]
-  - 2
+  - [Korean, Germanyese, Germanyish, German]
+  - 3
   - Germany → German. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de China:'
-  - [American, Chinese, Chinaan, Chinaish]
-  - 1
+  - [Chinese, Chinaish, Chinaan, Chilean]
+  - 0
   - China → Chinese. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de the United States:'
-  - [Americish, Unitedian, American, Statesian]
+  - [Statesian, Unitedian, American, Americish]
   - 2
   - the United States → American. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de England:'
-  - [English, Englandese, Brazilian, Englandish]
-  - 0
+  - [Englandish, Englandese, Brazilian, English]
+  - 3
   - England → English. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Argentina:'
-  - [Argentinian, Chinese, Argentinaish, Argentinaese]
-  - 0
+  - [Argentinaish, Argentinaese, Japanese, Argentinian]
+  - 3
   - Argentina → Argentinian. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Colombia:'
-  - [Colombian, Colombiaish, Korean, Colombiaese]
-  - 0
+  - [Colombiaish, Colombian, Colombiaese, Spanish]
+  - 1
   - Colombia → Colombian. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Peru:'
-  - [Peruvian, Peruese, Peruish, Korean]
+  - [Peruvian, Greek, Peruese, Peruish]
   - 0
   - Peru → Peruvian. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Korea:'
-  - [Mexican, Koreaese, Korean, Koreaish]
-  - 2
+  - [Spanish, Korean, Koreaese, Koreaish]
+  - 1
   - Korea → Korean. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Russia:'
-  - [Russiaese, Chilean, Russiaish, Russian]
-  - 3
+  - [Russiaese, Brazilian, Russian, Russiaish]
+  - 2
   - Russia → Russian. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Portugal:'
-  - [Portugalish, Portugalan, Argentinian, Portuguese]
-  - 3
+  - [Portuguese, Portugalish, Argentinian, Portugalan]
+  - 0
   - Portugal → Portuguese. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Greece:'
-  - [Italian, Greek, Greeceese, Greeceish]
-  - 1
+  - [Greeceese, Greeceish, Spanish, Greek]
+  - 3
   - Greece → Greek. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Chile:'
-  - [Chilean, Chileish, Japanese, Chileese]
+  - [Chilean, Chileish, Chileese, Argentinian]
   - 0
   - Chile → Chilean. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - 'Nacionalidad de alguien de Egypt:'
-  - [Egyptish, Egyptian, Egyptese, Brazilian]
-  - 1
+  - [Egyptese, Canadian, Egyptian, Egyptish]
+  - 2
   - Egypt → Egyptian. Las nacionalidades se escriben con mayúscula.
   - Gramática
 - - ¿Cómo se dice «tengo hambre»?
-  - [I'm hunger., I have hunger., I'm hungry., I have hungry.]
-  - 2
+  - [I'm hunger., I have hunger., I have hungry., I'm hungry.]
+  - 3
   - Para edad, hambre, sed, frío, calor y miedo el inglés usa to be, no have.
   - Gramática
 - - ¿Cómo se dice «tengo sed»?
@@ -691,98 +691,98 @@ preguntas:
   - Para edad, hambre, sed, frío, calor y miedo el inglés usa to be, no have.
   - Gramática
 - - ¿Cómo se dice «tengo frío»?
-  - [I'm colds., I have a cold now., I'm cold., I have cold.]
-  - 2
+  - [I'm cold., I'm colds., I have cold., I have a cold now.]
+  - 0
   - Para edad, hambre, sed, frío, calor y miedo el inglés usa to be, no have.
   - Gramática
 - - ¿Cómo se dice «tengo 15 años»?
-  - [I have 15 years., I have 15 years old., I'm 15 years., I'm 15 years old.]
-  - 3
+  - [I'm 15 years., I'm 15 years old., I have 15 years old., I have 15 years.]
+  - 1
   - Para edad, hambre, sed, frío, calor y miedo el inglés usa to be, no have.
   - Gramática
 - - ¿Cómo se dice «tengo miedo»?
-  - [I'm fear., I have fear., I have afraid., I'm afraid.]
-  - 3
+  - [I'm fear., I have fear., I'm afraid., I have afraid.]
+  - 2
   - Para edad, hambre, sed, frío, calor y miedo el inglés usa to be, no have.
   - Gramática
 - - ¿Cómo se dice «tengo calor»?
-  - [I'm hot., I have hot., I'm heat., I have heat.]
+  - [I'm hot., I have hot., I have heat., I'm heat.]
   - 0
   - Para edad, hambre, sed, frío, calor y miedo el inglés usa to be, no have.
   - Gramática
 - - ¿Cómo se dice «ella tiene 12 años»?
-  - [She's 12 years old., She have 12 years., She's 12 year old., She has 12 years.]
-  - 0
+  - [She have 12 years., She has 12 years., She's 12 years old., She's 12 year old.]
+  - 2
   - Para edad, hambre, sed, frío, calor y miedo el inglés usa to be, no have.
   - Gramática
 - - ¿Cómo se dice «tenemos prisa»?
-  - [We're in a hurry., We have hurry., We're hurry., We have a hurry.]
+  - [We're in a hurry., We're hurry., We have a hurry., We have hurry.]
   - 0
   - Para edad, hambre, sed, frío, calor y miedo el inglés usa to be, no have.
   - Gramática
 - - Respuesta corta correcta a «Are you a student?»
-  - ['Yes, I''m.', 'Yes, you am.', 'Yes, I am.', 'Yes, I are.']
-  - 2
+  - ['Yes, I''m.', 'Yes, I am.', 'Yes, I are.', 'Yes, you am.']
+  - 1
   - 'En respuestas cortas afirmativas no se contrae: Yes, I am. / Yes, she is.'
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [she is old years sixteen, she sixteen old is years, she years sixteen is old, she is sixteen years old]
-  - 3
+  - [she years is old sixteen, she is sixteen years old, she sixteen is old years, she years sixteen is old]
+  - 1
   - 'She is sixteen years old. La edad va con to be, no con have: She is sixteen.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [my is subject favorite biology, my favorite subject is biology, my subject favorite biology is, my favorite biology is subject]
-  - 1
+  - [my subject favorite biology is, my is favorite biology subject, my favorite biology is subject, my favorite subject is biology]
+  - 3
   - My favorite subject is biology. My es posesivo y no cambia en plural.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [his sister is a nurse, his is sister nurse a, his a sister nurse is, his is nurse sister a]
-  - 0
+  - [his sister nurse a is, his is nurse sister a, his sister is a nurse, his is sister nurse a]
+  - 2
   - His sister is a nurse. His es «de él». Con profesiones se usa a.
   - Oraciones
 - - ¿Qué significa «teacher»?
-  - [calculadora, puerta, maestro, historia]
+  - [historia, calculadora, maestro, puerta]
   - 2
   - teacher = maestro.
   - Vocabulario
 - - ¿Cómo se dice «maestro» en inglés?
-  - [toilet, yellow, head, teacher]
-  - 3
+  - [toilet, teacher, yellow, head]
+  - 1
   - maestro = teacher.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧑‍🏫
-  - [farmer, baseball, cook, teacher]
-  - 3
+  - [farmer, baseball, teacher, cook]
+  - 2
   - 🧑‍🏫 = teacher (maestro).
   - Vocabulario
 - - ¿Cuál está bien escrita? (maestro)
-  - [teaccher, teachir, teacher, taecher]
-  - 2
+  - [teacher, teecher, teocher, toacher]
+  - 0
   - Se escribe teacher.
   - Ortografía
 - - ¿Qué letra falta? t_acher (maestro)
-  - [t, k, e, f]
-  - 2
+  - [e, t, k, f]
+  - 0
   - Se escribe teacher.
   - Ortografía
 - - ¿Qué significa «doctor»?
-  - [almohada, médico, mochila, veinte]
-  - 1
+  - [médico, mochila, veinte, almohada]
+  - 0
   - doctor = médico.
   - Vocabulario
 - - ¿Cómo se dice «médico» en inglés?
-  - [pen, teacher, doctor, baseball]
-  - 2
+  - [doctor, baseball, pen, teacher]
+  - 0
   - médico = doctor.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧑‍⚕️
-  - [biology, baseball, swimming, doctor]
-  - 3
+  - [swimming, baseball, doctor, biology]
+  - 2
   - 🧑‍⚕️ = doctor (médico).
   - Vocabulario
 - - ¿Cuál está bien escrita? (médico)
-  - [dotcor, doctor, dactor, docotr]
-  - 1
+  - [doctro, dotcor, ductor, doctor]
+  - 3
   - Se escribe doctor.
   - Ortografía
 - - ¿Qué letra falta? doct_r (médico)
@@ -791,58 +791,58 @@ preguntas:
   - Se escribe doctor.
   - Ortografía
 - - ¿Qué significa «nurse»?
-  - [mexicano, lámpara, mochila, enfermero]
-  - 3
+  - [lámpara, enfermero, mochila, mexicano]
+  - 1
   - nurse = enfermero.
   - Vocabulario
 - - ¿Cómo se dice «enfermero» en inglés?
-  - [book, nurse, notebook, farmer]
-  - 1
+  - [nurse, notebook, farmer, book]
+  - 0
   - enfermero = nurse.
   - Vocabulario
 - - ¿Cuál está bien escrita? (enfermero)
-  - [nures, nusre, nurse, nruse]
-  - 2
+  - [nursse, nurse, norse, narse]
+  - 1
   - Se escribe nurse.
   - Ortografía
 - - ¿Qué letra falta? nu_se (enfermero)
-  - [y, b, r, n]
+  - [n, b, r, y]
   - 2
   - Se escribe nurse.
   - Ortografía
 - - ¿Qué significa «engineer»?
-  - [ingeniero, toalla, detrás de, abuela]
-  - 0
+  - [abuela, ingeniero, detrás de, toalla]
+  - 1
   - engineer = ingeniero.
   - Vocabulario
 - - ¿Cómo se dice «ingeniero» en inglés?
-  - [engineer, sofa, turtle, hand]
-  - 0
+  - [sofa, turtle, engineer, hand]
+  - 2
   - ingeniero = engineer.
   - Vocabulario
 - - ¿Cuál está bien escrita? (ingeniero)
-  - [enigneer, engineer, enginere, enginier]
-  - 1
+  - [engineir, enginneer, enginoer, engineer]
+  - 3
   - Se escribe engineer.
   - Ortografía
 - - ¿Qué letra falta? en_ineer (ingeniero)
-  - [u, d, l, g]
+  - [u, l, d, g]
   - 3
   - Se escribe engineer.
   - Ortografía
 - - ¿Qué significa «lawyer»?
-  - [mecánico, abogado, silla, diccionario]
-  - 1
+  - [abogado, diccionario, silla, mecánico]
+  - 0
   - lawyer = abogado.
   - Vocabulario
 - - ¿Cómo se dice «abogado» en inglés?
-  - [sink, lawyer, hand, notebook]
-  - 1
+  - [lawyer, sink, notebook, hand]
+  - 0
   - abogado = lawyer.
   - Vocabulario
 - - ¿Cuál está bien escrita? (abogado)
-  - [lawyir, lawyur, lawyer, lawyar]
-  - 2
+  - [lawyer, lawyur, laywer, lawyre]
+  - 0
   - Se escribe lawyer.
   - Ortografía
 - - ¿Qué letra falta? law_er (abogado)
@@ -851,243 +851,243 @@ preguntas:
   - Se escribe lawyer.
   - Ortografía
 - - ¿Qué significa «firefighter»?
-  - [boca, adiós, gato, bombero]
+  - [adiós, gato, boca, bombero]
   - 3
   - firefighter = bombero.
   - Vocabulario
 - - ¿Cómo se dice «bombero» en inglés?
-  - [baseball, married, mother, firefighter]
-  - 3
+  - [baseball, firefighter, mother, married]
+  - 1
   - bombero = firefighter.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧑‍🚒
-  - [Japanese, mechanic, cycling, firefighter]
-  - 3
+  - [firefighter, Japanese, mechanic, cycling]
+  - 0
   - 🧑‍🚒 = firefighter (bombero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (bombero)
-  - [firefighter, firefightre, firofighter, friefighter]
-  - 0
+  - [firefightter, farefighter, firefighter, firefightre]
+  - 2
   - Se escribe firefighter.
   - Ortografía
 - - ¿Qué letra falta? firefigh_er (bombero)
-  - [w, t, l, c]
-  - 1
+  - [l, w, c, t]
+  - 3
   - Se escribe firefighter.
   - Ortografía
 - - ¿Qué significa «farmer»?
-  - [fregadero, agricultor, primo, bebé]
-  - 1
+  - [primo, bebé, fregadero, agricultor]
+  - 3
   - farmer = agricultor.
   - Vocabulario
 - - ¿Cómo se dice «agricultor» en inglés?
-  - [next to, single, turtle, farmer]
-  - 3
+  - [turtle, next to, farmer, single]
+  - 2
   - agricultor = farmer.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧑‍🌾
-  - [boxing, math, mechanic, farmer]
-  - 3
+  - [math, mechanic, farmer, boxing]
+  - 2
   - 🧑‍🌾 = farmer (agricultor).
   - Vocabulario
 - - ¿Cuál está bien escrita? (agricultor)
-  - [farmre, farmar, farmor, farmer]
-  - 3
+  - [faremr, farmer, farmar, farmir]
+  - 1
   - Se escribe farmer.
   - Ortografía
 - - ¿Qué letra falta? fa_mer (agricultor)
-  - [r, s, u, v]
-  - 0
+  - [v, u, r, s]
+  - 2
   - Se escribe farmer.
   - Ortografía
 - - ¿Qué significa «cook»?
-  - [casa, bombero, azul, cocinero]
+  - [azul, casa, bombero, cocinero]
   - 3
   - cook = cocinero.
   - Vocabulario
 - - ¿Cómo se dice «cocinero» en inglés?
-  - [cook, dentist, baby, parrot]
-  - 0
+  - [baby, cook, dentist, parrot]
+  - 1
   - cocinero = cook.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧑‍🍳
-  - [cook, Canada, firefighter, math]
-  - 0
+  - [math, Canada, firefighter, cook]
+  - 3
   - 🧑‍🍳 = cook (cocinero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (cocinero)
-  - [cuok, ceok, cuk, cook]
+  - [ciok, cooc, coik, cook]
   - 3
   - Se escribe cook.
   - Ortografía
 - - ¿Qué letra falta? c_ok (cocinero)
-  - [v, d, l, o]
-  - 3
+  - [v, o, d, l]
+  - 1
   - Se escribe cook.
   - Ortografía
 - - ¿Qué significa «student»?
-  - [estudiante, reloj de pared, química, agricultor]
-  - 0
+  - [química, reloj de pared, estudiante, agricultor]
+  - 2
   - student = estudiante.
   - Vocabulario
 - - ¿Cómo se dice «estudiante» en inglés?
-  - [student, pencil, hand, dictionary]
-  - 0
+  - [hand, pencil, student, dictionary]
+  - 2
   - estudiante = student.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧑‍🎓
-  - [student, farmer, basketball, cook]
+  - [student, basketball, farmer, cook]
   - 0
   - 🧑‍🎓 = student (estudiante).
   - Vocabulario
 - - ¿Cuál está bien escrita? (estudiante)
-  - [studant, student, stident, sttudent]
-  - 1
+  - [student, studunt, studennt, sutdent]
+  - 0
   - Se escribe student.
   - Ortografía
 - - ¿Qué letra falta? stud_nt (estudiante)
-  - [v, e, o, h]
+  - [h, e, v, o]
   - 1
   - Se escribe student.
   - Ortografía
 - - ¿Qué significa «dentist»?
-  - [soltero, feliz, tina, dentista]
+  - [tina, feliz, soltero, dentista]
   - 3
   - dentist = dentista.
   - Vocabulario
 - - ¿Cómo se dice «dentista» en inglés?
-  - [father, kitchen, dentist, tired]
-  - 2
+  - [tired, dentist, father, kitchen]
+  - 1
   - dentista = dentist.
   - Vocabulario
 - - ¿Cuál está bien escrita? (dentista)
-  - [dentits, dentast, dontist, dentist]
-  - 3
+  - [dentisst, dentist, dantist, duntist]
+  - 1
   - Se escribe dentist.
   - Ortografía
 - - ¿Qué letra falta? dentis_ (dentista)
-  - [a, s, n, t]
-  - 3
+  - [a, s, t, n]
+  - 2
   - Se escribe dentist.
   - Ortografía
 - - ¿Qué significa «mechanic»?
-  - [caballo, química, box, mecánico]
-  - 3
+  - [box, química, mecánico, caballo]
+  - 2
   - mechanic = mecánico.
   - Vocabulario
 - - ¿Cómo se dice «mecánico» en inglés?
-  - [tired, baseball, music, mechanic]
+  - [baseball, tired, music, mechanic]
   - 3
   - mecánico = mechanic.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧑‍🔧
-  - [biology, music, baseball, mechanic]
+  - [baseball, biology, music, mechanic]
   - 3
   - 🧑‍🔧 = mechanic (mecánico).
   - Vocabulario
 - - ¿Cuál está bien escrita? (mecánico)
-  - [mechanic, mechhanic, mechanoc, mechanec]
-  - 0
-  - Se escribe mechanic.
-  - Ortografía
-- - ¿Qué letra falta? mechani_ (mecánico)
-  - [g, b, n, c]
+  - [mechunic, mechnaic, muchanic, mechanic]
   - 3
   - Se escribe mechanic.
   - Ortografía
+- - ¿Qué letra falta? mechani_ (mecánico)
+  - [c, g, n, b]
+  - 0
+  - Se escribe mechanic.
+  - Ortografía
 - - ¿Qué significa «waiter»?
-  - [tío, mesero, feliz, ventana]
+  - [feliz, mesero, tío, ventana]
   - 1
   - waiter = mesero.
   - Vocabulario
 - - ¿Cómo se dice «mesero» en inglés?
-  - [dentist, glasses, waiter, green]
-  - 2
+  - [green, waiter, dentist, glasses]
+  - 1
   - mesero = waiter.
   - Vocabulario
 - - ¿Cuál está bien escrita? (mesero)
-  - [waiter, wiater, waitir, wuiter]
-  - 0
+  - [wayter, woiter, waitor, waiter]
+  - 3
   - Se escribe waiter.
   - Ortografía
 - - ¿Qué letra falta? waite_ (mesero)
-  - [g, u, i, r]
+  - [u, i, g, r]
   - 3
   - Se escribe waiter.
   - Ortografía
 - - ¿Qué significa «soccer»?
-  - [fútbol, camisa, debajo de, pie]
-  - 0
+  - [camisa, debajo de, pie, fútbol]
+  - 3
   - soccer = fútbol.
   - Vocabulario
 - - ¿Cómo se dice «fútbol» en inglés?
-  - [history, single, clean, soccer]
-  - 3
+  - [soccer, history, clean, single]
+  - 0
   - fútbol = soccer.
   - Vocabulario
 - - ¿Qué es esto en inglés? ⚽
-  - [chemistry, soccer, doctor, math]
-  - 1
+  - [math, chemistry, doctor, soccer]
+  - 3
   - ⚽ = soccer (fútbol).
   - Vocabulario
 - - ¿Cuál está bien escrita? (fútbol)
-  - [soccre, seccer, soccur, soccer]
-  - 3
+  - [soccer, soccre, soscer, soccur]
+  - 0
   - Se escribe soccer.
   - Ortografía
 - - ¿Qué letra falta? so_cer (fútbol)
-  - [p, e, r, c]
-  - 3
+  - [c, p, e, r]
+  - 0
   - Se escribe soccer.
   - Ortografía
 - - ¿Qué significa «basketball»?
-  - [recámara, básquetbol, tenis, ojo]
-  - 1
+  - [tenis, ojo, recámara, básquetbol]
+  - 3
   - basketball = básquetbol.
   - Vocabulario
 - - ¿Cómo se dice «básquetbol» en inglés?
-  - [shirt, sister, basketball, sink]
-  - 2
+  - [sister, shirt, sink, basketball]
+  - 3
   - básquetbol = basketball.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🏀
-  - [boxing, music, basketball, doctor]
-  - 2
+  - [basketball, boxing, doctor, music]
+  - 0
   - 🏀 = basketball (básquetbol).
   - Vocabulario
 - - ¿Cuál está bien escrita? (básquetbol)
-  - [backetball, basketball, basektball, besketball]
-  - 1
+  - [basketball, baskteball, basketbull, vasketball]
+  - 0
   - Se escribe basketball.
   - Ortografía
 - - ¿Qué letra falta? basket_all (básquetbol)
-  - [b, p, f, u]
+  - [b, f, p, u]
   - 0
   - Se escribe basketball.
   - Ortografía
 - - ¿Qué significa «baseball»?
-  - [estufa, béisbol, debajo de, llave]
+  - [debajo de, béisbol, estufa, llave]
   - 1
   - baseball = béisbol.
   - Vocabulario
 - - ¿Cómo se dice «béisbol» en inglés?
-  - [clock, pencil, baseball, hello]
-  - 2
+  - [hello, baseball, pencil, clock]
+  - 1
   - béisbol = baseball.
   - Vocabulario
 - - ¿Qué es esto en inglés? ⚾
-  - [baseball, basketball, swimming, teacher]
-  - 0
+  - [teacher, basketball, swimming, baseball]
+  - 3
   - ⚾ = baseball (béisbol).
   - Vocabulario
 - - ¿Cuál está bien escrita? (béisbol)
-  - [baseball, basebal, boseball, bsaeball]
-  - 0
+  - [basuball, baesball, baseball, boseball]
+  - 2
   - Se escribe baseball.
   - Ortografía
 - - ¿Qué letra falta? base_all (béisbol)
-  - [i, b, h, y]
-  - 1
+  - [y, h, i, b]
+  - 3
   - Se escribe baseball.
   - Ortografía
 - - ¿Qué significa «tennis»?
@@ -1096,188 +1096,188 @@ preguntas:
   - tennis = tenis.
   - Vocabulario
 - - ¿Cómo se dice «tenis» en inglés?
-  - [tennis, white, forty, angry]
-  - 0
+  - [forty, white, angry, tennis]
+  - 3
   - tenis = tennis.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🎾
-  - [soccer, doctor, mechanic, tennis]
+  - [mechanic, soccer, doctor, tennis]
   - 3
   - 🎾 = tennis (tenis).
   - Vocabulario
 - - ¿Cuál está bien escrita? (tenis)
-  - [tennas, tonnis, tennis, tennys]
-  - 2
+  - [tnenis, tenins, tunnis, tennis]
+  - 3
   - Se escribe tennis.
   - Ortografía
 - - ¿Qué letra falta? te_nis (tenis)
-  - [c, d, n, y]
-  - 2
+  - [n, c, y, d]
+  - 0
   - Se escribe tennis.
   - Ortografía
 - - ¿Qué significa «swimming»?
-  - [mexicano, natación, rojo, mochila]
-  - 1
+  - [mochila, rojo, mexicano, natación]
+  - 3
   - swimming = natación.
   - Vocabulario
 - - ¿Cómo se dice «natación» en inglés?
-  - [shower, biology, Canada, swimming]
-  - 3
+  - [biology, swimming, Canada, shower]
+  - 1
   - natación = swimming.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🏊
-  - [swimming, Canada, teacher, baseball]
-  - 0
+  - [baseball, teacher, swimming, Canada]
+  - 2
   - 🏊 = swimming (natación).
   - Vocabulario
 - - ¿Cuál está bien escrita? (natación)
-  - [swimming, swwimming, swimmong, cwimming]
+  - [swimming, swamming, swemming, swiming]
   - 0
   - Se escribe swimming.
   - Ortografía
 - - ¿Qué letra falta? sw_mming (natación)
-  - [k, a, f, i]
+  - [a, f, k, i]
   - 3
   - Se escribe swimming.
   - Ortografía
 - - ¿Qué significa «cycling»?
-  - [azul, lentes, pie, ciclismo]
-  - 3
+  - [ciclismo, pie, lentes, azul]
+  - 0
   - cycling = ciclismo.
   - Vocabulario
 - - ¿Cómo se dice «ciclismo» en inglés?
-  - [towel, cycling, hand, curtains]
-  - 1
+  - [towel, curtains, hand, cycling]
+  - 3
   - ciclismo = cycling.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🚴
-  - [soccer, cycling, firefighter, boxing]
+  - [boxing, cycling, soccer, firefighter]
   - 1
   - 🚴 = cycling (ciclismo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (ciclismo)
-  - [sycling, cycling, cyycling, cycilng]
-  - 1
+  - [cycilng, cyclnig, cicling, cycling]
+  - 3
   - Se escribe cycling.
   - Ortografía
 - - ¿Qué letra falta? cycli_g (ciclismo)
-  - [v, m, n, k]
-  - 2
+  - [m, v, k, n]
+  - 3
   - Se escribe cycling.
   - Ortografía
 - - ¿Qué significa «boxing»?
-  - [libro, box, alacena, básquetbol]
+  - [alacena, box, libro, básquetbol]
   - 1
   - boxing = box.
   - Vocabulario
 - - ¿Cómo se dice «box» en inglés?
-  - [towel, boxing, socks, chair]
-  - 1
+  - [socks, towel, boxing, chair]
+  - 2
   - box = boxing.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥊
-  - [soccer, mechanic, boxing, music]
+  - [music, mechanic, boxing, soccer]
   - 2
   - 🥊 = boxing (box).
   - Vocabulario
 - - ¿Cuál está bien escrita? (box)
-  - [baxing, bxoing, boxing, boxong]
-  - 2
+  - [boxign, boxing, boxong, boixng]
+  - 1
   - Se escribe boxing.
   - Ortografía
 - - ¿Qué letra falta? b_xing (box)
-  - [r, b, t, o]
-  - 3
+  - [o, t, b, r]
+  - 0
   - Se escribe boxing.
   - Ortografía
 - - ¿Qué significa «math»?
-  - [japonés, diccionario, matemáticas, dentista]
-  - 2
+  - [diccionario, matemáticas, dentista, japonés]
+  - 1
   - math = matemáticas.
   - Vocabulario
 - - ¿Cómo se dice «matemáticas» en inglés?
-  - [history, desk, math, engineer]
+  - [desk, engineer, math, history]
   - 2
   - matemáticas = math.
   - Vocabulario
 - - ¿Qué es esto en inglés? ➗
-  - [math, boxing, tennis, biology]
+  - [math, boxing, biology, tennis]
   - 0
   - ➗ = math (matemáticas).
   - Vocabulario
 - - ¿Cuál está bien escrita? (matemáticas)
-  - [math, mtah, muth, matth]
+  - [math, muth, matth, maht]
   - 0
   - Se escribe math.
   - Ortografía
 - - ¿Qué letra falta? m_th (matemáticas)
-  - [n, b, a, g]
-  - 2
+  - [n, a, g, b]
+  - 1
   - Se escribe math.
   - Ortografía
 - - ¿Qué significa «biology»?
-  - [gato, regla, biología, refrigerador]
-  - 2
+  - [refrigerador, gato, regla, biología]
+  - 3
   - biology = biología.
   - Vocabulario
 - - ¿Cómo se dice «biología» en inglés?
-  - [between, pen, waiter, biology]
-  - 3
+  - [biology, waiter, between, pen]
+  - 0
   - biología = biology.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧬
-  - [Japanese, biology, teacher, mechanic]
-  - 1
+  - [Japanese, mechanic, teacher, biology]
+  - 3
   - 🧬 = biology (biología).
   - Vocabulario
 - - ¿Cuál está bien escrita? (biología)
-  - [baology, byology, biology, biilogy]
+  - [biloogy, boology, biology, biollogy]
   - 2
   - Se escribe biology.
   - Ortografía
 - - ¿Qué letra falta? biolog_ (biología)
-  - [b, c, s, y]
-  - 3
+  - [s, c, y, b]
+  - 2
   - Se escribe biology.
   - Ortografía
 - - ¿Qué significa «chemistry»?
-  - [nariz, química, pizarrón, mecánico]
+  - [pizarrón, química, mecánico, nariz]
   - 1
   - chemistry = química.
   - Vocabulario
 - - ¿Cómo se dice «química» en inglés?
-  - [chair, eraser, chemistry, orange]
-  - 2
+  - [eraser, chair, orange, chemistry]
+  - 3
   - química = chemistry.
   - Vocabulario
 - - ¿Qué es esto en inglés? ⚗️
-  - [chemistry, biology, student, boxing]
+  - [chemistry, boxing, biology, student]
   - 0
   - ⚗️ = chemistry (química).
   - Vocabulario
 - - ¿Cuál está bien escrita? (química)
-  - [chumistry, chemitsry, chemystry, chemistry]
-  - 3
+  - [chemistry, chumistry, chemistyr, chhemistry]
+  - 0
   - Se escribe chemistry.
   - Ortografía
 - - ¿Qué letra falta? chem_stry (química)
-  - [t, i, n, d]
-  - 1
+  - [n, t, d, i]
+  - 3
   - Se escribe chemistry.
   - Ortografía
 - - ¿Qué significa «history»?
-  - [inodoro, historia, camisa, perico]
-  - 1
+  - [perico, camisa, inodoro, historia]
+  - 3
   - history = historia.
   - Vocabulario
 - - ¿Cómo se dice «historia» en inglés?
-  - [soccer, history, sofa, white]
+  - [sofa, history, white, soccer]
   - 1
   - historia = history.
   - Vocabulario
 - - ¿Cuál está bien escrita? (historia)
-  - [history, histury, hitsory, histary]
-  - 0
+  - [hystory, history, hisstory, histiry]
+  - 1
   - Se escribe history.
   - Ortografía
 vof:
@@ -1291,26 +1291,26 @@ vof:
 - [I siempre se escribe con mayúscula., true, Aunque esté a mitad de la oración.]
 - [Who significa «dónde»., false, Who es «quién»; where es «dónde».]
 - ['Los posesivos cambian en plural: mys books.', false, 'No cambian: my books.']
-- [Se dice «Our parents is from Mexico»., false, Se dice Our parents are from Mexico.]
-- [Se dice «Our parents are from Mexico»., true, Con Our parents va are.]
+- [Se dice «Ana are from Mexico»., false, Se dice Ana is from Mexico.]
+- [Se dice «Ana is from Mexico»., true, Con Ana va is.]
+- [Se dice «Your brother are from Mexico»., false, Se dice Your brother is from Mexico.]
+- [Se dice «Your brother is from Mexico»., true, Con Your brother va is.]
+- [Se dice «We is from Mexico»., false, Se dice We are from Mexico.]
+- [Se dice «We are from Mexico»., true, Con We va are.]
+- [Se dice «My friends is from Mexico»., false, Se dice My friends are from Mexico.]
+- [Se dice «My friends are from Mexico»., true, Con My friends va are.]
 - [Se dice «The students is from Mexico»., false, Se dice The students are from Mexico.]
 - [Se dice «The students are from Mexico»., true, Con The students va are.]
 - [Se dice «He are from Mexico»., false, Se dice He is from Mexico.]
 - [Se dice «He is from Mexico»., true, Con He va is.]
-- [Se dice «You is from Mexico»., false, Se dice You are from Mexico.]
-- [Se dice «You are from Mexico»., true, Con You va are.]
 - [Se dice «My mother are from Mexico»., false, Se dice My mother is from Mexico.]
 - [Se dice «My mother is from Mexico»., true, Con My mother va is.]
-- [Se dice «Ana and Luis is from Mexico»., false, Se dice Ana and Luis are from Mexico.]
-- [Se dice «Ana and Luis are from Mexico»., true, Con Ana and Luis va are.]
+- [Se dice «It are from Mexico»., false, Se dice It is from Mexico.]
+- [Se dice «It is from Mexico»., true, Con It va is.]
+- [Se dice «Our parents is from Mexico»., false, Se dice Our parents are from Mexico.]
+- [Se dice «Our parents are from Mexico»., true, Con Our parents va are.]
 - [Se dice «I is from Mexico»., false, Se dice I am from Mexico.]
 - [Se dice «I am from Mexico»., true, Con I va am.]
-- [Se dice «The teacher are from Mexico»., false, Se dice The teacher is from Mexico.]
-- [Se dice «The teacher is from Mexico»., true, Con The teacher va is.]
-- [Se dice «My friends is from Mexico»., false, Se dice My friends are from Mexico.]
-- [Se dice «My friends are from Mexico»., true, Con My friends va are.]
-- [Se dice «They is from Mexico»., false, Se dice They are from Mexico.]
-- [Se dice «They are from Mexico»., true, Con They va are.]
 - [«I have 15 years» es correcto en inglés., false, Se dice I'm 15 (years old).]
 - [Las nacionalidades se escriben con mayúscula en inglés., true, 'Mexican, French, Japanese…']
 - [«His» se usa para algo que es de una mujer., false, His = de él; her = de ella.]

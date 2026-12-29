@@ -31,7 +31,7 @@ preguntas:
   - Thousand no lleva -s después de un número.
   - Gramática
 - - ¿Cómo se lee 2026 como año?
-  - [two thousand twenty-six, twenty twenty-six, two zero two six, twenty hundred six]
+  - [two hundred twenty-six, twenty twenty-six, two zero two six, twenty hundred six]
   - 1
   - Los años se leen de dos en dos.
   - Gramática
@@ -56,119 +56,109 @@ preguntas:
   - Lo preguntan en cafeterías y restaurantes.
   - Gramática
 - - 'Completa: How ___ eggs do you want?'
-  - [lot, much, many, some]
-  - 2
-  - How much + incontable; how many + plural contable.
-  - Gramática
-- - 'Completa: How ___ water do you want?'
-  - [much, some, many, lot]
-  - 0
-  - How much + incontable; how many + plural contable.
-  - Gramática
-- - 'Completa: How ___ apples do you want?'
-  - [much, many, some, lot]
+  - [some, many, much, lot]
   - 1
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ money do you have?'
+- - 'Completa: How ___ water do you want?'
   - [some, much, lot, many]
   - 1
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ people are there?'
+- - 'Completa: How ___ apples do you want?'
   - [some, lot, much, many]
   - 3
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ sugar do you want?'
+- - 'Completa: How ___ money do you have?'
   - [much, lot, many, some]
   - 0
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ cookies do you want?'
+- - 'Completa: How ___ people are there?'
   - [lot, many, much, some]
   - 1
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ time do you have?'
+- - 'Completa: How ___ sugar do you want?'
   - [much, lot, some, many]
   - 0
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ rice do you want?'
-  - [lot, many, some, much]
+- - 'Completa: How ___ cookies do you want?'
+  - [lot, much, some, many]
   - 3
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ bread do you want?'
+- - 'Completa: How ___ time do you have?'
   - [lot, many, much, some]
   - 2
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ bananas do you want?'
-  - [much, lot, many, some]
+- - 'Completa: How ___ rice do you want?'
+  - [many, lot, much, some]
   - 2
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ cheese do you want?'
+- - 'Completa: How ___ bread do you want?'
   - [lot, some, many, much]
   - 3
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ tomatoes do you want?'
+- - 'Completa: How ___ bananas do you want?'
   - [much, many, some, lot]
   - 1
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ juice do you want?'
+- - 'Completa: How ___ cheese do you want?'
   - [many, much, some, lot]
   - 1
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ potatoes do you want?'
+- - 'Completa: How ___ tomatoes do you want?'
   - [lot, much, some, many]
   - 3
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ coffee do you want?'
+- - 'Completa: How ___ juice do you want?'
   - [lot, much, some, many]
   - 1
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ onions do you want?'
+- - 'Completa: How ___ potatoes do you want?'
   - [many, much, lot, some]
   - 0
   - How much + incontable; how many + plural contable.
   - Gramática
-- - 'Completa: How ___ salt do you want?'
+- - 'Completa: How ___ coffee do you want?'
   - [many, some, much, lot]
   - 2
+  - How much + incontable; how many + plural contable.
+  - Gramática
+- - 'Completa: How ___ onions do you want?'
+  - [many, some, much, lot]
+  - 0
+  - How much + incontable; how many + plural contable.
+  - Gramática
+- - 'Completa: How ___ salt do you want?'
+  - [much, some, many, lot]
+  - 0
   - How much + incontable; how many + plural contable.
   - Gramática
 - - 'Completa: How ___ carrots do you want?'
-  - [many, some, much, lot]
-  - 0
+  - [much, many, some, lot]
+  - 1
   - How much + incontable; how many + plural contable.
   - Gramática
 - - ¿Cuál es incontable?
-  - [sugar, potato, apple, carrot]
-  - 0
+  - [strawberry, sugar, potato, egg]
+  - 1
   - 'sugar es incontable: no se dice two sugars.'
   - Gramática
 - - ¿Cuál es incontable?
-  - [plate, rice, onion, spoon]
-  - 1
-  - 'rice es incontable: no se dice two rices.'
-  - Gramática
-- - ¿Cuál es incontable?
-  - [strawberry, cheese, potato, egg]
-  - 1
-  - 'cheese es incontable: no se dice two cheeses.'
-  - Gramática
-- - ¿Cuál es incontable?
-  - [apple, egg, coffee, knife]
+  - [apple, egg, juice, knife]
   - 2
-  - 'coffee es incontable: no se dice two coffees.'
+  - 'juice es incontable: no se dice two juices.'
   - Gramática
 - - ¿Cuál es incontable?
   - [carrot, salt, apple, fork]
@@ -176,123 +166,133 @@ preguntas:
   - 'salt es incontable: no se dice two salts.'
   - Gramática
 - - ¿Cuál es incontable?
-  - [juice, potato, onion, fork]
+  - [water, spoon, banana, strawberry]
   - 0
-  - 'juice es incontable: no se dice two juices.'
+  - 'water es incontable: no se dice two waters.'
   - Gramática
 - - ¿Cuál es incontable?
-  - [banana, spoon, strawberry, money]
+  - [banana, tomato, plate, rice]
   - 3
-  - 'money es incontable: no se dice two moneys.'
+  - 'rice es incontable: no se dice two rices.'
   - Gramática
 - - ¿Cuál es incontable?
-  - [milk, tomato, plate, banana]
+  - [coffee, fork, banana, carrot]
   - 0
+  - 'coffee es incontable: no se dice two coffees.'
+  - Gramática
+- - ¿Cuál es incontable?
+  - [fork, knife, milk, spoon]
+  - 2
   - 'milk es incontable: no se dice two milks.'
   - Gramática
 - - ¿Cuál es contable?
-  - [juice, sugar, banana, salt]
-  - 2
-  - 'banana se puede contar: one banana, two bananas.'
-  - Gramática
-- - ¿Cuál es contable?
-  - [fork, sugar, salt, milk]
+  - [onion, juice, rice, sugar]
   - 0
-  - 'fork se puede contar: one fork, two forks.'
-  - Gramática
-- - ¿Cuál es contable?
-  - [rice, sugar, milk, carrot]
-  - 3
-  - 'carrot se puede contar: one carrot, two carrots.'
-  - Gramática
-- - ¿Cuál es contable?
-  - [bread, salt, spoon, coffee]
-  - 2
-  - 'spoon se puede contar: one spoon, two spoons.'
-  - Gramática
-- - ¿Cuál es contable?
-  - [water, rice, onion, juice]
-  - 2
   - 'onion se puede contar: one onion, two onions.'
   - Gramática
 - - ¿Cuál es contable?
-  - [egg, money, bread, coffee]
-  - 0
+  - [milk, bread, sugar, egg]
+  - 3
   - 'egg se puede contar: one egg, two eggs.'
   - Gramática
-- - 'Completa: I have ___ friends in Canada.'
-  - [a few, a little, much, a lot]
+- - ¿Cuál es contable?
+  - [salt, coffee, fork, rice]
+  - 2
+  - 'fork se puede contar: one fork, two forks.'
+  - Gramática
+- - ¿Cuál es contable?
+  - [water, juice, strawberry, rice]
+  - 2
+  - 'strawberry se puede contar: one strawberry, two strawberrys.'
+  - Gramática
+- - ¿Cuál es contable?
+  - [plate, money, bread, coffee]
   - 0
-  - A few + plural; a little + incontable.
+  - 'plate se puede contar: one plate, two plates.'
+  - Gramática
+- - ¿Cuál es contable?
+  - [knife, bread, water, juice]
+  - 0
+  - 'knife se puede contar: one knife, two knifes.'
+  - Gramática
+- - 'Completa: I have ___ friends in Canada.'
+  - [a few, much, a little, a lot]
+  - 0
+  - 'A few + plural; a little + incontable. A lot necesita of: a lot of friends.'
   - Gramática
 - - 'Completa: There''s ___ milk in the fridge.'
-  - [a little, much, a few, many]
+  - [a little, a lot, a few, many]
   - 0
-  - A few + plural; a little + incontable.
+  - 'A few + plural; a little + incontable. A lot necesita of: a lot of friends.'
   - Gramática
 - - 'Completa: We need ___ eggs for the cake.'
-  - [a few, many, a little, much]
+  - [a few, a lot, much, a little]
   - 0
-  - A few + plural; a little + incontable.
+  - 'A few + plural; a little + incontable. A lot necesita of: a lot of friends.'
   - Gramática
 - - 'Completa: Add ___ salt.'
-  - [a little, many, much, a few]
-  - 0
-  - A few + plural; a little + incontable.
+  - [a few, a lot, many, a little]
+  - 3
+  - 'A few + plural; a little + incontable. A lot necesita of: a lot of friends.'
   - Gramática
 - - 'Completa: She has ___ money.'
-  - [a few, many, much, a little]
-  - 3
-  - A few + plural; a little + incontable.
+  - [a few, a little, many, a lot]
+  - 1
+  - 'A few + plural; a little + incontable. A lot necesita of: a lot of friends.'
   - Gramática
 - - 'Completa: I know ___ words in Japanese.'
-  - [a little, a few, much, many]
-  - 1
-  - A few + plural; a little + incontable.
-  - Gramática
-- - 'Completa: There are ___ apples on the table.'
   - [a few, a little, a lot, much]
   - 0
-  - A few + plural; a little + incontable.
+  - 'A few + plural; a little + incontable. A lot necesita of: a lot of friends.'
+  - Gramática
+- - 'Completa: Can I have ___ sugar?'
+  - [a few, a little, many, a lot]
+  - 1
+  - 'A few + plural; a little + incontable. A lot necesita of: a lot of friends.'
+  - Gramática
+- - 'Completa: There are ___ apples on the table.'
+  - [a lot, a few, a little, much]
+  - 1
+  - 'A few + plural; a little + incontable. A lot necesita of: a lot of friends.'
   - Gramática
 - - ¿Qué significa «always»?
-  - [normalmente, siempre, seguido, a veces]
-  - 1
+  - [siempre, a veces, nunca, casi nunca]
+  - 0
   - always = siempre.
   - Vocabulario
 - - ¿Qué significa «usually»?
-  - [casi nunca, normalmente, siempre, a veces]
-  - 1
+  - [normalmente, casi nunca, seguido, a veces]
+  - 0
   - usually = normalmente.
   - Vocabulario
 - - ¿Qué significa «often»?
-  - [seguido, casi nunca, nunca, normalmente]
-  - 0
+  - [casi nunca, a veces, seguido, nunca]
+  - 2
   - often = seguido.
   - Vocabulario
 - - ¿Qué significa «sometimes»?
-  - [a veces, seguido, casi nunca, nunca]
-  - 0
+  - [siempre, a veces, normalmente, nunca]
+  - 1
   - sometimes = a veces.
   - Vocabulario
 - - ¿Qué significa «hardly ever»?
-  - [normalmente, siempre, casi nunca, nunca]
-  - 2
+  - [a veces, nunca, siempre, casi nunca]
+  - 3
   - hardly ever = casi nunca.
   - Vocabulario
 - - ¿Qué significa «never»?
-  - [siempre, nunca, a veces, casi nunca]
-  - 1
+  - [a veces, seguido, nunca, normalmente]
+  - 2
   - never = nunca.
   - Vocabulario
 - - ¿Dónde va «always»? (I have breakfast at home)
-  - [I have always breakfast at home., I have breakfast at home always., Always I have breakfast at home., I always have breakfast at home.]
-  - 3
+  - [Always I have breakfast at home., I have breakfast at home always., I always have breakfast at home., I have always breakfast at home.]
+  - 2
   - El adverbio de frecuencia va antes del verbo principal, pero después de to be.
   - Gramática
 - - ¿Dónde va «usually»? (He is late)
-  - [He is late usually always., He late is usually., He is usually late., Usually is he late.]
-  - 2
+  - [He is late usually always., He is usually late., Usually is he late., He late is usually.]
+  - 1
   - El adverbio de frecuencia va antes del verbo principal, pero después de to be.
   - Gramática
 - - ¿Dónde va «never»? (We eat fish)
@@ -301,248 +301,248 @@ preguntas:
   - El adverbio de frecuencia va antes del verbo principal, pero después de to be.
   - Gramática
 - - ¿Dónde va «always»? (They are hungry)
-  - [They are hungry always., They are always hungry., Always they are hungry., They hungry always are.]
-  - 1
+  - [They are hungry always., They hungry always are., They are always hungry., Always they are hungry.]
+  - 2
   - El adverbio de frecuencia va antes del verbo principal, pero después de to be.
   - Gramática
 - - ¿Dónde va «hardly ever»? (She drinks coffee)
-  - [Hardly ever she drinks coffee., She drinks coffee hardly ever ever., She hardly ever drinks coffee., She drinks hardly ever coffee.]
-  - 2
+  - [She drinks coffee hardly ever ever., She drinks hardly ever coffee., Hardly ever she drinks coffee., She hardly ever drinks coffee.]
+  - 3
   - El adverbio de frecuencia va antes del verbo principal, pero después de to be.
   - Gramática
 - - ¿Dónde va «never»? (I am tired)
-  - [Never I am tired., I never am never tired., I am never tired., I am tired never.]
-  - 2
+  - [I am never tired., Never I am tired., I never am never tired., I am tired never.]
+  - 0
   - El adverbio de frecuencia va antes del verbo principal, pero después de to be.
   - Gramática
 - - ¿Dónde va «always»? (My dad cooks dinner)
-  - [My dad cooks dinner always., My dad cooks always dinner., Always my dad cooks dinner., My dad always cooks dinner.]
+  - [My dad cooks always dinner., My dad cooks dinner always., Always my dad cooks dinner., My dad always cooks dinner.]
   - 3
   - El adverbio de frecuencia va antes del verbo principal, pero después de to be.
   - Gramática
 - - ¿Dónde va «never»? (You are hungry)
-  - [You are never hungry., Never you are hungry., You never are hungry never., You are hungry never.]
+  - [You are never hungry., You are hungry never., Never you are hungry., You never are hungry never.]
   - 0
   - El adverbio de frecuencia va antes del verbo principal, pero después de to be.
   - Gramática
 - - ¿Cómo se dice $3.50 de forma rápida?
-  - [fifty three, four fifty, three sixty, three fifty]
-  - 3
+  - [three fifty, fifty three, four fifty, three sixty]
+  - 0
   - $3.50 = three fifty (three dollars and fifty cents).
   - Vocabulario
 - - ¿Cómo se dice $1.25 de forma rápida?
-  - [one twenty-five, twenty-five one, one thirty-five, two twenty-five]
-  - 0
+  - [two twenty-five, twenty-five one, one twenty-five, one thirty-five]
+  - 2
   - $1.25 = one twenty-five (one dollar and twenty-five cents).
   - Vocabulario
 - - ¿Cómo se dice $12.99 de forma rápida?
-  - [twelve ninety-nine, ninety-nine twelve, thirteen ninety-nine, twelve eighty-nine]
-  - 0
+  - [ninety-nine twelve, thirteen ninety-nine, twelve ninety-nine, twelve eighty-nine]
+  - 2
   - $12.99 = twelve ninety-nine (twelve dollars and ninety-nine cents).
   - Vocabulario
 - - ¿Cómo se dice $5.75 de forma rápida?
-  - [six seventy-five, seventy-five five, five seventy-five, five eighty-five]
-  - 2
+  - [five seventy-five, five eighty-five, seventy-five five, six seventy-five]
+  - 0
   - $5.75 = five seventy-five (five dollars and seventy-five cents).
   - Vocabulario
 - - ¿Cómo se dice $20.10 de forma rápida?
-  - [ten twenty, twenty-one ten, twenty ten, twenty twenty]
-  - 2
+  - [twenty ten, ten twenty, twenty-one ten, twenty twenty]
+  - 0
   - $20.10 = twenty ten (twenty dollars and ten cents).
   - Vocabulario
 - - ¿Cómo se dice $8.40 de forma rápida?
-  - [eight forty, eight fifty, forty eight, nine forty]
-  - 0
+  - [nine forty, eight forty, eight fifty, forty eight]
+  - 1
   - $8.40 = eight forty (eight dollars and forty cents).
   - Vocabulario
 - - ¿Cómo se dice $15.30 de forma rápida?
-  - [fifteen thirty, thirty fifteen, sixteen thirty, fifteen forty]
-  - 0
+  - [thirty fifteen, fifteen forty, sixteen thirty, fifteen thirty]
+  - 3
   - $15.30 = fifteen thirty (fifteen dollars and thirty cents).
   - Vocabulario
-- - ¿Cómo se escribe 3,658 en inglés?
-  - [three thousand six hundred sixty-eight, three thousand six hundred fifty-eight, three thousand six hundred fifty-nine, three thousand six hundred fifty-seven]
-  - 1
-  - 3,658 = three thousand six hundred fifty-eight.
-  - Vocabulario
-- - ¿Qué número es «nine thousand twenty-three»?
-  - ['9,022', '9,013', '9,024', '9,023']
-  - 3
-  - nine thousand twenty-three = 9,023.
-  - Vocabulario
-- - ¿Cómo se escribe 8,085 en inglés?
-  - [eight thousand eighty-six, eight thousand eighty-five, eight thousand eighty-four, eight thousand ninety-five]
-  - 1
-  - 8,085 = eight thousand eighty-five.
-  - Vocabulario
-- - ¿Qué número es «eight thousand five hundred four»?
-  - ['8,514', '8,504', '8,503', '8,505']
-  - 1
-  - eight thousand five hundred four = 8,504.
-  - Vocabulario
 - - ¿Cómo se escribe 174 en inglés?
-  - [one hundred seventy-five, one hundred seventy-four, one hundred seventy-three, one hundred eighty-four]
+  - [one hundred seventy-three, one hundred seventy-four, one hundred eighty-four, one hundred seventy-five]
   - 1
   - 174 = one hundred seventy-four.
   - Vocabulario
 - - ¿Qué número es «eight thousand eight hundred four»?
-  - ['8,794', '8,814', '8,805', '8,804']
-  - 3
+  - ['8,794', '8,804', '8,805', '8,803']
+  - 1
   - eight thousand eight hundred four = 8,804.
   - Vocabulario
 - - ¿Cómo se escribe 1,608 en inglés?
-  - [one thousand six hundred seven, one thousand six hundred nine, one thousand six hundred eighteen, one thousand six hundred eight]
-  - 3
+  - [one thousand six hundred seven, one thousand six hundred eight, one thousand six hundred nine, one thousand six hundred eighteen]
+  - 1
   - 1,608 = one thousand six hundred eight.
   - Vocabulario
 - - ¿Qué número es «seven thousand three hundred fourteen»?
-  - ['7,313', '7,314', '7,315', '7,340']
-  - 1
+  - ['7,340', '7,313', '7,304', '7,314']
+  - 3
   - seven thousand three hundred fourteen = 7,314.
   - Vocabulario
 - - ¿Cómo se escribe 4,135 en inglés?
-  - [four thousand one hundred thirty-five, four thousand one hundred thirty-four, four thousand one hundred thirty-six, four thousand one hundred forty-five]
-  - 0
+  - [four thousand one hundred forty-five, four thousand one hundred thirty-six, four thousand one hundred thirty-four, four thousand one hundred thirty-five]
+  - 3
   - 4,135 = four thousand one hundred thirty-five.
   - Vocabulario
 - - ¿Qué número es «five thousand eight hundred fourteen»?
-  - ['5,814', '5,840', '5,804', '5,813']
-  - 0
+  - ['5,813', '5,814', '5,804', '5,840']
+  - 1
   - five thousand eight hundred fourteen = 5,814.
   - Vocabulario
 - - ¿Cómo se escribe 5,754 en inglés?
-  - [five thousand seven hundred fifty-three, five thousand seven hundred fifty-five, five thousand seven hundred fifty-four, five thousand seven hundred sixty-four]
-  - 2
+  - [five thousand seven hundred fifty-four, five thousand seven hundred fifty-three, five thousand seven hundred sixty-four, five thousand seven hundred fifty-five]
+  - 0
   - 5,754 = five thousand seven hundred fifty-four.
   - Vocabulario
 - - ¿Qué número es «eight thousand four hundred fifty-three»?
-  - ['8,452', '8,443', '8,453', '8,454']
-  - 2
+  - ['8,453', '8,443', '8,452', '8,454']
+  - 0
   - eight thousand four hundred fifty-three = 8,453.
   - Vocabulario
 - - ¿Cómo se escribe 8,929 en inglés?
-  - [eight thousand nine hundred thirty, eight thousand nine hundred twenty-nine, eight thousand nine hundred thirty-nine, eight thousand nine hundred twenty-eight]
-  - 1
+  - [eight thousand nine hundred thirty-nine, eight thousand nine hundred twenty-eight, eight thousand nine hundred twenty-nine, eight thousand nine hundred thirty]
+  - 2
   - 8,929 = eight thousand nine hundred twenty-nine.
   - Vocabulario
 - - ¿Qué número es «five thousand two hundred twenty»?
-  - ['5,220', '5,230', '5,221', '5,210']
-  - 0
+  - ['5,221', '5,210', '5,220', '5,219']
+  - 2
   - five thousand two hundred twenty = 5,220.
   - Vocabulario
 - - ¿Cómo se escribe 696 en inglés?
-  - [seven hundred six, six hundred ninety-six, six hundred ninety-seven, six hundred ninty-six]
+  - [six hundred ninety-seven, six hundred ninety-six, six hundred ninety-five, six hundred ninty-six]
   - 1
   - 696 = six hundred ninety-six.
   - Vocabulario
 - - ¿Qué número es «seven thousand eight hundred eight»?
-  - ['7,807', '7,809', '7,818', '7,808']
-  - 3
+  - ['7,808', '7,809', '7,798', '7,807']
+  - 0
   - seven thousand eight hundred eight = 7,808.
   - Vocabulario
 - - ¿Cómo se escribe 5,902 en inglés?
-  - [five thousand nine hundred one, five thousand nine hundred twelve, five thousand nine hundred two, five thousand nine hundred three]
-  - 2
+  - [five thousand nine hundred three, five thousand nine hundred two, five thousand nine hundred one, five thousand nine hundred twelve]
+  - 1
   - 5,902 = five thousand nine hundred two.
   - Vocabulario
 - - ¿Qué número es «seven thousand two hundred thirteen»?
-  - ['7,214', '7,203', '7,213', '7,230']
-  - 2
+  - ['7,230', '7,203', '7,212', '7,213']
+  - 3
   - seven thousand two hundred thirteen = 7,213.
   - Vocabulario
-- - ¿Cómo se lee el año 2026 normalmente?
-  - [twenty-six twenty, twenty twenty-six, two two-six, two thousand twenty-six]
+- - ¿Cómo se escribe 2,313 en inglés?
+  - [two thousand three hundred twelve, two thousand three hundred twenty-three, two thousand three hundred thirteen, two thousand three hundred fourteen]
+  - 2
+  - 2,313 = two thousand three hundred thirteen.
+  - Vocabulario
+- - ¿Qué número es «five thousand eight hundred forty-six»?
+  - ['5,847', '5,845', '5,846', '5,836']
+  - 2
+  - five thousand eight hundred forty-six = 5,846.
+  - Vocabulario
+- - ¿Cómo se escribe 7,707 en inglés?
+  - [seven thousand seven hundred six, seven thousand seven hundred seven, seven thousand seven hundred seventeen, seven thousand seven hundred eight]
   - 1
+  - 7,707 = seven thousand seven hundred seven.
+  - Vocabulario
+- - ¿Qué número es «four thousand five hundred nineteen»?
+  - ['4,519', '4,518', '4,590', '4,509']
+  - 0
+  - four thousand five hundred nineteen = 4,519.
+  - Vocabulario
+- - ¿Cómo se lee el año 2026 normalmente?
+  - [twenty hundred twenty-six, two zero two six, two hundred twenty-six, twenty twenty-six]
+  - 3
   - 'Los años se leen en pares: 2026 = twenty twenty-six.'
   - Vocabulario
 - - ¿Cómo se lee el año 1998 normalmente?
-  - [nineteen ninety-eight, ninety-eight nineteen, one thousand nine hundred ninety-eight, ninety ninety-eight]
-  - 0
+  - [one thousand nine hundred ninety-eight, ninety ninety-eight, ninety-eight nineteen, nineteen ninety-eight]
+  - 3
   - 'Los años se leen en pares: 1998 = nineteen ninety-eight.'
   - Vocabulario
 - - ¿Cómo se lee el año 1810 normalmente?
-  - [eighteen tens, one thousand eight hundred ten, ten eighteen, eighteen ten]
-  - 3
+  - [eighteen tens, one thousand eight hundred ten, eighteen ten, ten eighteen]
+  - 2
   - 'Los años se leen en pares: 1810 = eighteen ten.'
   - Vocabulario
 - - ¿Cómo se lee el año 1985 normalmente?
-  - [one thousand nine hundred eighty-five, ninety eighty-five, eighty-five nineteen, nineteen eighty-five]
-  - 3
+  - [ninety eighty-five, nineteen eighty-five, one thousand nine hundred eighty-five, eighty-five nineteen]
+  - 1
   - 'Los años se leen en pares: 1985 = nineteen eighty-five.'
   - Vocabulario
 - - ¿Cómo se lee el año 2019 normalmente?
-  - [two ninety, two thousand nineteen, twenty nineteen, nineteen twenty]
-  - 2
+  - [twenty nineteen, two hundred nineteen, twenty hundred nineteen, two zero one nine]
+  - 0
   - 'Los años se leen en pares: 2019 = twenty nineteen.'
   - Vocabulario
 - - ¿Cómo se lee el año 1910 normalmente?
-  - [ninety ten, nineteen ten, one thousand nine hundred ten, ten nineteen]
-  - 1
+  - [ten nineteen, ninety ten, one thousand nine hundred ten, nineteen ten]
+  - 3
   - 'Los años se leen en pares: 1910 = nineteen ten.'
   - Vocabulario
 - - ¿Cómo se lee el año 1492 normalmente?
-  - [fourteen ninety-two, ninety-two fourteen, fourteen ninety-twos, one thousand four hundred ninety-two]
-  - 0
+  - [one thousand four hundred ninety-two, ninety-two fourteen, fourteen ninety-twos, fourteen ninety-two]
+  - 3
   - 'Los años se leen en pares: 1492 = fourteen ninety-two.'
   - Vocabulario
 - - ¿Qué es más cortés para pedir?
-  - [Coffee., Give me a coffee., I want a coffee., 'I''d like a coffee, please.']
-  - 3
+  - ['I''d like a coffee, please.', Coffee., I want a coffee., Give me a coffee.]
+  - 0
   - 'Lo correcto es: I''d like a coffee, please.'
   - Gramática
 - - ¿Cómo pides la cuenta?
-  - [Give me the bill., We want to pay the account., 'Can we have the count?', 'Can we have the check, please?']
-  - 3
+  - [We want to pay the account., 'Can we have the check, please?', 'Can we have the count?', Give me the bill.]
+  - 1
   - 'Lo correcto es: Can we have the check, please?'
   - Gramática
 - - 'El mesero pregunta: Anything else? Tú no quieres más.'
-  - ['No, thank you. That''s all.', 'No, that''s everything nothing.', 'Yes, no.', 'Nothing, please.']
-  - 0
+  - ['Nothing, please.', 'Yes, no.', 'No, that''s everything nothing.', 'No, thank you. That''s all.']
+  - 3
   - 'Lo correcto es: No, thank you. That''s all.'
   - Gramática
 - - ¿Cómo preguntas el precio de la sopa?
-  - ['How much costs the soup?', 'How much is the soup?', 'How much the soup is?', 'How many is the soup?']
-  - 1
+  - ['How much costs the soup?', 'How many is the soup?', 'How much is the soup?', 'How much the soup is?']
+  - 2
   - 'Lo correcto es: How much is the soup?'
   - Gramática
 - - ¿Qué significa «For here or to go?»?
-  - ['¿Pagas aquí o allá?', '¿Para ti o para ella?', '¿Te quedas o te vas?', '¿Para aquí o para llevar?']
-  - 3
+  - ['¿Para aquí o para llevar?', '¿Te quedas o te vas?', '¿Pagas aquí o allá?', '¿Para ti o para ella?']
+  - 0
   - 'Lo correcto es: ¿Para aquí o para llevar?'
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [I'd cheese like sandwich a please, I'd a like sandwich cheese please, I'd like a cheese sandwich please, I'd a like cheese please sandwich]
-  - 2
+  - [I'd like cheese a please sandwich, I'd a like cheese please sandwich, I'd a like sandwich cheese please, I'd like a cheese sandwich please]
+  - 3
   - I'd like a cheese sandwich, please. I'd like es más cortés que I want.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [can we have the check please, can have we the please check, can the we have please check, can have the we please check]
+  - [can we have the check please, can have we check the please, can have we the please check, can the we check have please]
   - 0
-  - Can we have the check, please. Así se pide la cuenta.
+  - Can we have the check, please? Así se pide la cuenta.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [how is much soup the, how the is much soup, how the much soup is, how much is the soup]
+  - [how the is much soup, how the much soup is, how is soup much the, how much is the soup]
   - 3
-  - How much is the soup. How much is…? = ¿cuánto cuesta?
+  - How much is the soup? How much is…? = ¿cuánto cuesta?
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [how many apples do you want, how apples many do want you, how apples do many want you, how apples many you do want]
+  - [how many apples do you want, how apples many you do want, how apples many do want you, how many do apples want you]
   - 0
-  - How many apples do you want. How many con contables.
+  - How many apples do you want? How many con contables.
   - Oraciones
 - - 'Pasado de «cut»:'
-  - [cutted, cuted, cutd, cut]
-  - 3
+  - [cuted, cut, cuting, cutd]
+  - 1
   - cut → cut → cut (irregular).
   - Verbos
 - - 'Participio de «cut»:'
-  - [cut, cutted, cuts, cutd]
-  - 0
+  - [cuted, cutd, cut, cuts]
+  - 2
   - cut → cut → cut.
   - Verbos
 - - ¿Qué significa el verbo «cut»?
-  - [hervir, cortar, freír, beber]
-  - 1
+  - [freír, hervir, beber, cortar]
+  - 3
   - cut = cortar.
   - Verbos
 - - 'Forma -ing de «cut»:'
@@ -551,733 +551,733 @@ preguntas:
   - cut → cutting.
   - Verbos
 - - '«cut» con he/she/it:'
-  - [cut, cuties, cutes, cuts]
-  - 3
+  - [cutes, cuties, cuts, cut]
+  - 2
   - he/she/it cuts.
   - Verbos
 - - 'Pasado de «mix»:'
-  - [mixs, mixd, mixed, mixxed]
+  - [mixxed, mixing, mixed, mix]
   - 2
   - mix → mixed → mixed (regular).
   - Verbos
 - - 'Participio de «mix»:'
-  - [mixxed, mixen, mixed, mixing]
-  - 2
+  - [mixed, mixs, mixen, mixing]
+  - 0
   - mix → mixed → mixed.
   - Verbos
 - - «mixed» es el pasado de…
-  - [drink, boil, mix, cut]
+  - [cut, drink, mix, boil]
   - 2
   - mix → mixed.
   - Verbos
 - - ¿Qué significa el verbo «mix»?
-  - [mezclar, hornear, freír, beber]
-  - 0
+  - [freír, mezclar, beber, hornear]
+  - 1
   - mix = mezclar.
   - Verbos
 - - 'Forma -ing de «mix»:'
-  - [mixs, mixxing, mixing, mixeing]
-  - 2
+  - [mixing, mixeing, mixs, mixxing]
+  - 0
   - mix → mixing.
   - Verbos
 - - '«mix» con he/she/it:'
-  - [mixies, mixes, mixs, mix]
-  - 1
+  - [mixs, mixies, mixes, mix]
+  - 2
   - he/she/it mixes.
   - Verbos
 - - 'Pasado de «add»:'
-  - [added, addded, adds, add]
+  - [added, add, adds, adding]
   - 0
   - add → added → added (regular).
   - Verbos
 - - 'Participio de «add»:'
-  - [adding, adden, added, addded]
-  - 2
+  - [added, add, adden, adds]
+  - 0
   - add → added → added.
   - Verbos
 - - «added» es el pasado de…
-  - [add, bake, eat, mix]
-  - 0
+  - [bake, mix, add, eat]
+  - 2
   - add → added.
   - Verbos
 - - ¿Qué significa el verbo «add»?
-  - [añadir, comer, cortar, freír]
+  - [añadir, freír, cortar, comer]
   - 0
   - add = añadir.
   - Verbos
 - - 'Forma -ing de «add»:'
-  - [addeing, addding, adding, adds]
-  - 2
+  - [adding, adds, addding, addeing]
+  - 0
   - add → adding.
   - Verbos
 - - '«add» con he/she/it:'
-  - [adds, add, addies, addes]
-  - 0
+  - [addies, add, addes, adds]
+  - 3
   - he/she/it adds.
   - Verbos
 - - 'Pasado de «boil»:'
-  - [boiled, boil, boiling, boild]
+  - [boiled, boils, boiling, boild]
   - 0
   - boil → boiled → boiled (regular).
   - Verbos
 - - 'Participio de «boil»:'
-  - [boils, boil, boiling, boiled]
+  - [boiling, boils, boild, boiled]
   - 3
   - boil → boiled → boiled.
   - Verbos
 - - «boiled» es el pasado de…
-  - [boil, drink, bake, add]
-  - 0
+  - [bake, boil, drink, eat]
+  - 1
   - boil → boiled.
   - Verbos
 - - ¿Qué significa el verbo «boil»?
-  - [beber, freír, comer, hervir]
-  - 3
+  - [comer, hervir, beber, freír]
+  - 1
   - boil = hervir.
   - Verbos
 - - 'Forma -ing de «boil»:'
-  - [boils, boiling, boileing, boilling]
-  - 1
+  - [boils, boiled, boiling, boileing]
+  - 2
   - boil → boiling.
   - Verbos
 - - '«boil» con he/she/it:'
-  - [boil, boils, boiles, boilies]
-  - 1
+  - [boil, boilies, boiles, boils]
+  - 3
   - he/she/it boils.
   - Verbos
 - - 'Pasado de «fry»:'
-  - [fryd, fryyed, fried, frys]
-  - 2
+  - [fryd, fried, frying, fry]
+  - 1
   - fry → fried → fried (regular).
   - Verbos
 - - 'Participio de «fry»:'
-  - [fryen, fry, fryed, fried]
-  - 3
+  - [fried, frys, fryd, frying]
+  - 0
   - fry → fried → fried.
   - Verbos
 - - «fried» es el pasado de…
-  - [drink, fry, boil, cut]
-  - 1
+  - [fry, drink, cut, add]
+  - 0
   - fry → fried.
   - Verbos
 - - ¿Qué significa el verbo «fry»?
-  - [freír, comer, hornear, añadir]
-  - 0
+  - [hervir, freír, beber, cortar]
+  - 1
   - fry = freír.
   - Verbos
 - - 'Forma -ing de «fry»:'
-  - [frying, fryeing, frys, fryying]
-  - 0
+  - [fryeing, frys, frying, fryying]
+  - 2
   - fry → frying.
   - Verbos
 - - '«fry» con he/she/it:'
-  - [fry, fries, frys, fryes]
-  - 1
+  - [fry, fryes, fries, frys]
+  - 2
   - he/she/it fries.
   - Verbos
 - - 'Pasado de «bake»:'
-  - [bakeed, bakes, baked, bakeing]
-  - 2
+  - [bake, bakeed, bakeing, baked]
+  - 3
   - bake → baked → baked (regular).
   - Verbos
 - - 'Participio de «bake»:'
-  - [bakes, bakeing, baked, bakeed]
-  - 2
+  - [baked, bakeen, bakeing, bake]
+  - 0
   - bake → baked → baked.
   - Verbos
 - - «baked» es el pasado de…
-  - [add, eat, mix, bake]
-  - 3
+  - [eat, bake, mix, boil]
+  - 1
   - bake → baked.
   - Verbos
 - - ¿Qué significa el verbo «bake»?
-  - [hornear, hervir, cortar, beber]
-  - 0
+  - [freír, hornear, añadir, beber]
+  - 1
   - bake = hornear.
   - Verbos
 - - 'Forma -ing de «bake»:'
-  - [bakeing, baking, bakes, bakeeing]
-  - 1
+  - [bakeeing, bakeing, baking, bakes]
+  - 2
   - bake → baking.
   - Verbos
 - - '«bake» con he/she/it:'
-  - [bake, bakes, bakeies, bakees]
-  - 1
+  - [bakes, bakeies, bake, bakees]
+  - 0
   - he/she/it bakes.
   - Verbos
 - - 'Pasado de «eat»:'
-  - [eat, eatd, ate, eating]
-  - 2
+  - [eatd, eaten, eats, ate]
+  - 3
   - eat → ate → eaten (irregular).
   - Verbos
 - - 'Participio de «eat»:'
-  - [eaten, ate, eatted, eating]
+  - [eaten, eated, eating, eat]
   - 0
   - eat → ate → eaten.
   - Verbos
 - - «ate» es el pasado de…
-  - [boil, bake, drink, eat]
-  - 3
+  - [bake, cut, eat, fry]
+  - 2
   - eat → ate.
   - Verbos
 - - ¿Qué significa el verbo «eat»?
-  - [comer, hornear, beber, añadir]
+  - [comer, añadir, mezclar, beber]
   - 0
   - eat = comer.
   - Verbos
 - - 'Forma -ing de «eat»:'
-  - [eateing, eats, eating, eatting]
-  - 2
+  - [eateing, eatting, eats, eating]
+  - 3
   - eat → eating.
   - Verbos
 - - '«eat» con he/she/it:'
-  - [eats, eates, eat, eaties]
-  - 0
+  - [eat, eats, eaties, eates]
+  - 1
   - he/she/it eats.
   - Verbos
 - - 'Pasado de «drink»:'
-  - [drinkd, drunk, drinked, drank]
-  - 3
+  - [drank, drinking, drink, drinked]
+  - 0
   - drink → drank → drunk (irregular).
   - Verbos
 - - 'Participio de «drink»:'
-  - [drinking, drunk, drinks, drinked]
-  - 1
+  - [drunk, drinkd, drinkked, drinked]
+  - 0
   - drink → drank → drunk.
   - Verbos
 - - «drank» es el pasado de…
-  - [drink, mix, bake, eat]
-  - 0
+  - [add, mix, drink, bake]
+  - 2
   - drink → drank.
   - Verbos
 - - ¿Qué significa el verbo «drink»?
-  - [beber, mezclar, añadir, comer]
-  - 0
+  - [cortar, beber, freír, hornear]
+  - 1
   - drink = beber.
   - Verbos
 - - 'Forma -ing de «drink»:'
-  - [drinkeing, drinkking, drinking, drinks]
-  - 2
+  - [drinks, drinking, drinkking, drinkeing]
+  - 1
   - drink → drinking.
   - Verbos
 - - '«drink» con he/she/it:'
-  - [drinkes, drinks, drink, drinkies]
-  - 1
+  - [drink, drinkies, drinkes, drinks]
+  - 3
   - he/she/it drinks.
   - Verbos
 - - ¿Qué significa «bread»?
-  - [derecho, pan, barato, medianoche]
-  - 1
+  - [medianoche, barato, pan, derecho]
+  - 2
   - bread = pan.
   - Vocabulario
 - - ¿Cómo se dice «pan» en inglés?
-  - [tired, watch, head, bread]
+  - [head, tired, watch, bread]
   - 3
   - pan = bread.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍞
-  - [rice, chicken, bread, lettuce]
-  - 2
+  - [lettuce, bread, chicken, rice]
+  - 1
   - 🍞 = bread (pan).
   - Vocabulario
 - - ¿Cuál está bien escrita? (pan)
-  - [bruad, briad, brread, bread]
-  - 3
+  - [bruad, braad, bread, vread]
+  - 2
   - Se escribe bread.
   - Ortografía
 - - ¿Qué letra falta? brea_ (pan)
-  - [f, d, y, a]
-  - 1
+  - [a, f, y, d]
+  - 3
   - Se escribe bread.
   - Ortografía
 - - ¿Qué significa «rice»?
-  - [qué tan seguido, llegar, arroz, plátano]
+  - [llegar, plátano, arroz, qué tan seguido]
   - 2
   - rice = arroz.
   - Vocabulario
 - - ¿Cómo se dice «arroz» en inglés?
-  - [movie theater, noon, gas station, rice]
-  - 3
+  - [noon, gas station, rice, movie theater]
+  - 2
   - arroz = rice.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍚
-  - [juice, apple, rice, milk]
-  - 2
+  - [juice, rice, apple, milk]
+  - 1
   - 🍚 = rice (arroz).
   - Vocabulario
 - - ¿Cuál está bien escrita? (arroz)
-  - [ryce, riec, rice, ricce]
+  - [rcie, roce, rice, ricce]
   - 2
   - Se escribe rice.
   - Ortografía
 - - ¿Qué letra falta? r_ce (arroz)
-  - [e, i, m, g]
-  - 1
+  - [g, m, e, i]
+  - 3
   - Se escribe rice.
   - Ortografía
 - - ¿Qué significa «egg»?
-  - [cuadra, cochera, huevo, invierno]
-  - 2
+  - [huevo, invierno, cuadra, cochera]
+  - 0
   - egg = huevo.
   - Vocabulario
 - - ¿Cómo se dice «huevo» en inglés?
-  - [dog, apple, cheap, egg]
-  - 3
+  - [cheap, egg, apple, dog]
+  - 1
   - huevo = egg.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥚
-  - [egg, tomato, carrot, chicken]
-  - 0
+  - [tomato, egg, carrot, chicken]
+  - 1
   - 🥚 = egg (huevo).
   - Vocabulario
 - - ¿Qué significa «cheese»?
-  - [entre, queso, junto a, caballo]
-  - 1
+  - [queso, junto a, caballo, entre]
+  - 0
   - cheese = queso.
   - Vocabulario
 - - ¿Cómo se dice «queso» en inglés?
-  - [drugstore, cheese, police station, leave]
-  - 1
+  - [leave, drugstore, cheese, police station]
+  - 2
   - queso = cheese.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧀
-  - [cheese, fork, coffee, salty]
-  - 0
+  - [salty, fork, coffee, cheese]
+  - 3
   - 🧀 = cheese (queso).
   - Vocabulario
 - - ¿Cuál está bien escrita? (queso)
-  - [choese, sheese, cheese, chheese]
-  - 2
+  - [chaese, cheese, chease, cheesse]
+  - 1
   - Se escribe cheese.
   - Ortografía
 - - ¿Qué letra falta? c_eese (queso)
-  - [p, d, t, h]
-  - 3
+  - [h, p, d, t]
+  - 0
   - Se escribe cheese.
   - Ortografía
 - - ¿Qué significa «chicken»?
-  - [tenedor, pollo, cena, central de autobuses]
-  - 1
+  - [cena, tenedor, central de autobuses, pollo]
+  - 3
   - chicken = pollo.
   - Vocabulario
 - - ¿Cómo se dice «pollo» en inglés?
-  - [chicken, socks, nose, cat]
-  - 0
+  - [cat, chicken, nose, socks]
+  - 1
   - pollo = chicken.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍗
-  - [salty, egg, tomato, chicken]
-  - 3
+  - [salty, chicken, tomato, egg]
+  - 1
   - 🍗 = chicken (pollo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (pollo)
-  - [chickon, chicken, chickun, chiccen]
+  - [shicken, chicken, chickan, chickin]
   - 1
   - Se escribe chicken.
   - Ortografía
 - - ¿Qué letra falta? ch_cken (pollo)
-  - [c, i, v, m]
-  - 1
+  - [m, v, i, c]
+  - 2
   - Se escribe chicken.
   - Ortografía
 - - ¿Qué significa «fish»?
-  - [uvas, pescado, esquina, barato]
-  - 1
+  - [barato, uvas, pescado, esquina]
+  - 2
   - fish = pescado.
   - Vocabulario
 - - ¿Cómo se dice «pescado» en inglés?
-  - [turtle, strawberry, fish, mother]
-  - 2
+  - [strawberry, turtle, mother, fish]
+  - 3
   - pescado = fish.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🐟
-  - [salty, fork, fish, onion]
-  - 2
+  - [onion, salty, fork, fish]
+  - 3
   - 🐟 = fish (pescado).
   - Vocabulario
 - - ¿Cuál está bien escrita? (pescado)
-  - [fesh, fihs, fush, fish]
-  - 3
+  - [fish, fosh, fich, fysh]
+  - 0
   - Se escribe fish.
   - Ortografía
 - - ¿Qué letra falta? fis_ (pescado)
-  - [u, n, i, h]
+  - [u, i, n, h]
   - 3
   - Se escribe fish.
   - Ortografía
 - - ¿Qué significa «apple»?
-  - [manzana, regadera, gasolinera, arroz]
-  - 0
+  - [regadera, arroz, manzana, gasolinera]
+  - 2
   - apple = manzana.
   - Vocabulario
 - - ¿Cómo se dice «manzana» en inglés?
-  - [eighth, tall, museum, apple]
-  - 3
+  - [apple, tall, eighth, museum]
+  - 0
   - manzana = apple.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍎
-  - [tomato, soap, apple, water]
-  - 2
+  - [apple, water, soap, tomato]
+  - 0
   - 🍎 = apple (manzana).
   - Vocabulario
 - - ¿Cuál está bien escrita? (manzana)
-  - [apple, appl, applle, aple]
-  - 0
+  - [applle, aple, apple, appl]
+  - 2
   - Se escribe apple.
   - Ortografía
 - - ¿Qué letra falta? ap_le (manzana)
-  - [p, v, s, u]
-  - 0
+  - [v, p, u, s]
+  - 1
   - Se escribe apple.
   - Ortografía
 - - ¿Qué significa «banana»?
-  - [agua, pantalón de mezclilla, plátano, conejo]
-  - 2
+  - [pantalón de mezclilla, conejo, agua, plátano]
+  - 3
   - banana = plátano.
   - Vocabulario
 - - ¿Cómo se dice «plátano» en inglés?
-  - [finish, banana, sad, garden]
+  - [sad, banana, garden, finish]
   - 1
   - plátano = banana.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍌
-  - [orange, spicy, plate, banana]
-  - 3
+  - [spicy, orange, banana, plate]
+  - 2
   - 🍌 = banana (plátano).
   - Vocabulario
 - - ¿Cuál está bien escrita? (plátano)
-  - [baanna, banana, bannana, bnaana]
-  - 1
+  - [banana, benana, bonana, baanna]
+  - 0
   - Se escribe banana.
   - Ortografía
 - - ¿Qué letra falta? b_nana (plátano)
-  - [h, y, a, b]
-  - 2
+  - [a, h, y, b]
+  - 0
   - Se escribe banana.
   - Ortografía
 - - ¿Qué significa «orange»?
-  - [naranja, tío, esquina, mono]
-  - 0
+  - [tío, mono, naranja, esquina]
+  - 2
   - orange = naranja.
   - Vocabulario
 - - ¿Cómo se dice «naranja» en inglés?
-  - [orange, knife, guitar, glasses]
-  - 0
+  - [glasses, orange, knife, guitar]
+  - 1
   - naranja = orange.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍊
-  - [grapes, water, orange, onion]
+  - [grapes, onion, orange, water]
   - 2
   - 🍊 = orange (naranja).
   - Vocabulario
 - - ¿Cuál está bien escrita? (naranja)
-  - [oragne, orange, ornage, erange]
-  - 1
+  - [orange, erange, oronge, oragne]
+  - 0
   - Se escribe orange.
   - Ortografía
 - - ¿Qué letra falta? orang_ (naranja)
-  - [c, d, e, w]
-  - 2
+  - [d, e, w, c]
+  - 1
   - Se escribe orange.
   - Ortografía
 - - ¿Qué significa «strawberry»?
-  - [fresa, abuelo, cochera, mano]
+  - [fresa, mano, cochera, abuelo]
   - 0
   - strawberry = fresa.
   - Vocabulario
 - - ¿Cómo se dice «fresa» en inglés?
-  - [horse, strawberry, gas station, bathroom]
-  - 1
+  - [horse, gas station, bathroom, strawberry]
+  - 3
   - fresa = strawberry.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍓
-  - [strawberry, potato, grapes, egg]
-  - 0
+  - [egg, strawberry, potato, grapes]
+  - 1
   - 🍓 = strawberry (fresa).
   - Vocabulario
 - - ¿Cuál está bien escrita? (fresa)
-  - [strawbery, strawbirry, sttrawberry, strawberry]
-  - 3
+  - [strowberry, strawberry, strwaberry, sttrawberry]
+  - 1
   - Se escribe strawberry.
   - Ortografía
 - - ¿Qué letra falta? s_rawberry (fresa)
-  - [v, t, r, a]
+  - [r, t, a, v]
   - 1
   - Se escribe strawberry.
   - Ortografía
 - - ¿Qué significa «grapes»?
-  - [pantalón de mezclilla, uvas, paraguas, alto]
+  - [paraguas, uvas, pantalón de mezclilla, alto]
   - 1
   - grapes = uvas.
   - Vocabulario
 - - ¿Cómo se dice «uvas» en inglés?
-  - [brother, grapes, watch, supermarket]
-  - 1
+  - [watch, brother, supermarket, grapes]
+  - 3
   - uvas = grapes.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍇
-  - [strawberry, grapes, water, toothbrush]
-  - 1
+  - [water, strawberry, grapes, toothbrush]
+  - 2
   - 🍇 = grapes (uvas).
   - Vocabulario
 - - ¿Cuál está bien escrita? (uvas)
-  - [grrapes, grappes, garpes, grapes]
-  - 3
+  - [grapes, grapis, grapas, grapse]
+  - 0
   - Se escribe grapes.
   - Ortografía
 - - ¿Qué letra falta? gr_pes (uvas)
-  - [e, b, a, d]
+  - [e, d, a, b]
   - 2
   - Se escribe grapes.
   - Ortografía
 - - ¿Qué significa «tomato»?
-  - [jitomate, barato, calcetines, otoño]
-  - 0
+  - [barato, otoño, jitomate, calcetines]
+  - 2
   - tomato = jitomate.
   - Vocabulario
 - - ¿Cómo se dice «jitomate» en inglés?
-  - [fork, fall, tomato, which]
-  - 2
+  - [fall, which, fork, tomato]
+  - 3
   - jitomate = tomato.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍅
-  - [banana, lettuce, tomato, potato]
-  - 2
+  - [banana, tomato, potato, lettuce]
+  - 1
   - 🍅 = tomato (jitomate).
   - Vocabulario
 - - ¿Cuál está bien escrita? (jitomate)
-  - [toamto, tumato, tmoato, tomato]
-  - 3
+  - [tomato, temato, tamato, tomtao]
+  - 0
   - Se escribe tomato.
   - Ortografía
 - - ¿Qué letra falta? tomat_ (jitomate)
-  - [b, o, v, f]
-  - 1
+  - [f, v, b, o]
+  - 3
   - Se escribe tomato.
   - Ortografía
 - - ¿Qué significa «potato»?
-  - [papa, detrás de, desayuno, sucio]
-  - 0
+  - [sucio, desayuno, papa, detrás de]
+  - 2
   - potato = papa.
   - Vocabulario
 - - ¿Cómo se dice «papa» en inglés?
-  - [salty, bank, door, potato]
-  - 3
+  - [bank, potato, salty, door]
+  - 1
   - papa = potato.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥔
-  - [lettuce, grapes, potato, juice]
-  - 2
+  - [lettuce, potato, juice, grapes]
+  - 1
   - 🥔 = potato (papa).
   - Vocabulario
 - - ¿Cuál está bien escrita? (papa)
-  - [potaot, potato, pototo, ptoato]
-  - 1
+  - [pottato, putato, patato, potato]
+  - 3
   - Se escribe potato.
   - Ortografía
 - - ¿Qué letra falta? potat_ (papa)
-  - [f, o, d, b]
+  - [d, o, f, b]
   - 1
   - Se escribe potato.
   - Ortografía
 - - ¿Qué significa «onion»?
-  - [sucio, octavo, nariz, cebolla]
-  - 3
+  - [octavo, cebolla, sucio, nariz]
+  - 1
   - onion = cebolla.
   - Vocabulario
 - - ¿Cómo se dice «cebolla» en inglés?
-  - [me, onion, garden, dirty]
-  - 1
+  - [garden, me, onion, dirty]
+  - 2
   - cebolla = onion.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧅
-  - [orange, onion, strawberry, knife]
-  - 1
+  - [knife, strawberry, orange, onion]
+  - 3
   - 🧅 = onion (cebolla).
   - Vocabulario
 - - ¿Cuál está bien escrita? (cebolla)
-  - [onaon, onino, onion, onyon]
+  - [oneon, onoon, onion, oniin]
   - 2
   - Se escribe onion.
   - Ortografía
 - - ¿Qué letra falta? o_ion (cebolla)
-  - [r, b, g, n]
-  - 3
+  - [n, b, r, g]
+  - 0
   - Se escribe onion.
   - Ortografía
 - - ¿Qué significa «carrot»?
-  - [pie, jueves, zanahoria, llave]
-  - 2
+  - [jueves, zanahoria, llave, pie]
+  - 1
   - carrot = zanahoria.
   - Vocabulario
 - - ¿Cómo se dice «zanahoria» en inglés?
-  - [carrot, banana, orange, cupboard]
-  - 0
+  - [cupboard, carrot, orange, banana]
+  - 1
   - zanahoria = carrot.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥕
-  - [apple, carrot, tomato, lettuce]
-  - 1
+  - [carrot, lettuce, apple, tomato]
+  - 0
   - 🥕 = carrot (zanahoria).
   - Vocabulario
 - - ¿Cuál está bien escrita? (zanahoria)
-  - [cerrot, carrot, carret, cirrot]
-  - 1
+  - [carrot, carrut, crarot, carret]
+  - 0
   - Se escribe carrot.
   - Ortografía
 - - ¿Qué letra falta? ca_rot (zanahoria)
-  - [r, c, n, f]
-  - 0
+  - [n, c, r, f]
+  - 2
   - Se escribe carrot.
   - Ortografía
 - - ¿Qué significa «lettuce»?
-  - [lechuga, primero, arroz, queso]
-  - 0
+  - [arroz, queso, lechuga, primero]
+  - 2
   - lettuce = lechuga.
   - Vocabulario
 - - ¿Cómo se dice «lechuga» en inglés?
-  - [cupboard, father, lettuce, apple]
+  - [father, apple, lettuce, cupboard]
   - 2
   - lechuga = lettuce.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥬
-  - [strawberry, bread, lettuce, banana]
-  - 2
+  - [strawberry, lettuce, bread, banana]
+  - 1
   - 🥬 = lettuce (lechuga).
   - Vocabulario
 - - ¿Cuál está bien escrita? (lechuga)
-  - [luttuce, letutce, lettuce, lettuc]
-  - 2
+  - [lattuce, lettuce, lettucce, letuce]
+  - 1
   - Se escribe lettuce.
   - Ortografía
 - - ¿Qué letra falta? let_uce (lechuga)
-  - [v, t, d, g]
-  - 1
+  - [d, v, t, g]
+  - 2
   - Se escribe lettuce.
   - Ortografía
 - - ¿Qué significa «water»?
-  - [terminar, agua, plátano, pescado]
-  - 1
+  - [terminar, plátano, pescado, agua]
+  - 3
   - water = agua.
   - Vocabulario
 - - ¿Cómo se dice «agua» en inglés?
-  - [nose, straight, water, carrot]
-  - 2
+  - [water, straight, nose, carrot]
+  - 0
   - agua = water.
   - Vocabulario
 - - ¿Qué es esto en inglés? 💧
-  - [strawberry, fish, rice, water]
-  - 3
+  - [rice, fish, water, strawberry]
+  - 2
   - 💧 = water (agua).
   - Vocabulario
 - - ¿Cuál está bien escrita? (agua)
-  - [water, wator, weter, witer]
-  - 0
+  - [witer, woter, water, weter]
+  - 2
   - Se escribe water.
   - Ortografía
 - - ¿Qué letra falta? wa_er (agua)
-  - [w, n, t, m]
-  - 2
+  - [w, t, n, m]
+  - 1
   - Se escribe water.
   - Ortografía
 - - ¿Qué significa «milk»?
-  - [arroz, lunes, leche, gato]
-  - 2
+  - [arroz, leche, gato, lunes]
+  - 1
   - milk = leche.
   - Vocabulario
 - - ¿Cómo se dice «leche» en inglés?
-  - [bedroom, milk, leave, lettuce]
-  - 1
+  - [milk, leave, lettuce, bedroom]
+  - 0
   - leche = milk.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🥛
-  - [spoon, milk, egg, juice]
-  - 1
+  - [egg, juice, milk, spoon]
+  - 2
   - 🥛 = milk (leche).
   - Vocabulario
 - - ¿Cuál está bien escrita? (leche)
-  - [milk, mulk, millk, milc]
+  - [milk, mlik, mulk, millk]
   - 0
   - Se escribe milk.
   - Ortografía
 - - ¿Qué letra falta? mil_ (leche)
-  - [u, v, k, w]
-  - 2
+  - [w, u, v, k]
+  - 3
   - Se escribe milk.
   - Ortografía
 - - ¿Qué significa «coffee»?
-  - [café, tenedor, ver, sucio]
+  - [café, ver, sucio, tenedor]
   - 0
   - coffee = café.
   - Vocabulario
 - - ¿Cómo se dice «café» en inglés?
-  - [towel, stove, police station, coffee]
-  - 3
+  - [coffee, towel, stove, police station]
+  - 0
   - café = coffee.
   - Vocabulario
 - - ¿Qué es esto en inglés? ☕
-  - [coffee, bread, carrot, lettuce]
-  - 0
+  - [carrot, coffee, lettuce, bread]
+  - 1
   - ☕ = coffee (café).
   - Vocabulario
 - - ¿Cuál está bien escrita? (café)
-  - [coffee, coffue, cfofee, caffee]
-  - 0
+  - [coffue, ciffee, coffee, soffee]
+  - 2
   - Se escribe coffee.
   - Ortografía
 - - ¿Qué letra falta? c_ffee (café)
-  - [d, o, i, e]
-  - 1
+  - [o, d, e, i]
+  - 0
   - Se escribe coffee.
   - Ortografía
 - - ¿Qué significa «tea»?
-  - [lámpara, elefante, té, estación de policía]
-  - 2
+  - [té, elefante, lámpara, estación de policía]
+  - 0
   - tea = té.
   - Vocabulario
 - - ¿Cómo se dice «té» en inglés?
-  - [tea, midnight, spoon, parrot]
+  - [tea, parrot, midnight, spoon]
   - 0
   - té = tea.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🍵
-  - [tea, grapes, salty, toothbrush]
-  - 0
+  - [toothbrush, tea, grapes, salty]
+  - 1
   - 🍵 = tea (té).
   - Vocabulario
 - - ¿Qué significa «juice»?
-  - [jugo, ventana, mano, lámpara]
-  - 0
+  - [lámpara, ventana, jugo, mano]
+  - 2
   - juice = jugo.
   - Vocabulario
 - - ¿Cómo se dice «jugo» en inglés?
-  - [sink, juice, father, angry]
+  - [sink, juice, angry, father]
   - 1
   - jugo = juice.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🧃
-  - [grapes, onion, juice, lettuce]
-  - 2
+  - [lettuce, juice, grapes, onion]
+  - 1
   - 🧃 = juice (jugo).
   - Vocabulario
 - - ¿Cuál está bien escrita? (jugo)
-  - [jaice, juice, juic, jeice]
-  - 1
+  - [juyce, juoce, juice, juicce]
+  - 2
   - Se escribe juice.
   - Ortografía
 - - ¿Qué letra falta? juic_ (jugo)
-  - [i, e, p, c]
-  - 1
+  - [p, i, e, c]
+  - 2
   - Se escribe juice.
   - Ortografía
 - - ¿Qué significa «knife»?
-  - [me (objeto), hermano, cuchillo, hospital]
-  - 2
+  - [cuchillo, hermano, me (objeto), hospital]
+  - 0
   - knife = cuchillo.
   - Vocabulario
 - - ¿Cómo se dice «cuchillo» en inglés?
-  - [strawberry, aunt, knife, eye]
-  - 2
+  - [aunt, knife, eye, strawberry]
+  - 1
   - cuchillo = knife.
   - Vocabulario
 vof:
@@ -1292,15 +1292,15 @@ vof:
 - ['Information tiene plural: informations.', false, Es incontable.]
 - [A lot of sirve con contables e incontables., true, 'a lot of apples, a lot of water.']
 - ['Se dice «How many cheese do you want?».', false, 'cheese es incontable: How much cheese…?']
-- ['Se dice «How many rice do you want?».', false, 'rice es incontable: How much rice…?']
 - ['Se dice «How many money do you want?».', false, 'money es incontable: How much money…?']
-- ['Se dice «How many salt do you want?».', false, 'salt es incontable: How much salt…?']
-- ['Se dice «How many juice do you want?».', false, 'juice es incontable: How much juice…?']
-- ['Se dice «How many tomatos do you want?».', true, 'tomato es contable: How many tomatos…?']
-- ['Se dice «How many potatos do you want?».', true, 'potato es contable: How many potatos…?']
-- ['Se dice «How many carrots do you want?».', true, 'carrot es contable: How many carrots…?']
-- ['Se dice «How many eggs do you want?».', true, 'egg es contable: How many eggs…?']
+- ['Se dice «How many bread do you want?».', false, 'bread es incontable: How much bread…?']
+- ['Se dice «How many rice do you want?».', false, 'rice es incontable: How much rice…?']
+- ['Se dice «How many water do you want?».', false, 'water es incontable: How much water…?']
+- ['Se dice «How many bananas do you want?».', true, 'banana es contable: How many bananas…?']
 - ['Se dice «How many onions do you want?».', true, 'onion es contable: How many onions…?']
+- ['Se dice «How many plates do you want?».', true, 'plate es contable: How many plates…?']
+- ['Se dice «How many knifes do you want?».', true, 'knife es contable: How many knifes…?']
+- ['Se dice «How many forks do you want?».', true, 'fork es contable: How many forks…?']
 - [Hardly ever significa «casi siempre»., false, Hardly ever = casi nunca.]
 - ['El adverbio de frecuencia va después de to be: She is always late.', true, 'Con to be va después; con otros verbos, antes.']
 - [I'd like es más cortés que I want., true, I'd like = me gustaría.]
@@ -1308,19 +1308,19 @@ vof:
 - [El pasado de «cut» es «cut»., true, cut → cut.]
 - [El participio de «cut» es «cut»., true, cut → cut → cut.]
 - [«mix» es un verbo regular., true, 'mix → mixed: regular, termina en -ed.']
-- [El pasado de «mix» es «mixxed»., false, Es mixed.]
+- [El pasado de «mix» es «mixing»., false, Es mixed.]
 - [El participio de «mix» es «mixed»., true, mix → mixed → mixed.]
 - [«add» es un verbo regular., true, 'add → added: regular, termina en -ed.']
 - [El pasado de «add» es «added»., true, add → added.]
 - [El participio de «add» es «added»., true, add → added → added.]
 - [«boil» es un verbo regular., true, 'boil → boiled: regular, termina en -ed.']
-- [El pasado de «boil» es «boiling»., false, Es boiled.]
+- [El pasado de «boil» es «boild»., false, Es boiled.]
 - [El participio de «boil» es «boiled»., true, boil → boiled → boiled.]
 - [«fry» es un verbo regular., true, 'fry → fried: regular, termina en -ed.']
 - [El pasado de «fry» es «fried»., true, fry → fried.]
 - [El participio de «fry» es «fried»., true, fry → fried → fried.]
 - [«bake» es un verbo regular., true, 'bake → baked: regular, termina en -ed.']
-- [El pasado de «bake» es «bakeed»., false, Es baked.]
+- [El pasado de «bake» es «bakeing»., false, Es baked.]
 - [El participio de «bake» es «baked»., true, bake → baked → baked.]
 - [«eat» es un verbo regular., false, 'eat → ate: irregular, no se forma con -ed.']
 - [El pasado de «eat» es «ate»., true, eat → ate.]
