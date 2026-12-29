@@ -58,7 +58,6 @@
   }
 
   // ---------- El porqué del error y el segundo intento (estaticos/porque.js) ----------
-  if (window.RAPorque) RAPorque.aprende(D.libro);
   // q: {p, o | opciones, r, e | explica}. Devuelve una frase sobre la opción elegida, con espacio al final, o "".
   function porque(q, i) {
     var t = window.RAPorque ? RAPorque.de({ p: q.p, o: q.o || q.opciones, r: q.r, e: q.e || q.explica || "", vf: q.vf }, i) : "";
@@ -424,6 +423,7 @@
   function aplicaLibro() {
     Object.keys(ORIG).forEach(function (k) { D[k] = ORIG[k]; });
     var c = capHoy();
+    if (c && !c.vocab) return; // todavía no llega datos-libro.js
     if (!c) {
       // Sin capítulo: el banco general de Inglés más las 8,400 preguntas del libro (si ya se bajaron).
       var todos = Object.keys(BANCO).sort(function (a, b) { return a - b; }).map(function (k) { return BANCO[k]; });
@@ -490,7 +490,9 @@
     var c = n ? capitulo(+n) : null;
     guarda("capitulo", c ? { n: c.n, d: hoyClave(), profe: !!profe } : null);
     if (c) { guarda("tema-hoy", { m: "Inglés", d: hoyClave() }); aplicaTemaHoy(); }
-    aplicaLibro(); barraLibro(); barraTema();
+    // Primero el contenido del libro: mientras no esté, los juegos se quedan con lo que tenían.
+    if (c && !MOD.libro.listo) carga("libro").catch(function () {}); else aplicaLibro();
+    barraLibro(); barraTema();
     bancoIngles(null);
   }
   function barraLibro() {
@@ -1427,7 +1429,8 @@
     return diccionarios[idioma];
   }
   function papa(arg) {
-    if (arg && window.RAPapaSala) { cerrarCartas = window.RAPapaSala(api(), arg === "sala" ? null : arg); return; }
+    if (arg && !window.RAPapaSala) return abreModulo("papasala");
+    if (arg) { cerrarCartas = window.RAPapaSala(api(), arg === "sala" ? null : arg); return; }
     var st = papaEstado, m = materia(st.materia);
     cabecera("Papa caliente", "Te toca la bomba: escribe una palabra que empiece con la letra antes de que explote.");
     tema(panel, m);
@@ -1854,28 +1857,17 @@
     pregunta();
   }
   var juegos = { puntos: function () { if (P) P.pagina(); }, cuaderno: function () { if (P) P.cuaderno(); }, repasa: function () { if (P) P.repasa(); }, perfil: function () { if (P) P.perfil(); }, entregar: function () { if (P) P.entregar(); }, progreso: progresoPagina, avance: avancePagina, maraton: maratonPagina, repaso: repaso, reto: function () { reto(((semana % RS.length) + RS.length) % RS.length); }, memorama: memorama, sopa: sopa, palabra: palabra, ordena: ordena, escribe: escribe, pronuncia: pronuncia, papa: papa,
-    cartas: function (arg) { if (!window.RACartas) return; cerrarCartas = window.RACartas(api(), arg); } };
+    cartas: function (arg) { if (!window.RACartas) return abreModulo("cartas"); cerrarCartas = window.RACartas(api(), arg); } };
   function api() {
     return { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, imagen: imagen, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, explosion: explosion,
       lee: lee, guarda: guarda, constancia: constancia, norm: norm, materia: materia, bancoPapa: bancoPapa, diccionario: diccionario, papaEstado: papaEstado, chipsMaterias: chipsMaterias, efecto: efecto, logro: logro };
   }
   var cerrarCartas = null;
-  // Juegos de estaticos/juegos-extra.js (ahorcado, ecuaciones, clasifica, dictado y trivia en vivo).
+  // Lo que usan los juegos de otros archivos (juegos-extra.js, juegos-arcade.js, juegos-tablero.js…); se conectan en carga().
   var herramientas = { D: D, el: el, panel: panel, MATERIAS: MATERIAS, cabecera: cabecera, tema: tema, mezcla: mezcla, fiesta: fiesta, sonido: sonido, lee: lee, guarda: guarda, chipsMaterias: chipsMaterias, imagen: imagen, juegos: juegos, constancia: typeof constancia === "function" ? constancia : null, efecto: efecto, logro: logro, fijaMateria: fijaMateria, fijaNivel: fijaNivel, fijaExtra: fijaExtra, chipsNivel: chipsNivel, cuaderno: function (l) { if (P) P.anota(l); },
     fresca: fresca, marca: marca, cola: colaFresca, saca: saca, bancoIngles: bancoIngles, aviso: aviso, dice: dice, porque: porque, segunda: segunda, calma: calma, notaCalma: notaCalma };
   // Cuenta opcional de alumno, cupones y racha diaria (estaticos/puntos.js).
   P = window.RAPuntos ? window.RAPuntos({ el: el, lee: lee, guarda: guarda, aviso: aviso, cabecera: cabecera, panel: panel, efecto: efecto, libro: LIBRO.map(function (c) { return [c.n, c.titulo]; }), MATERIAS: MATERIAS }) : null;
-  if (window.RAJuegosExtra) window.RAJuegosExtra(herramientas);
-  // Juegos de acción con preguntas (estaticos/juegos-arcade.js).
-  if (window.RAJuegosArcade) window.RAJuegosArcade(herramientas);
-  // Juego de tablero Raíces en Juego (estaticos/juegos-tablero.js).
-  if (window.RAJuegosTablero) window.RAJuegosTablero(herramientas);
-  // Muro de pronunciación (estaticos/juegos-muro.js).
-  if (window.RAJuegosMuro) window.RAJuegosMuro(herramientas);
-  // Conversa en equipo: diálogos y rondas de pronunciación por turnos (estaticos/juegos-conversa.js).
-  if (window.RAJuegosConversa) window.RAJuegosConversa(herramientas);
-  // Phrasal verb y modismo del día (estaticos/frase-dia.js).
-  if (window.RAFraseDia) window.RAFraseDia(herramientas);
   // Si se juega con teclado o lector y la pantalla se vuelve a dibujar, el foco no se pierde:
   // va al mismo botón si sigue ahí o, si no, a la pregunta nueva.
   var porTeclado = false, ultimoFoco = null;
@@ -1891,11 +1883,73 @@
     if (!igual) otro.tabIndex = -1;
     otro.focus({ preventScroll: !!igual || !!panel.querySelector(".esc-campo") });
   }).observe(panel, { childList: true, subtree: true });
+  // ---------- Juegos que se bajan al abrirlos (D.modulos; la lista está en MODULOS_JUEGOS de build.py) ----------
+  // Mientras no llegan, juegos[id] muestra «Abriendo el juego…» y lo que fije la materia de hoy, el nivel o el docente se guarda en PEND.
+  var MOD = D.modulos || {}, CARGA = {}, PEND = [];
+  function archivo(etiqueta, dir) {
+    return new Promise(function (listo, falla) {
+      var x = document.createElement(etiqueta);
+      if (etiqueta === "script") x.src = dir; else { x.rel = "stylesheet"; x.href = dir; }
+      x.onload = listo; x.onerror = function () { x.remove(); falla(new Error(dir)); };
+      document.head.appendChild(x);
+    });
+  }
+  // Pide de una vez todo lo que va a hacer falta; carga() luego lo corre en orden.
+  function adelanta(id) {
+    var m = MOD[id]; if (m.listo || m.pedido) return; m.pedido = true;
+    (m.pide || []).forEach(adelanta);
+    m.js.forEach(function (u) { var x = document.createElement("link"); x.rel = "preload"; x.as = "script"; x.href = u; document.head.appendChild(x); });
+  }
+  function carga(id) {
+    if (!CARGA[id]) {
+      var m = MOD[id];
+      CARGA[id] = (m.pide || []).reduce(function (p, k) { return p.then(function () { return carga(k); }); }, Promise.resolve())
+        .then(function () { return Promise.all((m.css || []).map(function (u) { return archivo("link", u); })); })
+        .then(function () { return m.js.reduce(function (p, u) { return p.then(function () { return archivo("script", u); }); }, Promise.resolve()); })
+        .then(function () {
+          m.listo = true;
+          if (id === "libro") { if (window.RAPorque) RAPorque.aprende(D.libro); aplicaLibro(); }
+          if (!m.ini) return;
+          var viejos = [fijaMateria, fijaNivel, fijaExtra].map(function (f) { return m.juegos.map(function (j) { return f[j]; }); });
+          window[m.ini](herramientas);
+          // Lo que el juego no usa se quita y lo que quedó pendiente se aplica en orden.
+          [fijaMateria, fijaNivel, fijaExtra].forEach(function (f, i) { m.juegos.forEach(function (j, k) { if (f[j] === viejos[i][k]) delete f[j]; }); });
+          PEND = PEND.filter(function (x) { if (m.juegos.indexOf(x[1]) < 0) return true; if (x[0][x[1]]) x[0][x[1]](x[2]); });
+          // Cada módulo cierra su sala al cambiar de juego: tiene que hacerlo antes de que ruta() abra el siguiente.
+          window.removeEventListener("hashchange", ruta); window.addEventListener("hashchange", ruta);
+        });
+      CARGA[id].catch(function () { delete CARGA[id]; });
+    }
+    return CARGA[id];
+  }
+  function abreModulo(id) {
+    var hash = location.hash, sigue = function () { return location.hash === hash; };
+    panel.innerHTML = "";
+    var p = el("p", "juego-abriendo", "Abriendo el juego…"); p.setAttribute("role", "status"); panel.appendChild(p);
+    var lento = setTimeout(function () { p.textContent = "Tu internet va lento. El juego se sigue bajando…"; }, 6000);
+    adelanta(id);
+    carga(id).then(function () { clearTimeout(lento); if (sigue()) ruta(); }, function () {
+      clearTimeout(lento); if (!sigue()) return;
+      p.textContent = "No se pudo abrir el juego. Revisa tu internet.";
+      var b = el("button", "boton", "Intentar otra vez"), v = el("a", "boton-claro volver", "← Juegos"); b.type = "button"; v.href = "#";
+      b.onclick = function () { abreModulo(id); }; panel.appendChild(b); panel.appendChild(v);
+    });
+  }
+  Object.keys(MOD).forEach(function (id) {
+    (MOD[id].juegos || []).forEach(function (j) {
+      juegos[j] = function () { abreModulo(id); };
+      [fijaMateria, fijaNivel, fijaExtra].forEach(function (f) { f[j] = function (v) { PEND.push([f, j, v]); }; });
+    });
+  });
   function ruta() {
     var partes = location.hash.slice(1).split("/"), h = partes[0];
     var menu = $("#menu-juegos");
     if (cerrarCartas) { cerrarCartas(); cerrarCartas = null; }
-    if (juegos[h]) { menu.hidden = true; panel.hidden = false; juegos[h](partes[1]); window.scrollTo(0, 0); var tit = panel.querySelector("h2"); if (porTeclado && tit && document.activeElement === document.body) tit.focus({ preventScroll: true }); }
+    if (juegos[h]) {
+      menu.hidden = true; panel.hidden = false;
+      // Con capítulo del día los juegos usan su contenido, así que se espera; sin capítulo solo sirve para explicar errores.
+      if (!MOD.libro.listo) { if (capHoy()) return abreModulo("libro"); carga("libro").catch(function () {}); }
+      juegos[h](partes[1]); window.scrollTo(0, 0); var tit = panel.querySelector("h2"); if (porTeclado && tit && document.activeElement === document.body) tit.focus({ preventScroll: true }); }
     else { menu.hidden = false; panel.hidden = true; panel.innerHTML = ""; }
   }
   window.addEventListener("hashchange", ruta);
