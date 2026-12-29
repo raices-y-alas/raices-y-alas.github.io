@@ -2,10 +2,13 @@
    Va en todas las páginas. Revisa lo que cada sección ya guarda en el teléfono (ra-progreso, ra-lab, ra-estudiar,
    ra-tarjetas, ra-tecnicas, ra-orientacion, ra-cuentos, ra-situaciones, ra-frase, ra-muro, ra-ajustes, ra-cuenta)
    y lo que este archivo anota en "ra-logros":
-     { ok: {id: fecha}, v: {sección: 1}, dias: {AAAA-MM-DD: 1}, ev: {glo, mat, conv}, jg: {juego: 1}, lab: {exp: 1},
+     { r2: 1 (ya con los rangos de 2026-12-29), xpg: XP que se conserva de los rangos anteriores, err: {huella: 1} errores corregidos,
+       ok: {id: fecha}, v: {sección: 1}, dias: {AAAA-MM-DD: 1}, ev: {glo, mat, conv}, jg: {juego: 1}, lab: {exp: 1},
        tr: {trabajo: 1}, h: {buho, madruga}, yo: {av, ma, ti}, nv: nivel ya avisado, ini: 1 }
    Un logro desbloqueado no se pierde aunque se borren los datos de la sección. Cada logro da XP según su rango
-   (bronce, plata, oro o secreto); la XP sube de nivel y los niveles y algunos logros desbloquean recompensas
+   (visita, bronce, plata, oro o secreto) y se gana una sola vez, así que repetir no da XP sin fin. Lo que solo pide
+   abrir páginas o volver otro día va en «huella» (Visita, 5 XP); lo que demuestra que se aprendió, en plata u oro.
+   Con «Sin premios» (sinpremios en ra-ajustes) todo se guarda igual, pero no sale ni aviso, ni nivel, ni XP. La XP sube de nivel y los niveles y algunos logros desbloquean recompensas
    (avatares, marcos y títulos del carné). Totales del sitio: window.RAT (lo pone build.py en cada página).
    Para agregar un logro: sumar una línea a LOGROS con su función de avance p(S) → [valor, meta]. */
 (function () {
@@ -26,17 +29,29 @@
   var estado = lee(CLAVE, null);
   var primeraVez = !estado;
   estado = estado || {};
-  ["ok", "v", "dias", "ev", "jg", "lab", "tr", "h", "yo"].forEach(function (k) { if (!estado[k] || typeof estado[k] !== "object") estado[k] = {}; });
+  completa();
+  function completa() { ["ok", "v", "dias", "ev", "jg", "lab", "tr", "h", "yo", "err"].forEach(function (k) { if (!estado[k] || typeof estado[k] !== "object") estado[k] = {}; }); }
+  function sinPremios() { return !!(lee("ra-ajustes", {}) || {}).sinpremios; }
   var setItem = Storage.prototype.setItem;
   function guarda() { try { setItem.call(localStorage, CLAVE, JSON.stringify(estado)); } catch (e) {} }
 
   // ---------- Rangos, niveles y recompensas ----------
   var RANGOS = {
+    huella: { n: "Visita", xp: 5 },
     bronce: { n: "Bronce", xp: 10 },
     plata: { n: "Plata", xp: 25 },
     oro: { n: "Oro", xp: 50 },
-    secreto: { n: "Secreto", xp: 30 }
+    secreto: { n: "Secreto", xp: 10 }
   };
+  // XP que daban antes del 2026-12-29 los logros que cambiaron de rango (los secretos daban 30). Quien ya los tenía conserva
+  // esa diferencia en estado.xpg: nadie baja de nivel ni pierde recompensas.
+  var XP_ANTES = { "ex-5": 10, "ex-10": 25, "ex-todas": 50, "dias-3": 10, "dias-15": 25, "dias-40": 50, "mat-1": 10, "conv-1": 25, "cuenta": 25, "ov-carreras": 10, "lab-exp": 10, "glo-10": 25, "tc-3": 25, "tc-todas": 50, "ta-300": 50, "juegos-15": 50, "j-diez": 25, "j-cincuenta": 50, "j-racha7": 25 };
+  function pasaRangos() {
+    if (estado.r2) return;
+    var d = 0;
+    Object.keys(estado.ok).forEach(function (k) { var l = POR_ID[k]; if (l) d += (XP_ANTES[k] || (l[5] === "secreto" ? 30 : RANGOS[l[5]].xp)) - RANGOS[l[5]].xp; });
+    estado.xpg = Math.max(0, d); estado.r2 = 1; guarda();
+  }
   var NIVELES = [
     [0, "🌱", "Semilla"], [40, "🌿", "Brote"], [100, "🪴", "Raíz"], [180, "🎋", "Tallo"], [280, "🍃", "Hoja"],
     [400, "🌸", "Flor"], [550, "🍎", "Fruto"], [750, "🌳", "Árbol"], [1000, "🌲", "Bosque"], [1300, "🦅", "Alas"]
@@ -51,7 +66,7 @@
     var S = {
       pr: lee("ra-progreso", {}) || {}, lab: lee("ra-lab", {}) || {}, es: lee("ra-estudiar", {}) || {}, ta: lee("ra-tarjetas", {}) || {},
       tc: lee("ra-tecnicas", {}) || {}, ov: lee("ra-orientacion", null), cu: lee("ra-cuentos", {}) || {}, si: lee("ra-situaciones", {}) || {},
-      fr: lee("ra-frase", {}) || {}, mu: lee("ra-muro", {}) || {}, aj: lee("ra-ajustes", {}) || {}, cta: lee("ra-cuenta", null), L: estado
+      fr: lee("ra-frase", {}) || {}, mu: lee("ra-muro", {}) || {}, ru: lee("ra-rutas", {}) || {}, aj: lee("ra-ajustes", {}) || {}, cta: lee("ra-cuenta", null), L: estado
     };
     S.ins = S.pr.insignias || {};
     (S.pr.historial || []).forEach(function (h) { if (h && h.j) estado.jg[String(h.j).slice(0, 60)] = 1; });
@@ -77,6 +92,8 @@
   function sits(S, f) { var r = S.si.r || {}; return Object.keys(r).filter(function (k) { return !f || f(r[k] || {}); }).length; }
   function frasesPerfectas(S) { var d = S.fr.d || {}; return Object.keys(d).filter(function (k) { return d[k] >= 6; }).length; }
   function muro(S) { var v = S.mu.v || {}; return Object.keys(v).filter(function (k) { return v[k] >= 90; }).length; }
+  // Rutas de Inglés: cierre aprobado y repaso aprobado otro día.
+  function rutas(S, rep) { var c = S.ru.c || {}; return Object.keys(c).filter(function (k) { return c[k] && c[k].ci && c[k].ci.ok && (!rep || (c[k].rep || 0) >= rep); }).length; }
   function secciones() { return n(estado.v); }
   function b(x) { return [x ? 1 : 0, 1]; }
 
@@ -84,10 +101,10 @@
   var J = function (id, ico, nom, d, r) { return ["j-" + id, "juegos", ico, nom, d, r, "juegos.html", function (S) { return b(S.ins[id]); }]; };
   var LOGROS = [
     J("primer", "🌱", "Primer juego", "Termina tu primer juego.", "bronce"),
-    J("diez", "⭐", "Diez juegos", "Termina 10 juegos.", "plata"),
-    J("cincuenta", "🏆", "Cincuenta juegos", "Termina 50 juegos.", "oro"),
+    J("diez", "⭐", "Diez juegos", "Termina 10 juegos.", "bronce"),
+    J("cincuenta", "🏆", "Cincuenta juegos", "Termina 50 juegos.", "plata"),
     J("racha3", "🔥", "Tres días seguidos", "Juega 3 días seguidos.", "bronce"),
-    J("racha7", "🌋", "Una semana seguida", "Juega 7 días seguidos.", "plata"),
+    J("racha7", "🌋", "Una semana seguida", "Juega 7 días seguidos.", "bronce"),
     J("materias", "🌎", "Todas las materias", "Juega algo de las 4 materias.", "plata"),
     J("ingles", "💬", "Speaker", "Termina 10 juegos de Inglés.", "plata"),
     J("reto5", "🎯", "Reto perfecto", "Saca 5 de 5 en un reto.", "plata"),
@@ -107,12 +124,12 @@
     J("muro", "🧱", "Buena pronunciación", "Saca 90 % o más en el Muro de pronunciación.", "plata"),
     J("clase", "🏫", "En clase", "Manda un resultado a la clase de tu maestro.", "bronce"),
     ["juegos-5", "juegos", "🕹️", "Probador", "Termina 5 juegos distintos.", "bronce", "juegos.html", function () { return [n(estado.jg), 5]; }],
-    ["juegos-15", "juegos", "👾", "Coleccionista de juegos", "Termina 15 juegos distintos.", "oro", "juegos.html", function () { return [n(estado.jg), 15]; }],
+    ["juegos-15", "juegos", "👾", "Coleccionista de juegos", "Termina 15 juegos distintos.", "plata", "juegos.html", function () { return [n(estado.jg), 15]; }],
 
     ["lab-1", "lab", "⚗️", "Primer descubrimiento", "Descubre tu primera reacción en la Mesa de mezclas.", "bronce", "laboratorio.html#mezclas", function (S) { return [(S.lab.hallazgos || []).length, 1]; }],
     ["lab-10", "lab", "🧪", "Químico curioso", "Descubre 10 reacciones distintas.", "plata", "laboratorio.html#mezclas", function (S) { return [(S.lab.hallazgos || []).length, 10]; }],
     ["lab-todas", "lab", "🏅", "Maestro de las reacciones", "Descubre todas las reacciones de la Mesa de mezclas.", "oro", "laboratorio.html#mezclas", function (S) { return [(S.lab.hallazgos || []).length, T.reac || 31]; }],
-    ["lab-exp", "lab", "🔬", "Recorrido completo", "Abre los 6 experimentos del laboratorio.", "bronce", "laboratorio.html", function () { return [n(estado.lab), (T.lexp || []).length || 6]; }],
+    ["lab-exp", "lab", "🔬", "Recorrido completo", "Abre los 6 experimentos del laboratorio.", "huella", "laboratorio.html", function () { return [n(estado.lab), (T.lexp || []).length || 6]; }],
     ["lab-pred3", "lab", "🔮", "Buen ojo científico", "Acierta 3 predicciones en «Predice y comprueba».", "bronce", "laboratorio.html", function (S) { return [labAciertos(S), 3]; }],
     ["lab-pred", "lab", "🧠", "Científico predictor", "Acierta todas las predicciones del laboratorio.", "oro", "laboratorio.html", function (S) { return [labAciertos(S), n(T.lok) || 18]; }],
 
@@ -122,11 +139,18 @@
     ["es-todo", "estudiar", "🎓", "Libro completo", "Termina todas las clases del libro de inglés.", "oro", "estudiar.html", function (S) { return [clasesTerminadas(S), T.lec || 28]; }],
     ["es-repaso", "estudiar", "🔁", "Memoria de acero", "Completa los 3 repasos (1, 3 y 7 días) de una clase.", "plata", "estudiar.html", function (S) { return [repasos(S), 1]; }],
     ["ta-50", "estudiar", "🃏", "Tarjetero", "Marca 50 tarjetas de repaso como «Ya me la sé».", "bronce", "estudiar/tarjetas.html", function (S) { return [tarjetas(S), 50]; }],
-    ["ta-300", "estudiar", "🗂️", "Bóveda de palabras", "Marca 300 tarjetas como «Ya me la sé».", "oro", "estudiar/tarjetas.html", function (S) { return [tarjetas(S), 300]; }],
+    ["ta-300", "estudiar", "🗂️", "Bóveda de palabras", "Marca 300 tarjetas como «Ya me la sé».", "plata", "estudiar/tarjetas.html", function (S) { return [tarjetas(S), 300]; }],
+    ["er-1", "estudiar", "🩹", "Lo corregí", "Corrige un error: contéstalo bien al intentarlo otra vez o en tu repaso.", "bronce", "juegos.html#repasa", function () { return [n(estado.err), 1]; }],
+    ["er-10", "estudiar", "🔧", "Aprendo de mis errores", "Corrige 10 errores distintos.", "plata", "juegos.html#repasa", function () { return [n(estado.err), 10]; }],
+    ["er-50", "estudiar", "🌾", "Buena cosecha", "Corrige 50 errores distintos.", "oro", "juegos.html#repasa", function () { return [n(estado.err), 50]; }],
     ["tc-test", "estudiar", "💡", "Me conozco", "Descubre tu forma de estudiar en Técnicas de estudio.", "bronce", "tecnicas.html", function (S) { return b(S.tc.perfil); }],
-    ["tc-3", "estudiar", "🧩", "Probador de técnicas", "Marca 3 técnicas de estudio como probadas.", "plata", "tecnicas.html", function (S) { return [n(S.tc.probe), 3]; }],
-    ["tc-todas", "estudiar", "🧰", "Caja de herramientas", "Prueba todas las técnicas de estudio.", "oro", "tecnicas.html", function (S) { return [n(S.tc.probe), T.tec || 10]; }],
+    ["tc-3", "estudiar", "🧩", "Probador de técnicas", "Marca 3 técnicas de estudio como probadas.", "bronce", "tecnicas.html", function (S) { return [n(S.tc.probe), 3]; }],
+    ["tc-todas", "estudiar", "🧰", "Caja de herramientas", "Prueba todas las técnicas de estudio.", "plata", "tecnicas.html", function (S) { return [n(S.tc.probe), T.tec || 10]; }],
 
+    ["ru-1", "ingles", "🧭", "Primera ruta", "Aprueba la prueba de cierre de una ruta de Inglés (8 de 10).", "plata", "estudiar/ruta.html", function (S) { return [rutas(S), 1]; }],
+    ["ru-rep", "ingles", "🌿", "Todavía me acuerdo", "Aprueba el repaso de una ruta días después de su cierre.", "oro", "estudiar/ruta.html", function (S) { return [rutas(S, 1), 1]; }],
+    ["ru-5", "ingles", "🛤️", "Cinco rutas", "Aprueba el cierre de 5 rutas de Inglés.", "oro", "estudiar/ruta.html", function (S) { return [rutas(S), 5]; }],
+    ["ru-rep5", "ingles", "🌳", "Raíces firmes", "Aprueba el repaso de 5 rutas distintas.", "oro", "estudiar/ruta.html", function (S) { return [rutas(S, 1), 5]; }],
     ["cu-1", "ingles", "📕", "Primer final", "Llega a un final en un cuento en inglés.", "bronce", "cuentos.html", function (S) { return [finales(S), 1]; }],
     ["cu-todos-finales", "ingles", "🔀", "Todos los caminos", "Encuentra todos los finales de un mismo cuento.", "plata", "cuentos.html", function (S) { return b(cuentoCompleto(S)); }],
     ["cu-q", "ingles", "✅", "Lector atento", "Contesta bien las 3 preguntas de un cuento.", "bronce", "cuentos.html", function (S) { return [cuentosPerfectos(S), 1]; }],
@@ -140,31 +164,35 @@
     ["mu-10", "ingles", "🧱", "Muro firme", "Pinta 10 ladrillos con 90 % o más en el Muro de pronunciación.", "plata", "juegos.html#muro", function (S) { return [muro(S), 10]; }],
 
     ["ov-test", "futuro", "🧭", "Brújula encendida", "Haz el test de Orientación vocacional.", "bronce", "orientacion.html", function (S) { return b(S.ov); }],
-    ["ov-carreras", "futuro", "🎓", "Mirando el futuro", "Visita las páginas de Orientación y Convocatorias.", "bronce", "orientacion.html", function () { return [(estado.v.orientacion ? 1 : 0) + (estado.v.convocatorias ? 1 : 0), 2]; }],
-    ["conv-1", "futuro", "🏆", "Atento a las convocatorias", "Abre el enlace oficial de una convocatoria.", "plata", "convocatorias.html", function () { return [estado.ev.conv || 0, 1]; }],
-    ["cuenta", "futuro", "🔑", "Con clave", "Entra con la clave que te dio tu maestro.", "plata", "juegos.html#puntos", function (S) { return b(S.cta && S.cta.c); }],
+    ["ov-carreras", "futuro", "🎓", "Mirando el futuro", "Visita las páginas de Orientación y Convocatorias.", "huella", "orientacion.html", function () { return [(estado.v.orientacion ? 1 : 0) + (estado.v.convocatorias ? 1 : 0), 2]; }],
+    ["conv-1", "futuro", "🏆", "Atento a las convocatorias", "Abre el enlace oficial de una convocatoria.", "huella", "convocatorias.html", function () { return [estado.ev.conv || 0, 1]; }],
+    ["cuenta", "futuro", "🔑", "Con clave", "Entra con la clave que te dio tu maestro.", "huella", "juegos.html#puntos", function (S) { return b(S.cta && S.cta.c); }],
 
-    ["ex-5", "explora", "🧳", "Turista", "Visita 5 secciones del sitio.", "bronce", "index.html", function () { return [secciones(), 5]; }],
-    ["ex-10", "explora", "🗺️", "Explorador", "Visita 10 secciones del sitio.", "plata", "index.html", function () { return [secciones(), 10]; }],
-    ["ex-todas", "explora", "🧭", "Cartógrafo", "Visita todas las secciones del sitio.", "oro", "index.html", function () { return [secciones(), (T.sec || []).length || 16]; }],
+    ["ex-5", "explora", "🧳", "Turista", "Visita 5 secciones del sitio.", "huella", "index.html", function () { return [secciones(), 5]; }],
+    ["ex-10", "explora", "🗺️", "Explorador", "Visita 10 secciones del sitio.", "huella", "index.html", function () { return [secciones(), 10]; }],
+    ["ex-todas", "explora", "🧭", "Cartógrafo", "Visita todas las secciones del sitio.", "huella", "index.html", function () { return [secciones(), (T.sec || []).length || 16]; }],
     ["tr-3", "explora", "📰", "Lector de la comunidad", "Lee 3 trabajos de otros alumnos.", "bronce", "trabajos.html", function () { return [n(estado.tr), 3]; }],
-    ["glo-10", "explora", "🔤", "Diccionario andante", "Busca o abre 10 palabras en el Glosario.", "plata", "glosario.html", function () { return [estado.ev.glo || 0, 10]; }],
-    ["mat-1", "explora", "📥", "Material en mano", "Abre un libro, guía o apunte de Material didáctico.", "bronce", "material.html", function () { return [estado.ev.mat || 0, 1]; }],
-    ["dias-3", "explora", "📅", "De vuelta", "Entra al sitio 3 días distintos.", "bronce", "index.html", function () { return [n(estado.dias), 3]; }],
-    ["dias-15", "explora", "🗓️", "Visitante frecuente", "Entra al sitio 15 días distintos.", "plata", "index.html", function () { return [n(estado.dias), 15]; }],
-    ["dias-40", "explora", "🏡", "Como en casa", "Entra al sitio 40 días distintos.", "oro", "index.html", function () { return [n(estado.dias), 40]; }],
+    ["glo-10", "explora", "🔤", "Diccionario andante", "Busca o abre 10 palabras en el Glosario.", "bronce", "glosario.html", function () { return [estado.ev.glo || 0, 10]; }],
+    ["mat-1", "explora", "📥", "Material en mano", "Abre un libro, guía o apunte de Material didáctico.", "huella", "material.html", function () { return [estado.ev.mat || 0, 1]; }],
+    ["dias-3", "explora", "📅", "De vuelta", "Entra al sitio 3 días distintos.", "huella", "index.html", function () { return [n(estado.dias), 3]; }],
+    ["dias-15", "explora", "🗓️", "Visitante frecuente", "Entra al sitio 15 días distintos.", "huella", "index.html", function () { return [n(estado.dias), 15]; }],
+    ["dias-40", "explora", "🏡", "Como en casa", "Entra al sitio 40 días distintos.", "huella", "index.html", function () { return [n(estado.dias), 40]; }],
 
     ["s-boom", "secreto", "💥", "¡Boom!", "Provoca una explosión en la Mesa de mezclas (solo en la simulación).", "secreto", "laboratorio.html#mezclas", function (S) { return b(labBoom(S)); }],
-    ["s-buho", "secreto", "🦉", "Búho nocturno", "Estudia en el sitio después de las 11 de la noche.", "secreto", "index.html", function () { return b(estado.h.buho); }],
+    ["s-buho", "secreto", "🦉", "Búho", "Pon el sitio en modo oscuro.", "secreto", "index.html", function (S) { return b(estado.h.buho || S.aj.tema === "oscuro"); }],
     ["s-madruga", "secreto", "🐓", "Madrugador", "Entra al sitio antes de las 7 de la mañana.", "secreto", "index.html", function () { return b(estado.h.madruga); }],
     ["s-aa", "secreto", "🎛️", "A tu medida", "Cambia algún ajuste en el botón Aa (letra, colores, sonido…).", "secreto", "index.html", function (S) { return b(n(S.aj)); }],
     ["s-app", "secreto", "📲", "En tu bolsillo", "Abre Raíces y Alas como app instalada.", "secreto", "index.html", function () { return b(estado.h.app); }],
     ["s-mitad", "secreto", "🌗", "A medio camino", "Desbloquea la mitad de todos los logros.", "secreto", "logros.html", function () { return [desbloqueados(), Math.ceil(LOGROS.length / 2)]; }],
     ["s-leyenda", "secreto", "👑", "Leyenda de Raíces y Alas", "Desbloquea todos los demás logros.", "secreto", "logros.html", function () { return [desbloqueados("s-leyenda"), LOGROS.length - 1]; }]
   ];
+  // Logros de aprendizaje: piden contestar bien, terminar, experimentar o recordar. Los demás son de juego, visita o sorpresa.
+  var SI_APRENDE = { "j-reto5": 1, "j-muro": 1 }, NO_APRENDE = { "lab-exp": 1, "tc-test": 1, "cu-1": 1, "cu-todos-finales": 1 };
+  function aprende(l) { return !!SI_APRENDE[l[0]] || (!NO_APRENDE[l[0]] && (l[1] === "lab" || l[1] === "estudiar" || l[1] === "ingles")); }
   function desbloqueados(sin) { return Object.keys(estado.ok).filter(function (k) { return k !== sin && POR_ID[k]; }).length; }
   var POR_ID = {};
   LOGROS.forEach(function (l) { POR_ID[l[0]] = l; });
+  pasaRangos();
 
   // Recompensas: [id, tipo (av | ma | ti), valor, nombre, requisito: número = nivel, texto = logro]
   var RECOMPENSAS = [
@@ -197,7 +225,7 @@
   var TIPOS_REC = { av: "Avatares", ma: "Marcos del carné", ti: "Títulos" };
 
   function xp() {
-    var t = 0;
+    var t = +estado.xpg || 0;
     Object.keys(estado.ok).forEach(function (k) { var l = POR_ID[k]; if (l) t += RANGOS[l[5]].xp; });
     return t;
   }
@@ -235,6 +263,7 @@
     var antesNv = typeof estado.nv === "number" ? estado.nv : nv.i;
     estado.nv = nv.i;
     guarda();
+    if (sinPremios()) { pintaMenu(); return nuevos; }
     if (callado || DOCENTE) return nuevos;
     nuevos.slice(0, 3).forEach(function (l) { cola.push({ l: l }); });
     if (nuevos.length > 3) cola.push({ t: "🏆 +" + (nuevos.length - 3) + " logros más", s: "Velos todos en Mis logros" });
@@ -305,7 +334,6 @@
     estado.dias[hoy(d)] = 1;
     var dias = Object.keys(estado.dias).sort(); if (dias.length > 400) dias.slice(0, dias.length - 400).forEach(function (k) { delete estado.dias[k]; });
     var h = d.getHours();
-    if (h >= 23 || h < 4) estado.h.buho = 1;
     if (h >= 4 && h < 7) estado.h.madruga = 1;
     if (document.documentElement.classList.contains("en-app") || (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) estado.h.app = 1;
     if (s === "trabajo") {
@@ -345,8 +373,8 @@
   window.addEventListener("storage", function (e) {
     if (e.key !== CLAVE && e.key !== null) return;
     var nuevo = lee(CLAVE, null);
-    estado = nuevo || { ini: 1, ok: {}, v: {}, dias: {}, ev: {}, jg: {}, lab: {}, tr: {}, h: {}, yo: {} };
-    ["ok", "v", "dias", "ev", "jg", "lab", "tr", "h", "yo"].forEach(function (k) { if (!estado[k] || typeof estado[k] !== "object") estado[k] = {}; });
+    estado = nuevo || { ini: 1, ok: {}, v: {}, dias: {}, ev: {}, jg: {}, lab: {}, tr: {}, h: {}, yo: {}, r2: 1 };
+    completa(); pasaRangos();
     pintaMenu(); if (pagina.pinta) pagina.pinta();
   });
 
@@ -357,6 +385,7 @@
     var c = document.getElementById("menu-logros");
     if (!c) { c = document.createElement("a"); c.id = "menu-logros"; c.className = "menu-logros"; c.href = BASE + "perfil.html"; panel.insertBefore(c, panel.firstChild); }
     var x = xp(), nv = nivel(x), av = equipado("av"), ma = equipado("ma"), pct = nv.hasta ? Math.round((x - nv.desde) / (nv.hasta - nv.desde) * 100) : 100;
+    if (sinPremios()) { c.innerHTML = '<span class="carne-av marco-' + ma[2] + '" aria-hidden="true">' + av[2] + '</span><span class="menu-logros-txt"><strong>Mi perfil</strong><small>Tu avance y qué puedes hacer hoy</small></span>'; return; }
     c.innerHTML = '<span class="carne-av marco-' + ma[2] + '" aria-hidden="true">' + av[2] + '</span><span class="menu-logros-txt"><strong>' + nv.ico + " Nivel " + (nv.i + 1) + " " + esc(nv.n) +
       "</strong><small>" + desbloqueados() + " de " + LOGROS.length + " logros · " + x + ' XP</small><span class="barra-xp"><span style="width:' + pct + '%"></span></span></span>';
   }
@@ -367,20 +396,26 @@
     var pct = nv.hasta ? Math.round((x - nv.desde) / (nv.hasta - nv.desde) * 100) : 100;
     var cuenta = lee("ra-cuenta", null), nom = (cuenta && cuenta.n) || lee("ra-cartas-nombre", "") || "";
     return '<div class="carne marco-' + ma[2] + '"><span class="carne-av grande" aria-hidden="true">' + av[2] + '</span><div class="carne-datos">' +
-      (nom ? '<p class="carne-nombre">' + esc(nom) + "</p>" : "") + '<p class="carne-titulo">' + esc(ti[2]) + '</p>' +
+      (nom ? '<p class="carne-nombre">' + esc(nom) + "</p>" : "") + '<p class="carne-titulo">' + esc(ti[2]) + '</p>' + (sinPremios() ? '<p class="carne-xp">Sin premios: no se muestran nivel, XP ni logros.</p></div></div>' :
       '<p class="carne-nivel">' + nv.ico + " Nivel " + (nv.i + 1) + " · <b>" + esc(nv.n) + "</b></p>" +
       '<div class="barra-xp grande"><span style="width:' + pct + '%"></span></div>' +
       '<p class="carne-xp">' + x + " XP" + (nv.hasta ? " · faltan " + (nv.hasta - x) + " para " + nv.sig[1] + " " + esc(nv.sig[2]) : " · ¡Nivel máximo!") + "</p></div>" +
-      '<div class="carne-cuenta"><strong>' + desbloqueados() + "</strong><span>de " + LOGROS.length + " logros</span></div></div>";
+      '<div class="carne-cuenta"><strong>' + desbloqueados() + "</strong><span>de " + LOGROS.length + " logros</span></div></div>");
   }
   function cercanos(S) {
-    var lista = LOGROS.filter(function (l) { return !estado.ok[l[0]] && l[5] !== "secreto"; }).map(function (l) { var p = avance(l, S); return { l: l, r: p[0] / p[1], p: p }; })
-      .sort(function (a, b) { return b.r - a.r; }).slice(0, 3);
+    var lista = LOGROS.filter(function (l) { return !estado.ok[l[0]] && l[5] !== "secreto" && l[5] !== "huella"; }).map(function (l) { var p = avance(l, S); return { l: l, r: p[0] / p[1], p: p, o: p[0] / p[1] + (aprende(l) ? 0.5 : 0) }; })
+      .sort(function (a, b) { return b.o - a.o; }).slice(0, 3);
     if (!lista.length) return "";
     return '<h2 class="lg-h2">🎯 Tus próximos logros</h2><div class="lg-cerca">' + lista.map(function (o) {
       return '<a class="lg-cerca-item" href="' + BASE + o.l[6] + '"><span aria-hidden="true">' + o.l[2] + "</span><span><strong>" + esc(o.l[3]) + "</strong><small>" + esc(o.l[4]) + "</small>" +
         (o.p[1] > 1 ? '<span class="barra-xp"><span style="width:' + Math.round(o.r * 100) + '%"></span></span><small>' + o.p[0] + " / " + o.p[1] + "</small>" : "") + "</span><b>Ir ›</b></a>";
     }).join("") + "</div>";
+  }
+
+  function ponPremios(si) {
+    if (window.RAAcc && RAAcc.cambia) RAAcc.cambia("sinpremios", !si);
+    else { var a = lee("ra-ajustes", {}) || {}; a.sinpremios = !si; try { localStorage.setItem("ra-ajustes", JSON.stringify(a)); } catch (e) {} }
+    pintaMenu();
   }
 
   // ---------- Página logros.html ----------
@@ -396,7 +431,7 @@
         (ok ? '<small class="lg-fecha">✓ Desbloqueado el ' + fecha + "</small>" :
           (!sec && p[1] > 1 ? '<span class="barra-xp"><span style="width:' + Math.round(p[0] / p[1] * 100) + '%"></span></span><small>' + p[0] + " / " + p[1] + "</small>" : "") +
           (!sec ? '<a class="lg-ir" href="' + BASE + l[6] + '">Ir a conseguirlo ›</a>' : "")) +
-        '</div><span class="lg-rango">' + RANGOS[l[5]].n + " · " + RANGOS[l[5]].xp + " XP</span></article>";
+        '</div><span class="lg-rango">' + (aprende(l) ? '<b title="Logro de aprendizaje">🎓 Aprendizaje</b> · ' : "") + RANGOS[l[5]].n + " · " + RANGOS[l[5]].xp + " XP</span></article>";
     }
     function recompensas() {
       var nv = nivel(xp()).i;
@@ -414,21 +449,27 @@
     function pinta() {
       var S = snap();
       var chips = '<div class="lg-filtros" role="group" aria-label="Filtrar logros"><button type="button" data-f="todos" aria-pressed="' + (filtro === "todos") + '">Todos</button>' +
+        '<button type="button" data-f="aprende" aria-pressed="' + (filtro === "aprende") + '">🎓 De aprendizaje <small>' + LOGROS.filter(function (l) { return aprende(l) && estado.ok[l[0]]; }).length + "/" + LOGROS.filter(aprende).length + "</small></button>" +
         CATS.map(function (c) {
           var de = LOGROS.filter(function (l) { return l[1] === c[0]; }), hechos = de.filter(function (l) { return estado.ok[l[0]]; }).length;
           return '<button type="button" data-f="' + c[0] + '" aria-pressed="' + (filtro === c[0]) + '">' + c[1] + " " + c[2] + " <small>" + hechos + "/" + de.length + "</small></button>";
         }).join("") + '<button type="button" data-f="falta" aria-pressed="' + (filtro === "falta") + '">⏳ Por conseguir</button></div>';
-      var lista = CATS.filter(function (c) { return filtro === "todos" || filtro === "falta" || filtro === c[0]; }).map(function (c) {
-        var de = LOGROS.filter(function (l) { return l[1] === c[0] && (filtro !== "falta" || !estado.ok[l[0]]); });
+      var lista = CATS.filter(function (c) { return filtro === "todos" || filtro === "falta" || filtro === "aprende" || filtro === c[0]; }).map(function (c) {
+        var de = LOGROS.filter(function (l) { return l[1] === c[0] && (filtro !== "falta" || !estado.ok[l[0]]) && (filtro !== "aprende" || aprende(l)); });
         if (!de.length) return "";
         de.sort(function (a, b) { return (estado.ok[b[0]] ? 1 : 0) - (estado.ok[a[0]] ? 1 : 0); });
         return '<h2 class="lg-h2">' + c[1] + " " + c[2] + '</h2><div class="lg-grid">' + de.map(function (l) { return tarjeta(l, S); }).join("") + "</div>";
       }).join("");
-      app.innerHTML = carne() + cercanos(S) + '<h2 class="lg-h2">🏆 Todos los logros</h2>' + chips + lista + recompensas() +
+      if (sinPremios()) {
+        app.innerHTML = '<div class="lg-sin"><p>Tienes puesto <strong>Sin premios</strong>. Tus logros se siguen guardando, pero no salen avisos, nivel ni XP.</p><button type="button" class="boton" data-premios="1">Volver a ver mis logros</button></div>';
+        return;
+      }
+      app.innerHTML = carne() + cercanos(S) + '<details class="lg-como"><summary>¿Cómo se gana XP?</summary><p>Cada logro da XP una sola vez, así que repetir lo mismo no suma más. Dan más los de aprendizaje: contestar bien, corregir errores, experimentar y recordar días después. Los de visita dan 5 XP. Los secretos dan 10: son sorpresas y no hacen falta para estudiar.</p><p>Los XP y los logros son un juego: no cambian tu calificación. Si prefieres estudiar sin ellos, <button type="button" class="lg-liga" data-premios="0">ocúltalos</button>.</p></details>' + '<h2 class="lg-h2">🏆 Todos los logros</h2>' + chips + lista + recompensas() +
         '<p class="nota-reco lg-nota">Tus logros se guardan solo en este celular o computadora. Si borras los datos del navegador, se pierden. Los puntos y cupones de tu maestro van aparte, en <a href="' + BASE + 'juegos.html#puntos">Mis puntos</a>.</p>';
       if (location.hash.length > 1) { var t = document.getElementById(location.hash.slice(1)); if (t && !pinta.fue) { pinta.fue = 1; t.classList.add("brilla"); setTimeout(function () { t.scrollIntoView({ block: "center" }); }, 60); } }
     }
     app.addEventListener("click", function (e) {
+      var pr = e.target.closest("[data-premios]"); if (pr) { ponPremios(pr.dataset.premios === "1"); pinta(); var q = app.querySelector("[data-premios], [data-f]"); if (q) q.focus(); return; }
       var f = e.target.closest("[data-f]"); if (f) { filtro = f.dataset.f; pinta(); return; }
       var r = e.target.closest("[data-rec]"); if (r && !r.disabled) {
         var rec = RECOMPENSAS.filter(function (x) { return x[0] === r.dataset.rec; })[0];
@@ -465,7 +506,7 @@
     // cero = true («Borrar todo mi progreso»): nada de XP ni nivel; lo que ya se cumple con lo que se queda va a «base».
     reinicia: function (cero) {
       clearTimeout(tRevisa);
-      estado = { ini: 1, ok: {}, v: {}, dias: {}, ev: {}, jg: {}, lab: {}, tr: {}, h: {}, yo: {}, nv: 0 };
+      estado = { ini: 1, r2: 1, ok: {}, v: {}, dias: {}, ev: {}, jg: {}, lab: {}, tr: {}, h: {}, yo: {}, err: {}, nv: 0 };
       if (cero) {
         var S = snap(), base = {};
         LOGROS.forEach(function (l) { var p = avance(l, S); if (p[0] >= p[1]) base[l[0]] = 1; });
@@ -473,6 +514,12 @@
       } else { anotaVisita(); revisa(true); }
       pintaMenu();
     }, LOGROS: LOGROS, RECOMPENSAS: RECOMPENSAS, NIVELES: NIVELES,
+    aprende: aprende, sinPremios: sinPremios, ponPremios: ponPremios,
+    // Un error corregido (segundo intento bien o «Lo sabía» en el repaso). Cada pregunta cuenta una vez.
+    corrige: function (q) {
+      var h = 5381; q = String(q || ""); if (!q) return; for (var i = 0; i < q.length; i++) h = ((h << 5) + h + q.charCodeAt(i)) >>> 0;
+      if (estado.err[h] || n(estado.err) >= 60) return; estado.err[h] = 1; guarda(); programa();
+    },
     xp: xp, nivel: function () { return nivel(xp()); }, desbloqueados: desbloqueados, cuenta: cuenta,
     // Para perfil.html: carné, próximos logros, últimos desbloqueados y números de cada sección.
     carne: function () { return carne(); }, cercanos: function () { return cercanos(snap()); },

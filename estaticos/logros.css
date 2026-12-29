@@ -69,3 +69,9 @@ html.oscuro .lg-fecha { color: #69db7c; }
   html:is(.letra-xl, .facil) .lg-tarjeta > * { min-width: 0; }
   html:is(.letra-xl, .facil) :is(.lg-lista, .lg-rejilla, .lg-grid) { grid-template-columns: minmax(0, 1fr); }
 }
+.lg-como { margin: 1.2rem 0 0; padding: .7rem 1rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--tarjeta); }
+.lg-como summary { font-weight: 700; cursor: pointer; }
+.lg-como p { margin: .6rem 0 0; }
+.lg-liga { padding: 0; border: 0; background: none; color: var(--acento); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.lg-sin { padding: 1.4rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--tarjeta); }
+.lg-sin p { margin: 0 0 .9rem; }

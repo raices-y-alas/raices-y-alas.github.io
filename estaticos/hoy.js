@@ -1,5 +1,5 @@
 /* Qué puede hacer hoy el alumno, según lo que ya hay guardado en su aparato. Lo usan Mi perfil («Qué puedes hacer hoy»)
-   y la portada («Sigue donde te quedaste», solo si ya hay avance). No guarda nada.
+   y la portada («Sigue donde te quedaste», solo si ya hay avance). Solo guarda las misiones omitidas hoy.
    RAHoy.pasos(lecciones, juegos) → [{i: ícono, k: tipo, t: título, d: detalle, u: dirección, b: botón}], lo más útil primero.
    lecciones: [slug, título, partes]; juegos (opcional): {id: nombre} para ofrecer el último juego. */
 window.RAHoy = (function () {
@@ -14,7 +14,7 @@ window.RAHoy = (function () {
   }
   function pasos(L, juegos) {
     var ops = [], es = lee("ra-estudiar", {}) || {}, leido = es.leido || {}, c = clase();
-    function suma(ico, tipo, titulo, texto, url, boton) { ops.push({ i: ico, k: tipo, t: titulo, d: texto, u: url, b: boton }); }
+    function suma(ico, tipo, titulo, texto, url, boton) { var q = tipo.split(" ")[0]; ops.push({ i: ico, k: tipo, t: titulo, d: texto, u: url, b: boton, g: q === "Repasar" ? "repasar" : q === "Continuar" || q === "Aprender" ? "aprender" : q === "Aplicar" ? "aplicar" : "" }); }
     function faltan(l) { return l[2] - (leido[l[0]] || []).length; }
     if (c) suma("🏫", "Tu clase", "Estás en la clase " + c.c, "Abre Juegos para ver la actividad que puso tu maestro.", "juegos.html", "Ir a mi clase");
     // Repasar: errores del cuaderno que tocan hoy.
@@ -40,5 +40,33 @@ window.RAHoy = (function () {
     else suma("🗣️", "Aplicar · 5 min", "Usa tu inglés en una situación", "Practica un diálogo de la vida real a tu nivel.", "situaciones.html", "Practicar");
     return ops;
   }
-  return { pasos: pasos, hayAvance: hayAvance, clase: clase };
+  // Tres misiones opcionales del día para Mi perfil: repasar, aprender y aplicar. Cada una dice cuánto dura y se puede omitir por hoy
+  // (rap-misiones { d: día, o: { repasar: 1 } }). Omitir no quita nada ni deja marca al día siguiente.
+  var MIN = { repasar: 5, aprender: 10, aplicar: 5 };
+  function misiones(L) {
+    var ops = pasos(L), es = lee("ra-estudiar", {}) || {}, p = lee("ra-progreso", {}) || {}, d = new Date(), om = lee("rap-misiones", {}) || {};
+    om = om.d === clave(d) ? om.o || {} : {};
+    function de(g) { return ops.filter(function (o) { return o.g === g; })[0]; }
+    var r = de("repasar"), a = de("aprender"), u = de("aplicar"), n = 0;
+    L.forEach(function (l, i) { if (l[0] === es.ult || (!n && ((es.leido || {})[l[0]] || []).length)) n = i + 1; });
+    if (!r) r = n ? { i: "🃏", t: "Tarjetas del capítulo " + n, d: "Recuerda las palabras antes de voltear cada tarjeta.", u: "estudiar/tarjetas.html#cap-" + n, b: "Repasar" }
+      : { i: "🧭", t: "Descubre qué ya sabes", d: "Son 8 preguntas del capítulo 1. No hay calificación.", u: "estudiar/ruta.html#cap-1", b: "Empezar" };
+    // Aplicar cambia cada día para usar el inglés de distintas maneras.
+    if (p.total) u = [u, { i: "📕", t: "Lee un cuento y elige qué pasa", d: "Historias cortas en inglés, de A1 a C2.", u: "cuentos.html", b: "Leer", m: 8 },
+      { i: "🧷", t: "Usa la frase del día", d: "Un phrasal verb y un modismo con 6 preguntas.", u: "juegos.html#frase", b: "Practicar", m: 3 },
+      { i: "🧱", t: "Di o escribe una frase del muro", d: "Escucha el modelo e inténtalo a tu ritmo.", u: "juegos.html#muro", b: "Practicar", m: 5 }][Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % 4];
+    // Lo que dejó a medias va primero.
+    var tres = [["repasar", "Repasar", r], ["aprender", "Aprender", a], ["aplicar", "Aplicar", u]];
+    if (a && /^Continuar/.test(a.k)) tres.unshift(tres.splice(1, 1)[0]);
+    return tres.filter(function (x) { return x[2]; }).map(function (x) {
+      var o = x[2], m = o.m || +((/(\d+) min/.exec(o.k || "") || [])[1]) || MIN[x[0]];
+      return { g: x[0], i: o.i, k: x[1] + " · unos " + m + " min", t: o.t, d: o.d, u: o.u, b: o.b, om: !!om[x[0]] };
+    });
+  }
+  function omite(g, si) {
+    var h = clave(new Date()), m = lee("rap-misiones", {}) || {}; if (m.d !== h) m = { d: h, o: {} };
+    if (si) m.o[g] = 1; else delete m.o[g];
+    try { localStorage.setItem("rap-misiones", JSON.stringify(m)); } catch (e) {}
+  }
+  return { pasos: pasos, misiones: misiones, omite: omite, hayAvance: hayAvance, clase: clase };
 })();

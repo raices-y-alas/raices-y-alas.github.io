@@ -68,7 +68,7 @@
   }
   function pasos(L, juegos) {
     var ops = [], es = lee("ra-estudiar", {}) || {}, leido = es.leido || {}, c = clase();
-    function suma(ico, tipo, titulo, texto, url, boton) { ops.push({ i: ico, k: tipo, t: titulo, d: texto, u: url, b: boton }); }
+    function suma(ico, tipo, titulo, texto, url, boton) { var q = tipo.split(" ")[0]; ops.push({ i: ico, k: tipo, t: titulo, d: texto, u: url, b: boton, g: q === "Repasar" ? "repasar" : q === "Continuar" || q === "Aprender" ? "aprender" : q === "Aplicar" ? "aplicar" : "" }); }
     function faltan(l) { return l[2] - (leido[l[0]] || []).length; }
     if (c) suma("🏫", "Tu clase", "Estás en la clase " + c.c, "Abre Juegos para ver la actividad que puso tu maestro.", "juegos.html", "Ir a mi clase");
     // Repasar: errores del cuaderno que tocan hoy.
@@ -94,7 +94,35 @@
     else suma("🗣️", "Aplicar · 5 min", "Usa tu inglés en una situación", "Practica un diálogo de la vida real a tu nivel.", "situaciones.html", "Practicar");
     return ops;
   }
-  return { pasos: pasos, hayAvance: hayAvance, clase: clase };
+  // Tres misiones opcionales del día para Mi perfil: repasar, aprender y aplicar. Cada una dice cuánto dura y se puede omitir por hoy
+  // (rap-misiones { d: día, o: { repasar: 1 } }). Omitir no quita nada ni deja marca al día siguiente.
+  var MIN = { repasar: 5, aprender: 10, aplicar: 5 };
+  function misiones(L) {
+    var ops = pasos(L), es = lee("ra-estudiar", {}) || {}, p = lee("ra-progreso", {}) || {}, d = new Date(), om = lee("rap-misiones", {}) || {};
+    om = om.d === clave(d) ? om.o || {} : {};
+    function de(g) { return ops.filter(function (o) { return o.g === g; })[0]; }
+    var r = de("repasar"), a = de("aprender"), u = de("aplicar"), n = 0;
+    L.forEach(function (l, i) { if (l[0] === es.ult || (!n && ((es.leido || {})[l[0]] || []).length)) n = i + 1; });
+    if (!r) r = n ? { i: "🃏", t: "Tarjetas del capítulo " + n, d: "Recuerda las palabras antes de voltear cada tarjeta.", u: "estudiar/tarjetas.html#cap-" + n, b: "Repasar" }
+      : { i: "🧭", t: "Descubre qué ya sabes", d: "Son 8 preguntas del capítulo 1. No hay calificación.", u: "estudiar/ruta.html#cap-1", b: "Empezar" };
+    // Aplicar cambia cada día para usar el inglés de distintas maneras.
+    if (p.total) u = [u, { i: "📕", t: "Lee un cuento y elige qué pasa", d: "Historias cortas en inglés, de A1 a C2.", u: "cuentos.html", b: "Leer", m: 8 },
+      { i: "🧷", t: "Usa la frase del día", d: "Un phrasal verb y un modismo con 6 preguntas.", u: "juegos.html#frase", b: "Practicar", m: 3 },
+      { i: "🧱", t: "Di o escribe una frase del muro", d: "Escucha el modelo e inténtalo a tu ritmo.", u: "juegos.html#muro", b: "Practicar", m: 5 }][Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % 4];
+    // Lo que dejó a medias va primero.
+    var tres = [["repasar", "Repasar", r], ["aprender", "Aprender", a], ["aplicar", "Aplicar", u]];
+    if (a && /^Continuar/.test(a.k)) tres.unshift(tres.splice(1, 1)[0]);
+    return tres.filter(function (x) { return x[2]; }).map(function (x) {
+      var o = x[2], m = o.m || +((/(\d+) min/.exec(o.k || "") || [])[1]) || MIN[x[0]];
+      return { g: x[0], i: o.i, k: x[1] + " · unos " + m + " min", t: o.t, d: o.d, u: o.u, b: o.b, om: !!om[x[0]] };
+    });
+  }
+  function omite(g, si) {
+    var h = clave(new Date()), m = lee("rap-misiones", {}) || {}; if (m.d !== h) m = { d: h, o: {} };
+    if (si) m.o[g] = 1; else delete m.o[g];
+    try { localStorage.setItem("rap-misiones", JSON.stringify(m)); } catch (e) {}
+  }
+  return { pasos: pasos, misiones: misiones, omite: omite, hayAvance: hayAvance, clase: clase };
 })();
 (function(){try{if(!RAHoy.hayAvance())return;var D=[[["ingles-cap-01-introduction","Capítulo 1 · Introduction: saludos, alfabeto, números y salón",14],["ingles-cap-02-school-days","Capítulo 2 · School Days: el verbo to be y tu información personal",13],["ingles-cap-03-people","Capítulo 3 · People: la familia, cómo es la gente y el presente simple",12],["ingles-cap-04-my-home","Capítulo 4 · My Home: la casa, there is y there are",11],["ingles-cap-05-food","Capítulo 5 · Let's Get Some Food: comida, precios y cantidades",12],["ingles-cap-06-warming-up","Capítulo 6 · Warming Up: ordinales, preguntas y pronombres",14],["ingles-cap-07-my-city","Capítulo 7 · My City: lugares, direcciones, la hora y las fechas",12],["ingles-cap-08-time-out","Capítulo 8 · Time Out: tiempo libre, rutinas, gustos y can",14],["ingles-cap-09-special-days","Capítulo 9 · Special Days: el clima, el presente continuo y las celebraciones",11],["ingles-cap-10-in-the-future","Capítulo 10 · In the Future: going to, comparativos y superlativos",12],["ingles-cap-11-hello-again","Capítulo 11 · Hello Again: repaso para subir de nivel",12],["ingles-cap-12-in-the-beginning","Capítulo 12 · In the Beginning: el pasado simple, was y were",14],["ingles-cap-13-at-school","Capítulo 13 · At School: preguntas en pasado, could, may y would",12],["ingles-cap-14-thats-life","Capítulo 14 · That's Life: etapas de la vida, used to y could",11],["ingles-cap-15-will-conditionals","Capítulo 15 · Will, condicionales y relativos (ampliación B1)",12],["ingles-cap-16-telling-stories","Capítulo 16 · Telling Stories: contar historias, peticiones y used to",11],["ingles-cap-17-habits","Capítulo 17 · Habits: comida, compras, medidas y cuantificadores",12],["ingles-cap-18-fact-or-fiction","Capítulo 18 · Fact or Fiction?: crimen, misterio y el pasado continuo",13],["ingles-cap-19-experiences","Capítulo 19 · Experiences: el presente perfecto",12],["ingles-cap-20-perfect-passive","Capítulo 20 · Tiempos perfectos y voz pasiva (ampliación B2)",10],["ingles-cap-21-hypothetical-reported","Capítulo 21 · Situaciones imaginarias y estilo indirecto (ampliación B2)",12],["ingles-cap-22-back-to-basics","Capítulo 22 · Back to Basics, the C1 Way: preguntas indirectas y question tags",12],["ingles-cap-23-thats-me","Capítulo 23 · That's Me: familias, apariencia, mine y may",12],["ingles-cap-24-science-matters","Capítulo 24 · Science Matters: el espacio, look y todos los futuros",12],["ingles-cap-25-problems-solutions","Capítulo 25 · Problems and Solutions: el teléfono, la salud y los modales",12],["ingles-cap-26-advanced-structures","Capítulo 26 · Estructuras avanzadas y escritura académica (ampliación C1)",11],["ingles-cap-27-precision-grammar","Capítulo 27 · Mastery I: gramática de precisión (C2)",10],["ingles-cap-28-style-register","Capítulo 28 · Mastery II: estilo, registro y modismos (C2)",10]],{"reto":"Reto de la semana","frase":"Phrasal verb y modismo del día","repaso":"Repaso de inglés","ruleta":"Ruleta del saber","gallina":"Gallina al otro lado","escuadron":"Escuadrón del saber","defensa":"Defensa de la Tierra","pesca":"Pesca de conceptos","liebre":"Corre, liebre","carrera":"Carrera de autos","tablero":"Raíces en Juego","duelo":"Duelo 1 contra 1","memorama":"Memorama","palabra":"Palabra secreta","sopa":"Sopa de letras","ordena":"Ordena la oración","escribe":"Escribe en inglés","muro":"Muro de pronunciación","conversa":"Conversa en equipo","pronuncia":"Pronuncia","cartas":"Reacción en cadena","papa":"Papa caliente","trivia":"Trivia en vivo","ahorcado":"Ahorcado científico","ecuacion":"Balancea la ecuación","clasifica":"Clasifica rápido","dictado":"Dictado en inglés","dibuja":"Pictionary científico","vof":"Verdadero o falso relámpago","habla":"Habla y gana"}],c=document.querySelector(".ed-sigue-pasos"),n=function(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x)e.textContent=x;return e};
 RAHoy.pasos(D[0],D[1]).slice(0,3).forEach(function(o,i){var a=n("a",i?"ed-sigue-otro":"ed-sigue-1"),s=n("span"),q=n("i","",o.i);q.setAttribute("aria-hidden","true");a.href=o.u;s.appendChild(n("small","",o.k));s.appendChild(n("strong","",o.t));if(!i)s.appendChild(n("span","",o.d));a.appendChild(q);a.appendChild(s);if(!i)a.appendChild(n("b","ed-boton",o.b));c.appendChild(a)});
@@ -325,8 +353,8 @@ document.getElementById("ed-sigue").hidden=false}catch(e){}})();</script>
   <p class="ed-pie-texto">Raíces y Alas: de las aulas al mundo. Proyecto de Luis Enrique Báez Padilla. Cada trabajo pertenece a sus autores.</p>
 </footer>
 <script>window.RAT={"reac":31,"boom":["sodio-agua"],"lok":{"mezclas-0":1,"mezclas-1":2,"mezclas-2":1,"mezclas-3":1,"gases-0":1,"gases-1":1,"gases-2":0,"titulacion-0":1,"titulacion-1":1,"flama-0":1,"flama-1":2,"densidad-0":1,"densidad-1":1,"calor-0":1,"calor-1":1,"calor-2":1},"lexp":["mezclas","gases","titulacion","flama","densidad","calor"],"cu":{"the-new-student":4,"lunch-at-the-market":4,"lost-in-the-city":4,"a-stormy-day-of-the-dead":4,"the-camping-trip":4,"the-missing-trophy":4,"the-comet-hunter":4,"the-scholarship-interview":4},"lec":28,"tec":10,"sec":["index","trabajos","trabajo","autores","estudiar","juegos","laboratorio","material","glosario","convocatorias","orientacion","noticias","situaciones","cuentos","tecnicas","acerca","buscar","logros"]}</script>
-<script src="logros.js?v=b3ebaa61" defer></script>
-<script src="accesibilidad.js?v=f7d9b4e3" defer></script>
+<script src="logros.js?v=3eea5803" defer></script>
+<script src="accesibilidad.js?v=8b2d7db2" defer></script>
 <script src="animaciones.js?v=61d6f41f" defer></script>
 <script src="instalar.js?v=bf8d3de8" defer></script>
 <script src="presencia.js?v=f1435213" data-base="" data-fb="{&quot;apiKey&quot;: &quot;AIzaSyBXmFHxnswJ1-23P6wzNTFrMQnt9q9Ft-Y&quot;, &quot;authDomain&quot;: &quot;raices-y-alas-juegos.firebaseapp.com&quot;, &quot;databaseURL&quot;: &quot;https://raices-y-alas-juegos-default-rtdb.firebaseio.com&quot;, &quot;projectId&quot;: &quot;raices-y-alas-juegos&quot;, &quot;appId&quot;: &quot;1:155239362640:web:2d2d30bb156969be8e2155&quot;}" data-ac="6LfPKEEuAAAAAJGj5tDZD2Aadlefw2X51JgwI84t" defer></script>
