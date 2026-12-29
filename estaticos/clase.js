@@ -23,7 +23,32 @@
         .catch(function (er) { acceso(/popup-closed|cancelled/.test(er && er.code || "") ? "" : /unauthorized-domain/.test(er && er.code || "") ? "Falta agregar este sitio en Firebase: Authentication → Configuración → Dominios autorizados." : "No se pudo entrar con Google. Inténtalo otra vez."); });
     };
     caja.appendChild(g);
+    caja.appendChild(el("p", "nota-reco", "¿Solo vas a mostrar el sitio en una computadora que no es tuya? No necesitas entrar."));
+    var pr = el("a", "boton-claro chico", "📽 Proyectar sin entrar"); pr.href = "proyectar.html"; caja.appendChild(pr);
   }
+  // Candado de proyectar.html: con él puesto, aquí no se muestra nada hasta escribir el PIN (solo se deja ver el marcador, que es para proyectar).
+  var Q = window.RACandado;
+  function candado(msg) {
+    raiz.innerHTML = "";
+    var f = el("form", "papa-config proy-candado"); raiz.appendChild(f);
+    f.appendChild(el("p", "papa-etiqueta", "🔒 Panel cerrado mientras se proyecta"));
+    var l = el("label", "proy-pin", "PIN "), i = el("input"); i.type = "password"; i.inputMode = "numeric"; i.maxLength = 4; i.autocomplete = "off"; l.appendChild(i); f.appendChild(l);
+    var fb = el("div", "fila-botones"), b = el("button", "boton", "Abrir el panel"); b.type = "submit"; fb.appendChild(b);
+    var o = el("button", "boton-claro chico", "Olvidé el PIN: cerrar mi sesión"); o.type = "button"; fb.appendChild(o); f.appendChild(fb);
+    var m = el("p", "quiz-explica mal", msg || ""); m.hidden = !msg; m.setAttribute("role", "alert"); f.appendChild(m);
+    f.onsubmit = function (e) {
+      e.preventDefault(); b.disabled = true;
+      Q.abre(i.value).then(function (si) { if (si) ruta(); else { var s = Q.espera(); candado(s ? "Muchos intentos. Espera " + s + " segundos." : "Ese no es el PIN."); } });
+    };
+    o.onclick = function () {
+      o.disabled = true;
+      // El candado se quita solo si la sesión de Google sí se cerró.
+      N.docente.salir().then(function () { yo = null; try { localStorage.removeItem("ra-docente"); } catch (e) {} Q.quita(); location.hash = ""; acceso(); })
+        .catch(function () { candado("No se pudo cerrar la sesión. Revisa tu internet."); });
+    };
+    i.focus();
+  }
+  window.addEventListener("storage", function (e) { if (e.key === Q.clave || e.key === null) ruta(); });
   function barraDocente() {
     var bar = el("p", "nota-reco docente-barra", "Sesión de " + yo.correo + (yo.uid ? " (UID " + yo.uid + ")" : "") + " · ");
     var s = el("a", null, "Cerrar sesión"); s.href = "#";
@@ -70,6 +95,7 @@
     raiz.appendChild(el("h2", "panel-seccion", "Durante la clase"));
     var g1 = el("div", "panel-menu"); raiz.appendChild(g1);
     var pide = hoy ? "" : " Primero abre la clase de hoy.";
+    g1.appendChild(tarjeta("📽", "Proyectar la página", "Muestra cualquier parte del sitio sin que salgan tu cuenta, tu avance ni datos de alumnos, y cierra este panel con un PIN.", "proyectar.html"));
     g1.appendChild(tarjeta("🎯", "Trivia en vivo para proyectar", "Las preguntas salen en el proyector y cada alumno contesta en su celular, estilo concurso. Los de la clase entran solos.", triviaHref(hoy && hoy.c)));
     g1.appendChild(tarjeta("👀", "Qué están haciendo", "En qué sección está cada alumno, cuánto tiempo lleva y quién sale de la página." + pide, hoy ? "#monitor/" + hoy.c : null, hoy ? "" : "apagada"));
     g1.appendChild(tarjeta("📌", "Asignar actividad", "Un juego, un maratón o un capítulo del libro que se abre solo en sus celulares." + pide, hoy ? "#" + hoy.c : null, hoy ? "" : "apagada"));
@@ -1547,6 +1573,7 @@
   function ruta() {
     if (quitar) { quitar(); quitar = null; }
     document.body.classList.remove("modo-grande");
+    if (Q.puesto() && !/^#grande\/[a-z0-9]{5}$/i.test(location.hash)) { document.querySelectorAll(".azar-capa").forEach(function (x) { x.remove(); }); return candado(); }
     if (!yo) { raiz.innerHTML = ""; raiz.appendChild(el("p", "nota-reco", "Cargando…")); return N.docente.actual().then(function (u) { if (u) { yo = u; guarda("docente", 1); ruta(); } else acceso(); }).catch(function () { acceso("No se pudo conectar. Revisa tu internet."); }); }
     var h = location.hash.slice(1).toUpperCase();
     if (/^GRANDE\/[A-Z0-9]{5}$/.test(h)) grande(h.slice(7));

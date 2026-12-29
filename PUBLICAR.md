@@ -5,7 +5,7 @@
 1. Agregar arriba en `contenido/cambios.yaml` qué cambió para quien usa el sitio (el `pr` es el número del cambio en GitHub).
 2. `python3 build.py`
 3. `python3 herramientas/revisar/revisar.py` (enlaces, archivos, ids, claves privadas, service worker; unos segundos).
-4. `node herramientas/revisar/navegador.js` (errores, pantallas de 320 a 1280 px, letra grande, menú, avance al recargar; menos de un minuto). Si cambió algo que pese (juegos, fotos, estilos), también `node herramientas/revisar/velocidad.js`. Si cambió algo de voz o micrófono, `node herramientas/revisar/voz.js`.
+4. `node herramientas/revisar/navegador.js` (errores, pantallas de 320 a 1280 px, letra grande, menú, avance al recargar; menos de un minuto). Si cambió algo que pese (juegos, fotos, estilos), también `node herramientas/revisar/velocidad.js`. Si cambió algo de voz o micrófono, `node herramientas/revisar/voz.js`. Si cambió lo que muestra datos de alumnos o del docente, `node herramientas/revisar/proyectar.js`.
 5. Si cambiaron las reglas de Firebase: `herramientas/firebase/prueba-acceso.mjs` y `prueba-reglas.mjs` con el emulador. Las pega el docente en la consola después de publicar.
 6. Si cambió lo que se guarda o se manda: actualizar `contenido/paginas/privacidad.md`.
 7. Subir juntos el contenido y `docs/`. Con una falla en los pasos 3 o 4 no se publica.

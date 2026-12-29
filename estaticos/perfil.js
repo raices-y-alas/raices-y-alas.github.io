@@ -20,7 +20,7 @@
   // ---------- Qué se borra y qué se queda ----------
   // Se borra todo lo que empieza con ra- o rap- salvo lo de esta lista: ajustes de accesibilidad, la app instalada,
   // la sesión de la cuenta de puntos y de la clase, los identificadores internos, el nombre y lo del docente.
-  var SE_QUEDA = /^(ra-(ajustes|instalar|visitas|cuenta|cuenta-.+|puntos-.+|clase|clase-fin|clase-local-.+|clases|mis-clases|panel-tab|monitor-alertas|docente|docente-local|cartas-nombre|capitulo|tema-hoy|cuentos-aj|.*-id|id-.+|.+-local|sala-.+|__VERSION__)|rap-(presencia|oculto|visto|nombres))$/;
+  var SE_QUEDA = /^(ra-(ajustes|candado|instalar|visitas|cuenta|cuenta-.+|puntos-.+|clase|clase-fin|clase-local-.+|clases|mis-clases|panel-tab|monitor-alertas|docente|docente-local|cartas-nombre|capitulo|tema-hoy|cuentos-aj|.*-id|id-.+|.+-local|sala-.+|__VERSION__)|rap-(presencia|proyecta-letra|oculto|visto|nombres))$/;
   function clavesDeProgreso() {
     var out = [];
     try {
