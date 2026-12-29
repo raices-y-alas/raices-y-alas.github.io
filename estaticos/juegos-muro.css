@@ -17,6 +17,7 @@
 .mpron .ex { background: var(--tinte, #f1f3f5); box-shadow: inset 0 0 0 1px var(--m-borde); }
 .mpron .e0 { background: color-mix(in srgb, var(--m-mal) 30%, var(--tarjeta, #fff)); }
 .mpron .e1 { background: color-mix(in srgb, var(--m-medio) 38%, var(--tarjeta, #fff)); }
+.mpron .ew { background: color-mix(in srgb, var(--azul, #2547d0) 18%, var(--tarjeta, #fff)); }
 .mpron .e2 { background: color-mix(in srgb, var(--m-ok) 40%, var(--tarjeta, #fff)); }
 .mpron .e3 { background: var(--m-ok); color: #fff; }
 

@@ -1527,3 +1527,12 @@ html.oscuro .avatar:not([style]) { color: var(--sobre-acento); }
 @media (min-width: 480px) { #juegos-cuenta:empty { min-height: 26px; } #clase-barra:empty { min-height: 42px; } #juegos-libro:empty { min-height: 141px; } }
 @media (min-width: 760px) { #juegos-ajustes:empty { min-height: 37px; } #juegos-filtros:empty { min-height: 196px; } }
 @media (min-width: 1000px) { #juegos-libro:empty { min-height: 120px; } }
+
+/* Ejercicios sin audio o sin micrófono (estaticos/voz.js) */
+.voz-tapa { margin: .4rem 0 .8rem; }
+.voz-texto { font-size: 1.15rem; line-height: 1.5; padding: .7rem .9rem; margin: 0 0 .6rem; border-left: 4px solid var(--acento); background: var(--tinte); overflow-wrap: anywhere; }
+.voz-cambia, .voz-tapa .boton-claro { white-space: normal; }
+.aviso-voz { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 70; width: min(26rem, calc(100vw - 1.5rem)); box-sizing: border-box; padding: .8rem 1rem; border: 1px solid var(--linea); border-radius: 10px; background: var(--tarjeta); color: var(--tinta); box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+.aviso-voz p { margin: 0 0 .5rem; }
+.escribe { flex-wrap: wrap; }
+.escribe input { min-width: min(9rem, 100%); }

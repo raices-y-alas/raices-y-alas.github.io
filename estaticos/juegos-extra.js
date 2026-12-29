@@ -348,10 +348,10 @@ window.RAJuegosExtra = function (H) {
     hablaTTS(texto, rate);
   }
   function hablaTTS(texto, rate) {
-    if (!window.speechSynthesis) return;
+    if (!window.speechSynthesis) return RAVoz.lanza();
     var u = new SpeechSynthesisUtterance(texto); u.lang = "en-US"; u.rate = rate || 0.9;
     if (vozIngles || buscaVoz()) u.voice = vozIngles;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    speechSynthesis.cancel(); RAVoz.lanza(u);
   }
   function palabrasDe(t) {
     return t.toLowerCase().replace(/[’`´]/g, "'").replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(Boolean);
@@ -382,7 +382,6 @@ window.RAJuegosExtra = function (H) {
     if (st.modo === "palabras") panel.appendChild(chips(TIPOS, st.tipo, function (x) { st.tipo = x; dictado(); }));
     else { panel.appendChild(el("p", "nota-reco", "Tamaño del texto")); panel.appendChild(chips(TAM, st.nivel, function (x) { st.nivel = x; dictado(); })); }
     var caja = el("div", "quiz dic"); tema(caja, m); panel.appendChild(caja);
-    if (!window.speechSynthesis) { caja.appendChild(el("p", "quiz-explica mal", "Tu navegador no puede leer en voz alta. Prueba en Chrome.")); return; }
     if (st.modo === "palabras") dicPalabras(caja); else dicTexto(caja);
   }
   function dicTexto(caja) {
@@ -396,12 +395,19 @@ window.RAJuegosExtra = function (H) {
     var fila = el("div", "dic-oir"); caja.appendChild(fila);
     fila.appendChild(boton("🔊 Escuchar todo", "boton dic-grande", function () { habla(tx.t, 0.85); }));
     fila.appendChild(boton("🐢 Lento", "boton-claro dic-grande", function () { habla(tx.t, 0.55); }));
-    fila.appendChild(boton("⏹ Parar", "boton-claro dic-grande", function () { if (window.RAVoz) RAVoz.para(); else speechSynthesis.cancel(); }));
+    fila.appendChild(boton("⏹ Parar", "boton-claro dic-grande", function () { RAVoz.para(); }));
+    var otras = el("div"); caja.appendChild(otras);
     if (frases.length > 1) {
-      caja.appendChild(el("p", "nota-reco", "Repite una frase:"));
-      var fr = el("div", "dic-frases"); caja.appendChild(fr);
+      otras.appendChild(el("p", "nota-reco", "Repite una frase:"));
+      var fr = el("div", "dic-frases"); otras.appendChild(fr);
       frases.forEach(function (f, i) { fr.appendChild(boton(String(i + 1), "dic-frase", function () { habla(f.trim(), 0.7); })); });
     }
+    var leido = false, bLee = boton("📖 No puedo oírlo: leer y escribir", "boton-claro chico", function () {
+      if (leido || t.disabled) return; leido = true; RAVoz.para();
+      fila.hidden = otras.hidden = bLee.hidden = true;
+      caja.insertBefore(RAVoz.tapa(tx.t, f, "Lee el texto, ocúltalo y escríbelo de memoria. Puedes verlo otra vez cuando quieras; lo que ya escribiste se queda."), f);
+    });
+    caja.appendChild(bLee);
     var f = el("form", "dic-form"); caja.appendChild(f);
     var t = el("textarea"); t.rows = st.nivel === "Largo" ? 9 : st.nivel === "Mediano" ? 6 : 3; t.placeholder = "Escribe aquí todo lo que escuchas…";
     t.setAttribute("autocapitalize", "sentences"); t.setAttribute("autocorrect", "off"); t.spellcheck = false; t.lang = "en";
@@ -411,7 +417,8 @@ window.RAJuegosExtra = function (H) {
     f.onsubmit = function (e) {
       e.preventDefault();
       if (!t.value.trim()) { t.focus(); return; }
-      speechSynthesis.cancel();
+      RAVoz.para(); bLee.hidden = true;
+      var tapado = caja.querySelector(".voz-tapa"); if (tapado) tapado.hidden = true;
       var c = compara(tx.t, t.value), pct = Math.round(100 * c.ok / c.total);
       t.disabled = true; rev.hidden = true;
       res.appendChild(el("p", "quiz-puntos", pct + " %"));
@@ -424,16 +431,17 @@ window.RAJuegosExtra = function (H) {
       var rk = "texto " + st.nivel, r = lee("dic-record", {});
       if (pct > (r[rk] || 0)) { r[rk] = pct; guarda("dic-record", r); res.appendChild(el("p", "racha", "🏆 ¡Nuevo récord en textos de tamaño " + st.nivel.toLowerCase() + "!")); }
       if (pct >= 90) fiesta(); else sonido(pct >= 70 ? 660 : 220, 0.12, "sine", 0.06);
-      constancia(res, "Dictado en inglés (texto " + st.nivel.toLowerCase() + ")", "Inglés", st.tema + ": " + pct + " % (" + c.ok + " de " + c.total + " palabras)", pct, { cupon: { id: "dictado", gano: pct >= 85, dif: st.nivel === "Largo", bono: pct >= 95 } });
+      constancia(res, "Dictado en inglés (texto " + st.nivel.toLowerCase() + (leido ? ", leído sin audio" : "") + ")", "Inglés", st.tema + ": " + pct + " % (" + c.ok + " de " + c.total + " palabras)", pct, { cupon: { id: "dictado", gano: pct >= 85, dif: st.nivel === "Largo", bono: pct >= 95 } });
       res.appendChild(boton("Otro texto", "boton", dictado));
     };
-    setTimeout(function () { habla(tx.t, 0.85); }, 400);
+    RAVoz.siFalla(f, bLee.onclick);
+    if (!leido) setTimeout(function () { if (f.isConnected && !leido) habla(tx.t, 0.85); }, 400);
   }
   function dicPalabras(caja) {
     var st = dicEstado, b = (((D.dictado || {}).palabras || {})[st.tema]) || {};
     var pool = (st.tipo !== "Verbos" ? (b.palabras || []) : []).concat(st.tipo !== "Palabras" ? (b.verbos || []) : []);
     if (!pool.length) { caja.appendChild(el("p", "quiz-explica", "Aún no hay palabras de esta temática.")); return; }
-    var lista = mezcla(pool).slice(0, 10), n = 0, bien = 0;
+    var lista = mezcla(pool).slice(0, 10), n = 0, bien = 0, leidas = 0;
     var limpia = function (x) { return String(x).toLowerCase().replace(/[’`´]/g, "'").replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim().replace(/^to /, ""); };
     var zona = el("div"); caja.appendChild(zona);
     function ronda() {
@@ -446,6 +454,13 @@ window.RAJuegosExtra = function (H) {
       fila.appendChild(boton("🐢 Lento", "boton-claro dic-grande", function () { habla(w[0], 0.45); }));
       var pista = el("p", "quiz-explica"); var bp = boton("💡 ¿Qué significa?", "boton-claro", function () { pista.textContent = "En español: " + w[1]; bp.hidden = true; });
       zona.appendChild(bp); zona.appendChild(pista);
+      // Sin audio: se escribe a partir del significado y de la primera letra.
+      var leido = false, bLee = boton("📖 No puedo oírla: escribirla por su significado", "boton-claro chico", function () {
+        if (leido || inp.disabled) return; leido = true; leidas++; RAVoz.para(); fila.hidden = bp.hidden = bLee.hidden = true;
+        var base = w[0].replace(/^to /i, "");
+        pista.textContent = "En español: " + w[1] + ". Empieza con «" + base[0] + "» y tiene " + base.replace(/[^a-z]/gi, "").length + " letras.";
+      });
+      zona.appendChild(bLee);
       var f = el("form", "dic-form dic-una"); zona.appendChild(f);
       var inp = el("input"); inp.placeholder = "Escribe la palabra en inglés"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "none"); inp.setAttribute("autocorrect", "off"); inp.spellcheck = false; inp.lang = "en";
       f.appendChild(inp);
@@ -455,14 +470,15 @@ window.RAJuegosExtra = function (H) {
         e.preventDefault();
         if (!inp.value.trim()) { inp.focus(); return; }
         var ok = limpia(inp.value) === limpia(w[0]);
-        inp.disabled = true; rev.hidden = true; bp.hidden = true; pista.textContent = "";
+        inp.disabled = true; rev.hidden = true; bp.hidden = bLee.hidden = true; pista.textContent = "";
         if (ok) bien++;
         res.appendChild(el("p", ok ? "dic-palabra correcta" : "dic-palabra incorrecta", ok ? "✓ " + w[0] : "✗ Se escribe: " + w[0]));
         res.appendChild(el("p", "quiz-explica", "En español: " + w[1]));
         var sig = boton(n + 1 < lista.length ? "Siguiente →" : "Ver resultado", "boton", function () { n++; ronda(); });
         res.appendChild(sig); sig.focus();
       };
-      setTimeout(function () { habla(w[0], 0.8); }, 350);
+      RAVoz.siFalla(f, bLee.onclick);
+      if (!leido) setTimeout(function () { if (f.isConnected && !leido) habla(w[0], 0.8); }, 350);
       if (!(window.matchMedia && matchMedia("(pointer: coarse)").matches)) inp.focus();
     }
     function final() {
@@ -472,7 +488,7 @@ window.RAJuegosExtra = function (H) {
       var r = lee("dic-record", {}), rk = "palabras " + st.tipo;
       if (pct > (r[rk] || 0)) { r[rk] = pct; guarda("dic-record", r); zona.appendChild(el("p", "racha", "🏆 ¡Nuevo récord!")); }
       if (pct >= 90) fiesta();
-      constancia(zona, "Dictado en inglés (" + st.tipo.toLowerCase() + ")", "Inglés", st.tema + ": " + bien + " de " + lista.length, pct);
+      constancia(zona, "Dictado en inglés (" + st.tipo.toLowerCase() + ")", "Inglés", st.tema + ": " + bien + " de " + lista.length + (leidas ? " (" + leidas + " sin audio)" : ""), pct);
       zona.appendChild(boton("Otra ronda", "boton", dictado));
     }
     ronda();
@@ -1002,35 +1018,44 @@ window.RAJuegosExtra = function (H) {
     var niveles = Object.keys(D.habla || {}), st = hablaEstado, m = materia("Inglés");
     if (niveles.indexOf(st.nivel) < 0) st.nivel = niveles[0];
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var lista = mezcla((D.habla || {})[st.nivel] || []).slice(0, 8), n = 0, estrellas = 0;
+    var lista = mezcla((D.habla || {})[st.nivel] || []).slice(0, 8), n = 0, estrellas = 0, escritas = 0;
     function ronda() {
-      cabecera("Habla y gana", "Mira la imagen y dila en inglés con el micrófono. Tienes 3 intentos; si aciertas al primero ganas 3 estrellas.");
+      var sin = RAVoz.sinMic();
+      cabecera("Habla y gana", "Mira la imagen y " + (sin ? "escríbela en inglés." : "dila en inglés con el micrófono.") + " Tienes 3 intentos; si aciertas al primero ganas 3 estrellas.");
       panel.appendChild(chips(niveles, st.nivel, function (x) { st.nivel = x; hablaGana(); }));
+      if (!n) panel.appendChild(RAVoz.notaMic());
       var caja = el("div", "quiz habla"); tema(caja, m); panel.appendChild(caja);
       if (n >= lista.length) return final(caja);
       var w = lista[n], resp = w[1], principal = resp.split("|")[0], intento = 0, ayuda = false, listo = false;
       caja.appendChild(el("p", "quiz-avance", "Imagen " + (n + 1) + " de " + lista.length + " · ⭐ " + estrellas));
       var fig = el("div", "habla-fig"); fig.appendChild(H.imagen ? H.imagen(w[0], "habla-img") : el("span", "habla-img", w[0].alt)); caja.appendChild(fig);
-      caja.appendChild(el("p", "habla-pide", (PIDE_HABLA[st.nivel] || "¿Qué ves? Dilo en inglés.")));
+      caja.appendChild(el("p", "habla-pide", (PIDE_HABLA[st.nivel] || "¿Qué ves? Dilo en inglés.").replace(/\bDi(lo)?\b/, function (x, lo) { return sin ? (lo ? "Escríbelo" : "Escribe") : x; })));
       var vidas = el("p", "habla-vidas"); caja.appendChild(vidas);
-      var estado = el("p", "habla-estado", SR ? "Toca el micrófono y habla." : "Tu navegador no reconoce la voz (usa Chrome). Por ahora, escribe la respuesta."); caja.appendChild(estado);
+      var estado = el("p", "habla-estado", sin ? "Escribe la respuesta en inglés." : "Toca el micrófono y habla."); caja.appendChild(estado);
       var oido = el("p", "habla-oido"); caja.appendChild(oido);
       var acciones = el("div", "fila-botones"); caja.appendChild(acciones);
-      function pintaVidas() { vidas.textContent = "🎤".repeat(3 - intento) + "·".repeat(intento); }
+      function pintaVidas() { vidas.textContent = (sin ? "✏️" : "🎤").repeat(3 - intento) + "·".repeat(intento); }
       pintaVidas();
       var mic = null, form = null;
-      if (SR) {
+      if (!sin) {
         mic = el("button", "habla-mic", "🎤"); mic.type = "button"; mic.setAttribute("aria-label", "Hablar");
         caja.insertBefore(mic, estado);
         mic.onclick = escucha;
-      } else {
-        form = el("form", "escribe"); var inp = el("input"); inp.placeholder = "Escribe en inglés"; inp.setAttribute("autocapitalize", "none");
+      }
+      // Escribir en lugar de hablar: por elección, por ajuste o porque el navegador negó el micrófono.
+      function aEscribir(aviso) {
+        sin = true; if (mic) mic.hidden = true; bMic.remove();
+        form = el("form", "escribe"); var inp = el("input"); inp.placeholder = "Escribe en inglés"; inp.lang = "en"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("autocorrect", "off"); inp.setAttribute("aria-label", "Tu respuesta en inglés"); inp.setAttribute("autocapitalize", "none");
         var b = el("button", "boton", "Revisar"); b.type = "submit"; form.appendChild(inp); form.appendChild(b); caja.insertBefore(form, estado);
         form.onsubmit = function (e) { e.preventDefault(); if (inp.value.trim()) revisa([inp.value]); inp.value = ""; };
+        pintaVidas(); estado.textContent = aviso || "Escribe la respuesta en inglés.";
       }
       var bAyuda = boton("💡 Ayuda", "boton-claro", function () { ayuda = true; bAyuda.hidden = true; caja.insertBefore(el("p", "pal-pista", "En español: " + w[2]), oido); });
       var bSalta = boton("Saltar", "boton-claro", function () { if (!listo) termina(false); });
       acciones.appendChild(bAyuda); acciones.appendChild(bSalta);
+      var bMic = RAVoz.botonMic(function () { if (rec) try { rec.abort(); } catch (e) {} if (sin) ronda(); else aEscribir(); });
+      acciones.appendChild(bMic);
+      if (sin) aEscribir();
       var rec = null;
       function escucha() {
         if (listo || rec) return;
@@ -1044,14 +1069,16 @@ window.RAJuegosExtra = function (H) {
           revisa(alts);
         };
         rec.onerror = function (e) {
-          estado.textContent = e.error === "not-allowed" || e.error === "service-not-allowed" ? "Da permiso al micrófono en tu navegador y vuelve a intentar." : e.error === "no-speech" ? "No te escuché. Toca el micrófono y habla más fuerte." : "No se pudo escuchar (" + e.error + "). Intenta otra vez.";
+          if (listo || sin || !caja.isConnected) return;
+          if (RAVoz.negado(e.error)) return aEscribir(RAVoz.errorMic(e.error) + " Escribe la respuesta.");
+          estado.textContent = RAVoz.errorMic(e.error);
         };
         rec.onend = function () { rec = null; mic.classList.remove("escuchando"); if (!oyo && !listo && /Te escucho/.test(estado.textContent)) estado.textContent = "No te escuché. Toca el micrófono otra vez."; };
         try { rec.start(); } catch (e) { rec = null; mic.classList.remove("escuchando"); }
       }
       function revisa(alts) {
         if (listo) return;
-        oido.textContent = "Escuché: «" + alts[0] + "»";
+        oido.textContent = (sin ? "Escribiste: «" : "Escuché: «") + alts[0] + "»";
         if (hablaOk(alts, resp)) return termina(true);
         if (w[3] && hablaOk(alts, w[3])) return termina(true, true);
         intento++; pintaVidas();
@@ -1060,7 +1087,7 @@ window.RAJuegosExtra = function (H) {
         estado.textContent = "Casi. Te quedan " + (3 - intento) + (3 - intento === 1 ? " intento." : " intentos.");
       }
       function termina(ok, aMedias) {
-        listo = true; if (mic) mic.disabled = true; if (form) form.hidden = true; acciones.innerHTML = "";
+        listo = true; if (sin) escritas++; if (mic) mic.disabled = true; if (form) form.hidden = true; acciones.innerHTML = "";
         var e = ok ? Math.max(1, 3 - intento - (ayuda ? 1 : 0) - (aMedias ? 1 : 0)) : 0; estrellas += e;
         estado.textContent = ok ? (aMedias ? "¡Bien! Para ganar todas, di también " + (st.nivel === "Colores" ? "el color" : "la acción") + ". " : "¡Muy bien! ") + "⭐".repeat(e) : "Se dice: " + principal;
         estado.className = "habla-estado " + (ok ? "ok" : "mal");
@@ -1077,7 +1104,7 @@ window.RAJuegosExtra = function (H) {
       if (estrellas > antes) { r[st.nivel] = estrellas; guarda("habla-record", r); caja.appendChild(el("p", "racha", "🏆 ¡Nuevo récord en " + st.nivel + "!")); }
       else caja.appendChild(el("p", "racha", "🏆 Récord en " + st.nivel + ": " + antes + " estrellas"));
       if (estrellas >= max * 0.8) fiesta();
-      constancia(caja, "Habla y gana (" + st.nivel + ")", "Inglés", estrellas + " de " + max + " estrellas", estrellas);
+      constancia(caja, "Habla y gana (" + st.nivel + ")", "Inglés", estrellas + " de " + max + " estrellas" + (escritas ? " (" + escritas + " de " + lista.length + " escritas)" : ""), estrellas);
       caja.appendChild(boton("Jugar otra vez", "boton", hablaGana));
     }
     ronda();

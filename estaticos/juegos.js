@@ -1342,47 +1342,62 @@
 
   // ---------- Pronuncia ----------
   function pronuncia() {
-    cabecera("Pronuncia", "Escucha la frase, toca el micrófono y dila en voz alta en inglés.");
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var lista = mezcla(D.pronuncia), n = 0;
-    var caja = el("div", "quiz"); panel.appendChild(caja);
-    if (!SR) caja.parentNode.insertBefore(el("p", "aviso", "Tu navegador no deja usar el micrófono para este juego. Ábrelo en Google Chrome. Mientras, puedes escuchar las frases y repetirlas."), caja);
+    var lista = mezcla(D.pronuncia), n = 0, caja, aviso = "";
+    function empieza() {
+      var sin = RAVoz.sinMic();
+      cabecera("Pronuncia", sin ? "Escucha o lee la frase, dila en voz alta y escríbela de memoria." : "Escucha la frase, toca el micrófono y dila en voz alta en inglés.");
+      panel.appendChild(RAVoz.notaMic());
+      caja = el("div", "quiz"); panel.appendChild(caja);
+      ronda();
+    }
     function ronda() {
       caja.innerHTML = "";
-      var frase = lista[n % lista.length];
+      var frase = lista[n % lista.length], sin = RAVoz.sinMic();
       caja.appendChild(el("p", "quiz-avance", "Frase " + (n + 1)));
-      caja.appendChild(el("p", "frase", frase));
+      if (!sin) { var pf = el("p", "frase", frase); pf.lang = "en"; caja.appendChild(pf); }
       var fila = el("div", "fila-botones"); caja.appendChild(fila);
-      var oir = el("button", "boton-claro", "🔊 Escuchar");
-      oir.onclick = function () { if (!window.speechSynthesis) return; var u = new SpeechSynthesisUtterance(frase); u.lang = "en-US"; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+      var oir = el("button", "boton-claro", "🔊 Escuchar"); oir.onclick = function () { dice(frase, 0.85); };
       fila.appendChild(oir);
-      var fb = el("p", "quiz-explica");
-      if (SR) {
+      var fb = el("p", "quiz-explica"); if (aviso) { fb.textContent = aviso; aviso = ""; }
+      if (sin) {
+        var f = el("form", "escribe"), inp = el("input"); inp.type = "text"; inp.lang = "en"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "none"); inp.setAttribute("autocorrect", "off"); inp.spellcheck = false; inp.placeholder = "Escribe la frase"; inp.setAttribute("aria-label", "Escribe la frase en inglés");
+        var rev = el("button", "boton", "Revisar"); rev.type = "submit"; f.appendChild(inp); f.appendChild(rev);
+        caja.appendChild(RAVoz.tapa(frase, f, "Léela en voz alta, ocúltala y escríbela.")); caja.appendChild(f);
+        f.onsubmit = function (e) { e.preventDefault(); if (inp.value.trim()) califica([inp.value], true); };
+      } else {
         var mic = el("button", "boton mic", "🎤 Hablar");
         mic.onclick = function () {
           var rec = new SR(); rec.lang = "en-US"; rec.maxAlternatives = 3; rec.interimResults = false;
           mic.textContent = "Escuchando…"; mic.disabled = true;
-          rec.onresult = function (e) {
-            var meta = norm(frase).split(" "), mejor = 0, oido = "";
-            for (var i = 0; i < e.results[0].length; i++) {
-              var dicho = norm(e.results[0][i].transcript).split(" ");
-              var ac = meta.filter(function (w) { return dicho.indexOf(w) >= 0; }).length / meta.length;
-              if (ac > mejor || !oido) { mejor = ac; oido = e.results[0][i].transcript; }
-            }
-            var pct = Math.round(mejor * 100);
-            fb.textContent = "Te entendí: “" + oido + "”. " + (pct >= 90 ? "¡Excelente pronunciación! (" + pct + " %)" : pct >= 60 ? "Bien, casi (" + pct + " %). Inténtalo otra vez." : "Sigue practicando (" + pct + " %). Escucha la frase y repite despacio.");
-            fb.className = "quiz-explica " + (pct >= 90 ? "ok" : pct >= 60 ? "" : "mal");
+          rec.onresult = function (e) { var a = []; for (var i = 0; i < e.results[0].length; i++) a.push(e.results[0][i].transcript); califica(a); };
+          rec.onerror = function (e) {
+            var t = RAVoz.errorMic(e.error);
+            if (RAVoz.negado(e.error)) { if (caja.isConnected) { aviso = t; empieza(); } return; }
+            fb.textContent = t; fb.className = "quiz-explica";
           };
-          rec.onerror = function (e) { fb.textContent = e.error === "not-allowed" ? "Necesitas dar permiso al micrófono." : "No te escuché bien. Intenta de nuevo."; fb.className = "quiz-explica"; };
           rec.onend = function () { mic.textContent = "🎤 Hablar"; mic.disabled = false; };
-          rec.start();
+          try { rec.start(); } catch (e) { mic.textContent = "🎤 Hablar"; mic.disabled = false; }
         };
         fila.appendChild(mic);
       }
+      function califica(textos, escrita) {
+        var meta = norm(frase).split(" "), mejor = 0, oido = "";
+        textos.forEach(function (t) {
+          var dicho = norm(t).split(" "), ac = meta.filter(function (w) { return dicho.indexOf(w) >= 0; }).length / meta.length;
+          if (ac > mejor || !oido) { mejor = ac; oido = t; }
+        });
+        var pct = Math.round(mejor * 100);
+        if (escrita) fb.textContent = pct === 100 ? "¡Muy bien! Escribiste todas las palabras. Dila otra vez en voz alta." : "Llevas " + pct + " % de las palabras. La frase es: «" + frase + "».";
+        else fb.textContent = "Te entendí: “" + oido + "”. " + (pct >= 90 ? "¡Excelente pronunciación! (" + pct + " %)" : pct >= 60 ? "Bien, casi (" + pct + " %). Inténtalo otra vez." : "Sigue practicando (" + pct + " %). Escucha la frase y repite despacio.");
+        fb.className = "quiz-explica " + (pct >= 90 ? "ok" : pct >= 60 ? "" : "mal");
+      }
       caja.appendChild(fb);
-      var sig = el("button", "boton-claro", "Otra frase →"); sig.onclick = function () { n++; ronda(); }; caja.appendChild(sig);
+      var pie = el("div", "fila-botones"); caja.appendChild(pie);
+      var sig = el("button", "boton-claro", "Otra frase →"); sig.onclick = function () { n++; ronda(); }; pie.appendChild(sig);
+      pie.appendChild(RAVoz.botonMic(empieza));
     }
-    ronda();
+    empieza();
   }
 
   // ---------- Papa caliente ----------
@@ -1635,7 +1650,7 @@
   function buscaVozIng() { if (!window.speechSynthesis) return; var vs = speechSynthesis.getVoices().filter(function (v) { return /^en[-_]/i.test(v.lang); }); vozIng = vs.filter(function (v) { return /en[-_]US/i.test(v.lang); })[0] || vs[0] || null; }
   if (window.speechSynthesis) { buscaVozIng(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", buscaVozIng); }
   function dice(texto, rate) { if (window.RAVoz && RAVoz.di(texto, rate, function () { diceTTS(texto, rate); })) return true; return diceTTS(texto, rate); }
-  function diceTTS(texto, rate) { if (!window.speechSynthesis) return false; var u = new SpeechSynthesisUtterance(texto); u.lang = "en-US"; if (vozIng) u.voice = vozIng; u.rate = rate || 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); return true; }
+  function diceTTS(texto, rate) { if (!window.speechSynthesis) { RAVoz.lanza(); return false; } var u = new SpeechSynthesisUtterance(texto); u.lang = "en-US"; if (vozIng) u.voice = vozIng; u.rate = rate || 0.9; speechSynthesis.cancel(); RAVoz.lanza(u); return true; }
   var VEL = { A1: 0.75, A2: 0.8, B1: 0.88, B2: 0.95, C1: 1, C2: 1 };
   // Felicitación con la constancia: se muestra cuando el alumno aprueba.
   function felicita(caja, titulo, texto) {
@@ -1671,34 +1686,42 @@
     var niv = el("div", "chips");
     Object.keys(RI.niveles).forEach(function (k) { var c = el("button", "chip" + (st.nivel === k ? " activo" : ""), k); c.onclick = function () { st.nivel = k; examenNivel(); }; niv.appendChild(c); });
     panel.appendChild(niv);
-    var pr = el("button", "ajuste" + (st.pron && SR ? " activo" : " apagado"), st.pron && SR ? "🎤 Pronunciación: sí" : "🔇 Pronunciación: no");
-    pr.onclick = function () { st.pron = !st.pron; examenNivel(); };
+    var habla = st.pron && !RAVoz.sinMic();
+    var pr = el("button", "ajuste" + (habla ? " activo" : " apagado"), habla ? "🎤 Pronunciación: sí" : "🔇 Pronunciación: no");
+    pr.onclick = function () { st.pron = !habla; if (st.pron) RAVoz.escribe(false); examenNivel(); };
     panel.appendChild(pr);
     if (!SR) panel.appendChild(el("p", "nota-reco", "Tu navegador no deja usar el micrófono, así que el examen va sin pronunciación. Para incluirla, ábrelo en Google Chrome."));
-    else panel.appendChild(el("p", "nota-reco", "Si estás en un lugar con mucho ruido, apaga la pronunciación."));
+    else panel.appendChild(el("p", "nota-reco", habla ? "El micrófono necesita tu permiso. Si hay mucho ruido o no puedes usarlo, apaga la pronunciación: el examen vale lo mismo." : "Sin pronunciación, esas preguntas se cambian por otras de escribir y escuchar."));
     if (!RI.niveles[st.nivel]) return;
     // 10 preguntas por cada nivel hasta el elegido (A1 = 10, A2 = 20 ... C2 = 60), de lo más fácil a lo más difícil
-    var ORDEN = Object.keys(RI.niveles), hasta = ORDEN.indexOf(st.nivel), preg = [], conPron = st.pron && SR, porNivel = {};
+    var ORDEN = Object.keys(RI.niveles), hasta = ORDEN.indexOf(st.nivel), preg = [], conPron = habla, porNivel = {}, sobran = {};
     ORDEN.slice(0, hasta + 1).forEach(function (k) {
       var N = RI.niveles[k], cw = conPron ? 5 : 6, cl = conPron ? 3 : 4, grupo = [];
-      mezcla(N.writing).slice(0, cw).forEach(function (x) { grupo.push({ t: "w", x: x, k: k }); });
+      var W = mezcla(N.writing); sobran[k] = W.slice(cw);
+      W.slice(0, cw).forEach(function (x) { grupo.push({ t: "w", x: x, k: k }); });
       mezcla(N.listening).slice(0, cl).forEach(function (x) { grupo.push({ t: "l", x: x, k: k }); });
       if (conPron) mezcla(N.pronuncia).slice(0, 2).forEach(function (x) { grupo.push({ t: "p", x: x, k: k }); });
       porNivel[k] = [0, 0];
       mezcla(grupo).forEach(function (q) { preg.push(q); });
     });
     panel.appendChild(el("p", "nota-reco", "Son " + preg.length + " preguntas: 10 por cada nivel desde A1 hasta " + st.nivel + "."));
-    var n = 0, bien = 0, sec = { w: [0, 0], l: [0, 0], p: [0, 0] }, fallos = [];
+    var n = 0, bien = 0, sec = { w: [0, 0], l: [0, 0], r: [0, 0], p: [0, 0] }, fallos = [];
     var caja = el("div", "quiz"); tema(caja, m); panel.appendChild(caja);
-    var NOMBRE = { w: "✍️ Writing", l: "🎧 Listening", p: "🎤 Pronunciación" };
+    var NOMBRE = { w: "✍️ Writing", l: "🎧 Listening", r: "📖 Lectura (sin audio)", p: "🎤 Pronunciación" };
+    // Sin micrófono: las frases que faltan se cambian por preguntas de escribir del mismo nivel.
+    function sinPronunciar(aviso) {
+      for (var i = n; i < preg.length; i++) if (preg[i].t === "p" && sobran[preg[i].k].length) preg[i] = { t: "w", x: sobran[preg[i].k].shift(), k: preg[i].k };
+      pregunta(aviso);
+    }
     function siguiente(caja, ok, fb, repaso) {
       sec[preg[n].t][1]++; porNivel[preg[n].k][1]++; if (ok) { bien++; sec[preg[n].t][0]++; porNivel[preg[n].k][0]++; } else if (repaso) fallos.push(repaso);
       var s = el("button", "boton", n + 1 < preg.length ? "Siguiente →" : "Ver resultado");
       s.onclick = function () { n++; n < preg.length ? pregunta() : final(); };
       caja.appendChild(s); s.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    function pregunta() {
+    function pregunta(aviso) {
       var q = preg[n]; caja.innerHTML = "";
+      if (aviso) caja.appendChild(el("p", "aviso", aviso));
       caja.appendChild(el("p", "quiz-avance", "Pregunta " + (n + 1) + " de " + preg.length + " · " + NOMBRE[q.t] + " · " + q.k));
       var fb = el("p", "quiz-explica");
       if (q.t === "w") {
@@ -1713,12 +1736,19 @@
           siguiente(caja, ok, fb, ok ? null : q.x[0].replace("___", "«" + resp + "»") + " " + q.x[2]);
         };
         inp.focus();
-      } else if (q.t === "l") {
-        var veces = 0;
+      } else if (q.t === "l" || q.t === "r") {
+        var veces = 0, leelo = el("button", "boton-claro chico", "📖 No puedo oírlo: leerlo");
+        leelo.type = "button";
+        leelo.onclick = function () {
+          if (q.t === "r" || oye.disabled && !veces) return;
+          q.t = "r"; oye.hidden = leelo.hidden = true;
+          caja.querySelector(".quiz-avance").textContent = "Pregunta " + (n + 1) + " de " + preg.length + " · " + NOMBRE.r + " · " + q.k;
+          var tx = el("p", "voz-texto", q.x[0]); tx.lang = "en"; caja.insertBefore(tx, oye);
+        };
         var oye = el("button", "boton escuchar", "🔊 Escuchar");
         oye.onclick = function () { if (veces >= 3) return; veces++; dice(q.x[0], VEL[st.nivel]); oye.textContent = veces >= 3 ? "🔇 Ya lo escuchaste 3 veces" : "🔊 Escuchar otra vez (" + (3 - veces) + ")"; oye.disabled = veces >= 3; };
-        caja.appendChild(oye);
-        if (!window.speechSynthesis) caja.appendChild(el("p", "aviso", "Tu navegador no puede leer en voz alta. Ábrelo en Google Chrome."));
+        caja.appendChild(oye); caja.appendChild(leelo);
+        RAVoz.siFalla(oye, function () { if (!ops || !ops.querySelector(":disabled")) leelo.onclick(); });
         caja.appendChild(el("p", "quiz-pregunta", q.x[1]));
         var ops = el("div", "quiz-opciones"); caja.appendChild(ops);
         q.x[2].forEach(function (o, i) {
@@ -1727,7 +1757,7 @@
             ops.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === q.x[3]) x.classList.add("correcta"); });
             var ok = i === q.x[3]; if (!ok) bt.classList.add("incorrecta");
             fb.textContent = (ok ? "¡Correcto! " : "Casi. ") + "Decía: «" + q.x[0] + "»"; fb.className = "quiz-explica " + (ok ? "ok" : "mal");
-            caja.appendChild(fb); oye.disabled = true;
+            caja.appendChild(fb); oye.disabled = leelo.disabled = true;
             siguiente(caja, ok, fb, ok ? null : "Escuchaste: «" + q.x[0] + "». Respuesta: " + q.x[2][q.x[3]] + ".");
           };
           ops.appendChild(bt);
@@ -1736,7 +1766,7 @@
         caja.appendChild(el("p", null, "Lee en voz alta esta frase:"));
         caja.appendChild(el("p", "quiz-pregunta centro", q.x));
         var mod = el("button", "boton-claro chico", "🔊 Oír cómo se dice"); mod.onclick = function () { dice(q.x, VEL[st.nivel]); }; caja.appendChild(mod);
-        var mic = el("button", "boton", "🎤 Toca y habla"), salta = el("button", "boton-claro", "Saltar");
+        var mic = el("button", "boton", "🎤 Toca y habla"), salta = el("button", "boton-claro", "✍️ Cambiar por una de escribir");
         var intentos = 0, listo = false;
         caja.appendChild(mic); caja.appendChild(salta); caja.appendChild(fb);
         var meta = normIng(q.x).split(" ");
@@ -1756,11 +1786,11 @@
             else if (intentos >= 3) { listo = true; fb.textContent = "Te entendí: «" + oido + "» (" + pct + " %). Practica esta frase con el botón de oír."; fb.className = "quiz-explica mal"; mic.hidden = salta.hidden = true; siguiente(caja, false, fb, "Pronuncia: «" + q.x + "»"); }
             else { fb.textContent = "Te entendí: «" + oido + "» (" + pct + " %). Inténtalo otra vez, más despacio y claro. Te quedan " + (3 - intentos) + "."; fb.className = "quiz-explica"; }
           };
-          rec.onerror = function () { fb.textContent = "No te escuché. Revisa que el navegador tenga permiso de usar el micrófono."; fb.className = "quiz-explica"; };
+          rec.onerror = function (e) { if (listo || !mic.isConnected) return; var t = RAVoz.errorMic(e.error); if (RAVoz.negado(e.error)) { listo = true; return sinPronunciar(t + " Cambiamos la frase por una pregunta de escribir."); } fb.textContent = t; fb.className = "quiz-explica"; };
           rec.onend = function () { mic.disabled = false; mic.textContent = "🎤 Toca y habla"; };
           try { rec.start(); } catch (e) { mic.disabled = false; }
         };
-        salta.onclick = function () { if (listo) return; listo = true; mic.hidden = salta.hidden = true; fb.textContent = "Saltaste esta frase."; fb.className = "quiz-explica"; siguiente(caja, false, fb, "Pronuncia: «" + q.x + "»"); };
+        salta.onclick = function () { if (listo) return; listo = true; RAVoz.escribe(true); sinPronunciar(""); };
       }
     }
     function final() {
@@ -1768,7 +1798,7 @@
       var pct = Math.round(bien * 100 / preg.length), paso = pct >= 70;
       caja.appendChild(el("p", "quiz-puntos", bien + " / " + preg.length));
       var det = el("ul", "repaso-secciones");
-      ["w", "l", "p"].forEach(function (k) { if (sec[k][1]) det.appendChild(el("li", null, NOMBRE[k] + ": " + sec[k][0] + " de " + sec[k][1])); });
+      ["w", "l", "r", "p"].forEach(function (k) { if (sec[k][1]) det.appendChild(el("li", null, NOMBRE[k] + ": " + sec[k][0] + " de " + sec[k][1])); });
       if (hasta > 0) { var pn = el("ul", "repaso-secciones"); Object.keys(porNivel).forEach(function (k) { pn.appendChild(el("li", null, k + ": " + porNivel[k][0] + " de " + porNivel[k][1])); }); caja.appendChild(det); caja.appendChild(pn); }
       else caja.appendChild(det);
       if (paso) felicita(caja, "🎉 ¡Felicidades! Tienes nivel " + st.nivel + " de inglés", "Aprobaste el examen con " + pct + " %. Tu esfuerzo y tu dedicación se notan. ¡Sigue así!" + (st.nivel !== "C2" ? " Cuando quieras, intenta el siguiente nivel." : ""));
@@ -1778,7 +1808,7 @@
         var ul = el("ul", "clas-errores"); fallos.forEach(function (t) { ul.appendChild(el("li", null, t)); }); caja.appendChild(ul);
         if (P) P.anota(fallos.map(function (t) { return { q: String(t), a: "", e: "", m: "Inglés" }; }));
       }
-      constancia(caja, "Examen de nivel " + st.nivel + (sec.p[1] ? "" : " (sin pronunciación)"), "Inglés", (paso ? "Aprobó el nivel " + st.nivel : "No aprobó el nivel " + st.nivel) + ": " + bien + " de " + preg.length + " (" + pct + " %)", bien, { cupon: { id: "repaso", gano: paso, dif: ["B1", "B2", "C1", "C2"].indexOf(st.nivel) >= 0, base: { B1: 2, B2: 3, C1: 3, C2: 3 }[st.nivel] || 2 } });
+      constancia(caja, "Examen de nivel " + st.nivel + (sec.p[1] ? "" : " (sin pronunciación)") + (sec.r[1] ? " (" + sec.r[1] + " de escuchar, leídas)" : ""), "Inglés", (paso ? "Aprobó el nivel " + st.nivel : "No aprobó el nivel " + st.nivel) + ": " + bien + " de " + preg.length + " (" + pct + " %)", bien, { cupon: { id: "repaso", gano: paso, dif: ["B1", "B2", "C1", "C2"].indexOf(st.nivel) >= 0, base: { B1: 2, B2: 3, C1: 3, C2: 3 }[st.nivel] || 2 } });
       var o = el("button", "boton", "Hacer otro examen"); o.onclick = examenNivel; caja.appendChild(o);
     }
     pregunta();

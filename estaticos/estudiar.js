@@ -291,12 +291,13 @@
       var rate = en ? (a.lento ? 0.72 : 0.9) : 0.95;
       leyendo = p; p.classList.add("leyendo");
       var b = $(".es-escuchar", p); b.textContent = "⏹ Detener"; b.setAttribute("aria-pressed", "true");
+      RAVoz.siFalla(b, function () { if (leyendo === p) para(); }, true);
       var lista = trozos(texto);
       lista.forEach(function (t, i) {
         var u = new SpeechSynthesisUtterance(t);
         u.lang = v ? v.lang : (en ? "en-US" : "es-MX"); if (v) u.voice = v; u.rate = rate;
         if (i === lista.length - 1) u.onend = u.onerror = function () { if (leyendo === p) para(); };
-        s.speak(u);
+        RAVoz.lanza(u);
       });
     }
     if (!s) {
@@ -317,9 +318,9 @@
       });
     });
     function dice(txt, rate) {
-      if (!s) return;
+      if (!s) return RAVoz.lanza();
       var v = voz("en"), u = new SpeechSynthesisUtterance(txt);
-      u.lang = v ? v.lang : "en-US"; if (v) u.voice = v; u.rate = rate; s.cancel(); s.speak(u);
+      u.lang = v ? v.lang : "en-US"; if (v) u.voice = v; u.rate = rate; s.cancel(); RAVoz.lanza(u);
     }
 
     // --- Traducción y resumen ---

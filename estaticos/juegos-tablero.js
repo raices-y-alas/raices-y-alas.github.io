@@ -624,7 +624,7 @@ window.RAJuegosTablero = function (H) {
   function habla(t) {
     if (H.habla) return H.habla(t, 0.85);
     if (!window.speechSynthesis) return;
-    var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.85; speechSynthesis.cancel(); RAVoz.lanza(u);
   }
 
   function tablero(arg) {
@@ -669,7 +669,7 @@ window.RAJuegosTablero = function (H) {
     if (st.tb === "ing") {
       var l2 = el("label", "tab-check"), c2 = el("input"); c2.type = "checkbox"; c2.checked = st.habla;
       c2.onchange = function () { st.habla = c2.checked; };
-      l2.appendChild(c2); l2.appendChild(el("span", null, "🎤 Retos de pronunciación (apágalo si hay mucho ruido). Los de escuchar siempre salen."));
+      l2.appendChild(c2); l2.appendChild(el("span", null, "🎤 Retos de pronunciación (apágalo si hay ruido o no pueden usar el micrófono). Los de escuchar también se pueden leer."));
       caja.appendChild(l2);
     }
     // Jugadores en este celular
@@ -818,7 +818,7 @@ window.RAJuegosTablero = function (H) {
     var firmaA = "", errores = [], constHecha = false, qVisto = {};
     function yoIdx(s) { if (op.local) return -1; return s.j.map(function (x) { return x.id; }).indexOf(op.yo); }
     function puedoActuar(s, i) { if (i < 0 || !s.j[i]) return false; return op.local ? !s.j[i].cpu : s.j[i].id === op.yo; }
-    function act(a) { a.voz = !!(SR && s.habla); op.act(a); }
+    function act(a) { a.voz = !!(!RAVoz.sinMic() && s.habla); op.act(a); }
     function cerrarModal() { info.hidden = true; info.innerHTML = ""; }
     function modal(titulo) { info.innerHTML = ""; info.hidden = false; var c = el("div", "tab-modal-caja"); info.appendChild(c); var x = boton("✕", "tab-cerrar", cerrarModal); c.appendChild(x); if (titulo) c.appendChild(el("h3", null, titulo)); info.onclick = function (e) { if (e.target === info) cerrarModal(); }; return c; }
     function fichaHTML(i) { var f = el("span", "tab-token"); f.innerHTML = peonSVG(s.j[i].c, true); f.style.setProperty("--jc", COLORES[s.j[i].c]); f.title = s.j[i].n; return f; }
@@ -1083,7 +1083,7 @@ window.RAJuegosTablero = function (H) {
         var bien = ok != null ? ok : k === q.r;
         if (!bien && !(q.seg && k !== -1)) errores.push({ p: q.x ? (modo === "esc" ? "Listening: " : "Pronunciation: ") + q.x : q.p, o: q.o, r: q.r, e: q.e });
         act({ a: "resp", id: q.id, k: k, ok: ok }); }
-      if (modo === "hab" && SR) {
+      if (modo === "hab" && !RAVoz.sinMic()) {
         caja.appendChild(el("p", null, "🎤 " + q.p));
         caja.appendChild(el("p", "quiz-pregunta tab-oracion", q.x));
         var est = el("p", "habla-estado", "Toca el micrófono y léela en inglés (3 intentos)."), oido = el("p", "habla-oido");
@@ -1100,13 +1100,13 @@ window.RAJuegosTablero = function (H) {
             if (intentosVoz >= 3) { est.className = "habla-estado mal"; return setTimeout(function () { responde(-2, false); }, 900); }
             est.textContent = "Casi. Te quedan " + (3 - intentosVoz) + (3 - intentosVoz === 1 ? " intento." : " intentos.");
           };
-          rec.onerror = function (e) { est.textContent = e.error === "not-allowed" || e.error === "service-not-allowed" ? "Da permiso al micrófono o elige «Mejor escuchar»." : "No te escuché. Toca el micrófono otra vez."; };
+          rec.onerror = function (e) { if (listo || !mic.isConnected) return; if (RAVoz.negado(e.error)) { modo = "esc"; caja.innerHTML = ""; caja.appendChild(el("p", "aviso", RAVoz.errorMic(e.error))); return dibujaOpciones(true); } est.textContent = RAVoz.errorMic(e.error); };
           rec.onend = function () { rec = null; mic.classList.remove("escuchando"); };
           try { rec.start(); } catch (e) { rec = null; }
         });
         caja.appendChild(mic); caja.appendChild(est); caja.appendChild(oido);
         caja.appendChild(boton("🔊 Oír cómo se dice", "boton-claro chico", function () { habla(q.x); }));
-        caja.appendChild(boton("Mejor escuchar (hay ruido)", "boton-claro chico", function () { modo = "esc"; caja.innerHTML = ""; dibujaOpciones(true); }));
+        caja.appendChild(boton("Sin micrófono: mejor escuchar", "boton-claro chico", function () { modo = "esc"; caja.innerHTML = ""; dibujaOpciones(true); }));
       } else if (modo === "ordena") dibujaOrdena();
       else dibujaOpciones(modo !== "op" && modo !== "tiempo");
       function dibujaOrdena() {
@@ -1145,7 +1145,14 @@ window.RAJuegosTablero = function (H) {
           caja.appendChild(el("p", "quiz-pregunta", "🎧 Escucha y elige la oración que oíste."));
           var bo = boton("🔊 Escuchar (3)", "boton", function () { if (escuchas >= 3) return; escuchas++; habla(q.x); bo.textContent = "🔊 Escuchar (" + (3 - escuchas) + ")"; bo.disabled = escuchas >= 3; });
           caja.appendChild(bo);
-          setTimeout(function () { if (!listo && escuchas === 0) bo.click(); }, 300);
+          var leido = false, bl = boton("📖 No puedo oírla: leerla", "boton-claro chico", function () {
+            if (listo || leido) return; leido = true; bo.hidden = bl.hidden = true;
+            caja.querySelector(".quiz-pregunta").textContent = "📖 Lee y elige la oración que leíste.";
+            caja.insertBefore(RAVoz.tapa(q.x, ops, "Lee la oración, ocúltala y elige la misma."), bo);
+            caja.querySelector(".voz-tapa button").textContent = "🙈 Ya la leí: ver opciones";
+          });
+          caja.appendChild(bl);
+          setTimeout(function () { if (!caja.isConnected) return; RAVoz.siFalla(bo, bl.onclick); if (!listo && !leido && escuchas === 0) bo.click(); }, 300);
         } else caja.appendChild(el("p", "quiz-pregunta", q.p));
         var ops = el("div", "quiz-opciones"); caja.appendChild(ops);
         q.o.forEach(function (o, k) {

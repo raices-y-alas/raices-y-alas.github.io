@@ -1,6 +1,14 @@
 # Registro de cambios (cambios.html). La publicación más reciente va arriba.
 # fecha: AAAA-MM-DD · pr: número del cambio en GitHub (sirve para revertirlo) · titulo · cambios: lo que nota quien usa el sitio.
 - fecha: 2026-12-29
+  pr: 87
+  titulo: Inglés sin micrófono y sin audio
+  cambios:
+    - Los ejercicios de hablar se pueden hacer escribiendo. Si niegas el micrófono, cambian solos y no pierdes puntos.
+    - Los ejercicios de escuchar se pueden hacer leyendo. Si tu aparato no tiene voz en inglés, sale un aviso y el texto.
+    - En Aa hay dos opciones nuevas, «Sin micrófono» y «Sin audio», para dejarlo así siempre.
+    - En el muro de pronunciación, lo que escribes se marca aparte de lo que dices.
+- fecha: 2026-12-29
   pr: 86
   titulo: Continuar desde la portada y Juegos más rápidos
   cambios:

@@ -21,9 +21,9 @@
     return vs.filter(function (v) { return /^en[-_](US|GB)/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0];
   }
   function navegador(txt, rate) {
-    if (!s) return;
+    if (!s) return RAVoz.lanza();
     var v = vozEn(), u = new SpeechSynthesisUtterance(txt);
-    u.lang = v ? v.lang : "en-US"; if (v) u.voice = v; u.rate = rate; s.cancel(); s.speak(u);
+    u.lang = v ? v.lang : "en-US"; if (v) u.voice = v; u.rate = rate; s.cancel(); RAVoz.lanza(u);
   }
   function di(txt) {
     var rate = lento() ? 0.7 : 0.9;

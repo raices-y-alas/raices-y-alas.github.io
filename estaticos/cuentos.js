@@ -49,12 +49,12 @@
     sonando = null;
   }
   function di(texto, alTerminar, alEmpezar) {
-    if (!s) return;
+    if (!s) return RAVoz.lanza();
     var v = voz(), u = new SpeechSynthesisUtterance(texto);
     u.lang = v ? v.lang : "en-US"; if (v) u.voice = v; u.rate = rate();
     if (alEmpezar) u.onstart = alEmpezar;
     if (alTerminar) u.onend = u.onerror = alTerminar;
-    s.speak(u);
+    RAVoz.lanza(u);
   }
   function palabra(t) {
     calla();
@@ -64,10 +64,12 @@
   // Lee las frases de la escena una por una y marca la que va sonando.
   function leeEscena() {
     if (sonando) { calla(); return; }
+    if (!s) return RAVoz.lanza();
     calla();
     var frases = $$(".cu-escena .cu-frase"); if (!frases.length) return;
     var id = sonando = {};
     var b = $(".cu-escuchar"); b.textContent = "⏹ Detener"; b.setAttribute("aria-pressed", "true");
+    RAVoz.siFalla(b, function () { if (sonando === id) calla(); }, true);
     frases.forEach(function (f, i) {
       di(f.textContent, function () {
         if (sonando !== id) return;

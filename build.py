@@ -1574,7 +1574,7 @@ def construir_estudiar(datos):
     for l in lecciones:
         leidos_js[l["slug"]] = len(l.get("partes", []))
     css = f'<link rel="stylesheet" href="{{base}}estudiar.css?v={version("estudiar.css")}">'
-    js = (f'<script src="{{base}}porque.js?v={version("porque.js")}" defer></script>'
+    js = (f'<script src="{{base}}voz.js?v={version("voz.js")}" defer></script><script src="{{base}}porque.js?v={version("porque.js")}" defer></script>'
           f'<script src="{{base}}estudiar.js?v={version("estudiar.js")}" defer></script>')
     datos_js = {
         "materias": [{"id": m["id"], "nombre": m["nombre"], "activa": bool(m.get("activa"))} for m in materias],
@@ -1826,7 +1826,7 @@ def construir_rutas(estudiar):
 </header>
 <noscript><p>Para usar las rutas necesitas activar JavaScript. Las clases de <a href="../estudiar.html">Estudiar</a> se pueden leer sin él.</p></noscript>
 <div id="rt-zona"></div>
-</div><script>window.RUTAS={datos};</script><script src="../estudiar.js?v={version("estudiar.js")}" defer></script><script src="../porque.js?v={version("porque.js")}" defer></script><script src="../ruta.js?v={version("ruta.js")}" defer></script>"""
+</div><script>window.RUTAS={datos};</script><script src="../voz.js?v={version("voz.js")}" defer></script><script src="../estudiar.js?v={version("estudiar.js")}" defer></script><script src="../porque.js?v={version("porque.js")}" defer></script><script src="../ruta.js?v={version("ruta.js")}" defer></script>"""
     (SALIDA / "estudiar" / "ruta.html").write_text(
         pagina("Rutas de Inglés", cuerpo, "../", "Un camino por cada tema de inglés: diagnóstico, clase, práctica con pistas, prueba de cierre y repaso para comprobar que lo recuerdas."),
         encoding="utf-8")
@@ -1997,6 +1997,7 @@ def construir_situaciones():
 <section id="si-sim" class="si-sim" hidden aria-label="Simulación"></section>
 <noscript><p>Para practicar necesitas activar JavaScript.</p></noscript>
 <script>window.SITUACIONES={datos_js};</script>
+<script src="voz.js?v={version("voz.js")}" defer></script>
 <script src="situaciones.js?v={version("situaciones.js")}" defer></script>"""
     (SALIDA / "situaciones.html").write_text(
         pagina("Situaciones en inglés", contenido, "", f"Simulador de {len(lista)} situaciones reales en inglés en {len(temas)} temáticas, del nivel A1 al B2: pide comida, pregunta direcciones o preséntate en una entrevista hablando con tu voz."),
