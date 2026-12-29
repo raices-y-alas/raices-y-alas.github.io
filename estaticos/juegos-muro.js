@@ -4,7 +4,8 @@
 // contenido/muro.yaml (D.muro). La calificación sale del reconocimiento de voz del navegador
 // (palabra por palabra); la grabación (MediaRecorder) deja oír la voz propia junto al modelo.
 // Si el navegador no reconoce voz, el alumno se califica solo después de comparar.
-// Lo que logra se guarda solo en el teléfono (ra-muro {v: {clave: mejor %}}).
+// Sin micrófono (RAVoz.sinMic): lee la frase, la oculta y la escribe; eso se guarda aparte y no cuenta como pronunciación.
+// Lo que logra se guarda solo en el teléfono (ra-muro {v: {clave: mejor % hablando}, e: {clave: mejor % escribiendo}}).
 // juegos.js llama a RAJuegosMuro con sus herramientas, igual que a RAJuegosArcade.
 window.RAJuegosMuro = function (H) {
   var D = H.D, el = H.el, panel = H.panel, lee = H.lee, guarda = H.guarda;
@@ -21,6 +22,9 @@ window.RAJuegosMuro = function (H) {
   function datos() { var d = lee("muro", null); if (!d || !d.v) d = { v: {} }; return d; }
   function mejor(k) { return datos().v[k]; }
   function anota(k, pct) { var d = datos(); if (d.v[k] == null || pct > d.v[k]) d.v[k] = pct; guarda("muro", d); }
+  function escrita(k) { return (datos().e || {})[k]; }
+  function anotaEsc(k, pct) { var d = datos(); d.e = d.e || {}; if (d.e[k] == null || pct > d.e[k]) d.e[k] = pct; guarda("muro", d); }
+  function lista2(k) { return estrellas(mejor(k)) >= 2 || estrellas(escrita(k)) >= 2; } // practicada, hablando o escribiendo
   function estrellas(p) { return p == null ? 0 : p >= 90 ? 3 : p >= 70 ? 2 : p >= 50 ? 1 : 0; }
   function textoEstrellas(p) { var e = estrellas(p); return "★★★".slice(0, e) + "☆☆☆".slice(0, 3 - e); }
 
@@ -39,9 +43,9 @@ window.RAJuegosMuro = function (H) {
   }
   function conjunto(id) { var m = /^cap-(\d+)$/.exec(id || ""); return m ? conjuntoLibro(+m[1]) : conjuntoSonido(id); }
   function avance(cj) {
-    var hechas = 0, suma = 0, con = 0;
-    cj.frases.forEach(function (f) { var p = mejor(f.k); if (p != null) { con++; suma += p; } if (estrellas(p) >= 2) hechas++; });
-    return { hechas: hechas, total: cj.frases.length, con: con, prom: con ? Math.round(suma / con) : 0 };
+    var hechas = 0, suma = 0, con = 0, esc = 0;
+    cj.frases.forEach(function (f) { var p = mejor(f.k); var w = escrita(f.k); if (p != null || w != null) { con++; suma += Math.max(p || 0, p == null || estrellas(p) < 2 ? w || 0 : 0); } if (lista2(f.k)) { hechas++; if (estrellas(p) < 2) esc++; } });
+    return { hechas: hechas, total: cj.frases.length, con: con, esc: esc, prom: con ? Math.round(suma / con) : 0 };
   }
 
   // ---------- Voz modelo ----------
@@ -60,9 +64,9 @@ window.RAJuegosMuro = function (H) {
     var hecho = false, fin = function () { if (!hecho) { hecho = true; if (alTerminar) alTerminar(); } };
     var f = (window.AUDIOS || {})[clave(texto)];
     function tts() {
-      if (!window.speechSynthesis) return fin();
+      if (!window.speechSynthesis) { RAVoz.lanza(); return fin(); }
       var u = new SpeechSynthesisUtterance(texto); u.lang = "en-US"; if (vozIng) u.voice = vozIng;
-      u.rate = lento ? 0.6 : 0.9; u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
+      u.rate = lento ? 0.6 : 0.9; u.onend = fin; u.onerror = fin; RAVoz.lanza(u);
     }
     if (f) {
       var a = new Audio(f); a.playbackRate = lento ? 0.7 : 1; a.preservesPitch = true; a.webkitPreservesPitch = true;
@@ -143,7 +147,8 @@ window.RAJuegosMuro = function (H) {
     if (arg && conjunto(arg)) return pared(conjunto(arg));
     H.cabecera("Muro de pronunciación", "Escucha la frase modelo, grábate y compara. Cada frase es un ladrillo: píntalo de verde.");
     var c = el("div", "mpron"); panel.appendChild(c);
-    if (!SR) c.appendChild(el("p", "aviso", "Tu navegador no califica la pronunciación. Igual puedes grabarte y compararte con el modelo. Para la calificación automática, ábrelo en Google Chrome."));
+    if (!SR) c.appendChild(el("p", "aviso", "Tu navegador no califica la pronunciación. Igual puedes grabarte y compararte con el modelo, o practicar escribiendo. Para la calificación automática, ábrelo en Google Chrome."));
+    else c.appendChild(RAVoz.notaMic());
     var tabs = el("div", "chips");
     [["libro", "📖 Libro de inglés"], ["sonidos", "👅 Sonidos difíciles"]].forEach(function (t) {
       tabs.appendChild(boton(t[1], "chip" + (vista.fuente === t[0] ? " activo" : ""), function () { vista.fuente = t[0]; muro(); }));
@@ -175,12 +180,13 @@ window.RAJuegosMuro = function (H) {
     a.appendChild(el("span", "muro-t-ico", ico));
     var t = el("span", "muro-t-txt"); t.appendChild(el("strong", null, nombre));
     var barra = el("span", "muro-mini");
-    cj.frases.forEach(function (f) { barra.appendChild(el("i", "e" + (mejor(f.k) == null ? "x" : estrellas(mejor(f.k))))); });
+    cj.frases.forEach(function (f) { barra.appendChild(el("i", claseDe(f.k))); });
     t.appendChild(barra); a.appendChild(t);
     a.appendChild(el("span", "muro-t-num", av.hechas + "/" + av.total));
     return a;
   }
 
+  function claseDe(k) { var p = mejor(k), w = escrita(k); return w != null && estrellas(w) > estrellas(p) ? "ew" : p == null ? "ex" : "e" + estrellas(p); }
   // El muro de un conjunto: un ladrillo por frase.
   function pared(cj) {
     callaTodo();
@@ -192,21 +198,21 @@ window.RAJuegosMuro = function (H) {
     var fila = null;
     cj.frases.forEach(function (f, i) {
       if (i % 2 === 0) { fila = el("div", "muro-fila"); pared.appendChild(fila); }
-      var p = mejor(f.k), b = el("button", "muro-ladrillo e" + (p == null ? "x" : estrellas(p)));
+      var p = mejor(f.k), w = escrita(f.k), cl0 = claseDe(f.k), b = el("button", "muro-ladrillo " + cl0);
       b.type = "button";
       b.appendChild(el("span", "muro-l-txt", f.en));
-      b.appendChild(el("span", "muro-l-pie", p == null ? "Sin intentar" : textoEstrellas(p) + " " + p + " %"));
+      b.appendChild(el("span", "muro-l-pie", cl0 === "ew" ? "✍️ Escrita " + w + " %" : p == null ? "Sin intentar" : textoEstrellas(p) + " " + p + " %"));
       b.onclick = function () { practica(cj, i); };
       fila.appendChild(b);
     });
     var av = avance(cj);
-    c.appendChild(el("p", "muro-resumen", av.hechas === av.total ? "🎉 ¡Muro completo! Todas las frases con ★★ o más." : "Ladrillos verdes: " + av.hechas + " de " + av.total + ". Toca uno para practicarlo."));
+    c.appendChild(el("p", "muro-resumen", av.hechas === av.total ? "🎉 ¡Muro completo! Todas las frases con ★★ o más." : "Ladrillos listos: " + av.hechas + " de " + av.total + ". Toca uno para practicarlo."));
     var fil = el("div", "fila-botones"); c.appendChild(fil);
-    var pend = 0; for (var i = 0; i < cj.frases.length; i++) if (estrellas(mejor(cj.frases[i].k)) < 2) { pend = i; break; }
+    var pend = 0; for (var i = 0; i < cj.frases.length; i++) if (!lista2(cj.frases[i].k)) { pend = i; break; }
     fil.appendChild(boton(av.con ? "▶ Seguir practicando" : "▶ Empezar", "boton", function () { practica(cj, pend); }));
     if (av.con) fil.appendChild(boton("📋 Terminar y ver constancia", "boton-claro", function () { termina(cj); }));
     var cl = el("div", "muro-claves");
-    [["x", "Sin intentar"], ["0", "Menos de 50 %"], ["1", "★ 50 %"], ["2", "★★ 70 %"], ["3", "★★★ 90 %"]].forEach(function (k) { var s = el("span"); s.appendChild(el("i", "e" + k[0])); s.appendChild(document.createTextNode(k[1])); cl.appendChild(s); });
+    [["x", "Sin intentar"], ["0", "Menos de 50 %"], ["1", "★ 50 %"], ["2", "★★ 70 %"], ["3", "★★★ 90 %"], ["w", "✍️ Escrita"]].forEach(function (k) { var s = el("span"); s.appendChild(el("i", "e" + k[0])); s.appendChild(document.createTextNode(k[1])); cl.appendChild(s); });
     c.appendChild(cl);
   }
 
@@ -228,7 +234,7 @@ window.RAJuegosMuro = function (H) {
     return p;
   }
 
-  function practica(cj, i) {
+  function practica(cj, i, aviso) {
     callaTodo();
     if (urlYo) { URL.revokeObjectURL(urlYo); urlYo = null; }
     var f = cj.frases[i];
@@ -248,13 +254,22 @@ window.RAJuegosMuro = function (H) {
     f1.appendChild(boton("🐢 Lento", "boton-claro", function () { modelo(f.en, true); }));
 
     var paso2 = el("div", "muro-paso"); c.appendChild(paso2);
-    paso2.appendChild(el("p", "papa-etiqueta", "2. Grábate diciéndola"));
+    var escribo = RAVoz.prefiereEscribir() || (!SR && !MR);
+    paso2.appendChild(el("p", "papa-etiqueta", escribo ? "2. Dila en voz alta y escríbela" : "2. Grábate diciéndola"));
     var soloReco = lee("muro-solo-reco", false);
     var mic = boton("🎤", "muro-mic", null); mic.setAttribute("aria-label", "Grabar");
     var estado = el("p", "muro-estado", SR ? "Toca el micrófono y di la frase completa." : MR ? "Toca para grabar y otra vez para parar." : "Tu navegador no deja usar el micrófono. Escucha el modelo y repítelo en voz alta.");
-    if (SR || MR) paso2.appendChild(mic);
-    paso2.appendChild(estado);
+    if (!escribo) { paso2.appendChild(mic); paso2.appendChild(estado); }
+    else {
+      if (aviso) paso2.appendChild(el("p", "aviso", aviso));
+      var original = c.querySelector(".muro-frase"), fe = el("form", "escribe"), inp = el("input"); original.hidden = true;
+      inp.type = "text"; inp.lang = "en"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("autocorrect", "off"); inp.setAttribute("autocapitalize", "none"); inp.placeholder = "Escribe la frase"; inp.setAttribute("aria-label", "Escribe la frase en inglés");
+      var rv = el("button", "boton", "Revisar"); rv.type = "submit"; fe.appendChild(inp); fe.appendChild(rv);
+      paso2.appendChild(RAVoz.tapa(f.en, fe, "Léela en voz alta, ocúltala y escríbela de memoria.")); paso2.appendChild(fe);
+      fe.onsubmit = function (e) { e.preventDefault(); if (inp.value.trim()) { res.innerHTML = ""; resultado(califica(f.en, [inp.value]), true); } };
+    }
     var extra = el("div", "fila-botones"); paso2.appendChild(extra);
+    if (SR || MR) extra.appendChild(boton(escribo ? "🎤 Usar el micrófono" : "✍️ Hacerlo sin micrófono", "boton-claro chico voz-cambia", function () { if (activa) activa.para(); RAVoz.escribe(!escribo); practica(cj, i); }));
     var res = el("div", "muro-res"); c.appendChild(res);
     var nav = el("div", "fila-botones muro-nav"); c.appendChild(nav);
     if (i > 0) nav.appendChild(boton("← Anterior", "boton-claro", function () { practica(cj, i - 1); }));
@@ -264,7 +279,7 @@ window.RAJuegosMuro = function (H) {
     function guardaVoz(blob) { if (!blob) return; if (urlYo) URL.revokeObjectURL(urlYo); urlYo = URL.createObjectURL(blob); }
     // Grabar solo la voz (sin calificar): cuando el teléfono no deja hacer las dos cosas o no hay reconocimiento.
     function botonSoloGrabar() {
-      if (!MR || !SR || !soloReco || extra.querySelector(".muro-solo")) return;
+      if (escribo || !MR || !SR || !soloReco || extra.querySelector(".muro-solo")) return;
       var b = boton("⏺ Grabarme para oírme", "boton-claro muro-solo", null), s = null;
       b.onclick = function () {
         if (s) { s.para(); return; }
@@ -293,13 +308,15 @@ window.RAJuegosMuro = function (H) {
       var conGrabar = MR && !(SR && soloReco);
       sesion = activa = escucha({ graba: conGrabar, reco: !!SR, alFinal: function (r) {
         sesion = activa = null; grabando(false);
+        if (!mic.isConnected) return;
+        if (!r.alts.length && RAVoz.negado(r.error)) return practica(cj, i, RAVoz.errorMic(r.error));
         guardaVoz(r.blob);
         if (SR && !r.alts.length) {
           if (conGrabar && (r.error === "audio-capture" || r.error === "aborted" || r.error === "start")) {
             // Este teléfono no deja grabar y reconocer a la vez: de aquí en adelante, por separado.
             soloReco = true; guarda("muro-solo-reco", true); botonSoloGrabar();
             estado.textContent = "Tu celular no deja grabar y calificar a la vez. Toca 🎤 otra vez para calificarte; con «Grabarme» te oyes.";
-          } else estado.textContent = r.error === "not-allowed" || r.error === "service-not-allowed" ? "Necesitas dar permiso al micrófono (en el candado de la barra de direcciones)." : r.error === "network" ? "El reconocimiento de voz necesita internet." : "No te escuché. Acércate al celular y di la frase completa.";
+          } else estado.textContent = RAVoz.errorMic(r.error);
           muestraComparar();
           return;
         }
@@ -318,23 +335,23 @@ window.RAJuegosMuro = function (H) {
         fila.appendChild(boton(o[0], "boton-claro", function () { anota(f.k, o[1]); fila.remove(); res.appendChild(el("p", "quiz-explica " + (o[1] >= 70 ? "ok" : "mal"), o[1] >= 70 ? "¡Bien! Sigue con la siguiente frase." : "Escucha el modelo en lento y repite por partes.")); }));
       });
     }
-    function resultado(cal) {
-      var r = cal.r; anota(f.k, r.pct);
+    function resultado(cal, escrita) {
+      var r = cal.r; (escrita ? anotaEsc : anota)(f.k, r.pct);
       muestraComparar();
       var pal = el("div", "muro-palabras");
       cal.meta.forEach(function (w, j) {
         var b = boton(w, "muro-pal " + (r.ok[j] ? "ok" : "falta"), function () { modelo(w, true); });
-        b.title = r.ok[j] ? "Bien dicha" : "Toca para oírla";
+        b.title = r.ok[j] ? "Bien" : "Toca para oírla";
         pal.appendChild(b);
       });
       res.appendChild(el("p", "muro-pct", textoEstrellas(r.pct) + "  " + r.pct + " %"));
       res.appendChild(pal);
       var faltan = cal.meta.filter(function (w, j) { return !r.ok[j]; });
-      var msg = r.pct >= 90 ? "¡Excelente! Se entendió toda la frase." : r.pct >= 70 ? "¡Muy bien! Casi perfecta." : r.pct >= 50 ? "Vas bien. Repite despacio las palabras en rojo." : "Escucha el modelo en lento y repite por partes.";
+      var msg = escrita ? (r.pct >= 90 ? "¡Muy bien! Escribiste toda la frase. Dila otra vez en voz alta." : "Te faltaron palabras. Vuelve a leerla y escríbela otra vez.") : r.pct >= 90 ? "¡Excelente! Se entendió toda la frase." : r.pct >= 70 ? "¡Muy bien! Casi perfecta." : r.pct >= 50 ? "Vas bien. Repite despacio las palabras en rojo." : "Escucha el modelo en lento y repite por partes.";
       if (faltan.length && r.pct < 100) msg += " Toca una palabra en rojo para oírla sola.";
       res.appendChild(el("p", "quiz-explica " + (r.pct >= 70 ? "ok" : "mal"), msg));
-      res.appendChild(el("p", "muro-oido", "Te entendí: “" + r.oido + "”"));
-      if (r.pct >= 90 && H.logro) H.logro("muro");
+      res.appendChild(el("p", "muro-oido", (escrita ? "Escribiste: “" : "Te entendí: “") + r.oido + "”"));
+      if (!escrita && r.pct >= 90 && H.logro) H.logro("muro");
     }
   }
 
@@ -344,8 +361,8 @@ window.RAJuegosMuro = function (H) {
     var c = panel.querySelector(".mpron");
     var caja = el("div", "fin-juego"); c.appendChild(caja);
     caja.appendChild(el("p", "papa-etiqueta", "Resultado"));
-    caja.appendChild(el("p", null, av.hechas + " de " + av.total + " frases con ★★ o más. Promedio de lo intentado: " + av.prom + " %."));
-    if (H.constancia) H.constancia(caja, "Muro de pronunciación (" + cj.titulo.replace(/^\S+ (?=[A-Z])/, "") + ")", "Inglés", av.hechas + " de " + av.total + " frases con ★★ o más (promedio " + av.prom + " %)", av.hechas);
+    caja.appendChild(el("p", null, av.hechas + " de " + av.total + " frases con ★★ o más" + (av.esc ? ", " + av.esc + " de ellas escritas sin micrófono" : "") + ". Promedio de lo intentado: " + av.prom + " %."));
+    if (H.constancia) H.constancia(caja, "Muro de pronunciación (" + cj.titulo.replace(/^\S+ (?=[A-Z])/, "") + ")", "Inglés", av.hechas + " de " + av.total + " frases con ★★ o más (promedio " + av.prom + " %" + (av.esc ? ", " + av.esc + " escritas" : "") + ")", av.hechas);
     caja.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 

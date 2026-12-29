@@ -51,7 +51,7 @@
   }
   if (S) { buscaVoces(); if (S.addEventListener) S.addEventListener("voiceschanged", buscaVoces); }
   function habla(texto, voz, alTerminar) {
-    if (!S) { if (alTerminar) alTerminar(); return false; }
+    if (!S) { RAVoz.lanza(); if (alTerminar) alTerminar(); return false; }
     var u = new SpeechSynthesisUtterance(texto);
     var v = voz === "f" ? voces.f : voz === "m" ? voces.m : null;
     u.voice = v || voces.x; u.lang = (u.voice && u.voice.lang) || "en-US";
@@ -59,7 +59,7 @@
     u.pitch = v ? 1 : (voz === "m" ? 0.8 : voz === "f" ? 1.2 : 1);
     u.rate = lee().lento ? 0.72 : 0.95;
     if (alTerminar) { u.onend = alTerminar; u.onerror = alTerminar; }
-    S.cancel(); S.speak(u);
+    S.cancel(); RAVoz.lanza(u);
     return true;
   }
   function calla() { if (S) S.cancel(); if (window.RAVoz && RAVoz.para) try { RAVoz.para(); } catch (e) {} }
@@ -250,7 +250,7 @@
   function juega(s, modo) {
     calla(); para();
     sim.innerHTML = "";
-    var usaMic = SR && lee().mic !== false;
+    var usaMic = SR && lee().mic !== false && !RAVoz.sinMic();
     var pasos = s.pasos, ids = {};
     pasos.forEach(function (p, i) { if (p.id) ids[p.id] = i; });
     var decisiones = pasos.filter(function (p) { return p.op; }).length;
@@ -285,10 +285,11 @@
       var trad = el("p", "si-trad", p.es); trad.hidden = true;
       var acciones = el("div", "si-acciones");
       acciones.appendChild(botonOir(p.di, s.persona.voz));
-      if (modo === "libre" && S) {
+      if (modo === "libre") {
         texto.hidden = true;
         var ver = boton("si-chip", "📝 Ver texto", function () { texto.hidden = false; ver.remove(); });
         acciones.appendChild(ver);
+        RAVoz.siFalla(texto, function () { ver.onclick ? ver.onclick() : ver.click(); });
       }
       if (p.es) acciones.appendChild(boton("si-chip", "ES", function (e) { trad.hidden = !trad.hidden; if (!trad.hidden) texto.hidden = false; e.currentTarget.setAttribute("aria-pressed", trad.hidden ? "false" : "true"); }));
       cuerpo.appendChild(texto); cuerpo.appendChild(trad); cuerpo.appendChild(acciones);
@@ -370,10 +371,9 @@
         };
         r.onerror = function (e) {
           oido = true;
-          aviso(e.error === "not-allowed" || e.error === "service-not-allowed"
-            ? "Necesitas dar permiso al micrófono. También puedes " + (mostroOps ? "tocar una opción." : "escribir tu respuesta.")
-            : e.error === "network" ? "El reconocimiento de voz necesita internet. Escribe o toca una opción."
-            : "No te escuché bien. Acércate al micrófono e inténtalo otra vez.", "");
+          if (!btn.isConnected) return;
+          if (RAVoz.negado(e.error)) { usaMic = false; pintaRespuesta(); }
+          aviso(RAVoz.errorMic(e.error) + (mostroOps ? " Toca una opción." : " Escribe tu respuesta."), "");
         };
         r.onend = function () {
           if (rec === r) rec = null;

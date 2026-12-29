@@ -31,6 +31,8 @@ window.RAJuegosConversa = function (H) {
   function miNombre() { var c = lee("cuenta", null); if (c && c.n) return c.n; var k = lee("clase", null); return (k && k.n) || lee("cartas-nombre", ""); }
   function codigo4() { var A = "ABCDEFGHJKLMNPQRSTUVWXYZ", c = ""; for (var i = 0; i < 4; i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
   function claseActiva() { var c = lee("clase", null); return c && Date.now() - c.t < 8 * 36e5 ? c : null; }
+  // Se puede hablar al micrófono: el navegador reconoce voz, dio permiso y el alumno no eligió hacerlo sin él.
+  function conMic() { return !RAVoz.sinMic(); }
   function para() { if (rec) { try { rec.abort(); } catch (e) {} rec = null; } if (window.speechSynthesis) speechSynthesis.cancel(); }
   function salir() { para(); if (quitar) { quitar(); quitar = null; } }
   function vaHash(h) { if (location.hash === "#" + h) H.juegos.conversa(h.split("/")[1]); else location.hash = h; }
@@ -157,8 +159,7 @@ window.RAJuegosConversa = function (H) {
     try { r.start(); } catch (e) { rec = null; alFinal([], "start"); }
   }
   function errorMic(err) {
-    return err === "not-allowed" || err === "service-not-allowed" ? "Necesitas dar permiso al micrófono (en el candado de la barra de direcciones)."
-      : err === "network" ? "El reconocimiento de voz necesita internet." : "No te escuché. Acércate al celular y habla después de que diga «Escuchando».";
+    return RAVoz.errorMic(err);
   }
 
   // ---------- Pantalla principal ----------
@@ -187,7 +188,8 @@ window.RAJuegosConversa = function (H) {
   }
 
   function inicio(caja, cod) {
-    if (!SR) caja.appendChild(el("p", "aviso", "Este navegador no reconoce la voz: tu equipo calificará lo que digas y tu maestro lo verá marcado como «sin voz». Para el puntaje automático usen Google Chrome."));
+    if (SR) caja.appendChild(el("p", "nota-reco", "El micrófono necesita permiso y casi siempre internet. Si no lo pueden usar, el equipo califica cada línea y queda marcada «sin voz»."));
+    else caja.appendChild(el("p", "aviso", "Este navegador no reconoce la voz: tu equipo calificará lo que digas y tu maestro lo verá marcado como «sin voz». Para el puntaje automático usen Google Chrome."));
     caja.appendChild(el("p", "papa-etiqueta", "Tu nombre"));
     var inN = el("input"); inN.maxLength = 30; inN.placeholder = "Nombre y apellido"; inN.value = miNombre(); inN.autocomplete = "off";
     caja.appendChild(inN);
@@ -506,15 +508,16 @@ window.RAJuegosConversa = function (H) {
       f.appendChild(boton("🔊 Escuchar", "boton-claro", function () { oir(l.tx); }));
       f.appendChild(boton("🐢 Lento", "boton-claro", function () { oir(l.tx, true); }));
       var res = el("div", "conv-eq-res"), intentos = 0, mejor = null;
-      if (!SR) { zona.appendChild(res); return equipoCalifica(res, l, { q: l.q, r: l.rol, tx: l.tx }); }
+      if (!conMic()) { zona.appendChild(res); equipoCalifica(res, l, { q: l.q, r: l.rol, tx: l.tx }); return cambiaMic(); }
       var mic = boton("🎤 Decirlo", "boton conv-eq-mic", null);
-      zona.appendChild(mic); zona.appendChild(res);
+      zona.appendChild(mic); zona.appendChild(res); cambiaMic();
       mic.onclick = function () {
         mic.disabled = true; mic.textContent = "Escuchando… habla ahora"; mic.classList.add("escuchando");
         escucha(function (alts, err) {
           if (!mic.isConnected) return;
           mic.disabled = false; mic.textContent = "🎤 Otra vez"; mic.classList.remove("escuchando");
           res.innerHTML = "";
+          if (!alts.length && RAVoz.negado(err)) return otraVez(errorMic(err));
           if (!alts.length) { res.appendChild(el("p", "quiz-explica mal", errorMic(err))); if (++intentos >= 3) botonesSinVoz(res, l); return; }
           intentos++;
           var c = califica(l.tx, alts);
@@ -527,6 +530,9 @@ window.RAJuegosConversa = function (H) {
         });
       };
     }
+    // Vuelve a dibujar el turno (al cambiar entre micrófono y calificación del equipo).
+    function otraVez(aviso) { para(); clavePend = ""; pinta(); if (aviso) zona.insertBefore(el("p", "aviso", aviso), zona.firstChild); }
+    function cambiaMic() { zona.appendChild(RAVoz.botonMic(function () { otraVez(); }, "👂 Sin micrófono: que califique el equipo")); }
     function muestraCal(res, c) {
       res.appendChild(el("p", "muro-pct", estrellas(c.pct) + "  " + c.pct + " %"));
       if (c.meta && c.ok) {
@@ -564,15 +570,15 @@ window.RAJuegosConversa = function (H) {
       var fo = el("div", "fila-botones"); fo.appendChild(boton("🔊 Volver a oír", "boton-claro chico", function () { oir(p.di); })); zona.appendChild(fo);
       if (s.fb) zona.appendChild(el("p", "quiz-explica mal", "✗ «" + s.fb.tx + "»: " + s.fb.m + " Intenta otra respuesta."));
       if (ay === "pista" || (ay === "libre" && errores)) { var pi = el("p", "conv-eq-pista"); pi.appendChild(el("strong", null, "💡 Idea: ")); pi.appendChild(document.createTextNode(p.pista || "")); zona.appendChild(pi); }
-      var verOps = ay === "opciones" || !SR;
+      var mudo = !conMic(), verOps = ay === "opciones" || mudo;
       var ops = el("div", "conv-eq-ops"); zona.appendChild(ops);
       function pintaOps() {
         ops.innerHTML = "";
         // Mismo orden en todos los turnos de esta línea (no depende del azar).
         p.op.slice().sort(function (a, b) { return (a.t.length * 7 + s.k) % 5 - (b.t.length * 7 + s.k) % 5 || (a.t < b.t ? -1 : 1); }).forEach(function (o) {
           var f = el("div", "conv-eq-op-fila");
-          var t = el(SR ? "p" : "button", "conv-eq-opcion", o.t); t.lang = "en";
-          if (!SR) { t.type = "button"; t.onclick = function () { elige(o, null); }; }
+          var t = el(mudo ? "button" : "p", "conv-eq-opcion", o.t); t.lang = "en";
+          if (mudo) { t.type = "button"; t.onclick = function () { elige(o, null); }; }
           f.appendChild(boton("🔊", "conv-eq-oir", function () { oir(o.t); })); f.appendChild(t);
           ops.appendChild(f);
         });
@@ -580,15 +586,16 @@ window.RAJuegosConversa = function (H) {
       if (verOps) pintaOps();
       else if (ay !== "opciones") zona.appendChild(boton("👀 Ver opciones (vale menos)", "chip", function (e) { verOps = true; e.currentTarget.remove(); pintaOps(); }));
       var res = el("div", "conv-eq-res"), fallos = 0, intentos = 0, mejor = null;
-      if (!SR) { zona.appendChild(el("p", "nota-reco", "Di tu respuesta en voz alta y toca la que dijiste.")); zona.appendChild(res); return; }
+      if (mudo) { zona.appendChild(el("p", "nota-reco", "Di tu respuesta en voz alta y toca la que dijiste.")); zona.appendChild(res); return cambiaMic(); }
       var mic = boton("🎤 Responder", "boton conv-eq-mic", null);
-      zona.appendChild(mic); zona.appendChild(res);
+      zona.appendChild(mic); zona.appendChild(res); cambiaMic();
       mic.onclick = function () {
         mic.disabled = true; mic.textContent = "Escuchando… habla ahora"; mic.classList.add("escuchando");
         escucha(function (alts, err) {
           if (!mic.isConnected) return;
           mic.disabled = false; mic.textContent = "🎤 Otra vez"; mic.classList.remove("escuchando");
           res.innerHTML = "";
+          if (!alts.length && RAVoz.negado(err)) return otraVez(errorMic(err));
           if (!alts.length) { res.appendChild(el("p", "quiz-explica mal", errorMic(err))); if (++fallos >= 3) sinVozResp(); return; }
           var m = mejorOpcion(p.op, alts);
           if (!m || m.c.pct < 45) {

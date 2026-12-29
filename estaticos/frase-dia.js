@@ -21,8 +21,8 @@ window.RAFraseDia = function (H) {
   function norm(t) { return String(t || "").toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim(); }
   function di(t, lento) {
     if (H.dice) return H.dice(limpio(t), lento ? 0.65 : 0.9);
-    if (!window.speechSynthesis) return false;
-    var u = new SpeechSynthesisUtterance(limpio(t)); u.lang = "en-US"; u.rate = lento ? 0.65 : 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); return true;
+    if (!window.speechSynthesis) { RAVoz.lanza(); return false; }
+    var u = new SpeechSynthesisUtterance(limpio(t)); u.lang = "en-US"; u.rate = lento ? 0.65 : 0.9; speechSynthesis.cancel(); RAVoz.lanza(u); return true;
   }
   function boton(txt, cls, fn) { var b = el("button", cls || "boton", txt); b.type = "button"; b.onclick = fn; return b; }
   function bocina(texto, etiqueta) { var b = boton("🔊", "fd-oir", function () { di(texto); }); b.setAttribute("aria-label", etiqueta || "Escuchar"); return b; }
@@ -133,7 +133,15 @@ window.RAFraseDia = function (H) {
         var oir = el("div", "fd-escucha");
         oir.appendChild(boton("🔊 Escuchar", "boton", function () { di(q.audio); }));
         oir.appendChild(boton("🐢 Más lento", "boton-claro", function () { di(q.audio, true); }));
-        caja.appendChild(oir); setTimeout(function () { if (caja.isConnected) di(q.audio); }, 300);
+        caja.appendChild(oir);
+        // Sin audio se elige por el significado.
+        var leida = false, bl = boton("📖 No puedo oírla", "boton-claro", function () {
+          if (leida) return; leida = true; oir.hidden = true;
+          cab.querySelector(".quiz-pregunta").textContent = "Elige la oración que significa: «" + q.e + "»";
+        });
+        oir.appendChild(bl);
+        RAVoz.siFalla(oir, bl.onclick);
+        if (!leida) setTimeout(function () { if (oir.isConnected && !leida) di(q.audio); }, 300);
       }
       if (q.frase) { caja.appendChild(el("p", "fd-hueco", q.frase)); caja.appendChild(el("p", "fd-tr", q.pista)); }
       var fb = el("p", "quiz-explica");

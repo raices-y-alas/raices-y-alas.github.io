@@ -1,7 +1,7 @@
 /* Menú desplegable y panel de accesibilidad de todo el sitio.
    Los ajustes se guardan en el teléfono en "ra-ajustes" (los mismos que usa Juegos):
    letra (false | true | "xl"), tema (claro | oscuro | auto), contraste, lectura,
-   enlaces, sonido, anim y facil (false | "atk" | "od": lectura fácil con Atkinson u OpenDyslexic). El script del <head> los aplica antes de pintar la página. */
+   enlaces, sonido, anim, sinmic (escribir en vez de hablar), sinaudio (leer en vez de escuchar) y facil (false | "atk" | "od": lectura fácil con Atkinson u OpenDyslexic). El script del <head> los aplica antes de pintar la página. */
 (function () {
   "use strict";
   var h = document.documentElement;
@@ -134,6 +134,7 @@
   }
   function cambia(k, v) {
     var a = lee(); a[k] = v; guarda(a); aplica();
+    if (k === "sinmic") try { sessionStorage.removeItem("ra-sin-mic"); } catch (e) {}
     if (k === "sonido" && v) pitido();
     pinta(k);
   }
@@ -173,6 +174,8 @@
     lista.appendChild(interruptor("enlaces", "🔗", "Subrayar enlaces", "Para distinguir dónde se puede tocar", !!a.enlaces, function (v) { cambia("enlaces", v); }));
     lista.appendChild(interruptor("sonido", "🔊", "Sonidos", "Efectos al acertar o fallar en los juegos", a.sonido !== false, function (v) { cambia("sonido", v); }));
     lista.appendChild(interruptor("calma", "⏳", "Sin prisa en los juegos", "Quita el reloj o va más despacio (las salas en vivo sí llevan tiempo)", !!a.calma, function (v) { cambia("calma", v); }));
+    lista.appendChild(interruptor("sinmic", "✍️", "Sin micrófono", "En Inglés escribes en lugar de hablar", !!a.sinmic, function (v) { cambia("sinmic", v); }));
+    lista.appendChild(interruptor("sinaudio", "📖", "Sin audio", "En Inglés lees en lugar de escuchar", !!a.sinaudio, function (v) { cambia("sinaudio", v); }));
     lista.appendChild(interruptor("anim", "✨", "Animaciones", "Movimientos y transiciones de la página", a.anim !== false, function (v) { cambia("anim", v); }));
     cajaAcc.appendChild(lista);
 

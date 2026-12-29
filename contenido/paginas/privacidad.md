@@ -44,7 +44,7 @@ Los trabajos publicados, con el nombre de sus autores. Antes pido la autorizaci�
 
 - GitHub aloja las páginas del sitio.
 - Google Firebase guarda las clases, cuentas, salas y los trabajos que subo desde mi panel. También usa reCAPTCHA para comprobar que las conexiones vienen de este sitio.
-- En los juegos de pronunciación, el navegador convierte tu voz en texto. Chrome manda ese audio a Google para hacerlo. El sitio no lo guarda, y puedes negar el micrófono y practicar escribiendo o calificándote tú.
+- En los juegos de pronunciación, el navegador convierte tu voz en texto. Chrome manda ese audio a Google para hacerlo. El sitio no lo guarda. Puedes negar el micrófono y hacer los mismos ejercicios escribiendo, o apagarlo en **Aa → Sin micrófono**.
 
 Como en cualquier página, estas empresas reciben datos técnicos de la conexión, por ejemplo tu dirección IP.
 
