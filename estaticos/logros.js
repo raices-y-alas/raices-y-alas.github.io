@@ -77,6 +77,7 @@
     Object.keys(ver).forEach(function (k) { if (ver[k] && mis[k] === ok[k]) c++; });
     return c;
   }
+  function conclusiones(S) { var g = S.lab.g || {}; return Object.keys(g).filter(function (k) { return g[k] && g[k].v && g[k].k != null; }).length; }
   function labBoom(S) { return (S.lab.hallazgos || []).some(function (h) { return (T.boom || []).indexOf(h) >= 0; }); }
   function clasesTerminadas(S) { return n(S.es.term); }
   function partesLeidas(S) { var c = 0, l = S.es.leido || {}; Object.keys(l).forEach(function (k) { c += (l[k] || []).length; }); return c; }
@@ -132,6 +133,9 @@
     ["lab-exp", "lab", "🔬", "Recorrido completo", "Abre los 6 experimentos del laboratorio.", "huella", "laboratorio.html", function () { return [n(estado.lab), (T.lexp || []).length || 6]; }],
     ["lab-pred3", "lab", "🔮", "Buen ojo científico", "Acierta 3 predicciones en «Predice y comprueba».", "bronce", "laboratorio.html", function (S) { return [labAciertos(S), 3]; }],
     ["lab-pred", "lab", "🧠", "Científico predictor", "Acierta todas las predicciones del laboratorio.", "oro", "laboratorio.html", function (S) { return [labAciertos(S), n(T.lok) || 18]; }],
+
+    ["lab-con", "lab", "✍️", "Lo puedo explicar", "Escribe la conclusión de un experimento, compárala y contesta el otro caso.", "plata", "laboratorio.html", function (S) { return [conclusiones(S), 1]; }],
+    ["lab-con6", "lab", "📓", "Cuaderno de laboratorio", "Escribe la conclusión de los 6 experimentos.", "oro", "laboratorio.html", function (S) { return [conclusiones(S), (T.lexp || []).length || 6]; }],
 
     ["es-parte", "estudiar", "📖", "Primera página", "Marca como leída una parte de una clase en Estudiar.", "bronce", "estudiar.html", function (S) { return [partesLeidas(S), 1]; }],
     ["es-1", "estudiar", "🎒", "Clase terminada", "Termina una clase completa en Estudiar.", "bronce", "estudiar.html", function (S) { return [clasesTerminadas(S), 1]; }],

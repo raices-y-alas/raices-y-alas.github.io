@@ -1,7 +1,8 @@
 /* Laboratorio virtual (laboratorio.html). Datos en window.LAB (los manda build.py desde contenido/laboratorio.yaml).
    Cada experimento vive en su ancla (#mezclas, #gases, #titulacion, #flama, #densidad, #calor) y se arma la primera
    vez que se abre. Solo corre la animación del experimento abierto.
-   Se guarda solo en el teléfono, en "ra-lab": { hallazgos: [ids de la Mesa de mezclas], mis: { "exp-i": índice elegido }, ver: { "exp-i": true } }. */
+   Se guarda solo en el teléfono, en "ra-lab": { hallazgos: [ids de la Mesa de mezclas], mis: { "exp-i": índice elegido }, ver: { "exp-i": true }, g: { exp: pregunta, observaciones y conclusión } }.
+   Cada simulador tiene mide(): devuelve en texto lo que marca en ese momento, o "" si aún no hay nada que anotar. */
 (function () {
   "use strict";
   var L = window.LAB || {};
@@ -149,11 +150,132 @@
   }
   function zonaPh(ph) { return ph < 6.5 ? "ácido" : ph > 7.5 ? "básico" : "neutro"; }
 
+  // ---------- Pregunta, observaciones y conclusión (guia: en laboratorio.yaml) ----------
+  // Se guarda en ra-lab.g[exp] = { h: hipótesis, o: [[hora, texto]], c: conclusión, v: 1 si ya comparó, i: [ideas que marcó], k: respuesta del caso }.
+  var MAX_OBS = 8;
+  function deGuia(exp) { return (lee().g || {})[exp] || {}; }
+  function cambiaGuia(exp, fn) { var s = lee(); s.g = s.g || {}; var x = s.g[exp] = s.g[exp] || {}; fn(x); guarda(s); return x; }
+  function opciones(caja, lista, alElegir) {
+    lista.forEach(function (o, j) { var b = el("button", "lab-op", o); b.type = "button"; b.addEventListener("click", function () { alElegir(j); }); caja.appendChild(b); });
+  }
+  function anota(exp) {
+    var txt = EXP[exp].mide(), m = $("#lab-" + exp + " .lab-obs-msg");
+    if (!txt) { m.textContent = "Todavía no hay nada que anotar. Primero haz algo en el simulador."; return; }
+    var o = deGuia(exp).o || [];
+    if (o.length && o[o.length - 1][1] === txt) { m.textContent = "Eso ya lo anotaste. Cambia algo y vuelve a medir."; return; }
+    if (o.length >= MAX_OBS) { m.textContent = "Ya tienes " + MAX_OBS + " observaciones. Borra una para anotar otra."; return; }
+    cambiaGuia(exp, function (x) { x.o = o.concat([[Date.now(), txt]]); });
+    suena("gota"); m.textContent = "Anotado: " + txt; pintaObs(exp);
+  }
+  function pintaObs(exp) {
+    var ol = $("#lab-" + exp + " .lab-obs"), o = deGuia(exp).o || [];
+    ol.innerHTML = ""; ol.hidden = !o.length;
+    o.forEach(function (x, i) {
+      var li = el("li"), b = el("button", "lab-quita", "Borrar"); b.type = "button"; b.setAttribute("aria-label", "Borrar la observación " + (i + 1));
+      li.appendChild(el("span", null, x[1])); li.appendChild(b);
+      b.addEventListener("click", function () {
+        cambiaGuia(exp, function (g) { g.o.splice(i, 1); }); pintaObs(exp);
+        $("#lab-" + exp + " .lab-obs-msg").textContent = "Observación borrada."; $("#lab-" + exp + " [data-obs]").focus();
+      });
+      ol.appendChild(li);
+    });
+  }
+  function reporte(exp) {
+    var G = L.guia[exp], x = deGuia(exp), nom = ""; try { nom = JSON.parse(localStorage.getItem("ra-cartas-nombre") || '""') || ""; } catch (e) {}
+    var r = [["Pregunta", [G.pregunta]], ["Lo que pensaba", [x.h == null ? "No elegí una respuesta." : G.hipotesis[x.h]]],
+      ["Lo que cambié y lo que observé", ["Cambié: " + G.cambias, "Observé: " + G.observas, "Dejé igual: " + G.igual]],
+      ["Mis observaciones", (x.o || []).length ? x.o.map(function (o, i) { return (i + 1) + ". " + o[1]; }) : ["Sin observaciones."]], ["Mi conclusión", [x.c || "Sin escribir."]]];
+    if (x.k != null) r.push(["Otro caso", [G.caso.p, "Mi respuesta: " + G.caso.opciones[x.k] + (x.k === G.caso.correcta ? " (correcta)" : " (la correcta es: " + G.caso.opciones[G.caso.correcta] + ")")]]);
+    r.push(["Límites de la simulación", G.limites]);
+    return { t: $("#lab-" + exp + " > h2").textContent.trim(), n: typeof nom === "string" ? nom : "", f: new Date().toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }), r: r };
+  }
+  function guiaArriba(exp, caja) {
+    var G = (L.guia || {})[exp]; if (!G) { caja.hidden = true; return; }
+    caja.innerHTML = '<h3 aria-level="2" class="lab-paso"><span>1</span> La pregunta</h3><p class="lab-pregunta">' + esc(G.pregunta) + '</p>' +
+      '<p class="lab-sub" id="lab-h-' + exp + '">¿Qué piensas antes de empezar? <small>No se califica.</small></p><div class="lab-mis-op" role="group" aria-labelledby="lab-h-' + exp + '"></div>' +
+      '<h3 aria-level="2" class="lab-paso"><span>2</span> El experimento</h3>' +
+      '<dl class="lab-vars"><div><dt>Tú cambias</dt><dd>' + esc(G.cambias) + '</dd></div><div><dt>Observas</dt><dd>' + esc(G.observas) + '</dd></div><div><dt>Se queda igual</dt><dd>' + esc(G.igual) + '</dd></div></dl>' +
+      '<ol class="lab-pasos">' + G.pasos.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + '</ol>';
+    var op = $(".lab-mis-op", caja);
+    function pinta() { var h = deGuia(exp).h; $$("button", op).forEach(function (b, j) { b.setAttribute("aria-pressed", j === h ? "true" : "false"); }); }
+    opciones(op, G.hipotesis, function (j) { cambiaGuia(exp, function (x) { x.h = j; }); pinta(); recuerda(exp); });
+    pinta();
+  }
+  function recuerda(exp) { var h = deGuia(exp).h, p = $("#lab-" + exp + " .lab-recuerda"); if (p) p.textContent = h == null ? "" : "Al principio pensabas: «" + L.guia[exp].hipotesis[h] + "». ¿Lo que viste está de acuerdo?"; }
+  function guiaCierre(exp, caja) {
+    var G = (L.guia || {})[exp]; if (!G) { caja.hidden = true; return; }
+    var id = "lab-c-" + exp;
+    caja.innerHTML = '<h3 aria-level="2" class="lab-paso"><span>3</span> Lo que observé</h3><p class="lab-nota">Anota lo que marca el simulador en cada prueba. Con dos o más puedes comparar.</p>' +
+      '<button type="button" class="lab-btn chico" data-obs>📝 Anotar lo que veo ahora</button><p class="lab-nota lab-obs-msg" role="status"></p><ol class="lab-obs"></ol>' +
+      '<h3 aria-level="2" class="lab-paso"><span>4</span> Mi conclusión</h3><p class="lab-recuerda"></p><label for="' + id + '" class="lab-pregunta">' + esc(G.pregunta) + '</label>' +
+      '<p class="lab-nota">Contesta con tus palabras y usa lo que observaste. Si no sabes cómo empezar, toca una frase.</p><div class="lab-frases"></div>' +
+      '<textarea id="' + id + '" rows="5" maxlength="1200"></textarea><p class="lab-nota lab-con-msg" role="status"></p>' +
+      '<div class="lab-acciones"><button type="button" class="lab-btn" data-compara>Comparar con la explicación</button></div>' +
+      '<div class="lab-compara" hidden><p class="lab-sub">Una explicación</p><p>' + esc(G.modelo) + '</p><fieldset><legend>¿Tu conclusión dice esto? Marca lo que sí escribiste.</legend></fieldset><p class="lab-nota lab-ideas-msg" role="status"></p>' +
+      '<p class="lab-sub">Úsalo en otro caso</p><p class="lab-mis-p">' + esc(G.caso.p) + '</p><div class="lab-mis-op lab-caso"></div><p class="lab-mis-estado" role="status"></p><p class="lab-mis-explica" hidden>' + esc(G.caso.explica) + '</p>' +
+      '<div class="lab-acciones"><button type="button" class="lab-btn chico" data-copia>Copiar mi reporte</button><button type="button" class="lab-btn claro chico" data-imprime>Imprimir</button></div><p class="lab-nota lab-rep-msg" role="status"></p></div>' +
+      '<div class="lab-limites"><h3 aria-level="2">Lo que esta simulación no muestra</h3><ul>' + G.limites.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + '</ul></div>';
+    var ta = $("textarea", caja), comp = $(".lab-compara", caja), msg = $(".lab-con-msg", caja), fs = $("fieldset", caja), caso = $(".lab-caso", caja);
+    function ideas() {
+      var x = deGuia(exp), k = (x.i || []).length;
+      $(".lab-ideas-msg", caja).textContent = k === G.ideas.length ? "Tu conclusión tiene las ideas principales." : "Lo que te falte, agrégalo arriba con tus palabras. Puedes corregir tu conclusión las veces que quieras.";
+    }
+    function pintaCaso() {
+      var k = deGuia(exp).k, ya = k != null;
+      $$("button", caso).forEach(function (b, j) { b.disabled = ya; b.setAttribute("aria-pressed", j === k ? "true" : "false"); b.classList.toggle("bien", ya && j === G.caso.correcta); b.classList.toggle("mal", ya && j === k && j !== G.caso.correcta); });
+      $(".lab-mis-estado", caja).textContent = !ya ? "" : k === G.caso.correcta ? "✅ Así es." : "❌ Esta vez no. La respuesta es: " + G.caso.opciones[G.caso.correcta] + ".";
+      $(".lab-mis-explica", caja).hidden = !ya;
+    }
+    G.frases.forEach(function (f) {
+      var b = el("button", "lab-frase", f); b.type = "button";
+      b.addEventListener("click", function () { var v = ta.value; ta.value = (v && !/\s$/.test(v) ? v + " " : v) + f.replace(/…$/, " "); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); ta.dispatchEvent(new Event("input")); });
+      $(".lab-frases", caja).appendChild(b);
+    });
+    G.ideas.forEach(function (t, j) {
+      var l = el("label", "lab-idea"), c = el("input"); c.type = "checkbox"; c.checked = (deGuia(exp).i || []).indexOf(j) >= 0;
+      l.appendChild(c); l.appendChild(el("span", null, t)); fs.appendChild(l);
+      c.addEventListener("change", function () { cambiaGuia(exp, function (x) { x.i = (x.i || []).filter(function (n) { return n !== j; }); if (c.checked) x.i.push(j); }); ideas(); });
+    });
+    opciones(caso, G.caso.opciones, function (j) { cambiaGuia(exp, function (x) { x.k = j; }); pintaCaso(); suena(j === G.caso.correcta ? "bien" : "mal"); });
+    ta.value = deGuia(exp).c || "";
+    var tg = null;
+    function guardaTexto() { clearTimeout(tg); if ((deGuia(exp).c || "") !== ta.value.trim()) cambiaGuia(exp, function (x) { x.c = ta.value.trim(); }); }
+    ta.addEventListener("input", function () { clearTimeout(tg); tg = setTimeout(guardaTexto, 600); });
+    ta.addEventListener("blur", guardaTexto); window.addEventListener("pagehide", guardaTexto);
+    $("[data-obs]", caja).addEventListener("click", function () { if (exp === "gases") $("#lab-gases [data-anota]").click(); else anota(exp); });
+    $("[data-compara]", caja).addEventListener("click", function () {
+      guardaTexto();
+      var pal = ta.value.trim().split(/\s+/).filter(Boolean).length;
+      if (pal < 8) { msg.textContent = "Primero escribe tu conclusión, aunque sea en una o dos oraciones. Después la comparas."; ta.focus(); return; }
+      if (!(deGuia(exp).o || []).length) { msg.textContent = "Te falta anotar al menos una observación en el paso 3."; $("[data-obs]", caja).focus(); return; }
+      msg.textContent = ""; cambiaGuia(exp, function (x) { x.v = 1; }); comp.hidden = false; ideas(); comp.tabIndex = -1; comp.focus({ preventScroll: true }); comp.scrollIntoView({ block: "start", behavior: quieto() ? "auto" : "smooth" });
+    });
+    function texto() { var R = reporte(exp); return R.t + "\n" + (R.n ? R.n + " · " : "") + R.f + "\n\n" + R.r.map(function (s) { return s[0].toUpperCase() + "\n" + s[1].join("\n"); }).join("\n\n") + "\n\nLaboratorio virtual de Raíces y Alas"; }
+    $("[data-copia]", caja).addEventListener("click", function () {
+      guardaTexto(); var m = $(".lab-rep-msg", caja), t = texto();
+      function aMano() {
+        var a = el("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select();
+        var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove();
+        m.textContent = ok ? "Copiado. Ya puedes pegarlo en un mensaje o documento." : "Tu navegador no dejó copiar. Usa Imprimir.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { m.textContent = "Copiado. Ya puedes pegarlo en un mensaje o documento."; }, aMano); else aMano();
+    });
+    $("[data-imprime]", caja).addEventListener("click", function () {
+      guardaTexto(); var R = reporte(exp), w = window.open("", "_blank");
+      if (!w) { $(".lab-rep-msg", caja).textContent = "Tu navegador no dejó abrir la hoja. Usa Copiar mi reporte."; return; }
+      w.document.write("<!DOCTYPE html><html lang='es'><meta charset='utf-8'><meta name='viewport' content='width=device-width'><title>" + esc(R.t) + "</title><style>body{font:15px/1.5 system-ui,sans-serif;color:#111;max-width:42rem;margin:12mm auto;padding:0 5mm}h1{font-size:22px;margin:0}h2{font-size:15px;margin:14px 0 2px}p{margin:0 0 3px;overflow-wrap:anywhere}small{color:#444}</style><h1>" + esc(R.t) + "</h1><p>" + esc((R.n ? R.n + " · " : "") + R.f) + "</p>" +
+        R.r.map(function (s) { return "<h2>" + esc(s[0]) + "</h2>" + s[1].map(function (p) { return "<p>" + esc(p) + "</p>"; }).join(""); }).join("") + "<p><small>Laboratorio virtual de Raíces y Alas</small></p><script>setTimeout(function(){print()},300)<\/script></html>");
+      w.document.close();
+    });
+    comp.hidden = !deGuia(exp).v; if (!comp.hidden) ideas();
+    pintaCaso(); pintaObs(exp); recuerda(exp);
+  }
+
   // ---------- Predice y comprueba ----------
   function misiones(exp, caja) {
     var lista = (L.misiones || {})[exp] || [];
     if (!lista.length) { caja.hidden = true; return; }
-    caja.innerHTML = '<h3 aria-level="2" class="lab-mis-titulo">🔮 Predice y comprueba</h3><p class="lab-nota">Primero elige lo que crees que va a pasar. Luego pruébalo en el simulador y revisa si le atinaste.</p>';
+    caja.innerHTML = '<h3 aria-level="2" class="lab-mis-titulo">🔮 Más retos: predice y comprueba</h3><p class="lab-nota">Primero elige lo que crees que va a pasar. Luego pruébalo en el simulador y revisa si le atinaste.</p>';
     lista.forEach(function (m, i) {
       var k = exp + "-" + i, d = el("div", "lab-mision");
       d.innerHTML = '<p class="lab-mis-p"><b>' + (i + 1) + '.</b> ' + esc(m.p) + '</p><div class="lab-mis-op"></div><p class="lab-mis-estado" aria-live="polite"></p><button type="button" class="lab-btn chico lab-mis-ver" hidden>Ya lo probé: ver la respuesta</button><div class="lab-mis-explica" hidden></div>';
@@ -204,7 +326,7 @@
     var IND_IDS = ["col", "fenol", "tornasol", "universal"];
     var totalHallazgos = R.length + IND_IDS.length * 2;
 
-    function nuevo() { return { ids: [], hechas: [], temp: 22, color: null, consumidos: [], extras: [], precip: [], capas: false, emulsion: false, cobre: false }; }
+    function nuevo() { return { ids: [], hechas: [], temp: 22, color: null, consumidos: [], extras: [], vistas: [], precip: [], capas: false, emulsion: false, cobre: false }; }
     estado = nuevo();
 
     function tiene(id) {
@@ -336,7 +458,7 @@
       return '<div class="mz-tarjeta' + (f.humo ? " peligro" : "") + '">' +
         '<p class="mz-etq">' + (nuevoH ? "✨ Nuevo descubrimiento" : "Ya lo habías descubierto") + ' · cambio ' + esc(r.tipo) + '</p>' +
         '<h3 aria-level="2">' + esc(r.titulo) + '</h3>' +
-        '<p class="mz-ecuacion">' + esc(r.ecuacion) + '</p>' +
+        '<p class="mz-ecuacion" tabindex="0" role="group" aria-label="Ecuación">' + esc(r.ecuacion) + '</p>' +
         '<p><b>Lo que ves:</b> ' + esc(r.ves) + '</p>' +
         '<p><b>¿Por qué pasa?</b> ' + esc(r.explica) + '</p>' +
         (r.cuidado ? '<p class="mz-cuidado">⚠️ <b>En la vida real:</b> ' + esc(r.cuidado) + '</p>' : '') +
@@ -345,6 +467,7 @@
 
     function aplica(r) {
       var f = r.efectos || {};
+      estado.vistas.push(r.ves);
       if (f.temp) estado.temp += f.temp;
       if (f.color) estado.color = f.color;
       if (f.ph != null) { estado.consumidos = estado.consumidos.concat(r.con); estado.extras.push(f.ph); }
@@ -466,7 +589,11 @@
       aviso("<p>💡 Hay algo interesante con " + c.emoji + " <b>" + esc(c.nombre) + "</b>. Prueba mezclarlo con " + (r.con.length > 2 ? "otras dos cosas" : "otra cosa") + ".</p>", "mz-info");
     }
 
-    return { arma: arma, entra: function () {}, sale: function () {} };
+    function mide() {
+      if (!estado.ids.length) return "";
+      return estado.ids.map(function (x) { return S[x].nombre; }).join(" + ") + ": " + (estado.vistas.length ? estado.vistas.join(" ") : "no vi ningún cambio.") + " Temperatura: " + Math.round(estado.temp) + " °C.";
+    }
+    return { arma: arma, entra: function () {}, sale: function () {}, mide: mide };
   })();
 
   // =====================================================================
@@ -513,7 +640,7 @@
         '</div></div>' +
         '<div class="lab-tabla-caja"><div class="lab-graf-ejes">Gráfica: <select id="gs-y" aria-label="Eje vertical"><option value="P">Presión</option><option value="V">Volumen</option></select> contra <select id="gs-x" aria-label="Eje horizontal"><option value="V">Volumen</option><option value="T">Temperatura</option><option value="n">Cantidad de gas</option><option value="iV">1 ÷ Volumen</option></select></div>' +
         '<canvas class="gs-graf" role="img" aria-label="Gráfica de tus mediciones"></canvas>' +
-        '<div class="lab-tabla-scroll"><table class="lab-tabla"><thead><tr><th>#</th><th>P (atm)</th><th>V (L)</th><th>T (K)</th><th>n (mol)</th><th>Gas</th></tr></thead><tbody></tbody></table></div>' +
+        '<div class="lab-tabla-scroll" tabindex="0" role="group" aria-label="Tabla de mediciones"><table class="lab-tabla"><thead><tr><th>#</th><th>P (atm)</th><th>V (L)</th><th>T (K)</th><th>n (mol)</th><th>Gas</th></tr></thead><tbody></tbody></table></div>' +
         '<p class="lab-nota">Anota varias mediciones cambiando una sola cosa a la vez. Así descubres las leyes de los gases: Boyle (P y V), Charles (V y T) y Gay-Lussac (P y T).</p></div>';
       cv = $(".gs-canvas", cont); gcv = $(".gs-graf", cont);
       $$(".gs-modo .chip", cont).forEach(function (b) { b.addEventListener("click", function () { st.modo = b.dataset.modo; ui(); }); });
@@ -525,7 +652,7 @@
       $("[data-anota]", cont).addEventListener("click", function () {
         if (roto) return;
         var r = calcula(); datos.push({ P: r.P, V: r.V, T: r.T, n: r.n, gas: st.gas.formula });
-        suena("gota"); tabla();
+        suena("gota"); tabla(); anota("gases");
       });
       $("[data-borra]", cont).addEventListener("click", function () { datos = []; tabla(); });
       $("#gs-x", cont).addEventListener("change", tabla); $("#gs-y", cont).addEventListener("change", tabla);
@@ -677,6 +804,7 @@
     }
     return {
       arma: arma,
+      mide: function () { var r = calcula(); return roto ? "" : st.gas.nombre + (st.modo === "cerrado" ? ", recipiente cerrado" : ", émbolo con pesas") + ": " + r.T + " K, " + fija(r.V, 1) + " L y " + fija(r.n, 1) + " mol. Presión: " + fija(r.P, 2) + " atm."; },
       entra: function () { ult = 0; cancelAnimationFrame(anim); anim = requestAnimationFrame(bucle); tabla(); },
       sale: function () { cancelAnimationFrame(anim); }
     };
@@ -826,7 +954,11 @@
       }
       if (st.gotas.length) anim = requestAnimationFrame(dibuja);
     }
-    return { arma: arma, entra: function () { ui(); }, sale: function () {} };
+    function mide() {
+      var p = ph(st.acido, st.Vb);
+      return { hcl: "HCl", vinagre: "Vinagre", misterio: "Ácido misterioso" }[st.acido] + " con " + fija(st.Vb, 2) + " mL de base: pH " + fija(p, 2) + ", líquido " + zonaPh(p) + "." + (st.fin != null ? " El indicador cambió de color con " + fija(st.fin, 2) + " mL." : "");
+    }
+    return { arma: arma, entra: function () { ui(); }, sale: function () {}, mide: mide };
   })();
 
   // =====================================================================
@@ -961,7 +1093,11 @@
       }
       anim = requestAnimationFrame(dibuja);
     }
-    return { arma: arma, entra: function () { cancelAnimationFrame(anim); anim = requestAnimationFrame(dibuja); espectro(); }, sale: function () { cancelAnimationFrame(anim); } };
+    function mide() {
+      if (!actual) return "Sin sal: flama azul y sin líneas de colores.";
+      return (misterio && $("[data-otra]", raiz).hidden ? "Muestra misteriosa" : actual.metal + " (" + actual.sal + ")") + ": flama " + actual.nombre_color + ". Líneas: " + actual.lineas.join(", ") + " nm.";
+    }
+    return { mide: mide, arma: arma, entra: function () { cancelAnimationFrame(anim); anim = requestAnimationFrame(dibuja); espectro(); }, sale: function () { cancelAnimationFrame(anim); } };
   })();
 
   // =====================================================================
@@ -1057,7 +1193,15 @@
       $$(".de-obj", raiz).forEach(function (b) { b.classList.toggle("activo", objetos.some(function (o) { return o.id === b.dataset.id; })); });
       $$(".de-liq", raiz).forEach(function (b) { b.classList.toggle("activo", capas.some(function (c) { return c.id === b.dataset.id; })); });
     }
-    return { arma: arma, entra: function () {}, sale: function () {} };
+    function mide() {
+      if (!capas.length) return "";
+      var orden = capas.slice().sort(function (a, b) { return b.d - a.d; });
+      return "De abajo hacia arriba: " + orden.map(function (c) { return c.nombre.toLowerCase(); }).join(", ") + "." + objetos.map(function (o) {
+        var k = 0; orden.forEach(function (c, i) { if (c.d > o.d) k = i + 1; });
+        return " " + o.nombre + " (" + fija(o.m, 1) + " g): " + (k === 0 ? "se hundió hasta el fondo" : k === orden.length ? "flota arriba de todo" : "se quedó entre " + orden[k - 1].nombre.toLowerCase() + " y " + orden[k].nombre.toLowerCase()) + ".";
+      }).join("");
+    }
+    return { arma: arma, entra: function () {}, sale: function () {}, mide: mide };
   })();
 
   // =====================================================================
@@ -1209,7 +1353,11 @@
       dibuja(dt);
       anim = requestAnimationFrame(bucle);
     }
-    return { arma: arma, entra: function () { ult = 0; cancelAnimationFrame(anim); anim = requestAnimationFrame(bucle); graf(); }, sale: function () { cancelAnimationFrame(anim); if (st) st.corre = false; } };
+    function mide() {
+      var e = estado(); if (!st.Q) return "";
+      return st.lugar.nombre.replace(/^\S+ /, "") + ", " + st.m + " g y " + st.W + " W, a los " + Math.floor(st.t / 60) + " min " + Math.floor(st.t % 60) + " s: " + fija(e.T, 1) + " °C. " + e.fase + ".";
+    }
+    return { mide: mide, arma: arma, entra: function () { ult = 0; cancelAnimationFrame(anim); anim = requestAnimationFrame(bucle); graf(); }, sale: function () { cancelAnimationFrame(anim); if (st) st.corre = false; } };
   })();
 
   // =====================================================================
@@ -1228,7 +1376,9 @@
       var sec = $("#lab-" + id);
       if (!armados[id]) {
         armados[id] = true;
+        guiaArriba(id, $(".lab-guia", sec));
         EXP[id].arma($(".lab-zona", sec));
+        guiaCierre(id, $(".lab-cierre", sec));
         misiones(id, $(".lab-misiones", sec));
       }
       EXP[id].entra();
@@ -1239,6 +1389,11 @@
   }
   function pintaMenu() {
     var h = (lee().hallazgos || []).length, c = $("#lab-cuenta");
+    var g = lee().g || {};
+    $$(".lab-tarjeta").forEach(function (a) {
+      var x = g[a.getAttribute("href").slice(1)] || {}, s = $(".lab-estado", a), t = x.v && x.k != null ? "✓ Con conclusión" : (x.o || []).length || x.c ? "En curso" : "";
+      if (!s && t) { s = el("small", "lab-estado"); a.appendChild(s); } if (s) s.textContent = t;
+    });
     if (c) c.textContent = h ? "Llevas " + h + " descubrimientos en la Mesa de mezclas." : "";
   }
   document.addEventListener("visibilitychange", function () {
