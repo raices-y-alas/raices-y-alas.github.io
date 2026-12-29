@@ -1222,6 +1222,12 @@
           var cups = a.rev.lista.slice().reverse();
           d.appendChild(el("p", "papa-etiqueta", "Cupones (" + cups.length + ")"));
           cups.forEach(function (x) { d.appendChild(tarjetaCupon(a, x, false)); });
+          var aj = el("button", "boton-claro chico", "➕ Agregar puntos con un motivo");
+          aj.onclick = function () {
+            var sp = el("select"); sp.setAttribute("aria-label", "Puntos"); [1, 2, 3].forEach(function (q) { var o = el("option", null, q + (q === 1 ? " punto" : " puntos")); o.value = q; sp.appendChild(o); });
+            pideMotivo(aj, "Motivo del ajuste", sp, function (m) { var o = {}; o["cupones/" + a.c + "/" + RP.codigoNuevo()] = { id: "ajuste", j: "Ajuste de tu maestro: " + m, p: +sp.value, t: P.ahora(), par: D.parcial && D.parcial.n || "" }; return P.cambia(o).then(carga); });
+          };
+          d.appendChild(aj);
           var hs = Object.keys(a.h).sort();
           d.appendChild(el("p", "nota-reco", "🎓 " + (hs.length ? hs.map(function (k) { return a.h[k].g + (a.h[k].ci ? " (" + a.h[k].ci + ")" : ""); }).join(" → ") + " → " : "") + (a.g || "—") + (a.ci ? " (" + a.ci + ")" : "") + (a.baja ? " · dado de baja" : "")));
           var acc = el("div", "est-filtros");
@@ -1294,7 +1300,7 @@
           (hs.length ? "<p class='nota'>Grupos anteriores: " + hs.join(" → ") + "</p>" : "") +
           "<div class='datos'><div><b>" + a.ra.actual + "</b>días de racha</div><div><b>" + a.ra.mejor + "</b>mejor racha</div><div><b>" + a.ra.puntos + "</b>puntos de racha</div><div><b>" + a.rev.suma + "/" + RP.REGLAS.tope + "</b>puntos de cupones" + (D.parcial ? "<br><small>" + e(D.parcial.n) + "</small>" : "") + "</div><div><b>" + a.juegos + "</b>juegos terminados</div><div><b>" + (a.nivel.alto ? a.nivel.alto.n : "—") + "</b>nivel de inglés</div></div>" +
           "<h2>Constancia diaria (últimas 8 semanas)</h2><div class='cal'>" + cal + "</div><p class='nota'>Naranja: día con la misión cumplida (" + RP.REGLAS.mision + " juegos). Días cumplidos en total: " + a.ra.total + ".</p>" +
-          "<h2>Cupones del parcial</h2>" + (cups.length ? "<table><tr><th>Código</th><th>Juego</th><th>Fecha</th><th>Puntos</th><th>Estado</th></tr>" + cups.map(function (x) { return "<tr><td>" + e(x.k) + "</td><td>" + e(x.j) + "</td><td>" + fecha(x.t) + "</td><td>" + x.cuenta + (x.cuenta !== x.p ? " de " + x.p : "") + "</td><td>" + (x.c ? "Canjeado" : x.cuenta ? "Válido" : e(x.motivo || "")) + "</td></tr>"; }).join("") + "</table>" : "<p class='nota'>Sin cupones en este parcial.</p>") +
+          "<h2>Cupones del parcial</h2>" + (cups.length ? "<table><tr><th>Código</th><th>Juego</th><th>Fecha</th><th>Puntos</th><th>Estado</th></tr>" + cups.map(function (x) { return "<tr><td>" + e(x.k) + "</td><td>" + e(x.j) + "</td><td>" + fecha(x.t) + "</td><td>" + x.cuenta + (x.cuenta !== x.p ? " de " + x.p : "") + "</td><td>" + (x.anulado ? e(x.motivo.replace("por tu maestro", "por el maestro")) : x.c ? "Canjeado" : x.cuenta ? "Válido" : e(x.motivo || "")) + "</td></tr>"; }).join("") + "</table>" : "<p class='nota'>Sin cupones en este parcial.</p>") +
           "<h2>Juegos por materia</h2><p>" + (Object.keys(porMat).map(function (m) { return e(m) + ": " + porMat[m]; }).join(" · ") || "Sin juegos con su cuenta.") + "</p>" +
           (CAPS.length ? "<h2>Libro de inglés</h2><p>Capítulos dominados (" + dom.length + " de " + CAPS.length + "): " + (dom.length ? dom.join(", ") : "ninguno todavía") + ".</p>" : "") +
           (a.nivel.examenes.length ? "<p>Exámenes de nivel: " + a.nivel.examenes.map(function (x) { return x.n + (x.ok ? " ✓" : " ✗") + " (" + fecha(x.t) + ")"; }).join(", ") + ".</p>" : "") +
@@ -1310,15 +1316,26 @@
         "@media print{.hoja{padding:8mm 10mm}}</style>" + hojas + "<script>setTimeout(function(){print()},300)<\/script></html>");
       w.document.close();
     }
+    // Pide el motivo de una corrección; sin motivo no se guarda. El alumno lo ve en «Mis puntos».
+    function pideMotivo(boton, pregunta, extra, guardaM) {
+      var f = el("form", "escribe"), i = el("input"), ok = el("button", "boton chico", "Guardar"), msg = el("p", "quiz-explica");
+      i.placeholder = pregunta; i.setAttribute("aria-label", pregunta); i.maxLength = 60; i.required = true; ok.type = "submit";
+      if (extra) f.appendChild(extra); f.appendChild(i); f.appendChild(ok); f.appendChild(msg); boton.replaceWith(f); i.focus();
+      f.onsubmit = function (e) { e.preventDefault(); var m = i.value.trim(); if (!m) return i.focus(); ok.disabled = true; guardaM(m).catch(function () { ok.disabled = false; msg.className = "quiz-explica mal"; msg.textContent = "No se pudo guardar. Revisa tu internet."; }); };
+    }
     function tarjetaCupon(a, x, grande) {
-      var c = el("div", "cupon-doc" + (x.c ? " canjeado" : x.cuenta ? " valido" : " no-cuenta"));
-      c.appendChild(el(grande ? "p" : "span", "cupon-doc-cod", (x.c ? "✓ " : x.cuenta ? "✓ " : "⚠ ") + x.k + " · " + x.p + (x.p === 1 ? " punto" : " puntos")));
+      var c = el("div", "cupon-doc" + (x.anulado ? " no-cuenta" : x.c ? " canjeado" : x.cuenta ? " valido" : " no-cuenta"));
+      c.appendChild(el(grande ? "p" : "span", "cupon-doc-cod", (x.anulado ? "✗ " : x.c ? "✓ " : x.cuenta ? "✓ " : "⚠ ") + x.k + " · " + x.p + (x.p === 1 ? " punto" : " puntos")));
       if (grande) c.appendChild(el("p", null, a.n + " · " + (a.g || "") + " · clave " + a.c));
       c.appendChild(el("span", null, " " + x.j + " · " + fecha(x.t) + " " + hora(x.t) + (x.par ? " · " + x.par : "")));
-      c.appendChild(el("span", "constancia-dato", " " + (x.c ? "Canjeado el " + fecha(x.c) : x.cuenta ? "Válido: cuenta " + x.cuenta : "No cuenta") + (x.motivo ? " · " + x.motivo : "")));
+      c.appendChild(el("span", "constancia-dato", " " + (x.anulado ? "No cuenta" : x.c ? "Canjeado el " + fecha(x.c) : x.cuenta ? "Válido: cuenta " + x.cuenta : "No cuenta") + (x.motivo ? " · " + x.motivo.replace("por tu maestro", "por ti") : "")));
+      RP.cambiosCupon(x).forEach(function (h) { c.appendChild(el("span", "constancia-dato", " " + fecha(h.t) + " " + hora(h.t) + ": " + (h.q === "anula" ? "lo anulaste" : "lo volviste a contar") + " (" + h.m + ")")); });
       var b = el("button", "boton-claro chico", x.c ? "Quitar canje" : "Marcar canjeado");
       b.onclick = function () { b.disabled = true; P.canjea(a.c, x.k, !x.c).then(function () { x.c = x.c ? null : P.ahora(); var n = tarjetaCupon(a, x, grande); c.replaceWith(n); }).catch(function () { b.disabled = false; b.textContent = "No se pudo. Reintenta"; }); };
-      c.appendChild(b);
+      if (!x.anulado) c.appendChild(b);
+      var an = el("button", "boton-claro chico", x.anulado ? "↩ Volver a contarlo" : "Anular");
+      an.onclick = function () { pideMotivo(an, x.anulado ? "¿Por qué vuelve a contar?" : "¿Por qué lo anulas?", null, function (m) { var o = {}, t = P.ahora(); o["cupones/" + a.c + "/" + x.k + "/hs/" + t] = { q: x.anulado ? "vuelve" : "anula", m: m, t: t }; return P.cambia(o).then(carga); }); };
+      c.appendChild(an);
       return c;
     }
     carga();

@@ -121,3 +121,8 @@ html.anima .pf-ventana { animation: pf-entra .22s ease-out; }
 .pf-config.pf-editar { margin-top: .8rem; }
 .pf-muestra { display: flex; flex-direction: column; gap: .15rem; padding: .8rem 1rem; border: 1px dashed var(--suave); border-radius: 12px; }
 .pf-muestra small { color: var(--suave); }
+.pf-mision { display: grid; gap: .1rem; }
+.pf-omite { justify-self: end; min-height: 32px; padding: .2rem .6rem; border: 0; background: none; color: var(--suave); font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer; }
+.pf-omite:hover { color: var(--tinta); }
+.pf-omitidas { margin: 0; font-size: .9rem; color: var(--suave); }
+#pf-hoy-t:focus { outline: none; }

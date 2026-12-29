@@ -52,14 +52,35 @@
     var hoy = dias && dias[hoyK] && dia(dias[hoyK].t) === hoyK ? dias[hoyK].j : 0;
     return { actual: actual, mejor: Math.max(mejor, actual), hoy: hoy, total: claves.length, puntos: Math.floor(actual / REGLAS.cada) };
   }
+  // Correcciones del docente en un cupón: hs/<fecha> = { q: anula | vuelve, m: motivo, t }. Vale la última; todas quedan en el historial.
+  function cambiosCupon(c) { var h = c && c.hs || {}; return Object.keys(h).map(function (k) { return h[k]; }).filter(function (x) { return x && x.t; }).sort(function (a, b) { return a.t - b.t; }); }
+  // Código del cupón según el alumno y lo que ganó (juego y día, o misión): la misma entrega siempre da el mismo código, y la base
+  // no deja escribir dos veces en el mismo lugar aunque se reclame a la vez en dos celulares.
+  function codigoDe(txt) {
+    var s = "";
+    for (var v = 0; v < 2; v++) {
+      var h = v ? 5381 : 2166136261; txt = String(txt);
+      for (var i = 0; i < txt.length; i++) h = Math.imul(h ^ txt.charCodeAt(i), v ? 33554467 : 16777619) >>> 0;
+      h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; h >>>= 0;
+      for (var k = 0; k < 3; k++) s += A[(h >>> (5 * k)) % 32];
+    }
+    return s;
+  }
   // Revisa los cupones con las reglas del docente: en el parcial actual, 3 por día como máximo, uno por juego al día y tope de 10 puntos.
   function revisa(cupones, parcial) {
     var desde = parcial && parcial.desde || 0, suma = 0, porDia = {}, lista = [];
     Object.keys(cupones || {}).forEach(function (k) { var c = cupones[k]; if (c && c.t) lista.push(Object.assign({ k: k }, c)); });
     lista.sort(function (a, b) { return a.t - b.t; });
     lista.forEach(function (c) {
-      var d = dia(c.t), pd = porDia[d] = porDia[d] || { n: 0, ids: {} };
+      var d = dia(c.t), pd = porDia[d] = porDia[d] || { n: 0, ids: {} }, u = cambiosCupon(c).pop();
       c.dia = d; c.cuenta = 0;
+      if (u && u.q === "anula") { c.anulado = true; c.motivo = "Anulado por tu maestro: " + u.m; return; }
+      if (c.id === "ajuste") {
+        if (c.t < desde) { c.motivo = "De un parcial anterior"; return; }
+        c.cuenta = Math.min(c.p, Math.max(0, REGLAS.tope - suma)); suma += c.cuenta;
+        if (c.cuenta < c.p) c.motivo = c.cuenta ? "Solo cuentan " + c.cuenta + " para no pasar el tope" : "Ya llegó al tope de " + REGLAS.tope + " puntos";
+        return;
+      }
       if (c.t < desde) { c.motivo = "De un parcial anterior"; return; }
       if (pd.ids[c.id]) { c.motivo = "Ya había cupón de este juego ese día"; return; }
       if (pd.n >= REGLAS.porDia) { c.motivo = "Ya llevaba " + REGLAS.porDia + " cupones ese día"; return; }
@@ -140,9 +161,14 @@
   ];
   function articulo(id) { for (var i = 0; i < TIENDA.length; i++) if (TIENDA[i][0] === id) return TIENDA[i]; return null; }
   // Semillas: 1 por juego terminado con cuenta, +2 si se ganó en difícil, +5 por día con la misión cumplida. Menos lo gastado.
+  // Desde el 30/12/2026 el mismo juego da semillas 3 veces al día como máximo; lo de antes se queda como estaba.
+  var SEMILLAS = { veces: 3, desde: Date.UTC(2026, 11, 30, 6) };
   function semillas(cons, dias, tienda) {
-    var g = 0, gast = 0;
-    Object.keys(cons || {}).forEach(function (k) { var x = cons[k]; if (!x) return; g += 1; if (x.ok && x.dif) g += 2; });
+    var g = 0, gast = 0, veces = {};
+    Object.keys(cons || {}).sort(function (a, b) { return ((cons[a] || {}).t || 0) - ((cons[b] || {}).t || 0); }).forEach(function (k) {
+      var x = cons[k]; if (!x) return;
+      if (x.t >= SEMILLAS.desde) { var v = dia(x.t) + "|" + String(x.j).replace(/\s*\(.*$/, ""); veces[v] = (veces[v] || 0) + 1; if (veces[v] > SEMILLAS.veces) return; }
+      g += 1; if (x.ok && x.dif) g += 2; });
     Object.keys(dias || {}).forEach(function (k) { if (cumplido(dias, k)) g += 5; });
     Object.keys(tienda || {}).forEach(function (k) { gast += (tienda[k] && tienda[k].c) || 0; });
     return { ganadas: g, gastadas: gast, saldo: g - gast };
@@ -179,7 +205,7 @@
   function idError(q) { var h = 2166136261; q = String(q); for (var i = 0; i < q.length; i++) { h ^= q.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return "e" + h.toString(36); }
 
   var base = {
-    REGLAS: REGLAS, DOMINA: DOMINA, TIENDA: TIENDA, semillas: semillas, logros: logros, datosLogros: datosLogros, avatar: avatar, TIPOS_MISION: TIPOS_MISION, textoMision: textoMision, avanceMision: avanceMision, misionesPara: misionesPara, capitulos: capitulos, nivel: nivel, idError: idError, TABLA: TABLA, dia: dia, diaAntes: diaAntes, racha: racha, revisa: revisa, valor: valor, cumplido: cumplido,
+    REGLAS: REGLAS, DOMINA: DOMINA, TIENDA: TIENDA, semillas: semillas, logros: logros, datosLogros: datosLogros, avatar: avatar, TIPOS_MISION: TIPOS_MISION, textoMision: textoMision, avanceMision: avanceMision, misionesPara: misionesPara, capitulos: capitulos, nivel: nivel, idError: idError, TABLA: TABLA, dia: dia, diaAntes: diaAntes, racha: racha, revisa: revisa, valor: valor, cumplido: cumplido, cambiosCupon: cambiosCupon, codigoDe: codigoDe, codigoNuevo: codigoNuevo,
     // Clave corta de alumno: hasta 4 letras del nombre + 2 números (por ejemplo ANA27). No se repite entre grupos.
     clave: function (nombre, usadas) {
       var limpia = String(nombre || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z ]/g, "");
@@ -237,7 +263,7 @@
           if (pd.ids[id]) throw { aviso: mi ? "Hoy ya reclamaste un cupón de misión. Reclama este mañana." : "Hoy ya ganaste un cupón de este juego. Prueba otro juego o vuelve mañana." };
           if (pd.n >= REGLAS.porDia) throw { aviso: "Hoy ya juntaste " + REGLAS.porDia + " cupones, el máximo por día. Vuelve mañana." };
           if (rev.suma >= REGLAS.tope) throw { aviso: "Ya tienes los " + REGLAS.tope + " puntos de cupones de este parcial. ¡Felicidades!" };
-          var vale = Math.min(p, REGLAS.tope - rev.suma), k = codigoNuevo(), d = { id: id, j: String(juego).slice(0, 80), p: vale, par: parcial && parcial.n || "" };
+          var vale = Math.min(p, REGLAS.tope - rev.suma), k = codigoDe(c.c + "|" + (mi ? "mision|" + mi : id + "|" + hoyK)), d = { id: id, j: String(juego).slice(0, 80), p: vale, par: parcial && parcial.n || "" };
           if (mi) d.mi = mi;
           return nube().cupon(c.c, k, d).then(function (d) { return { k: k, d: d, suma: rev.suma + vale }; });
         });
@@ -251,6 +277,7 @@
           H.efecto && H.efecto("gana");
         }).catch(function (e) {
           n.innerHTML = "";
+          if (e && e.message === "repetido") e = { aviso: "Este cupón ya se había guardado. Está en «Mis puntos»." };
           if (e && e.aviso) { n.className = "cupon pista"; n.appendChild(el("p", null, "🎟 " + e.aviso)); return; }
           n.className = "cupon mal";
           n.appendChild(el("p", null, "No se pudo guardar el cupón. Revisa tu internet."));
@@ -459,7 +486,8 @@
         lista.forEach(function (x) {
           var li = el("li"); li.appendChild(el("strong", null, x.k + " · " + x.p + (x.p === 1 ? " punto" : " puntos")));
           li.appendChild(el("span", null, x.j));
-          li.appendChild(el("span", "constancia-dato", new Date(x.t).toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" }) + (x.c ? " · ✓ Canjeado" : "") + (x.motivo ? " · " + x.motivo : "")));
+          li.appendChild(el("span", "constancia-dato", new Date(x.t).toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" }) + (x.c ? " · ✓ Canjeado" : "") + (x.anulado ? " · No cuenta" : x.motivo ? " · " + x.motivo : "")));
+          cambiosCupon(x).forEach(function (h) { li.appendChild(el("span", "constancia-dato", new Date(h.t).toLocaleDateString("es-MX", { dateStyle: "short" }) + " · Tu maestro " + (h.q === "anula" ? "lo anuló" : "lo volvió a contar") + ": " + h.m)); });
           ul.appendChild(li);
         });
         cuerpo.appendChild(ul);
@@ -468,7 +496,7 @@
     }
     function reglas(cont) {
       var d = el("details", "cuenta-reglas"); d.appendChild(el("summary", null, "¿Cómo se ganan los cupones?"));
-      d.appendChild(el("p", null, "Gana el juego en 🔴 difícil y la constancia te da un cupón con código. Máximo " + REGLAS.porDia + " cupones al día, uno por juego, y " + REGLAS.tope + " puntos de cupones por parcial. Enséñale tus cupones a tu maestro."));
+      d.appendChild(el("p", null, "Gana el juego en 🔴 difícil y la constancia te da un cupón con código. Máximo " + REGLAS.porDia + " cupones al día, uno por juego, y " + REGLAS.tope + " puntos de cupones por parcial. Enséñale tus cupones a tu maestro. Los XP, los logros y las semillas 🌱 son aparte: no dan puntos de clase."));
       var t = el("table", "tabla-clase"), th = el("tr");
       ["Juego", "Lo que tienes que lograr", "Puntos"].forEach(function (x) { th.appendChild(el("th", null, x)); }); t.appendChild(th);
       Object.keys(TABLA).forEach(function (k) { var x = TABLA[k], tr = el("tr"); tr.appendChild(el("td", null, x[0])); tr.appendChild(el("td", null, x[2])); tr.appendChild(el("td", null, k === "repaso" ? "2 o 3" : x[1] + (x[3] ? " (" + x[3] + ")" : ""))); t.appendChild(tr); });
@@ -542,7 +570,7 @@
           bs.appendChild(no); bs.appendChild(si); cont.appendChild(ver); cont.appendChild(bs);
           ver.onclick = function () { resp.hidden = false; ver.hidden = true; bs.hidden = false; };
           si.onclick = function () {
-            sabia++; var nr = (x.r || 0) + 1;
+            sabia++; if (window.RALogros) RALogros.corrige(x.q); var nr = (x.r || 0) + 1;
             if (nr > CAJAS.length) { delete todo[k]; guardaItem(k, null); H.aviso("🎓 ¡Aprendido! Sale de tu cuaderno."); }
             else { x.r = nr; x.p = diaAntes(hoyK, -CAJAS[nr - 1]); guardaItem(k, x); }
             i++; tarjeta();
@@ -605,7 +633,7 @@
           cab.appendChild(nodoAvatar(perfil, "grande"));
           var tx = el("div"); tx.appendChild(el("p", "cuenta-nombre", c.n)); tx.appendChild(el("p", "perfil-titulo", av.titulo)); tx.appendChild(el("p", "constancia-dato", (c.g || "") + " · 🌱 " + sm.saldo + " semillas"));
           cab.appendChild(tx); cont.appendChild(cab);
-          cont.appendChild(el("p", "nota-reco", "Ganas 1 semilla por juego terminado, 2 más si lo ganas en difícil y 5 por cada día con la misión cumplida. Llevas " + sm.ganadas + " en total."));
+          cont.appendChild(el("p", "nota-reco", "Ganas 1 semilla por juego terminado, 2 más si lo ganas en difícil y 5 por cada día con la misión cumplida. El mismo juego da semillas hasta 3 veces al día. Llevas " + sm.ganadas + " en total."));
           // Logros
           var lg = logros(datosLogros(dias, cons, cups, r[3])), hechos = lg.filter(function (x) { return x.ok; }).length;
           cont.appendChild(el("h3", null, "🏅 Mis logros · " + hechos + " de " + lg.length));

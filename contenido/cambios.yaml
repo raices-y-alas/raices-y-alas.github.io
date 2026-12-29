@@ -1,6 +1,16 @@
 # Registro de cambios (cambios.html). La publicación más reciente va arriba.
 # fecha: AAAA-MM-DD · pr: número del cambio en GitHub (sirve para revertirlo) · titulo · cambios: lo que nota quien usa el sitio.
 - fecha: 2026-12-29
+  pr: 88
+  titulo: Misiones y logros equilibrados
+  cambios:
+    - Mi perfil propone tres misiones opcionales (repasar, aprender y aplicar) con los minutos que toman. Puedes omitirlas.
+    - Hay 7 logros nuevos por corregir errores y por aprobar rutas de Inglés y sus repasos. Visitar páginas da menos XP.
+    - Nadie pierde nivel, logros ni recompensas.
+    - En Aa puedes elegir «Sin premios» para estudiar sin ver logros, nivel ni XP.
+    - El mismo juego da semillas hasta 3 veces al día.
+    - Un cupón no se puede guardar dos veces. Si tu maestro corrige tus puntos, ves el motivo en «Mis puntos».
+- fecha: 2026-12-29
   pr: 87
   titulo: Inglés sin micrófono y sin audio
   cambios:

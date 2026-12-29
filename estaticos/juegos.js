@@ -84,7 +84,7 @@
           o.onclick = function () {
             var ok = k === q.r; intentos++; o.disabled = true; o.classList.add(ok ? "correcta" : "incorrecta");
             if (!ok && intentos < 2 && !vf) { fb.textContent = "Todavía no. " + porque(q, k) + "Te queda un intento."; fb.className = "quiz-explica mal"; return; }
-            if (ok) bien++;
+            if (ok) { bien++; if (window.RALogros) RALogros.corrige(q.p); }
             [].forEach.call(ops.children, function (x, j) { x.disabled = true; if (idx[j] === q.r) x.classList.add("correcta"); });
             fb.textContent = (ok ? "¡Eso es! " : "La respuesta es «" + q.o[q.r] + "». ") + (q.e || ""); fb.className = "quiz-explica " + (ok ? "ok" : "mal");
             var s = el("button", "boton", n + 1 < fallas.length ? "Siguiente →" : "Terminar"); s.type = "button";

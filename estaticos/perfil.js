@@ -101,11 +101,24 @@
   // ---------- Qué hacer hoy ----------
   // Tres caminos opcionales (repasar, aprender y aplicar) que arma hoy.js según lo que ya hay guardado; con el perfil vacío también
   // dice por dónde empezar. Lo primero de la lista sale en grande. window.RAPF.lecciones: [slug, título, partes].
+  // Tres misiones opcionales (hoy.js). Arriba va la clase, si el alumno está en una.
   function hoyHTML() {
-    var ops = RAHoy.pasos((window.RAPF || {}).lecciones || []);
-    return '<section class="pf-hoy" aria-labelledby="pf-hoy-t"><h2 id="pf-hoy-t">Qué puedes hacer hoy</h2>' + ops.slice(0, 3).map(function (o, i) {
-      return '<a class="pf-paso' + (i ? "" : " primero") + '" href="' + BASE + o.u + '"><span class="pf-paso-ico" aria-hidden="true">' + o.i + '</span><span class="pf-paso-txt"><small>' + esc(o.k) + "</small><strong>" + esc(o.t) + "</strong><span>" + esc(o.d) + '</span></span><b class="pf-paso-b">' + esc(o.b) + " ›</b></a>";
-    }).join("") + '<p class="nota-reco">Elige lo que quieras; nada es obligatorio.</p></section>';
+    var L = (window.RAPF || {}).lecciones || [], clase = RAHoy.pasos(L).filter(function (o) { return o.k === "Tu clase"; })[0], M = RAHoy.misiones(L);
+    function paso(o, primero) {
+      return '<a class="pf-paso' + (primero ? " primero" : "") + '" href="' + BASE + o.u + '"><span class="pf-paso-ico" aria-hidden="true">' + o.i + '</span><span class="pf-paso-txt"><small>' + esc(o.k) + "</small><strong>" + esc(o.t) + "</strong><span>" + esc(o.d) + '</span></span><b class="pf-paso-b">' + esc(o.b) + " ›</b></a>";
+    }
+    var van = M.filter(function (o) { return !o.om; }), no = M.filter(function (o) { return o.om; });
+    return '<section class="pf-hoy" id="pf-hoy" aria-labelledby="pf-hoy-t"><h2 id="pf-hoy-t" tabindex="-1">Qué puedes hacer hoy</h2>' + (clase ? paso(clase, true) : "") +
+      van.map(function (o, i) { return '<div class="pf-mision">' + paso(o, !clase && !i) + '<button type="button" class="pf-omite" data-omite="' + o.g + '" aria-label="Omitir hoy: ' + esc(o.t) + '">Omitir hoy</button></div>'; }).join("") +
+      (van.length ? "" : '<p class="nota-reco">Hoy toca descansar. Tu avance se queda como está y mañana hay otras misiones.</p>') +
+      (no.length ? '<p class="pf-omitidas">Omitidas hoy: ' + no.map(function (o) { return '<button type="button" class="pf-omite" data-vuelve="' + o.g + '">' + esc(o.k.split(" ·")[0]) + " · mostrar</button>"; }).join(" ") + "</p>" : "") +
+      '<p class="nota-reco">Son opcionales. Haz una, las tres o ninguna: no pierdes nada.</p></section>';
+  }
+  function misionToque(e) {
+    var b = e.target.closest("[data-omite], [data-vuelve]"); if (!b) return;
+    RAHoy.omite(b.dataset.omite || b.dataset.vuelve, !!b.dataset.omite);
+    document.getElementById("pf-hoy").outerHTML = hoyHTML();
+    document.getElementById("pf-hoy-t").focus({ preventScroll: true });
   }
 
   // Días jugados: la racha de hoy y la más larga. La más larga no baja si el alumno falta.
@@ -166,7 +179,7 @@
   }
 
   function insigniasHTML() {
-    if (!window.RALogros || !RALogros.recientes) return "";
+    if (!window.RALogros || !RALogros.recientes || RALogros.sinPremios()) return "";
     var r = RALogros.recientes(8);
     var cab = '<div class="pf-titulo"><h2>🏅 Mis insignias</h2><a href="' + BASE + 'logros.html">Ver los ' + RALogros.LOGROS.length + " logros ›</a></div>";
     if (!r.length) return cab + '<p class="nota-reco">La primera llega al terminar un juego, una clase o un experimento del laboratorio.</p>';
@@ -353,11 +366,12 @@
       hoyHTML() +
       numerosHTML() +
       insigniasHTML() +
-      (window.RALogros && RALogros.cercanos ? RALogros.cercanos() : "") +
+      (window.RALogros && RALogros.cercanos && !RALogros.sinPremios() ? RALogros.cercanos() : "") +
       avanceHTML() +
       constanciasHTML() +
       '<h2 class="pf-h2">🧭 Lo que descubriste de ti</h2>' + descubristeHTML() +
       '<h2 class="pf-h2">🪪 Tu cuenta y tus datos</h2>' + cuentaHTML() + identidadHTML() + configHTML();
+    app.onclick = misionToque;
     if (location.hash === "#editar") abreEditar();
     document.getElementById("pf-borrar").addEventListener("click", confirma1);
     document.getElementById("pf-copia").addEventListener("click", function () {
@@ -375,5 +389,7 @@
   if (document.readyState !== "complete") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 
   window.addEventListener("hashchange", function () { if (location.hash === "#editar") abreEditar(); var c = document.getElementById("configuracion"); if (c && location.hash === "#configuracion") { c.open = true; c.scrollIntoView(); } });
+  // Al poner o quitar «Sin premios» en Aa se vuelve a dibujar.
+  document.addEventListener("ra-ajuste", function (e) { if (e.detail && e.detail.k === "sinpremios") arranca(); });
   window.RAPerfil = { claves: clavesDeProgreso, SE_QUEDA: SE_QUEDA };
 })();
