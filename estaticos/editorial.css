@@ -246,3 +246,17 @@ html.ed .frase-dia-inicio .fdi-ir { color: var(--naranja); }
 
 @media (max-width: 480px) { html:is(.letra-xl, .facil) .ed-cabeza { flex-wrap: wrap; } html:is(.letra-xl, .facil) .ed-bloque * { min-width: 0; } }
 @media (max-width: 480px) { html:is(.letra-xl, .facil) .ed-explora-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } html:is(.letra-xl, .facil) .ed-explora-fila :is(span, small) { letter-spacing: 0 !important; } }
+
+/* Portada: «Sigue donde te quedaste» (hoy.js). Solo para quien ya tiene avance en ese aparato. */
+.ed-sigue { padding-top: 1.4rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--linea); }
+.ed-sigue h2 { margin: 0 0 .8rem; font-size: 1.35rem; line-height: 1.1; }
+.ed-sigue-pasos { display: grid; gap: .6rem; }
+.ed-sigue-pasos a { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding: .7rem .9rem; border: 1px solid var(--linea); border-radius: 4px; background: var(--tarjeta); color: var(--tinta); text-decoration: none; }
+.ed-sigue-pasos a:hover { border-color: var(--acento); }
+.ed-sigue-pasos i { font-style: normal; font-size: 1.5rem; }
+.ed-sigue-pasos a > span { flex: 1 1 11rem; min-width: 0; display: flex; flex-direction: column; }
+.ed-sigue-pasos small, .ed-sigue-pasos span span { color: var(--suave); font-size: .88rem; }
+.ed-sigue-pasos .ed-sigue-1 { padding: 1rem; border: 2px solid var(--acento); }
+.ed-sigue-1 strong { font-size: 1.2rem; line-height: 1.25; }
+.ed-sigue-mas { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .7rem 0 0; } .ed-sigue-mas a { display: inline-block; padding: .4rem 0; font-weight: 700; }
+@media (min-width: 860px) { .ed-sigue-pasos { grid-template-columns: 1.5fr 1fr 1fr; align-items: stretch; } }

@@ -191,8 +191,6 @@ window.RAFraseDia = function (H) {
   }
 
   // En el menú de Juegos, el mosaico dice cuáles tocan hoy.
-  var tile = document.querySelector(".juego-tile.juego-frase span span");
-  if (tile) tile.textContent = "Hoy: «" + pv(dia()).v + "» y «" + mo(dia()).m + "». Escúchalos y haz el mini reto.";
   H.juegos.frase = frase;
   if (H.fijaNivel) H.fijaNivel.frase = function (nv) { st.nivel = nv; };
 };

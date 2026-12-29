@@ -22,8 +22,13 @@ try:  # Pillow optimiza las fotos (más ligeras y en WebP). Sin él, se copian t
 except ImportError:
     Image = None
 
+HUELLAS_DATOS = {}  # datos-*.js que escribe construir_juegos() en docs/ (no están en estaticos/)
+
+
 def version(nombre):
     """Huella corta del archivo estático para que el navegador no use una copia vieja."""
+    if nombre in HUELLAS_DATOS:
+        return HUELLAS_DATOS[nombre]
     ruta = Path(__file__).parent / "estaticos" / nombre
     return hashlib.md5(ruta.read_bytes()).hexdigest()[:8] if ruta.exists() else "1"
 
@@ -1113,6 +1118,64 @@ def juego_mosaico(k, ico, titulo, texto):
             f'<b class="juego-ir" aria-hidden="true">Jugar ›</b>{estado}</a>')
 
 
+# Mosaicos del menú de Juegos, en orden: id, emoji, nombre y texto.
+JUEGOS_MENU = [
+    ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes, con explicación si fallas."),
+    ("frase", "💬", "Phrasal verb y modismo del día", "Uno nuevo de cada uno cada día, con audio, ejemplo y un mini reto de 6 preguntas."),
+    ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 y repaso de verbos regulares e irregulares. Con constancia."),
+    ("ruleta", "🎡", "Ruleta del saber", "Elige la temática, gira la ruleta y junta todas las semillas. Solo o contra otra persona."),
+    ("gallina", "🐔", "Gallina al otro lado", "Responde bien y la gallina cruza una calle más hasta llegar a la granja."),
+    ("escuadron", "🚀", "Escuadrón del saber", "Junta naves y derriba muros con números: entre más naves, más rápido disparas. Acierta y las naves de la cápsula se duplican."),
+    ("defensa", "🌎", "Defensa de la Tierra", "Caen meteoritos con respuestas: destruye el correcto antes de que choque."),
+    ("pesca", "🎣", "Pesca de conceptos", "Baja el anzuelo y pesca el pez que trae la respuesta correcta."),
+    ("liebre", "🐇", "Corre, liebre", "Carrera libre por la sierra: esquiva nopales, junta semillas y responde preguntas para que tus poderes duren el doble."),
+    ("carrera", "🏎️", "Carrera de autos", "Cada acierto avanza tu auto y tres seguidos dan turbo. En vivo con tu grupo o contra la computadora."),
+    ("tablero", "🎲", "Raíces en Juego", "Juego de tablero: compra lugares de México o tiempos verbales, construye, comercia y contesta retos. En un celular o en sala."),
+    ("duelo", "⚔️", "Duelo 1 contra 1", "Reta a un compañero: las mismas 10 preguntas, cada quien en su celular. Gana quien acierte más."),
+    ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),
+    ("palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos. Las letras te dan pistas."),
+    ("sopa", "🔤", "Sopa de letras", "Encuentra 8 palabras escondidas de cada materia."),
+    ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
+    ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
+    ("muro", "🧱", "Muro de pronunciación", "Escucha la frase modelo, grábate y compara tu voz. Frases de cada capítulo del libro y de los sonidos que más cuestan."),
+    ("conversa", "👥", "Conversa en equipo", "Diálogos y rondas de pronunciación en inglés por turnos, cada quien en su celular o pasando uno. Cada línea dicha suma puntaje."),
+    ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
+    ("cartas", "🃏", "Reacción en cadena", "Juego de cartas de 2 a 8 jugadores, cada quien en su celular."),
+    ("papa", "💣", "Papa caliente", "Escribe una palabra con la letra antes de que explote la bomba. Solo, pasando el celular o cada quien en el suyo."),
+    ("trivia", "📡", "Trivia en vivo", "El maestro abre una sala y todos responden a la vez desde su celular. Con ranking."),
+    ("ahorcado", "🌱", "Ahorcado científico", "Adivina el término letra por letra antes de que la planta pierda sus hojas."),
+    ("ecuacion", "⚖️", "Balancea la ecuación", "Ajusta los coeficientes hasta que los átomos cuadren en los dos lados."),
+    ("clasifica", "👆", "Clasifica rápido", "Desliza cada tarjeta a su lado: renovable o no, metal o no metal y más."),
+    ("dictado", "🎧", "Dictado en inglés", "Escucha un texto completo o palabras y verbos, y escríbelos. Tú eliges la temática."),
+    ("dibuja", "🎨", "Pictionary científico", "Uno dibuja un concepto en su celular y los demás adivinan desde el suyo. En sala."),
+    ("vof", "⚡", "Verdadero o falso relámpago", "60 segundos para responder todas las que puedas. Las rachas valen doble."),
+    ("habla", "🗣️", "Habla y gana", "Mira la imagen y dila en inglés con el micrófono."),
+]
+
+
+# Juegos que se bajan al abrirlos (juegos.js, carga()): menos espera para ver el menú en celulares lentos.
+# id: juegos que contiene, scripts en orden, estilos, módulos que necesita antes y función que lo conecta.
+# Un juego nuevo en un archivo aparte necesita su línea aquí. El service worker los guarda todos para jugar sin internet.
+MODULOS_JUEGOS = {
+    "libro": {"js": ["datos-libro.js"]},
+    "extra": {"juegos": ["ahorcado", "ecuacion", "clasifica", "dictado", "trivia", "vof", "habla", "dibuja"], "js": ["juegos-extra.js"], "ini": "RAJuegosExtra"},
+    "arcade": {"juegos": ["gallina", "escuadron", "defensa", "pesca", "carrera", "duelo", "liebre", "ruleta"], "js": ["juegos-arcade.js"], "css": ["juegos-arcade.css"], "pide": ["extra"], "ini": "RAJuegosArcade"},
+    "tablero": {"juegos": ["tablero"], "js": ["datos-tablero.js", "juegos-tablero.js"], "css": ["juegos-tablero.css"], "pide": ["libro", "extra"], "ini": "RAJuegosTablero"},
+    "muro": {"juegos": ["muro"], "js": ["datos-muro.js", "juegos-muro.js"], "css": ["juegos-muro.css"], "pide": ["libro"], "ini": "RAJuegosMuro"},
+    "conversa": {"juegos": ["conversa"], "js": ["juegos-conversa.js"], "css": ["juegos-conversa.css"], "pide": ["extra", "muro"], "ini": "RAJuegosConversa"},
+    "frase": {"juegos": ["frase"], "js": ["datos-frases.js", "frase-dia.js"], "css": ["frase-dia.css"], "ini": "RAFraseDia"},
+    "cartas": {"js": ["cartas.js"]},
+    "papasala": {"js": ["papa-sala.js"]},
+}
+
+
+def datos_js(nombre, expresion, valor):
+    """Escribe docs/datos-<nombre>.js: datos de juegos.html que solo se bajan cuando un juego los pide."""
+    texto = expresion % json.dumps(valor, ensure_ascii=False, separators=(",", ":")) + "\n"
+    (SALIDA / f"datos-{nombre}.js").write_text(texto, encoding="utf-8")
+    HUELLAS_DATOS[f"datos-{nombre}.js"] = hashlib.md5(texto.encode()).hexdigest()[:8]
+
+
 def construir_juegos(datos):
     datos = dict(datos)
     memo = []
@@ -1124,49 +1187,33 @@ def construir_juegos(datos):
     datos["memorama"] = memo
     datos["escribe"] = [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in datos.get("escribe", [])]
     datos["habla"] = {k: [[{"img": emoji_img(w[0]), "alt": w[0]}] + list(w[1:]) for w in v] for k, v in datos.get("habla", {}).items()}
-    datos["libro"] = libro_ingles()
+    # En la página solo va el índice de capítulos; lo demás se suma a los mismos objetos al bajar datos-libro.js.
+    libro = libro_ingles()
+    indice = ("n", "titulo", "curso", "nivel", "tema")
+    datos["libro"] = [{k: c[k] for k in indice if k in c} for c in libro]
+    datos_js("libro", "JUEGOS.libro.forEach(function(c,i){Object.assign(c,this[i])},%s);", [{k: v for k, v in c.items() if k not in indice} for c in libro])
     datos["banco"] = preguntas_ingles()
-    datos["tablero"] = cargar_yaml('tablero.yaml', {})
-    datos["muro"] = cargar_yaml('muro.yaml', {}).get("sonidos", [])
-    datos["frases"] = cargar_yaml('frases.yaml', {})
+    datos_js("tablero", "JUEGOS.tablero=%s;", cargar_yaml('tablero.yaml', {}))
+    datos_js("muro", "JUEGOS.muro=%s;", cargar_yaml('muro.yaml', {}).get("sonidos", []))
+    frases = cargar_yaml('frases.yaml', {})
+    datos_js("frases", "JUEGOS.frases=%s;", frases)
+    datos["modulos"] = {k: dict(m, **{t: [f"{f}?v={version(f)}" for f in m[t]] for t in ("js", "css") if t in m}) for k, m in MODULOS_JUEGOS.items()}
     datos["situaciones"] = dialogos_json()[1]
     datos["firebase"] = SITIO.get("firebase") or None
     datos["bomba"] = {"bomba": emoji_img("💣"), "boom": emoji_img("💥")}
     datos["iconos"] = {k: emoji_img(e) for k, e in [("Desarrollo Sustentable", "🌎"), ("Química", "⚗️"), ("Ecología y medio ambiente", "🍃"), ("Inglés", "💬")]}
-    tiles = [
-        ("reto", "🎯", "Reto de la semana", "5 preguntas nuevas cada lunes, con explicación si fallas."),
-        ("frase", "💬", "Phrasal verb y modismo del día", "Uno nuevo de cada uno cada día, con audio, ejemplo y un mini reto de 6 preguntas."),
-        ("repaso", "📚", "Repaso de inglés", "Examen de nivel del A1 al C2 y repaso de verbos regulares e irregulares. Con constancia."),
-        ("ruleta", "🎡", "Ruleta del saber", "Elige la temática, gira la ruleta y junta todas las semillas. Solo o contra otra persona."),
-        ("gallina", "🐔", "Gallina al otro lado", "Responde bien y la gallina cruza una calle más hasta llegar a la granja."),
-        ("escuadron", "🚀", "Escuadrón del saber", "Junta naves y derriba muros con números: entre más naves, más rápido disparas. Acierta y las naves de la cápsula se duplican."),
-        ("defensa", "🌎", "Defensa de la Tierra", "Caen meteoritos con respuestas: destruye el correcto antes de que choque."),
-        ("pesca", "🎣", "Pesca de conceptos", "Baja el anzuelo y pesca el pez que trae la respuesta correcta."),
-        ("liebre", "🐇", "Corre, liebre", "Carrera libre por la sierra: esquiva nopales, junta semillas y responde preguntas para que tus poderes duren el doble."),
-        ("carrera", "🏎️", "Carrera de autos", "Cada acierto avanza tu auto y tres seguidos dan turbo. En vivo con tu grupo o contra la computadora."),
-        ("tablero", "🎲", "Raíces en Juego", "Juego de tablero: compra lugares de México o tiempos verbales, construye, comercia y contesta retos. En un celular o en sala."),
-        ("duelo", "⚔️", "Duelo 1 contra 1", "Reta a un compañero: las mismas 10 preguntas, cada quien en su celular. Gana quien acierte más."),
-        ("memorama", "🧠", "Memorama", "Voltea cartas con imágenes y encuentra las parejas."),
-        ("palabra", "🔐", "Palabra secreta", "Descubre la palabra en 6 intentos. Las letras te dan pistas."),
-        ("sopa", "🔤", "Sopa de letras", "Encuentra 8 palabras escondidas de cada materia."),
-        ("ordena", "🧩", "Ordena la oración", "Arma oraciones en inglés tocando las palabras."),
-        ("escribe", "✍️", "Escribe en inglés", "Mira la imagen y escribe la palabra sin errores."),
-        ("muro", "🧱", "Muro de pronunciación", "Escucha la frase modelo, grábate y compara tu voz. Frases de cada capítulo del libro y de los sonidos que más cuestan."),
-        ("conversa", "👥", "Conversa en equipo", "Diálogos y rondas de pronunciación en inglés por turnos, cada quien en su celular o pasando uno. Cada línea dicha suma puntaje."),
-        ("pronuncia", "🎤", "Pronuncia", "Di frases en inglés y el celular te dice qué tan bien."),
-        ("cartas", "🃏", "Reacción en cadena", "Juego de cartas de 2 a 8 jugadores, cada quien en su celular."),
-        ("papa", "💣", "Papa caliente", "Escribe una palabra con la letra antes de que explote la bomba. Solo, pasando el celular o cada quien en el suyo."),
-        ("trivia", "📡", "Trivia en vivo", "El maestro abre una sala y todos responden a la vez desde su celular. Con ranking."),
-        ("ahorcado", "🌱", "Ahorcado científico", "Adivina el término letra por letra antes de que la planta pierda sus hojas."),
-        ("ecuacion", "⚖️", "Balancea la ecuación", "Ajusta los coeficientes hasta que los átomos cuadren en los dos lados."),
-        ("clasifica", "👆", "Clasifica rápido", "Desliza cada tarjeta a su lado: renovable o no, metal o no metal y más."),
-        ("dictado", "🎧", "Dictado en inglés", "Escucha un texto completo o palabras y verbos, y escríbelos. Tú eliges la temática."),
-        ("dibuja", "🎨", "Pictionary científico", "Uno dibuja un concepto en su celular y los demás adivinan desde el suyo. En sala."),
-        ("vof", "⚡", "Verdadero o falso relámpago", "60 segundos para responder todas las que puedas. Las rachas valen doble."),
-        ("habla", "🗣️", "Habla y gana", "Mira la imagen y dila en inglés con el micrófono."),
-    ]
-    menu = "".join(juego_mosaico(*t) for t in tiles)
-    contenido = f"""<section id="menu-juegos">
+    menu = "".join(juego_mosaico(*t) for t in JUEGOS_MENU)
+    # Antes de dibujar: la frase de hoy en su mosaico, el lugar de «Jugados hace poco» y, si el enlace trae un juego,
+    # el aviso de que se está abriendo en vez del menú. Así nada brinca cuando llega juegos.js.
+    nombres = [[x["v"] for x in frases.get("phrasal", [])], [x["m"] for x in frases.get("modismos", [])]]
+    def archivos_de(m):
+        return [f for k in MODULOS_JUEGOS[m].get("pide", []) for f in archivos_de(k)] + datos["modulos"][m]["js"]
+    previos = {j: list(dict.fromkeys(archivos_de(m))) for m, x in MODULOS_JUEGOS.items() for j in x.get("juegos", [])}
+    antes = "<script>(function(){var F=" + json.dumps(nombres, ensure_ascii=False, separators=(",", ":")) + """,d=Math.floor((Date.now()-216e5)/864e5)-20806,h=function(l){return l[((d%l.length)+l.length)%l.length]},s=document.querySelector(".juego-tile.juego-frase span span");
+if(s&&F[0].length&&F[1].length)s.textContent="Hoy: «"+h(F[0])+"» y «"+h(F[1])+"». Escúchalos y haz el mini reto.";
+try{if((JSON.parse(localStorage.getItem("rap-jugados"))||[]).length)document.getElementById("juegos-recientes").hidden=false}catch(e){}
+if(location.hash.length>1){document.getElementById("menu-juegos").hidden=true;var j=document.getElementById("juego");j.hidden=false;j.innerHTML='<p class="juego-abriendo" role="status">Abriendo el juego…</p>';(""" + json.dumps(previos, separators=(",", ":")) + """[location.hash.slice(1).split("/")[0]]||[]).forEach(function(u){var x=document.createElement("link");x.rel="preload";x.as="script";x.href=u;document.head.appendChild(x)})}})();</script>"""
+    contenido = f"""<link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><section id="menu-juegos">
   {cabecera_foto("banner-juegos")}<section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tus récords se guardan en tu teléfono. Si tu maestro te dio una clave, entra para ganar cupones de puntos y llevar tu racha.</p>
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
   <div id="juegos-ajustes" class="juegos-ajustes"></div>
@@ -1180,21 +1227,15 @@ def construir_juegos(datos):
   <div id="juegos-filtros" class="juegos-filtros"></div>
   <div class="juegos-menu">{menu}</div>
 </section>
-<script>window.AUDIOS = {json.dumps(audios_ingles(), ensure_ascii=False, separators=(",", ":"))};</script><script src="voz.js?v={version('voz.js')}"></script>
-<link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="porque.js?v={version('porque.js')}"></script><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
-<link rel="stylesheet" href="juegos-arcade.css?v={version('juegos-arcade.css')}"><script src="juegos-arcade.js?v={version('juegos-arcade.js')}"></script>
-<link rel="stylesheet" href="juegos-tablero.css?v={version('juegos-tablero.css')}"><script src="juegos-tablero.js?v={version('juegos-tablero.js')}"></script>
-<link rel="stylesheet" href="juegos-muro.css?v={version('juegos-muro.css')}"><script src="juegos-muro.js?v={version('juegos-muro.js')}"></script>
-<link rel="stylesheet" href="frase-dia.css?v={version('frase-dia.css')}"><script src="frase-dia.js?v={version('frase-dia.js')}"></script>
-<link rel="stylesheet" href="juegos-conversa.css?v={version('juegos-conversa.css')}"><script src="juegos-conversa.js?v={version('juegos-conversa.js')}"></script>
 <section id="juego" class="juego-panel" hidden></section>
-<script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False, separators=(",", ":"))};</script>
 {SCRIPT_JUEGO_DIA}
+{antes}
+<script>window.AUDIOS = {json.dumps(audios_ingles(), ensure_ascii=False, separators=(",", ":"))};</script><script src="voz.js?v={version('voz.js')}"></script>
+<script src="porque.js?v={version('porque.js')}"></script>
+<script>window.JUEGOS = {json.dumps(datos, ensure_ascii=False, separators=(",", ":"))};</script>
 <p class="creditos-juegos"><a href="clase.html">🧑‍🏫 Panel del docente</a></p>
 <p class="creditos-juegos">Ilustraciones: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0. Diccionarios: <a href="https://github.com/words">an-array-of-spanish-words y an-array-of-english-words</a>, licencia MIT.{' Pronunciaciones y fotos: <a href="creditos.html">Wikimedia Commons y Lingua Libre</a> (ver autores y licencias).' if AUDIOS or FOTOS_VOCAB else ''}</p>
 {script_nube()}
-<script src="cartas.js?v={version('cartas.js')}"></script>
-<script src="papa-sala.js?v={version('papa-sala.js')}"></script>
 <script src="puntos.js?v={version('puntos.js')}"></script>
 <script src="juegos-menu.js?v={version('juegos-menu.js')}"></script>
 <script src="juegos.js?v={version('juegos.js')}"></script>"""
@@ -2250,12 +2291,34 @@ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){{m.textC
     (SALIDA / "cambios.html").write_text(pagina("Qué ha cambiado", contenido, "", "Registro de cambios de Raíces y Alas: qué se agregó o se arregló en cada versión del sitio y cómo reportar una falla."), encoding="utf-8")
 
 
+def lecciones_hoy():
+    """Para hoy.js: [slug, título, número de partes] de las clases de Inglés, en orden."""
+    return [[l["slug"], l["titulo"], len(l.get("partes") or [])] for l in cargar_yaml("estudiar.yaml", {}).get("lecciones", []) if l.get("materia") == "ingles"]
+
+
+def sigue_inicio():
+    """«Sigue donde te quedaste» en la portada: solo sale si en ese aparato ya hay avance (hoy.js). Va dentro de la
+    página y se dibuja antes que lo de abajo, para que nada brinque. Quien visita por primera vez ve la portada de siempre."""
+    hoy = (ESTATICOS / "hoy.js").read_text(encoding="utf-8")
+    hoy = hoy[hoy.index("*/") + 2:].strip()
+    datos = json.dumps([lecciones_hoy(), {t[0]: t[2] for t in JUEGOS_MENU}], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f"""<section id="ed-sigue" class="ed-sigue" aria-labelledby="ed-sigue-t" hidden>
+  <h2 id="ed-sigue-t">Sigue donde te quedaste</h2>
+  <div class="ed-sigue-pasos"></div>
+  <p class="ed-sigue-mas"><a href="perfil.html">Mi perfil</a><a href="buscar.html">Buscar un tema</a></p>
+</section>
+<script>{hoy}
+(function(){{try{{if(!RAHoy.hayAvance())return;var D={datos},c=document.querySelector(".ed-sigue-pasos"),n=function(t,k,x){{var e=document.createElement(t);if(k)e.className=k;if(x)e.textContent=x;return e}};
+RAHoy.pasos(D[0],D[1]).slice(0,3).forEach(function(o,i){{var a=n("a",i?"ed-sigue-otro":"ed-sigue-1"),s=n("span"),q=n("i","",o.i);q.setAttribute("aria-hidden","true");a.href=o.u;s.appendChild(n("small","",o.k));s.appendChild(n("strong","",o.t));if(!i)s.appendChild(n("span","",o.d));a.appendChild(q);a.appendChild(s);if(!i)a.appendChild(n("b","ed-boton",o.b));c.appendChild(a)}});
+document.getElementById("ed-sigue").hidden=false}}catch(e){{}}}})();</script>
+"""
+
+
 def construir_perfil():
     """Página «Mi perfil»: carné, números de cada sección, insignias recientes, historial de avance, constancias
     y botón para borrar todo el progreso del teléfono con doble confirmación. Lo arma estaticos/perfil.js
     (con lo que expone logros.js) dentro de #perfil-app; usa logros.css para el carné."""
-    # Para «Qué puedes hacer hoy»: [slug, título, número de partes] de las clases de Inglés, en orden.
-    lecciones = [[l["slug"], l["titulo"], len(l.get("partes") or [])] for l in cargar_yaml("estudiar.yaml", {}).get("lecciones", []) if l.get("materia") == "ingles"]
+    lecciones = lecciones_hoy()
     contenido = f"""<link rel="stylesheet" href="logros.css?v={version("logros.css")}">
 <link rel="stylesheet" href="perfil.css?v={version("perfil.css")}">
 <section class="autor pf-cabeza">
@@ -2265,6 +2328,7 @@ def construir_perfil():
 <div id="perfil-app"><p class="nota-reco">Cargando tu perfil…</p></div>
 <noscript><p>Para ver tu perfil necesitas activar JavaScript.</p></noscript>
 <script>window.RAPF = {json.dumps({"lecciones": lecciones}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};</script>
+<script src="hoy.js?v={version("hoy.js")}" defer></script>
 <script src="perfil.js?v={version("perfil.js")}" defer></script>"""
     (SALIDA / "perfil.html").write_text(
         pagina("Mi perfil", contenido, "", "Mi perfil en Raíces y Alas: carné, insignias, historial de avance y constancias, con opción para borrar el progreso.", indexar=False),
@@ -2414,7 +2478,7 @@ def inicio_editorial(trabajos):
     credito_h = f'<figcaption>{credito_foto(heroe)}</figcaption>' if heroe else ""
     credito_s = f'<figcaption>{credito_foto(sobre)}</figcaption>' if sobre else ""
     return f"""<div class="ed-inicio">
-<section class="ed-heroe">
+{sigue_inicio()}<section class="ed-heroe">
   <div class="ed-heroe-texto">
     <p class="ed-kicker">Divulgación científica · Preparatoria y universidad</p>
     <h1><span>De las aulas</span> <span>al mundo</span></h1>

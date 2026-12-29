@@ -1,6 +1,14 @@
 # Registro de cambios (cambios.html). La publicación más reciente va arriba.
 # fecha: AAAA-MM-DD · pr: número del cambio en GitHub (sirve para revertirlo) · titulo · cambios: lo que nota quien usa el sitio.
 - fecha: 2026-12-29
+  pr: 86
+  titulo: Continuar desde la portada y Juegos más rápidos
+  cambios:
+    - Si ya estudiaste o jugaste en ese aparato, la portada te lleva a donde te quedaste. Si es tu primera visita, se ve igual que antes.
+    - La página de Juegos abre más rápido y gasta menos datos, porque cada juego se baja cuando lo abres.
+    - El menú de Juegos ya no se mueve mientras carga.
+    - Si un juego no se puede bajar, sale un aviso con el botón para intentar otra vez.
+- fecha: 2026-12-29
   pr: 85
   titulo: Rutas de Inglés y el porqué de cada error
   cambios:

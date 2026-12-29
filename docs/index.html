@@ -25,9 +25,9 @@
 <script>try{var a=JSON.parse(localStorage.getItem("ra-ajustes")||"{}"),h=document.documentElement;if(a.tema==="oscuro"||(a.tema==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("oscuro");if(a.letra)h.classList.add(a.letra==="xl"?"letra-xl":"letra-grande");if(a.contraste)h.classList.add("contraste");if(a.lectura)h.classList.add("lectura");if(a.facil)h.classList.add("facil");if(a.facil==="od")h.classList.add("facil-od");if(a.enlaces)h.classList.add("enlaces-sub");if(a.anim===false)h.classList.add("sin-anim");else if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))h.classList.add("anima")}catch(e){}</script>
 <meta name="google-site-verification" content="bdS-EKVueeHx8U-zgqc7ZQGAmSm0Ev49H56SNajXyBQ">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Raíces y Alas", "alternateName": "Raíces y Alas: de las aulas al mundo", "url": "https://raices-y-alas.github.io/", "inLanguage": "es-MX", "description": "Raíces y Alas: escritos, carteles y proyectos de ciencia hechos por alumnos de preparatoria y universidad en México, con material didáctico, juegos y convocatorias.", "potentialAction": {"@type": "SearchAction", "target": "https://raices-y-alas.github.io/buscar.html?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
-<link rel="stylesheet" href="estilos.css?v=cd814cdc">
+<link rel="stylesheet" href="estilos.css?v=98c78eb3">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="editorial.css?v=f3710845">
+<link rel="stylesheet" href="editorial.css?v=94051ce6">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -51,6 +51,54 @@
 <nav class="accesos" aria-label="Accesos directos"><a href="estudiar.html">Estudiar</a><a href="juegos.html">Juegos</a><a href="laboratorio.html">Laboratorio</a><a href="perfil.html">Mi perfil</a></nav>
 <main id="contenido" tabindex="-1">
 <div class="ed-inicio">
+<section id="ed-sigue" class="ed-sigue" aria-labelledby="ed-sigue-t" hidden>
+  <h2 id="ed-sigue-t">Sigue donde te quedaste</h2>
+  <div class="ed-sigue-pasos"></div>
+  <p class="ed-sigue-mas"><a href="perfil.html">Mi perfil</a><a href="buscar.html">Buscar un tema</a></p>
+</section>
+<script>window.RAHoy = (function () {
+  function lee(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function clave(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function clase() { var c = lee("ra-clase", null); return c && c.c && Date.now() - (c.t || 0) < 8 * 3600 * 1000 ? c : null; }
+  // ¿Ya usó el sitio para estudiar o jugar? Una visita sola no cuenta.
+  function hayAvance() {
+    var es = lee("ra-estudiar", {}) || {}, p = lee("ra-progreso", {}) || {};
+    return !!(clase() || p.total || Object.keys(es.leido || {}).some(function (k) { return (es.leido[k] || []).length; }) ||
+      Object.keys((lee("ra-rutas", {}) || {}).c || {}).length || (lee("rap-jugados", []) || []).length);
+  }
+  function pasos(L, juegos) {
+    var ops = [], es = lee("ra-estudiar", {}) || {}, leido = es.leido || {}, c = clase();
+    function suma(ico, tipo, titulo, texto, url, boton) { ops.push({ i: ico, k: tipo, t: titulo, d: texto, u: url, b: boton }); }
+    function faltan(l) { return l[2] - (leido[l[0]] || []).length; }
+    if (c) suma("🏫", "Tu clase", "Estás en la clase " + c.c, "Abre Juegos para ver la actividad que puso tu maestro.", "juegos.html", "Ir a mi clase");
+    // Repasar: errores del cuaderno que tocan hoy.
+    var cu = lee("ra-cuaderno", {}) || {}, hoy = clave(new Date()), pend = Object.keys(cu).filter(function (k) { return cu[k] && (cu[k].p || "0") <= hoy; }).length;
+    var repasa = pend ? ["🧠", "Repasar · 5 min", pend === 1 ? "Tienes 1 error por repasar" : "Tienes " + pend + " errores por repasar", "Son preguntas que fallaste y que hoy conviene volver a ver.", "juegos.html#repasa", "Repasar"] : null;
+    // Aprender: la clase empezada más reciente o la siguiente que no ha abierto.
+    var emp = L.filter(function (l) { return (leido[l[0]] || []).length && faltan(l) > 0; });
+    var act = emp.filter(function (l) { return l[0] === es.ult; })[0] || emp[emp.length - 1];
+    var hechas = L.filter(function (l) { return faltan(l) <= 0; }), sig = L[0];
+    if (hechas.length) { var u = L.indexOf(hechas[hechas.length - 1]); sig = L.slice(u + 1).concat(L).filter(function (l) { return faltan(l) > 0; })[0]; }
+    if (act) suma("📖", "Continuar aprendiendo", act[1], "Llevas " + (act[2] - faltan(act)) + " de " + act[2] + " partes.", "estudiar/" + act[0] + ".html#sigue", "Continuar");
+    // Repaso de una ruta de Inglés (estudiar/ruta.html): toca días después de aprobar su cierre.
+    var rd = lee("ra-rutas", {}) || {}, ru = rd.c || {}, rx = ru[rd.ult], rt = Object.keys(ru).filter(function (k) { return ru[k] && ru[k].toca && ru[k].toca <= hoy && (ru[k].rep || 0) < 2; });
+    if (rt.length) suma("🧭", "Repasar · 5 min", "Te toca el repaso de tu ruta del capítulo " + rt[0], "Son 10 preguntas para ver si todavía lo recuerdas.", "estudiar/ruta.html#cap-" + rt[0], "Repasar");
+    else if (rx && (rx.dx || rx.pr || rx.ci) && !(rx.ci && rx.ci.ok)) suma("🧭", "Continuar aprendiendo", "Sigue tu ruta del capítulo " + rd.ult, "Te falta aprobar la prueba de cierre.", "estudiar/ruta.html#cap-" + rd.ult, "Continuar");
+    if (repasa) suma.apply(null, repasa);
+    var uj = juegos && (lee("rap-jugados", []) || []).filter(function (x) { return juegos[x]; })[0];
+    if (uj) suma("🎮", "Tu último juego", juegos[uj], "Vuelve a jugar para mejorar tu resultado.", "juegos.html#" + uj, "Jugar");
+    if (!act && sig) suma("📖", "Aprender · 10 min", hechas.length ? "Sigue con: " + sig[1] : "Completa tu primera clase", hechas.length ? "Ya terminaste " + hechas.length + (hechas.length === 1 ? " clase." : " clases.") : sig[1] + ". Va en partes cortas y puedes parar cuando quieras.", "estudiar/" + sig[0] + ".html", hechas.length ? "Abrir la clase" : "Empezar");
+    // Aplicar: el reto de la semana la primera vez; después, usar el inglés en una situación.
+    var p = lee("ra-progreso", {}) || {};
+    if (!p.total) suma("🎮", "Aplicar · 3 min", "Haz tu primer reto", "Son 5 preguntas. Al terminar te sale tu constancia.", "juegos.html#reto", "Jugar");
+    else suma("🗣️", "Aplicar · 5 min", "Usa tu inglés en una situación", "Practica un diálogo de la vida real a tu nivel.", "situaciones.html", "Practicar");
+    return ops;
+  }
+  return { pasos: pasos, hayAvance: hayAvance, clase: clase };
+})();
+(function(){try{if(!RAHoy.hayAvance())return;var D=[[["ingles-cap-01-introduction","Capítulo 1 · Introduction: saludos, alfabeto, números y salón",14],["ingles-cap-02-school-days","Capítulo 2 · School Days: el verbo to be y tu información personal",13],["ingles-cap-03-people","Capítulo 3 · People: la familia, cómo es la gente y el presente simple",12],["ingles-cap-04-my-home","Capítulo 4 · My Home: la casa, there is y there are",11],["ingles-cap-05-food","Capítulo 5 · Let's Get Some Food: comida, precios y cantidades",12],["ingles-cap-06-warming-up","Capítulo 6 · Warming Up: ordinales, preguntas y pronombres",14],["ingles-cap-07-my-city","Capítulo 7 · My City: lugares, direcciones, la hora y las fechas",12],["ingles-cap-08-time-out","Capítulo 8 · Time Out: tiempo libre, rutinas, gustos y can",14],["ingles-cap-09-special-days","Capítulo 9 · Special Days: el clima, el presente continuo y las celebraciones",11],["ingles-cap-10-in-the-future","Capítulo 10 · In the Future: going to, comparativos y superlativos",12],["ingles-cap-11-hello-again","Capítulo 11 · Hello Again: repaso para subir de nivel",12],["ingles-cap-12-in-the-beginning","Capítulo 12 · In the Beginning: el pasado simple, was y were",14],["ingles-cap-13-at-school","Capítulo 13 · At School: preguntas en pasado, could, may y would",12],["ingles-cap-14-thats-life","Capítulo 14 · That's Life: etapas de la vida, used to y could",11],["ingles-cap-15-will-conditionals","Capítulo 15 · Will, condicionales y relativos (ampliación B1)",12],["ingles-cap-16-telling-stories","Capítulo 16 · Telling Stories: contar historias, peticiones y used to",11],["ingles-cap-17-habits","Capítulo 17 · Habits: comida, compras, medidas y cuantificadores",12],["ingles-cap-18-fact-or-fiction","Capítulo 18 · Fact or Fiction?: crimen, misterio y el pasado continuo",13],["ingles-cap-19-experiences","Capítulo 19 · Experiences: el presente perfecto",12],["ingles-cap-20-perfect-passive","Capítulo 20 · Tiempos perfectos y voz pasiva (ampliación B2)",10],["ingles-cap-21-hypothetical-reported","Capítulo 21 · Situaciones imaginarias y estilo indirecto (ampliación B2)",12],["ingles-cap-22-back-to-basics","Capítulo 22 · Back to Basics, the C1 Way: preguntas indirectas y question tags",12],["ingles-cap-23-thats-me","Capítulo 23 · That's Me: familias, apariencia, mine y may",12],["ingles-cap-24-science-matters","Capítulo 24 · Science Matters: el espacio, look y todos los futuros",12],["ingles-cap-25-problems-solutions","Capítulo 25 · Problems and Solutions: el teléfono, la salud y los modales",12],["ingles-cap-26-advanced-structures","Capítulo 26 · Estructuras avanzadas y escritura académica (ampliación C1)",11],["ingles-cap-27-precision-grammar","Capítulo 27 · Mastery I: gramática de precisión (C2)",10],["ingles-cap-28-style-register","Capítulo 28 · Mastery II: estilo, registro y modismos (C2)",10]],{"reto":"Reto de la semana","frase":"Phrasal verb y modismo del día","repaso":"Repaso de inglés","ruleta":"Ruleta del saber","gallina":"Gallina al otro lado","escuadron":"Escuadrón del saber","defensa":"Defensa de la Tierra","pesca":"Pesca de conceptos","liebre":"Corre, liebre","carrera":"Carrera de autos","tablero":"Raíces en Juego","duelo":"Duelo 1 contra 1","memorama":"Memorama","palabra":"Palabra secreta","sopa":"Sopa de letras","ordena":"Ordena la oración","escribe":"Escribe en inglés","muro":"Muro de pronunciación","conversa":"Conversa en equipo","pronuncia":"Pronuncia","cartas":"Reacción en cadena","papa":"Papa caliente","trivia":"Trivia en vivo","ahorcado":"Ahorcado científico","ecuacion":"Balancea la ecuación","clasifica":"Clasifica rápido","dictado":"Dictado en inglés","dibuja":"Pictionary científico","vof":"Verdadero o falso relámpago","habla":"Habla y gana"}],c=document.querySelector(".ed-sigue-pasos"),n=function(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x)e.textContent=x;return e};
+RAHoy.pasos(D[0],D[1]).slice(0,3).forEach(function(o,i){var a=n("a",i?"ed-sigue-otro":"ed-sigue-1"),s=n("span"),q=n("i","",o.i);q.setAttribute("aria-hidden","true");a.href=o.u;s.appendChild(n("small","",o.k));s.appendChild(n("strong","",o.t));if(!i)s.appendChild(n("span","",o.d));a.appendChild(q);a.appendChild(s);if(!i)a.appendChild(n("b","ed-boton",o.b));c.appendChild(a)});
+document.getElementById("ed-sigue").hidden=false}catch(e){}})();</script>
 <section class="ed-heroe">
   <div class="ed-heroe-texto">
     <p class="ed-kicker">Divulgación científica · Preparatoria y universidad</p>

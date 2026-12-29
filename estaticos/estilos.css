@@ -1515,3 +1515,15 @@ html.oscuro .avatar:not([style]) { color: var(--sobre-acento); }
 .segunda-nota { margin: .5rem 0 0; color: var(--suave); font-size: .92rem; } .segunda-pista, .segunda-fin { font-weight: 700; margin: .3rem 0 .8rem; }
 .segunda .quiz-pregunta:focus, .segunda-fin:focus { outline: none; }
 .para-repasar { text-align: left; margin: .6rem 0; } .para-repasar summary { cursor: pointer; font-weight: 800; min-height: 32px; }
+
+/* Juegos: «Abriendo el juego…» y el lugar de lo que dibuja juegos.js, para que el menú no brinque al llegar */
+.juego-abriendo { min-height: 100vh; margin: 0; padding: 30vh 1rem 0; text-align: center; font-weight: 700; color: var(--suave); }
+.juego-abriendo:not(:only-child) { min-height: 0; padding: 20vh 1rem 1rem; }
+#juegos-ajustes:empty { min-height: 122px; } #juegos-cuenta:empty { min-height: 51px; } #clase-barra:empty { min-height: 68px; }
+#juegos-tema:empty { min-height: 179px; } #juegos-libro:empty { min-height: 189px; } #juegos-filtros:empty { min-height: 320px; }
+#juegos-recientes:empty { min-height: 130px; }
+@media (min-width: 380px) { #juegos-ajustes:empty { min-height: 79px; } #juegos-tema:empty { min-height: 158px; } #juegos-filtros:empty { min-height: 279px; } }
+@media (min-width: 405px) { #juegos-libro:empty { min-height: 163px; } #juegos-filtros:empty { min-height: 237px; } }
+@media (min-width: 480px) { #juegos-cuenta:empty { min-height: 26px; } #clase-barra:empty { min-height: 42px; } #juegos-libro:empty { min-height: 141px; } }
+@media (min-width: 760px) { #juegos-ajustes:empty { min-height: 37px; } #juegos-filtros:empty { min-height: 196px; } }
+@media (min-width: 1000px) { #juegos-libro:empty { min-height: 120px; } }

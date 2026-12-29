@@ -43,7 +43,7 @@
   // ---------- Nombre ----------
   // Se guarda en ra-cartas-nombre (lo usan todos los juegos y las constancias); si está en clase, también en ra-clase.
   // presencia.js anota cada cambio en rap-nombres y el docente lo ve en el panel.
-  function claseActiva() { var c = lee("ra-clase", null); return c && c.c && Date.now() - (c.t || 0) < 8 * 36e5 ? c : null; }
+  var claseActiva = RAHoy.clase;
   function miNombre() { var cu = lee("ra-cuenta", null); if (cu && cu.n) return cu.n; var c = claseActiva(); return (c && c.n) || lee("ra-cartas-nombre", "") || ""; }
   function nombreHTML(editando) {
     var cu = lee("ra-cuenta", null), n = miNombre();
@@ -99,31 +99,10 @@
   }
 
   // ---------- Qué hacer hoy ----------
-  // Tres caminos opcionales (repasar, aprender y aplicar) según lo que ya hay guardado; con el perfil vacío también
+  // Tres caminos opcionales (repasar, aprender y aplicar) que arma hoy.js según lo que ya hay guardado; con el perfil vacío también
   // dice por dónde empezar. Lo primero de la lista sale en grande. window.RAPF.lecciones: [slug, título, partes].
   function hoyHTML() {
-    var ops = [], es = lee("ra-estudiar", {}) || {}, leido = es.leido || {}, L = (window.RAPF || {}).lecciones || [], c = claseActiva();
-    function suma(ico, tipo, titulo, texto, url, boton) { ops.push({ i: ico, k: tipo, t: titulo, d: texto, u: url, b: boton }); }
-    function faltan(l) { return l[2] - (leido[l[0]] || []).length; }
-    if (c) suma("🏫", "Tu clase", "Estás en la clase " + c.c, "Abre Juegos para ver la actividad que puso tu maestro.", "juegos.html", "Ir a mi clase");
-    // Repasar: errores del cuaderno que tocan hoy.
-    var cu = lee("ra-cuaderno", {}) || {}, hoy = clave(new Date()), pend = Object.keys(cu).filter(function (k) { return cu[k] && (cu[k].p || "0") <= hoy; }).length;
-    // Repaso de una ruta de Inglés (estudiar/ruta.html): toca días después de aprobar su cierre.
-    var ru = (lee("ra-rutas", {}) || {}).c || {}, rt = Object.keys(ru).filter(function (k) { return ru[k] && ru[k].toca && ru[k].toca <= hoy && (ru[k].rep || 0) < 2; });
-    if (rt.length) suma("🧭", "Repasar · 5 min", "Te toca el repaso de tu ruta del capítulo " + rt[0], "Son 10 preguntas para ver si todavía lo recuerdas.", "estudiar/ruta.html#cap-" + rt[0], "Repasar");
-    var repasa = pend ? ["🧠", "Repasar · 5 min", pend === 1 ? "Tienes 1 error por repasar" : "Tienes " + pend + " errores por repasar", "Son preguntas que fallaste y que hoy conviene volver a ver.", "juegos.html#repasa", "Repasar"] : null;
-    // Aprender: la clase empezada más reciente o la siguiente que no ha abierto.
-    var emp = L.filter(function (l) { return (leido[l[0]] || []).length && faltan(l) > 0; });
-    var act = emp.filter(function (l) { return l[0] === es.ult; })[0] || emp[emp.length - 1];
-    var hechas = L.filter(function (l) { return faltan(l) <= 0; }), sig = L[0];
-    if (hechas.length) { var u = L.indexOf(hechas[hechas.length - 1]); sig = L.slice(u + 1).concat(L).filter(function (l) { return faltan(l) > 0; })[0]; }
-    if (act) suma("📖", "Continuar aprendiendo", act[1], "Llevas " + (act[2] - faltan(act)) + " de " + act[2] + " partes.", "estudiar/" + act[0] + ".html#sigue", "Continuar");
-    if (repasa) suma.apply(null, repasa);
-    if (!act && sig) suma("📖", "Aprender · 10 min", hechas.length ? "Sigue con: " + sig[1] : "Completa tu primera clase", hechas.length ? "Ya terminaste " + hechas.length + (hechas.length === 1 ? " clase." : " clases.") : sig[1] + ". Va en partes cortas y puedes parar cuando quieras.", "estudiar/" + sig[0] + ".html", hechas.length ? "Abrir la clase" : "Empezar");
-    // Aplicar: el reto de la semana la primera vez; después, usar el inglés en una situación.
-    var p = lee("ra-progreso", {}) || {};
-    if (!p.total) suma("🎮", "Aplicar · 3 min", "Haz tu primer reto", "Son 5 preguntas. Al terminar te sale tu constancia.", "juegos.html#reto", "Jugar");
-    else suma("🗣️", "Aplicar · 5 min", "Usa tu inglés en una situación", "Practica un diálogo de la vida real a tu nivel.", "situaciones.html", "Practicar");
+    var ops = RAHoy.pasos((window.RAPF || {}).lecciones || []);
     return '<section class="pf-hoy" aria-labelledby="pf-hoy-t"><h2 id="pf-hoy-t">Qué puedes hacer hoy</h2>' + ops.slice(0, 3).map(function (o, i) {
       return '<a class="pf-paso' + (i ? "" : " primero") + '" href="' + BASE + o.u + '"><span class="pf-paso-ico" aria-hidden="true">' + o.i + '</span><span class="pf-paso-txt"><small>' + esc(o.k) + "</small><strong>" + esc(o.t) + "</strong><span>" + esc(o.d) + '</span></span><b class="pf-paso-b">' + esc(o.b) + " ›</b></a>";
     }).join("") + '<p class="nota-reco">Elige lo que quieras; nada es obligatorio.</p></section>';
