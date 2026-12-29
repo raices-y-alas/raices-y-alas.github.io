@@ -40,7 +40,7 @@ preguntas:
   - 1
   - There's no point (in) + -ing.
   - Gramática
-- - A house ___ the trees.
+- - A house ___ the trees. (entre muchos)
   - [between, among, beyond, within]
   - 1
   - Among for more than two.
@@ -56,23 +56,23 @@ preguntas:
   - Can for characteristic behavior.
   - Gramática
 - - Indirect form of «Where is the station?»
-  - ['Do you know where is the station?', 'Do you know where the station is?', 'Do you know where the station it is?', 'Do you know where does the station is?']
-  - 1
+  - ['Do you know where the station it is?', 'Do you know where does the station is?', 'Do you know where is the station?', 'Do you know where the station is?']
+  - 3
   - In indirect questions the word order is like a statement (subject + verb) and do/does/did disappear. Yes/no questions use if/whether.
   - Gramática
 - - Indirect form of «What time does the talk start?»
-  - ['Could you tell me what time does the talk start?', 'Could you tell me what time starts the talk?', 'Could you tell me what time the talk starts?', 'Could you tell me what time the talk does start?']
-  - 2
+  - ['Could you tell me what time starts the talk?', 'Could you tell me what time does the talk start?', 'Could you tell me what time the talk does start?', 'Could you tell me what time the talk starts?']
+  - 3
   - In indirect questions the word order is like a statement (subject + verb) and do/does/did disappear. Yes/no questions use if/whether.
   - Gramática
 - - Indirect form of «Is there a bank near here?»
-  - ['Do you know if is there a bank near here?', 'Do you know is there a bank near here?', 'Do you know if there is a bank near here?', 'Do you know there is a bank if near here?']
-  - 2
+  - ['Do you know if there is a bank near here?', 'Do you know there is a bank if near here?', 'Do you know is there a bank near here?', 'Do you know if is there a bank near here?']
+  - 0
   - In indirect questions the word order is like a statement (subject + verb) and do/does/did disappear. Yes/no questions use if/whether.
   - Gramática
 - - Indirect form of «How much does it cost?»
-  - ['Can you tell me how much it does cost?', 'Can you tell me how much does it cost?', 'Can you tell me how much costs it?', 'Can you tell me how much it costs?']
-  - 3
+  - ['Can you tell me how much costs it?', 'Can you tell me how much it costs?', 'Can you tell me how much does it cost?', 'Can you tell me how much it does cost?']
+  - 1
   - In indirect questions the word order is like a statement (subject + verb) and do/does/did disappear. Yes/no questions use if/whether.
   - Gramática
 - - Indirect form of «Did he arrive?»
@@ -81,498 +81,423 @@ preguntas:
   - In indirect questions the word order is like a statement (subject + verb) and do/does/did disappear. Yes/no questions use if/whether.
   - Gramática
 - - Indirect form of «Where does she live?»
-  - ['Do you know where she does lives?', 'Do you know where she lives?', 'Do you know where lives she?', 'Do you know where does she live?']
-  - 1
+  - ['Do you know where she does lives?', 'Do you know where lives she?', 'Do you know where she lives?', 'Do you know where does she live?']
+  - 2
   - In indirect questions the word order is like a statement (subject + verb) and do/does/did disappear. Yes/no questions use if/whether.
   - Gramática
 - - Indirect form of «Why is he angry?»
-  - [I'd like to know why does he is angry., I'd like to know why he angry is., I'd like to know why is he angry., I'd like to know why he is angry.]
-  - 3
+  - [I'd like to know why he angry is., I'd like to know why he is angry., I'd like to know why is he angry., I'd like to know why does he is angry.]
+  - 1
   - In indirect questions the word order is like a statement (subject + verb) and do/does/did disappear. Yes/no questions use if/whether.
   - Gramática
 - - Indirect form of «Can I park here?»
-  - ['Do you know if can I park here?', 'Do you know I can if park here?', 'Do you know can I park here?', 'Do you know if I can park here?']
-  - 3
+  - ['Do you know if I can park here?', 'Do you know can I park here?', 'Do you know I can if park here?', 'Do you know if can I park here?']
+  - 0
   - In indirect questions the word order is like a statement (subject + verb) and do/does/did disappear. Yes/no questions use if/whether.
   - Gramática
 - - She lives in Oslo, ___?
-  - [didn't they, does she, doesn't she, do they]
-  - 2
-  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
-  - Gramática
-- - You don't speak Spanish, ___?
-  - [don't you, do you, is she, aren't they]
+  - [does she, doesn't she, doesn't he, is she]
   - 1
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
-- - He went home, ___?
-  - [did he, amn't I, didn't he, don't you]
+- - You don't speak Spanish, ___?
+  - [aren't they, doesn't he, do you, don't you]
   - 2
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
+- - He went home, ___?
+  - [did he, didn't he, aren't they, don't you]
+  - 1
+  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
+  - Gramática
 - - She has finished, ___?
-  - [hasn't she, didn't they, won't you, has she]
-  - 0
+  - [amn't I, hasn't she, has she, doesn't he]
+  - 1
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
 - - You won't tell anyone, ___?
-  - [will you, do they, won't you, amn't I]
+  - [will you, don't you, aren't they, won't you]
   - 0
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
 - - They can swim, ___?
-  - [aren't they, can they, can't they, is she]
-  - 2
-  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
-  - Gramática
-- - It isn't cold, ___?
-  - [isn't it, is it, won't you, aren't they]
-  - 1
-  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
-  - Gramática
-- - Nobody came, ___?
-  - [aren't they, did they, is she, didn't they]
-  - 1
-  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
-  - Gramática
-- - Open the door, ___?
-  - [doesn't he, isn't it, will you, is she]
-  - 2
-  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
-  - Gramática
-- - We should leave, ___?
-  - [won't you, doesn't he, should we, shouldn't we]
+  - [don't you, can they, won't you, can't they]
   - 3
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
+- - It isn't cold, ___?
+  - [is it, do they, isn't it, didn't they]
+  - 0
+  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
+  - Gramática
+- - Nobody came, ___?
+  - [isn't it, don't you, did they, didn't they]
+  - 2
+  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
+  - Gramática
+- - Open the door, ___?
+  - [do they, will you, doesn't he, isn't it]
+  - 1
+  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
+  - Gramática
+- - We should leave, ___?
+  - [shouldn't we, should we, do they, isn't it]
+  - 0
+  - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
+  - Gramática
 - - He's never been here, ___?
-  - [didn't they, hasn't he, has he, is she]
+  - [hasn't he, aren't they, has he, is she]
   - 2
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
 - - They were late, ___?
-  - [amn't I, do they, weren't they, were they]
-  - 2
+  - [weren't they, isn't it, do they, were they]
+  - 0
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
 - - You'd like some tea, ___?
-  - [doesn't he, wouldn't you, would you, do they]
-  - 1
+  - [would you, do they, didn't they, wouldn't you]
+  - 3
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
 - - Ana can't drive, ___?
-  - [can't she, amn't I, doesn't he, can she]
-  - 3
+  - [can't she, isn't it, can she, aren't they]
+  - 2
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
 - - Your parents work here, ___?
-  - [amn't I, don't they, isn't it, do they]
-  - 1
+  - [doesn't he, do they, isn't it, don't they]
+  - 3
   - 'Question tags: positive sentence → negative tag and vice versa, with the same auxiliary. I''m → aren''t I; Let''s → shall we; nobody → they.'
   - Gramática
-- - How do you call a person from Spain?
-  - [a Spanian, a Spanish, a Spainer, a Spaniard]
+- - What do you call a person from Spain?
+  - [a Spainer, a Spanish, a Spanian, a Spaniard]
   - 3
   - a person from Spain = a Spaniard.
   - Vocabulario
-- - How do you call a person from the Netherlands?
-  - [a Dutch person, a Dutchian, a Netherlander man, a Hollandish]
-  - 0
+- - What do you call a person from the Netherlands?
+  - [a Netherlander man, a Dutch person, a Dutchian, a Hollandish]
+  - 1
   - a person from the Netherlands = a Dutch person.
   - Vocabulario
-- - How do you call a person from Switzerland?
-  - [a Switzerlander, a Swiss person, a Swissian, a Switzish]
-  - 1
+- - What do you call a person from Switzerland?
+  - [a Swiss person, a Switzerlander, a Switzish, a Swissian]
+  - 0
   - a person from Switzerland = a Swiss person.
   - Vocabulario
-- - How do you call a person from Norway?
-  - [a Norwayer, a Norwegian, a Norwayan, a Norse-ish]
+- - What do you call a person from Norway?
+  - [a Norwayer, a Norwegian, a Norse-ish, a Norwayan]
   - 1
   - a person from Norway = a Norwegian.
   - Vocabulario
-- - How do you call a person from Peru?
+- - What do you call a person from Peru?
   - [a Peruan, a Peruish, a Perunian, a Peruvian]
   - 3
   - a person from Peru = a Peruvian.
   - Vocabulario
-- - How do you call a person from the Philippines?
+- - What do you call a person from the Philippines?
   - [a Filipino, a Philippinian, a Philippish, a Philippine-an]
   - 0
   - a person from the Philippines = a Filipino.
   - Vocabulario
-- - How do you call a person from the UK?
-  - [a Britainer, a British person, a Brittish, an Unitedian]
-  - 1
+- - What do you call a person from the UK?
+  - [an Unitedian, a Brittish, a British person, a Britainer]
+  - 2
   - a person from the UK = a British person.
   - Vocabulario
-- - How do you call a person from Thailand?
-  - [a Thai, a Thaiian, a Thailander, a Thailish]
-  - 0
+- - What do you call a person from Thailand?
+  - [a Thailander, a Thailish, a Thaiian, a Thai]
+  - 3
   - a person from Thailand = a Thai.
   - Vocabulario
-- - How do you call a person from Denmark?
-  - [a Dane, a Denmarker, a Danish, a Denmarkian]
-  - 0
+- - What do you call a person from Denmark?
+  - [a Danish, a Denmarker, a Denmarkian, a Dane]
+  - 3
   - a person from Denmark = a Dane.
   - Vocabulario
-- - How do you call a person from Iceland?
-  - [an Icelandish, an Icelander, an Icelandian, an Icelandese]
-  - 1
+- - What do you call a person from Iceland?
+  - [an Icelandese, an Icelandish, an Icelander, an Icelandian]
+  - 2
   - a person from Iceland = an Icelander.
   - Vocabulario
 - - 'Complete: A house ___ the trees. (entre muchos)'
-  - [opposite, throughout, alongside, among]
-  - 3
-  - among.
+  - [alongside, within, among, beneath]
+  - 2
+  - among = in the middle of many things; between = with two.
   - Gramática
 - - 'Complete: Sit ___ Ana and Luis. (entre dos)'
-  - [among, opposite, throughout, between]
-  - 3
-  - between.
+  - [throughout, alongside, between, beneath]
+  - 2
+  - between = with two people or things; among = with many.
   - Gramática
 - - 'Complete: The bank is ___ the park. (enfrente)'
-  - [beneath, opposite, among, throughout]
-  - 1
-  - opposite.
+  - [among, within, between, opposite]
+  - 3
+  - opposite = on the other side, face to face.
   - Gramática
 - - 'Complete: The path runs ___ the river.'
-  - [beneath, among, opposite, alongside]
-  - 3
-  - alongside.
+  - [opposite, throughout, alongside, beyond]
+  - 2
+  - alongside = next to something, all along it.
   - Gramática
 - - 'Complete: The keys were ___ the papers. (debajo)'
-  - [beneath, within, among, beyond]
-  - 0
-  - beneath.
+  - [opposite, beneath, beyond, among]
+  - 1
+  - beneath = under, covered by something.
   - Gramática
 - - 'Complete: Results ___ 24 hours. (dentro de)'
-  - [opposite, within, beyond, throughout]
-  - 1
-  - within.
+  - [among, beyond, within, between]
+  - 2
+  - within = before that time ends (dentro de un plazo).
   - Gramática
 - - 'Complete: There''s a village ___ the mountains. (más allá)'
-  - [within, beyond, throughout, between]
-  - 1
-  - beyond.
+  - [throughout, within, among, beyond]
+  - 3
+  - beyond = on the far side of (más allá de).
   - Gramática
 - - 'Complete: It rained ___ the night. (toda)'
-  - [throughout, beyond, within, among]
+  - [throughout, within, opposite, alongside]
   - 0
-  - throughout.
+  - throughout = during all of it, from start to end.
   - Gramática
 - - 'Complete: There''s no point ___.'
-  - [argue, to argue, for argue, arguing]
+  - [to argue, for argue, argue, arguing]
   - 3
   - no point + -ing; no need + to; be bound to; seem/appear + to be; whether = if.
   - Gramática
 - - 'Complete: There''s no need ___.'
-  - [to shout, shout, shouting, for shout]
-  - 0
+  - [shout, shouting, for shout, to shout]
+  - 3
   - no point + -ing; no need + to; be bound to; seem/appear + to be; whether = if.
   - Gramática
 - - 'Complete: It''s bound ___ rain.'
-  - [for, to, at, with]
-  - 1
+  - [for, with, at, to]
+  - 3
   - no point + -ing; no need + to; be bound to; seem/appear + to be; whether = if.
   - Gramática
 - - 'Complete: There seems ___ a problem.'
-  - [be, to be, that is, being]
-  - 1
+  - [to be, that is, be, being]
+  - 0
   - no point + -ing; no need + to; be bound to; seem/appear + to be; whether = if.
   - Gramática
 - - 'Complete: She appears ___ happy.'
-  - [that is, being, be, to be]
-  - 3
+  - [to be, being, be, that is]
+  - 0
   - no point + -ing; no need + to; be bound to; seem/appear + to be; whether = if.
   - Gramática
 - - 'Complete: Do you know ___ there will be translation?'
-  - [that, weather, what, whether]
-  - 3
+  - [that, whether, weather, what]
+  - 1
   - no point + -ing; no need + to; be bound to; seem/appear + to be; whether = if.
   - Gramática
-- - Ana has finished, ___?
-  - [has she, hasn't it, hasn't she, don't she]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Your parents aren't tired, ___?
-  - [aren't they, don't they, are it, are they]
-  - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
 - - Ms. López is tired, ___?
-  - [don't she, is she, isn't she, isn't it]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - The kids didn't go home, ___?
-  - [don't they, didn't they, did it, did they]
+  - [isn't it, is she, don't she, isn't she]
   - 3
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Your parents won't come, ___?
-  - [will they, don't they, won't they, will it]
+- - Mr. Ruiz didn't go home, ___?
+  - [don't he, did he, didn't he, did it]
+  - 1
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - The kids won't come, ___?
+  - [won't they, will it, will they, don't they]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - The kids have finished, ___?
+  - [haven't it, have they, haven't they, don't they]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Luis isn't tired, ___?
+  - [don't he, isn't he, is it, is he]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Luis doesn't live here, ___?
+  - [does he, doesn't he, don't he, does it]
+  - 0
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Luis hasn't finished, ___?
+  - [don't he, has he, has it, hasn't he]
+  - 1
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - You are tired, ___?
+  - [don't you, aren't it, are you, aren't you]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Your parents live here, ___?
+  - [don't it, isn't they, do they, don't they]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Ms. López didn't go home, ___?
+  - [don't she, didn't she, did she, did it]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - You aren't tired, ___?
+  - [aren't you, are you, are it, don't you]
+  - 1
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Luis went home, ___?
+  - [did he, didn't it, didn't he, don't he]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Your parents weren't late, ___?
+  - [were they, were it, don't they, weren't they]
+  - 0
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Luis can't swim, ___?
+  - [can he, don't he, can't he, can it]
   - 0
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
 - - Luis didn't go home, ___?
-  - [didn't he, don't he, did he, did it]
+  - [don't he, didn't he, did he, did it]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Ana isn't tired, ___?
+  - [isn't she, is she, don't she, is it]
+  - 1
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Luis lives here, ___?
+  - [doesn't it, doesn't he, don't he, does he]
+  - 1
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - You didn't go home, ___?
+  - [don't you, didn't you, did you, did it]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Ana lives here, ___?
+  - [don't she, doesn't it, does she, doesn't she]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Your parents didn't go home, ___?
+  - [did it, didn't they, did they, don't they]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Ms. López went home, ___?
+  - [didn't it, don't she, didn't she, did she]
   - 2
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
 - - Mr. Ruiz can't swim, ___?
-  - [don't he, can he, can it, can't he]
+  - [don't he, can he, can't he, can it]
   - 1
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Your parents didn't go home, ___?
-  - [didn't they, don't they, did they, did it]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Your parents can't swim, ___?
-  - [can't they, can it, don't they, can they]
+- - Ms. López will come, ___?
+  - [will she, don't she, won't it, won't she]
   - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - You will come, ___?
-  - [don't you, won't you, won't it, will you]
-  - 1
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Ms. López lives here, ___?
-  - [doesn't it, does she, doesn't she, don't she]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - The kids will come, ___?
-  - [don't they, will they, won't it, won't they]
-  - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Ana went home, ___?
-  - [did she, don't she, didn't it, didn't she]
-  - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - The kids have finished, ___?
-  - [haven't they, haven't it, don't they, have they]
-  - 0
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Luis isn't tired, ___?
-  - [is he, is it, don't he, isn't he]
-  - 0
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - The kids aren't tired, ___?
-  - [aren't they, are it, don't they, are they]
-  - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Ms. López won't come, ___?
-  - [will she, don't she, won't she, will it]
-  - 0
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Luis has finished, ___?
-  - [hasn't it, hasn't he, has he, don't he]
-  - 1
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - You were late, ___?
-  - [weren't it, weren't you, don't you, were you]
-  - 1
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Ana can't swim, ___?
-  - [can she, don't she, can't she, can it]
-  - 0
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Your parents haven't finished, ___?
-  - [have they, have it, don't they, haven't they]
-  - 0
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - The kids went home, ___?
-  - [didn't they, did they, didn't it, don't they]
-  - 0
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
 - - The kids haven't finished, ___?
-  - [have they, have it, don't they, haven't they]
-  - 0
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Luis will come, ___?
-  - [will he, won't it, won't he, don't he]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - You went home, ___?
-  - [don't you, didn't it, did you, didn't you]
-  - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Ana didn't go home, ___?
-  - [didn't she, did she, don't she, did it]
+  - [have it, have they, don't they, haven't they]
   - 1
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Ana isn't tired, ___?
-  - [is it, is she, don't she, isn't she]
-  - 1
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Ana doesn't live here, ___?
-  - [doesn't she, does it, don't she, does she]
+- - Ana is tired, ___?
+  - [don't she, is she, isn't it, isn't she]
   - 3
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Mr. Ruiz lives here, ___?
-  - [doesn't he, doesn't it, does he, don't he]
+- - Your parents have finished, ___?
+  - [haven't they, don't they, have they, haven't it]
   - 0
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - The kids are tired, ___?
-  - [are they, aren't they, don't they, aren't it]
+- - Ms. López won't come, ___?
+  - [won't she, will she, will it, don't she]
   - 1
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Your parents weren't late, ___?
-  - [were they, weren't they, were it, don't they]
-  - 0
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Mr. Ruiz won't come, ___?
-  - [won't he, will it, will he, don't he]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Ana was late, ___?
-  - [wasn't it, don't she, wasn't she, was she]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - You don't live here, ___?
-  - [do it, don't you, isn't you, do you]
-  - 3
+- - Ana won't come, ___?
+  - [don't she, will she, won't she, will it]
+  - 1
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
 - - Ana hasn't finished, ___?
-  - [has it, don't she, has she, hasn't she]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - You didn't go home, ___?
-  - [did it, don't you, didn't you, did you]
+  - [hasn't she, don't she, has it, has she]
   - 3
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Mr. Ruiz is tired, ___?
-  - [isn't he, don't he, is he, isn't it]
+- - Mr. Ruiz wasn't late, ___?
+  - [was he, wasn't he, was it, don't he]
   - 0
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - You weren't late, ___?
-  - [weren't you, were it, don't you, were you]
-  - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - The kids won't come, ___?
-  - [won't they, don't they, will it, will they]
-  - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - You can't swim, ___?
-  - [can you, can it, can't you, don't you]
-  - 0
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Ms. López isn't tired, ___?
-  - [is it, don't she, is she, isn't she]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Mr. Ruiz will come, ___?
-  - [will he, won't it, won't he, don't he]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - The kids were late, ___?
-  - [don't they, were they, weren't they, weren't it]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - You haven't finished, ___?
-  - [have it, have you, don't you, haven't you]
+- - Ana went home, ___?
+  - [didn't it, didn't she, don't she, did she]
   - 1
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Ms. López didn't go home, ___?
-  - [did it, didn't she, don't she, did she]
-  - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Mr. Ruiz hasn't finished, ___?
-  - [has he, don't he, has it, hasn't he]
+- - Ms. López was late, ___?
+  - [wasn't she, don't she, was she, wasn't it]
   - 0
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Ana will come, ___?
-  - [will she, won't it, won't she, don't she]
-  - 2
+- - Luis won't come, ___?
+  - [will he, won't he, will it, don't he]
+  - 0
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
 - - The kids live here, ___?
-  - [don't they, do they, isn't they, don't it]
-  - 0
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - You have finished, ___?
-  - [haven't it, haven't you, don't you, have you]
+  - [do they, don't they, don't it, isn't they]
   - 1
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Mr. Ruiz can swim, ___?
-  - [don't he, can he, can't he, can't it]
-  - 2
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Your parents went home, ___?
-  - [did they, didn't it, don't they, didn't they]
-  - 3
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Luis lives here, ___?
-  - [doesn't it, doesn't he, does he, don't he]
-  - 1
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Your parents are tired, ___?
-  - [don't they, aren't they, aren't it, are they]
-  - 1
-  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
-  - Gramática
-- - Mr. Ruiz was late, ___?
-  - [was he, don't he, wasn't it, wasn't he]
-  - 3
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
 - - Mr. Ruiz went home, ___?
-  - [didn't it, didn't he, don't he, did he]
+  - [did he, didn't it, don't he, didn't he]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Luis was late, ___?
+  - [don't he, was he, wasn't it, wasn't he]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Your parents can't swim, ___?
+  - [can it, can they, can't they, don't they]
   - 1
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Ms. López wasn't late, ___?
-  - [wasn't she, was she, don't she, was it]
+- - You won't come, ___?
+  - [will it, won't you, don't you, will you]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Your parents are tired, ___?
+  - [aren't they, are they, don't they, aren't it]
+  - 0
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Ana can swim, ___?
+  - [can't it, can't she, can she, don't she]
   - 1
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Ms. López can swim, ___?
-  - [can she, can't she, can't it, don't she]
+- - Luis can swim, ___?
+  - [can't it, can't he, don't he, can he]
   - 1
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Your parents won't come, ___?
+  - [will they, don't they, will it, won't they]
+  - 0
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
 - - Ms. López doesn't live here, ___?
@@ -580,114 +505,189 @@ preguntas:
   - 3
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Luis wasn't late, ___?
-  - [was it, don't he, wasn't he, was he]
+- - You don't live here, ___?
+  - [do you, do it, don't you, isn't you]
+  - 0
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Ms. López has finished, ___?
+  - [has she, hasn't she, hasn't it, don't she]
+  - 1
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Your parents haven't finished, ___?
+  - [have it, have they, don't they, haven't they]
+  - 1
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Your parents were late, ___?
+  - [don't they, were they, weren't it, weren't they]
   - 3
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
-- - Luis can't swim, ___?
-  - [can it, can he, can't he, don't he]
+- - The kids are tired, ___?
+  - [are they, aren't it, don't they, aren't they]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Luis will come, ___?
+  - [will he, won't it, won't he, don't he]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - You haven't finished, ___?
+  - [haven't you, don't you, have it, have you]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - You can swim, ___?
+  - [don't you, can you, can't you, can't it]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Ms. López isn't tired, ___?
+  - [don't she, isn't she, is it, is she]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Mr. Ruiz isn't tired, ___?
+  - [is he, don't he, isn't he, is it]
+  - 0
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Mr. Ruiz was late, ___?
+  - [was he, don't he, wasn't he, wasn't it]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Luis has finished, ___?
+  - [don't he, hasn't he, hasn't it, has he]
   - 1
   - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
   - Gramática
+- - The kids were late, ___?
+  - [were they, don't they, weren't they, weren't it]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - You weren't late, ___?
+  - [weren't you, were it, don't you, were you]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Ana has finished, ___?
+  - [don't she, hasn't she, hasn't it, has she]
+  - 1
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - Your parents went home, ___?
+  - [didn't it, did they, didn't they, don't they]
+  - 2
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
+- - You live here, ___?
+  - [isn't you, do you, don't it, don't you]
+  - 3
+  - 'Question tag: same auxiliary, opposite polarity, and a pronoun.'
+  - Gramática
 - - Indirect question for «Where does she live?»
-  - ['Can you tell me where she lives?', 'Can you tell me where she does live?', 'Can you tell me where lives she?', 'Can you tell me where does she live?']
-  - 0
+  - ['Can you tell me where does she live?', 'Can you tell me where lives she?', 'Can you tell me where she does live?', 'Can you tell me where she lives?']
+  - 3
   - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
   - Gramática
 - - Indirect question for «What do they want?»
-  - ['Can you tell me what do they want?', 'Can you tell me what want they?', 'Can you tell me what they want?', 'Can you tell me what they do want?']
-  - 2
-  - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
-  - Gramática
-- - Indirect question for «When did he arrive?»
-  - ['Can you tell me when arrived he?', 'Can you tell me when he arrived?', 'Can you tell me when did he arrive?', 'Can you tell me when he did arrive?']
-  - 1
-  - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
-  - Gramática
-- - Indirect question for «Why does he work?»
-  - ['Can you tell me why he works?', 'Can you tell me why works he?', 'Can you tell me why he does work?', 'Can you tell me why does he work?']
+  - ['Can you tell me what they want?', 'Can you tell me what they do want?', 'Can you tell me what want they?', 'Can you tell me what do they want?']
   - 0
   - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
   - Gramática
+- - Indirect question for «When did he arrive?»
+  - ['Can you tell me when he arrived?', 'Can you tell me when he did arrive?', 'Can you tell me when arrived he?', 'Can you tell me when did he arrive?']
+  - 0
+  - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
+  - Gramática
+- - Indirect question for «Why does he work?»
+  - ['Can you tell me why does he work?', 'Can you tell me why he does work?', 'Can you tell me why works he?', 'Can you tell me why he works?']
+  - 3
+  - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
+  - Gramática
 - - Indirect question for «How did they travel?»
-  - ['Can you tell me how they traveled?', 'Can you tell me how they did travel?', 'Can you tell me how traveled they?', 'Can you tell me how did they travel?']
+  - ['Can you tell me how they traveled?', 'Can you tell me how traveled they?', 'Can you tell me how did they travel?', 'Can you tell me how they did travel?']
   - 0
   - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
   - Gramática
 - - Indirect question for «What time does the store open?»
-  - ['Can you tell me what time opens the store?', 'Can you tell me what time the store does open?', 'Can you tell me what time does the store open?', 'Can you tell me what time the store opens?']
-  - 3
+  - ['Can you tell me what time the store does open?', 'Can you tell me what time the store opens?', 'Can you tell me what time does the store open?', 'Can you tell me what time opens the store?']
+  - 1
   - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
   - Gramática
 - - Indirect question for «Where did you buy it?»
-  - ['Can you tell me where did you buy it?', 'Can you tell me where bought it you?', 'Can you tell me where you did buy it?', 'Can you tell me where you bought it?']
-  - 3
+  - ['Can you tell me where you did buy it?', 'Can you tell me where you bought it?', 'Can you tell me where bought it you?', 'Can you tell me where did you buy it?']
+  - 1
   - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
   - Gramática
 - - Indirect question for «How much does it cost?»
-  - ['Can you tell me how much it does cost?', 'Can you tell me how much it costs?', 'Can you tell me how much costs it?', 'Can you tell me how much does it cost?']
-  - 1
+  - ['Can you tell me how much it costs?', 'Can you tell me how much costs it?', 'Can you tell me how much does it cost?', 'Can you tell me how much it does cost?']
+  - 0
   - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
   - Gramática
 - - Indirect question for «Who did she call?»
-  - ['Can you tell me who she did call?', 'Can you tell me who did she call?', 'Can you tell me who called she?', 'Can you tell me who she called?']
-  - 3
+  - ['Can you tell me who she called?', 'Can you tell me who she did call?', 'Can you tell me who called she?', 'Can you tell me who did she call?']
+  - 0
   - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
   - Gramática
 - - Indirect question for «Which bus do I take?»
-  - ['Can you tell me which bus I do take?', 'Can you tell me which bus do I take?', 'Can you tell me which bus take I?', 'Can you tell me which bus I take?']
-  - 3
+  - ['Can you tell me which bus I take?', 'Can you tell me which bus do I take?', 'Can you tell me which bus I do take?', 'Can you tell me which bus take I?']
+  - 0
   - 'Indirect questions: wh-word + subject + verb, without do/does/did.'
   - Gramática
 - - Which sentence has the correct word order?
-  - [could you tell what me time the starts talk, could you tell what me the time talk starts, could you tell what time me talk the starts, could you tell me what time the talk starts]
-  - 3
-  - 'Could you tell me what time the talk starts. Pregunta indirecta: orden de afirmación, sin does.'
+  - [could you tell me what time the talk starts, could me you tell what time the starts talk, could you me tell what the time talk starts, could tell you me what the time talk starts]
+  - 0
+  - 'Could you tell me what time the talk starts? Pregunta indirecta: orden de afirmación, sin does.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [do where know you the station is, do know you where station is the, do know you the where station is, do you know where the station is]
-  - 3
-  - 'Do you know where the station is. En la pregunta indirecta el verbo va al final: is.'
+  - [do you where the know is station, do you know the where is station, do you know where the station is, do know you the station where is]
+  - 2
+  - 'Do you know where the station is? En la pregunta indirecta el verbo va al final: is.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [you speak don't do Spanish you, you don't speak Spanish do you, you speak don't do you Spanish, you don't Spanish speak you do]
-  - 1
+  - [you Spanish speak don't do you, you don't do Spanish speak you, you speak Spanish don't you do, you don't speak Spanish do you]
+  - 3
   - 'You don''t speak Spanish, do you. Question tag: negativo + tag afirmativo.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [she lives in Oslo doesn't she, she in doesn't lives Oslo she, she in lives Oslo she doesn't, she lives Oslo she in doesn't]
-  - 0
+  - [she in Oslo lives she doesn't, she lives in Oslo doesn't she, she in doesn't lives Oslo she, she in lives she Oslo doesn't]
+  - 1
   - She lives in Oslo, doesn't she. Afirmativo + tag negativo.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [there seems be to problem a, there to seems a be problem, there to seems a problem be, there seems to be a problem]
-  - 3
+  - [there to seems a be problem, there seems to be a problem, there be seems a to problem, there to seems be problem a]
+  - 1
   - 'There seems to be a problem. There seems to be: parece haber.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [there's no shout to need, there's need no shout to, there's no need to shout, there's to need no shout]
-  - 2
+  - [there's no shout to need, there's to no shout need, there's need no shout to, there's no need to shout]
+  - 3
   - 'There''s no need to shout. There''s no need to: no hace falta.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [the runs path the alongside river, the alongside path runs river the, the path the runs river alongside, the path runs alongside the river]
-  - 3
+  - [the path runs alongside the river, the runs the path alongside river, the runs path the alongside river, the path alongside river runs the]
+  - 0
   - 'The path runs alongside the river. Alongside: a lo largo de.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [winters here get can cold very, winters can get here cold very, winters here very get can cold, winters here can get very cold]
-  - 3
+  - [winters here get can cold very, winters here can get very cold, winters can here very cold get, winters can here very get cold]
+  - 1
   - Winters here can get very cold. Can para una posibilidad teórica.
   - Oraciones
 - - 'Past simple of «manage»:'
-  - [managed, manages, manageing, manageeed]
+  - [managed, manages, manageing, manageed]
   - 0
   - manage → managed → managed (regular).
   - Verbos
 - - 'Past participle of «manage»:'
-  - [managed, manages, manage, manageing]
-  - 0
+  - [manageing, manages, managed, manage]
+  - 2
   - manage → managed → managed.
   - Verbos
 - - «managed» is the past of…
@@ -696,122 +696,122 @@ preguntas:
   - manage → managed.
   - Verbos
 - - '-ing form of «manage»:'
-  - [managing, manageing, manageeing, manages]
-  - 0
+  - [manageing, manageeing, manages, managing]
+  - 3
   - manage → managing.
   - Verbos
 - - '«manage» with he/she/it:'
-  - [manages, manage, manageies, managees]
-  - 0
+  - [managees, manageies, manages, manage]
+  - 2
   - he/she/it manages.
   - Verbos
 - - 'Past simple of «wonder»:'
-  - [wonderd, wondering, wonders, wondered]
+  - [wondering, wonders, wonderd, wondered]
   - 3
   - wonder → wondered → wondered (regular).
   - Verbos
 - - 'Past participle of «wonder»:'
-  - [wondering, wonderd, wonder, wondered]
-  - 3
+  - [wondered, wondering, wonder, wonderen]
+  - 0
   - wonder → wondered → wondered.
   - Verbos
 - - «wondered» is the past of…
-  - [appear, manage, seem, wonder]
+  - [seem, appear, manage, wonder]
   - 3
   - wonder → wondered.
   - Verbos
 - - '-ing form of «wonder»:'
-  - [wondering, wonderring, wondereing, wonders]
-  - 0
+  - [wondereing, wonders, wonderring, wondering]
+  - 3
   - wonder → wondering.
   - Verbos
 - - '«wonder» with he/she/it:'
-  - [wonder, wonders, wonderies, wonderes]
-  - 1
+  - [wonders, wonderes, wonder, wonderies]
+  - 0
   - he/she/it wonders.
   - Verbos
 - - 'Past simple of «seem»:'
-  - [seemed, seemmed, seeming, seems]
-  - 0
+  - [seems, seemd, seemed, seemmed]
+  - 2
   - seem → seemed → seemed (regular).
   - Verbos
 - - 'Past participle of «seem»:'
-  - [seem, seemed, seeming, seemd]
-  - 1
+  - [seemmed, seemen, seemed, seems]
+  - 2
   - seem → seemed → seemed.
   - Verbos
 - - «seemed» is the past of…
-  - [wonder, appear, seem, manage]
+  - [appear, manage, seem, wonder]
   - 2
   - seem → seemed.
   - Verbos
 - - What does the verb «seem» mean?
-  - [arreglárselas, parecer, correr, dormir]
+  - [dormir, parecer, cocinar, correr]
   - 1
   - seem = parecer.
   - Verbos
 - - '-ing form of «seem»:'
-  - [seemeing, seemming, seems, seeming]
+  - [seemming, seemeing, seems, seeming]
   - 3
   - seem → seeming.
   - Verbos
 - - '«seem» with he/she/it:'
-  - [seemies, seem, seemes, seems]
-  - 3
+  - [seems, seemies, seemes, seem]
+  - 0
   - he/she/it seems.
   - Verbos
 - - 'Past simple of «appear»:'
-  - [appearred, appeared, appears, appearing]
-  - 1
+  - [appear, appeard, appeared, appears]
+  - 2
   - appear → appeared → appeared (regular).
   - Verbos
 - - 'Past participle of «appear»:'
-  - [appearen, appeard, appear, appeared]
-  - 3
+  - [appeared, appeard, appearing, appear]
+  - 0
   - appear → appeared → appeared.
   - Verbos
 - - «appeared» is the past of…
-  - [manage, appear, wonder, seem]
+  - [seem, appear, wonder, manage]
   - 1
   - appear → appeared.
   - Verbos
 - - What does the verb «appear» mean?
-  - [cocinar, nadar, parecer, arreglárselas]
+  - [nadar, dormir, parecer, cocinar]
   - 2
   - appear = parecer.
   - Verbos
 - - '-ing form of «appear»:'
-  - [appearring, appearing, appeareing, appears]
-  - 1
+  - [appeareing, appearring, appears, appearing]
+  - 3
   - appear → appearing.
   - Verbos
 - - '«appear» with he/she/it:'
-  - [appear, appears, appeares, appearies]
+  - [appeares, appears, appear, appearies]
   - 1
   - he/she/it appears.
   - Verbos
 - - What does «Spaniard» mean?
-  - [entre (varios), un español, le dijo, desaliñado]
+  - [desaliñado, un español, entre (varios), le dijo]
   - 1
   - Spaniard = un español.
   - Vocabulario
 - - How do you say «un español» in English?
-  - [Spaniard, helmet, satellite, telescope]
-  - 0
+  - [helmet, telescope, satellite, Spaniard]
+  - 3
   - un español = Spaniard.
   - Vocabulario
 - - Which word is spelled correctly? (un español)
-  - [Spaniard, spanirad, spanaard, speniard]
-  - 0
+  - [spaniord, Spaniard, spaniadr, sponiard]
+  - 1
   - Se escribe Spaniard.
   - Ortografía
 - - Which letter is missing? sp_niard (un español)
-  - [a, e, y, l]
-  - 0
+  - [l, a, e, y]
+  - 1
   - Se escribe spaniard.
   - Ortografía
 - - What does «Dutch» mean?
-  - [ojalá, neerlandés, consejo, a lo largo de]
+  - [a lo largo de, neerlandés, consejo, ojalá]
   - 1
   - Dutch = neerlandés.
   - Vocabulario
@@ -821,28 +821,28 @@ preguntas:
   - neerlandés = Dutch.
   - Vocabulario
 - - Which word is spelled correctly? (neerlandés)
-  - [datch, ducth, dutsh, Dutch]
+  - [datch, duttch, dtuch, Dutch]
   - 3
   - Se escribe Dutch.
   - Ortografía
 - - Which letter is missing? dut_h (neerlandés)
-  - [u, c, s, e]
+  - [s, c, e, u]
   - 1
   - Se escribe dutch.
   - Ortografía
 - - What does «Swiss» mean?
-  - [suizo, de ellos, galaxia, casco]
+  - [suizo, galaxia, de ellos, casco]
   - 0
   - Swiss = suizo.
   - Vocabulario
 - - How do you say «suizo» in English?
-  - [warn, Norwegian, Swiss, promise]
+  - [Norwegian, promise, Swiss, warn]
   - 2
   - suizo = Swiss.
   - Vocabulario
 - - Which word is spelled correctly? (suizo)
-  - [swyss, swwiss, Swiss, swuss]
-  - 2
+  - [swyss, Swiss, cwiss, swess]
+  - 1
   - Se escribe Swiss.
   - Ortografía
 - - Which letter is missing? s_iss (suizo)
@@ -851,323 +851,313 @@ preguntas:
   - Se escribe swiss.
   - Ortografía
 - - What does «Norwegian» mean?
-  - [noruego, telescopio, un español, a lo largo de]
+  - [noruego, a lo largo de, telescopio, un español]
   - 0
   - Norwegian = noruego.
   - Vocabulario
 - - How do you say «noruego» in English?
-  - [belt, Norwegian, already, no point]
-  - 1
+  - [no point, belt, already, Norwegian]
+  - 3
   - noruego = Norwegian.
   - Vocabulario
 - - Which word is spelled correctly? (noruego)
-  - [norwigian, norewgian, Norwegian, norwegain]
-  - 2
+  - [norwegien, norwegina, nurwegian, Norwegian]
+  - 3
   - Se escribe Norwegian.
   - Ortografía
 - - Which letter is missing? no_wegian (noruego)
-  - [l, r, k, f]
+  - [k, r, l, f]
   - 1
   - Se escribe norwegian.
   - Ortografía
 - - What does «Peruvian» mean?
-  - [de ella, peruano, lotería, nave espacial]
-  - 1
+  - [de ella, nave espacial, lotería, peruano]
+  - 3
   - Peruvian = peruano.
   - Vocabulario
 - - How do you say «peruano» in English?
-  - [scarf, planet, Spaniard, Peruvian]
+  - [scarf, Spaniard, planet, Peruvian]
   - 3
   - peruano = Peruvian.
   - Vocabulario
 - - Which word is spelled correctly? (peruano)
-  - [preuvian, peruvina, Peruvian, peruvain]
-  - 2
+  - [perruvian, poruvian, peruvina, Peruvian]
+  - 3
   - Se escribe Peruvian.
   - Ortografía
 - - Which letter is missing? peru_ian (peruano)
-  - [c, v, s, t]
-  - 1
+  - [c, s, t, v]
+  - 3
   - Se escribe peruvian.
   - Ortografía
-- - What does «Filipino» mean?
-  - [filipino, cojín, enfrente de, ya]
-  - 0
-  - Filipino = filipino.
-  - Vocabulario
-- - How do you say «filipino» in English?
-  - [Peruvian, Filipino, silk, satellite]
-  - 1
-  - filipino = Filipino.
-  - Vocabulario
 - - Which word is spelled correctly? (filipino)
-  - [Filipino, filupino, falipino, fulipino]
-  - 0
+  - [filipano, Filipino, fiilpino, filupino]
+  - 1
   - Se escribe Filipino.
   - Ortografía
-- - Which letter is missing? f_lipino (filipino)
-  - [i, m, g, v]
+- - Which letter is missing? filipi_o (filipino)
+  - [n, h, e, r]
   - 0
   - Se escribe filipino.
   - Ortografía
 - - What does «British» mean?
-  - [filipino, británico, recordar a alguien, lana]
-  - 1
+  - [de ellos, más allá de, pulsera, británico]
+  - 3
   - British = británico.
   - Vocabulario
 - - How do you say «británico» in English?
-  - [invitation, twins, British, mission]
+  - [helmet, cushion, British, alongside]
   - 2
   - británico = British.
   - Vocabulario
 - - Which word is spelled correctly? (británico)
-  - [British, vritish, britsih, birtish]
-  - 0
+  - [birtish, brittish, bratish, British]
+  - 3
   - Se escribe British.
   - Ortografía
-- - Which letter is missing? britis_ (británico)
-  - [e, c, p, h]
+- - Which letter is missing? brit_sh (británico)
+  - [d, f, p, i]
   - 3
   - Se escribe british.
   - Ortografía
 - - What does «delegate» mean?
-  - [de madera, delegado, florero, invitación]
-  - 1
+  - [delegado, para cuando, mío, florero]
+  - 0
   - delegate = delegado.
   - Vocabulario
 - - How do you say «delegado» in English?
-  - [wish, mine, delegate, admit]
-  - 2
+  - [delegate, warn, Swiss, tickets]
+  - 0
   - delegado = delegate.
   - Vocabulario
 - - Which word is spelled correctly? (delegado)
-  - [delegaet, delegate, deelgate, delegute]
-  - 1
+  - [delagate, delegat, delegate, delogate]
+  - 2
   - Se escribe delegate.
   - Ortografía
-- - Which letter is missing? dele_ate (delegado)
-  - [g, i, r, c]
+- - Which letter is missing? delega_e (delegado)
+  - [t, p, n, g]
   - 0
   - Se escribe delegate.
   - Ortografía
 - - What does «entrance» mean?
-  - [agujero negro, quejarse, entrada, casco]
-  - 2
+  - [entrada, debajo de, gravedad, dijo]
+  - 0
   - entrance = entrada.
   - Vocabulario
 - - How do you say «entrada» in English?
-  - [comet, made in, entrance, wool]
-  - 2
+  - [hers, drawer, mission, entrance]
+  - 3
   - entrada = entrance.
   - Vocabulario
 - - Which word is spelled correctly? (entrada)
-  - [entarnce, entrance, entranec, entranc]
-  - 1
+  - [entrannce, entranc, entarnce, entrance]
+  - 3
   - Se escribe entrance.
   - Ortografía
-- - Which letter is missing? entran_e (entrada)
-  - [b, f, c, e]
-  - 2
+- - Which letter is missing? e_trance (entrada)
+  - [g, d, w, n]
+  - 3
   - Se escribe entrance.
   - Ortografía
 - - What does «hall» mean?
-  - [salón, año luz, asteroide, familia política]
+  - [salón, misión, tripulación, deseo]
   - 0
   - hall = salón.
   - Vocabulario
 - - How do you say «salón» in English?
-  - [hall, ponytail, gravity, star]
-  - 0
+  - [moon, hall, invitation, lottery]
+  - 1
   - salón = hall.
   - Vocabulario
 - - Which word is spelled correctly? (salón)
-  - [hal, hlal, holl, hall]
-  - 3
+  - [hall, hlal, hal, holl]
+  - 0
   - Se escribe hall.
   - Ortografía
-- - Which letter is missing? ha_l (salón)
-  - [s, d, l, w]
-  - 2
+- - Which letter is missing? hal_ (salón)
+  - [d, l, g, a]
+  - 1
   - Se escribe hall.
   - Ortografía
 - - What does «opposite» mean?
-  - [debajo de, bufanda, enfrente de, florero]
+  - [hermanastro, cola de caballo, enfrente de, junta]
   - 2
   - opposite = enfrente de.
   - Vocabulario
 - - How do you say «enfrente de» in English?
-  - [spaceship, already, opposite, if only]
-  - 2
+  - [freckles, opposite, tie, cotton]
+  - 1
   - enfrente de = opposite.
   - Vocabulario
 - - Which word is spelled correctly? (enfrente de)
-  - [oppusite, opposyte, opopsite, opposite]
+  - [oppossite, opposit, opposate, opposite]
   - 3
   - Se escribe opposite.
   - Ortografía
 - - Which letter is missing? opposit_ (enfrente de)
-  - [y, r, v, e]
+  - [t, o, m, e]
   - 3
   - Se escribe opposite.
   - Ortografía
 - - What does «alongside» mean?
-  - [a lo largo de, salón, florero, satélite]
-  - 0
+  - [por todo, a lo largo de, ya, hermanastro]
+  - 1
   - alongside = a lo largo de.
   - Vocabulario
 - - How do you say «a lo largo de» in English?
-  - [wrinkles, blanket, alongside, built]
-  - 2
+  - [kettle, Swiss, satellite, alongside]
+  - 3
   - a lo largo de = alongside.
   - Vocabulario
 - - Which word is spelled correctly? (a lo largo de)
-  - [alonggside, alongside, alonngside, alnogside]
+  - [alongsside, alongside, alengside, alongsyde]
   - 1
   - Se escribe alongside.
   - Ortografía
-- - Which letter is missing? alongsi_e (a lo largo de)
-  - [d, y, v, t]
-  - 0
+- - Which letter is missing? alongsid_ (a lo largo de)
+  - [n, f, e, y]
+  - 2
   - Se escribe alongside.
   - Ortografía
 - - What does «beneath» mean?
-  - [sistema solar, debajo de, estación, de ellos]
+  - [lanzamiento, debajo de, suizo, enfrente de]
   - 1
   - beneath = debajo de.
   - Vocabulario
 - - How do you say «debajo de» in English?
-  - [beneath, launch, vase, entrance]
-  - 0
+  - [told, beneath, hall, said]
+  - 1
   - debajo de = beneath.
   - Vocabulario
 - - Which word is spelled correctly? (debajo de)
-  - [beneatth, beneath, benneath, benoath]
+  - [beneith, beneath, buneath, bneeath]
   - 1
   - Se escribe beneath.
   - Ortografía
-- - Which letter is missing? beneat_ (debajo de)
-  - [i, k, h, c]
-  - 2
+- - Which letter is missing? b_neath (debajo de)
+  - [e, v, h, i]
+  - 0
   - Se escribe beneath.
   - Ortografía
 - - What does «among» mean?
-  - [enfrente de, un español, asteroide, entre (varios)]
-  - 3
+  - [entre (varios), cometa, arrepentimiento, aterrizaje]
+  - 0
   - among = entre (varios).
   - Vocabulario
 - - How do you say «entre (varios)» in English?
-  - [among, cotton, theirs, bridge]
+  - [among, Spaniard, if only, in-laws]
   - 0
   - entre (varios) = among.
   - Vocabulario
 - - Which word is spelled correctly? (entre (varios))
-  - [among, aomng, amogn, amonng]
-  - 0
+  - [aming, among, aomng, amung]
+  - 1
   - Se escribe among.
   - Ortografía
-- - Which letter is missing? am_ng (entre (varios))
-  - [m, k, o, i]
-  - 2
+- - Which letter is missing? amo_g (entre (varios))
+  - [m, b, w, n]
+  - 3
   - Se escribe among.
   - Ortografía
 - - What does «within» mean?
-  - [británico, dentro de, lana, resultados]
-  - 1
+  - [nave espacial, hermanastro, debajo de, dentro de]
+  - 3
   - within = dentro de.
   - Vocabulario
 - - How do you say «dentro de» in English?
-  - [within, alongside, invitation, beyond]
-  - 0
+  - [mine, within, launch, told]
+  - 1
   - dentro de = within.
   - Vocabulario
 - - Which word is spelled correctly? (dentro de)
-  - [withen, wythin, withhin, within]
-  - 3
+  - [within, withan, wathin, witihn]
+  - 0
   - Se escribe within.
   - Ortografía
-- - Which letter is missing? wit_in (dentro de)
-  - [e, h, c, r]
-  - 1
+- - Which letter is missing? with_n (dentro de)
+  - [t, m, i, f]
+  - 2
   - Se escribe within.
   - Ortografía
 - - What does «beyond» mean?
-  - [seguro que, más allá de, tren, reparado]
-  - 1
+  - [mecánico, ojalá, más allá de, telescopio]
+  - 2
   - beyond = más allá de.
   - Vocabulario
 - - How do you say «más allá de» in English?
-  - [beyond, mine, light-year, Peruvian]
+  - [beyond, belt, regret, bound to]
   - 0
   - más allá de = beyond.
   - Vocabulario
 - - Which word is spelled correctly? (más allá de)
-  - [beyund, beyyond, beyonnd, beyond]
-  - 3
+  - [beyond, biyond, byeond, beoynd]
+  - 0
   - Se escribe beyond.
   - Ortografía
-- - Which letter is missing? be_ond (más allá de)
-  - [d, n, y, c]
-  - 2
+- - Which letter is missing? beyo_d (más allá de)
+  - [a, n, f, l]
+  - 1
   - Se escribe beyond.
   - Ortografía
 - - What does «throughout» mean?
-  - [por todo, deseo, reparado, arrugas]
-  - 0
+  - [desaliñado, a lo largo de, por todo, cola de caballo]
+  - 2
   - throughout = por todo.
   - Vocabulario
 - - How do you say «por todo» in English?
-  - [throughout, among, no point, wool]
-  - 0
+  - [warn, throughout, satellite, complain]
+  - 1
   - por todo = throughout.
   - Vocabulario
 - - Which word is spelled correctly? (por todo)
-  - [throughoot, thraughout, throeghout, throughout]
-  - 3
+  - [throughoit, throughout, thorughout, throghout]
+  - 1
   - Se escribe throughout.
   - Ortografía
 - - Which letter is missing? th_oughout (por todo)
-  - [e, k, p, r]
+  - [m, y, i, r]
   - 3
   - Se escribe throughout.
   - Ortografía
 - - What does «whether» mean?
-  - [delegado, año luz, de ella, si (condicional)]
-  - 3
+  - [filipino, luna, si (condicional), delegado]
+  - 2
   - whether = si (condicional).
   - Vocabulario
 - - How do you say «si (condicional)» in English?
-  - [half-sister, belt, whether, if only]
-  - 2
+  - [planet, whether, built, refuse]
+  - 1
   - si (condicional) = whether.
   - Vocabulario
 - - Which word is spelled correctly? (si (condicional))
-  - [whethir, wehther, whethur, whether]
-  - 3
-  - Se escribe whether.
-  - Ortografía
-- - Which letter is missing? whe_her (si (condicional))
-  - [t, e, f, g]
+  - [whether, whethir, whethor, whethar]
   - 0
   - Se escribe whether.
   - Ortografía
+- - Which letter is missing? wh_ther (si (condicional))
+  - [f, e, a, n]
+  - 1
+  - Se escribe whether.
+  - Ortografía
 - - What does «bound to» mean?
-  - [debajo de, mecánico, bufanda, seguro que]
-  - 3
+  - [seguro que, de ellos, agujero negro, por todo]
+  - 0
   - bound to = seguro que.
   - Vocabulario
 - - How do you say «seguro que» in English?
-  - [gravity, bridge, Dutch, bound to]
-  - 3
+  - [bound to, complain, meeting, cushion]
+  - 0
   - seguro que = bound to.
   - Vocabulario
 - - What does «no point» mean?
-  - [aterrizaje, no tiene caso, año luz, agujero negro]
+  - [hecho en, no tiene caso, dentro de, debajo de]
   - 1
   - no point = no tiene caso.
   - Vocabulario
 - - How do you say «no tiene caso» in English?
-  - [satellite, astronaut, bound to, no point]
-  - 3
+  - [Swiss, whether, no point, vase]
+  - 2
   - no tiene caso = no point.
   - Vocabulario
 vof:
@@ -1181,14 +1171,14 @@ vof:
 - ['Could you tell me where does she live? is correct.', false, 'Could you tell me where she lives?']
 - [Be able to can be used in tenses where can doesn't exist., true, I'll be able to help tomorrow.]
 - ['Nobody called, did they? uses they for nobody.', true, Tags with nobody use they.]
-- ['«They were late, weren''t they?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
-- ['«You''d like some tea, wouldn''t you?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
-- ['«It isn''t cold, is it?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
-- ['«You don''t speak Spanish, do you?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
-- ['«You''re from Mexico, aren''t you?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
-- ['«She lives in Oslo, doesn''t she?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
-- ['«He went home, didn''t he?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
 - ['«We should leave, shouldn''t we?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
+- ['«They were late, weren''t they?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
+- ['«You don''t speak Spanish, do you?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
+- ['«Nobody came, did they?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
+- ['«It isn''t cold, is it?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
+- ['«You''d like some tea, wouldn''t you?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
+- ['«They can swim, can''t they?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
+- ['«I''m right, aren''t I?» has the correct tag.', true, 'Same auxiliary, opposite polarity.']
 - ['«I''m right, amn''t I?» is standard English.', false, 'aren''t I?']
 - ['«Do you know where is the station?» is correct.', false, 'Do you know where the station is?']
 - [Among is used for more than two things., true, between two; among many.]
@@ -1203,38 +1193,40 @@ vof:
 - [The past of «seem» is «seemed»., true, seem → seemed.]
 - [The past participle of «seem» is «seemed»., true, seem → seemed → seemed.]
 - [«appear» is a regular verb., true, 'appear → appeared: regular, termina en -ed.']
-- [The past of «appear» is «appearing»., false, Es appeared.]
+- [The past of «appear» is «appear»., false, Es appeared.]
 - [The past participle of «appear» is «appeared»., true, appear → appeared → appeared.]
 - [«Spaniard» means «un español»., true, Spaniard = un español.]
-- [«Dutch» means «pecas»., false, Dutch significa neerlandés.]
+- [«Dutch» means «florero»., false, Dutch significa neerlandés.]
 - [«Swiss» means «suizo»., true, Swiss = suizo.]
-- [«Norwegian» means «casco»., false, Norwegian significa noruego.]
+- [«Norwegian» means «trenzas»., false, Norwegian significa noruego.]
 - [«Peruvian» means «peruano»., true, Peruvian = peruano.]
-- [«Filipino» means «suizo»., false, Filipino significa filipino.]
+- [«Filipino» means «cohete»., false, Filipino significa filipino.]
 - [«British» means «británico»., true, British = británico.]
-- [«delegate» means «consejo»., false, delegate significa delegado.]
+- [«delegate» means «cometa»., false, delegate significa delegado.]
 - [«entrance» means «entrada»., true, entrance = entrada.]
-- [«hall» means «familia política»., false, hall significa salón.]
+- [«hall» means «galaxia»., false, hall significa salón.]
 - [«opposite» means «enfrente de»., true, opposite = enfrente de.]
-- [«alongside» means «misión»., false, alongside significa a lo largo de.]
+- [«alongside» means «explicar»., false, alongside significa a lo largo de.]
 - [«beneath» means «debajo de»., true, beneath = debajo de.]
-- [«among» means «hecho en»., false, among significa entre (varios).]
+- [«among» means «sistema solar»., false, among significa entre (varios).]
 - [«within» means «dentro de»., true, within = dentro de.]
-- [«beyond» means «sistema solar»., false, beyond significa más allá de.]
+- [«beyond» means «universo»., false, beyond significa más allá de.]
 - [«throughout» means «por todo»., true, throughout = por todo.]
-- [«whether» means «junta»., false, whether significa si (condicional).]
+- [«whether» means «recordar a alguien»., false, whether significa si (condicional).]
 - [«bound to» means «seguro que»., true, bound to = seguro que.]
-- [«no point» means «prometer»., false, no point significa no tiene caso.]
-- ['This sentence has the correct word order: «could you tell what time me talk the starts».', false, 'Lo correcto es: Could you tell me what time the talk starts.']
+- [«no point» means «resultados»., false, no point significa no tiene caso.]
+- ['This sentence has the correct word order: «could tell you me what the time talk starts».', false, 'Lo correcto es: Could you tell me what time the talk starts?']
 - ['This sentence has the correct word order: «Could you tell me what time the talk starts».', true, 'Pregunta indirecta: orden de afirmación, sin does.']
-- ['This sentence has the correct word order: «do know you the where station is».', false, 'Lo correcto es: Do you know where the station is.']
+- ['This sentence has the correct word order: «do you where the know is station».', false, 'Lo correcto es: Do you know where the station is?']
 - ['This sentence has the correct word order: «Do you know where the station is».', true, 'En la pregunta indirecta el verbo va al final: is.']
-- ['This sentence has the correct word order: «you speak don''t do Spanish you».', false, 'Lo correcto es: You don''t speak Spanish, do you.']
+- ['This sentence has the correct word order: «you speak Spanish don''t you do».', false, 'Lo correcto es: You don''t speak Spanish, do you.']
 - ['This sentence has the correct word order: «You don''t speak Spanish, do you».', true, 'Question tag: negativo + tag afirmativo.']
-- ['This sentence has the correct word order: «she in lives Oslo she doesn''t».', false, 'Lo correcto es: She lives in Oslo, doesn''t she.']
+- ['This sentence has the correct word order: «she in Oslo lives she doesn''t».', false, 'Lo correcto es: She lives in Oslo, doesn''t she.']
 - ['This sentence has the correct word order: «She lives in Oslo, doesn''t she».', true, Afirmativo + tag negativo.]
-- ['This sentence has the correct word order: «there to seems a problem be».', false, 'Lo correcto es: There seems to be a problem.']
+- ['This sentence has the correct word order: «there to seems be problem a».', false, 'Lo correcto es: There seems to be a problem.']
 - ['This sentence has the correct word order: «There seems to be a problem».', true, 'There seems to be: parece haber.']
-- ['This sentence has the correct word order: «there''s need no shout to».', false, 'Lo correcto es: There''s no need to shout.']
+- ['This sentence has the correct word order: «there''s no shout to need».', false, 'Lo correcto es: There''s no need to shout.']
 - ['This sentence has the correct word order: «There''s no need to shout».', true, 'There''s no need to: no hace falta.']
-- ['This sentence has the correct word order: «the alongside path runs river the».', false, 'Lo correcto es: The path runs alongside the river.']
+- ['This sentence has the correct word order: «the runs path the alongside river».', false, 'Lo correcto es: The path runs alongside the river.']
+- ['This sentence has the correct word order: «The path runs alongside the river».', true, 'Alongside: a lo largo de.']
+- ['This sentence has the correct word order: «winters here get can cold very».', false, 'Lo correcto es: Winters here can get very cold.']

@@ -67,6 +67,9 @@ def raiz_es(t):
 def mc(p, correcta, malas, e, t):
     """Pregunta de opción múltiple. correcta va primero; se revuelven al guardar."""
     malas = [m for m in dict.fromkeys(malas) if m != correcta]
+    creibles = [m for m in malas if not re.search(r"([a-z])\1\1", str(m))]  # «addded» no engaña a nadie
+    if len(creibles) >= 3:
+        malas = creibles
     if len(malas) < 3:
         return None
     return {"p": p, "o": [correcta] + malas[:3], "e": e, "t": t}
@@ -101,7 +104,7 @@ def faltas(w, rnd):
                     out.add(lw[:i] + v + lw[i + 1:])
     if lw.endswith("e"):
         out.add(lw[:-1])
-    out = [x for x in out if x != lw and x.isalpha() and not es_palabra(x) and abs(len(x) - len(lw)) <= 1]
+    out = [x for x in sorted(out) if x != lw and x.isalpha() and not es_palabra(x) and abs(len(x) - len(lw)) <= 1]
     rnd.shuffle(out)
     # Primero las que se parecen más (un solo cambio de las reglas comunes).
     return out
@@ -119,14 +122,20 @@ def pasado_regular(b):
 
 
 def variantes_pasado(b):
-    s = {b + "ed", b + "d", b + b[-1] + "ed", b, b + "s", b + "ing"}
+    s = {b + "ed", b + "d", b, b + "s", b + "ing"}
+    if b[-1] not in "el":  # travelled también es correcto; leaveeed no engaña a nadie
+        s.add(b + b[-1] + "ed")
     if b.endswith("y"):
         s.add(b[:-1] + "ied")
         s.add(b + "ed")
     if b.endswith("e"):
         s.add(b + "ed")
         s.add(b[:-1] + "ed")
-    return [x for x in s if x.isalpha() or " " in x]
+    return sorted(x for x in s if (x.isalpha() or " " in x) and "eee" not in x)
+
+
+# Verbos cuyo pasado también vale como participio: no se usa como opción incorrecta.
+PASADO_TAMBIEN_PARTICIPIO = {"get", "show", "prove", "sew"}
 
 
 def es_regular(v):
@@ -163,10 +172,11 @@ def vocabulario(c, n, rnd, vecinos):
 
     for v in V:
         en, es = v[0], v[1]
-        q = mc(L(n, f"¿Qué significa «{en}»?", f"What does «{en}» mean?"), es, malas_es(v), f"{en} = {es}.", "Vocabulario")
+        igual = en.lower() == es.lower()  # «taxi», «laptop»: preguntar su traducción regala la respuesta
+        q = None if igual else mc(L(n, f"¿Qué significa «{en}»?", f"What does «{en}» mean?"), es, malas_es(v), f"{en} = {es}.", "Vocabulario")
         if q:
             out.append(q)
-        q = mc(L(n, f"¿Cómo se dice «{es}» en inglés?", f"How do you say «{es}» in English?"), en, malas_en(v), f"{es} = {en}.", "Vocabulario")
+        q = None if igual else mc(L(n, f"¿Cómo se dice «{es}» en inglés?", f"How do you say «{es}» in English?"), en, malas_en(v), f"{es} = {en}.", "Vocabulario")
         if q:
             out.append(q)
         if len(v) > 2 and v[2]:
@@ -221,11 +231,11 @@ def verbos(c, n, rnd):
         q = mc(L(n, f"Pasado de «{base}»:", f"Past simple of «{base}»:"), pas, mal_p, f"{base} → {pas} → {par}" + (" (regular)." if reg else " (irregular)."), "Verbos")
         if q:
             out.append(q)
-        mal_pp = [frase_verbo(v, x) for x in variantes_pasado(b1)] + ([pas] if pas != par else [])
+        mal_pp = [frase_verbo(v, x) for x in variantes_pasado(b1)] + ([pas] if pas != par and b1 not in PASADO_TAMBIEN_PARTICIPIO else [])
         mal_pp = [x for x in mal_pp if x != par]
         if b1 not in ("be",):
             extra = frase_verbo(v, b1 + "en")
-            if extra != par:
+            if extra != par and "eee" not in extra:
                 mal_pp.append(extra)
         rnd.shuffle(mal_pp)
         q = mc(L(n, f"Participio de «{base}»:", f"Past participle of «{base}»:"), par, mal_pp, f"{base} → {pas} → {par}.", "Verbos")
@@ -250,12 +260,12 @@ def verbos(c, n, rnd):
         if b1 != "be":
             from gramatica import ing as _ing, tercera as _ter
             ok = frase_verbo(v, _ing(b1))
-            malas = [frase_verbo(v, x) for x in {b1 + "ing", b1 + b1[-1] + "ing", (b1[:-1] + "ing") if b1.endswith("e") else b1 + "eing", b1 + "s"} if frase_verbo(v, x) != ok]
+            malas = [frase_verbo(v, x) for x in sorted({b1 + "ing", b1 + b1[-1] + "ing" if b1[-1] != "l" else b1 + "s", (b1[:-1] + "ing") if b1.endswith("e") else b1 + "eing", b1 + "s", b1 + "ed" if b1[-1] == "l" else b1 + "s"}) if "eee" not in x and frase_verbo(v, x) != ok]
             q = mc(L(n, f"Forma -ing de «{base}»:", f"-ing form of «{base}»:"), ok, malas, f"{base} → {ok}.", "Verbos")
             if q:
                 out.append(q)
             ok = frase_verbo(v, _ter(b1))
-            malas = [frase_verbo(v, x) for x in {b1 + "s", b1 + "es", b1[:-1] + "ies" if b1.endswith("y") else b1 + "ies", b1} if frase_verbo(v, x) != ok]
+            malas = [frase_verbo(v, x) for x in sorted({b1 + "s", b1 + "es", b1[:-1] + "ies" if b1.endswith("y") else b1 + "ies", b1}) if "eee" not in x and frase_verbo(v, x) != ok]
             q = mc(L(n, f"«{base}» con he/she/it:", f"«{base}» with he/she/it:"), ok, malas, f"he/she/it {ok}.", "Verbos")
             if q:
                 out.append(q)
@@ -301,8 +311,33 @@ def baraja_oracion(ws, rnd):
             continue
         if any(x.lower() in ADV for x in ws) and len(ws) < 5:
             continue
+        if cambio_de_and(ws, w) or " ".join(w) in TAMBIEN_VALE:
+            continue
         return w
     return None
+
+
+PREGUNTA = AUX - {"had", "may"} | {"what", "where", "who", "whose", "which", "when", "why", "how", "what's", "where's", "who's"}
+NO_PREGUNTA = {"Which shoes? The black ones", "What I need is a long vacation"}
+# Desórdenes que también se pueden decir en inglés.
+TAMBIEN_VALE = {"did you email the read"}
+
+
+def con_signo(s):
+    """La oración con su signo final: «?» si es pregunta."""
+    es_preg = s not in NO_PREGUNTA and (s.split()[0].lower() in PREGUNTA or s == "May I come in")
+    return s + ("?" if es_preg else ".")
+
+
+def cambio_de_and(a, b):
+    """¿b solo intercambia lo que une and / or? (danced and sang = sang and danced)."""
+    for i, x in enumerate(a):
+        if x in ("and", "or") and 0 < i < len(a) - 1:
+            c = a[:]
+            c[i - 1], c[i + 1] = c[i + 1], c[i - 1]
+            if c == b:
+                return True
+    return False
 
 
 def minuscula(w, primera):
@@ -329,12 +364,13 @@ def oraciones(c, n, rnd):
                 malas.add(" ".join(b))
             if len(malas) >= 3:
                 break
-        malas = list(malas)
-        q = mc(L(n, "¿Cuál oración está en el orden correcto?", "Which sentence has the correct word order?"), correcta, malas, f"{o[0]}. {o[1]}", "Oraciones")
+        malas = sorted(malas)
+        rnd.shuffle(malas)
+        q = mc(L(n, "¿Cuál oración está en el orden correcto?", "Which sentence has the correct word order?"), correcta, malas, f"{con_signo(o[0])} {o[1]}", "Oraciones")
         if q:
             out.append(q)
         if malas:
-            vfs.append(vf(L(n, f"Esta oración está bien ordenada: «{malas[0]}».", f"This sentence has the correct word order: «{malas[0]}»."), False, f"Lo correcto es: {o[0]}."))
+            vfs.append(vf(L(n, f"Esta oración está bien ordenada: «{malas[0]}».", f"This sentence has the correct word order: «{malas[0]}»."), False, f"Lo correcto es: {con_signo(o[0])}"))
             vfs.append(vf(L(n, f"Esta oración está bien ordenada: «{o[0]}».", f"This sentence has the correct word order: «{o[0]}»."), True, o[1]))
     return out, vfs
 

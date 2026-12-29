@@ -988,6 +988,16 @@ def preguntas_ingles():
     return rutas
 
 
+def sentidos_ingles():
+    """Vocabulario y verbos de los 28 capítulos en docs/preguntas/sentidos.json: estaticos/porque.js los usa para decir
+    qué significa la opción que eligió el alumno (en Estudiar y en Rutas; Juegos ya los trae). Devuelve la dirección."""
+    libro = cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])
+    texto = json.dumps([{"v": [v[:2] for v in c.get("vocab") or []], "vb": [v[:4] for v in c.get("verbos") or []]} for c in libro], ensure_ascii=False, separators=(",", ":"))
+    (SALIDA / "preguntas").mkdir(exist_ok=True)
+    (SALIDA / "preguntas" / "sentidos.json").write_text(texto, encoding="utf-8")
+    return f"preguntas/sentidos.json?v={hashlib.md5(texto.encode()).hexdigest()[:8]}"
+
+
 def cargar_situaciones():
     """Las 300 situaciones en inglés: las de contenido/situaciones.yaml más las de contenido/situaciones/<temática>.txt
     (formato compacto, herramientas/situaciones/compacto.py). Devuelve (temas, lista) en el orden de las temáticas
@@ -1171,7 +1181,7 @@ def construir_juegos(datos):
   <div class="juegos-menu">{menu}</div>
 </section>
 <script>window.AUDIOS = {json.dumps(audios_ingles(), ensure_ascii=False, separators=(",", ":"))};</script><script src="voz.js?v={version('voz.js')}"></script>
-<link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
+<link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><script src="porque.js?v={version('porque.js')}"></script><script src="juegos-extra.js?v={version('juegos-extra.js')}"></script>
 <link rel="stylesheet" href="juegos-arcade.css?v={version('juegos-arcade.css')}"><script src="juegos-arcade.js?v={version('juegos-arcade.js')}"></script>
 <link rel="stylesheet" href="juegos-tablero.css?v={version('juegos-tablero.css')}"><script src="juegos-tablero.js?v={version('juegos-tablero.js')}"></script>
 <link rel="stylesheet" href="juegos-muro.css?v={version('juegos-muro.css')}"><script src="juegos-muro.js?v={version('juegos-muro.js')}"></script>
@@ -1523,12 +1533,14 @@ def construir_estudiar(datos):
     for l in lecciones:
         leidos_js[l["slug"]] = len(l.get("partes", []))
     css = f'<link rel="stylesheet" href="{{base}}estudiar.css?v={version("estudiar.css")}">'
-    js = f'<script src="{{base}}estudiar.js?v={version("estudiar.js")}" defer></script>'
+    js = (f'<script src="{{base}}porque.js?v={version("porque.js")}" defer></script>'
+          f'<script src="{{base}}estudiar.js?v={version("estudiar.js")}" defer></script>')
     datos_js = {
         "materias": [{"id": m["id"], "nombre": m["nombre"], "activa": bool(m.get("activa"))} for m in materias],
         "dificultades": [{"id": d["id"], "texto": d["texto"], "ayuda": d.get("ayuda", ""), "ajustes": d.get("ajustes") or {}, "recomienda": d.get("recomienda") or []} for d in datos.get("dificultades", [])],
         "modos": [{"id": m["id"], "nombre": m["nombre"]} for m in datos.get("modos", [])],
         "lecciones": leidos_js,
+        "sentidos": sentidos_ingles(),
     }
     script_datos = "<script>window.ESTUDIO=" + json.dumps(datos_js, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script>"
 
@@ -1605,6 +1617,7 @@ def construir_estudiar(datos):
     <button type="button" class="es-boton-facil" data-facil aria-pressed="false">🔤 Lectura fácil</button>
   </div>
   <a class="es-recurso es-tecnicas" href="{{base}}tecnicas.html"><strong>💡 Técnicas de estudio</strong><small>Descubre tu forma de estudiar y aprende técnicas que te ayudan a recordar más.</small><span aria-hidden="true">→</span></a>
+  <a class="es-recurso es-tecnicas" href="{{base}}estudiar/ruta.html"><strong>🧭 Rutas de Inglés</strong><small>Un camino por tema: qué ya sabes, clase, práctica con pistas, cierre y repaso.</small><span aria-hidden="true">→</span></a>
   {('<div class="es-guia">' + guia + '</div>') if guia else ''}
 </section>
 <section class="es-paso" id="materia">
@@ -1699,7 +1712,8 @@ def construir_estudiar(datos):
   <p class="es-prueba-total" aria-live="polite"></p>
 </section>"""
             juegos_cap = [("memorama", "🃏", "Memorama"), ("dictado", "🎧", "Dictado"), ("escribe", "✍️", "Escribe en inglés"), ("vof", "⚡", "Verdadero o falso"), ("palabra", "🔤", "Palabra secreta"), ("ordena", "🧩", "Ordena la oración")]
-            enlaces = f'<a class="es-recurso" href="tarjetas.html#cap-{cap}"><strong>🃏 Tarjetas de repaso</strong><small>Vocabulario, verbos y frases de este capítulo, con audio</small><span aria-hidden="true">→</span></a>'
+            enlaces = f'<a class="es-recurso" href="ruta.html#cap-{cap}"><strong>🧭 Ruta de este tema</strong><small>Práctica con pistas, prueba de cierre y repaso</small><span aria-hidden="true">→</span></a>'
+            enlaces += f'<a class="es-recurso" href="tarjetas.html#cap-{cap}"><strong>🃏 Tarjetas de repaso</strong><small>Vocabulario, verbos y frases de este capítulo, con audio</small><span aria-hidden="true">→</span></a>'
             enlaces += "".join(f'<a class="es-recurso" href="gramatica.html#{esc(t["id"])}"><strong>📘 {esc(t["titulo"])}</strong><small>Guía de gramática</small><span aria-hidden="true">→</span></a>'
                                for t in cargar_yaml("gramatica-ingles.yaml", {}).get("temas", []) if cap in t.get("caps", []))
             enlaces += "".join(f'<a class="es-recurso" href="../juegos.html#{j}" data-cap="{cap}"><strong>{e} {n}</strong><small>Con el vocabulario de este capítulo</small><span aria-hidden="true">→</span></a>' for j, e, n in juegos_cap)
@@ -1725,7 +1739,7 @@ def construir_estudiar(datos):
 <div class="es-adaptado no-leer" id="es-adaptado" hidden></div>
 {resumen}
 <div class="es-partes">{''.join(secciones)}</div>
-<div class="es-fin no-leer" id="es-fin" hidden><p class="es-emoji" aria-hidden="true">🎉</p><h2>¡Terminaste la clase!</h2><p>Leíste las {total} partes. {"Ahora haz la prueba de práctica de aquí abajo." if final else ""}</p><p><a class="boton-claro" href="../estudiar.html#como">Elegir otra forma de estudiar</a></p></div>
+<div class="es-fin no-leer" id="es-fin" hidden><p class="es-emoji" aria-hidden="true">🎉</p><h2>¡Terminaste la clase!</h2><p>Leíste las {total} partes. {"Ahora haz la prueba de práctica de aquí abajo o sigue con la ruta del tema." if final else ""}</p><p>{f'<a class="boton" href="ruta.html#cap-{cap}">🧭 Seguir la ruta</a> ' if cap and cap in libro else ""}<a class="boton-claro" href="../estudiar.html#como">Elegir otra forma de estudiar</a></p></div>
 {final}
 <div class="es-pausa no-leer" id="es-pausa" role="alertdialog" aria-labelledby="es-pausa-t" hidden><div><p class="es-emoji" aria-hidden="true">🌿</p><h2 id="es-pausa-t">Toma una pausa</h2><p>Llevas un buen rato estudiando. Levántate, estírate o toma agua durante un minuto.</p><button type="button" class="boton" id="es-pausa-ok">Listo, sigo</button></div></div>
 </article>
@@ -1733,6 +1747,48 @@ def construir_estudiar(datos):
         (SALIDA / "estudiar" / f"{l['slug']}.html").write_text(
             pagina(l["titulo"], cuerpo.replace("{base}", "../"), "../", l.get("descripcion", "")), encoding="utf-8")
 
+
+
+def construir_rutas(estudiar):
+    """Rutas de Inglés (estudiar/ruta.html#cap-N): objetivos, diagnóstico, clase, práctica con pistas, prueba de cierre
+    y repaso días después, una por capítulo del libro. Datos: contenido/rutas-ingles.yaml (objetivos), las clases, la guía
+    de gramática y el banco de preguntas. Lógica en estaticos/ruta.js; las pistas y el porqué, en estaticos/porque.js."""
+    objetivos = cargar_yaml("rutas-ingles.yaml", {}).get("objetivos") or {}
+    libro = cargar_yaml("libro-ingles.yaml", {}).get("capitulos", [])
+    clases = {l["capitulo"]: l for l in estudiar.get("lecciones") or [] if l.get("capitulo")}
+    temas = cargar_yaml("gramatica-ingles.yaml", {}).get("temas") or []
+    bancos = preguntas_ingles()
+    if not (objetivos and bancos):
+        return
+    caps = []
+    for c in libro:
+        n = c["n"]
+        if n not in objetivos or n not in clases or str(n) not in bancos:
+            raise SystemExit(f"rutas-ingles.yaml: al capítulo {n} le faltan objetivos, clase o preguntas")
+        curso = re.sub(r"\s*\(ampliación\)", "", c.get("curso", ""))
+        caps.append({"n": n, "t": c["titulo"], "m": c.get("tema", ""), "g": f'{curso} · {c.get("nivel", "")}', "o": objetivos[n],
+                     "s": clases[n]["slug"], "k": len(clases[n].get("partes", [])), "gr": [[t["id"], t["titulo"]] for t in temas if n in t.get("caps", [])],
+                     "u": "../" + bancos[str(n)]})
+    datos = json.dumps({"caps": caps, "sentidos": "../" + sentidos_ingles()}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    cuerpo = f"""<link rel="stylesheet" href="../estudiar.css?v={version("estudiar.css")}"><div class="rt-pagina">
+<h1 class="solo-lector" id="rt-h1" hidden>Rutas de Inglés</h1>
+<header id="rt-intro">
+<a class="es-volver no-leer" href="../estudiar.html">← Estudiar</a>
+<p class="es-leccion-materia">Inglés</p>
+<h1>Rutas de Inglés</h1>
+<p>Cada ruta te lleva por un tema del libro: ves qué ya sabes, lees la clase, practicas con pistas, haces una prueba de cierre y días después compruebas si lo recuerdas. Puedes parar cuando quieras; tu avance se guarda en este aparato.</p>
+<details class="rt-criterio"><summary>¿Cuándo se considera que ya sé un tema?</summary><dl>
+<dt>En práctica</dt><dd>Ya empezaste. Leer la clase o jugar cuenta como práctica, no como prueba de que ya lo sabes.</dd>
+<dt>Cierre aprobado</dt><dd>Contestaste bien 8 de 10 preguntas nuevas, sin pistas.</dd>
+<dt>Dominio estimado</dt><dd>Por lo menos 3 días después volviste a sacar 8 de 10 con otras preguntas. Es una estimación del sitio, no una calificación ni un certificado.</dd>
+</dl></details>
+</header>
+<noscript><p>Para usar las rutas necesitas activar JavaScript. Las clases de <a href="../estudiar.html">Estudiar</a> se pueden leer sin él.</p></noscript>
+<div id="rt-zona"></div>
+</div><script>window.RUTAS={datos};</script><script src="../estudiar.js?v={version("estudiar.js")}" defer></script><script src="../porque.js?v={version("porque.js")}" defer></script><script src="../ruta.js?v={version("ruta.js")}" defer></script>"""
+    (SALIDA / "estudiar" / "ruta.html").write_text(
+        pagina("Rutas de Inglés", cuerpo, "../", "Un camino por cada tema de inglés: diagnóstico, clase, práctica con pistas, prueba de cierre y repaso para comprobar que lo recuerdas."),
+        encoding="utf-8")
 
 
 def revuelve_gramatica(tid, i, opciones, correcta):
@@ -1754,7 +1810,7 @@ def construir_estudiar_extra(estudiar):
     cabeza = (f'<link rel="stylesheet" href="../estudiar.css?v={v_es}">')
     audios = ("<script>window.AUDIOS = " + json.dumps(audios_ingles(), ensure_ascii=False, separators=(",", ":")) + ";</script>"
               f'<script src="../voz.js?v={version("voz.js")}"></script>')
-    scripts = (f'{audios}<script src="../estudiar.js?v={version("estudiar.js")}" defer></script>'
+    scripts = (f'{audios}<script src="../porque.js?v={version("porque.js")}" defer></script><script src="../estudiar.js?v={version("estudiar.js")}" defer></script>'
                f'<script src="../estudiar-extra.js?v={v_x}" defer></script>')
     (SALIDA / "estudiar").mkdir(exist_ok=True)
 
@@ -2756,6 +2812,7 @@ def main():
     construir_orientacion(cargar_yaml('orientacion.yaml', {}))
     construir_estudiar(cargar_yaml('estudiar.yaml', {}))
     construir_estudiar_extra(cargar_yaml('estudiar.yaml', {}))
+    construir_rutas(cargar_yaml('estudiar.yaml', {}))
     construir_situaciones()
     cuentos = cargar_cuentos()
     construir_cuentos(cuentos)

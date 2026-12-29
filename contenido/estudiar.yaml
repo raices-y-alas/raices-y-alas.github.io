@@ -133,6 +133,9 @@ modos:
     texto: Preguntas para saber cuánto dominas un tema.
     recursos:
       ingles:
+        - titulo: Rutas de Inglés
+          texto: De la clase a la práctica, la prueba de cierre y el repaso días después.
+          enlace: estudiar/ruta.html
         - titulo: Mini pruebas de gramática
           texto: Tres preguntas por tema, sin reloj, con la explicación de cada respuesta.
           enlace: estudiar/gramatica.html

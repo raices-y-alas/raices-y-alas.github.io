@@ -41,7 +41,7 @@ preguntas:
   - Bad signal.
   - Gramática
 - - We walked ___ the tunnel.
-  - [across, through, over, along]
+  - [across, through, over, between]
   - 1
   - Through = inside something.
   - Gramática
@@ -56,7 +56,7 @@ preguntas:
   - Needn't have = unnecessary but done.
   - Gramática
 - - 'Complete: You ___ share your password. (prohibido)'
-  - [must, mustn't, '''d better', needn't]
+  - [needn't, mustn't, '''d better', must]
   - 1
   - mustn't = prohibited; don't have to / needn't = not necessary; must = obligation; should / had better = advice.
   - Gramática
@@ -155,7 +155,7 @@ preguntas:
   - 0
   - 'Modal + have + participle: deductions and regrets about the past.'
   - Gramática
-- - 'Complete: We walked ___ the tunnel.'
+- - 'Complete: We walked ___ the tunnel. (por dentro, de lado a lado)'
   - [out, along, through, into]
   - 2
   - Prepositions of movement.
@@ -170,7 +170,7 @@ preguntas:
   - 0
   - Prepositions of movement.
   - Gramática
-- - 'Complete: The plane flew ___ the city.'
+- - 'Complete: The plane flew ___ the city. (por encima)'
   - [up, into, over, around]
   - 2
   - Prepositions of movement.
@@ -180,12 +180,12 @@ preguntas:
   - 0
   - Prepositions of movement.
   - Gramática
-- - 'Complete: She jumped ___ the pool.'
+- - 'Complete: She jumped ___ the pool. (hacia adentro)'
   - [over, up, into, around]
   - 2
   - Prepositions of movement.
   - Gramática
-- - 'Complete: He climbed ___ the hill.'
+- - 'Complete: He climbed ___ the hill. (hacia arriba)'
   - [over, across, into, up]
   - 3
   - Prepositions of movement.
@@ -198,27 +198,27 @@ preguntas:
 - - «Sorry, you're breaking up» means…
   - [Se corta la llamada, Te estás riendo, Estás rompiendo algo, Estás terminando conmigo]
   - 0
-  - Se corta la llamada.
+  - On the phone, you're breaking up = tu voz se corta.
   - Gramática
 - - «Hold on» on the phone means…
   - [Espera en la línea, Llama otra vez, Sostén el teléfono, Cuelga]
   - 0
-  - Espera en la línea.
+  - hold on = esperar un momento; hang up = colgar.
   - Gramática
 - - «Hang up» means…
   - [Colgar, Esperar, Marcar, Contestar]
   - 0
-  - Colgar.
+  - hang up = colgar; hold on = esperar; pick up = contestar.
   - Gramática
 - - «I'll put you through» means…
   - [Te paso por la puerta, Te comunico, Te cuelgo, Te pongo a prueba]
   - 1
-  - Te comunico.
+  - put someone through = pasar la llamada a otra persona.
   - Gramática
 - - «Can I take a message?» means…
   - ['¿Me mandas un mensaje?', '¿Me llevo el mensaje?', '¿Le dejo un recado?', '¿Puedo leer el mensaje?']
   - 2
-  - ¿Le dejo un recado?.
+  - take a message = tomar un recado.
   - Gramática
 - - 'To save a copy of your files:'
   - [upload, crash, freeze, back up]
@@ -571,7 +571,7 @@ preguntas:
   - 'This is Laura Gómez speaking. Al teléfono: This is…, no I am…'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [hold on I'll put you through, hold put on I'll through you, hold I'll on you put through, hold on put I'll through you]
+  - [hold on I'll put you through, hold put on I'll through you, hold put on you I'll through, hold on you I'll through put]
   - 0
   - 'Hold on, I''ll put you through. Hold on: espere; put through: comunicar.'
   - Oraciones
@@ -581,32 +581,32 @@ preguntas:
   - 'You mustn''t share your password. Mustn''t: prohibición.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [you to have don't come, you have don't come to, you don't have to come, you to don't come have]
+  - [you have don't come to, you to don't come have, you don't have to come, you to have don't come]
   - 2
   - 'You don''t have to come. Don''t have to: no es necesario.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [you'd back better up files your, you'd better up back files your, you'd back better your files up, you'd better back up your files]
+  - [you'd better up back files your, you'd back better your up files, you'd up better back files your, you'd better back up your files]
   - 3
   - 'You''d better back up your files. Had better: advertencia fuerte.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [the must battery dead be, the be must battery dead, the battery dead be must, the battery must be dead]
+  - [the must battery dead be, the battery dead be must, the be must battery dead, the battery must be dead]
   - 3
   - The battery must be dead. Must para una deducción segura.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [you should have called me, you have should me called, you should me called have, you called have should me]
+  - [you should have called me, you called have should me, you have should me called, you should me called have]
   - 0
   - 'You should have called me. Should have: crítica o arrepentimiento.'
   - Oraciones
 - - 'Past simple of «hold on»:'
-  - [holdded on, holdd on, holds on, held on]
+  - [hold on, holded on, holding on, held on]
   - 3
   - hold on → held on → held on (irregular).
   - Verbos
 - - 'Past participle of «hold on»:'
-  - [held on, holdd on, holdded on, holded on]
+  - [held on, holded on, hold on, holdd on]
   - 0
   - hold on → held on → held on.
   - Verbos
@@ -621,22 +621,22 @@ preguntas:
   - hold on = esperar en la línea.
   - Verbos
 - - '-ing form of «hold on»:'
-  - [holds on, holdeing on, holding on, holdding on]
+  - [holdding on, holdeing on, holding on, holds on]
   - 2
   - hold on → holding on.
   - Verbos
 - - '«hold on» with he/she/it:'
-  - [holdies on, holdes on, hold on, holds on]
+  - [holdes on, hold on, holdies on, holds on]
   - 3
   - he/she/it holds on.
   - Verbos
 - - 'Past simple of «hang up»:'
-  - [hung up, hanged up, hangd up, hangs up]
+  - [hung up, hanged up, hangged up, hangs up]
   - 0
   - hang up → hung up → hung up (irregular).
   - Verbos
 - - 'Past participle of «hang up»:'
-  - [hangen up, hangd up, hangs up, hung up]
+  - [hangen up, hangged up, hangs up, hung up]
   - 3
   - hang up → hung up → hung up.
   - Verbos
@@ -651,22 +651,22 @@ preguntas:
   - hang up = colgar.
   - Verbos
 - - '-ing form of «hang up»:'
-  - [hanging up, hangs up, hangging up, hangeing up]
+  - [hanging up, hangging up, hangeing up, hangs up]
   - 0
   - hang up → hanging up.
   - Verbos
 - - '«hang up» with he/she/it:'
-  - [hangs up, hang up, hangies up, hanges up]
+  - [hangs up, hangies up, hang up, hanges up]
   - 0
   - he/she/it hangs up.
   - Verbos
 - - 'Past simple of «put through»:'
-  - [puted through, puting through, put through, putted through]
+  - [puts through, putd through, put through, putted through]
   - 2
   - put through → put through → put through (irregular).
   - Verbos
 - - 'Past participle of «put through»:'
-  - [puted through, puten through, put through, puts through]
+  - [puts through, puten through, put through, puting through]
   - 2
   - put through → put through → put through.
   - Verbos
@@ -676,22 +676,22 @@ preguntas:
   - put through = comunicar.
   - Verbos
 - - '-ing form of «put through»:'
-  - [puts through, puteing through, putting through, puting through]
+  - [puting through, puteing through, putting through, puts through]
   - 2
   - put through → putting through.
   - Verbos
 - - '«put through» with he/she/it:'
-  - [puts through, put through, putes through, puties through]
+  - [puts through, puties through, putes through, put through]
   - 0
   - he/she/it puts through.
   - Verbos
 - - 'Past simple of «freeze»:'
-  - [freezeeed, freezeing, froze, freezes]
+  - [freeze, freezeed, froze, freezeing]
   - 2
   - freeze → froze → frozen (irregular).
   - Verbos
 - - 'Past participle of «freeze»:'
-  - [freezeen, freezeeed, freezeed, frozen]
+  - [froze, freeze, freezes, frozen]
   - 3
   - freeze → froze → frozen.
   - Verbos
@@ -706,22 +706,22 @@ preguntas:
   - freeze = congelarse.
   - Verbos
 - - '-ing form of «freeze»:'
-  - [freezing, freezes, freezeeing, freezeing]
+  - [freezing, freezes, freezeing, freezeeing]
   - 0
   - freeze → freezing.
   - Verbos
 - - '«freeze» with he/she/it:'
-  - [freezes, freezeies, freeze, freezees]
+  - [freezes, freezees, freeze, freezeies]
   - 0
   - he/she/it freezes.
   - Verbos
 - - 'Past simple of «crash»:'
-  - [crashs, crashd, crashed, crashing]
+  - [crashd, crashs, crashed, crashhed]
   - 2
   - crash → crashed → crashed (regular).
   - Verbos
 - - 'Past participle of «crash»:'
-  - [crashhed, crashs, crashed, crash]
+  - [crashing, crashd, crashed, crash]
   - 2
   - crash → crashed → crashed.
   - Verbos
@@ -736,22 +736,22 @@ preguntas:
   - crash = fallar.
   - Verbos
 - - '-ing form of «crash»:'
-  - [crashhing, crashing, crashs, crasheing]
+  - [crashs, crashing, crashhing, crasheing]
   - 1
   - crash → crashing.
   - Verbos
 - - '«crash» with he/she/it:'
-  - [crashes, crashs, crash, crashies]
+  - [crashes, crashies, crash, crashs]
   - 0
   - he/she/it crashes.
   - Verbos
 - - 'Past simple of «cut down on»:'
-  - [cutd down on, cuted down on, cut down on, cuting down on]
+  - [cuted down on, cuting down on, cut down on, cutted down on]
   - 2
   - cut down on → cut down on → cut down on (irregular).
   - Verbos
 - - 'Past participle of «cut down on»:'
-  - [cut down on, cuting down on, cutd down on, cuts down on]
+  - [cut down on, cutted down on, cuted down on, cuts down on]
   - 0
   - cut down on → cut down on → cut down on.
   - Verbos
@@ -761,12 +761,12 @@ preguntas:
   - cut down on = reducir.
   - Verbos
 - - '-ing form of «cut down on»:'
-  - [cuting down on, cuts down on, cutting down on, cuteing down on]
+  - [cuting down on, cuteing down on, cutting down on, cuts down on]
   - 2
   - cut down on → cutting down on.
   - Verbos
 - - '«cut down on» with he/she/it:'
-  - [cutes down on, cut down on, cuts down on, cuties down on]
+  - [cut down on, cuties down on, cuts down on, cutes down on]
   - 2
   - he/she/it cuts down on.
   - Verbos
@@ -786,7 +786,7 @@ preguntas:
   - 🔒 = password (contraseña).
   - Vocabulario
 - - Which word is spelled correctly? (contraseña)
-  - [passwird, password, psasword, passwodr]
+  - [passward, password, pussword, passwurd]
   - 1
   - Se escribe password.
   - Ortografía
@@ -811,7 +811,7 @@ preguntas:
   - ⬇️ = download (descargar).
   - Vocabulario
 - - Which word is spelled correctly? (descargar)
-  - [duwnload, downlload, diwnload, download]
+  - [downlaod, downnload, downlload, download]
   - 3
   - Se escribe download.
   - Ortografía
@@ -836,7 +836,7 @@ preguntas:
   - ⬆️ = upload (subir).
   - Vocabulario
 - - Which word is spelled correctly? (subir)
-  - [uploud, uplaad, upload, ulpoad]
+  - [upliad, uploed, upload, uploda]
   - 2
   - Se escribe upload.
   - Ortografía
@@ -861,7 +861,7 @@ preguntas:
   - 📎 = attachment (archivo adjunto).
   - Vocabulario
 - - Which word is spelled correctly? (archivo adjunto)
-  - [attachment, attachmment, attachmnet, attcahment]
+  - [attachment, attechment, attacmhent, atatchment]
   - 0
   - Se escribe attachment.
   - Ortografía
@@ -881,7 +881,7 @@ preguntas:
   - actualizar = update.
   - Vocabulario
 - - Which word is spelled correctly? (actualizar)
-  - [udpate, updute, update, updaet]
+  - [upddate, updat, update, updote]
   - 2
   - Se escribe update.
   - Ortografía
@@ -931,7 +931,7 @@ preguntas:
   - 🥵 = heatwave (ola de calor).
   - Vocabulario
 - - Which word is spelled correctly? (ola de calor)
-  - [hoatwave, huatwave, heatwave, hiatwave]
+  - [heatwuve, heatwvae, heatwave, heatwavve]
   - 2
   - Se escribe heatwave.
   - Ortografía
@@ -951,7 +951,7 @@ preguntas:
   - granizada = hailstorm.
   - Vocabulario
 - - Which word is spelled correctly? (granizada)
-  - [hiilstorm, haylstorm, hailstarm, hailstorm]
+  - [hailstirm, hailctorm, hailstorrm, hailstorm]
   - 3
   - Se escribe hailstorm.
   - Ortografía
@@ -971,7 +971,7 @@ preguntas:
   - deslave = landslide.
   - Vocabulario
 - - Which word is spelled correctly? (deslave)
-  - [landslied, landslide, lundslide, landsilde]
+  - [landclide, landslide, lansdlide, landsldie]
   - 1
   - Se escribe landslide.
   - Ortografía
@@ -996,7 +996,7 @@ preguntas:
   - 🔥 = wildfire (incendio forestal).
   - Vocabulario
 - - Which word is spelled correctly? (incendio forestal)
-  - [widlfire, wildfire, wildfirre, waldfire]
+  - [wildfrie, wildfire, wildfier, wilfdire]
   - 1
   - Se escribe wildfire.
   - Ortografía
@@ -1071,7 +1071,7 @@ preguntas:
   - a través (de lado a lado) = across.
   - Vocabulario
 - - Which word is spelled correctly? (a través (de lado a lado))
-  - [acrsos, across, acrass, acorss]
+  - [acrross, across, acrsos, arcoss]
   - 1
   - Se escribe across.
   - Ortografía
@@ -1091,7 +1091,7 @@ preguntas:
   - a través (por dentro) = through.
   - Vocabulario
 - - Which word is spelled correctly? (a través (por dentro))
-  - [threugh, through, thriugh, throogh]
+  - [throigh, through, throogh, thriugh]
   - 1
   - Se escribe through.
   - Ortografía
@@ -1111,7 +1111,7 @@ preguntas:
   - a lo largo de = along.
   - Vocabulario
 - - Which word is spelled correctly? (a lo largo de)
-  - [along, aolng, alonng, allong]
+  - [along, alonng, allong, aolng]
   - 0
   - Se escribe along.
   - Ortografía
@@ -1131,7 +1131,7 @@ preguntas:
   - por encima de = over.
   - Vocabulario
 - - Which word is spelled correctly? (por encima de)
-  - [ovver, ovur, over, ovir]
+  - [ober, ovre, over, ovir]
   - 2
   - Se escribe over.
   - Ortografía
@@ -1151,7 +1151,7 @@ preguntas:
   - alrededor de = around.
   - Vocabulario
 - - Which word is spelled correctly? (alrededor de)
-  - [aruund, araund, areund, around]
+  - [areund, aruund, eround, around]
   - 3
   - Se escribe around.
   - Ortografía
@@ -1191,7 +1191,7 @@ preguntas:
   - 📶 = signal (señal).
   - Vocabulario
 - - Which word is spelled correctly? (señal)
-  - [signol, signal, sugnal, signnal]
+  - [sugnal, signal, siggnal, signul]
   - 1
   - Se escribe signal.
   - Ortografía
@@ -1219,19 +1219,19 @@ vof:
 - [We walked across the tunnel., false, 'Inside something: through the tunnel.']
 - [«You should have called me» expresses a regret or criticism., true, should have + participle.]
 - [Upload means to bring a file from the internet to your device., false, That's download.]
-- [The past of «hold on» is «holdd on»., false, Es held on.]
+- [The past of «hold on» is «holded on»., false, Es held on.]
 - [The past participle of «hold on» is «held on»., true, hold on → held on → held on.]
 - [The past of «hang up» is «hangs up»., false, Es hung up.]
 - [The past participle of «hang up» is «hung up»., true, hang up → hung up → hung up.]
-- [The past of «put through» is «puted through»., false, Es put through.]
+- [The past of «put through» is «puts through»., false, Es put through.]
 - [The past participle of «put through» is «put through»., true, put through → put through → put through.]
 - [«freeze» is a regular verb., false, 'freeze → froze: irregular, no se forma con -ed.']
 - [The past of «freeze» is «froze»., true, freeze → froze.]
 - [The past participle of «freeze» is «frozen»., true, freeze → froze → frozen.]
 - [«crash» is a regular verb., true, 'crash → crashed: regular, termina en -ed.']
-- [The past of «crash» is «crashing»., false, Es crashed.]
+- [The past of «crash» is «crashhed»., false, Es crashed.]
 - [The past participle of «crash» is «crashed»., true, crash → crashed → crashed.]
-- [The past of «cut down on» is «cuting down on»., false, Es cut down on.]
+- [The past of «cut down on» is «cutted down on»., false, Es cut down on.]
 - [The past participle of «cut down on» is «cut down on»., true, cut down on → cut down on → cut down on.]
 - [«password» means «contraseña»., true, password = contraseña.]
 - [«download» means «cometa»., false, download significa descargar.]
@@ -1257,8 +1257,8 @@ vof:
 - [«signal» means «chequeo médico»., false, signal significa señal.]
 - ['This sentence has the correct word order: «this is speaking Gómez Laura».', false, 'Lo correcto es: This is Laura Gómez speaking.']
 - ['This sentence has the correct word order: «This is Laura Gómez speaking».', true, 'Al teléfono: This is…, no I am…']
-- ['This sentence has the correct word order: «hold I''ll on you put through».', false, 'Lo correcto es: Hold on, I''ll put you through.']
+- ['This sentence has the correct word order: «hold put on you I''ll through».', false, 'Lo correcto es: Hold on, I''ll put you through.']
 - ['This sentence has the correct word order: «Hold on, I''ll put you through».', true, 'Hold on: espere; put through: comunicar.']
 - ['This sentence has the correct word order: «you share password mustn''t your».', false, 'Lo correcto es: You mustn''t share your password.']
 - ['This sentence has the correct word order: «You mustn''t share your password».', true, 'Mustn''t: prohibición.']
-- ['This sentence has the correct word order: «you to have don''t come».', false, 'Lo correcto es: You don''t have to come.']
+- ['This sentence has the correct word order: «you have don''t come to».', false, 'Lo correcto es: You don''t have to come.']

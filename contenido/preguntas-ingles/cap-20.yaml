@@ -56,753 +56,768 @@ preguntas:
   - Past perfect passive.
   - Gramática
 - - 'Passive of «They make cars here.»:'
-  - [Cars have made here., Cars are made here., Cars are be made here., Cars were made here.]
+  - [Cars were made here., Cars are made here., Cars have made here., Cars are be made here.]
   - 1
   - 'Passive: be (in the same tense) + past participle.'
   - Gramática
 - - 'Passive of «Someone stole the painting.»:'
-  - [The painting was be stolen., The painting is stolen., The painting has stolen., The painting was stolen.]
+  - [The painting has stolen., The painting is stolen., The painting was be stolen., The painting was stolen.]
   - 3
   - 'Passive: be (in the same tense) + past participle.'
   - Gramática
 - - 'Passive of «They are repairing my car.»:'
-  - [My car is being repaired., My car is be repaired., My car is been repaired., My car is repaired.]
-  - 0
+  - [My car is repaired., My car is being repaired., My car is been repaired., My car is be repaired.]
+  - 1
   - 'Passive: be (in the same tense) + past participle.'
   - Gramática
 - - 'Passive of «They have moved the meeting.»:'
-  - [The meeting has be moved., The meeting has been moved., The meeting was moved., The meeting has being moved.]
+  - [The meeting was moved., The meeting has been moved., The meeting has being moved., The meeting has be moved.]
   - 1
   - 'Passive: be (in the same tense) + past participle.'
   - Gramática
 - - 'Passive of «They will announce the results tomorrow.»:'
-  - [The results is announced tomorrow., The results will announced tomorrow., The results will being announced tomorrow., The results will be announced tomorrow.]
-  - 3
-  - 'Passive: be (in the same tense) + past participle.'
-  - Gramática
-- - 'Passive of «They built the bridge in 1890.»:'
-  - [The bridge has built in 1890., The bridge was built in 1890., The bridge is built in 1890., The bridge was be built in 1890.]
-  - 1
-  - 'Passive: be (in the same tense) + past participle.'
-  - Gramática
-- - 'Passive of «People speak Spanish in Mexico.»:'
-  - [Spanish has spoken in Mexico., Spanish is spoken in Mexico., Spanish was spoken in Mexico., Spanish is be spoken in Mexico.]
-  - 1
-  - 'Passive: be (in the same tense) + past participle.'
-  - Gramática
-- - 'Passive of «They sell tickets online.»:'
-  - [Tickets were sold online., Tickets have sold online., Tickets are sold online., Tickets are be sold online.]
+  - [The results will announced tomorrow., The results will being announced tomorrow., The results will be announced tomorrow., The results is announced tomorrow.]
   - 2
   - 'Passive: be (in the same tense) + past participle.'
   - Gramática
-- - 'Passive of «Someone has broken the window.»:'
-  - [The window has been broken., The window has be broken., The window has being broken., The window was broken.]
+- - 'Passive of «They built the bridge in 1890.»:'
+  - [The bridge was built in 1890., The bridge was be built in 1890., The bridge is built in 1890., The bridge has built in 1890.]
   - 0
   - 'Passive: be (in the same tense) + past participle.'
   - Gramática
+- - 'Passive of «People speak Spanish in Mexico.»:'
+  - [Spanish is spoken in Mexico., Spanish has spoken in Mexico., Spanish is be spoken in Mexico., Spanish was spoken in Mexico.]
+  - 0
+  - 'Passive: be (in the same tense) + past participle.'
+  - Gramática
+- - 'Passive of «They sell tickets online.»:'
+  - [Tickets are be sold online., Tickets were sold online., Tickets have sold online., Tickets are sold online.]
+  - 3
+  - 'Passive: be (in the same tense) + past participle.'
+  - Gramática
+- - 'Passive of «Someone has broken the window.»:'
+  - [The window was broken., The window has been broken., The window has be broken., The window has being broken.]
+  - 1
+  - 'Passive: be (in the same tense) + past participle.'
+  - Gramática
 - - 'Passive of «They will open a new school.»:'
-  - [A new school will be opened., A new school will being opened., A new school is opened., A new school will opened.]
+  - [A new school will be opened., A new school is opened., A new school will being opened., A new school will opened.]
   - 0
   - 'Passive: be (in the same tense) + past participle.'
   - Gramática
 - - 'Passive of «They are building a hospital.»:'
-  - [A hospital is be built., A hospital is been built., A hospital is built., A hospital is being built.]
+  - [A hospital is be built., A hospital is built., A hospital is been built., A hospital is being built.]
   - 3
   - 'Passive: be (in the same tense) + past participle.'
   - Gramática
 - - 'Passive of «Someone wrote this book in 2010.»:'
-  - [This book has written in 2010., This book was written in 2010., This book was be written in 2010., This book is written in 2010.]
-  - 1
+  - [This book has written in 2010., This book was be written in 2010., This book was written in 2010., This book is written in 2010.]
+  - 2
   - 'Passive: be (in the same tense) + past participle.'
   - Gramática
 - - 'Complete: When I got to the station, the train ___.'
-  - [had left, had leave, left already, has left]
-  - 0
+  - [had leave, left already, had left, has left]
+  - 2
   - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
   - Gramática
 - - 'Complete: She was tired because she ___ all day.'
-  - [was been working, had working, has been working, had been working]
-  - 3
+  - [had been working, had working, was been working, has been working]
+  - 0
   - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
   - Gramática
 - - 'Complete: By the time we arrived, the movie ___.'
-  - [had start, starts, had started, has started]
-  - 2
+  - [had started, has started, had start, starts]
+  - 0
   - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
   - Gramática
 - - 'Complete: I ___ never seen snow before that trip.'
-  - [was, has, had, have]
-  - 2
-  - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
-  - Gramática
-- - 'Complete: They were wet because they ___ in the rain.'
-  - [had been walking, had walk, were walk, have been walking]
-  - 0
-  - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
-  - Gramática
-- - 'Complete: The tickets ___ sold before we arrived.'
-  - [had been, have been, had, were being been]
-  - 0
-  - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
-  - Gramática
-- - 'Complete: I ___ waiting for an hour when she finally called.'
-  - [was been, had been, have been, had]
+  - [has, had, have, was]
   - 1
   - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
   - Gramática
-- - 'Complete: After she ___ her homework, she went out.'
-  - [finishing had, had finish, had finished, has finished]
+- - 'Complete: They were wet because they ___ in the rain.'
+  - [were walk, had walk, had been walking, have been walking]
   - 2
   - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
   - Gramática
+- - 'Complete: The tickets ___ sold before we arrived.'
+  - [were being been, had, had been, have been]
+  - 2
+  - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
+  - Gramática
+- - 'Complete: I ___ waiting for an hour when she finally called.'
+  - [had been, had, was been, have been]
+  - 0
+  - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
+  - Gramática
+- - 'Complete: After she ___ her homework, she went out.'
+  - [had finished, finishing had, had finish, has finished]
+  - 0
+  - 'Past perfect (had + participle): the earlier of two past actions. Continuous: had been + -ing.'
+  - Gramática
 - - Voy a mandar lavar mi carro =
-  - [I'm going to get my car wash., I'm going to get washed my car., I'm going to get my car washed., I'm going to wash my car.]
+  - [I'm going to get my car wash., I'm going to wash my car., I'm going to get my car washed., I'm going to get washed my car.]
   - 2
   - have/get + object + past participle = someone does it for you.
   - Gramática
 - - Nos pintaron la casa (pagamos a alguien) =
-  - [We had our house painted., We had our house paint., We had painted our house., We painted our house.]
-  - 0
+  - [We painted our house., We had our house paint., We had our house painted., We had painted our house.]
+  - 2
   - have/get + object + past participle = someone does it for you.
   - Gramática
 - - Ella se va a revisar los ojos =
-  - [She's going to have her eyes checked., She's going to have her eyes check., She's going to have checked her eyes., She's going to check her eyes.]
-  - 0
+  - [She's going to have checked her eyes., She's going to check her eyes., She's going to have her eyes check., She's going to have her eyes checked.]
+  - 3
   - have/get + object + past participle = someone does it for you.
   - Gramática
 - - 'Complete: My car ___ repaired right now.'
-  - [been, be, is being, was]
-  - 2
+  - [is being, was, are, is]
+  - 0
   - Choose the form of be that matches the tense.
   - Gramática
 - - 'Complete: A helmet must ___ worn.'
-  - [is, are, be, was]
-  - 2
+  - [be, was, are, is]
+  - 0
   - Choose the form of be that matches the tense.
   - Gramática
 - - 'Complete: I ___ born in 2009.'
-  - [is being, are, is, was]
+  - [be, are, is, was]
   - 3
   - Choose the form of be that matches the tense.
   - Gramática
 - - 'Complete: The results will ___ announced tomorrow.'
-  - [be, are, is being, is]
-  - 0
+  - [are, be, was, been]
+  - 1
   - Choose the form of be that matches the tense.
   - Gramática
 - - 'Complete: The meeting has ___ moved.'
-  - [been, is, is being, was]
+  - [been, be, was, is]
   - 0
   - Choose the form of be that matches the tense.
   - Gramática
 - - 'Complete: English ___ spoken all over the world.'
-  - [be, been, are, is]
-  - 3
+  - [be, is, are, been]
+  - 1
   - Choose the form of be that matches the tense.
   - Gramática
 - - 'Complete: These cars ___ made in Mexico.'
-  - [is, are, be, was]
-  - 1
+  - [been, is, are, was]
+  - 2
   - Choose the form of be that matches the tense.
   - Gramática
 - - 'Complete: The painting ___ stolen last year.'
-  - [was, be, been, is]
-  - 0
+  - [are, is being, is, was]
+  - 3
   - Choose the form of be that matches the tense.
   - Gramática
-- - 'Past participle of «ride» (montar):'
-  - [rideen, ridden, rideed, rode]
-  - 1
-  - ride → rode → ridden.
-  - Verbos
-- - 'Past participle of «drive» (manejar):'
-  - [driveed, driveen, driven, drove]
+- - 'Past participle of «teach» (enseñar):'
+  - [taughen, teached, taught, teach]
   - 2
-  - drive → drove → driven.
-  - Verbos
-- - 'Past participle of «keep» (guardar):'
-  - [keep, keeped, kepen, kept]
-  - 3
-  - keep → kept → kept.
-  - Verbos
-- - 'Past participle of «see» (ver):'
-  - [saw, seeed, seen, seeen]
-  - 2
-  - see → saw → seen.
-  - Verbos
-- - 'Past participle of «get» (obtener):'
-  - [gotten, geted, get, got]
-  - 0
-  - get → got → gotten.
-  - Verbos
-- - 'Past participle of «sing» (cantar):'
-  - [sing, sung, singed, singen]
-  - 1
-  - sing → sang → sung.
-  - Verbos
-- - 'Past participle of «meet» (conocer):'
-  - [meen, meeted, met, meeten]
-  - 2
-  - meet → met → met.
-  - Verbos
-- - 'Past participle of «build» (construir):'
-  - [builen, built, build, builded]
-  - 1
-  - build → built → built.
-  - Verbos
-- - 'Past participle of «eat» (comer):'
-  - [eated, eaten, ate, eat]
-  - 1
-  - eat → ate → eaten.
+  - teach → taught → taught.
   - Verbos
 - - 'Past participle of «fall» (caer):'
-  - [fallen, fall, fell, falled]
+  - [fallen, fell, falled, fall]
   - 0
   - fall → fell → fallen.
   - Verbos
 - - 'Past participle of «say» (decir):'
-  - [saided, sayen, said, sayed]
-  - 2
+  - [saided, said, sayed, sayen]
+  - 1
   - say → said → said.
   - Verbos
 - - 'Past participle of «hear» (oír):'
-  - [hearen, hearded, heard, hear]
+  - [heared, hearen, heard, hearded]
   - 2
   - hear → heard → heard.
   - Verbos
 - - 'Past participle of «do» (hacer):'
-  - [done, did, doed, doen]
-  - 0
+  - [did, done, doed, doen]
+  - 1
   - do → did → done.
   - Verbos
 - - 'Past participle of «send» (enviar):'
-  - [sent, send, senden, sended]
-  - 0
+  - [sended, sent, senen, send]
+  - 1
   - send → sent → sent.
   - Verbos
 - - 'Past participle of «give» (dar):'
-  - [giveen, giveed, given, gave]
-  - 2
+  - [given, giveed, gave, give]
+  - 0
   - give → gave → given.
   - Verbos
-- - 'Complete: The windows ___ yesterday. (clean)'
-  - [were cleaned, are being cleaned, was cleaned, have been cleaned]
+- - 'Past participle of «feel» (sentir):'
+  - [felen, feelen, felt, feel]
+  - 2
+  - feel → felt → felt.
+  - Verbos
+- - 'Past participle of «come» (venir):'
+  - [comeen, comeed, come, came]
+  - 2
+  - come → came → come.
+  - Verbos
+- - 'Past participle of «drink» (beber):'
+  - [drunk, drank, drinked, drinken]
   - 0
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The letters ___ in 2010. (send)'
-  - [are sent, were sent, are being sent, have been sent]
+  - drink → drank → drunk.
+  - Verbos
+- - 'Past participle of «write» (escribir):'
+  - [written, writeen, writeed, wrote]
+  - 0
+  - write → wrote → written.
+  - Verbos
+- - 'Past participle of «eat» (comer):'
+  - [ate, eat, eaten, eated]
+  - 2
+  - eat → ate → eaten.
+  - Verbos
+- - 'Past participle of «keep» (guardar):'
+  - [kept, keep, keeped, keepen]
+  - 0
+  - keep → kept → kept.
+  - Verbos
+- - 'Past participle of «find» (encontrar):'
+  - [founded, found, finden, find]
   - 1
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The letters ___ yesterday. (send)'
-  - [are being sent, have been sent, are sent, were sent]
+  - find → found → found.
+  - Verbos
+- - 'Past participle of «sleep» (dormir):'
+  - [sleepen, sleep, slepen, slept]
   - 3
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The computers ___ right now. (fix)'
-  - [were fixed, is being fixed, are being fixed, will be fixed]
+  - sleep → slept → slept.
+  - Verbos
+- - 'Past participle of «buy» (comprar):'
+  - [buyed, buy, bought, boughen]
   - 2
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The results ___ in 2010. (announce)'
-  - [was announced, have been announced, were announced, are being announced]
-  - 2
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The road ___ at the moment. (close)'
-  - [is being closed, will be closed, has been closed, are being closed]
-  - 0
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
+  - buy → bought → bought.
+  - Verbos
 - - 'Complete: The room ___ yesterday. (clean)'
-  - [were cleaned, is cleaned, is being cleaned, was cleaned]
-  - 3
+  - [is being cleaned, is cleaned, was cleaned, were cleaned]
+  - 2
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The room ___ at the moment. (clean)'
-  - [is being cleaned, was cleaned, will be cleaned, are being cleaned]
+  - [is being cleaned, will be cleaned, are being cleaned, has been cleaned]
   - 0
   - 'Passive: be in the right tense + past participle.'
   - Gramática
+- - 'Complete: The computers ___ in 2010. (fix)'
+  - [are being fixed, was fixed, have been fixed, were fixed]
+  - 3
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
 - - 'Complete: The windows ___ in 2010. (clean)'
-  - [were cleaned, are being cleaned, have been cleaned, are cleaned]
+  - [were cleaned, are being cleaned, are cleaned, was cleaned]
+  - 0
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The letters ___ yesterday. (send)'
+  - [were sent, was sent, have been sent, are sent]
   - 0
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The car ___ yesterday. (repair)'
-  - [is being repaired, has been repaired, were repaired, was repaired]
+  - [has been repaired, is being repaired, is repaired, was repaired]
+  - 3
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The computers ___ yesterday. (fix)'
+  - [was fixed, have been fixed, are being fixed, were fixed]
   - 3
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The road ___ yesterday. (close)'
-  - [has been closed, is being closed, is closed, was closed]
-  - 3
+  - [is closed, was closed, has been closed, is being closed]
+  - 1
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The letters ___ at the moment. (send)'
-  - [will be sent, are being sent, is being sent, have been sent]
-  - 1
+  - [is being sent, will be sent, are being sent, have been sent]
+  - 2
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The tickets ___ at the moment. (sell)'
-  - [have been sold, will be sold, are being sold, is being sold]
-  - 2
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The tickets ___ yesterday. (sell)'
-  - [were sold, was sold, are sold, have been sold]
+  - [are being sold, have been sold, will be sold, is being sold]
   - 0
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: The museum ___ yesterday. (open)'
-  - [is being opened, were opened, was opened, has been opened]
+- - 'Complete: The tickets ___ last week. (sell)'
+  - [have been sold, was sold, were sold, are sold]
   - 2
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: The road ___ last week. (close)'
-  - [has been closed, is being closed, is closed, was closed]
+- - 'Complete: The car ___ last week. (repair)'
+  - [is being repaired, were repaired, has been repaired, was repaired]
   - 3
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: The computers ___ in 2010. (fix)'
-  - [was fixed, were fixed, are being fixed, have been fixed]
+- - 'Complete: The bridge ___ in 2010. (build)'
+  - [is being built, was built, has been built, is built]
   - 1
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: The house ___ last week. (paint)'
-  - [was painted, has been painted, is painted, is being painted]
-  - 0
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The museum ___ last week. (open)'
-  - [has been opened, was opened, were opened, is being opened]
-  - 1
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The museum ___ in 2010. (open)'
-  - [has been opened, were opened, was opened, is opened]
-  - 2
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The car ___ right now. (repair)'
-  - [is being repaired, are being repaired, will be repaired, was repaired]
+- - 'Complete: The cookies ___ last week. (bake)'
+  - [were baked, are being baked, was baked, have been baked]
   - 0
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The cookies ___ yesterday. (bake)'
-  - [were baked, was baked, have been baked, are being baked]
+  - [have been baked, were baked, are being baked, are baked]
+  - 1
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The car ___ right now. (repair)'
+  - [are being repaired, has been repaired, is being repaired, will be repaired]
+  - 2
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The museum ___ yesterday. (open)'
+  - [was opened, is opened, were opened, has been opened]
   - 0
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: The results ___ yesterday. (announce)'
-  - [are being announced, was announced, have been announced, were announced]
-  - 3
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The car ___ last week. (repair)'
-  - [were repaired, was repaired, has been repaired, is repaired]
-  - 1
+- - 'Complete: The results ___ right now. (announce)'
+  - [are being announced, will be announced, were announced, is being announced]
+  - 0
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The letters ___ right now. (send)'
-  - [will be sent, have been sent, were sent, are being sent]
+  - [have been sent, is being sent, will be sent, are being sent]
   - 3
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: The museum ___ right now. (open)'
-  - [is being opened, has been opened, was opened, are being opened]
-  - 0
+- - 'Complete: The tickets ___ yesterday. (sell)'
+  - [have been sold, were sold, are being sold, was sold]
+  - 1
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The bridge ___ yesterday. (build)'
-  - [were built, was built, is being built, has been built]
-  - 1
+  - [is built, were built, has been built, was built]
+  - 3
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: The road ___ right now. (close)'
-  - [will be closed, is being closed, was closed, are being closed]
-  - 1
+- - 'Complete: The results ___ in 2010. (announce)'
+  - [were announced, are being announced, have been announced, are announced]
+  - 0
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The bridge ___ at the moment. (build)'
-  - [has been built, is being built, was built, are being built]
+  - [are being built, is being built, was built, has been built]
   - 1
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The windows ___ right now. (clean)'
-  - [are being cleaned, have been cleaned, were cleaned, is being cleaned]
-  - 0
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The cookies ___ at the moment. (bake)'
-  - [is being baked, are being baked, have been baked, will be baked]
+  - [will be cleaned, are being cleaned, have been cleaned, is being cleaned]
   - 1
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The car ___ at the moment. (repair)'
-  - [was repaired, will be repaired, is being repaired, has been repaired]
-  - 2
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The cookies ___ in 2010. (bake)'
-  - [are being baked, were baked, have been baked, was baked]
+  - [will be repaired, is being repaired, are being repaired, was repaired]
   - 1
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: The computers ___ yesterday. (fix)'
-  - [was fixed, have been fixed, are fixed, were fixed]
-  - 3
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The house ___ at the moment. (paint)'
-  - [are being painted, was painted, will be painted, is being painted]
-  - 3
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The bridge ___ last week. (build)'
-  - [has been built, is being built, was built, were built]
-  - 2
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The car ___ in 2010. (repair)'
-  - [was repaired, is being repaired, has been repaired, were repaired]
+- - 'Complete: The computers ___ right now. (fix)'
+  - [are being fixed, is being fixed, have been fixed, were fixed]
   - 0
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: The bridge ___ in 2010. (build)'
-  - [is being built, were built, was built, has been built]
+- - 'Complete: The museum ___ in 2010. (open)'
+  - [is opened, was opened, is being opened, were opened]
+  - 1
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The cookies ___ in 2010. (bake)'
+  - [have been baked, was baked, were baked, are being baked]
   - 2
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The house ___ at the moment. (paint)'
+  - [was painted, is being painted, will be painted, has been painted]
+  - 1
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The bridge ___ last week. (build)'
+  - [is being built, were built, has been built, was built]
+  - 3
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The car ___ in 2010. (repair)'
+  - [has been repaired, is repaired, were repaired, was repaired]
+  - 3
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The computers ___ last week. (fix)'
-  - [are being fixed, was fixed, were fixed, are fixed]
-  - 2
-  - 'Passive: be in the right tense + past participle.'
-  - Gramática
-- - 'Complete: The computers ___ at the moment. (fix)'
-  - [is being fixed, will be fixed, are being fixed, were fixed]
+  - [was fixed, are fixed, were fixed, have been fixed]
   - 2
   - 'Passive: be in the right tense + past participle.'
   - Gramática
 - - 'Complete: The windows ___ last week. (clean)'
-  - [are cleaned, were cleaned, are being cleaned, have been cleaned]
+  - [were cleaned, have been cleaned, are being cleaned, was cleaned]
+  - 0
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The house ___ last week. (paint)'
+  - [has been painted, were painted, was painted, is being painted]
+  - 2
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The room ___ in 2010. (clean)'
+  - [has been cleaned, were cleaned, was cleaned, is being cleaned]
+  - 2
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The house ___ yesterday. (paint)'
+  - [were painted, is painted, was painted, is being painted]
+  - 2
+  - 'Passive: be in the right tense + past participle.'
+  - Gramática
+- - 'Complete: The cookies ___ right now. (bake)'
+  - [were baked, are being baked, will be baked, is being baked]
   - 1
   - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: When she arrived at the station, the train ___.'
-  - [had leave, have left, had left, has left]
+- - 'Complete: The tickets ___ right now. (sell)'
+  - [were sold, have been sold, are being sold, will be sold]
   - 2
-  - 'Past perfect for the earlier action: had + past participle.'
+  - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: When he found my keys, the bus ___.'
-  - [have went, has gone, had gone, had go]
+- - 'Complete: The tickets ___ in 2010. (sell)'
+  - [are being sold, are sold, were sold, have been sold]
   - 2
-  - 'Past perfect for the earlier action: had + past participle.'
+  - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: When he called her, she ___ to bed.'
-  - [had gone, has gone, had go, have went]
+- - 'Complete: The bridge ___ right now. (build)'
+  - [is being built, will be built, was built, has been built]
   - 0
-  - 'Past perfect for the earlier action: had + past participle.'
+  - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: When you called her, she ___ to bed.'
-  - [have went, has gone, had go, had gone]
+- - 'Complete: The results ___ yesterday. (announce)'
+  - [have been announced, are announced, was announced, were announced]
   - 3
-  - 'Past perfect for the earlier action: had + past participle.'
+  - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: When we found my keys, the bus ___.'
-  - [have went, has gone, had gone, had go]
+- - 'Complete: The letters ___ last week. (send)'
+  - [are being sent, are sent, were sent, have been sent]
   - 2
-  - 'Past perfect for the earlier action: had + past participle.'
+  - 'Passive: be in the right tense + past participle.'
   - Gramática
-- - 'Complete: When she got to the cinema, the movie ___.'
+- - 'Complete: When we got to the cinema, the movie ___.'
   - [has started, have started, had start, had started]
   - 3
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
-- - 'Complete: When I found my keys, the bus ___.'
+- - 'Complete: When they found my keys, the bus ___.'
   - [had gone, have went, has gone, had go]
   - 0
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
-- - 'Complete: When they got to the cinema, the movie ___.'
-  - [had started, have started, has started, had start]
+- - 'Complete: When she found my keys, the bus ___.'
+  - [had gone, have went, has gone, had go]
   - 0
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
-- - 'Complete: When we got home, my parents ___ dinner.'
-  - [had eaten, has eaten, had eat, have ate]
+- - 'Complete: When you got to the cinema, the movie ___.'
+  - [had started, has started, had start, have started]
   - 0
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
-- - 'Complete: When they got home, my parents ___ dinner.'
-  - [had eat, has eaten, have ate, had eaten]
+- - 'Complete: When we found my keys, the bus ___.'
+  - [had go, has gone, have went, had gone]
   - 3
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
-- - 'Complete: When we got to the cinema, the movie ___.'
-  - [had started, had start, has started, have started]
+- - 'Complete: When he arrived at the station, the train ___.'
+  - [had left, had leave, has left, have left]
   - 0
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
-- - 'Complete: When I got home, my parents ___ dinner.'
-  - [had eat, have ate, had eaten, has eaten]
+- - 'Complete: When she called her, she ___ to bed.'
+  - [had go, have went, had gone, has gone]
   - 2
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
-- - 'Complete: When she called her, she ___ to bed.'
+- - 'Complete: When they called her, she ___ to bed.'
   - [had gone, has gone, had go, have went]
   - 0
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
-- - 'Complete: When he arrived at the station, the train ___.'
-  - [has left, had leave, had left, have left]
+- - 'Complete: When you got home, my parents ___ dinner.'
+  - [has eaten, had eat, had eaten, have ate]
+  - 2
+  - 'Past perfect for the earlier action: had + past participle.'
+  - Gramática
+- - 'Complete: When they got to the cinema, the movie ___.'
+  - [has started, had started, had start, have started]
+  - 1
+  - 'Past perfect for the earlier action: had + past participle.'
+  - Gramática
+- - 'Complete: When I got to the cinema, the movie ___.'
+  - [had start, have started, had started, has started]
+  - 2
+  - 'Past perfect for the earlier action: had + past participle.'
+  - Gramática
+- - 'Complete: When he found my keys, the bus ___.'
+  - [has gone, have went, had gone, had go]
+  - 2
+  - 'Past perfect for the earlier action: had + past participle.'
+  - Gramática
+- - 'Complete: When we arrived at the station, the train ___.'
+  - [had leave, has left, had left, have left]
+  - 2
+  - 'Past perfect for the earlier action: had + past participle.'
+  - Gramática
+- - 'Complete: When he called her, she ___ to bed.'
+  - [had go, had gone, have went, has gone]
+  - 1
+  - 'Past perfect for the earlier action: had + past participle.'
+  - Gramática
+- - 'Complete: When she got home, my parents ___ dinner.'
+  - [have ate, had eat, had eaten, has eaten]
   - 2
   - 'Past perfect for the earlier action: had + past participle.'
   - Gramática
 - - Which sentence has the correct word order?
-  - [the train had left I when to got the station, the train had left when I got to the station, the train had when left to I got the station, the train left had I when to got the station]
-  - 1
+  - [the train had left when I got to the station, the train had when left I to got the station, the had train left when I to got the station, the train left I had when got to the station]
+  - 0
   - 'The train had left when I got to the station. Pasado perfecto: lo que pasó primero.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I been waiting had for hour an, I had waiting been for hour an, I had been waiting for an hour, I had been for waiting hour an]
+  - [I had for waiting been an hour, I been waiting had for hour an, I had been waiting for an hour, I had waiting been an for hour]
   - 2
   - 'I had been waiting for an hour. Pasado perfecto continuo: had been + -ing.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [my being is car repaired, my being car repaired is, my car is being repaired, my is car repaired being]
-  - 2
+  - [my being car repaired is, my car is being repaired, my is repaired car being, my car repaired being is]
+  - 1
   - 'My car is being repaired. Pasiva en continuo: is being + participio.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [the been meeting moved has, the has meeting moved been, the meeting has been moved, the meeting moved been has]
-  - 2
+  - [the meeting moved been has, the meeting has been moved, the has meeting moved been, the been meeting moved has]
+  - 1
   - The meeting has been moved. Pasiva en presente perfecto.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [the results be tomorrow will announced, the results will be announced tomorrow, the results be will tomorrow announced, the will results be tomorrow announced]
-  - 1
+  - [the will results be tomorrow announced, the results be will tomorrow announced, the results will be announced tomorrow, the will results announced be tomorrow]
+  - 2
   - 'The results will be announced tomorrow. Pasiva con will: will be + participio.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I my had cut yesterday hair, I my had cut hair yesterday, I had my hair cut yesterday, I my had hair yesterday cut]
+  - [I my had hair yesterday cut, I my had cut yesterday hair, I had my hair cut yesterday, I had hair my yesterday cut]
   - 2
   - 'I had my hair cut yesterday. Have something done: alguien lo hizo por ti.'
   - Oraciones
 - - 'Past simple of «build»:'
-  - [built, builded, buildded, building]
-  - 0
+  - [build, building, built, buildded]
+  - 2
   - build → built → built (irregular).
   - Verbos
 - - 'Past participle of «build»:'
-  - [builded, buildd, built, buildded]
-  - 2
+  - [build, building, builds, built]
+  - 3
   - build → built → built.
   - Verbos
 - - «built» is the past of…
-  - [sell, build, repair, make]
-  - 1
+  - [build, make, sell, repair]
+  - 0
   - build → built.
   - Verbos
 - - What does the verb «build» mean?
-  - [robar, construir, vender, anunciar]
+  - [vender, construir, robar, anunciar]
   - 1
   - build = construir.
   - Verbos
 - - '-ing form of «build»:'
-  - [buildeing, buildding, building, builds]
+  - [buildding, builds, building, buildeing]
   - 2
   - build → building.
   - Verbos
 - - '«build» with he/she/it:'
-  - [buildes, buildies, builds, build]
-  - 2
+  - [builds, buildes, build, buildies]
+  - 0
   - he/she/it builds.
   - Verbos
 - - 'Past simple of «make»:'
-  - [maked, makeed, made, makeeed]
-  - 2
+  - [make, made, makes, maked]
+  - 1
   - make → made → made (irregular).
   - Verbos
 - - 'Past participle of «make»:'
-  - [makeeed, makeing, makes, made]
-  - 3
+  - [makes, makeed, made, makeing]
+  - 2
   - make → made → made.
   - Verbos
 - - «made» is the past of…
-  - [make, sell, repair, steal]
-  - 0
+  - [sell, make, steal, repair]
+  - 1
   - make → made.
   - Verbos
 - - What does the verb «make» mean?
-  - [cortar, fabricar, vender, reparar]
-  - 1
+  - [reparar, cortar, vender, fabricar]
+  - 3
   - make = fabricar.
   - Verbos
 - - '-ing form of «make»:'
-  - [makes, makeeing, making, makeing]
-  - 2
+  - [makeeing, makeing, makes, making]
+  - 3
   - make → making.
   - Verbos
 - - '«make» with he/she/it:'
-  - [makes, make, makeies, makees]
-  - 0
+  - [makeies, make, makees, makes]
+  - 3
   - he/she/it makes.
   - Verbos
 - - 'Past simple of «steal»:'
-  - [stolen, stole, steald, stealing]
+  - [steald, stole, steals, stealing]
   - 1
   - steal → stole → stolen (irregular).
   - Verbos
 - - 'Past participle of «steal»:'
-  - [steals, stealled, stolen, steald]
-  - 2
+  - [stolen, stealen, steal, steald]
+  - 0
   - steal → stole → stolen.
   - Verbos
 - - «stole» is the past of…
-  - [sell, steal, make, build]
+  - [sell, steal, build, repair]
   - 1
   - steal → stole.
   - Verbos
 - - What does the verb «steal» mean?
-  - [reparar, vender, fabricar, robar]
-  - 3
+  - [reparar, robar, fabricar, vender]
+  - 1
   - steal = robar.
   - Verbos
 - - '-ing form of «steal»:'
-  - [stealling, stealeing, steals, stealing]
-  - 3
+  - [stealing, steals, stealeing, stealed]
+  - 0
   - steal → stealing.
   - Verbos
 - - '«steal» with he/she/it:'
-  - [steales, steal, stealies, steals]
-  - 3
+  - [stealies, steal, steals, steales]
+  - 2
   - he/she/it steals.
   - Verbos
 - - 'Past simple of «sell»:'
-  - [sellled, sold, selld, selled]
+  - [sells, sold, selled, sell]
   - 1
   - sell → sold → sold (irregular).
   - Verbos
 - - 'Past participle of «sell»:'
-  - [sold, sell, sellled, sells]
+  - [sold, selld, sells, selling]
   - 0
   - sell → sold → sold.
   - Verbos
 - - «sold» is the past of…
-  - [steal, sell, make, cut]
-  - 1
+  - [repair, announce, cut, sell]
+  - 3
   - sell → sold.
   - Verbos
 - - What does the verb «sell» mean?
-  - [reparar, vender, robar, anunciar]
+  - [robar, vender, construir, anunciar]
   - 1
   - sell = vender.
   - Verbos
 - - '-ing form of «sell»:'
-  - [selling, selleing, sells, sellling]
-  - 0
+  - [selled, sells, selleing, selling]
+  - 3
   - sell → selling.
   - Verbos
 - - '«sell» with he/she/it:'
-  - [sellies, sell, sells, selles]
-  - 2
+  - [sells, sellies, selles, sell]
+  - 0
   - he/she/it sells.
   - Verbos
 - - 'Past simple of «announce»:'
-  - [announceeed, announced, announceing, announce]
-  - 1
+  - [announceed, announceing, announced, announce]
+  - 2
   - announce → announced → announced (regular).
   - Verbos
 - - 'Past participle of «announce»:'
-  - [announced, announceed, announce, announceing]
-  - 0
+  - [announceed, announceen, announceing, announced]
+  - 3
   - announce → announced → announced.
   - Verbos
 - - «announced» is the past of…
-  - [repair, steal, cut, announce]
+  - [build, repair, steal, announce]
   - 3
   - announce → announced.
   - Verbos
 - - What does the verb «announce» mean?
-  - [construir, anunciar, cortar, vender]
-  - 1
+  - [reparar, fabricar, robar, anunciar]
+  - 3
   - announce = anunciar.
   - Verbos
 - - '-ing form of «announce»:'
-  - [announces, announceeing, announceing, announcing]
+  - [announces, announceing, announceeing, announcing]
   - 3
   - announce → announcing.
   - Verbos
 - - '«announce» with he/she/it:'
-  - [announces, announceies, announce, announcees]
-  - 0
+  - [announceies, announces, announce, announcees]
+  - 1
   - he/she/it announces.
   - Verbos
 - - 'Past simple of «repair»:'
-  - [repairred, repairs, repaired, repairing]
-  - 2
+  - [repairred, repaired, repairs, repair]
+  - 1
   - repair → repaired → repaired (regular).
   - Verbos
 - - 'Past participle of «repair»:'
-  - [repairen, repairred, repairs, repaired]
-  - 3
+  - [repairs, repairred, repaired, repair]
+  - 2
   - repair → repaired → repaired.
   - Verbos
 - - «repaired» is the past of…
-  - [sell, build, make, repair]
-  - 3
+  - [build, repair, sell, announce]
+  - 1
   - repair → repaired.
   - Verbos
 - - What does the verb «repair» mean?
-  - [vender, fabricar, construir, reparar]
-  - 3
+  - [fabricar, reparar, vender, construir]
+  - 1
   - repair = reparar.
   - Verbos
 - - '-ing form of «repair»:'
-  - [repairring, repaireing, repairs, repairing]
+  - [repaireing, repairs, repairring, repairing]
   - 3
   - repair → repairing.
   - Verbos
 - - '«repair» with he/she/it:'
-  - [repaires, repairs, repairies, repair]
-  - 1
+  - [repairs, repairies, repair, repaires]
+  - 0
   - he/she/it repairs.
   - Verbos
 - - 'Past simple of «cut»:'
-  - [cuting, cut, cutted, cuted]
-  - 1
+  - [cuts, cuted, cutd, cut]
+  - 3
   - cut → cut → cut (irregular).
   - Verbos
 - - 'Past participle of «cut»:'
-  - [cutd, cutted, cut, cuten]
-  - 2
+  - [cuten, cut, cutd, cuting]
+  - 1
   - cut → cut → cut.
   - Verbos
 - - What does the verb «cut» mean?
-  - [construir, cortar, vender, fabricar]
-  - 1
+  - [construir, vender, fabricar, cortar]
+  - 3
   - cut = cortar.
   - Verbos
 - - '-ing form of «cut»:'
-  - [cuts, cutting, cuting, cuteing]
-  - 1
+  - [cuting, cuts, cutting, cuteing]
+  - 2
   - cut → cutting.
   - Verbos
 - - '«cut» with he/she/it:'
-  - [cutes, cut, cuties, cuts]
-  - 3
+  - [cut, cuts, cutes, cuties]
+  - 1
   - he/she/it cuts.
   - Verbos
 - - What does «exhausted» mean?
-  - [agotado, tren, policía, pulgar]
-  - 0
+  - [tren, agotado, pulgar, policía]
+  - 1
   - exhausted = agotado.
   - Vocabulario
 - - How do you say «agotado» in English?
-  - [suspect, roast, told, exhausted]
-  - 3
+  - [roast, suspect, exhausted, told]
+  - 2
   - agotado = exhausted.
   - Vocabulario
 - - What is this in English? 😫
@@ -811,48 +826,48 @@ preguntas:
   - 😫 = exhausted (agotado).
   - Vocabulario
 - - Which word is spelled correctly? (agotado)
-  - [exhhausted, exhaisted, exahusted, exhausted]
-  - 3
-  - Se escribe exhausted.
-  - Ortografía
-- - Which letter is missing? exhaus_ed (agotado)
-  - [d, o, t, i]
+  - [exhuusted, exhaucted, exhausted, ehxausted]
   - 2
   - Se escribe exhausted.
   - Ortografía
+- - Which letter is missing? exhaus_ed (agotado)
+  - [d, i, o, t]
+  - 3
+  - Se escribe exhausted.
+  - Ortografía
 - - What does «station» mean?
-  - [fantasma, estación, ayuntamiento, barbilla]
+  - [fantasma, estación, barbilla, ayuntamiento]
   - 1
   - station = estación.
   - Vocabulario
 - - How do you say «estación» in English?
-  - [burglar, station, embassy, meeting]
+  - [meeting, station, embassy, burglar]
   - 1
   - estación = station.
   - Vocabulario
 - - What is this in English? 🚉
-  - [helmet, exhausted, station, painting]
+  - [exhausted, helmet, station, painting]
   - 2
   - 🚉 = station (estación).
   - Vocabulario
 - - Which word is spelled correctly? (estación)
-  - [statien, station, statoon, ctation]
-  - 1
+  - [station, statoin, sttation, staiton]
+  - 0
   - Se escribe station.
   - Ortografía
 - - Which letter is missing? statio_ (estación)
-  - [k, y, n, g]
-  - 2
+  - [y, n, k, g]
+  - 1
   - Se escribe station.
   - Ortografía
 - - What does «train» mean?
-  - [seguro que, suizo, testigo, tren]
+  - [testigo, suizo, seguro que, tren]
   - 3
   - train = tren.
   - Vocabulario
 - - How do you say «tren» in English?
-  - [opposite, train, scholarship, Swiss]
-  - 1
+  - [Swiss, opposite, scholarship, train]
+  - 3
   - tren = train.
   - Vocabulario
 - - What is this in English? 🚆
@@ -861,163 +876,163 @@ preguntas:
   - 🚆 = train (tren).
   - Vocabulario
 - - Which word is spelled correctly? (tren)
-  - [trrain, tarin, train, traan]
+  - [traun, tarin, train, trein]
   - 2
   - Se escribe train.
   - Ortografía
 - - Which letter is missing? tra_n (tren)
-  - [i, b, n, m]
-  - 0
+  - [b, m, i, n]
+  - 2
   - Se escribe train.
   - Ortografía
 - - What does «bridge» mean?
-  - [junta, puente, ya, casco]
-  - 1
+  - [puente, casco, junta, ya]
+  - 0
   - bridge = puente.
   - Vocabulario
 - - How do you say «puente» in English?
-  - [eyebrow, scar, Swiss, bridge]
-  - 3
+  - [bridge, scar, eyebrow, Swiss]
+  - 0
   - puente = bridge.
   - Vocabulario
 - - What is this in English? 🌉
-  - [repaired, built, tickets, bridge]
-  - 3
+  - [built, bridge, repaired, tickets]
+  - 1
   - 🌉 = bridge (puente).
   - Vocabulario
 - - Which word is spelled correctly? (puente)
-  - [briddge, bridge, birdge, bridgge]
-  - 1
+  - [vridge, brideg, brydge, bridge]
+  - 3
   - Se escribe bridge.
   - Ortografía
 - - Which letter is missing? b_idge (puente)
-  - [m, t, r, d]
-  - 2
+  - [d, r, t, m]
+  - 1
   - Se escribe bridge.
   - Ortografía
 - - What does «painting» mean?
-  - [testigo, negarse, pintura, enfrente de]
-  - 2
+  - [testigo, pintura, enfrente de, negarse]
+  - 1
   - painting = pintura.
   - Vocabulario
 - - How do you say «pintura» in English?
-  - [painting, British, beneath, burglar]
+  - [painting, burglar, British, beneath]
   - 0
   - pintura = painting.
   - Vocabulario
 - - What is this in English? 🖼️
-  - [painting, helmet, repaired, station]
-  - 0
+  - [station, helmet, repaired, painting]
+  - 3
   - 🖼️ = painting (pintura).
   - Vocabulario
 - - Which word is spelled correctly? (pintura)
-  - [paintung, painting, paonting, paunting]
+  - [piinting, painting, painteng, paintang]
   - 1
   - Se escribe painting.
   - Ortografía
 - - Which letter is missing? pain_ing (pintura)
-  - [s, d, h, t]
-  - 3
+  - [d, h, t, s]
+  - 2
   - Se escribe painting.
   - Ortografía
 - - What does «helmet» mean?
-  - [le dijo, casco, guantes, coartada]
-  - 1
+  - [le dijo, guantes, casco, coartada]
+  - 2
   - helmet = casco.
   - Vocabulario
 - - How do you say «casco» in English?
-  - [painting, helmet, refuse, gloves]
-  - 1
+  - [helmet, gloves, painting, refuse]
+  - 0
   - casco = helmet.
   - Vocabulario
 - - What is this in English? ⛑️
-  - [helmet, haircut, station, bridge]
+  - [helmet, station, bridge, haircut]
   - 0
   - ⛑️ = helmet (casco).
   - Vocabulario
 - - Which word is spelled correctly? (casco)
-  - [helemt, hulmet, helmit, helmet]
-  - 3
+  - [helmet, hlemet, holmet, halmet]
+  - 0
   - Se escribe helmet.
   - Ortografía
 - - Which letter is missing? h_lmet (casco)
-  - [r, e, v, a]
-  - 1
+  - [r, v, a, e]
+  - 3
   - Se escribe helmet.
   - Ortografía
 - - What does «results» mean?
-  - [estacionamiento, admitir, resultados, corte de pelo]
-  - 2
+  - [admitir, resultados, corte de pelo, estacionamiento]
+  - 1
   - results = resultados.
   - Vocabulario
 - - How do you say «resultados» in English?
-  - [lecture, steam, results, suspect]
-  - 2
+  - [suspect, steam, lecture, results]
+  - 3
   - resultados = results.
   - Vocabulario
 - - Which word is spelled correctly? (resultados)
-  - [results, resulst, resultts, resutls]
-  - 0
+  - [resultts, resalts, results, ressults]
+  - 2
   - Se escribe results.
   - Ortografía
 - - Which letter is missing? result_ (resultados)
-  - [s, o, k, b]
-  - 0
+  - [o, k, b, s]
+  - 3
   - Se escribe results.
   - Ortografía
 - - What does «meeting» mean?
-  - [junta, frente, recordar a alguien, estación]
-  - 0
+  - [frente, recordar a alguien, junta, estación]
+  - 2
   - meeting = junta.
   - Vocabulario
 - - How do you say «junta» in English?
-  - [British, admit, fine, meeting]
+  - [admit, British, fine, meeting]
   - 3
   - junta = meeting.
   - Vocabulario
 - - Which word is spelled correctly? (junta)
-  - [meetung, meeting, meating, meeitng]
-  - 1
-  - Se escribe meeting.
-  - Ortografía
-- - Which letter is missing? mee_ing (junta)
-  - [d, w, u, t]
+  - [meetnig, meetung, meiting, meeting]
   - 3
   - Se escribe meeting.
   - Ortografía
+- - Which letter is missing? mee_ing (junta)
+  - [t, u, w, d]
+  - 0
+  - Se escribe meeting.
+  - Ortografía
 - - What does «tickets» mean?
-  - [resultados, tren, boletos, estación]
-  - 2
+  - [tren, resultados, estación, boletos]
+  - 3
   - tickets = boletos.
   - Vocabulario
 - - How do you say «boletos» in English?
-  - [whether, haircut, meeting, tickets]
+  - [meeting, whether, haircut, tickets]
   - 3
   - boletos = tickets.
   - Vocabulario
 - - What is this in English? 🎫
-  - [repaired, station, tickets, exhausted]
-  - 2
+  - [tickets, repaired, exhausted, station]
+  - 0
   - 🎫 = tickets (boletos).
   - Vocabulario
 - - Which word is spelled correctly? (boletos)
-  - [teckets, tiskets, ticckets, tickets]
-  - 3
+  - [tickets, tiskets, tickats, ticekts]
+  - 0
   - Se escribe tickets.
   - Ortografía
 - - Which letter is missing? ticket_ (boletos)
-  - [b, g, d, s]
-  - 3
+  - [s, b, g, d]
+  - 0
   - Se escribe tickets.
   - Ortografía
 - - What does «haircut» mean?
-  - [corte de pelo, pulgar, multa, salón]
-  - 0
+  - [multa, pulgar, salón, corte de pelo]
+  - 3
   - haircut = corte de pelo.
   - Vocabulario
 - - How do you say «corte de pelo» in English?
-  - [Swiss, interview, degree, haircut]
-  - 3
+  - [interview, haircut, Swiss, degree]
+  - 1
   - corte de pelo = haircut.
   - Vocabulario
 - - What is this in English? 💇
@@ -1026,8 +1041,8 @@ preguntas:
   - 💇 = haircut (corte de pelo).
   - Vocabulario
 - - Which word is spelled correctly? (corte de pelo)
-  - [haircut, haircit, haarcut, haorcut]
-  - 0
+  - [haicrut, haircit, haircot, haircut]
+  - 3
   - Se escribe haircut.
   - Ortografía
 - - Which letter is missing? ha_rcut (corte de pelo)
@@ -1036,118 +1051,118 @@ preguntas:
   - Se escribe haircut.
   - Ortografía
 - - What does «mechanic» mean?
-  - [mecánico, reparado, beca, tobillo]
-  - 0
+  - [beca, reparado, mecánico, tobillo]
+  - 2
   - mechanic = mecánico.
   - Vocabulario
 - - How do you say «mecánico» in English?
-  - [alibi, fingerprint, burglar, mechanic]
-  - 3
+  - [alibi, burglar, mechanic, fingerprint]
+  - 2
   - mecánico = mechanic.
   - Vocabulario
 - - What is this in English? 🧑‍🔧
-  - [bridge, mechanic, tickets, built]
+  - [built, mechanic, bridge, tickets]
   - 1
   - 🧑‍🔧 = mechanic (mecánico).
   - Vocabulario
 - - Which word is spelled correctly? (mecánico)
-  - [mecahnic, mechanci, michanic, mechanic]
-  - 3
+  - [mechanci, mechanic, mechanac, meshanic]
+  - 1
   - Se escribe mechanic.
   - Ortografía
 - - Which letter is missing? mech_nic (mecánico)
-  - [d, h, l, a]
-  - 3
+  - [d, h, a, l]
+  - 2
   - Se escribe mechanic.
   - Ortografía
 - - What does «already» mean?
-  - [ya, tren, seguro que, trayectoria profesional]
-  - 0
+  - [trayectoria profesional, ya, tren, seguro que]
+  - 1
   - already = ya.
   - Vocabulario
 - - How do you say «ya» in English?
-  - [alongside, alibi, already, steam]
+  - [steam, alibi, already, alongside]
   - 2
   - ya = already.
   - Vocabulario
 - - Which word is spelled correctly? (ya)
-  - [arleady, alreayd, already, alraady]
-  - 2
+  - [alraedy, already, allready, alruady]
+  - 1
   - Se escribe already.
   - Ortografía
 - - Which letter is missing? alr_ady (ya)
-  - [a, e, b, f]
+  - [b, e, f, a]
   - 1
   - Se escribe already.
   - Ortografía
 - - What does «by the time» mean?
-  - [puente, para cuando, dentro de, británico]
-  - 1
+  - [dentro de, puente, británico, para cuando]
+  - 3
   - by the time = para cuando.
   - Vocabulario
 - - How do you say «para cuando» in English?
-  - [lottery, interview, by the time, résumé]
-  - 2
+  - [interview, lottery, résumé, by the time]
+  - 3
   - para cuando = by the time.
   - Vocabulario
 - - What does «built» mean?
-  - [embajada, construido, sospechoso, frente]
-  - 1
+  - [frente, embajada, construido, sospechoso]
+  - 2
   - built = construido.
   - Vocabulario
 - - How do you say «construido» in English?
-  - [grill, haunted, built, apologize]
-  - 2
+  - [grill, apologize, haunted, built]
+  - 3
   - construido = built.
   - Vocabulario
 - - What is this in English? 🏗️
-  - [station, built, haircut, tickets]
-  - 1
+  - [station, haircut, built, tickets]
+  - 2
   - 🏗️ = built (construido).
   - Vocabulario
 - - Which word is spelled correctly? (construido)
-  - [beilt, built, buillt, vuilt]
-  - 1
+  - [bualt, bulit, buillt, built]
+  - 3
   - Se escribe built.
   - Ortografía
 - - Which letter is missing? bui_t (construido)
-  - [o, e, a, l]
-  - 3
+  - [o, l, e, a]
+  - 1
   - Se escribe built.
   - Ortografía
 - - What does «made in» mean?
-  - [coartada, enfrente de, salón, hecho en]
-  - 3
+  - [enfrente de, hecho en, coartada, salón]
+  - 1
   - made in = hecho en.
   - Vocabulario
 - - How do you say «hecho en» in English?
-  - [police, tickets, made in, among]
-  - 2
+  - [among, made in, police, tickets]
+  - 1
   - hecho en = made in.
   - Vocabulario
 - - What does «repaired» mean?
-  - [tobillo, entrevista, ladrón de casas, reparado]
-  - 3
+  - [entrevista, tobillo, reparado, ladrón de casas]
+  - 2
   - repaired = reparado.
   - Vocabulario
 - - How do you say «reparado» in English?
-  - [said, tickets, repaired, refuse]
-  - 2
+  - [repaired, said, refuse, tickets]
+  - 0
   - reparado = repaired.
   - Vocabulario
 - - What is this in English? 🔧
-  - [train, built, mechanic, repaired]
-  - 3
+  - [repaired, train, built, mechanic]
+  - 0
   - 🔧 = repaired (reparado).
   - Vocabulario
 - - Which word is spelled correctly? (reparado)
-  - [reppaired, repaired, ripaired, repayred]
+  - [repairod, repaired, repaered, reppaired]
   - 1
   - Se escribe repaired.
   - Ortografía
 - - Which letter is missing? repair_d (reparado)
-  - [o, e, i, b]
-  - 1
+  - [e, b, i, o]
+  - 0
   - Se escribe repaired.
   - Ortografía
 vof:
@@ -1161,12 +1176,12 @@ vof:
 - [Had been + -ing is the present perfect continuous., false, It's the past perfect continuous.]
 - ['In a passive sentence, by introduces who did the action.', true, Written by Frida.]
 - [My car is being repaired is present continuous passive., true, is being + participle.]
-- [«The results will be announced tomorrow.» is the passive of «They will announce the results tomorrow.»., true, be + past participle.]
-- [«A hospital is being built.» is the passive of «They are building a hospital.»., true, be + past participle.]
+- [«My car is being repaired.» is the passive of «They are repairing my car.»., true, be + past participle.]
+- [«This book was written in 2010.» is the passive of «Someone wrote this book in 2010.»., true, be + past participle.]
+- [«Spanish is spoken in Mexico.» is the passive of «People speak Spanish in Mexico.»., true, be + past participle.]
+- [«The window has been broken.» is the passive of «Someone has broken the window.»., true, be + past participle.]
 - [«The bridge was built in 1890.» is the passive of «They built the bridge in 1890.»., true, be + past participle.]
 - [«The meeting has been moved.» is the passive of «They have moved the meeting.»., true, be + past participle.]
-- [«Spanish is spoken in Mexico.» is the passive of «People speak Spanish in Mexico.»., true, be + past participle.]
-- [«My car is being repaired.» is the passive of «They are repairing my car.»., true, be + past participle.]
 - [«I was born in 2009» is a passive form., true, be born.]
 - [«I had my hair cut» means I cut it myself., false, Someone else cut it for you.]
 - ['Past perfect: had + past participle.', true, 'had left, had eaten.']
@@ -1181,19 +1196,19 @@ vof:
 - [The past of «build» is «built»., true, build → built.]
 - [The past participle of «build» is «built»., true, build → built → built.]
 - [«make» is a regular verb., false, 'make → made: irregular, no se forma con -ed.']
-- [The past of «make» is «makeed»., false, Es made.]
+- [The past of «make» is «maked»., false, Es made.]
 - [The past participle of «make» is «made»., true, make → made → made.]
 - [«steal» is a regular verb., false, 'steal → stole: irregular, no se forma con -ed.']
 - [The past of «steal» is «stole»., true, steal → stole.]
 - [The past participle of «steal» is «stolen»., true, steal → stole → stolen.]
 - [«sell» is a regular verb., false, 'sell → sold: irregular, no se forma con -ed.']
-- [The past of «sell» is «selled»., false, Es sold.]
+- [The past of «sell» is «sell»., false, Es sold.]
 - [The past participle of «sell» is «sold»., true, sell → sold → sold.]
 - [«announce» is a regular verb., true, 'announce → announced: regular, termina en -ed.']
 - [The past of «announce» is «announced»., true, announce → announced.]
 - [The past participle of «announce» is «announced»., true, announce → announced → announced.]
 - [«repair» is a regular verb., true, 'repair → repaired: regular, termina en -ed.']
-- [The past of «repair» is «repairred»., false, Es repaired.]
+- [The past of «repair» is «repair»., false, Es repaired.]
 - [The past participle of «repair» is «repaired»., true, repair → repaired → repaired.]
 - [«cut» is a regular verb., false, 'cut → cut: irregular, no se forma con -ed.']
 - [The past of «cut» is «cut»., true, cut → cut.]
@@ -1214,11 +1229,8 @@ vof:
 - [«built» means «delegado»., false, built significa construido.]
 - [«made in» means «hecho en»., true, made in = hecho en.]
 - [«repaired» means «revolver»., false, repaired significa reparado.]
-- ['This sentence has the correct word order: «the train had left I when to got the station».', false, 'Lo correcto es: The train had left when I got to the station.']
+- ['This sentence has the correct word order: «the train had when left I to got the station».', false, 'Lo correcto es: The train had left when I got to the station.']
 - ['This sentence has the correct word order: «The train had left when I got to the station».', true, 'Pasado perfecto: lo que pasó primero.']
-- ['This sentence has the correct word order: «I had been for waiting hour an».', false, 'Lo correcto es: I had been waiting for an hour.']
+- ['This sentence has the correct word order: «I been waiting had for hour an».', false, 'Lo correcto es: I had been waiting for an hour.']
 - ['This sentence has the correct word order: «I had been waiting for an hour».', true, 'Pasado perfecto continuo: had been + -ing.']
-- ['This sentence has the correct word order: «cars made are here».', false, 'Lo correcto es: Cars are made here.']
-- ['This sentence has the correct word order: «Cars are made here».', true, 'Pasiva en presente: are + participio.']
-- ['This sentence has the correct word order: «the painting stolen was».', false, 'Lo correcto es: The painting was stolen.']
-- ['This sentence has the correct word order: «The painting was stolen».', true, 'Pasiva en pasado: was + participio.']
+- ['This sentence has the correct word order: «cars are here made».', false, 'Lo correcto es: Cars are made here.']

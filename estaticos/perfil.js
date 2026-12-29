@@ -108,6 +108,9 @@
     if (c) suma("🏫", "Tu clase", "Estás en la clase " + c.c, "Abre Juegos para ver la actividad que puso tu maestro.", "juegos.html", "Ir a mi clase");
     // Repasar: errores del cuaderno que tocan hoy.
     var cu = lee("ra-cuaderno", {}) || {}, hoy = clave(new Date()), pend = Object.keys(cu).filter(function (k) { return cu[k] && (cu[k].p || "0") <= hoy; }).length;
+    // Repaso de una ruta de Inglés (estudiar/ruta.html): toca días después de aprobar su cierre.
+    var ru = (lee("ra-rutas", {}) || {}).c || {}, rt = Object.keys(ru).filter(function (k) { return ru[k] && ru[k].toca && ru[k].toca <= hoy && (ru[k].rep || 0) < 2; });
+    if (rt.length) suma("🧭", "Repasar · 5 min", "Te toca el repaso de tu ruta del capítulo " + rt[0], "Son 10 preguntas para ver si todavía lo recuerdas.", "estudiar/ruta.html#cap-" + rt[0], "Repasar");
     var repasa = pend ? ["🧠", "Repasar · 5 min", pend === 1 ? "Tienes 1 error por repasar" : "Tienes " + pend + " errores por repasar", "Son preguntas que fallaste y que hoy conviene volver a ver.", "juegos.html#repasa", "Repasar"] : null;
     // Aprender: la clase empezada más reciente o la siguiente que no ha abierto.
     var emp = L.filter(function (l) { return (leido[l[0]] || []).length && faltan(l) > 0; });
@@ -140,12 +143,14 @@
   // Solo salen en números las secciones empezadas; las demás dicen cómo se estrenan.
   function numerosHTML() {
     var N = window.RALogros && RALogros.numeros ? RALogros.numeros() : {};
-    var p = lee("ra-progreso", {}) || {}, r = rachas(p.dias || {});
+    var p = lee("ra-progreso", {}) || {}, r = rachas(p.dias || {}), rc = (lee("ra-rutas", {}) || {}).c || {};
+    var rutas = Object.keys(rc).filter(function (k) { return rc[k] && rc[k].ci && rc[k].ci.ok; }).length;
     var datos = [
       ["🎮", p.total || 0, "juego terminado", "juegos terminados", "juegos.html", "Termina un juego"],
       ["📅", r.total, "día de práctica", "días de práctica", "juegos.html", ""],
       ["🔥", r.mejor > 1 ? r.mejor : 0, "", "días seguidos, tu mejor racha" + (r.hoy > 1 ? " (ahora vas en " + r.hoy + ")" : ""), "juegos.html", ""],
       ["🎒", N.clases || 0, "clase terminada en Estudiar", "clases terminadas en Estudiar", "estudiar.html", "Completa una clase"],
+      ["🧭", rutas, "ruta de inglés con cierre aprobado", "rutas de inglés con cierre aprobado", "estudiar/ruta.html", "Empieza una ruta de inglés"],
       ["🃏", N.tarjetas || 0, "tarjeta que ya te sabes", "tarjetas que ya te sabes", "estudiar/tarjetas.html", "Marca una tarjeta como «Ya me la sé»"],
       ["📕", N.finales || 0, "final de cuento", "finales de cuentos", "cuentos.html", "Llega al final de un cuento"],
       ["🗣️", N.situaciones || 0, "situación en inglés", "situaciones en inglés", "situaciones.html", "Practica un diálogo"],

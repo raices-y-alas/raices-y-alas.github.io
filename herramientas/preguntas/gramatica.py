@@ -8,6 +8,8 @@ Las incorrectas deben serlo SIEMPRE (no solo «menos naturales»): así cada pre
 """
 import re
 
+from porques import porque
+
 T = "Gramática"
 
 
@@ -22,9 +24,13 @@ class G:
     def mc(self, p, ok, malas, e, t=T):
         p = p.replace(" de el ", " del ").replace(" a el ", " al ")
         malas = [m for m in dict.fromkeys(malas) if m != ok]
+        creibles = [m for m in malas if not re.search(r"([a-z])\1\1", str(m))]  # «addded» no engaña a nadie
+        if len(creibles) >= 3:
+            malas = creibles
         if len(malas) > 3:
             malas = self.rnd.sample(malas, 3)
         if len(malas) == 3:
+            e = porque(self.n, p, ok, e)
             self.q.append({"p": p, "o": [ok] + malas, "e": e, "t": t})
 
     def hueco(self, frase, ok, malas, e, t=T):
@@ -174,7 +180,9 @@ def participios(g, k, verbos=None):
         if b == "be":
             continue
         malas = [s.split("/")[0], b + "ed", b + "en", b] if s != p else [b + "ed", b + "en", b, p[:-1] + "en" if p.endswith("t") else p + "ed"]
-        malas = [m for m in malas if m != p]
+        malas = [m for m in malas if m != p and not (b == "get" and m == "got") and "eee" not in m]  # got también es participio
+        if len(set(malas)) < 3:
+            malas.append(p + "ed")
         g.mc(g.L(f"Participio de «{b}» ({es}):", f"Past participle of «{b}» ({es}):"), p, malas, f"{b} → {s} → {p}.", "Verbos")
 
 
@@ -243,7 +251,7 @@ def tercera_ortografia(g, k=18):
              "enjoy", "try", "catch", "push", "say", "finish", "worry", "stay", "mix"]
     for v in g.toma(lista, k):
         ok = tercera(v)
-        malas = {v + "s", v + "es", v[:-1] + "ies" if v.endswith("y") else v + "ies", v + "z", v[:-1] + "es"}
+        malas = sorted({v + "s", v + "es", v[:-1] + "ies" if v.endswith("y") else v + "ies", v + "z", v[:-1] + "es"})
         g.mc(g.L(f"Tercera persona de «{v}» (he/she/it):", f"Third person of «{v}» (he/she/it):"), ok, [m for m in malas if m != ok],
              g.L(f"he/she/it {ok}.", f"he/she/it {ok}."), "Ortografía")
 
@@ -268,7 +276,9 @@ def comparativos(g, k=25):
             m1 = [a + "er", "more " + a, "gooder" if a == "good" else "more " + comp]
         else:
             m1 = ["more " + a, "more " + comp, a + "r" if not a.endswith("e") else a + "er"]
-            if a.endswith("y"):
+            if a == "dry":  # dryer también se usa
+                m1 = ["more dry", "more drier", "dryest"]
+            if a.endswith("y") and a != "dry":
                 m1.append(a + "er")
             if comp.endswith(a[-1] * 2 + "er"):
                 m1.append(a + "er")
@@ -298,7 +308,7 @@ def num_distractores(x):
     if x >= 20 and x < 100 and x % 10:
         m.add(numero((x % 10) * 10 + x // 10) if (x % 10) >= 2 else numero(x + 2))
     m.discard(w)
-    return list(m)
+    return sorted(m)
 
 
 def numeros(g, rango, k):
@@ -308,7 +318,7 @@ def numeros(g, rango, k):
             g.mc(g.L(f"¿Cómo se escribe {x:,} en inglés?", f"How do you write {x:,} in words?"), numero(x), num_distractores(x),
                  f"{x:,} = {numero(x)}.", "Vocabulario")
         else:
-            ds = list({str(x + 1), str(x - 1), str(x + 10), str(x - 10)} - {str(x)})
+            ds = sorted({str(x + 1), str(x - 1), str(x + 10), str(x - 10)} - {str(x)})
             if 13 <= x % 100 <= 19:
                 ds.insert(0, str(x - x % 100 + (x % 10) * 10))
             g.mc(g.L(f"¿Qué número es «{numero(x)}»?", f"Which number is «{numero(x)}»?"), f"{x:,}", [f"{int(d):,}" for d in ds[:3]],
@@ -331,7 +341,7 @@ def c01(g, c):
     numeros(g, (11, 101), 34)
     saludos = [("Llegas a la escuela a las 8 de la mañana.", "Good morning!"), ("Llegas a casa de tu tía a las 4 de la tarde.", "Good afternoon!"),
                ("Llegas a una cena a las 9 de la noche.", "Good evening!"), ("Te vas a dormir.", "Good night!"),
-               ("Te despides de un amigo.", "Goodbye!"), ("Conoces a alguien por primera vez.", "Nice to meet you."),
+               ("Te despides de un amigo al mediodía.", "Goodbye!"), ("Conoces a alguien por primera vez.", "Nice to meet you."),
                ("Alguien te dice Nice to meet you.", "Nice to meet you too."), ("Alguien te pregunta How are you?", "I'm fine, thank you."),
                ("Le das las gracias a alguien.", "Thank you!"), ("No entendiste y quieres que lo repitan.", "Can you repeat that, please?")]
     todos = [s for _, s in saludos]
@@ -387,7 +397,7 @@ def c01(g, c):
 
 def c02(g, c):
     be_presente(g, 34)
-    pron = [("Ana", "She"), ("Luis", "He"), ("el libro", "It"), ("Ana y Luis", "They"), ("tú y yo", "We"), ("mi perro", "It"),
+    pron = [("Ana", "She"), ("Luis", "He"), ("el libro", "It"), ("Ana y Luis", "They"), ("tú y yo", "We"), ("la mesa", "It"),
             ("los libros", "They"), ("mi mamá", "She"), ("mi papá", "He"), ("Pedro y yo", "We"), ("la escuela", "It"), ("mis amigas", "They"),
             ("el maestro", "He"), ("la computadora", "It"), ("mis primos y yo", "We")]
     allp = ["I", "You", "He", "She", "It", "We", "They"]
@@ -461,7 +471,7 @@ def c03(g, c):
     tercera_ortografia(g, 18)
     plur = [("child", "children", ["childs", "childrens", "childes"]), ("tooth", "teeth", ["tooths", "teeths", "toothes"]),
             ("foot", "feet", ["foots", "feets", "footes"]), ("man", "men", ["mans", "mens", "manes"]), ("woman", "women", ["womans", "womens", "womanes"]),
-            ("person", "people", ["persons", "peoples", "persones"]), ("mouse", "mice", ["mouses", "mices", "mousees"]),
+            ("person", "people", ["persones", "peoples", "personies"]), ("mouse", "mice", ["mices", "mousees", "meese"]),
             ("knife", "knives", ["knifes", "knivs", "knifees"]), ("leaf", "leaves", ["leafs", "leafes", "leavs"]), ("wife", "wives", ["wifes", "wifees", "wivs"]),
             ("baby", "babies", ["babys", "babyes", "babis"]), ("box", "boxes", ["boxs", "boxies", "boxen"]), ("bus", "buses", ["buss", "busies", "bus"]),
             ("watch", "watches", ["watchs", "watchies", "watchis"]), ("potato", "potatoes", ["potatos", "potatoies", "potatis"]),
@@ -474,7 +484,7 @@ def c03(g, c):
                ("my father", "phone", "celular"), ("Pedro", "house", "casa"), ("my grandmother", "garden", "jardín"), ("Sofía", "cat", "gato")]
     for d, cosa, es in nombres:
         ok = f"{d}'s {cosa}"
-        g.mc(f"«El {es} de {d.replace('my sister', 'mi hermana').replace('the teacher', 'el maestro').replace('my father', 'mi papá').replace('my grandmother', 'mi abuela')}» se dice…",
+        g.mc(f"«{'La' if es in ('bolsa', 'casa') else 'El'} {es} de {d.replace('my sister', 'mi hermana').replace('the teacher', 'el maestro').replace('my father', 'mi papá').replace('my grandmother', 'mi abuela')}» se dice…",
              ok, [f"{d}s {cosa}", f"{cosa}'s {d}", f"{d} {cosa}'s"], f"Posesivo con 's: {ok}.")
     g.mc("«La casa de mis papás» se dice…", "my parents' house", ["my parent's house", "my parents's house", "house's my parents"], "Con plural terminado en -s solo se agrega el apóstrofo: parents'.")
     g.mc("«Los juguetes de los niños» se dice…", "the children's toys", ["the childrens' toys", "the children toys's", "the childs' toys"], "Children no termina en -s, así que lleva 's: children's.")
@@ -583,7 +593,7 @@ def c05(g, c):
                  ("Add ___ salt.", "a little"), ("She has ___ money.", "a little"), ("I know ___ words in Japanese.", "a few"),
                  ("Can I have ___ sugar?", "a little"), ("There are ___ apples on the table.", "a few")]
     for f_, ok in fewlittle:
-        g.hueco(f_, ok, ["a little" if ok == "a few" else "a few", "much", "many"] if "There are" not in f_ and "I have" not in f_ else ["a little", "much", "a lot"], "A few + plural; a little + incontable.")
+        g.hueco(f_, ok, ["a little", "much", "a lot"] if ok == "a few" else ["a few", "many", "a lot"], "A few + plural; a little + incontable. A lot necesita of: a lot of friends.")
     freq = [("always", "siempre"), ("usually", "normalmente"), ("often", "seguido"), ("sometimes", "a veces"), ("hardly ever", "casi nunca"), ("never", "nunca")]
     for en, es in freq:
         g.mc(f"¿Qué significa «{en}»?", es, [x for _, x in freq if x != es], f"{en} = {es}.", "Vocabulario")
@@ -609,6 +619,8 @@ def c05(g, c):
     for a, ok in anos:
         malas = [numero(a), ok.replace("nineteen", "ninety").replace("twenty", "two") if "nineteen" in ok or "twenty" in ok else ok + "s",
                  " ".join(reversed(ok.split(" ", 1)))]
+        if a >= 2000:  # «two thousand…» también es correcto
+            malas = [" ".join(UNI[int(x)] for x in str(a)), f"twenty hundred {numero(a % 100)}", f"two hundred {numero(a % 100)}"]
         g.mc(f"¿Cómo se lee el año {a} normalmente?", ok, malas, f"Los años se leen en pares: {a} = {ok}.", "Vocabulario")
     rest = [("¿Qué es más cortés para pedir?", "I'd like a coffee, please.", ["I want a coffee.", "Give me a coffee.", "Coffee."]),
             ("¿Cómo pides la cuenta?", "Can we have the check, please?", ["Give me the bill.", "Can we have the count?", "We want to pay the account."]),
@@ -641,11 +653,11 @@ def c06(g, c):
             malas.add("nineth")
         if x == 5:
             malas.add("fiveth")
-        g.mc(f"Ordinal de {x}:", ok, list(malas - {ok}), f"{x} → {ok} ({abrev(x)}).", "Vocabulario")
+        g.mc(f"Ordinal de {x}:", ok, g.rnd.sample(sorted(malas - {ok}), len(malas - {ok})), f"{x} → {ok} ({abrev(x)}).", "Vocabulario")
     for x in g.toma([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 31, 30, 15, 101], 12):
         ok = abrev(x)
         malas = {f"{x}st", f"{x}nd", f"{x}rd", f"{x}th"} - {ok}
-        g.mc(f"Abreviatura de «{ordinal(x)}»:", ok, list(malas), f"{ordinal(x)} = {ok}.", "Ortografía")
+        g.mc(f"Abreviatura de «{ordinal(x)}»:", ok, g.rnd.sample(sorted(malas), len(malas)), f"{ordinal(x)} = {ok}.", "Ortografía")
     aux = [("___ you like jazz?", "Do"), ("___ you swim?", "Can"), ("___ she a doctor?", "Is"), ("___ he live here?", "Does"),
            ("___ they your cousins?", "Are"), ("___ your mom speak English?", "Does"), ("___ we go now?", "Can"), ("___ you hungry?", "Are"),
            ("___ your friends play soccer?", "Do"), ("___ it expensive?", "Is"), ("___ Luis work on Saturdays?", "Does"), ("___ I come in?", "Can")]
@@ -695,7 +707,7 @@ def c06(g, c):
 
 def c07(g, c):
     tiempo = [("at", "8 o'clock"), ("at", "noon"), ("at", "night"), ("at", "midnight"), ("on", "Monday"), ("on", "March 5th"), ("on", "my birthday"),
-              ("on", "the weekend"), ("in", "2010"), ("in", "July"), ("in", "the morning"), ("in", "summer"), ("in", "the afternoon"), ("at", "Christmas"),
+              ("in", "2010"), ("in", "July"), ("in", "the morning"), ("in", "summer"), ("in", "the afternoon"),
               ("on", "Friday night"), ("in", "the evening"), ("at", "7:30"), ("on", "Independence Day"), ("in", "the 90s"), ("in", "winter"),
               ("on", "Sundays"), ("at", "lunchtime"), ("in", "December"), ("on", "May 10th")]
     for ok, t in tiempo:
@@ -768,8 +780,8 @@ def c08(g, c):
                 "play + deportes con pelota, juegos e instrumentos; go + actividades en -ing; do + yoga, artes marciales, ejercicio y tareas.")
     for v in g.toma(["swim", "dance", "run", "write", "play", "ride", "make", "sit", "shop", "lie", "get", "study", "draw", "cook", "read", "swim", "skate", "travel", "stop", "come", "take", "begin"], 18):
         ok = ing(v)
-        malas = {v + "ing", v + v[-1] + "ing", v[:-1] + "ing" if v.endswith("e") else v + "eing", v + "s"} - {ok}
-        g.mc(f"Forma -ing de «{v}»:", ok, list(malas), f"{v} → {ok}.", "Ortografía")
+        malas = {v + "ing", v + v[-1] + "ing" if v != "travel" else "travling", v[:-1] + "ing" if v.endswith("e") else v + "eing", v + "s"} - {ok}
+        g.mc(f"Forma -ing de «{v}»:", ok, g.rnd.sample(sorted(malas), len(malas)), f"{v} → {ok}.", "Ortografía")
     can = [("She ___ swim very well.", "can", ["cans", "can to", "is can"]), ("I ___ play the piano. (no puedo)", "can't", ["don't can", "not can", "doesn't can"]),
            ("___ you speak French?", "Can", ["Do can", "Are can", "Cans"]), ("He can ___ the guitar.", "play", ["plays", "playing", "to play"]),
            ("My dog can ___ very fast.", "run", ["runs", "running", "to run"]), ("They ___ come tomorrow. (no pueden)", "can't", ["don't can", "aren't can", "not can"])]
@@ -942,7 +954,7 @@ def c12(g, c):
         malas = {v + "ed", v + "d", v[:-1] + "ied", v + v[-1] + "ed", v + "t"} - {ok}
         if v.endswith("y") and v[-2] in "aeiou":
             malas.add(v[:-1] + "ied")
-        g.mc(f"Past simple of «{v}»:", ok, list(malas), f"{v} → {ok} (regular).", "Ortografía")
+        g.mc(f"Past simple of «{v}»:", ok, g.rnd.sample(sorted(malas), len(malas)), f"{v} → {ok} (regular).", "Ortografía")
     pron = [("wanted", "/ɪd/"), ("needed", "/ɪd/"), ("decided", "/ɪd/"), ("started", "/ɪd/"), ("visited", "/ɪd/"), ("ended", "/ɪd/"),
             ("worked", "/t/"), ("watched", "/t/"), ("stopped", "/t/"), ("cooked", "/t/"), ("washed", "/t/"), ("laughed", "/t/"), ("danced", "/t/"),
             ("played", "/d/"), ("lived", "/d/"), ("cleaned", "/d/"), ("opened", "/d/"), ("called", "/d/"), ("studied", "/d/"), ("arrived", "/d/")]
@@ -966,7 +978,7 @@ def c12(g, c):
         malas = {a + "ly", a[:-1] + "ily" if a.endswith("y") else a + "ily", a, a + "lly"} - {ok}
         if ok == a:
             malas = {a + "ly", a + "lly", a + "ily"}
-        g.mc(f"Adverb of «{a}»:", ok, list(malas), f"{a} → {ok}.", "Ortografía")
+        g.mc(f"Adverb of «{a}»:", ok, g.rnd.sample(sorted(malas), len(malas)), f"{a} → {ok}.", "Ortografía")
     ago = [("Hace dos años", "two years ago", ["ago two years", "before two years", "two years before ago"]), ("Hace una semana", "a week ago", ["ago a week", "one week before", "since a week"]),
            ("Hace tres días", "three days ago", ["ago three days", "three days since", "before three days"])]
     for es, ok, malas in ago:
@@ -1079,7 +1091,7 @@ def c15(g, c):
     cond1 = [("If it ___, we won't go to the beach.", "rains", ["will rain", "rain", "rained"]), ("If you study, you ___ pass.", "will", ["would", "are", "do"]),
              ("If she ___ early, she'll catch the bus.", "leaves", ["will leave", "leave", "left"]), ("I'll call you if I ___ time.", "have", ["will have", "had", "has"]),
              ("If they don't hurry, they ___ late.", "will be", ["are", "would be", "be"]), ("If we ___ now, we'll arrive on time.", "leave", ["will leave", "left", "leaves"]),
-             ("What will you do if you ___ the exam?", "fail", ["will fail", "failed", "fails"]), ("If I see him, I ___ him.", "'ll tell", ["tell", "told", "would tell"])]
+             ("What will you do if you ___ the exam?", "fail", ["will fail", "failed", "fails"]), ("If I see him, I ___ him.", "'ll tell", ["telling", "told", "would tell"])]
     for f_, ok, malas in cond1:
         g.hueco(f_, ok, malas, "First conditional: If + present simple, will + base form.")
     cond0 = [("If you heat ice, it ___.", "melts", ["will melts", "melted", "melting"]), ("If you mix red and blue, you ___ purple.", "get", ["got", "getting", "gets"]),
@@ -1109,9 +1121,12 @@ def c15(g, c):
           ("I promise I ___ tell anyone.", "won't", ["don't", "am not", "not will"]), ("It's cold. — I ___ close the window.", "'ll", ["'m closing to", "close", "am"])]
     for f_, ok, malas in wg:
         g.hueco(f_, ok, malas, "will for instant decisions, promises and opinions; going to for plans and evidence.")
-    un = [("You won't pass ___ you study.", "unless"), ("I'll call you ___ I arrive.", "as soon as"), ("We'll go out ___ it stops raining.", "when"), ("Take water ___ you get thirsty.", "in case")]
-    for f_, ok in un:
-        g.hueco(f_, ok, [x for x in ["unless", "as soon as", "when", "in case", "if not"] if x != ok][:3], f"{ok}.")
+    un = [("You won't pass ___ you study. (a menos que)", "unless", ["as soon as", "in case", "because"], "unless = a menos que (if not)."),
+          ("I'll call you ___ I arrive. (en cuanto)", "as soon as", ["unless", "in case", "until"], "as soon as = en cuanto. After it, use the present."),
+          ("We'll go out ___ it stops raining. (cuando)", "when", ["unless", "in case", "until"], "when = cuando. After it, use the present, not will."),
+          ("Take water ___ you get thirsty. (por si acaso)", "in case", ["unless", "until", "because"], "in case = por si acaso (you do it before, as a precaution).")]
+    for f_, ok, malas, e in un:
+        g.hueco(f_, ok, malas, e)
     for f_, ok, malas in g.toma(cond1, 4):
         g.vf(f"«{f_.replace('___', malas[0])}» is correct.", False, f"Correct: {f_.replace('___', ok)}")
     for f_, ok in g.toma(rel, 6):
@@ -1142,7 +1157,7 @@ def c16(g, c):
             g.mc(f"Which can complete it? {f_}", "only used to", ["both used to and would", "only would", "neither"], "For past states (have, be, live, like) only used to.")
     seq = [("Eventually", "al final"), ("Suddenly", "de repente"), ("At last", "por fin"), ("After that", "después de eso"), ("Meanwhile", "mientras tanto"), ("First", "primero"), ("Finally", "finalmente")]
     for en, es in seq:
-        g.mc(f"What does «{en}» mean?", es, [x for _, x in seq if x != es], f"{en} = {es}.", "Vocabulario")
+        g.mc(f"What does «{en}» mean?", es, [x for e2, x in seq if x != es and not {en, e2} <= {"Eventually", "At last", "Finally"}], f"{en} = {es}.", "Vocabulario")
     after = [("After ___ school, she moved to Canada.", "finishing", ["finish", "to finish", "finished to"]), ("Before ___ to bed, I read.", "going", ["go", "to go", "went"]),
              ("We waited ___ the rain stopped.", "until", ["while", "during", "since"]), ("___ we landed, they told us the news.", "As soon as", ["Until", "During", "While then"])]
     for f_, ok, malas in after:
@@ -1167,9 +1182,12 @@ def c17(g, c):
     cont = [("milk", "carton"), ("eggs", "carton"), ("soda", "can"), ("tuna", "can"), ("honey", "jar"), ("jam", "jar"), ("bread", "loaf"), ("pizza", "slice"),
             ("cheese", "slice"), ("bananas", "bunch"), ("grapes", "bunch"), ("flowers", "bunch"), ("water", "bottle"), ("toothpaste", "tube"), ("soap", "bar"),
             ("chocolate", "bar"), ("cereal", "box"), ("chips", "bag"), ("coffee", "cup"), ("advice", "piece"), ("paper", "sheet"), ("furniture", "piece")]
-    todos = sorted({y for _, y in cont})
+    # Solo distractores imposibles: a bottle / a cup / a box / a piece of… también pueden ser correctos.
+    no_van = {"eggs": ["loaf", "bar", "tube"], "tuna": ["loaf", "bunch", "tube"], "bread": ["bunch", "tube", "sheet"], "pizza": ["loaf", "bunch", "tube"],
+              "cheese": ["bunch", "sheet", "carton"], "bananas": ["loaf", "bar", "tube"], "grapes": ["loaf", "slice", "sheet"], "flowers": ["loaf", "slice", "bar"],
+              "chocolate": ["loaf", "bunch", "tube"], "chips": ["loaf", "slice", "sheet"]}
     for w, ok in cont:
-        g.hueco(f"a ___ of {w}", ok, [x for x in todos if x != ok and (x, w) not in [(b, a) for a, b in cont]], f"a {ok} of {w}.")
+        g.hueco(f"a ___ of {w}", ok, no_van.get(w, ["loaf", "slice", "bunch"]), f"a {ok} of {w}.")
     unc = [("The news ___ good.", "is", ["are", "were", "be"]), ("Can you give me some ___?", "advice", ["advices", "an advice", "a advice"]),
            ("We need more ___.", "information", ["informations", "an information", "a informations"]), ("My luggage ___ heavy.", "is", ["are", "were", "have"]),
            ("There ___ too much traffic.", "is", ["are", "were many", "have"]), ("I bought some new ___.", "furniture", ["furnitures", "a furniture", "furnitures pieces"]),
@@ -1217,7 +1235,7 @@ def c18(g, c):
     for (s, ok), v in g.toma([(x, y) for x in sujs for y in verbos], 22):
         b, *r = v.split(" ", 1)
         r = (" " + r[0]) if r else ""
-        g.hueco(f"At 9 p.m. yesterday, {s if s == 'I' else s.lower() if s in ('She', 'They', 'We', 'He', 'You') else s} ___ {ing(b)}{r}.", ok,
+        g.hueco(f"At 9 p.m. yesterday, {medio(s)} ___ {ing(b)}{r}.", ok,
                 [x for x in ["was", "were", "is", "are", "did"] if x != ok][:3], "Past continuous: I/he/she/it was + -ing; you/we/they were + -ing.")
     sr = [("Someone ___ my phone.", "stole"), ("They ___ a bank last night.", "robbed"), ("A man ___ my bike.", "stole"), ("Two men ___ the old lady.", "robbed"),
           ("The thieves ___ the jewelry store.", "robbed"), ("He ___ $500 from the office.", "stole"), ("They ___ my wallet.", "stole"), ("Someone ___ me on the bus.", "robbed")]
@@ -1231,7 +1249,10 @@ def c18(g, c):
     lat = [("crisis", "crises"), ("phenomenon", "phenomena"), ("analysis", "analyses"), ("criterion", "criteria"), ("cactus", "cacti"), ("fungus", "fungi"),
            ("nucleus", "nuclei"), ("thesis", "theses"), ("bacterium", "bacteria"), ("stimulus", "stimuli"), ("medium", "media"), ("diagnosis", "diagnoses")]
     for s, ok in lat:
-        g.mc(f"Plural of «{s}»:", ok, [s + "s", s + "es", s[:-2] + "a" if not ok.endswith("a") else s[:-2] + "i"] , f"{s} → {ok}.", "Ortografía")
+        malas = [s + "s", s + "es", s[:-2] + "a" if not ok.endswith("a") else s[:-2] + "i"]
+        if s.endswith("us") or s == "medium":  # cactuses, funguses y mediums también existen
+            malas = [ok + "s", s + ("s" if s.endswith("us") else "es"), s[:-2] + "as"]
+        g.mc(f"Plural of «{s}»:", ok, malas, f"{s} → {ok}.", "Ortografía")
     cuerpo = [("You wear a watch on your…", "wrist"), ("Your eyebrows are above your…", "eyes"), ("The joint in the middle of your arm:", "elbow"),
               ("The joint between your foot and your leg:", "ankle"), ("The part of the face below the mouth:", "chin"), ("The part of the face above the eyebrows:", "forehead"),
               ("The short, thick finger:", "thumb"), ("A dark mark on the skin after a hit:", "bruise")]
@@ -1269,7 +1290,7 @@ def c19(g, c):
             malas[1] = f"{h} {v}ed" if v not in ("read",) else f"{h} {ing(v)}"
         g.hueco(f"{s} ___ {o} three times.", ok, malas, f"Present perfect: have/has + past participle ({v} → {participio(v) if v != 'be' else 'been'}).")
     participios(g, 18)
-    ay = [("Have you finished ___?", "yet", ["already", "just", "ever"]), ("I've ___ finished. (ya)", "already", ["yet", "ever", "since"]),
+    ay = [("Have you finished ___?", "yet", ["since", "for", "ever"]), ("I've ___ finished. (ya)", "already", ["yet", "ever", "since"]),
           ("I've ___ eaten. (acabo de)", "just", ["yet", "ever", "since"]), ("Have you ___ been to New York?", "ever", ["yet", "since", "already ever"]),
           ("I've ___ tried sushi. (nunca)", "never", ["ever", "yet", "not"]), ("She hasn't called ___.", "yet", ["already", "just", "ever"]),
           ("We've ___ arrived. Sorry we're late!", "just", ["yet", "ever", "since"]), ("Is it ready? — Yes, I've ___ done it.", "already", ["yet", "ever", "since"])]
@@ -1372,7 +1393,7 @@ def c21(g, c):
            ("I don't know.", "he didn't know", ["he doesn't know", "he don't know", "he hadn't know"]), ("I must go.", "she had to go", ["she must going", "she has to went", "she musted go"])]
     for d, ok, malas in rep:
         suj = ok.split()[0]
-        g.mc(f"«{d}» → {'She' if suj == 'she' else 'He' if suj == 'he' else 'They'} said that…", ok, malas, "Reported speech: one tense back (am → was, will → would, can → could, have done → had done).")
+        g.mc(f"Last week: «{d}» → {'She' if suj == 'she' else 'He' if suj == 'he' else 'They'} said that…", ok, malas, "Reported speech: one tense back (am → was, will → would, can → could, have done → had done).")
     st = [("He ___ me that he was busy.", "told"), ("She ___ that she was busy.", "said"), ("They ___ us to wait.", "told"), ("He ___ goodbye and left.", "said"),
           ("She ___ the truth.", "told"), ("Can you ___ me the time?", "tell"), ("What did he ___ to you?", "say"), ("Don't ___ lies.", "tell")]
     for f_, ok in st:
@@ -1426,7 +1447,7 @@ def c22(g, c):
            ("a person from the UK", "a British person", ["an Unitedian", "a Britainer", "a Brittish"]), ("a person from Thailand", "a Thai", ["a Thailander", "a Thailish", "a Thaiian"]),
            ("a person from Denmark", "a Dane", ["a Denmarker", "a Danish", "a Denmarkian"]), ("a person from Iceland", "an Icelander", ["an Icelandish", "an Icelandian", "an Icelandese"])]
     for d, ok, malas in nat:
-        g.mc(f"How do you call {d}?", ok, malas, f"{d} = {ok}.", "Vocabulario")
+        g.mc(f"What do you call {d}?", ok, malas, f"{d} = {ok}.", "Vocabulario")
     prep = [("A house ___ the trees. (entre muchos)", "among"), ("Sit ___ Ana and Luis. (entre dos)", "between"), ("The bank is ___ the park. (enfrente)", "opposite"),
             ("The path runs ___ the river.", "alongside"), ("The keys were ___ the papers. (debajo)", "beneath"), ("Results ___ 24 hours. (dentro de)", "within"),
             ("There's a village ___ the mountains. (más allá)", "beyond"), ("It rained ___ the night. (toda)", "throughout")]
@@ -1468,7 +1489,7 @@ def c23(g, c):
             g.rnd.shuffle(p)
             if p != adjs:
                 malas.add(("an " if p[0][0] in "aeiou" else "a ") + " ".join(p) + " " + noun)
-        g.mc("Correct adjective order:", ok, list(malas), "Order: opinion → size → age → shape → color → origin → material → noun.")
+        g.mc("Correct adjective order:", ok, g.rnd.sample(sorted(malas), len(malas)), "Order: opinion → size → age → shape → color → origin → material → noun.")
     estado = [("This soup ___ great.", "tastes", ["is tasting", "taste", "tasting"]), ("She ___ a shower right now.", "is having", ["has", "have", "having"]),
               ("I ___ you're right.", "think", ["am thinking", "thinks", "thinking"]), ("I ___ about my vacation.", "'m thinking", ["think", "thinks", "thinking am"]),
               ("He ___ rude today. (not usual)", "'s being", ["is", "be", "been"]), ("This ___ to me.", "belongs", ["is belonging", "belong", "belonging"]),
@@ -1562,9 +1583,9 @@ def c25(g, c):
             ("You ___ brought a gift, but thank you!", "needn't have"), ("They ___ taken the wrong road. (seguro)", "must have")]
     for f_, ok in dedp:
         g.hueco(f_, ok, [x for x in ["might have", "should have", "can't have", "must have", "needn't have"] if x != ok][:4], "Modal + have + participle: deductions and regrets about the past.")
-    mov = [("We walked ___ the tunnel.", "through"), ("We swam ___ the river. (de un lado al otro)", "across"), ("We walked ___ the beach. (a lo largo)", "along"),
-           ("The plane flew ___ the city.", "over"), ("We ran ___ the lake. (alrededor)", "around"), ("She jumped ___ the pool.", "into"),
-           ("He climbed ___ the hill.", "up"), ("The cat came ___ of the box.", "out")]
+    mov = [("We walked ___ the tunnel. (por dentro, de lado a lado)", "through"), ("We swam ___ the river. (de un lado al otro)", "across"), ("We walked ___ the beach. (a lo largo)", "along"),
+           ("The plane flew ___ the city. (por encima)", "over"), ("We ran ___ the lake. (alrededor)", "around"), ("She jumped ___ the pool. (hacia adentro)", "into"),
+           ("He climbed ___ the hill. (hacia arriba)", "up"), ("The cat came ___ of the box.", "out")]
     todosm = ["through", "across", "along", "over", "around", "into", "up", "out"]
     for f_, ok in mov:
         g.hueco(f_, ok, [x for x in todosm if x != ok], "Prepositions of movement.")
@@ -1643,7 +1664,7 @@ def c27(g, c):
            ("The law requires that every driver ___ a license.", "have", ["has", "had", "having"]), ("It's vital that he ___ on time.", "arrive", ["arrives", "arrived", "to arrive"]),
            ("We demand that the company ___ the money.", "return", ["returns", "returned", "to return"])]
     for f_, ok, malas in sub:
-        g.hueco(f_, ok, malas, "Subjunctive after recommend, insist, suggest, demand, require, essential, vital: base form for all persons.")
+        g.hueco(f_ + " (formal)", ok, malas, "Subjunctive after recommend, insist, suggest, demand, require, essential, vital: base form for all persons.")
     irr = [("It's high time we ___.", "left", ["leave", "will leave", "had left already"]), ("I'd rather you ___ tell anyone.", "didn't", ["don't", "won't", "not"]),
            ("He talks as if he ___ the boss.", "were", ["is being", "will be", "be"]), ("It's about time you ___ a job.", "got", ["get", "will get", "getting"]),
            ("I'd rather you ___ here. (por favor no fumes)", "didn't smoke", ["don't smoke", "not smoke", "won't smoke"]), ("Suppose you ___ the lottery. What would you do?", "won", ["win", "will win", "winning"])]
@@ -1658,7 +1679,7 @@ def c27(g, c):
         malas = [f"{otra} {aux} I", f"{palabra} {'do' if aux != 'do' else 'am'} I", f"{palabra} I {aux}"]
         g.mc(f"Agree: {f_}", ok, malas, "So + aux + I (agree with positive); Neither + aux + I (agree with negative). Same auxiliary.")
     hope = [("Will it rain? — I hope ___. (no quiero)", "not"), ("Is she coming? — I think ___. (sí)", "so"), ("Will we win? — I hope ___. (sí quiero)", "so"),
-            ("Is it expensive? — I'm afraid ___. (sí, por desgracia)", "so"), ("Did he fail? — I hope ___.", "not")]
+            ("Is it expensive? — I'm afraid ___. (sí, por desgracia)", "so"), ("Did he fail? — I hope ___. (no quiero)", "not")]
     for f_, ok in hope:
         g.hueco(f_, ok, ["so" if ok == "not" else "not", "it", "yes"], "I hope so / I hope not; I think so / I don't think so.")
     nom = [("rise", "the rise"), ("decide", "the decision"), ("analyze", "the analysis"), ("grow", "the growth"), ("fail", "the failure"), ("arrive", "the arrival"),
@@ -1687,9 +1708,9 @@ def c28(g, c):
           ("noise", "make"), ("an excuse", "make"), ("homework", "do"), ("the dishes", "do"), ("business", "do"), ("your best", "do"), ("research", "do"),
           ("someone a favor", "do"), ("exercise", "do"), ("damage", "do"), ("a promise", "make"), ("a plan", "make"), ("the shopping", "do")]
     for o, ok in md:
-        g.mc(f"Natural collocation: ___ {o}", ok, ["do" if ok == "make" else "make", "take", "give"] if o not in ("a phone call", "a decision") else ["do", "give", "realize"], f"{ok} {o}.")
+        g.mc(f"Natural collocation: ___ {o}", ok, ["do" if ok == "make" else "make", "go", "catch"], f"{ok} {o}.")
     col = [("___ rain", "heavy", ["strong", "big", "fat"]), ("___ coffee", "strong", ["heavy", "hard", "fat"]), ("___ traffic", "heavy", ["strong", "big", "fat"]),
-           ("___ wind", "strong", ["heavy", "fat", "large"]), ("___ sleep", "deep", ["heavy", "strong", "fat"]), ("pay ___", "attention", ["atention", "care", "notice"]),
+           ("___ wind", "strong", ["heavy", "fat", "large"]), ("___ sleep", "deep", ["tall", "strong", "fat"]), ("pay ___", "attention", ["atention", "care", "notice"]),
            ("___ a break", "take", ["do", "make", "get on"]), ("___ a cold", "catch", ["take on", "make", "grab on"]), ("___ a secret", "keep", ["save", "guard on", "hold on"]),
            ("___ a promise (no cumplirla)", "break", ["broke", "cut", "crash"]), ("___ the truth", "tell", ["say", "speak", "talk"]), ("___ a lie", "tell", ["say", "speak", "talk"]),
            ("___ temperature", "high", ["tall", "big", "strong"]), ("___ a photo", "take", ["make", "do", "get on"])]
@@ -1698,7 +1719,7 @@ def c28(g, c):
     reg = [("find out", "ascertain"), ("start", "commence"), ("end", "conclude"), ("get", "acquire"), ("help", "assist"), ("fix", "rectify"), ("ask for", "request"),
            ("buy", "purchase"), ("need", "require"), ("enough", "sufficient"), ("show", "demonstrate"), ("try", "attempt")]
     for inf, form in reg:
-        g.mc(f"Formal equivalent of «{inf}»:", form, [y for _, y in reg if y != form], f"{inf} → {form}.")
+        g.mc(f"Formal equivalent of «{inf}»:", form, [y for _, y in reg if y != form and {y, form} != {"acquire", "purchase"}], f"{inf} → {form}.")
     for inf, form in g.toma(reg, 6):
         g.mc(f"Informal equivalent of «{form}»:", inf, [x for x, _ in reg if x != inf], f"{form} → {inf}.")
     idi = [("a piece of cake", "muy fácil"), ("under the weather", "un poco enfermo"), ("once in a blue moon", "muy rara vez"), ("the tip of the iceberg", "solo una pequeña parte del problema"),
@@ -1773,7 +1794,7 @@ def x15(g, c):
         else:
             b2 = b.split(" ", 1)
             g.hueco(f"If {suj} {cond}, {suj} ___ {b2[1] if len(b2) > 1 else ''}.".replace(" .", "."), "will " + b2[0],
-                    [presente(b2[0], p), "would " + b2[0] if False else pasado(b2[0]), "will " + ing(b2[0])], "First conditional: If + present simple, will + base form.")
+                    ["would " + b2[0], pasado(b2[0]), "will " + ing(b2[0])], "First conditional: If + present simple, will + base form.")
     personas = ["The girl", "The man", "The doctor", "My friend", "The singer", "The boy"]
     cosas = ["The book", "The phone", "The movie", "The car", "The app", "The song"]
     lugares = ["The city", "The house", "The school", "The beach", "The town", "The cafe"]
@@ -1873,7 +1894,7 @@ def x21(g, c):
     dichos = [("I like {o}.", "liked", "like"), ("I want {o}.", "wanted", "want"), ("I need {o}.", "needed", "need"), ("I have {o}.", "had", "have"), ("I love {o}.", "loved", "love")]
     objs = ["pizza", "a new phone", "more time", "a dog", "this song"]
     for (d, ok, b), o in g.toma([(x, y) for x in dichos for y in objs], 15):
-        g.mc(f"«{d.format(o=o)}» → She said that she ___ {o}.", ok, [tercera(b), b, "had " + ok if b != "have" else "has"],
+        g.mc(f"Last year: «{d.format(o=o)}» → She said that she ___ {o}.", ok, [tercera(b), b, "had " + ok if b != "have" else "has"],
              "Reported speech: present simple → past simple.")
 
 
@@ -1931,7 +1952,7 @@ def x23(g, c):
             g.rnd.shuffle(p)
             if p != adjs:
                 malas.add(("an " if p[0][0] in "aeiou" else "a ") + " ".join(p) + " " + n)
-        g.mc("Correct adjective order:", ok, list(malas), "Order: opinion → size → age → color → origin → material → noun.")
+        g.mc("Correct adjective order:", ok, g.rnd.sample(sorted(malas), len(malas)), "Order: opinion → size → age → color → origin → material → noun.")
     duenos = [("mine", "me"), ("yours", "you"), ("his", "him"), ("hers", "her"), ("ours", "us"), ("theirs", "them")]
     cosas = ["bike", "umbrella", "notebook", "dog", "jacket", "idea"]
     for (ok, ob), cosa in g.toma([(x, y) for x in duenos for y in cosas], 20):
@@ -1949,13 +1970,13 @@ def x24(g, c):
         v2 = v.split(" ", 1)
         o = v2[1].replace("my ", pos + " ")
         suj = s if s == "I" else s.lower()
-        g.hueco(f"{t}, {suj} ___ {o}.", "will have " + participio(v2[0]), ["will " + v2[0], "will be " + ing(v2[0]), "have " + participio(v2[0])],
+        g.hueco(f"{t}, {suj} ___ {o}.", "will have " + participio(v2[0]), [pasado(v2[0]), "will have " + v2[0] if v2[0] != participio(v2[0]) else "will had " + v2[0], "have " + participio(v2[0])],
                 "Future perfect (will have + participle): finished before a future moment.")
     for (s, pos, ob, p), (v, t) in g.toma([(x, y) for x in PERS for y in fc], 16):
         v2 = v.split(" ", 1)
         o = v2[1].replace("my ", pos + " ")
         suj = s if s == "I" else s.lower()
-        g.hueco(f"{t}, {suj} ___ {o}.", "will be " + ing(v2[0]), ["will have " + participio(v2[0]), presente(v2[0], p), "will " + ing(v2[0])],
+        g.hueco(f"{t}, {suj} ___ {o}.", "will be " + ing(v2[0]), ["have " + participio(v2[0]), pasado(v2[0]), "will " + ing(v2[0])],
                 "Future continuous (will be + -ing): in progress at a future moment.")
     look = [("look up", "a word in the dictionary", "busca"), ("look after", "my little sister", "cuida"), ("look for", "my glasses", "busca algo perdido"), ("look into", "the problem", "investiga")]
     for (s, pos, ob, p), (pv, o, es) in g.toma([(x, y) for x in PERS for y in look], 12):
@@ -2009,7 +2030,7 @@ def x27(g, c):
         malas = [("is" if sing else "are") if a == "be" else presente(a, 3 if sing else 2), "to " + a, pasado(a) if a != "be" else ("was" if sing else "were")]
         if not sing and a != "be":
             malas[0] = "will " + a
-        g.hueco(f"The teacher {v} that {s} ___ {o}.", a, malas, "Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).")
+        g.hueco(f"The teacher {v} that {s} ___ {o}. (formal)", a, malas, "Subjunctive: recommend/insist/suggest/demand that + subject + base form (no -s).")
     afirm = [("I like chocolate.", "So do I.", "Neither do I."), ("I don't like coffee.", "Neither do I.", "So do I."), ("I can dance.", "So can I.", "Neither can I."),
              ("I'm hungry.", "So am I.", "Neither am I."), ("I wasn't there.", "Neither was I.", "So was I."), ("I've been to Oaxaca.", "So have I.", "Neither have I."),
              ("I went to the party.", "So did I.", "Neither did I."), ("I won't be late.", "Neither will I.", "So will I."), ("I'd love to go.", "So would I.", "Neither would I."),
@@ -2119,9 +2140,9 @@ def y27(g, c):
 
 def y28(g, c):
     md = [("a cake", "make"), ("plans", "make"), ("a wish", "make"), ("an appointment", "make"), ("a list", "make"), ("a speech", "make"), ("a suggestion", "make"),
-          ("the laundry", "do"), ("a test", "do"), ("the cooking", "do"), ("harm", "do"), ("a course", "do"), ("the ironing", "do"), ("well in school", "do")]
+          ("the laundry", "do"), ("a crossword", "do"), ("the cooking", "do"), ("harm", "do"), ("your hair", "do"), ("the ironing", "do"), ("well in school", "do")]
     for o, ok in md:
-        g.mc(f"Natural collocation: ___ {o}", ok, ["do" if ok == "make" else "make", "take", "get"], f"{ok} {o}.")
+        g.mc(f"Natural collocation: ___ {o}", ok, ["do" if ok == "make" else "make", "go", "catch"], f"{ok} {o}.")
 
 
 def z26(g, c):

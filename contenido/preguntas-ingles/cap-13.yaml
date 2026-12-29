@@ -55,8 +55,58 @@ preguntas:
   - 1
   - The natural answer to an offer is Yes, please.
   - Gramática
+- - 'Complete: Did you ___ it?'
+  - [loses, lost, losing, lose]
+  - 3
+  - After did we use the base form.
+  - Gramática
+- - 'Complete: Did you ___ it?'
+  - [played, play, playing, plays]
+  - 1
+  - After did we use the base form.
+  - Gramática
+- - 'Complete: Did they ___ to the party? '
+  - [going, goes, went, go]
+  - 3
+  - After did we use the base form.
+  - Gramática
+- - 'Complete: Did you ___ it?'
+  - [seeing, sees, saw, see]
+  - 3
+  - After did we use the base form.
+  - Gramática
+- - 'Complete: Did she ___ it?'
+  - [buys, bought, buying, buy]
+  - 3
+  - After did we use the base form.
+  - Gramática
+- - 'Complete: Did you ___ it?'
+  - [studying, studys, studied, study]
+  - 3
+  - After did we use the base form.
+  - Gramática
 - - 'Complete: Did they ___ it?'
-  - [lose, losing, lost, loses]
+  - [sells, sell, selling, sold]
+  - 1
+  - After did we use the base form.
+  - Gramática
+- - 'Complete: Did he ___ it?'
+  - [winning, wins, win, won]
+  - 2
+  - After did we use the base form.
+  - Gramática
+- - 'Complete: Did they ___ it?'
+  - [seeing, saw, see, sees]
+  - 2
+  - After did we use the base form.
+  - Gramática
+- - 'Complete: Did they ___ it?'
+  - [buys, buy, bought, buying]
+  - 1
+  - After did we use the base form.
+  - Gramática
+- - 'Complete: Did your team ___ it?'
+  - [sell, sold, sells, selling]
   - 0
   - After did we use the base form.
   - Gramática
@@ -65,263 +115,228 @@ preguntas:
   - 0
   - After did we use the base form.
   - Gramática
-- - 'Complete: Did your team ___ it?'
-  - [selling, sold, sells, sell]
-  - 3
-  - After did we use the base form.
-  - Gramática
-- - 'Complete: Did Ana ___ it?'
-  - [wins, won, win, winning]
-  - 2
-  - After did we use the base form.
-  - Gramática
-- - 'Complete: Did Ana ___ to the party? '
-  - [goes, go, going, went]
-  - 1
-  - After did we use the base form.
-  - Gramática
 - - 'Complete: Did they ___ it?'
-  - [study, studys, studied, studying]
-  - 0
-  - After did we use the base form.
-  - Gramática
-- - 'Complete: Did you ___ it?'
-  - [played, playing, plays, play]
-  - 3
-  - After did we use the base form.
-  - Gramática
-- - 'Complete: Did Ana ___ it?'
-  - [plays, played, play, playing]
-  - 2
-  - After did we use the base form.
-  - Gramática
-- - 'Complete: Did they ___ it?'
-  - [playing, played, plays, play]
+  - [playing, plays, played, play]
   - 3
   - After did we use the base form.
   - Gramática
 - - 'Complete: Did you ___ to the party? '
-  - [goes, went, going, go]
+  - [goes, going, went, go]
   - 3
   - After did we use the base form.
   - Gramática
-- - 'Complete: Did you ___ it?'
-  - [selling, sold, sell, sells]
+- - 'Complete: Did Ana ___ it?'
+  - [seeing, saw, see, sees]
   - 2
   - After did we use the base form.
   - Gramática
 - - 'Complete: Did she ___ it?'
-  - [buys, buy, bought, buying]
+  - [saw, see, seeing, sees]
   - 1
   - After did we use the base form.
   - Gramática
-- - 'Complete: Did Ana ___ it?'
-  - [see, sees, seeing, saw]
-  - 0
+- - 'Complete: Did your team ___ it?'
+  - [studys, studying, studied, study]
+  - 3
   - After did we use the base form.
-  - Gramática
-- - 'Complete: Did he ___ it?'
-  - [study, studys, studied, studying]
-  - 0
-  - After did we use the base form.
-  - Gramática
-- - 'Complete: We didn''t ___ anything yesterday.'
-  - [bought, buying, buys, buy]
-  - 3
-  - 'Negative past: didn''t + base form.'
-  - Gramática
-- - 'Complete: They didn''t ___ anything yesterday.'
-  - [buy, buys, bought, buying]
-  - 0
-  - 'Negative past: didn''t + base form.'
-  - Gramática
-- - 'Complete: They didn''t ___ anything yesterday.'
-  - [sells, selling, sold, sell]
-  - 3
-  - 'Negative past: didn''t + base form.'
-  - Gramática
-- - 'Complete: She didn''t ___ anything yesterday.'
-  - [ate, eating, eats, eat]
-  - 3
-  - 'Negative past: didn''t + base form.'
-  - Gramática
-- - 'Complete: We didn''t ___ yesterday.'
-  - [go, went, goes, going]
-  - 0
-  - 'Negative past: didn''t + base form.'
-  - Gramática
-- - 'Complete: I didn''t ___ anything yesterday.'
-  - [bought, buys, buying, buy]
-  - 3
-  - 'Negative past: didn''t + base form.'
   - Gramática
 - - 'Complete: I didn''t ___ yesterday.'
-  - [winning, win, wins, won]
+  - [winning, win, won, wins]
   - 1
   - 'Negative past: didn''t + base form.'
   - Gramática
-- - 'Complete: I didn''t ___ yesterday.'
-  - [go, going, went, goes]
-  - 0
-  - 'Negative past: didn''t + base form.'
-  - Gramática
-- - 'Complete: We didn''t ___ yesterday.'
-  - [play, playing, played, plays]
-  - 0
-  - 'Negative past: didn''t + base form.'
-  - Gramática
-- - 'Complete: I didn''t ___ yesterday.'
-  - [play, played, plays, playing]
-  - 0
-  - 'Negative past: didn''t + base form.'
-  - Gramática
-- - 'Complete: She didn''t ___ anything yesterday.'
+- - 'Complete: He didn''t ___ anything yesterday.'
   - [buys, bought, buy, buying]
   - 2
   - 'Negative past: didn''t + base form.'
   - Gramática
-- - 'Complete: She didn''t ___ yesterday.'
-  - [playing, plays, played, play]
+- - 'Complete: She didn''t ___ anything yesterday.'
+  - [bought, buying, buy, buys]
+  - 2
+  - 'Negative past: didn''t + base form.'
+  - Gramática
+- - 'Complete: We didn''t ___ anything yesterday.'
+  - [lost, losing, lose, loses]
+  - 2
+  - 'Negative past: didn''t + base form.'
+  - Gramática
+- - 'Complete: He didn''t ___ anything yesterday.'
+  - [sells, sell, selling, sold]
+  - 1
+  - 'Negative past: didn''t + base form.'
+  - Gramática
+- - 'Complete: I didn''t ___ yesterday.'
+  - [goes, went, go, going]
+  - 2
+  - 'Negative past: didn''t + base form.'
+  - Gramática
+- - 'Complete: We didn''t ___ anything yesterday.'
+  - [selling, sold, sells, sell]
   - 3
   - 'Negative past: didn''t + base form.'
   - Gramática
-- - 'Complete: ___ she win the game?'
-  - [Does, Was, Did, Were]
+- - 'Complete: He didn''t ___ anything yesterday.'
+  - [seeing, saw, see, sees]
   - 2
-  - 'Past simple question: Did + subject + base form.'
+  - 'Negative past: didn''t + base form.'
   - Gramática
-- - 'Complete: ___ they win the game?'
-  - [Do, Were, Was, Did]
-  - 3
-  - 'Past simple question: Did + subject + base form.'
-  - Gramática
-- - 'Complete: ___ you win the game?'
-  - [Do, Did, Was, Were]
+- - 'Complete: They didn''t ___ anything yesterday.'
+  - [saw, see, sees, seeing]
   - 1
-  - 'Past simple question: Did + subject + base form.'
+  - 'Negative past: didn''t + base form.'
   - Gramática
-- - 'Complete: ___ he win the game?'
-  - [Was, Were, Does, Did]
-  - 3
-  - 'Past simple question: Did + subject + base form.'
-  - Gramática
-- - 'Complete: ___ your parents win the game?'
-  - [Do, Were, Did, Was]
+- - 'Complete: I didn''t ___ anything yesterday.'
+  - [seeing, sees, see, saw]
   - 2
-  - 'Past simple question: Did + subject + base form.'
+  - 'Negative past: didn''t + base form.'
   - Gramática
-- - 'Complete: ___ the team win the game?'
+- - 'Complete: I didn''t ___ anything yesterday.'
+  - [sells, sell, sold, selling]
+  - 1
+  - 'Negative past: didn''t + base form.'
+  - Gramática
+- - 'Complete: She didn''t ___ anything yesterday.'
+  - [lose, loses, losing, lost]
+  - 0
+  - 'Negative past: didn''t + base form.'
+  - Gramática
+- - 'Complete: ___ she win the game?'
   - [Were, Did, Was, Does]
   - 1
   - 'Past simple question: Did + subject + base form.'
   - Gramática
-- - 'Complete: Where ___ you go on vacation?'
-  - [won, did, do, does]
+- - 'Complete: ___ they win the game?'
+  - [Were, Did, Was, Do]
   - 1
-  - 'Wh + did + subject + base form. If Who is the subject: Who won?'
+  - 'Past simple question: Did + subject + base form.'
   - Gramática
-- - 'Complete: What ___ she buy?'
-  - [do, won, did, does]
+- - 'Complete: ___ you win the game?'
+  - [Do, Was, Were, Did]
+  - 3
+  - 'Past simple question: Did + subject + base form.'
+  - Gramática
+- - 'Complete: ___ he win the game?'
+  - [Were, Was, Does, Did]
+  - 3
+  - 'Past simple question: Did + subject + base form.'
+  - Gramática
+- - 'Complete: ___ your parents win the game?'
+  - [Did, Was, Do, Were]
+  - 0
+  - 'Past simple question: Did + subject + base form.'
+  - Gramática
+- - 'Complete: ___ the team win the game?'
+  - [Was, Does, Did, Were]
+  - 2
+  - 'Past simple question: Did + subject + base form.'
+  - Gramática
+- - 'Complete: Where ___ you go on vacation?'
+  - [do, does, did, won]
   - 2
   - 'Wh + did + subject + base form. If Who is the subject: Who won?'
   - Gramática
-- - 'Complete: Why ___ they leave early?'
-  - [was, does, do, did]
-  - 3
+- - 'Complete: What ___ she buy?'
+  - [does, did, was, do]
+  - 1
   - 'Wh + did + subject + base form. If Who is the subject: Who won?'
   - Gramática
-- - 'Complete: Who ___ the game? (subject)'
-  - [won, did won, wins, did win]
+- - 'Complete: Why ___ they leave early?'
+  - [did, was, do, does]
   - 0
   - 'Wh + did + subject + base form. If Who is the subject: Who won?'
   - Gramática
+- - 'Complete: Who ___ the game? (subject)'
+  - [did win, wins, did won, won]
+  - 3
+  - 'Wh + did + subject + base form. If Who is the subject: Who won?'
+  - Gramática
 - - 'Complete: When ___ you arrive?'
-  - [does, was, did, do]
+  - [was, won, did, does]
   - 2
   - 'Wh + did + subject + base form. If Who is the subject: Who won?'
   - Gramática
 - - 'Complete: How ___ you get here?'
-  - [was, did, do, won]
-  - 1
+  - [do, was, won, did]
+  - 3
   - 'Wh + did + subject + base form. If Who is the subject: Who won?'
   - Gramática
 - - 'Complete: Who ___ you see? (object)'
-  - [was, won, did, do]
-  - 2
+  - [does, was, do, did]
+  - 3
   - 'Wh + did + subject + base form. If Who is the subject: Who won?'
   - Gramática
 - - 'Complete: How about ___ to the movies?'
-  - [going, go, to go, goes]
-  - 0
-  - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
-  - Gramática
-- - 'Complete: Why don''t we ___ a car wash?'
-  - [have, to have, had, having]
-  - 0
-  - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
-  - Gramática
-- - 'Complete: Let''s ___ a bake sale.'
-  - [organized, organize, to organize, organizing]
-  - 1
-  - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
-  - Gramática
-- - 'Complete: What about ___ pizza tonight?'
-  - [to order, order, ordered, ordering]
-  - 3
-  - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
-  - Gramática
-- - 'Complete: Shall we ___ now?'
-  - [starting, started, start, to start]
+  - [goes, go, going, to go]
   - 2
   - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
   - Gramática
+- - 'Complete: Why don''t we ___ a car wash?'
+  - [to have, have, having, had]
+  - 1
+  - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
+  - Gramática
+- - 'Complete: Let''s ___ a bake sale.'
+  - [organize, to organize, organized, organizing]
+  - 0
+  - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
+  - Gramática
+- - 'Complete: What about ___ pizza tonight?'
+  - [ordering, to order, order, ordered]
+  - 0
+  - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
+  - Gramática
+- - 'Complete: Shall we ___ now?'
+  - [starting, started, to start, start]
+  - 3
+  - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
+  - Gramática
 - - 'Complete: Why don''t you ___ your teacher?'
-  - [ask, asking, to ask, asked]
+  - [ask, to ask, asking, asked]
   - 0
   - How about / What about + -ing; Why don't we / Let's / Shall we + base form.
   - Gramática
 - - 'Asking for permission politely:'
-  - ['Can come in I?', 'May I come in?', 'I come in?', 'May I to come in?']
-  - 1
-  - May I come in?
+  - ['Can come in I?', 'May I to come in?', 'I come in?', 'May I come in?']
+  - 3
+  - May I…? is the polite way to ask for permission.
   - Gramática
 - - 'Offering something politely:'
-  - ['Would you like coffee some?', 'Would you like some coffee?', 'Do you want coffee or no?', 'You like coffee?']
-  - 1
-  - Would you like some coffee?
+  - ['Do you want coffee or no?', 'Would you like coffee some?', 'You like coffee?', 'Would you like some coffee?']
+  - 3
+  - Would you like…? offers something; Do you like…? asks about tastes.
   - Gramática
 - - Could you help me, please? is…
-  - [a polite request, a past ability, an order, a complaint]
+  - [a polite request, an order, a past ability, a complaint]
   - 0
-  - a polite request
+  - Could you…? asks someone to do something for you.
   - Gramática
 - - Which uses «the» correctly?
-  - [some Pacific Ocean, Pacific Ocean, a Pacific Ocean, the Pacific Ocean]
+  - [Pacific Ocean, a Pacific Ocean, some Pacific Ocean, the Pacific Ocean]
   - 3
   - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
   - Gramática
 - - Which uses «the» correctly?
-  - [Andes, an Andes, the Andes, a Andes]
-  - 2
-  - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
-  - Gramática
-- - Which uses «the» correctly?
-  - [some Nile, the Nile, Nile, a Nile]
+  - [an Andes, the Andes, a Andes, Andes]
   - 1
   - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
   - Gramática
 - - Which uses «the» correctly?
-  - [some Mount Everest, a Mount Everest, the Mount Everest, Mount Everest]
-  - 3
+  - [the Nile, some Nile, Nile, a Nile]
+  - 0
   - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
   - Gramática
 - - Which uses «the» correctly?
-  - [some Lake Chapala, the Lake Chapala, Lake Chapala, a Lake Chapala]
-  - 2
+  - [Mount Everest, some Mount Everest, the Mount Everest, a Mount Everest]
+  - 0
   - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
   - Gramática
 - - Which uses «the» correctly?
-  - [some Sahara, Sahara, the Sahara, a Sahara]
+  - [Lake Chapala, the Lake Chapala, a Lake Chapala, some Lake Chapala]
+  - 0
+  - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
+  - Gramática
+- - Which uses «the» correctly?
+  - [a Sahara, Sahara, the Sahara, some Sahara]
   - 2
   - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
   - Gramática
@@ -331,498 +346,498 @@ preguntas:
   - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
   - Gramática
 - - Which uses «the» correctly?
-  - [an United States, the United States, United States, a United States]
-  - 1
-  - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
-  - Gramática
-- - Which uses «the» correctly?
-  - [a Caribbean Sea, some Caribbean Sea, Caribbean Sea, the Caribbean Sea]
-  - 3
-  - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
-  - Gramática
-- - Which uses «the» correctly?
-  - [a Bahamas, some Bahamas, the Bahamas, Bahamas]
+  - [United States, a United States, the United States, an United States]
   - 2
   - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
   - Gramática
 - - Which uses «the» correctly?
-  - [Popocatépetl volcano, the Popocatépetl volcano, some Popocatépetl volcano, a Popocatépetl volcano]
-  - 0
+  - [Caribbean Sea, some Caribbean Sea, a Caribbean Sea, the Caribbean Sea]
+  - 3
   - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
   - Gramática
 - - Which uses «the» correctly?
-  - [an Amazon, a Amazon, the Amazon, Amazon]
+  - [Bahamas, the Bahamas, a Bahamas, some Bahamas]
+  - 1
+  - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
+  - Gramática
+- - Which uses «the» correctly?
+  - [a Popocatépetl volcano, some Popocatépetl volcano, the Popocatépetl volcano, Popocatépetl volcano]
+  - 3
+  - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
+  - Gramática
+- - Which uses «the» correctly?
+  - [Amazon, an Amazon, the Amazon, a Amazon]
   - 2
   - Oceans, rivers, seas, deserts, mountain ranges and plural countries take the; single mountains, lakes and most countries don't.
   - Gramática
 - - 'Complete: We ___ the game 3-1.'
-  - [gained, won, beat, earned]
+  - [gained, won, earned, beat]
   - 1
   - win a game/prize; beat a person/team; lose; raise money.
   - Gramática
 - - 'Complete: We ___ the other team 3-1.'
-  - [gained, won, earned, beat]
-  - 3
+  - [earned, beat, won, gained]
+  - 1
   - win a game/prize; beat a person/team; lose; raise money.
   - Gramática
 - - 'Complete: They ___ the final. (perdieron)'
-  - [losed, lost, loosed, missed]
-  - 1
+  - [losed, missed, lost, loosed]
+  - 2
   - win a game/prize; beat a person/team; lose; raise money.
   - Gramática
 - - 'Complete: We ___ $500 for the school. (recaudamos)'
-  - [rose, rised, raised, arose]
-  - 2
+  - [rose, rised, arose, raised]
+  - 3
   - win a game/prize; beat a person/team; lose; raise money.
   - Gramática
-- - 'Complete: Did he ___ the kitchen last weekend?'
-  - [cleaned, cleaning, cleans, clean]
-  - 3
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did you ___ your grandparents last weekend?'
-  - [visited, visit, visits, visiting]
-  - 1
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did they ___ the bill last weekend?'
-  - [paid, paying, pay, pays]
-  - 2
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did he ___ your grandparents last weekend?'
-  - [visit, visits, visited, visiting]
+- - 'Complete: Did she ___ the bill last weekend?'
+  - [pay, pays, paying, paid]
   - 0
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did he ___ the volcano last weekend?'
-  - [saw, sees, seeing, see]
-  - 3
   - Did + subject + base form.
   - Gramática
 - - 'Complete: Did she ___ the teacher last weekend?'
-  - [called, calls, calling, call]
-  - 3
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did the students ___ the project last weekend?'
-  - [finished, finish, finishing, finishes]
-  - 1
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did she ___ the kitchen last weekend?'
-  - [clean, cleaning, cleans, cleaned]
-  - 0
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did your sister ___ the bill last weekend?'
-  - [pays, pay, paid, paying]
-  - 1
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did they ___ the tournament last weekend?'
-  - [win, won, winning, wins]
-  - 0
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did your sister ___ the project last weekend?'
-  - [finish, finishes, finishing, finished]
-  - 0
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did he ___ the tickets last weekend?'
-  - [buys, bought, buy, buying]
+  - [called, calling, call, calls]
   - 2
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did he ___ the game last weekend?'
-  - [watch, watched, watching, watches]
-  - 0
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did she ___ your grandparents last weekend?'
-  - [visits, visiting, visit, visited]
-  - 2
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did your sister ___ the tickets last weekend?'
-  - [buying, bought, buy, buys]
-  - 2
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did the students ___ the kitchen last weekend?'
-  - [cleaned, cleans, clean, cleaning]
-  - 2
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did she ___ the tickets last weekend?'
-  - [buys, buy, bought, buying]
-  - 1
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did the students ___ the game last weekend?'
-  - [watching, watched, watches, watch]
-  - 3
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did you ___ the volcano last weekend?'
-  - [sees, seeing, saw, see]
-  - 3
-  - Did + subject + base form.
-  - Gramática
-- - 'Complete: Did the students ___ the bill last weekend?'
-  - [paid, pay, paying, pays]
-  - 1
   - Did + subject + base form.
   - Gramática
 - - 'Complete: Did you ___ the snacks last weekend?'
-  - [bring, brought, bringing, brings]
-  - 0
+  - [bringing, bring, brought, brings]
+  - 1
   - Did + subject + base form.
   - Gramática
-- - 'Complete: Did your sister ___ the game last weekend?'
-  - [watched, watches, watch, watching]
+- - 'Complete: Did she ___ the project last weekend?'
+  - [finishing, finished, finish, finishes]
   - 2
   - Did + subject + base form.
   - Gramática
-- - 'Complete: Did you ___ the tickets last weekend?'
-  - [buy, bought, buys, buying]
+- - 'Complete: Did he ___ the teacher last weekend?'
+  - [call, called, calls, calling]
   - 0
   - Did + subject + base form.
   - Gramática
 - - 'Complete: Did the students ___ your grandparents last weekend?'
-  - [visiting, visits, visited, visit]
+  - [visit, visits, visiting, visited]
+  - 0
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did your sister ___ the snacks last weekend?'
+  - [bringing, bring, brings, brought]
+  - 1
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did you ___ your grandparents last weekend?'
+  - [visits, visited, visiting, visit]
   - 3
   - Did + subject + base form.
   - Gramática
-- - Which sentence has the correct word order?
-  - [did the read you email, did read you email the, did you email the read, did you read the email]
+- - 'Complete: Did your sister ___ the teacher last weekend?'
+  - [called, calling, call, calls]
+  - 2
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did he ___ the tournament last weekend?'
+  - [win, won, wins, winning]
+  - 0
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did you ___ the tournament last weekend?'
+  - [wins, win, won, winning]
+  - 1
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did he ___ the project last weekend?'
+  - [finishing, finish, finished, finishes]
+  - 1
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did they ___ the game last weekend?'
+  - [watch, watches, watched, watching]
+  - 0
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did you ___ the game last weekend?'
+  - [watching, watched, watches, watch]
   - 3
-  - 'Did you read the email. Pregunta en pasado: Did + sujeto + verbo base.'
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did they ___ the tickets last weekend?'
+  - [bought, buying, buy, buys]
+  - 2
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did the students ___ the tickets last weekend?'
+  - [buying, buy, bought, buys]
+  - 1
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did your sister ___ the tournament last weekend?'
+  - [winning, wins, won, win]
+  - 3
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did your sister ___ the bill last weekend?'
+  - [paying, paid, pay, pays]
+  - 2
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did your sister ___ the volcano last weekend?'
+  - [seeing, saw, see, sees]
+  - 2
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did she ___ the kitchen last weekend?'
+  - [cleaning, cleans, cleaned, clean]
+  - 3
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did you ___ the volcano last weekend?'
+  - [seeing, see, saw, sees]
+  - 1
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did they ___ the project last weekend?'
+  - [finishes, finishing, finished, finish]
+  - 3
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did she ___ the snacks last weekend?'
+  - [brings, bringing, bring, brought]
+  - 2
+  - Did + subject + base form.
+  - Gramática
+- - 'Complete: Did they ___ the snacks last weekend?'
+  - [bring, brought, bringing, brings]
+  - 0
+  - Did + subject + base form.
+  - Gramática
+- - Which sentence has the correct word order?
+  - [did read you email the, did the read you email, did you read the email, did the you email read]
+  - 2
+  - 'Did you read the email? Pregunta en pasado: Did + sujeto + verbo base.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [we have money didn't enough, we enough didn't money have, we didn't have enough money, we have didn't money enough]
-  - 2
+  - [we have money didn't enough, we didn't have enough money, we enough didn't money have, we have didn't money enough]
+  - 1
   - 'We didn''t have enough money. Negativo: didn''t + verbo base.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [why don't organize we a sale bake, why don't we organize a bake sale, why organize don't a we bake sale, why we don't a organize bake sale]
-  - 1
-  - 'Why don''t we organize a bake sale. Why don''t we + verbo base: sugerencia.'
-  - Oraciones
-- - Which sentence has the correct word order?
-  - [how going about the to beach, how about to going beach the, how to going about the beach, how about going to the beach]
+  - [why we don't a organize bake sale, why don't organize we a sale bake, why organize don't a we bake sale, why don't we organize a bake sale]
   - 3
-  - How about going to the beach. How about + -ing.
+  - 'Why don''t we organize a bake sale? Why don''t we + verbo base: sugerencia.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [could me help you please, could help you please me, could you help me please, could you please me help]
+  - [how going to about beach the, how about going to the beach, how about the going beach to, how going about the beach to]
+  - 1
+  - How about going to the beach? How about + -ing.
+  - Oraciones
+- - Which sentence has the correct word order?
+  - [could help you please me, could you please me help, could you help me please, could help please you me]
   - 2
-  - Could you help me, please. Could es más cortés que can.
+  - Could you help me, please? Could es más cortés que can.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [would you like some coffee, would like you coffee some, would some you coffee like, would you coffee some like]
-  - 0
-  - Would you like some coffee. Would you like ofrece algo con cortesía.
+  - [would like you coffee some, would you coffee some like, would some like you coffee, would you like some coffee]
+  - 3
+  - Would you like some coffee? Would you like ofrece algo con cortesía.
   - Oraciones
 - - 'Past simple of «win»:'
-  - [won, win, wins, wining]
-  - 0
+  - [wind, won, wining, wins]
+  - 1
   - win → won → won (irregular).
   - Verbos
 - - 'Past participle of «win»:'
-  - [wined, won, winen, wins]
-  - 1
+  - [winned, winen, won, wind]
+  - 2
   - win → won → won.
   - Verbos
 - - «won» is the past of…
-  - [donate, sell, raise, win]
-  - 3
+  - [win, sell, raise, donate]
+  - 0
   - win → won.
   - Verbos
 - - What does the verb «win» mean?
-  - [recaudar, ganar, donar, leer]
-  - 1
+  - [leer, recaudar, donar, ganar]
+  - 3
   - win = ganar.
   - Verbos
 - - '-ing form of «win»:'
-  - [winning, wins, wining, wineing]
-  - 0
+  - [wineing, wining, wins, winning]
+  - 3
   - win → winning.
   - Verbos
 - - '«win» with he/she/it:'
-  - [winies, wins, win, wines]
+  - [win, wins, winies, wines]
   - 1
   - he/she/it wins.
   - Verbos
 - - 'Past simple of «lose»:'
-  - [loseed, lost, loseing, losed]
-  - 1
+  - [lost, loseing, losed, loses]
+  - 0
   - lose → lost → lost (irregular).
   - Verbos
 - - 'Past participle of «lose»:'
-  - [lost, lose, loses, loseing]
-  - 0
+  - [losed, lost, lose, loseed]
+  - 1
   - lose → lost → lost.
   - Verbos
 - - «lost» is the past of…
-  - [donate, read, lose, sell]
-  - 2
+  - [lose, donate, raise, read]
+  - 0
   - lose → lost.
   - Verbos
 - - What does the verb «lose» mean?
-  - [vender, leer, ganar, perder]
-  - 3
+  - [perder, vender, leer, recaudar]
+  - 0
   - lose = perder.
   - Verbos
 - - '-ing form of «lose»:'
-  - [losing, loseeing, loses, loseing]
-  - 0
+  - [loseing, loseeing, losing, loses]
+  - 2
   - lose → losing.
   - Verbos
 - - '«lose» with he/she/it:'
-  - [losees, loses, lose, loseies]
-  - 1
+  - [loses, lose, loseies, losees]
+  - 0
   - he/she/it loses.
   - Verbos
 - - 'Past simple of «sell»:'
-  - [sellled, sold, selld, selled]
-  - 1
+  - [selling, sell, sold, sells]
+  - 2
   - sell → sold → sold (irregular).
   - Verbos
 - - 'Past participle of «sell»:'
-  - [selled, sellled, sold, sell]
+  - [selled, sellen, sold, selld]
   - 2
   - sell → sold → sold.
   - Verbos
 - - «sold» is the past of…
-  - [donate, lose, sell, win]
+  - [win, raise, sell, donate]
   - 2
   - sell → sold.
   - Verbos
 - - What does the verb «sell» mean?
-  - [perder, donar, vender, ganar]
-  - 2
+  - [perder, vender, donar, recaudar]
+  - 1
   - sell = vender.
   - Verbos
 - - '-ing form of «sell»:'
-  - [selleing, sells, sellling, selling]
+  - [sells, selled, selleing, selling]
   - 3
   - sell → selling.
   - Verbos
 - - '«sell» with he/she/it:'
-  - [selles, sells, sell, sellies]
-  - 1
+  - [selles, sellies, sell, sells]
+  - 3
   - he/she/it sells.
   - Verbos
 - - 'Past simple of «raise»:'
-  - [raises, raiseing, raised, raise]
-  - 2
+  - [raises, raised, raise, raiseed]
+  - 1
   - raise → raised → raised (regular).
   - Verbos
 - - 'Past participle of «raise»:'
-  - [raised, raises, raiseed, raise]
+  - [raised, raise, raiseen, raises]
   - 0
   - raise → raised → raised.
   - Verbos
 - - «raised» is the past of…
-  - [sell, raise, lose, win]
-  - 1
+  - [read, sell, raise, donate]
+  - 2
   - raise → raised.
   - Verbos
 - - What does the verb «raise» mean?
-  - [ganar, leer, recaudar, donar]
-  - 2
+  - [recaudar, ganar, donar, vender]
+  - 0
   - raise = recaudar.
   - Verbos
 - - '-ing form of «raise»:'
-  - [raiseing, raiseeing, raising, raises]
-  - 2
+  - [raises, raiseing, raiseeing, raising]
+  - 3
   - raise → raising.
   - Verbos
 - - '«raise» with he/she/it:'
-  - [raisees, raises, raiseies, raise]
-  - 1
+  - [raise, raisees, raiseies, raises]
+  - 3
   - he/she/it raises.
   - Verbos
 - - 'Past simple of «donate»:'
-  - [donateing, donates, donated, donateeed]
+  - [donateing, donateed, donated, donate]
   - 2
   - donate → donated → donated (regular).
   - Verbos
 - - 'Past participle of «donate»:'
-  - [donateing, donates, donateen, donated]
-  - 3
+  - [donates, donated, donate, donateen]
+  - 1
   - donate → donated → donated.
   - Verbos
 - - «donated» is the past of…
-  - [sell, donate, raise, lose]
-  - 1
+  - [read, raise, sell, donate]
+  - 3
   - donate → donated.
   - Verbos
 - - What does the verb «donate» mean?
-  - [ganar, donar, leer, recaudar]
-  - 1
+  - [recaudar, vender, donar, perder]
+  - 2
   - donate = donar.
   - Verbos
 - - '-ing form of «donate»:'
-  - [donateeing, donating, donates, donateing]
-  - 1
+  - [donating, donateing, donateeing, donates]
+  - 0
   - donate → donating.
   - Verbos
 - - '«donate» with he/she/it:'
-  - [donate, donateies, donates, donatees]
-  - 2
+  - [donates, donateies, donate, donatees]
+  - 0
   - he/she/it donates.
   - Verbos
 - - 'Past simple of «read»:'
-  - [readed, reading, readded, read]
-  - 3
+  - [reads, read, reading, readd]
+  - 1
   - read → read → read (irregular).
   - Verbos
 - - 'Past participle of «read»:'
-  - [read, readen, reading, readed]
-  - 0
+  - [readen, readded, readed, read]
+  - 3
   - read → read → read.
   - Verbos
 - - What does the verb «read» mean?
-  - [vender, donar, leer, perder]
-  - 2
+  - [donar, leer, recaudar, vender]
+  - 1
   - read = leer.
   - Verbos
 - - '-ing form of «read»:'
-  - [readeing, reads, readding, reading]
-  - 3
+  - [reading, readeing, reads, readding]
+  - 0
   - read → reading.
   - Verbos
 - - '«read» with he/she/it:'
-  - [readies, read, reades, reads]
-  - 3
+  - [reades, reads, read, readies]
+  - 1
   - he/she/it reads.
   - Verbos
 - - What does «mountain» mean?
-  - [cocodrilo, metro, montaña, recordar]
-  - 2
+  - [recordar, montaña, cocodrilo, metro]
+  - 1
   - mountain = montaña.
   - Vocabulario
 - - How do you say «montaña» in English?
-  - [hiking, where, partner, mountain]
-  - 3
+  - [mountain, partner, hiking, where]
+  - 0
   - montaña = mountain.
   - Vocabulario
 - - What is this in English? ⛰️
-  - [bake sale, tournament, mountain, raffle]
+  - [tournament, raffle, mountain, bake sale]
   - 2
   - ⛰️ = mountain (montaña).
   - Vocabulario
 - - Which word is spelled correctly? (montaña)
-  - [mounatin, muontain, mountain, monutain]
-  - 2
+  - [mountaon, mounttain, mounatin, mountain]
+  - 3
   - Se escribe mountain.
   - Ortografía
 - - Which letter is missing? mou_tain (montaña)
-  - [l, s, n, g]
-  - 2
+  - [n, g, s, l]
+  - 0
   - Se escribe mountain.
   - Ortografía
 - - What does «volcano» mean?
-  - [celular, serpiente, cuyo, volcán]
-  - 3
+  - [serpiente, volcán, celular, cuyo]
+  - 1
   - volcano = volcán.
   - Vocabulario
 - - How do you say «volcán» in English?
-  - [compass, USB drive, volcano, beach]
-  - 2
+  - [USB drive, volcano, beach, compass]
+  - 1
   - volcán = volcano.
   - Vocabulario
 - - What is this in English? 🌋
-  - [beach, volcano, ocean, tournament]
-  - 1
+  - [ocean, tournament, volcano, beach]
+  - 2
   - 🌋 = volcano (volcán).
   - Vocabulario
 - - Which word is spelled correctly? (volcán)
-  - [voclano, volcanno, vlocano, volcano]
-  - 3
+  - [volsano, voclano, volcano, volcaon]
+  - 2
   - Se escribe volcano.
   - Ortografía
 - - Which letter is missing? volc_no (volcán)
-  - [a, p, h, v]
-  - 0
+  - [h, v, a, p]
+  - 2
   - Se escribe volcano.
   - Ortografía
 - - What does «river» mean?
-  - [esnórquel, río, veterinario, mariposa]
-  - 1
+  - [esnórquel, mariposa, veterinario, río]
+  - 3
   - river = río.
   - Vocabulario
 - - How do you say «río» in English?
-  - [weekend, laptop, decide, river]
-  - 3
+  - [laptop, river, weekend, decide]
+  - 1
   - río = river.
   - Vocabulario
 - - Which word is spelled correctly? (río)
-  - [rivor, rivver, rievr, river]
-  - 3
+  - [rivur, rvier, river, rivar]
+  - 2
   - Se escribe river.
   - Ortografía
 - - Which letter is missing? riv_r (río)
-  - [n, p, d, e]
-  - 3
+  - [e, p, n, d]
+  - 0
   - Se escribe river.
   - Ortografía
 - - What does «lake» mean?
-  - [memoria USB, predicción, periodista, lago]
-  - 3
+  - [memoria USB, lago, periodista, predicción]
+  - 1
   - lake = lago.
   - Vocabulario
 - - How do you say «lago» in English?
-  - [cell phone, lake, plumber, compass]
-  - 1
+  - [compass, plumber, lake, cell phone]
+  - 2
   - lago = lake.
   - Vocabulario
 - - Which word is spelled correctly? (lago)
-  - [lakke, lak, lake, laek]
+  - [laek, lakke, lake, lak]
   - 2
   - Se escribe lake.
   - Ortografía
 - - Which letter is missing? la_e (lago)
-  - [b, e, k, h]
-  - 2
+  - [e, k, b, h]
+  - 1
   - Se escribe lake.
   - Ortografía
 - - What does «ocean» mean?
-  - [brújula, cuyo, promesa, océano]
-  - 3
+  - [promesa, brújula, océano, cuyo]
+  - 2
   - ocean = océano.
   - Vocabulario
 - - How do you say «océano» in English?
-  - [exciting, weekend, ocean, weather]
-  - 2
+  - [weather, exciting, weekend, ocean]
+  - 3
   - océano = ocean.
   - Vocabulario
 - - What is this in English? 🌊
-  - [mountain, beach, ocean, bake sale]
-  - 2
+  - [mountain, ocean, beach, bake sale]
+  - 1
   - 🌊 = ocean (océano).
   - Vocabulario
 - - Which word is spelled correctly? (océano)
-  - [ocaan, ocean, oceun, ocian]
+  - [occean, ocean, ocoan, ocian]
   - 1
   - Se escribe ocean.
   - Ortografía
 - - Which letter is missing? oc_an (océano)
-  - [w, e, a, g]
+  - [g, e, a, w]
   - 1
   - Se escribe ocean.
   - Ortografía
 - - What does «desert» mean?
-  - [desierto, lavado de coches, cañón, cuyo]
-  - 0
+  - [cuyo, lavado de coches, desierto, cañón]
+  - 2
   - desert = desierto.
   - Vocabulario
 - - How do you say «desierto» in English?
-  - [tournament, desert, butterfly, sandwich]
-  - 1
+  - [butterfly, tournament, sandwich, desert]
+  - 3
   - desierto = desert.
   - Vocabulario
 - - What is this in English? 🏜️
@@ -831,43 +846,43 @@ preguntas:
   - 🏜️ = desert (desierto).
   - Vocabulario
 - - Which word is spelled correctly? (desierto)
-  - [dosert, desert, desetr, desirt]
-  - 1
+  - [deesrt, desort, desert, dasert]
+  - 2
   - Se escribe desert.
   - Ortografía
 - - Which letter is missing? deser_ (desierto)
-  - [s, l, t, h]
-  - 2
+  - [h, s, l, t]
+  - 3
   - Se escribe desert.
   - Ortografía
 - - What does «forest» mean?
-  - [adulto mayor, botella de agua, bosque, laptop]
-  - 2
+  - [adulto mayor, botella de agua, laptop, bosque]
+  - 3
   - forest = bosque.
   - Vocabulario
 - - How do you say «bosque» in English?
-  - [beach, drought, forest, giraffe]
+  - [drought, giraffe, forest, beach]
   - 2
   - bosque = forest.
   - Vocabulario
 - - What is this in English? 🌲
-  - [bake sale, hiking, snorkeling, forest]
+  - [hiking, bake sale, snorkeling, forest]
   - 3
   - 🌲 = forest (bosque).
   - Vocabulario
 - - Which word is spelled correctly? (bosque)
-  - [forest, firest, froest, forset]
-  - 0
+  - [foerst, froest, forest, farest]
+  - 2
   - Se escribe forest.
   - Ortografía
 - - Which letter is missing? for_st (bosque)
-  - [f, e, p, u]
-  - 1
+  - [f, p, e, u]
+  - 2
   - Se escribe forest.
   - Ortografía
 - - What does «beach» mean?
-  - [oso, playa, acuario, llaves]
-  - 1
+  - [llaves, acuario, playa, oso]
+  - 2
   - beach = playa.
   - Vocabulario
 - - How do you say «playa» in English?
@@ -876,193 +891,193 @@ preguntas:
   - playa = beach.
   - Vocabulario
 - - What is this in English? 🏖️
-  - [beach, forest, bake sale, mountain]
-  - 0
+  - [mountain, bake sale, beach, forest]
+  - 2
   - 🏖️ = beach (playa).
   - Vocabulario
 - - Which word is spelled correctly? (playa)
-  - [beoch, beach, beacch, boach]
+  - [veach, beach, beacch, beoch]
   - 1
   - Se escribe beach.
   - Ortografía
 - - Which letter is missing? be_ch (playa)
-  - [a, s, c, g]
-  - 0
+  - [s, c, g, a]
+  - 3
   - Se escribe beach.
   - Ortografía
 - - What does «island» mean?
-  - [credencial, abeja, laptop, isla]
-  - 3
+  - [isla, credencial, abeja, laptop]
+  - 0
   - island = isla.
   - Vocabulario
 - - How do you say «isla» in English?
-  - [island, notebook, referee, octopus]
-  - 0
+  - [notebook, island, referee, octopus]
+  - 1
   - isla = island.
   - Vocabulario
 - - What is this in English? 🏝️
-  - [snorkeling, island, ocean, volcano]
-  - 1
+  - [snorkeling, volcano, ocean, island]
+  - 3
   - 🏝️ = island (isla).
   - Vocabulario
 - - Which word is spelled correctly? (isla)
-  - [icland, issland, island, islind]
-  - 2
+  - [islannd, ysland, ilsand, island]
+  - 3
   - Se escribe island.
   - Ortografía
 - - Which letter is missing? islan_ (isla)
-  - [f, d, p, o]
-  - 1
+  - [o, p, f, d]
+  - 3
   - Se escribe island.
   - Ortografía
 - - What does «valley» mean?
-  - [valle, predicción, credencial, aburrido]
-  - 0
+  - [credencial, predicción, aburrido, valle]
+  - 3
   - valley = valle.
   - Vocabulario
 - - How do you say «valle» in English?
-  - [hurricane, valley, headphones, hairdresser]
+  - [headphones, valley, hairdresser, hurricane]
   - 1
   - valle = valley.
   - Vocabulario
 - - Which word is spelled correctly? (valle)
-  - [valluy, velley, valley, vulley]
+  - [vallay, vallei, valley, valely]
   - 2
   - Se escribe valley.
   - Ortografía
 - - Which letter is missing? valle_ (valle)
-  - [y, a, n, w]
-  - 0
+  - [a, n, y, w]
+  - 2
   - Se escribe valley.
   - Ortografía
 - - What does «waterfall» mean?
-  - [cascada, zoológico, senderismo, barco]
-  - 0
+  - [barco, senderismo, zoológico, cascada]
+  - 3
   - waterfall = cascada.
   - Vocabulario
 - - How do you say «cascada» in English?
-  - [eagle, waterfall, shark, heat]
-  - 1
+  - [heat, shark, waterfall, eagle]
+  - 2
   - cascada = waterfall.
   - Vocabulario
 - - Which word is spelled correctly? (cascada)
-  - [waterrfall, waterfoll, waterfall, watefrall]
+  - [watorfall, watirfall, waterfall, waterffall]
   - 2
   - Se escribe waterfall.
   - Ortografía
 - - Which letter is missing? waterfal_ (cascada)
-  - [l, h, s, y]
-  - 0
+  - [y, l, s, h]
+  - 1
   - Se escribe waterfall.
   - Ortografía
 - - What does «canyon» mean?
-  - [jirafa, cebra, decidir, cañón]
-  - 3
+  - [cebra, cañón, decidir, jirafa]
+  - 1
   - canyon = cañón.
   - Vocabulario
 - - How do you say «cañón» in English?
-  - [homework, architect, canyon, headphones]
-  - 2
+  - [canyon, architect, headphones, homework]
+  - 0
   - cañón = canyon.
   - Vocabulario
 - - Which word is spelled correctly? (cañón)
-  - [cnayon, canyin, canyon, cannyon]
-  - 2
+  - [canyin, canyon, cunyon, conyon]
+  - 1
   - Se escribe canyon.
   - Ortografía
 - - Which letter is missing? c_nyon (cañón)
-  - [a, w, d, c]
+  - [a, w, c, d]
   - 0
   - Se escribe canyon.
   - Ortografía
 - - What does «cave» mean?
-  - [plomero, venado, cueva, bloqueador]
-  - 2
+  - [venado, cueva, plomero, bloqueador]
+  - 1
   - cave = cueva.
   - Vocabulario
 - - How do you say «cueva» in English?
-  - [lake, art gallery, small talk, cave]
-  - 3
+  - [small talk, lake, cave, art gallery]
+  - 2
   - cueva = cave.
   - Vocabulario
 - - Which word is spelled correctly? (cueva)
-  - [cuve, caev, cav, cave]
-  - 3
+  - [caev, cav, cave, ceve]
+  - 2
   - Se escribe cave.
   - Ortografía
 - - Which letter is missing? cav_ (cueva)
-  - [s, c, e, r]
+  - [c, r, e, s]
   - 2
   - Se escribe cave.
   - Ortografía
 - - What does «team» mean?
-  - [equipo, llaves, desierto, venta de pasteles]
-  - 0
+  - [llaves, desierto, venta de pasteles, equipo]
+  - 3
   - team = equipo.
   - Vocabulario
 - - How do you say «equipo» in English?
-  - [sheet of paper, bored, team, decide]
-  - 2
+  - [team, bored, sheet of paper, decide]
+  - 0
   - equipo = team.
   - Vocabulario
 - - Which word is spelled correctly? (equipo)
-  - [tiam, tema, team, taam]
-  - 2
+  - [taem, team, tiam, tema]
+  - 1
   - Se escribe team.
   - Ortografía
 - - Which letter is missing? te_m (equipo)
-  - [t, s, a, o]
-  - 2
+  - [s, a, o, t]
+  - 1
   - Se escribe team.
   - Ortografía
 - - What does «coach» mean?
-  - [compañero, donde, confundido, entrenador]
+  - [confundido, donde, compañero, entrenador]
   - 3
   - coach = entrenador.
   - Vocabulario
 - - How do you say «entrenador» in English?
-  - [coach, octopus, ocean, decide]
+  - [coach, octopus, decide, ocean]
   - 0
   - entrenador = coach.
   - Vocabulario
 - - Which word is spelled correctly? (entrenador)
-  - [caach, soach, cuach, coach]
-  - 3
-  - Se escribe coach.
-  - Ortografía
-- - Which letter is missing? co_ch (entrenador)
-  - [m, a, p, h]
+  - [coahc, coach, cuach, caach]
   - 1
   - Se escribe coach.
   - Ortografía
+- - Which letter is missing? co_ch (entrenador)
+  - [a, h, p, m]
+  - 0
+  - Se escribe coach.
+  - Ortografía
 - - What does «referee» mean?
-  - [lobo, calentar, árbitro, boliche]
-  - 2
+  - [calentar, boliche, lobo, árbitro]
+  - 3
   - referee = árbitro.
   - Vocabulario
 - - How do you say «árbitro» in English?
-  - [electrician, forget, homework, referee]
-  - 3
+  - [referee, electrician, forget, homework]
+  - 0
   - árbitro = referee.
   - Vocabulario
 - - Which word is spelled correctly? (árbitro)
-  - [referoe, referee, ruferee, refere]
+  - [referea, referee, refere, riferee]
   - 1
   - Se escribe referee.
   - Ortografía
 - - Which letter is missing? refer_e (árbitro)
-  - [w, l, m, e]
-  - 3
+  - [l, w, e, m]
+  - 2
   - Se escribe referee.
   - Ortografía
 - - What does «tournament» mean?
-  - [bosque, trailero, suficiente, torneo]
-  - 3
+  - [trailero, torneo, suficiente, bosque]
+  - 1
   - tournament = torneo.
   - Vocabulario
 - - How do you say «torneo» in English?
-  - [bear, deer, sunglasses, tournament]
-  - 3
+  - [tournament, deer, sunglasses, bear]
+  - 0
   - torneo = tournament.
   - Vocabulario
 - - What is this in English? 🏆
@@ -1071,153 +1086,153 @@ preguntas:
   - 🏆 = tournament (torneo).
   - Vocabulario
 - - Which word is spelled correctly? (torneo)
-  - [tournament, tournument, tiurnament, toirnament]
-  - 0
+  - [toornament, tournamnet, tournament, tuornament]
+  - 2
   - Se escribe tournament.
   - Ortografía
 - - Which letter is missing? tou_nament (torneo)
-  - [m, r, e, p]
-  - 1
+  - [r, m, p, e]
+  - 0
   - Se escribe tournament.
   - Ortografía
 - - What does «score» mean?
-  - [río, cañón, marcador, electricista]
-  - 2
+  - [marcador, río, cañón, electricista]
+  - 0
   - score = marcador.
   - Vocabulario
 - - How do you say «marcador» in English?
-  - [dolphin, prediction, score, hairdresser]
-  - 2
+  - [hairdresser, score, prediction, dolphin]
+  - 1
   - marcador = score.
   - Vocabulario
 - - Which word is spelled correctly? (marcador)
-  - [scire, scroe, score, ssore]
+  - [scroe, scor, score, scire]
   - 2
   - Se escribe score.
   - Ortografía
 - - Which letter is missing? sc_re (marcador)
-  - [r, y, u, o]
-  - 3
+  - [o, r, u, y]
+  - 0
   - Se escribe score.
   - Ortografía
 - - What does «bake sale» mean?
-  - [niño, lluvia, venta de pasteles, adulto mayor]
-  - 2
+  - [niño, lluvia, adulto mayor, venta de pasteles]
+  - 3
   - bake sale = venta de pasteles.
   - Vocabulario
 - - How do you say «venta de pasteles» in English?
-  - [volcano, pass, wallet, bake sale]
-  - 3
+  - [pass, volcano, bake sale, wallet]
+  - 2
   - venta de pasteles = bake sale.
   - Vocabulario
 - - What is this in English? 🧁
-  - [beach, volcano, bake sale, desert]
+  - [volcano, beach, bake sale, desert]
   - 2
   - 🧁 = bake sale (venta de pasteles).
   - Vocabulario
 - - What does «car wash» mean?
-  - [lavado de coches, pulpo, en cuanto, parque acuático]
+  - [lavado de coches, en cuanto, pulpo, parque acuático]
   - 0
   - car wash = lavado de coches.
   - Vocabulario
 - - How do you say «lavado de coches» in English?
-  - [plumber, charger, car wash, rain]
+  - [charger, plumber, car wash, rain]
   - 2
   - lavado de coches = car wash.
   - Vocabulario
 - - What does «raffle» mean?
-  - [rifa, abeja, barco, galería de arte]
-  - 0
+  - [barco, galería de arte, abeja, rifa]
+  - 3
   - raffle = rifa.
   - Vocabulario
 - - How do you say «rifa» in English?
-  - [notebook, canyon, raffle, tiger]
-  - 2
+  - [tiger, notebook, canyon, raffle]
+  - 3
   - rifa = raffle.
   - Vocabulario
 - - What is this in English? 🎟️
-  - [bake sale, ocean, desert, raffle]
-  - 3
+  - [ocean, desert, raffle, bake sale]
+  - 2
   - 🎟️ = raffle (rifa).
   - Vocabulario
 - - Which word is spelled correctly? (rifa)
-  - [raffle, reffle, raffl, raffel]
+  - [raffle, rafflle, reffle, roffle]
   - 0
   - Se escribe raffle.
   - Ortografía
 - - Which letter is missing? ra_fle (rifa)
-  - [e, s, f, i]
+  - [e, i, f, s]
   - 2
   - Se escribe raffle.
   - Ortografía
 - - What does «souvenir» mean?
-  - [delfín, recuerdo, piloto, lonchera]
-  - 1
+  - [lonchera, piloto, recuerdo, delfín]
+  - 2
   - souvenir = recuerdo.
   - Vocabulario
 - - How do you say «recuerdo» in English?
-  - [headphones, souvenir, bee, small talk]
-  - 1
+  - [small talk, bee, souvenir, headphones]
+  - 2
   - recuerdo = souvenir.
   - Vocabulario
 - - Which word is spelled correctly? (recuerdo)
-  - [souvanir, siuvenir, souevnir, souvenir]
+  - [souevnir, siuvenir, souvennir, souvenir]
   - 3
   - Se escribe souvenir.
   - Ortografía
 - - Which letter is missing? sou_enir (recuerdo)
-  - [u, k, v, a]
-  - 2
+  - [v, u, a, k]
+  - 0
   - Se escribe souvenir.
   - Ortografía
 - - What does «hiking» mean?
-  - [isla, sorprendido, senderismo, científico]
-  - 2
+  - [sorprendido, isla, científico, senderismo]
+  - 3
   - hiking = senderismo.
   - Vocabulario
 - - How do you say «senderismo» in English?
-  - [pass, baby, hiking, sheet of paper]
-  - 2
+  - [pass, hiking, baby, sheet of paper]
+  - 1
   - senderismo = hiking.
   - Vocabulario
 - - What is this in English? 🥾
-  - [hiking, desert, beach, mountain]
-  - 0
+  - [desert, beach, hiking, mountain]
+  - 2
   - 🥾 = hiking (senderismo).
   - Vocabulario
 - - Which word is spelled correctly? (senderismo)
-  - [hyking, hiikng, hiknig, hiking]
+  - [hiikng, hikeng, hikung, hiking]
   - 3
   - Se escribe hiking.
   - Ortografía
 - - Which letter is missing? hikin_ (senderismo)
-  - [y, g, c, m]
+  - [m, g, c, y]
   - 1
   - Se escribe hiking.
   - Ortografía
 - - What does «snorkeling» mean?
-  - [relámpago, esnórquel, océano, suficiente]
-  - 1
+  - [suficiente, relámpago, océano, esnórquel]
+  - 3
   - snorkeling = esnórquel.
   - Vocabulario
 - - How do you say «esnórquel» in English?
-  - [volcano, boil, sandwich, snorkeling]
+  - [sandwich, boil, volcano, snorkeling]
   - 3
   - esnórquel = snorkeling.
   - Vocabulario
 - - What is this in English? 🤿
-  - [desert, island, raffle, snorkeling]
+  - [island, raffle, desert, snorkeling]
   - 3
   - 🤿 = snorkeling (esnórquel).
   - Vocabulario
 - - Which word is spelled correctly? (esnórquel)
-  - [snorkeling, snerkeling, snorkelign, snorkeilng]
-  - 0
+  - [snrokeling, snorkeling, snerkeling, snarkeling]
+  - 1
   - Se escribe snorkeling.
   - Ortografía
 - - Which letter is missing? snorkeli_g (esnórquel)
-  - [u, n, d, v]
-  - 1
+  - [n, v, u, d]
+  - 0
   - Se escribe snorkeling.
   - Ortografía
 vof:
@@ -1231,17 +1246,18 @@ vof:
 - [Let's is followed by the base verb., true, Let's start!]
 - [A referee is an árbitro., true, In soccer and other sports.]
 - [We could have a bake sale expresses possibility., true, Podríamos hacer una venta de pasteles.]
-- ['«Did you sold?» is correct.', false, 'After did use the base form: Did you sell?']
-- [«She didn't sell» is correct., true, didn't + base form.]
+- ['«Did you bought?» is correct.', false, 'After did use the base form: Did you buy?']
+- [«She didn't buy» is correct., true, didn't + base form.]
 - ['«Did you played?» is correct.', false, 'After did use the base form: Did you play?']
 - [«She didn't play» is correct., true, didn't + base form.]
+- ['«Did you sold?» is correct.', false, 'After did use the base form: Did you sell?']
+- [«She didn't sell» is correct., true, didn't + base form.]
 - ['«Did you went?» is correct.', false, 'After did use the base form: Did you go?']
 - [«She didn't go» is correct., true, didn't + base form.]
-- ['«Did you studied?» is correct.', false, 'After did use the base form: Did you study?']
-- [«She didn't study» is correct., true, didn't + base form.]
-- ['«Did you saw?» is correct.', false, 'After did use the base form: Did you see?']
-- [«She didn't see» is correct., true, didn't + base form.]
-- [«She didn't read» is correct., true, didn't + base form.]
+- ['«Did you lost?» is correct.', false, 'After did use the base form: Did you lose?']
+- [«She didn't lose» is correct., true, didn't + base form.]
+- ['«Did you won?» is correct.', false, 'After did use the base form: Did you win?']
+- [«She didn't win» is correct., true, didn't + base form.]
 - ['How about + -ing: How about going to the beach?', true, How about + -ing.]
 - ['«Did you be tired?» is correct.', false, 'With be: Were you tired?']
 - [We say «the Mount Everest»., false, 'Single mountains don''t take the: Mount Everest.']
@@ -1249,19 +1265,19 @@ vof:
 - [The past of «win» is «won»., true, win → won.]
 - [The past participle of «win» is «won»., true, win → won → won.]
 - [«lose» is a regular verb., false, 'lose → lost: irregular, no se forma con -ed.']
-- [The past of «lose» is «loseing»., false, Es lost.]
+- [The past of «lose» is «loses»., false, Es lost.]
 - [The past participle of «lose» is «lost»., true, lose → lost → lost.]
 - [«sell» is a regular verb., false, 'sell → sold: irregular, no se forma con -ed.']
 - [The past of «sell» is «sold»., true, sell → sold.]
 - [The past participle of «sell» is «sold»., true, sell → sold → sold.]
 - [«raise» is a regular verb., true, 'raise → raised: regular, termina en -ed.']
-- [The past of «raise» is «raiseing»., false, Es raised.]
+- [The past of «raise» is «raises»., false, Es raised.]
 - [The past participle of «raise» is «raised»., true, raise → raised → raised.]
 - [«donate» is a regular verb., true, 'donate → donated: regular, termina en -ed.']
 - [The past of «donate» is «donated»., true, donate → donated.]
 - [The past participle of «donate» is «donated»., true, donate → donated → donated.]
 - [«read» is a regular verb., false, 'read → read: irregular, no se forma con -ed.']
-- [The past of «read» is «reading»., false, Es read.]
+- [The past of «read» is «reads»., false, Es read.]
 - [The past participle of «read» is «read»., true, read → read → read.]
 - [«mountain» means «montaña»., true, mountain = montaña.]
 - [«volcano» means «tarea»., false, volcano significa volcán.]
@@ -1274,7 +1290,3 @@ vof:
 - [«island» means «isla»., true, island = isla.]
 - [«valley» means «motocicleta»., false, valley significa valle.]
 - [«waterfall» means «cascada»., true, waterfall = cascada.]
-- [«canyon» means «torneo»., false, canyon significa cañón.]
-- [«cave» means «cueva»., true, cave = cueva.]
-- [«team» means «cartera»., false, team significa equipo.]
-- [«coach» means «entrenador»., true, coach = entrenador.]

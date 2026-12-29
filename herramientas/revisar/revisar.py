@@ -129,6 +129,11 @@ for c in cambios:
 if [str(c["fecha"]) for c in cambios] != sorted((str(c["fecha"]) for c in cambios), reverse=True):
     fallas.append("cambios.yaml: no va del más reciente al más antiguo")
 
+# Banco de preguntas de Inglés.
+sys.path.insert(0, str(RAIZ / "herramientas" / "preguntas"))
+from revisa import revisa as revisa_banco  # noqa: E402
+fallas += revisa_banco()
+
 # Claves privadas en lo que se sube. La configuración web de Firebase (AIza…) es pública por diseño.
 SECRETO = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\"private_key\"\s*:|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{30,}|\bsk-[A-Za-z0-9_-]{30,}|\bAKIA[0-9A-Z]{16}\b")
 for ruta in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=RAIZ, capture_output=True, text=True, check=True).stdout.split("\0"):

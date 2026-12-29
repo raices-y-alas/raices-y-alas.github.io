@@ -56,118 +56,118 @@ preguntas:
   - Take up = empezar un pasatiempo.
   - Gramática
 - - 'Complete: a ___ of milk'
-  - [tube, slice, carton, jar]
+  - [slice, loaf, carton, bunch]
   - 2
   - a carton of milk.
   - Gramática
 - - 'Complete: a ___ of eggs'
-  - [piece, bottle, carton, loaf]
-  - 2
+  - [tube, loaf, bar, carton]
+  - 3
   - a carton of eggs.
   - Gramática
 - - 'Complete: a ___ of soda'
-  - [loaf, can, slice, tube]
+  - [loaf, can, slice, bunch]
   - 1
   - a can of soda.
   - Gramática
 - - 'Complete: a ___ of tuna'
-  - [bunch, can, sheet, tube]
-  - 1
+  - [tube, bunch, can, loaf]
+  - 2
   - a can of tuna.
   - Gramática
 - - 'Complete: a ___ of honey'
-  - [cup, jar, sheet, piece]
-  - 1
+  - [bunch, loaf, jar, slice]
+  - 2
   - a jar of honey.
   - Gramática
 - - 'Complete: a ___ of jam'
-  - [jar, tube, sheet, cup]
+  - [jar, slice, bunch, loaf]
   - 0
   - a jar of jam.
   - Gramática
 - - 'Complete: a ___ of bread'
-  - [can, loaf, box, carton]
-  - 1
+  - [loaf, sheet, bunch, tube]
+  - 0
   - a loaf of bread.
   - Gramática
 - - 'Complete: a ___ of pizza'
-  - [slice, loaf, piece, bar]
-  - 0
+  - [tube, bunch, loaf, slice]
+  - 3
   - a slice of pizza.
   - Gramática
 - - 'Complete: a ___ of cheese'
-  - [can, jar, slice, sheet]
-  - 2
+  - [bunch, slice, sheet, carton]
+  - 1
   - a slice of cheese.
   - Gramática
 - - 'Complete: a ___ of bananas'
-  - [bunch, loaf, slice, bar]
-  - 0
+  - [loaf, bunch, tube, bar]
+  - 1
   - a bunch of bananas.
   - Gramática
 - - 'Complete: a ___ of grapes'
-  - [can, box, bar, bunch]
-  - 3
+  - [loaf, bunch, sheet, slice]
+  - 1
   - a bunch of grapes.
   - Gramática
 - - 'Complete: a ___ of flowers'
-  - [box, loaf, bunch, piece]
+  - [slice, bar, bunch, loaf]
   - 2
   - a bunch of flowers.
   - Gramática
 - - 'Complete: a ___ of water'
-  - [bottle, bag, bunch, carton]
-  - 0
+  - [loaf, slice, bottle, bunch]
+  - 2
   - a bottle of water.
   - Gramática
 - - 'Complete: a ___ of toothpaste'
-  - [tube, jar, piece, bottle]
-  - 0
+  - [slice, tube, bunch, loaf]
+  - 1
   - a tube of toothpaste.
   - Gramática
 - - 'Complete: a ___ of soap'
-  - [bar, bag, can, bottle]
+  - [bar, slice, bunch, loaf]
   - 0
   - a bar of soap.
   - Gramática
 - - 'Complete: a ___ of chocolate'
-  - [slice, bar, cup, piece]
-  - 1
+  - [loaf, bunch, tube, bar]
+  - 3
   - a bar of chocolate.
   - Gramática
 - - 'Complete: a ___ of cereal'
-  - [box, carton, bar, loaf]
-  - 0
+  - [slice, bunch, box, loaf]
+  - 2
   - a box of cereal.
   - Gramática
 - - 'Complete: a ___ of chips'
-  - [bottle, bag, tube, can]
-  - 1
+  - [bag, sheet, slice, loaf]
+  - 0
   - a bag of chips.
   - Gramática
 - - 'Complete: a ___ of coffee'
-  - [can, cup, bag, jar]
-  - 1
+  - [bunch, loaf, slice, cup]
+  - 3
   - a cup of coffee.
   - Gramática
 - - 'Complete: a ___ of advice'
-  - [piece, bar, bag, sheet]
-  - 0
+  - [bunch, piece, loaf, slice]
+  - 1
   - a piece of advice.
   - Gramática
 - - 'Complete: a ___ of paper'
-  - [bunch, sheet, can, box]
+  - [loaf, sheet, bunch, slice]
   - 1
   - a sheet of paper.
   - Gramática
 - - 'Complete: a ___ of furniture'
-  - [can, piece, bar, slice]
-  - 1
+  - [piece, bunch, loaf, slice]
+  - 0
   - a piece of furniture.
   - Gramática
 - - 'Complete: The news ___ good.'
-  - [be, are, is, were]
-  - 2
+  - [be, were, are, is]
+  - 3
   - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
   - Gramática
 - - 'Complete: Can you give me some ___?'
@@ -176,43 +176,43 @@ preguntas:
   - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
   - Gramática
 - - 'Complete: We need more ___.'
-  - [information, informations, a informations, an information]
+  - [information, an information, informations, a informations]
   - 0
   - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
   - Gramática
 - - 'Complete: My luggage ___ heavy.'
-  - [were, is, have, are]
-  - 1
-  - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
-  - Gramática
-- - 'Complete: There ___ too much traffic.'
-  - [is, were many, are, have]
-  - 0
-  - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
-  - Gramática
-- - 'Complete: I bought some new ___.'
-  - [furnitures pieces, a furniture, furnitures, furniture]
+  - [have, were, are, is]
   - 3
   - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
   - Gramática
+- - 'Complete: There ___ too much traffic.'
+  - [have, is, are, were many]
+  - 1
+  - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
+  - Gramática
+- - 'Complete: I bought some new ___.'
+  - [furniture, furnitures, a furniture, furnitures pieces]
+  - 0
+  - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
+  - Gramática
 - - 'Complete: How much ___ do you have?'
-  - [homeworkes, homeworks, homework, a homework]
-  - 2
+  - [homework, a homework, homeworkes, homeworks]
+  - 0
   - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
   - Gramática
 - - 'Complete: The equipment ___ expensive.'
-  - [is, have, are, were]
-  - 0
+  - [have, were, is, are]
+  - 2
   - 'News, advice, information, luggage, traffic, furniture, homework and equipment are uncountable: no plural, singular verb.'
   - Gramática
 - - 'Complete: There''s ___ milk. (no hay)'
-  - ['no', not, none, any]
-  - 0
+  - [any, 'no', none, not]
+  - 1
   - too much + uncountable; too many + plural; no + noun; none alone; hardly any = casi nada; few/little = pocos (negativo).
   - Gramática
 - - 'Complete: How many eggs are there? — ___.'
-  - ['No', Any, None, Not]
-  - 2
+  - [Any, Not, 'No', None]
+  - 3
   - too much + uncountable; too many + plural; no + noun; none alone; hardly any = casi nada; few/little = pocos (negativo).
   - Gramática
 - - 'Complete: You put ___ salt in it. (demasiada)'
@@ -221,8 +221,8 @@ preguntas:
   - too much + uncountable; too many + plural; no + noun; none alone; hardly any = casi nada; few/little = pocos (negativo).
   - Gramática
 - - 'Complete: There are ___ people here. (demasiadas)'
-  - [enough of, too many, a little, too much]
-  - 1
+  - [a little, too much, enough of, too many]
+  - 3
   - too much + uncountable; too many + plural; no + noun; none alone; hardly any = casi nada; few/little = pocos (negativo).
   - Gramática
 - - 'Complete: There''s hardly ___ oil left.'
@@ -231,8 +231,8 @@ preguntas:
   - too much + uncountable; too many + plural; no + noun; none alone; hardly any = casi nada; few/little = pocos (negativo).
   - Gramática
 - - 'Complete: We don''t have ___ chairs for everyone.'
-  - [too much, too, enough, any enough]
-  - 2
+  - [enough, too much, too, any enough]
+  - 0
   - too much + uncountable; too many + plural; no + noun; none alone; hardly any = casi nada; few/little = pocos (negativo).
   - Gramática
 - - 'Complete: I have ___ time. (poco, casi nada)'
@@ -241,108 +241,108 @@ preguntas:
   - too much + uncountable; too many + plural; no + noun; none alone; hardly any = casi nada; few/little = pocos (negativo).
   - Gramática
 - - 'Complete: ___ students passed; most failed.'
-  - [Little, Few, Much, A little]
-  - 1
+  - [Few, Much, Little, A little]
+  - 0
   - too much + uncountable; too many + plural; no + noun; none alone; hardly any = casi nada; few/little = pocos (negativo).
   - Gramática
 - - «un niño de diez años» =
-  - [a boy ten-years-old, a ten years old boy, a ten-year-old boy, a ten-years-old boy]
-  - 2
+  - [a ten-year-old boy, a ten-years-old boy, a boy ten-years-old, a ten years old boy]
+  - 0
   - In compound adjectives the noun is singular and joined with hyphens.
   - Gramática
 - - «una caminata de cinco minutos» =
-  - [a walk five-minutes, a five-minutes walk, a five-minute walk, a five minutes walk]
-  - 2
+  - [a five-minute walk, a five minutes walk, a walk five-minutes, a five-minutes walk]
+  - 0
   - In compound adjectives the noun is singular and joined with hyphens.
   - Gramática
 - - «una película de dos horas» =
-  - [a two-hour movie, a two hours movie, a movie two-hours, a two-hours movie]
-  - 0
+  - [a movie two-hours, a two hours movie, a two-hours movie, a two-hour movie]
+  - 3
   - In compound adjectives the noun is singular and joined with hyphens.
   - Gramática
 - - «un viaje de tres días» =
-  - [a three-day trip, a trip three-days, a three-days trip, a three days trip]
-  - 0
+  - [a trip three-days, a three-day trip, a three-days trip, a three days trip]
+  - 1
   - In compound adjectives the noun is singular and joined with hyphens.
   - Gramática
 - - «un billete de veinte dólares» =
-  - [a bill twenty-dollars, a twenty dollars bill, a twenty-dollars bill, a twenty-dollar bill]
-  - 3
+  - [a twenty-dollars bill, a twenty-dollar bill, a bill twenty-dollars, a twenty dollars bill]
+  - 1
   - In compound adjectives the noun is singular and joined with hyphens.
   - Gramática
 - - 'Complete: It''s too ___. (apretado)'
-  - [loose, tight, large, light]
+  - [light, tight, large, loose]
   - 1
-  - tight.
+  - tight = apretado; loose = flojo.
   - Gramática
 - - 'Complete: Can I ___ it on?'
-  - [test, try, probe, prove]
+  - [test, try, prove, probe]
   - 1
-  - try.
+  - 'try on = probarse ropa. The pronoun goes in the middle: try it on.'
   - Gramática
 - - 'Complete: I''d like to ___ this. (devolver)'
-  - [give back it, return, turn, devolve]
-  - 1
-  - return.
+  - [return, give back it, devolve, turn]
+  - 0
+  - return = devolver un producto. Devolve is a false friend.
   - Gramática
 - - 'Complete: Here''s your ___. (ticket de compra)'
-  - [ticket of buy, bill of buy, receipt, recipe]
-  - 2
-  - receipt.
+  - [receipt, recipe, ticket of buy, bill of buy]
+  - 0
+  - receipt = ticket de compra; recipe = receta de cocina.
   - Gramática
 - - 'Complete: Can I get a ___? (reembolso)'
-  - [refound, reimburse, refund, repay of]
-  - 2
-  - refund.
+  - [refound, refund, reimburse, repay of]
+  - 1
+  - refund = your money back (reembolso).
   - Gramática
 - - 'Complete: What ___ are you? (talla)'
-  - [height, size, measure, number]
-  - 1
-  - size.
+  - [number, height, size, measure]
+  - 2
+  - Clothes have a size (talla).
   - Gramática
 - - 'Complete: That color really ___ you. (te queda bien)'
-  - [suits, matches to, stays, fits]
-  - 0
-  - suits.
+  - [fits, stays, matches to, suits]
+  - 3
+  - It suits you = te queda bien (looks good). It fits = es tu talla.
   - Gramática
 - - 'Complete: These jeans don''t ___ me. (no son mi talla)'
-  - [suit, match, stay, fit]
-  - 3
-  - fit.
+  - [match, fit, stay, suit]
+  - 1
+  - It fits = es tu talla. It suits you = se te ve bien.
   - Gramática
 - - 'Plural of «loaf»:'
-  - [loavees, loafes, loaves, loavess]
-  - 2
+  - [loafes, loavees, loavess, loaves]
+  - 3
   - loaf → loaves.
   - Ortografía
 - - 'Plural of «knife»:'
-  - [knives, knivees, knivess, knifees]
+  - [knives, knifees, knivess, knivees]
   - 0
   - knife → knives.
   - Ortografía
 - - 'Plural of «shelf»:'
-  - [shelvees, shelvess, shelfes, shelves]
-  - 3
+  - [shelfs, shelves, shelvess, shelvees]
+  - 1
   - shelf → shelves.
   - Ortografía
 - - 'Plural of «half»:'
-  - [halvees, halves, halfs, halfes]
-  - 1
+  - [halfs, halvess, halves, halfes]
+  - 2
   - half → halves.
   - Ortografía
 - - 'Plural of «potato»:'
-  - [potatos, potatoes, potatoess, potatoees]
+  - [potatoees, potatoes, potatos, potatoess]
   - 1
   - potato → potatoes.
   - Ortografía
 - - 'Plural of «tomato»:'
-  - [tomatoes, tomatoess, tomatos, tomatoees]
-  - 0
+  - [tomatos, tomatoes, tomatoees, tomatoess]
+  - 1
   - tomato → tomatoes.
   - Ortografía
 - - 'Plural of «sandwich»:'
-  - [sandwichess, sandwichees, sandwichs, sandwiches]
-  - 3
+  - [sandwichs, sandwichees, sandwiches, sandwichess]
+  - 2
   - sandwich → sandwiches.
   - Ortografía
 - - 'Plural of «strawberry»:'
@@ -351,33 +351,33 @@ preguntas:
   - strawberry → strawberries.
   - Ortografía
 - - In American English, «chips» are…
-  - [papas de bolsa, fichas, papas a la francesa, galletas]
-  - 0
-  - papas de bolsa.
+  - [galletas, papas a la francesa, fichas, papas de bolsa]
+  - 3
+  - In the U.S., chips come in a bag; fries are hot.
   - Gramática
 - - In American English, «fries» are…
-  - [fritanga, frituras de maíz, papas de bolsa, papas a la francesa]
-  - 3
-  - papas a la francesa.
+  - [papas de bolsa, papas a la francesa, fritanga, frituras de maíz]
+  - 1
+  - In the U.S., fries are hot potatoes; chips come in a bag.
   - Gramática
 - - A pound is about…
-  - [a gram, half a kilo, one kilo, one liter]
-  - 1
-  - half a kilo.
+  - [one kilo, one liter, a gram, half a kilo]
+  - 3
+  - One pound is 454 grams, close to half a kilo.
   - Gramática
 - - 'Complete: There are too ___ apples.'
-  - [many, much, lot, few of]
+  - [many, lot, much, few of]
   - 0
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There''s too ___ water.'
-  - [much, lot, few of, many]
-  - 0
+  - [lot, much, many, few of]
+  - 1
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There''s too ___ money.'
-  - [few of, lot, much, many]
-  - 2
+  - [much, few of, lot, many]
+  - 0
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There are too ___ friends.'
@@ -391,18 +391,18 @@ preguntas:
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There are too ___ cars.'
-  - [lot, few of, many, much]
-  - 2
+  - [many, few of, much, lot]
+  - 0
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There''s too ___ information.'
-  - [few of, many, lot, much]
-  - 3
+  - [few of, lot, much, many]
+  - 2
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There are too ___ questions.'
-  - [few of, lot, many, much]
-  - 2
+  - [much, few of, lot, many]
+  - 3
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There''s too ___ noise.'
@@ -411,88 +411,88 @@ preguntas:
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There are too ___ people.'
-  - [few of, much, lot, many]
-  - 3
+  - [much, lot, many, few of]
+  - 2
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There''s too ___ traffic.'
-  - [much, lot, many, few of]
-  - 0
+  - [many, lot, few of, much]
+  - 3
   - too much + uncountable; too many + plural.
   - Gramática
 - - 'Complete: There are too ___ mistakes.'
-  - [many, much, few of, lot]
-  - 0
+  - [few of, much, many, lot]
+  - 2
   - too much + uncountable; too many + plural.
   - Gramática
 - - Which sentence has the correct word order?
-  - [we need a carton of milk, we a need of carton milk, we a need milk carton of, we need carton a milk of]
-  - 0
+  - [we need carton a milk of, we need a carton of milk, we a need milk carton of, we a need carton milk of]
+  - 1
   - We need a carton of milk. Carton para leche y jugo.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [there's any hardly left oil, there's oil hardly left any, there's oil any hardly left, there's hardly any oil left]
-  - 3
+  - [there's hardly left oil any, there's hardly any oil left, there's any hardly left oil, there's oil any hardly left]
+  - 1
   - 'There''s hardly any oil left. Hardly any: casi no queda.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [you much put too salt it in, you put too much salt in it, you too put salt much in it, you put much too salt it in]
-  - 1
+  - [you too put much in salt it, you put salt too in much it, you put too much salt in it, you put much too salt it in]
+  - 2
   - You put too much salt in it. Too much con incontables.
   - Oraciones
 - - Which sentence has the correct word order?
-  - [can try on I it, can I try it on, can try I on it, can I on it try]
+  - [can try I on it, can I try it on, can it I on try, can try on I it]
   - 1
-  - 'Can I try it on. Try on: probarse ropa.'
+  - 'Can I try it on? Try on: probarse ropa.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [I'd to like this return, I'd like to return this, I'd return like this to, I'd return to like this]
-  - 1
+  - [I'd like this return to, I'd return to like this, I'd to like this return, I'd like to return this]
+  - 3
   - 'I''d like to return this. Return: devolver.'
   - Oraciones
 - - Which sentence has the correct word order?
-  - [can you me give advice some, can you give me some advice, can you some give advice me, can give you some me advice]
+  - [can give you advice me some, can you give me some advice, can you me give advice some, can give me you advice some]
   - 1
-  - 'Can you give me some advice. Advice es incontable: some advice.'
+  - 'Can you give me some advice? Advice es incontable: some advice.'
   - Oraciones
 - - 'Past simple of «try on»:'
-  - [tried on, tryd on, tryed on, tryyed on]
+  - [tried on, tryyed on, try on, trys on]
   - 0
   - try on → tried on → tried on (regular).
   - Verbos
 - - 'Past participle of «try on»:'
-  - [tried on, tryyed on, trys on, tryed on]
-  - 0
+  - [tryed on, trys on, tried on, tryyed on]
+  - 2
   - try on → tried on → tried on.
   - Verbos
 - - «tried on» is the past of…
-  - [skip, try on, weigh, return]
-  - 1
+  - [skip, return, weigh, try on]
+  - 3
   - try on → tried on.
   - Verbos
 - - What does the verb «try on» mean?
-  - [devolver, empezar un pasatiempo, probarse, pesar]
-  - 2
+  - [pesar, probarse, devolver, empezar un pasatiempo]
+  - 1
   - try on = probarse.
   - Verbos
 - - '-ing form of «try on»:'
-  - [tryeing on, trys on, tryying on, trying on]
-  - 3
+  - [trying on, tryying on, trys on, tryeing on]
+  - 0
   - try on → trying on.
   - Verbos
 - - '«try on» with he/she/it:'
-  - [try on, tries on, trys on, tryes on]
-  - 1
+  - [tries on, tryes on, try on, trys on]
+  - 0
   - he/she/it tries on.
   - Verbos
 - - 'Past simple of «return»:'
-  - [returning, returnned, returns, returned]
-  - 3
+  - [returning, returned, returnned, returns]
+  - 1
   - return → returned → returned (regular).
   - Verbos
 - - 'Past participle of «return»:'
-  - [returned, returnen, returnned, returns]
-  - 0
+  - [returning, returnen, returnned, returned]
+  - 3
   - return → returned → returned.
   - Verbos
 - - «returned» is the past of…
@@ -501,352 +501,352 @@ preguntas:
   - return → returned.
   - Verbos
 - - What does the verb «return» mean?
-  - [probarse, pesar, devolver, saltarse]
-  - 2
+  - [probarse, saltarse, pesar, devolver]
+  - 3
   - return = devolver.
   - Verbos
 - - '-ing form of «return»:'
-  - [returneing, returning, returnning, returns]
-  - 1
+  - [returneing, returns, returning, returnning]
+  - 2
   - return → returning.
   - Verbos
 - - '«return» with he/she/it:'
-  - [returnies, returns, returnes, return]
-  - 1
+  - [returns, returnes, return, returnies]
+  - 0
   - he/she/it returns.
   - Verbos
 - - 'Past simple of «take up»:'
-  - [taked up, taken up, took up, takeeed up]
-  - 2
+  - [take up, took up, takeed up, taken up]
+  - 1
   - take up → took up → taken up (irregular).
   - Verbos
 - - 'Past participle of «take up»:'
-  - [takeed up, took up, takeeed up, taken up]
-  - 3
+  - [taked up, takeed up, taken up, took up]
+  - 2
   - take up → took up → taken up.
   - Verbos
 - - «took up» is the past of…
-  - [weigh, skip, return, take up]
-  - 3
+  - [try on, return, take up, weigh]
+  - 2
   - take up → took up.
   - Verbos
 - - What does the verb «take up» mean?
-  - [probarse, empezar un pasatiempo, devolver, pesar]
-  - 1
+  - [empezar un pasatiempo, probarse, pesar, devolver]
+  - 0
   - take up = empezar un pasatiempo.
   - Verbos
 - - '-ing form of «take up»:'
-  - [takeeing up, takes up, takeing up, taking up]
-  - 3
+  - [taking up, takeeing up, takes up, takeing up]
+  - 0
   - take up → taking up.
   - Verbos
 - - '«take up» with he/she/it:'
-  - [takes up, takees up, takeies up, take up]
-  - 0
+  - [takees up, take up, takes up, takeies up]
+  - 2
   - he/she/it takes up.
   - Verbos
 - - 'Past simple of «skip»:'
-  - [skiping, skipped, skipd, skips]
-  - 1
+  - [skipped, skip, skipd, skiping]
+  - 0
   - skip → skipped → skipped (regular).
   - Verbos
 - - 'Past participle of «skip»:'
-  - [skipped, skips, skiped, skiping]
-  - 0
+  - [skip, skiping, skipd, skipped]
+  - 3
   - skip → skipped → skipped.
   - Verbos
 - - «skipped» is the past of…
-  - [take up, skip, try on, weigh]
+  - [weigh, skip, try on, return]
   - 1
   - skip → skipped.
   - Verbos
 - - What does the verb «skip» mean?
-  - [pesar, empezar un pasatiempo, probarse, saltarse]
-  - 3
+  - [probarse, empezar un pasatiempo, saltarse, pesar]
+  - 2
   - skip = saltarse.
   - Verbos
 - - '-ing form of «skip»:'
-  - [skipping, skiping, skips, skipeing]
-  - 0
+  - [skiping, skipeing, skipping, skips]
+  - 2
   - skip → skipping.
   - Verbos
 - - '«skip» with he/she/it:'
-  - [skipies, skipes, skips, skip]
-  - 2
+  - [skipes, skips, skip, skipies]
+  - 1
   - he/she/it skips.
   - Verbos
 - - 'Past simple of «weigh»:'
-  - [weigh, weighd, weighing, weighed]
-  - 3
+  - [weighed, weigh, weighhed, weighing]
+  - 0
   - weigh → weighed → weighed (regular).
   - Verbos
 - - 'Past participle of «weigh»:'
-  - [weighed, weighhed, weighen, weighs]
+  - [weighed, weighs, weighd, weighing]
   - 0
   - weigh → weighed → weighed.
   - Verbos
 - - «weighed» is the past of…
-  - [return, try on, weigh, skip]
+  - [skip, try on, weigh, take up]
   - 2
   - weigh → weighed.
   - Verbos
 - - What does the verb «weigh» mean?
-  - [saltarse, probarse, empezar un pasatiempo, pesar]
-  - 3
+  - [pesar, saltarse, probarse, devolver]
+  - 0
   - weigh = pesar.
   - Verbos
 - - '-ing form of «weigh»:'
-  - [weigheing, weighhing, weighing, weighs]
-  - 2
+  - [weighhing, weighs, weigheing, weighing]
+  - 3
   - weigh → weighing.
   - Verbos
 - - '«weigh» with he/she/it:'
-  - [weighies, weighs, weigh, weighes]
-  - 1
+  - [weighs, weigh, weighies, weighes]
+  - 0
   - he/she/it weighs.
   - Verbos
 - - What does «dairy» mean?
-  - [bloqueador, lácteos, que (cosas), hasta que]
-  - 1
+  - [hasta que, bloqueador, lácteos, que (cosas)]
+  - 2
   - dairy = lácteos.
   - Vocabulario
 - - How do you say «lácteos» in English?
-  - [pass, carton, dairy, yogurt]
-  - 2
+  - [yogurt, dairy, pass, carton]
+  - 1
   - lácteos = dairy.
   - Vocabulario
 - - What is this in English? 🥛
-  - [lobster, dairy, bottle, crab]
+  - [crab, dairy, lobster, bottle]
   - 1
   - 🥛 = dairy (lácteos).
   - Vocabulario
 - - Which word is spelled correctly? (lácteos)
-  - [dayry, dariy, daiyr, dairy]
-  - 3
+  - [dairy, daory, doiry, dariy]
+  - 0
   - Se escribe dairy.
   - Ortografía
 - - Which letter is missing? dair_ (lácteos)
-  - [r, y, w, c]
-  - 1
+  - [w, c, r, y]
+  - 3
   - Se escribe dairy.
   - Ortografía
 - - What does «butter» mean?
-  - [mantequilla, cárcel, lácteos, sándwich]
-  - 0
+  - [sándwich, mantequilla, cárcel, lácteos]
+  - 1
   - butter = mantequilla.
   - Vocabulario
 - - How do you say «mantequilla» in English?
-  - [embassy, bottle, butter, oats]
-  - 2
+  - [oats, butter, bottle, embassy]
+  - 1
   - mantequilla = butter.
   - Vocabulario
 - - What is this in English? 🧈
-  - [luggage, shrimp, knitting, butter]
-  - 3
+  - [butter, shrimp, knitting, luggage]
+  - 0
   - 🧈 = butter (mantequilla).
   - Vocabulario
 - - Which word is spelled correctly? (mantequilla)
-  - [botter, butter, buttar, btuter]
-  - 1
+  - [butter, butetr, buttir, btuter]
+  - 0
   - Se escribe butter.
   - Ortografía
 - - Which letter is missing? b_tter (mantequilla)
-  - [u, r, h, n]
-  - 0
+  - [h, u, n, r]
+  - 1
   - Se escribe butter.
   - Ortografía
 - - What does «yogurt» mean?
-  - [yogur, lácteos, cartón, multa]
-  - 0
+  - [cartón, lácteos, yogur, multa]
+  - 2
   - yogurt = yogur.
   - Vocabulario
 - - How do you say «yogur» in English?
-  - [where, yogurt, haunted, promise]
-  - 1
+  - [where, promise, yogurt, haunted]
+  - 2
   - yogur = yogurt.
   - Vocabulario
 - - Which word is spelled correctly? (yogur)
-  - [yegurt, yogirt, yogutr, yogurt]
-  - 3
+  - [yougrt, yogurrt, yogurt, yagurt]
+  - 2
   - Se escribe yogurt.
   - Ortografía
 - - Which letter is missing? yog_rt (yogur)
-  - [e, u, y, g]
-  - 1
+  - [y, e, u, g]
+  - 2
   - Se escribe yogurt.
   - Ortografía
 - - What does «oats» mean?
-  - [apuntes, reembolso, aumento de sueldo, avena]
-  - 3
+  - [reembolso, aumento de sueldo, avena, apuntes]
+  - 2
   - oats = avena.
   - Vocabulario
 - - How do you say «avena» in English?
-  - [who, wrist, oats, at last]
-  - 2
+  - [wrist, oats, who, at last]
+  - 1
   - avena = oats.
   - Vocabulario
 - - Which word is spelled correctly? (avena)
-  - [oats, oatc, otas, oatts]
+  - [oats, oatts, oatc, oits]
   - 0
   - Se escribe oats.
   - Ortografía
 - - Which letter is missing? oat_ (avena)
-  - [a, s, t, k]
-  - 1
+  - [k, a, s, t]
+  - 2
   - Se escribe oats.
   - Ortografía
 - - What does «nuts» mean?
-  - [estacionamiento, hasta que, nueces, pesca]
-  - 2
+  - [hasta que, estacionamiento, pesca, nueces]
+  - 3
   - nuts = nueces.
   - Vocabulario
 - - How do you say «nueces» in English?
-  - [town hall, ghost, nuts, suitcase]
-  - 2
+  - [suitcase, nuts, town hall, ghost]
+  - 1
   - nueces = nuts.
   - Vocabulario
 - - What is this in English? 🥜
-  - [nuts, cookies, shrimp, bottle]
-  - 0
+  - [shrimp, nuts, cookies, bottle]
+  - 1
   - 🥜 = nuts (nueces).
   - Vocabulario
 - - Which word is spelled correctly? (nueces)
-  - [nuts, nots, nutc, nust]
+  - [nuts, ntus, nutts, nust]
   - 0
   - Se escribe nuts.
   - Ortografía
 - - Which letter is missing? n_ts (nueces)
-  - [s, k, u, c]
-  - 2
+  - [s, c, k, u]
+  - 3
   - Se escribe nuts.
   - Ortografía
 - - What does «shrimp» mean?
-  - [camarón, misterio, estacionamiento, multa]
-  - 0
+  - [misterio, estacionamiento, multa, camarón]
+  - 3
   - shrimp = camarón.
   - Vocabulario
 - - How do you say «camarón» in English?
-  - [window, can, refund, shrimp]
-  - 3
+  - [shrimp, can, refund, window]
+  - 0
   - camarón = shrimp.
   - Vocabulario
 - - What is this in English? 🦐
-  - [nuts, shrimp, slice, crab]
+  - [nuts, shrimp, crab, slice]
   - 1
   - 🦐 = shrimp (camarón).
   - Vocabulario
 - - Which word is spelled correctly? (camarón)
-  - [srhimp, chrimp, shrimp, shrmip]
-  - 2
+  - [shrimp, chrimp, shrymp, srhimp]
+  - 0
   - Se escribe shrimp.
   - Ortografía
 - - Which letter is missing? sh_imp (camarón)
-  - [g, f, r, p]
-  - 2
+  - [g, r, f, p]
+  - 1
   - Se escribe shrimp.
   - Ortografía
 - - What does «crab» mean?
-  - [brócoli, cangrejo, testigo, muebles]
-  - 1
+  - [cangrejo, muebles, brócoli, testigo]
+  - 0
   - crab = cangrejo.
   - Vocabulario
 - - How do you say «cangrejo» in English?
-  - [crab, butter, steam, résumé]
+  - [crab, steam, résumé, butter]
   - 0
   - cangrejo = crab.
   - Vocabulario
 - - What is this in English? 🦀
-  - [crab, receipt, board games, bottle]
-  - 0
+  - [bottle, receipt, crab, board games]
+  - 2
   - 🦀 = crab (cangrejo).
   - Vocabulario
 - - Which word is spelled correctly? (cangrejo)
-  - [crba, crob, crab, crav]
+  - [crba, srab, crab, crav]
   - 2
   - Se escribe crab.
   - Ortografía
 - - Which letter is missing? cr_b (cangrejo)
-  - [a, e, o, y]
-  - 0
+  - [e, y, o, a]
+  - 3
   - Se escribe crab.
   - Ortografía
 - - What does «lobster» mean?
-  - [barbilla, formulario, talla, langosta]
-  - 3
+  - [langosta, formulario, barbilla, talla]
+  - 0
   - lobster = langosta.
   - Vocabulario
 - - How do you say «langosta» in English?
-  - [lobster, fingerprint, yogurt, forget]
-  - 0
+  - [fingerprint, yogurt, lobster, forget]
+  - 2
   - langosta = lobster.
   - Vocabulario
 - - What is this in English? 🦞
-  - [bottle, can, lobster, butter]
-  - 2
+  - [butter, lobster, bottle, can]
+  - 1
   - 🦞 = lobster (langosta).
   - Vocabulario
 - - Which word is spelled correctly? (langosta)
-  - [lobsster, lobster, lovster, lobstur]
-  - 1
+  - [labster, lobcter, lobster, lobsster]
+  - 2
   - Se escribe lobster.
   - Ortografía
 - - Which letter is missing? lob_ter (langosta)
-  - [o, s, m, t]
+  - [t, s, m, o]
   - 1
   - Se escribe lobster.
   - Ortografía
 - - What does «broccoli» mean?
-  - [brócoli, galón, maleta, huella digital]
-  - 0
+  - [maleta, brócoli, galón, huella digital]
+  - 1
   - broccoli = brócoli.
   - Vocabulario
 - - How do you say «brócoli» in English?
-  - [bruise, shrimp, thief, broccoli]
+  - [bruise, thief, shrimp, broccoli]
   - 3
   - brócoli = broccoli.
   - Vocabulario
 - - What is this in English? 🥦
-  - [butter, broccoli, luggage, receipt]
+  - [receipt, broccoli, butter, luggage]
   - 1
   - 🥦 = broccoli (brócoli).
   - Vocabulario
 - - Which word is spelled correctly? (brócoli)
-  - [broccloi, broccoli, bruccoli, brocceli]
-  - 1
+  - [borccoli, broccolli, braccoli, broccoli]
+  - 3
   - Se escribe broccoli.
   - Ortografía
 - - Which letter is missing? broc_oli (brócoli)
-  - [c, t, b, p]
-  - 0
+  - [p, c, b, t]
+  - 1
   - Se escribe broccoli.
   - Ortografía
 - - What does «cookies» mean?
-  - [galletas, aerolínea, preguntándose, moretón]
+  - [galletas, moretón, preguntándose, aerolínea]
   - 0
   - cookies = galletas.
   - Vocabulario
 - - How do you say «galletas» in English?
-  - [avoid, cookies, suspect, nuts]
-  - 1
+  - [cookies, suspect, avoid, nuts]
+  - 0
   - galletas = cookies.
   - Vocabulario
 - - What is this in English? 🍪
-  - [crab, shrimp, cookies, receipt]
+  - [receipt, shrimp, cookies, crab]
   - 2
   - 🍪 = cookies (galletas).
   - Vocabulario
 - - Which word is spelled correctly? (galletas)
-  - [cookius, cookiis, cookies, coikies]
-  - 2
+  - [caokies, cookoes, cookias, cookies]
+  - 3
   - Se escribe cookies.
   - Ortografía
 - - Which letter is missing? coo_ies (galletas)
-  - [g, d, k, y]
+  - [d, y, k, g]
   - 2
   - Se escribe cookies.
   - Ortografía
 - - What does «honey» mean?
-  - [bloqueador, botella, miel, recordar]
+  - [recordar, botella, miel, bloqueador]
   - 2
   - honey = miel.
   - Vocabulario
@@ -856,28 +856,28 @@ preguntas:
   - miel = honey.
   - Vocabulario
 - - What is this in English? 🍯
-  - [board games, honey, bottle, dairy]
-  - 1
+  - [board games, dairy, bottle, honey]
+  - 3
   - 🍯 = honey (miel).
   - Vocabulario
 - - Which word is spelled correctly? (miel)
-  - [honey, huney, honay, haney]
+  - [honey, honuy, honney, hiney]
   - 0
   - Se escribe honey.
   - Ortografía
 - - Which letter is missing? hon_y (miel)
-  - [m, p, e, t]
-  - 2
+  - [t, m, p, e]
+  - 3
   - Se escribe honey.
   - Ortografía
 - - What does «jam» mean?
-  - [barbilla, en cuanto, galletas, mermelada]
-  - 3
+  - [en cuanto, barbilla, mermelada, galletas]
+  - 2
   - jam = mermelada.
   - Vocabulario
 - - How do you say «mermelada» in English?
-  - [mystery, jam, jail, elbow]
-  - 1
+  - [jam, mystery, elbow, jail]
+  - 0
   - mermelada = jam.
   - Vocabulario
 - - What does «bottle» mean?
@@ -886,108 +886,108 @@ preguntas:
   - bottle = botella.
   - Vocabulario
 - - How do you say «botella» in English?
-  - [bottle, town hall, elbow, taxi]
+  - [bottle, town hall, taxi, elbow]
   - 0
   - botella = bottle.
   - Vocabulario
 - - What is this in English? 🍾
-  - [honey, board games, dairy, bottle]
-  - 3
+  - [board games, bottle, honey, dairy]
+  - 1
   - 🍾 = bottle (botella).
   - Vocabulario
 - - Which word is spelled correctly? (botella)
-  - [botlte, btotle, bittle, bottle]
+  - [vottle, bottl, botlte, bottle]
   - 3
   - Se escribe bottle.
   - Ortografía
 - - Which letter is missing? bot_le (botella)
-  - [t, m, u, a]
-  - 0
+  - [u, t, m, a]
+  - 1
   - Se escribe bottle.
   - Ortografía
 - - What does «can» mean?
-  - [cicatriz, lata, carrera, de repente]
-  - 1
+  - [cicatriz, carrera, lata, de repente]
+  - 2
   - can = lata.
   - Vocabulario
 - - How do you say «lata» in English?
-  - [can, fine, sushi, town hall]
-  - 0
+  - [sushi, fine, can, town hall]
+  - 2
   - lata = can.
   - Vocabulario
 - - What is this in English? 🥫
-  - [board games, can, crab, cookies]
-  - 1
+  - [board games, crab, can, cookies]
+  - 2
   - 🥫 = can (lata).
   - Vocabulario
 - - What does «jar» mean?
-  - [frasco, detective, reembolso, mientras]
-  - 0
+  - [reembolso, mientras, frasco, detective]
+  - 2
   - jar = frasco.
   - Vocabulario
 - - How do you say «frasco» in English?
-  - [jar, sunscreen, oats, pass]
+  - [jar, sunscreen, pass, oats]
   - 0
   - frasco = jar.
   - Vocabulario
 - - What does «carton» mean?
-  - [revolver, trayectoria profesional, cartón, policía]
-  - 2
+  - [trayectoria profesional, revolver, policía, cartón]
+  - 3
   - carton = cartón.
   - Vocabulario
 - - How do you say «cartón» in English?
-  - [courthouse, fingerprint, carton, notes]
-  - 2
+  - [carton, fingerprint, courthouse, notes]
+  - 0
   - cartón = carton.
   - Vocabulario
 - - Which word is spelled correctly? (cartón)
-  - [carrton, cartan, certon, carton]
-  - 3
-  - Se escribe carton.
-  - Ortografía
-- - Which letter is missing? carto_ (cartón)
-  - [n, d, l, r]
+  - [carton, cartun, certon, carten]
   - 0
   - Se escribe carton.
   - Ortografía
+- - Which letter is missing? carto_ (cartón)
+  - [r, l, d, n]
+  - 3
+  - Se escribe carton.
+  - Ortografía
 - - What does «loaf» mean?
-  - [recordar, yogur, barra de pan, apuntes]
+  - [yogur, apuntes, barra de pan, recordar]
   - 2
   - loaf = barra de pan.
   - Vocabulario
 - - How do you say «barra de pan» in English?
-  - [thumb, loaf, fine, crab]
-  - 1
+  - [loaf, thumb, fine, crab]
+  - 0
   - barra de pan = loaf.
   - Vocabulario
 - - Which word is spelled correctly? (barra de pan)
-  - [loef, laaf, loaf, louf]
-  - 2
+  - [loaf, loef, liaf, loif]
+  - 0
   - Se escribe loaf.
   - Ortografía
 - - Which letter is missing? lo_f (barra de pan)
-  - [k, a, y, w]
-  - 1
+  - [a, w, k, y]
+  - 0
   - Se escribe loaf.
   - Ortografía
 - - What does «slice» mean?
-  - [cartón, rebanada, guantes, ticket]
-  - 1
+  - [guantes, ticket, rebanada, cartón]
+  - 2
   - slice = rebanada.
   - Vocabulario
 - - How do you say «rebanada» in English?
-  - [too, carton, peel, slice]
-  - 3
+  - [carton, slice, too, peel]
+  - 1
   - rebanada = slice.
   - Vocabulario
 - - What is this in English? 🍕
-  - [cookies, slice, receipt, luggage]
-  - 1
+  - [receipt, cookies, slice, luggage]
+  - 2
   - 🍕 = slice (rebanada).
   - Vocabulario
 - - Which word is spelled correctly? (rebanada)
-  - [sloce, slise, clice, slice]
-  - 3
+  - [sloce, clice, slice, slic]
+  - 2
   - Se escribe slice.
   - Ortografía
 - - Which letter is missing? sli_e (rebanada)
@@ -996,63 +996,63 @@ preguntas:
   - Se escribe slice.
   - Ortografía
 - - What does «bunch» mean?
-  - [racimo, en cuanto, formulario, detective]
-  - 0
+  - [en cuanto, racimo, formulario, detective]
+  - 1
   - bunch = racimo.
   - Vocabulario
 - - How do you say «racimo» in English?
-  - [bunch, butter, oats, grill]
+  - [bunch, grill, oats, butter]
   - 0
   - racimo = bunch.
   - Vocabulario
 - - Which word is spelled correctly? (racimo)
-  - [bunsh, bunhc, bunch, banch]
-  - 2
-  - Se escribe bunch.
-  - Ortografía
-- - Which letter is missing? bu_ch (racimo)
-  - [l, m, u, n]
+  - [bnuch, bunnch, banch, bunch]
   - 3
   - Se escribe bunch.
   - Ortografía
+- - Which letter is missing? bu_ch (racimo)
+  - [n, u, l, m]
+  - 0
+  - Se escribe bunch.
+  - Ortografía
 - - What does «receipt» mean?
-  - [en cuanto, pulgar, ticket, hervir]
+  - [hervir, en cuanto, ticket, pulgar]
   - 2
   - receipt = ticket.
   - Vocabulario
 - - How do you say «ticket» in English?
-  - [scar, luggage, receipt, nuts]
-  - 2
+  - [nuts, receipt, scar, luggage]
+  - 1
   - ticket = receipt.
   - Vocabulario
 - - What is this in English? 🧾
-  - [shrimp, butter, receipt, cookies]
-  - 2
+  - [receipt, butter, shrimp, cookies]
+  - 0
   - 🧾 = receipt (ticket).
   - Vocabulario
 - - Which word is spelled correctly? (ticket)
-  - [reecipt, receept, receupt, receipt]
-  - 3
+  - [receipt, recepit, reseipt, reciept]
+  - 0
   - Se escribe receipt.
   - Ortografía
 - - Which letter is missing? rece_pt (ticket)
-  - [i, c, t, m]
-  - 0
+  - [c, i, t, m]
+  - 1
   - Se escribe receipt.
   - Ortografía
 - - What does «refund» mean?
-  - [preguntándose, galón, codo, reembolso]
-  - 3
+  - [reembolso, codo, preguntándose, galón]
+  - 0
   - refund = reembolso.
   - Vocabulario
 - - How do you say «reembolso» in English?
-  - [gloves, alibi, refund, grill]
-  - 2
+  - [gloves, refund, grill, alibi]
+  - 1
   - reembolso = refund.
   - Vocabulario
 - - Which word is spelled correctly? (reembolso)
-  - [refund, rafund, reffund, refand]
-  - 0
+  - [refnud, reufnd, refund, refand]
+  - 2
   - Se escribe refund.
   - Ortografía
 - - Which letter is missing? ref_nd (reembolso)
@@ -1061,143 +1061,143 @@ preguntas:
   - Se escribe refund.
   - Ortografía
 - - What does «size» mean?
-  - [talla, olvidar, hervir, rebanada]
-  - 0
+  - [hervir, rebanada, olvidar, talla]
+  - 3
   - size = talla.
   - Vocabulario
 - - How do you say «talla» in English?
-  - [avoid, size, lecture, file]
-  - 1
+  - [size, lecture, avoid, file]
+  - 0
   - talla = size.
   - Vocabulario
 - - Which word is spelled correctly? (talla)
-  - [sizze, szie, syze, size]
-  - 3
-  - Se escribe size.
-  - Ortografía
-- - Which letter is missing? siz_ (talla)
-  - [f, e, c, w]
+  - [cize, size, siz, syze]
   - 1
   - Se escribe size.
   - Ortografía
-- - What does «luggage» mean?
-  - [calentar, moretón, equipaje, ticket]
+- - Which letter is missing? siz_ (talla)
+  - [c, w, e, f]
   - 2
+  - Se escribe size.
+  - Ortografía
+- - What does «luggage» mean?
+  - [calentar, equipaje, ticket, moretón]
+  - 1
   - luggage = equipaje.
   - Vocabulario
 - - How do you say «equipaje» in English?
-  - [shrimp, jail, luggage, where]
-  - 2
+  - [where, luggage, jail, shrimp]
+  - 1
   - equipaje = luggage.
   - Vocabulario
 - - What is this in English? 🧳
-  - [receipt, butter, luggage, dairy]
+  - [butter, dairy, luggage, receipt]
   - 2
   - 🧳 = luggage (equipaje).
   - Vocabulario
 - - Which word is spelled correctly? (equipaje)
-  - [lugguge, lugagge, luggage, loggage]
-  - 2
+  - [laggage, luggag, luggagge, luggage]
+  - 3
   - Se escribe luggage.
   - Ortografía
 - - Which letter is missing? luggag_ (equipaje)
-  - [e, l, u, k]
-  - 0
+  - [u, k, l, e]
+  - 3
   - Se escribe luggage.
   - Ortografía
 - - What does «furniture» mean?
-  - [aumento de sueldo, equipaje, lluvia, muebles]
-  - 3
+  - [aumento de sueldo, muebles, equipaje, lluvia]
+  - 1
   - furniture = muebles.
   - Vocabulario
 - - How do you say «muebles» in English?
-  - [furniture, witness, haunted, form]
-  - 0
+  - [haunted, witness, form, furniture]
+  - 3
   - muebles = furniture.
   - Vocabulario
 - - Which word is spelled correctly? (muebles)
-  - [furniture, fruniture, furnoture, furnitore]
+  - [furniture, fruniture, furnitere, furneture]
   - 0
   - Se escribe furniture.
   - Ortografía
 - - Which letter is missing? furni_ure (muebles)
-  - [o, y, d, t]
+  - [d, y, o, t]
   - 3
   - Se escribe furniture.
   - Ortografía
 - - What does «knitting» mean?
-  - [rostizar, asar a la parrilla, tejer, mientras]
-  - 2
+  - [asar a la parrilla, rostizar, mientras, tejer]
+  - 3
   - knitting = tejer.
   - Vocabulario
 - - How do you say «tejer» in English?
-  - [knitting, shrimp, promise, window]
-  - 0
+  - [window, promise, knitting, shrimp]
+  - 2
   - tejer = knitting.
   - Vocabulario
 - - What is this in English? 🧶
-  - [knitting, broccoli, luggage, can]
-  - 0
+  - [luggage, knitting, broccoli, can]
+  - 1
   - 🧶 = knitting (tejer).
   - Vocabulario
 - - Which word is spelled correctly? (tejer)
-  - [knitting, knittong, knytting, knutting]
+  - [knitting, knatting, knititng, knittung]
   - 0
   - Se escribe knitting.
   - Ortografía
 - - Which letter is missing? kn_tting (tejer)
-  - [h, u, i, l]
-  - 2
+  - [l, h, u, i]
+  - 3
   - Se escribe knitting.
   - Ortografía
 - - What does «board games» mean?
-  - [miel, juegos de mesa, demasiado, asar a la parrilla]
-  - 1
+  - [juegos de mesa, demasiado, asar a la parrilla, miel]
+  - 0
   - board games = juegos de mesa.
   - Vocabulario
 - - How do you say «juegos de mesa» in English?
-  - [eventually, elbow, board games, alibi]
-  - 2
+  - [alibi, elbow, eventually, board games]
+  - 3
   - juegos de mesa = board games.
   - Vocabulario
 - - What is this in English? 🎲
-  - [can, shrimp, board games, slice]
-  - 2
+  - [board games, slice, shrimp, can]
+  - 0
   - 🎲 = board games (juegos de mesa).
   - Vocabulario
 - - What does «pound» mean?
-  - [barbilla, libra, ayuntamiento, pista]
+  - [pista, libra, barbilla, ayuntamiento]
   - 1
   - pound = libra.
   - Vocabulario
 - - How do you say «libra» in English?
-  - [burglar, pound, bunch, detective]
-  - 1
+  - [detective, burglar, pound, bunch]
+  - 2
   - libra = pound.
   - Vocabulario
 - - Which word is spelled correctly? (libra)
-  - [pound, puund, puond, paund]
-  - 0
-  - Se escribe pound.
-  - Ortografía
-- - Which letter is missing? pou_d (libra)
-  - [r, i, m, n]
+  - [poand, ponud, poond, pound]
   - 3
   - Se escribe pound.
   - Ortografía
+- - Which letter is missing? pou_d (libra)
+  - [m, n, i, r]
+  - 1
+  - Se escribe pound.
+  - Ortografía
 - - What does «gallon» mean?
-  - [galón, predicción, juegos de mesa, sándwich]
-  - 0
+  - [predicción, juegos de mesa, galón, sándwich]
+  - 2
   - gallon = galón.
   - Vocabulario
 - - How do you say «galón» in English?
-  - [career, memories, gallon, bottle]
+  - [career, bottle, gallon, memories]
   - 2
   - galón = gallon.
   - Vocabulario
 - - Which word is spelled correctly? (galón)
-  - [gallno, gallon, gallen, gallan]
-  - 1
+  - [gallon, gallun, gallan, galoln]
+  - 0
   - Se escribe gallon.
   - Ortografía
 - - Which letter is missing? gall_n (galón)
@@ -1216,20 +1216,20 @@ vof:
 - ['Luggage has a plural: luggages.', false, It's uncountable.]
 - [Any in affirmative sentences can mean cualquier., true, You can take any seat.]
 - [A couple of means exactly ten., false, 'It means two, or a few.']
-- [We say «a bag of chips»., true, a bag of chips.]
-- [We say «a slice of cheese»., true, a slice of cheese.]
-- [We say «a tube of toothpaste»., true, a tube of toothpaste.]
-- [We say «a can of soda»., true, a can of soda.]
+- [We say «a jar of jam»., true, a jar of jam.]
+- [We say «a bar of soap»., true, a bar of soap.]
+- [We say «a cup of coffee»., true, a cup of coffee.]
+- [We say «a carton of milk»., true, a carton of milk.]
 - [We say «a loaf of bread»., true, a loaf of bread.]
-- [We say «a bottle of water»., true, a bottle of water.]
-- [We say «a bunch of flowers»., true, a bunch of flowers.]
-- [We say «a carton of eggs»., true, a carton of eggs.]
+- [We say «a bag of chips»., true, a bag of chips.]
+- [We say «a box of cereal»., true, a box of cereal.]
+- [We say «a slice of cheese»., true, a slice of cheese.]
 - [«Advices» is the correct plural of advice., false, 'Advice is uncountable: some advice, a piece of advice.']
 - [«The news are bad» is correct., false, 'News is singular: The news is bad.']
 - [«A five-minutes walk» is correct., false, a five-minute walk (no -s).]
 - [Too many goes with plural countable nouns., true, 'too many people, too much salt.']
 - ['«None» can be a short answer: How many? — None.', true, None stands alone.]
-- [The past of «try on» is «tryd on»., false, Es tried on.]
+- [The past of «try on» is «try on»., false, Es tried on.]
 - [The past participle of «try on» is «tried on»., true, try on → tried on → tried on.]
 - [«return» is a regular verb., true, 'return → returned: regular, termina en -ed.']
 - [The past of «return» is «returned»., true, return → returned.]
@@ -1237,7 +1237,7 @@ vof:
 - [The past of «take up» is «took up»., true, take up → took up.]
 - [The past participle of «take up» is «taken up»., true, take up → took up → taken up.]
 - [«skip» is a regular verb., true, 'skip → skipped: regular, termina en -ed.']
-- [The past of «skip» is «skipd»., false, Es skipped.]
+- [The past of «skip» is «skip»., false, Es skipped.]
 - [The past participle of «skip» is «skipped»., true, skip → skipped → skipped.]
 - [«weigh» is a regular verb., true, 'weigh → weighed: regular, termina en -ed.']
 - [The past of «weigh» is «weighed»., true, weigh → weighed.]

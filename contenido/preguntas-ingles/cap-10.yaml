@@ -55,155 +55,95 @@ preguntas:
   - 1
   - I'm gonna study = I'm going to study.
   - Gramática
-- - 'Comparativo de «busy»:'
-  - [busyer, busier, more busy, busyr]
-  - 1
-  - busy → busier → the busiest.
-  - Gramática
-- - 'Superlativo de «busy»:'
-  - [the more busiest, the most busy, the busier, the busiest]
-  - 3
-  - busy → busier → the busiest.
-  - Gramática
-- - 'Comparativo de «tall»:'
-  - [taller, more tall, tallr, more taller]
-  - 0
-  - tall → taller → the tallest.
-  - Gramática
-- - 'Superlativo de «tall»:'
-  - [the taller, the more tallest, the tallest, the most tall]
-  - 2
-  - tall → taller → the tallest.
-  - Gramática
-- - 'Comparativo de «modern»:'
-  - [moderner, more moderner, more modern, most modern]
-  - 2
-  - modern → more modern → the most modern.
-  - Gramática
-- - 'Superlativo de «modern»:'
-  - [the modernest, the most modern, most modern, the more modern]
-  - 1
-  - modern → more modern → the most modern.
-  - Gramática
-- - 'Comparativo de «expensive»:'
-  - [more expensive, more expensiveer, expensiveer, most expensive]
-  - 0
-  - expensive → more expensive → the most expensive.
-  - Gramática
-- - 'Superlativo de «expensive»:'
-  - [most expensive, the more expensive, the most expensive, the expensiveest]
-  - 2
-  - expensive → more expensive → the most expensive.
-  - Gramática
-- - 'Comparativo de «strong»:'
-  - [more strong, more stronger, strongr, stronger]
-  - 3
-  - strong → stronger → the strongest.
-  - Gramática
-- - 'Superlativo de «strong»:'
-  - [the strongest, the more strongest, the stronger, the most strong]
-  - 0
-  - strong → stronger → the strongest.
-  - Gramática
-- - 'Comparativo de «important»:'
-  - [more importanter, most important, importanter, more important]
-  - 3
-  - important → more important → the most important.
-  - Gramática
-- - 'Superlativo de «important»:'
-  - [most important, the more important, the most important, the importantest]
-  - 2
-  - important → more important → the most important.
-  - Gramática
-- - 'Comparativo de «big»:'
-  - [more big, bigger, more bigger, biger]
-  - 1
-  - big → bigger → the biggest.
-  - Gramática
-- - 'Superlativo de «big»:'
-  - [the bigger, the more biggest, the biggest, the most big]
-  - 2
-  - big → bigger → the biggest.
-  - Gramática
 - - 'Comparativo de «thin»:'
-  - [thinner, more thin, more thinner, thinr]
-  - 0
+  - [thinr, more thinner, thinner, more thin]
+  - 2
   - thin → thinner → the thinnest.
   - Gramática
 - - 'Superlativo de «thin»:'
   - [the most thin, the thinnest, the more thinnest, the thinner]
   - 1
-  - thin → thinner → the thinnest.
+  - 'thin → thinner → the thinnest. Adjetivo corto: the …-est.'
   - Gramática
-- - 'Comparativo de «wet»:'
-  - [wetter, weter, more wet, more wetter]
+- - 'Comparativo de «famous»:'
+  - [more famous, more famouser, famouser, most famous]
   - 0
-  - wet → wetter → the wettest.
+  - famous → more famous → the most famous.
   - Gramática
-- - 'Superlativo de «wet»:'
-  - [the more wettest, the most wet, the wettest, the wetter]
+- - 'Superlativo de «famous»:'
+  - [most famous, the more famous, the most famous, the famousest]
   - 2
-  - wet → wetter → the wettest.
+  - 'famous → more famous → the most famous. Adjetivo largo: the most.'
   - Gramática
-- - 'Comparativo de «pretty»:'
-  - [more pretty, more prettier, prettier, prettyr]
-  - 2
-  - pretty → prettier → the prettiest.
-  - Gramática
-- - 'Superlativo de «pretty»:'
-  - [the more prettiest, the prettier, the prettiest, the most pretty]
-  - 2
-  - pretty → prettier → the prettiest.
-  - Gramática
-- - 'Comparativo de «far»:'
-  - [farer, more far, more farther, farther]
+- - 'Comparativo de «interesting»:'
+  - [interestinger, more interestinger, most interesting, more interesting]
   - 3
-  - far → farther → the farthest.
+  - interesting → more interesting → the most interesting.
   - Gramática
-- - 'Superlativo de «far»:'
-  - [the more farthest, the farther, the most far, the farthest]
-  - 3
-  - far → farther → the farthest.
-  - Gramática
-- - 'Comparativo de «happy»:'
-  - [more happier, happyr, happier, more happy]
-  - 2
-  - happy → happier → the happiest.
-  - Gramática
-- - 'Superlativo de «happy»:'
-  - [the more happiest, the happier, the most happy, the happiest]
-  - 3
-  - happy → happier → the happiest.
-  - Gramática
-- - 'Comparativo de «hot»:'
-  - [more hot, hotr, hoter, hotter]
-  - 3
-  - hot → hotter → the hottest.
-  - Gramática
-- - 'Superlativo de «hot»:'
-  - [the hottest, the hotter, the more hottest, the most hot]
+- - 'Superlativo de «interesting»:'
+  - [the most interesting, most interesting, the more interesting, the interestingest]
   - 0
-  - hot → hotter → the hottest.
+  - 'interesting → more interesting → the most interesting. Adjetivo largo: the most.'
+  - Gramática
+- - 'Comparativo de «old»:'
+  - [more older, oldr, more old, older]
+  - 3
+  - old → older → the oldest.
+  - Gramática
+- - 'Superlativo de «old»:'
+  - [the more oldest, the older, the oldest, the most old]
+  - 2
+  - 'old → older → the oldest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «strong»:'
+  - [strongr, stronger, more stronger, more strong]
+  - 1
+  - strong → stronger → the strongest.
+  - Gramática
+- - 'Superlativo de «strong»:'
+  - [the stronger, the more strongest, the strongest, the most strong]
+  - 2
+  - 'strong → stronger → the strongest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «cold»:'
+  - [colder, more cold, more colder, coldr]
+  - 0
+  - cold → colder → the coldest.
+  - Gramática
+- - 'Superlativo de «cold»:'
+  - [the most cold, the coldest, the more coldest, the colder]
+  - 1
+  - 'cold → colder → the coldest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «tall»:'
+  - [taller, more taller, more tall, tallr]
+  - 0
+  - tall → taller → the tallest.
+  - Gramática
+- - 'Superlativo de «tall»:'
+  - [the more tallest, the most tall, the tallest, the taller]
+  - 2
+  - 'tall → taller → the tallest. Adjetivo corto: the …-est.'
   - Gramática
 - - 'Comparativo de «safe»:'
-  - [safeer, more safe, more safer, safer]
-  - 3
+  - [more safer, more safe, safer, safeer]
+  - 2
   - safe → safer → the safest.
   - Gramática
 - - 'Superlativo de «safe»:'
-  - [the more safest, the safest, the safer, the most safe]
-  - 1
-  - safe → safer → the safest.
+  - [the more safest, the safer, the safest, the most safe]
+  - 2
+  - 'safe → safer → the safest. Adjetivo corto: the …-est.'
   - Gramática
-- - 'Comparativo de «dry»:'
-  - [drier, more drier, dryr, more dry]
-  - 0
-  - dry → drier → the driest.
+- - 'Comparativo de «funny»:'
+  - [funnyr, funnyer, more funny, funnier]
+  - 3
+  - funny → funnier → the funniest.
   - Gramática
-- - 'Superlativo de «dry»:'
-  - [the driest, the most dry, the drier, the more driest]
-  - 0
-  - dry → drier → the driest.
+- - 'Superlativo de «funny»:'
+  - [the more funniest, the funnier, the most funny, the funniest]
+  - 3
+  - 'funny → funnier → the funniest. Adjetivo corto: the …-est.'
   - Gramática
 - - 'Comparativo de «popular»:'
   - [more popularer, popularer, more popular, most popular]
@@ -211,632 +151,692 @@ preguntas:
   - popular → more popular → the most popular.
   - Gramática
 - - 'Superlativo de «popular»:'
-  - [the most popular, most popular, the popularest, the more popular]
-  - 0
-  - popular → more popular → the most popular.
-  - Gramática
-- - 'Comparativo de «interesting»:'
-  - [most interesting, interestinger, more interesting, more interestinger]
-  - 2
-  - interesting → more interesting → the most interesting.
-  - Gramática
-- - 'Superlativo de «interesting»:'
-  - [the more interesting, the most interesting, the interestingest, most interesting]
-  - 1
-  - interesting → more interesting → the most interesting.
-  - Gramática
-- - 'Comparativo de «easy»:'
-  - [more easier, easyer, more easy, easier]
+  - [most popular, the more popular, the popularest, the most popular]
   - 3
-  - easy → easier → the easiest.
+  - 'popular → more popular → the most popular. Adjetivo largo: the most.'
   - Gramática
-- - 'Superlativo de «easy»:'
-  - [the easiest, the most easy, the easier, the more easiest]
+- - 'Comparativo de «nice»:'
+  - [niceer, more nice, more nicer, nicer]
+  - 3
+  - nice → nicer → the nicest.
+  - Gramática
+- - 'Superlativo de «nice»:'
+  - [the nicest, the nicer, the more nicest, the most nice]
   - 0
-  - easy → easier → the easiest.
+  - 'nice → nicer → the nicest. Adjetivo corto: the …-est.'
   - Gramática
-- - 'Comparativo de «small»:'
-  - [smallr, smaller, more small, more smaller]
+- - 'Comparativo de «heavy»:'
+  - [heavyr, more heavier, more heavy, heavier]
+  - 3
+  - heavy → heavier → the heaviest.
+  - Gramática
+- - 'Superlativo de «heavy»:'
+  - [the more heaviest, the heaviest, the heavier, the most heavy]
   - 1
-  - small → smaller → the smallest.
+  - 'heavy → heavier → the heaviest. Adjetivo corto: the …-est.'
   - Gramática
-- - 'Superlativo de «small»:'
-  - [the smallest, the most small, the smaller, the more smallest]
+- - 'Comparativo de «beautiful»:'
+  - [more beautiful, beautifuler, most beautiful, more beautifuler]
   - 0
-  - small → smaller → the smallest.
+  - beautiful → more beautiful → the most beautiful.
+  - Gramática
+- - 'Superlativo de «beautiful»:'
+  - [the most beautiful, the beautifulest, the more beautiful, most beautiful]
+  - 0
+  - 'beautiful → more beautiful → the most beautiful. Adjetivo largo: the most.'
+  - Gramática
+- - 'Comparativo de «cheap»:'
+  - [more cheaper, more cheap, cheaper, cheapr]
+  - 2
+  - cheap → cheaper → the cheapest.
+  - Gramática
+- - 'Superlativo de «cheap»:'
+  - [the cheapest, the more cheapest, the most cheap, the cheaper]
+  - 0
+  - 'cheap → cheaper → the cheapest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «quiet»:'
+  - [quietr, more quiet, quieter, more quieter]
+  - 2
+  - quiet → quieter → the quietest.
+  - Gramática
+- - 'Superlativo de «quiet»:'
+  - [the quieter, the quietest, the most quiet, the more quietest]
+  - 1
+  - 'quiet → quieter → the quietest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «happy»:'
+  - [more happier, happyer, more happy, happier]
+  - 3
+  - happy → happier → the happiest.
+  - Gramática
+- - 'Superlativo de «happy»:'
+  - [the happiest, the most happy, the happier, the more happiest]
+  - 0
+  - 'happy → happier → the happiest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «busy»:'
+  - [more busier, busier, busyer, more busy]
+  - 1
+  - busy → busier → the busiest.
+  - Gramática
+- - 'Superlativo de «busy»:'
+  - [the busiest, the most busy, the busier, the more busiest]
+  - 0
+  - 'busy → busier → the busiest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «big»:'
+  - [bigger, more bigger, bigr, more big]
+  - 0
+  - big → bigger → the biggest.
+  - Gramática
+- - 'Superlativo de «big»:'
+  - [the more biggest, the bigger, the biggest, the most big]
+  - 2
+  - 'big → bigger → the biggest. Adjetivo corto: the …-est.'
   - Gramática
 - - 'Comparativo de «large»:'
-  - [larger, largeer, more large, more larger]
+  - [larger, more large, more larger, largeer]
   - 0
   - large → larger → the largest.
   - Gramática
 - - 'Superlativo de «large»:'
-  - [the more largest, the larger, the largest, the most large]
-  - 2
-  - large → larger → the largest.
-  - Gramática
-- - 'Comparativo de «cheap»:'
-  - [cheaper, more cheap, more cheaper, cheapr]
-  - 0
-  - cheap → cheaper → the cheapest.
-  - Gramática
-- - 'Superlativo de «cheap»:'
-  - [the most cheap, the more cheapest, the cheaper, the cheapest]
+  - [the most large, the more largest, the larger, the largest]
   - 3
-  - cheap → cheaper → the cheapest.
+  - 'large → larger → the largest. Adjetivo corto: the …-est.'
   - Gramática
-- - 'Comparativo de «famous»:'
-  - [most famous, more famouser, famouser, more famous]
+- - 'Comparativo de «important»:'
+  - [most important, more importanter, importanter, more important]
   - 3
-  - famous → more famous → the most famous.
+  - important → more important → the most important.
   - Gramática
-- - 'Superlativo de «famous»:'
-  - [the more famous, most famous, the famousest, the most famous]
+- - 'Superlativo de «important»:'
+  - [the more important, most important, the importantest, the most important]
   - 3
-  - famous → more famous → the most famous.
+  - 'important → more important → the most important. Adjetivo largo: the most.'
   - Gramática
-- - 'Comparativo de «beautiful»:'
-  - [most beautiful, more beautiful, more beautifuler, beautifuler]
+- - 'Comparativo de «expensive»:'
+  - [most expensive, more expensive, more expensiveer, expensiveer]
   - 1
-  - beautiful → more beautiful → the most beautiful.
+  - expensive → more expensive → the most expensive.
   - Gramática
-- - 'Superlativo de «beautiful»:'
-  - [the beautifulest, the more beautiful, most beautiful, the most beautiful]
+- - 'Superlativo de «expensive»:'
+  - [the expensiveest, the more expensive, most expensive, the most expensive]
   - 3
-  - beautiful → more beautiful → the most beautiful.
-  - Gramática
-- - 'Comparativo de «nice»:'
-  - [niceer, more nice, nicer, more nicer]
-  - 2
-  - nice → nicer → the nicest.
-  - Gramática
-- - 'Superlativo de «nice»:'
-  - [the nicest, the most nice, the more nicest, the nicer]
-  - 0
-  - nice → nicer → the nicest.
+  - 'expensive → more expensive → the most expensive. Adjetivo largo: the most.'
   - Gramática
 - - 'Superlativo de «good»:'
-  - [the most good, the more best, the best, the better]
+  - [the more best, the most good, the best, the better]
   - 2
   - good → better → the best.
   - Gramática
-- - 'Comparativo de «funny»:'
-  - [more funnier, funnyer, more funny, funnier]
-  - 3
-  - funny → funnier → the funniest.
-  - Gramática
-- - 'Superlativo de «funny»:'
-  - [the funnier, the more funniest, the funniest, the most funny]
-  - 2
-  - funny → funnier → the funniest.
-  - Gramática
-- - 'Comparativo de «difficult»:'
-  - [more difficult, most difficult, difficulter, more difficulter]
-  - 0
-  - difficult → more difficult → the most difficult.
-  - Gramática
-- - 'Superlativo de «difficult»:'
-  - [the most difficult, most difficult, the more difficult, the difficultest]
-  - 0
-  - difficult → more difficult → the most difficult.
-  - Gramática
-- - 'Comparativo de «old»:'
-  - [more older, older, oldr, more old]
-  - 1
-  - old → older → the oldest.
-  - Gramática
-- - 'Superlativo de «old»:'
-  - [the oldest, the more oldest, the most old, the older]
-  - 0
-  - old → older → the oldest.
-  - Gramática
 - - 'Comparativo de «long»:'
-  - [more longer, more long, longer, longr]
-  - 2
+  - [longer, more long, longr, more longer]
+  - 0
   - long → longer → the longest.
   - Gramática
 - - 'Superlativo de «long»:'
-  - [the longer, the most long, the longest, the more longest]
+  - [the most long, the more longest, the longest, the longer]
   - 2
-  - long → longer → the longest.
+  - 'long → longer → the longest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «small»:'
+  - [smallr, more small, more smaller, smaller]
+  - 3
+  - small → smaller → the smallest.
+  - Gramática
+- - 'Superlativo de «small»:'
+  - [the smaller, the more smallest, the smallest, the most small]
+  - 2
+  - 'small → smaller → the smallest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «far»:'
+  - [farther, more farther, farer, more far]
+  - 0
+  - far → farther → the farthest.
+  - Gramática
+- - 'Superlativo de «far»:'
+  - [the farthest, the more farthest, the farther, the most far]
+  - 0
+  - far → farther → the farthest.
   - Gramática
 - - 'Comparativo de «fast»:'
-  - [more fast, more faster, fastr, faster]
-  - 3
+  - [more faster, faster, fastr, more fast]
+  - 1
   - fast → faster → the fastest.
   - Gramática
 - - 'Superlativo de «fast»:'
-  - [the fastest, the faster, the most fast, the more fastest]
+  - [the fastest, the more fastest, the most fast, the faster]
   - 0
-  - fast → faster → the fastest.
+  - 'fast → faster → the fastest. Adjetivo corto: the …-est.'
   - Gramática
-- - 'Comparativo de «heavy»:'
-  - [more heavier, heavier, heavyr, more heavy]
+- - 'Comparativo de «young»:'
+  - [more younger, more young, younger, youngr]
+  - 2
+  - young → younger → the youngest.
+  - Gramática
+- - 'Superlativo de «young»:'
+  - [the younger, the most young, the youngest, the more youngest]
+  - 2
+  - 'young → younger → the youngest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «dry»:'
+  - [more dry, more drier, dryest, drier]
+  - 3
+  - dry → drier → the driest.
+  - Gramática
+- - 'Superlativo de «dry»:'
+  - [the driest, the drier, the most dry, the more driest]
+  - 0
+  - 'dry → drier → the driest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «difficult»:'
+  - [most difficult, more difficult, difficulter, more difficulter]
   - 1
-  - heavy → heavier → the heaviest.
+  - difficult → more difficult → the most difficult.
   - Gramática
-- - 'Superlativo de «heavy»:'
-  - [the heaviest, the most heavy, the more heaviest, the heavier]
+- - 'Superlativo de «difficult»:'
+  - [the most difficult, the difficultest, most difficult, the more difficult]
   - 0
-  - heavy → heavier → the heaviest.
+  - 'difficult → more difficult → the most difficult. Adjetivo largo: the most.'
   - Gramática
-- - 'Comparativo de «quiet»:'
-  - [quieter, more quieter, more quiet, quietr]
+- - 'Comparativo de «wet»:'
+  - [wetter, wetr, weter, more wet]
   - 0
-  - quiet → quieter → the quietest.
+  - wet → wetter → the wettest.
   - Gramática
-- - 'Superlativo de «quiet»:'
-  - [the most quiet, the quietest, the more quietest, the quieter]
+- - 'Superlativo de «wet»:'
+  - [the most wet, the wettest, the more wettest, the wetter]
   - 1
-  - quiet → quieter → the quietest.
+  - 'wet → wetter → the wettest. Adjetivo corto: the …-est.'
+  - Gramática
+- - 'Comparativo de «easy»:'
+  - [more easy, easier, more easier, easyr]
+  - 1
+  - easy → easier → the easiest.
+  - Gramática
+- - 'Superlativo de «easy»:'
+  - [the easiest, the easier, the more easiest, the most easy]
+  - 0
+  - 'easy → easier → the easiest. Adjetivo corto: the …-est.'
   - Gramática
 - - 'Comparativo de «early»:'
-  - [earlyr, earlier, more early, earlyer]
-  - 1
+  - [more early, more earlier, earlyer, earlier]
+  - 3
   - early → earlier → the earliest.
   - Gramática
 - - 'Superlativo de «early»:'
-  - [the earliest, the earlier, the more earliest, the most early]
-  - 0
-  - early → earlier → the earliest.
+  - [the more earliest, the earlier, the most early, the earliest]
+  - 3
+  - 'early → earlier → the earliest. Adjetivo corto: the …-est.'
   - Gramática
 - - 'Comparativo de «bad»:'
-  - [more worse, more bad, bader, worse]
-  - 3
+  - [more bad, more worse, worse, bader]
+  - 2
   - bad → worse → the worst.
   - Gramática
 - - 'Superlativo de «bad»:'
-  - [the more worst, the worse, the most bad, the worst]
+  - [the more worst, the most bad, the worse, the worst]
   - 3
   - bad → worse → the worst.
   - Gramática
-- - 'Completa: Ana and Luis ___ going to save money.'
-  - [is, be, are, am]
-  - 2
-  - 'going to: Ana and Luis are going to + verbo.'
-  - Gramática
-- - 'Completa: They ___ going to buy a new phone.'
-  - [be, am, is, are]
-  - 3
-  - 'going to: They are going to + verbo.'
-  - Gramática
-- - 'Completa: Our parents ___ going to get a job.'
-  - [are, be, is, am]
+- - 'Comparativo de «pretty»:'
+  - [prettier, prettyr, more prettier, more pretty]
   - 0
-  - 'going to: Our parents are going to + verbo.'
+  - pretty → prettier → the prettiest.
   - Gramática
-- - 'Completa: Our parents ___ going to visit their grandparents.'
-  - [am, be, is, are]
+- - 'Superlativo de «pretty»:'
+  - [the most pretty, the more prettiest, the prettier, the prettiest]
   - 3
-  - 'going to: Our parents are going to + verbo.'
-  - Gramática
-- - 'Completa: We ___ going to get a job.'
-  - [be, are, is, am]
-  - 1
-  - 'going to: We are going to + verbo.'
-  - Gramática
-- - 'Completa: You ___ going to save money.'
-  - [is, are, am, be]
-  - 1
-  - 'going to: You are going to + verbo.'
-  - Gramática
-- - 'Completa: Ana ___ going to learn French.'
-  - [is, are, be, am]
-  - 0
-  - 'going to: Ana is going to + verbo.'
-  - Gramática
-- - 'Completa: The students ___ going to move to Monterrey.'
-  - [is, be, are, am]
-  - 2
-  - 'going to: The students are going to + verbo.'
+  - 'pretty → prettier → the prettiest. Adjetivo corto: the …-est.'
   - Gramática
 - - 'Completa: They ___ going to visit their grandparents.'
-  - [am, be, is, are]
-  - 3
+  - [be, are, is, am]
+  - 1
   - 'going to: They are going to + verbo.'
   - Gramática
+- - 'Completa: Ana ___ going to learn French.'
+  - [are, is, am, be]
+  - 1
+  - 'going to: Ana is going to + verbo.'
+  - Gramática
 - - 'Completa: The dog ___ going to get a job.'
-  - [are, be, am, is]
-  - 3
+  - [is, are, be, am]
+  - 0
   - 'going to: The dog is going to + verbo.'
   - Gramática
 - - 'Completa: The teacher ___ going to visit their grandparents.'
-  - [be, am, is, are]
+  - [are, be, is, am]
   - 2
   - 'going to: The teacher is going to + verbo.'
   - Gramática
 - - 'Completa: My friends ___ going to study medicine.'
-  - [am, are, is, be]
-  - 1
+  - [am, be, is, are]
+  - 3
   - 'going to: My friends are going to + verbo.'
   - Gramática
 - - 'Completa: She ___ going to travel to Canada.'
-  - [be, is, am, are]
-  - 1
+  - [are, be, am, is]
+  - 3
   - 'going to: She is going to + verbo.'
   - Gramática
 - - 'Completa: My friends ___ going to visit their grandparents.'
-  - [are, is, be, am]
-  - 0
+  - [be, am, are, is]
+  - 2
   - 'going to: My friends are going to + verbo.'
   - Gramática
 - - 'Completa: They ___ going to learn French.'
-  - [am, are, be, is]
+  - [am, are, is, be]
   - 1
   - 'going to: They are going to + verbo.'
   - Gramática
 - - 'Completa: You ___ going to buy a new phone.'
-  - [be, are, is, am]
+  - [be, are, am, is]
   - 1
   - 'going to: You are going to + verbo.'
   - Gramática
 - - 'Completa: Your brother ___ going to visit his grandparents.'
-  - [is, am, are, be]
+  - [is, are, be, am]
   - 0
   - 'going to: Your brother is going to + verbo.'
   - Gramática
 - - 'Completa: We ___ going to visit our grandparents.'
-  - [is, are, be, am]
+  - [am, are, be, is]
   - 1
   - 'going to: We are going to + verbo.'
   - Gramática
-- - 'Completa: The students are going ___ study tonight.'
-  - [in, at, to, for]
+- - 'Completa: The students ___ going to buy a new phone.'
+  - [be, are, is, am]
+  - 1
+  - 'going to: The students are going to + verbo.'
+  - Gramática
+- - 'Completa: The teacher ___ going to move to Monterrey.'
+  - [is, am, are, be]
+  - 0
+  - 'going to: The teacher is going to + verbo.'
+  - Gramática
+- - 'Completa: My cousins ___ going to move to Monterrey.'
+  - [is, are, be, am]
+  - 1
+  - 'going to: My cousins are going to + verbo.'
+  - Gramática
+- - 'Completa: He ___ going to buy a new phone.'
+  - [be, are, is, am]
   - 2
-  - going to + verbo base.
+  - 'going to: He is going to + verbo.'
   - Gramática
-- - 'Completa: They are going ___ study tonight.'
-  - [to, in, for, at]
+- - 'Completa: She ___ going to save money.'
+  - [is, be, am, are]
   - 0
-  - going to + verbo base.
+  - 'going to: She is going to + verbo.'
   - Gramática
-- - 'Completa: My friends are going ___ study tonight.'
-  - [to, for, at, in]
+- - 'Completa: Ana ___ going to buy a new phone.'
+  - [is, am, are, be]
   - 0
-  - going to + verbo base.
+  - 'going to: Ana is going to + verbo.'
   - Gramática
-- - 'Completa: Ana and Luis are going ___ study tonight.'
-  - [to, at, in, for]
+- - 'Completa: You ___ going to travel to Canada.'
+  - [are, is, be, am]
   - 0
-  - going to + verbo base.
+  - 'going to: You are going to + verbo.'
   - Gramática
-- - 'Completa: My mother is going ___ study tonight.'
+- - 'Completa: The students are going ___ study tonight.'
   - [in, at, for, to]
   - 3
   - going to + verbo base.
   - Gramática
-- - 'Completa: The teacher is going ___ study tonight.'
+- - 'Completa: Your brother is going ___ study tonight.'
   - [to, at, for, in]
   - 0
   - going to + verbo base.
   - Gramática
+- - 'Completa: My friends are going ___ study tonight.'
+  - [at, in, to, for]
+  - 2
+  - going to + verbo base.
+  - Gramática
+- - 'Completa: The dog is going ___ study tonight.'
+  - [at, to, in, for]
+  - 1
+  - going to + verbo base.
+  - Gramática
+- - 'Completa: I am going ___ study tonight.'
+  - [in, at, for, to]
+  - 3
+  - going to + verbo base.
+  - Gramática
+- - 'Completa: He is going ___ study tonight.'
+  - [at, for, in, to]
+  - 3
+  - going to + verbo base.
+  - Gramática
 - - 'Completa: Monterrey is bigger ___ Zacatecas.'
-  - [as, of, than, that]
+  - [as, that, than, of]
   - 2
   - Comparativo + than; superlativo + in (lugar o grupo) u of (número de personas); as … as.
   - Gramática
 - - 'Completa: She''s the youngest ___ the three sisters.'
-  - [that, of, than, in]
-  - 1
+  - [in, than, of, as]
+  - 2
   - Comparativo + than; superlativo + in (lugar o grupo) u of (número de personas); as … as.
   - Gramática
 - - 'Completa: It''s the tallest building ___ the city.'
-  - [than, that, of, in]
+  - [of, than, that, in]
   - 3
   - Comparativo + than; superlativo + in (lugar o grupo) u of (número de personas); as … as.
   - Gramática
 - - 'Completa: My phone is as old ___ yours.'
-  - [in, that, of, as]
-  - 3
+  - [as, than, of, that]
+  - 0
   - Comparativo + than; superlativo + in (lugar o grupo) u of (número de personas); as … as.
   - Gramática
 - - 'Completa: This test is easier ___ the last one.'
-  - [of, as, than, in]
-  - 2
+  - [of, as, in, than]
+  - 3
   - Comparativo + than; superlativo + in (lugar o grupo) u of (número de personas); as … as.
   - Gramática
 - - 'Completa: He''s the best student ___ the class.'
-  - [than, of, in, that]
-  - 2
+  - [than, that, as, in]
+  - 3
   - Comparativo + than; superlativo + in (lugar o grupo) u of (número de personas); as … as.
   - Gramática
 - - 'Completa: Look at those clouds! It ___ rain.'
-  - [is going, go to, going to, is going to]
-  - 3
+  - [go to, is going to, is going, going to]
+  - 1
   - 'be going to + verbo: planes y predicciones con evidencia.'
   - Gramática
 - - 'Completa: I ___ visit my aunt next weekend. (plan)'
-  - [am going to, going to, am go to, am going]
+  - [am going to, am going, going to, am go to]
   - 0
   - 'be going to + verbo: planes y predicciones con evidencia.'
   - Gramática
 - - 'Completa: They ___ play soccer tomorrow.'
-  - [are going, going to, is going to, are going to]
-  - 3
+  - [going to, is going to, are going to, are going]
+  - 2
   - 'be going to + verbo: planes y predicciones con evidencia.'
   - Gramática
 - - 'Completa: Be careful! You ___ fall!'
-  - [are going, is going to, go to, are going to]
-  - 3
+  - [are going to, is going to, go to, are going]
+  - 0
   - 'be going to + verbo: planes y predicciones con evidencia.'
   - Gramática
 - - «Zacatecas no es tan caluroso como Monterrey.» se dice…
-  - [Zacatecas isn't hot as Monterrey as., Zacatecas isn't as hot as Monterrey., Zacatecas isn't so hot than Monterrey., Zacatecas isn't as hotter as Monterrey.]
-  - 1
+  - [Zacatecas isn't so hot than Monterrey., Zacatecas isn't as hotter as Monterrey., Zacatecas isn't as hot as Monterrey., Zacatecas isn't hot as Monterrey as.]
+  - 2
   - as + adjetivo + as.
   - Gramática
 - - «Soy tan trabajador como mi mamá.» se dice…
-  - [I'm as hard-working as my mom., I'm as more hard-working as my mom., I'm as hard-working than my mom., I'm so hard-working like my mom.]
-  - 0
+  - [I'm as more hard-working as my mom., I'm as hard-working than my mom., I'm as hard-working as my mom., I'm so hard-working like my mom.]
+  - 2
   - as + adjetivo + as.
   - Gramática
 - - ¿Cuál oración está en el orden correcto?
-  - [I'm going engineering study to, I'm to engineering going study, I'm going to study engineering, I'm to going engineering study]
-  - 2
+  - [I'm to going engineering study, I'm going engineering study to, I'm to engineering going study, I'm going to study engineering]
+  - 3
   - I'm going to study engineering. Be + going to + verbo para planes.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [what are you going to do after high school, what are you to going do after school high, what are going you to do after school high, what you are to going after do high school]
-  - 0
-  - What are you going to do after high school. Pregunta con going to.
+  - [what are you to going do after school high, what you are to going after do high school, what are going you to do after school high, what are you going to do after high school]
+  - 3
+  - What are you going to do after high school? Pregunta con going to.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [look clouds at those it's to going rain, look those at clouds it's rain going to, look at those clouds it's going to rain, look clouds those at it's going to rain]
-  - 2
+  - [look at those clouds it's going to rain, look at clouds those it's going rain to, look those at clouds it's rain going to, look clouds at those it's to going rain]
+  - 0
   - Look at those clouds, it's going to rain. Going to para predecir con evidencia.
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [Monterrey than is Zacatecas bigger, Monterrey bigger is Zacatecas than, Monterrey is bigger than Zacatecas, Monterrey bigger Zacatecas is than]
-  - 2
+  - [Monterrey bigger is Zacatecas than, Monterrey than is Zacatecas bigger, Monterrey bigger Zacatecas is than, Monterrey is bigger than Zacatecas]
+  - 3
   - 'Monterrey is bigger than Zacatecas. Comparativo corto: -er + than.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [medicine is more math than interesting, medicine interesting more is than math, medicine more interesting is math than, medicine is more interesting than math]
-  - 3
+  - [medicine is more interesting than math, medicine is more math than interesting, medicine more interesting is math than, medicine more than is interesting math]
+  - 0
   - 'Medicine is more interesting than math. Adjetivo largo: more + adjetivo + than.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [Mexico City is the city biggest Mexico in, Mexico City is biggest in the city Mexico, Mexico City biggest the is city in Mexico, Mexico City is the biggest city in Mexico]
+  - [Mexico City biggest the is city in Mexico, Mexico City is biggest in the city Mexico, Mexico City is the city biggest Mexico in, Mexico City is the biggest city in Mexico]
   - 3
   - 'Mexico City is the biggest city in Mexico. Superlativo: the + -est; con lugares se usa in.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [I'm as hard-working as my mom, I'm hard-working as as mom my, I'm as as hard-working mom my, I'm as my as hard-working mom]
-  - 0
+  - [I'm hard-working as as mom my, I'm as as hard-working mom my, I'm as hard-working as my mom, I'm as my as hard-working mom]
+  - 2
   - 'I''m as hard-working as my mom. As + adjetivo + as: igualdad.'
   - Oraciones
 - - ¿Cuál oración está en el orden correcto?
-  - [Zacatecas isn't as Monterrey as hot, Zacatecas as isn't as Monterrey hot, Zacatecas hot as isn't as Monterrey, Zacatecas isn't as hot as Monterrey]
-  - 3
+  - [Zacatecas isn't as hot as Monterrey, Zacatecas isn't as Monterrey as hot, Zacatecas as isn't as Monterrey hot, Zacatecas as isn't Monterrey hot as]
+  - 0
   - 'Zacatecas isn''t as hot as Monterrey. Not as… as: no tan… como.'
   - Oraciones
 - - 'Pasado de «get»:'
-  - [got, geted, gotten, getd]
-  - 0
+  - [geting, got, getted, gotten]
+  - 1
   - get → got → gotten (irregular).
   - Verbos
 - - 'Participio de «get»:'
-  - [get, geted, geten, gotten]
-  - 3
+  - [gotten, gets, get, getted]
+  - 0
   - get → got → gotten.
   - Verbos
 - - «got» es el pasado de…
-  - [learn, travel, get, start]
-  - 2
+  - [learn, get, start, travel]
+  - 1
   - get → got.
   - Verbos
 - - ¿Qué significa el verbo «get»?
-  - [conseguir, aprender, viajar, empezar]
-  - 0
+  - [aprender, viajar, conseguir, empezar]
+  - 2
   - get = conseguir.
   - Verbos
 - - 'Forma -ing de «get»:'
-  - [gets, getting, geteing, geting]
-  - 1
+  - [geting, geteing, getting, gets]
+  - 2
   - get → getting.
   - Verbos
 - - '«get» con he/she/it:'
-  - [gets, geties, get, getes]
-  - 0
+  - [getes, gets, geties, get]
+  - 1
   - he/she/it gets.
   - Verbos
 - - 'Pasado de «save»:'
-  - [saves, saved, save, saveeed]
+  - [save, saved, saveed, saveing]
   - 1
   - save → saved → saved (regular).
   - Verbos
 - - 'Participio de «save»:'
-  - [saveen, saveeed, saved, saveing]
+  - [saveing, saveen, saved, saveed]
   - 2
   - save → saved → saved.
   - Verbos
 - - «saved» es el pasado de…
-  - [start, learn, save, travel]
-  - 2
+  - [learn, save, start, travel]
+  - 1
   - save → saved.
   - Verbos
 - - ¿Qué significa el verbo «save»?
-  - [conseguir, ahorrar, aprender, mudarse]
+  - [mudarse, ahorrar, conseguir, aprender]
   - 1
   - save = ahorrar.
   - Verbos
 - - 'Forma -ing de «save»:'
-  - [saves, saving, saveeing, saveing]
-  - 1
+  - [saveing, saveeing, saving, saves]
+  - 2
   - save → saving.
   - Verbos
 - - '«save» con he/she/it:'
-  - [savees, saveies, saves, save]
-  - 2
+  - [saves, save, savees, saveies]
+  - 0
   - he/she/it saves.
   - Verbos
 - - 'Pasado de «move»:'
-  - [moveing, moved, moves, moveeed]
-  - 1
+  - [move, moves, moved, moveing]
+  - 2
   - move → moved → moved (regular).
   - Verbos
 - - 'Participio de «move»:'
-  - [moveeed, moved, moves, move]
-  - 1
+  - [move, moveing, moved, moveed]
+  - 2
   - move → moved → moved.
   - Verbos
 - - «moved» es el pasado de…
-  - [start, learn, move, travel]
-  - 2
+  - [move, start, travel, get]
+  - 0
   - move → moved.
   - Verbos
 - - ¿Qué significa el verbo «move»?
-  - [mudarse, conseguir, ahorrar, viajar]
-  - 0
+  - [ahorrar, mudarse, aprender, conseguir]
+  - 1
   - move = mudarse.
   - Verbos
 - - 'Forma -ing de «move»:'
-  - [moves, moveing, moving, moveeing]
-  - 2
+  - [moveing, moving, moveeing, moves]
+  - 1
   - move → moving.
   - Verbos
 - - '«move» con he/she/it:'
-  - [movees, moveies, moves, move]
-  - 2
+  - [moveies, move, movees, moves]
+  - 3
   - he/she/it moves.
   - Verbos
 - - 'Pasado de «travel»:'
-  - [traveled, traveling, travel, traveld]
-  - 0
+  - [travels, travel, traveld, traveled]
+  - 3
   - travel → traveled → traveled (regular).
   - Verbos
 - - 'Participio de «travel»:'
-  - [traveling, traveled, traveld, travel]
-  - 1
+  - [travels, traveling, travelen, traveled]
+  - 3
   - travel → traveled → traveled.
   - Verbos
 - - «traveled» es el pasado de…
-  - [move, travel, get, start]
-  - 1
+  - [learn, get, travel, start]
+  - 2
   - travel → traveled.
   - Verbos
 - - ¿Qué significa el verbo «travel»?
-  - [ahorrar, aprender, empezar, viajar]
+  - [empezar, aprender, conseguir, viajar]
   - 3
   - travel = viajar.
   - Verbos
 - - 'Forma -ing de «travel»:'
-  - [travels, travelling, traveleing, traveling]
-  - 3
+  - [traveling, traveleing, traveled, travels]
+  - 0
   - travel → traveling.
   - Verbos
 - - '«travel» con he/she/it:'
-  - [travel, travelies, traveles, travels]
+  - [travel, traveles, travelies, travels]
   - 3
   - he/she/it travels.
   - Verbos
 - - 'Pasado de «learn»:'
-  - [learns, learn, learned, learnd]
-  - 2
+  - [learnned, learned, learns, learnd]
+  - 1
   - learn → learned → learned (regular).
   - Verbos
 - - 'Participio de «learn»:'
-  - [learnd, learnen, learning, learned]
-  - 3
+  - [learned, learning, learn, learnd]
+  - 0
   - learn → learned → learned.
   - Verbos
 - - «learned» es el pasado de…
-  - [learn, travel, get, move]
-  - 0
+  - [start, travel, get, learn]
+  - 3
   - learn → learned.
   - Verbos
 - - ¿Qué significa el verbo «learn»?
-  - [mudarse, conseguir, ahorrar, aprender]
-  - 3
+  - [conseguir, aprender, mudarse, viajar]
+  - 1
   - learn = aprender.
   - Verbos
 - - 'Forma -ing de «learn»:'
-  - [learneing, learning, learns, learnning]
-  - 1
+  - [learnning, learneing, learning, learns]
+  - 2
   - learn → learning.
   - Verbos
 - - '«learn» con he/she/it:'
-  - [learns, learnies, learn, learnes]
-  - 0
+  - [learnies, learns, learnes, learn]
+  - 1
   - he/she/it learns.
   - Verbos
 - - 'Pasado de «start»:'
-  - [startd, start, starting, started]
-  - 3
+  - [starting, started, startd, start]
+  - 1
   - start → started → started (regular).
   - Verbos
 - - 'Participio de «start»:'
-  - [start, started, startd, starten]
+  - [starting, started, starten, startted]
   - 1
   - start → started → started.
   - Verbos
 - - «started» es el pasado de…
-  - [move, save, start, get]
+  - [get, save, start, move]
   - 2
   - start → started.
   - Verbos
 - - ¿Qué significa el verbo «start»?
-  - [conseguir, empezar, aprender, viajar]
-  - 1
+  - [viajar, aprender, empezar, mudarse]
+  - 2
   - start = empezar.
   - Verbos
 - - 'Forma -ing de «start»:'
-  - [starts, starting, startting, starteing]
-  - 1
+  - [starts, startting, starteing, starting]
+  - 3
   - start → starting.
   - Verbos
 - - '«start» con he/she/it:'
-  - [start, starts, starties, startes]
-  - 1
+  - [starties, startes, start, starts]
+  - 3
   - he/she/it starts.
   - Verbos
 - - ¿Qué significa «college»?
-  - [peor, fuegos artificiales, universidad, murciélago]
-  - 2
+  - [murciélago, peor, fuegos artificiales, universidad]
+  - 3
   - college = universidad.
   - Vocabulario
 - - ¿Cómo se dice «universidad» en inglés?
-  - [octopus, sweep, college, turkey]
-  - 2
+  - [college, octopus, turkey, sweep]
+  - 0
   - universidad = college.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🎓
-  - [tonight, abroad, money, college]
-  - 3
+  - [abroad, money, college, tonight]
+  - 2
   - 🎓 = college (universidad).
   - Vocabulario
 - - ¿Cuál está bien escrita? (universidad)
-  - [collegge, colleg, colluge, college]
-  - 3
+  - [colluge, college, colleg, colelge]
+  - 1
   - Se escribe college.
   - Ortografía
 - - ¿Qué letra falta? col_ege (universidad)
-  - [f, n, w, l]
-  - 3
+  - [n, l, w, f]
+  - 1
   - Se escribe college.
   - Ortografía
 - - ¿Qué significa «job»?
-  - [trabajo, bailar, ropa para lavar, más caluroso]
-  - 0
+  - [bailar, trabajo, más caluroso, ropa para lavar]
+  - 1
   - job = trabajo.
   - Vocabulario
 - - ¿Cómo se dice «trabajo» en inglés?
-  - [fireworks, tomorrow, job, farther]
-  - 2
+  - [farther, job, fireworks, tomorrow]
+  - 1
   - trabajo = job.
   - Vocabulario
 - - ¿Qué es esto en inglés? 💼
-  - [college, job, money, drive]
-  - 1
+  - [money, college, job, drive]
+  - 2
   - 💼 = job (trabajo).
   - Vocabulario
 - - ¿Qué significa «drive»?
-  - [cansado, manejar, el peor, abeja]
-  - 1
+  - [cansado, abeja, el peor, manejar]
+  - 3
   - drive = manejar.
   - Vocabulario
 - - ¿Cómo se dice «manejar» en inglés?
-  - [ID card, drive, chess, next year]
+  - [chess, drive, next year, ID card]
   - 1
   - manejar = drive.
   - Vocabulario
@@ -846,43 +846,43 @@ preguntas:
   - 🚗 = drive (manejar).
   - Vocabulario
 - - ¿Cuál está bien escrita? (manejar)
-  - [dryve, dribe, drive, dreve]
+  - [driev, dirve, drive, dribe]
   - 2
   - Se escribe drive.
   - Ortografía
 - - ¿Qué letra falta? d_ive (manejar)
-  - [h, m, y, r]
-  - 3
+  - [y, r, m, h]
+  - 1
   - Se escribe drive.
   - Ortografía
 - - ¿Qué significa «abroad»?
-  - [húmedo, al extranjero, boliche, águila]
-  - 1
+  - [al extranjero, húmedo, boliche, águila]
+  - 0
   - abroad = al extranjero.
   - Vocabulario
 - - ¿Cómo se dice «al extranjero» en inglés?
-  - [pumpkin, abroad, bike, video games]
+  - [bike, abroad, video games, pumpkin]
   - 1
   - al extranjero = abroad.
   - Vocabulario
 - - ¿Qué es esto en inglés? ✈️
-  - [mountain, job, abroad, college]
-  - 2
+  - [job, abroad, college, mountain]
+  - 1
   - ✈️ = abroad (al extranjero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (al extranjero)
-  - [arboad, abroad, abrood, abread]
-  - 1
+  - [abrood, arboad, abroud, abroad]
+  - 3
   - Se escribe abroad.
   - Ortografía
 - - ¿Qué letra falta? abro_d (al extranjero)
-  - [a, y, e, r]
-  - 0
+  - [r, a, e, y]
+  - 1
   - Se escribe abroad.
   - Ortografía
 - - ¿Qué significa «business»?
-  - [mañana, negocio, seco, cuaderno]
-  - 1
+  - [cuaderno, mañana, negocio, seco]
+  - 2
   - business = negocio.
   - Vocabulario
 - - ¿Cómo se dice «negocio» en inglés?
@@ -891,8 +891,8 @@ preguntas:
   - negocio = business.
   - Vocabulario
 - - ¿Cuál está bien escrita? (negocio)
-  - [basiness, bisiness, bsuiness, business]
-  - 3
+  - [business, businoss, busniess, businiss]
+  - 0
   - Se escribe business.
   - Ortografía
 - - ¿Qué letra falta? bus_ness (negocio)
@@ -901,12 +901,12 @@ preguntas:
   - Se escribe business.
   - Ortografía
 - - ¿Qué significa «money»?
-  - [relajante, seco, dinero, nevado]
-  - 2
+  - [relajante, dinero, seco, nevado]
+  - 1
   - money = dinero.
   - Vocabulario
 - - ¿Cómo se dice «dinero» en inglés?
-  - [likewise, money, tiger, tiring]
+  - [likewise, money, tiring, tiger]
   - 1
   - dinero = money.
   - Vocabulario
@@ -916,52 +916,52 @@ preguntas:
   - 💰 = money (dinero).
   - Vocabulario
 - - ¿Cuál está bien escrita? (dinero)
-  - [monei, money, moeny, monney]
-  - 1
+  - [money, meney, monney, moniy]
+  - 0
   - Se escribe money.
   - Ortografía
 - - ¿Qué letra falta? mone_ (dinero)
-  - [s, y, l, v]
+  - [v, y, l, s]
   - 1
   - Se escribe money.
   - Ortografía
 - - ¿Qué significa «tonight»?
-  - [botella de agua, esta noche, cansado, templado]
-  - 1
+  - [cansado, templado, esta noche, botella de agua]
+  - 2
   - tonight = esta noche.
   - Vocabulario
 - - ¿Cómo se dice «esta noche» en inglés?
-  - [tonight, bat, Easter egg, trumpet]
-  - 0
+  - [Easter egg, trumpet, tonight, bat]
+  - 2
   - esta noche = tonight.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🌙
-  - [tonight, clouds, mountain, money]
-  - 0
+  - [mountain, tonight, money, clouds]
+  - 1
   - 🌙 = tonight (esta noche).
   - Vocabulario
 - - ¿Cuál está bien escrita? (esta noche)
-  - [tonyght, tonight, tanight, tnoight]
-  - 1
+  - [tonight, tanight, tonigght, tonigth]
+  - 0
   - Se escribe tonight.
   - Ortografía
 - - ¿Qué letra falta? t_night (esta noche)
-  - [t, h, o, e]
+  - [h, t, o, e]
   - 2
   - Se escribe tonight.
   - Ortografía
 - - ¿Qué significa «tomorrow»?
-  - [el mejor, huevo de Pascua, mañana, acampar]
-  - 2
+  - [acampar, mañana, el mejor, huevo de Pascua]
+  - 1
   - tomorrow = mañana.
   - Vocabulario
 - - ¿Cómo se dice «mañana» en inglés?
-  - [ocean, tomorrow, charger, dance]
-  - 1
+  - [ocean, charger, dance, tomorrow]
+  - 3
   - mañana = tomorrow.
   - Vocabulario
 - - ¿Cuál está bien escrita? (mañana)
-  - [tomorrow, tomorrwo, tomrorow, tomorraw]
+  - [tomorrow, tamorrow, tomororw, tumorrow]
   - 0
   - Se escribe tomorrow.
   - Ortografía
@@ -971,253 +971,253 @@ preguntas:
   - Se escribe tomorrow.
   - Ortografía
 - - ¿Qué significa «next year»?
-  - [aspirar, el próximo año, disfraz, esta noche]
-  - 1
+  - [aspirar, disfraz, el próximo año, esta noche]
+  - 2
   - next year = el próximo año.
   - Vocabulario
 - - ¿Cómo se dice «el próximo año» en inglés?
-  - [eagle, weather, tonight, next year]
-  - 3
+  - [tonight, next year, weather, eagle]
+  - 1
   - el próximo año = next year.
   - Vocabulario
 - - ¿Qué significa «bigger»?
-  - [más grande, universidad, cargador, estadio]
-  - 0
+  - [estadio, más grande, universidad, cargador]
+  - 1
   - bigger = más grande.
   - Vocabulario
 - - ¿Cómo se dice «más grande» en inglés?
-  - [windy, laundry, bigger, water park]
-  - 2
+  - [windy, water park, laundry, bigger]
+  - 3
   - más grande = bigger.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más grande)
-  - [biggir, biggar, bigger, biggre]
-  - 2
+  - [bigger, bigegr, vigger, bgiger]
+  - 0
   - Se escribe bigger.
   - Ortografía
 - - ¿Qué letra falta? big_er (más grande)
-  - [y, g, m, v]
-  - 1
+  - [v, m, y, g]
+  - 3
   - Se escribe bigger.
   - Ortografía
 - - ¿Qué significa «hotter»?
-  - [cargador, más caluroso, nubes, montaña]
+  - [montaña, más caluroso, cargador, nubes]
   - 1
   - hotter = más caluroso.
   - Vocabulario
 - - ¿Cómo se dice «más caluroso» en inglés?
-  - [boss, charger, water park, hotter]
+  - [boss, water park, charger, hotter]
   - 3
   - más caluroso = hotter.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más caluroso)
-  - [hotter, hutter, hetter, hoter]
-  - 0
-  - Se escribe hotter.
-  - Ortografía
-- - ¿Qué letra falta? hot_er (más caluroso)
-  - [d, p, h, t]
+  - [hottar, hottir, hutter, hotter]
   - 3
   - Se escribe hotter.
   - Ortografía
+- - ¿Qué letra falta? hot_er (más caluroso)
+  - [d, p, t, h]
+  - 2
+  - Se escribe hotter.
+  - Ortografía
 - - ¿Qué significa «happier»?
-  - [emocionante, más feliz, piano, playa]
+  - [piano, más feliz, playa, emocionante]
   - 1
   - happier = más feliz.
   - Vocabulario
 - - ¿Cómo se dice «más feliz» en inglés?
-  - [crocodile, warm, vacuum, happier]
-  - 3
+  - [crocodile, vacuum, happier, warm]
+  - 2
   - más feliz = happier.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más feliz)
-  - [happior, happiur, happeer, happier]
-  - 3
+  - [happier, happeer, happiur, hpapier]
+  - 0
   - Se escribe happier.
   - Ortografía
 - - ¿Qué letra falta? happie_ (más feliz)
-  - [e, f, r, n]
-  - 2
+  - [e, r, f, n]
+  - 1
   - Se escribe happier.
   - Ortografía
 - - ¿Qué significa «better»?
-  - [tormenta, mejor, videojuegos, zoológico]
+  - [videojuegos, mejor, zoológico, tormenta]
   - 1
   - better = mejor.
   - Vocabulario
 - - ¿Cómo se dice «mejor» en inglés?
-  - [keys, cool, better, farther]
-  - 2
+  - [better, keys, cool, farther]
+  - 0
   - mejor = better.
   - Vocabulario
 - - ¿Cuál está bien escrita? (mejor)
-  - [better, beter, bettir, betetr]
-  - 0
+  - [betetr, better, bettar, bteter]
+  - 1
   - Se escribe better.
   - Ortografía
 - - ¿Qué letra falta? bett_r (mejor)
-  - [f, e, r, b]
-  - 1
+  - [f, b, r, e]
+  - 3
   - Se escribe better.
   - Ortografía
 - - ¿Qué significa «worse»?
-  - [desfile, peor, aburrido, galería de arte]
-  - 1
+  - [peor, galería de arte, aburrido, desfile]
+  - 0
   - worse = peor.
   - Vocabulario
 - - ¿Cómo se dice «peor» en inglés?
-  - [worse, college, bigger, camping]
-  - 0
+  - [camping, college, worse, bigger]
+  - 2
   - peor = worse.
   - Vocabulario
 - - ¿Cuál está bien escrita? (peor)
-  - [warse, worse, wosre, wurse]
-  - 1
+  - [wrose, worrse, worse, worce]
+  - 2
   - Se escribe worse.
   - Ortografía
 - - ¿Qué letra falta? wor_e (peor)
-  - [h, b, o, s]
+  - [o, h, b, s]
   - 3
   - Se escribe worse.
   - Ortografía
 - - ¿Qué significa «the best»?
-  - [el mejor, plantas, velas, saxofón]
-  - 0
+  - [plantas, saxofón, el mejor, velas]
+  - 2
   - the best = el mejor.
   - Vocabulario
 - - ¿Cómo se dice «el mejor» en inglés?
-  - [water bottle, chess, the best, surprised]
-  - 2
+  - [water bottle, surprised, chess, the best]
+  - 3
   - el mejor = the best.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🏆
-  - [tonight, abroad, the best, clouds]
+  - [abroad, clouds, the best, tonight]
   - 2
   - 🏆 = the best (el mejor).
   - Vocabulario
 - - ¿Qué significa «the worst»?
-  - [divertido, natación, cohete, el peor]
-  - 3
+  - [el peor, natación, cohete, divertido]
+  - 0
   - the worst = el peor.
   - Vocabulario
 - - ¿Cómo se dice «el peor» en inglés?
-  - [saxophone, sheet of paper, the worst, freezing]
-  - 2
+  - [sheet of paper, saxophone, freezing, the worst]
+  - 3
   - el peor = the worst.
   - Vocabulario
 - - ¿Qué significa «farther»?
-  - [celular, helado, acuario, más lejos]
-  - 3
+  - [acuario, helado, más lejos, celular]
+  - 2
   - farther = más lejos.
   - Vocabulario
 - - ¿Cómo se dice «más lejos» en inglés?
-  - [college, sunny, farther, guitar]
-  - 2
+  - [farther, guitar, college, sunny]
+  - 0
   - más lejos = farther.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más lejos)
-  - [farther, farthre, fatrher, farthir]
-  - 0
+  - [fatrher, farthor, farther, firther]
+  - 2
   - Se escribe farther.
   - Ortografía
 - - ¿Qué letra falta? far_her (más lejos)
-  - [h, l, d, t]
+  - [h, d, l, t]
   - 3
   - Se escribe farther.
   - Ortografía
 - - ¿Qué significa «cheaper»?
-  - [hoja de papel, trabajo, más barato, cine]
-  - 2
+  - [hoja de papel, más barato, trabajo, cine]
+  - 1
   - cheaper = más barato.
   - Vocabulario
 - - ¿Cómo se dice «más barato» en inglés?
-  - [cheaper, candles, violin, zebra]
+  - [cheaper, candles, zebra, violin]
   - 0
   - más barato = cheaper.
   - Vocabulario
 - - ¿Cuál está bien escrita? (más barato)
-  - [sheaper, cheapor, cheaper, chiaper]
-  - 2
+  - [cheaper, chepaer, cheiper, cheapor]
+  - 0
   - Se escribe cheaper.
   - Ortografía
 - - ¿Qué letra falta? chea_er (más barato)
-  - [k, f, b, p]
+  - [b, k, f, p]
   - 3
   - Se escribe cheaper.
   - Ortografía
 - - ¿Qué significa «mountain»?
-  - [fuegos artificiales, montaña, soleado, trabajo]
+  - [fuegos artificiales, montaña, trabajo, soleado]
   - 1
   - mountain = montaña.
   - Vocabulario
 - - ¿Cómo se dice «montaña» en inglés?
-  - [mountain, dolphin, deer, abroad]
-  - 0
+  - [abroad, deer, dolphin, mountain]
+  - 3
   - montaña = mountain.
   - Vocabulario
 - - ¿Qué es esto en inglés? ⛰️
-  - [mountain, money, tonight, ocean]
+  - [mountain, ocean, tonight, money]
   - 0
   - ⛰️ = mountain (montaña).
   - Vocabulario
 - - ¿Cuál está bien escrita? (montaña)
-  - [mountaan, mountiin, muuntain, mountain]
-  - 3
+  - [mountain, mountayn, mountani, moentain]
+  - 0
   - Se escribe mountain.
   - Ortografía
 - - ¿Qué letra falta? mount_in (montaña)
-  - [u, a, t, h]
-  - 1
+  - [h, u, t, a]
+  - 3
   - Se escribe mountain.
   - Ortografía
 - - ¿Qué significa «ocean»?
-  - [lentes de sol, más grande, audífonos, océano]
-  - 3
+  - [océano, lentes de sol, más grande, audífonos]
+  - 0
   - ocean = océano.
   - Vocabulario
 - - ¿Cómo se dice «océano» en inglés?
-  - [ocean, freezing, tonight, bee]
+  - [ocean, tonight, bee, freezing]
   - 0
   - océano = ocean.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🌊
-  - [ocean, rocket, tonight, mountain]
-  - 0
+  - [rocket, ocean, mountain, tonight]
+  - 1
   - 🌊 = ocean (océano).
   - Vocabulario
 - - ¿Cuál está bien escrita? (océano)
-  - [ocaen, oecan, oceon, ocean]
+  - [ocaen, osean, oceun, ocean]
   - 3
   - Se escribe ocean.
   - Ortografía
 - - ¿Qué letra falta? oc_an (océano)
-  - [e, y, f, a]
-  - 0
+  - [f, a, y, e]
+  - 3
   - Se escribe ocean.
   - Ortografía
 - - ¿Qué significa «rocket»?
-  - [cohete, barrer, al extranjero, pintar]
-  - 0
+  - [barrer, cohete, pintar, al extranjero]
+  - 1
   - rocket = cohete.
   - Vocabulario
 - - ¿Cómo se dice «cohete» en inglés?
-  - [tiring, rocket, water bottle, charger]
+  - [charger, rocket, tiring, water bottle]
   - 1
   - cohete = rocket.
   - Vocabulario
 - - ¿Qué es esto en inglés? 🚀
-  - [college, mountain, clouds, rocket]
-  - 3
+  - [clouds, rocket, mountain, college]
+  - 1
   - 🚀 = rocket (cohete).
   - Vocabulario
 - - ¿Cuál está bien escrita? (cohete)
-  - [roket, rockit, rucket, rocket]
-  - 3
+  - [rocket, recket, roccet, rockket]
+  - 0
   - Se escribe rocket.
   - Ortografía
 - - ¿Qué letra falta? r_cket (cohete)
-  - [n, o, u, y]
-  - 1
+  - [y, u, n, o]
+  - 3
   - Se escribe rocket.
   - Ortografía
 - - ¿Qué significa «clouds»?
@@ -1226,23 +1226,23 @@ preguntas:
   - clouds = nubes.
   - Vocabulario
 - - ¿Cómo se dice «nubes» en inglés?
-  - [headphones, clouds, aquarium, bowling alley]
-  - 1
+  - [headphones, bowling alley, clouds, aquarium]
+  - 2
   - nubes = clouds.
   - Vocabulario
 - - ¿Qué es esto en inglés? ☁️
-  - [clouds, the best, tonight, mountain]
-  - 0
+  - [mountain, tonight, the best, clouds]
+  - 3
   - ☁️ = clouds (nubes).
   - Vocabulario
 - - ¿Cuál está bien escrita? (nubes)
-  - [clauds, clousd, cleuds, clouds]
-  - 3
+  - [slouds, clouds, cloods, cloids]
+  - 1
   - Se escribe clouds.
   - Ortografía
 - - ¿Qué letra falta? cl_uds (nubes)
-  - [r, o, v, b]
-  - 1
+  - [v, b, o, r]
+  - 2
   - Se escribe clouds.
   - Ortografía
 vof:
@@ -1273,13 +1273,13 @@ vof:
 - [El pasado de «get» es «got»., true, get → got.]
 - [El participio de «get» es «gotten»., true, get → got → gotten.]
 - [«save» es un verbo regular., true, 'save → saved: regular, termina en -ed.']
-- [El pasado de «save» es «saves»., false, Es saved.]
+- [El pasado de «save» es «save»., false, Es saved.]
 - [El participio de «save» es «saved»., true, save → saved → saved.]
 - [«move» es un verbo regular., true, 'move → moved: regular, termina en -ed.']
 - [El pasado de «move» es «moved»., true, move → moved.]
 - [El participio de «move» es «moved»., true, move → moved → moved.]
 - [«travel» es un verbo regular., true, 'travel → traveled: regular, termina en -ed.']
-- [El pasado de «travel» es «traveling»., false, Es traveled.]
+- [El pasado de «travel» es «traveld»., false, Es traveled.]
 - [El participio de «travel» es «traveled»., true, travel → traveled → traveled.]
 - [«learn» es un verbo regular., true, 'learn → learned: regular, termina en -ed.']
 - [El pasado de «learn» es «learned»., true, learn → learned.]
