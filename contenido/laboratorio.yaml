@@ -445,3 +445,159 @@ misiones:
       opciones: [Porque calienta más la estufa, Porque con más presión el agua hierve a más temperatura, Porque tiene menos agua]
       correcta: 1
       explica: Con unas 2 atmósferas adentro, el agua hierve cerca de 120 °C. La comida se cuece más rápido a esa temperatura.
+
+# guia: lo que convierte cada simulador en un experimento. pregunta, hipotesis (opciones para elegir antes de empezar; no se califican),
+#   cambias / observas / igual (variables), pasos, frases (para empezar la conclusión), ideas (lo que debe decir una buena conclusión;
+#   el alumno revisa solo cuáles escribió), modelo (explicación para comparar), caso (situación nueva: p, opciones, correcta, explica)
+#   y limites (lo que la simulación simplifica).
+guia:
+  mezclas:
+    pregunta: "¿Cómo sabes si dos sustancias reaccionaron o solo se juntaron?"
+    hipotesis: [Si cambia el color ya hubo reacción, Hubo reacción si se forma una sustancia nueva, Siempre que juntas dos sustancias reaccionan]
+    cambias: Las sustancias que pones en el vaso.
+    observas: Burbujas, color, sólidos nuevos y temperatura.
+    igual: El mismo vaso, que empieza limpio y a 22 °C.
+    pasos:
+      - Mezcla vinagre con bicarbonato y anota lo que pasa.
+      - Vacía el vaso, mezcla agua con aceite y anota.
+      - Vacía otra vez y prueba yoduro de potasio con nitrato de plomo. Compara las tres mezclas.
+    frases: [Hubo reacción cuando…, Lo supe porque vi…, "En cambio, el agua y el aceite…"]
+    ideas:
+      - En una reacción química se forman sustancias nuevas.
+      - Un gas, un sólido nuevo, un cambio de color o de temperatura son señales de reacción.
+      - En un cambio físico las sustancias siguen siendo las mismas, aunque se vean distintas.
+    modelo: El vinagre y el bicarbonato reaccionan porque aparece un gas que no estaba, el dióxido de carbono. Con el yoduro de potasio y el nitrato de plomo se forma un sólido amarillo nuevo. El agua y el aceite solo se separan en capas y siguen siendo agua y aceite. Las señales ayudan, pero lo que decide es si hay una sustancia nueva.
+    caso:
+      p: Echas sal en agua, la mueves y ya no se ve. Al evaporar el agua, la sal vuelve a aparecer. ¿Qué pasó?
+      opciones: [La sal reaccionó con el agua y desapareció, La sal se disolvió y siguió siendo sal, La sal se convirtió en agua]
+      correcta: 1
+      explica: Fue un cambio físico. Si la recuperas al evaporar el agua, nunca dejó de ser sal.
+    limites:
+      - Siempre agregas la misma cantidad. En un laboratorio la cantidad cambia el resultado.
+      - Los colores, el pH y los tiempos son aproximados.
+      - No puedes oler ni tocar, y algunas reacciones reales sueltan gases tóxicos o mucho calor.
+  gases:
+    pregunta: "¿Qué hace que suba la presión de un gas encerrado?"
+    hipotesis: [Solo calentarlo, Solo darle menos espacio, Las dos cosas]
+    cambias: "Una sola cosa cada vez: la temperatura o el volumen."
+    observas: La presión.
+    igual: La cantidad de gas, el tipo de gas y lo que no estés cambiando.
+    pasos:
+      - Con el recipiente cerrado, deja 300 K y 10 L. Anota la medición.
+      - Sube la temperatura a 600 K sin mover nada más y anota.
+      - Regresa a 300 K, baja el volumen a 5 L y anota. Compara las tres presiones.
+    frases: [Cuando subí la temperatura…, Cuando bajé el volumen…, Esto pasa porque las partículas…]
+    ideas:
+      - La presión viene de los choques de las partículas contra las paredes.
+      - Al calentar el gas, sus partículas van más rápido y chocan más fuerte y más seguido.
+      - Con menos volumen, las partículas chocan más seguido contra las paredes.
+    modelo: La presión sube de las dos formas. A 600 K las partículas van más rápido y golpean las paredes más fuerte y más seguido. Con la mitad del volumen llevan la misma rapidez, pero tienen menos espacio y chocan el doble de veces. Por eso, al duplicar la temperatura en kelvin o reducir el volumen a la mitad, la presión se duplica.
+    caso:
+      p: Una lata de aerosol cerrada se queda dentro de un coche al sol. ¿Por qué puede reventar?
+      opciones: [Porque entra más gas a la lata, Porque el gas se calienta y no tiene a dónde expandirse, Porque el metal pesa más con el calor]
+      correcta: 1
+      explica: La cantidad de gas y el volumen casi no cambian, así que al subir la temperatura sube la presión.
+    limites:
+      - El gas es ideal. No se vuelve líquido aunque lo enfríes o lo aprietes mucho, y uno real sí puede.
+      - Solo se dibujan unas cuantas partículas y muy grandes. En un litro de aire hay más de 10²² moléculas.
+      - Que el recipiente reviente a 40 atm es un valor inventado. Cada recipiente real aguanta distinto.
+  titulacion:
+    pregunta: "¿Cómo puedes saber cuánto ácido hay en un líquido transparente?"
+    hipotesis: [Con ver el color del indicador basta, Midiendo cuánta base hace falta para neutralizarlo, Pesando el líquido]
+    cambias: La cantidad de base que agregas.
+    observas: El pH y el color del indicador.
+    igual: Los 25 mL de ácido y la concentración de la base (0.10 M).
+    pasos:
+      - Con HCl y fenolftaleína, agrega base de 5 en 5 mL hasta llegar a 20 mL. Anota.
+      - Sigue con 1 mL y luego gota a gota hasta que cambie el color. Anota otra vez.
+      - Repite con el ácido misterioso y calcula su concentración.
+    frases: [El color cambió cuando agregué…, En ese momento el ácido y la base…, Con ese volumen puedo calcular…]
+    ideas:
+      - La base neutraliza al ácido.
+      - En el punto de equivalencia hay la base justa para reaccionar con todo el ácido.
+      - Con el volumen y la concentración de la base se calcula la concentración del ácido.
+    modelo: El color dice si el líquido es ácido o básico, pero no cuánto ácido tiene. Para saberlo agregas una base de concentración conocida hasta el punto de equivalencia, donde ya reaccionó todo el ácido. El indicador cambia muy cerca de ese punto. Con HCl 0.10 M se gastan 25 mL, y con otro ácido el volumen te permite calcular su concentración.
+    caso:
+      p: Para neutralizar 25 mL de otro ácido parecido al HCl gastas 50 mL de NaOH 0.10 M. ¿Cuál es la concentración del ácido?
+      opciones: ["0.05 M", "0.10 M", "0.20 M"]
+      correcta: 2
+      explica: "0.10 × 50 ÷ 25 = 0.20 M. Hizo falta el doble de volumen de base porque el ácido está al doble de concentración."
+    limites:
+      - Las mediciones salen perfectas. Con una bureta real hay errores al leer y al soltar las gotas.
+      - El líquido se mezcla al instante. En un laboratorio hay que agitar el matraz.
+      - La fórmula sirve para ácidos que sueltan un solo H⁺, como los de aquí.
+  flama:
+    pregunta: "¿Cómo puedes reconocer un metal por la luz de su flama?"
+    hipotesis: [Por el color de la sal antes de quemarla, Con el color de la flama siempre basta, Por las líneas de su luz en el espectroscopio]
+    cambias: La sal que acercas a la flama.
+    observas: El color de la flama y las líneas del espectroscopio.
+    igual: El mechero y el alambre limpio.
+    pasos:
+      - Acerca la sal de litio y anota.
+      - Acerca la de estroncio y anota. Las dos flamas son rojas.
+      - Compara sus líneas y después intenta con una muestra misteriosa.
+    frases: [El litio y el estroncio se parecen en…, Se distinguen porque…, La luz sale cuando los electrones…]
+    ideas:
+      - El calor les da energía a los electrones del metal.
+      - Cuando los electrones regresan a su nivel, sueltan luz.
+      - Cada elemento tiene sus propias líneas y con ellas se puede reconocer.
+    modelo: El calor de la flama sube a los electrones a niveles de más energía. Al regresar, sueltan esa energía como luz. Los niveles de cada elemento son distintos y por eso su luz también. El litio y el estroncio dan flamas rojas que a simple vista se confunden, pero sus líneas en el espectroscopio no son las mismas.
+    caso:
+      p: Los astrónomos saben que hay sodio en el Sol sin haber ido por una muestra. ¿Cómo lo saben?
+      opciones: [Porque el Sol se ve amarillo, Porque encuentran las líneas del sodio en la luz del Sol, Porque el sodio pesa mucho]
+      correcta: 1
+      explica: Las líneas funcionan como una huella del elemento, aunque la luz venga de muy lejos. En el Sol se ven como líneas oscuras en los mismos lugares.
+    limites:
+      - Solo aparecen las líneas principales y sus colores son aproximados.
+      - En una flama real casi siempre hay algo de sodio, y su amarillo tapa otros colores.
+      - Aquí cada muestra tiene un solo metal. Una muestra real puede traer varios.
+  densidad:
+    pregunta: "¿Por qué un objeto flota en un líquido y se hunde en otro?"
+    hipotesis: [Depende de cuánto pesa, Depende de su tamaño, Depende de comparar su densidad con la del líquido]
+    cambias: Los líquidos de la probeta y el objeto que sueltas.
+    observas: Dónde se detiene el objeto.
+    igual: La masa y el volumen de cada objeto.
+    pasos:
+      - Vierte agua, suelta el huevo y anota dónde queda.
+      - Agrega jabón líquido y anota qué pasó con el huevo.
+      - Suelta la uva y el trozo de vela. Compara cuánto pesan y dónde se detienen.
+    frases: [El huevo se hundió en… pero…, La vela pesa más que la uva y…, Un objeto flota cuando…]
+    ideas:
+      - La densidad es la masa dividida entre el volumen.
+      - Un objeto flota si es menos denso que el líquido y se hunde si es más denso.
+      - El peso solo no decide si algo flota.
+    modelo: El huevo (1.03 g/mL) se hunde en agua (1.00) y flota en jabón líquido (1.06). El huevo es el mismo y lo que cambió fue el líquido. La vela pesa 9 g y flota en agua, mientras que la uva pesa 5.5 g y se hunde. Lo que cuenta es la densidad, que es cuánta masa hay en cada mililitro.
+    caso:
+      p: Un tronco de 200 kg flota en un lago y una moneda de 5 g se hunde. ¿Por qué?
+      opciones: [Porque el tronco es más ligero, Porque la madera es menos densa que el agua y el metal es más denso, Porque el lago empuja solo las cosas grandes]
+      correcta: 1
+      explica: El tronco pesa mucho más, pero ese peso está repartido en un volumen muy grande.
+    limites:
+      - El alcohol y el agua aparecen separados. En la vida real se mezclan si no los viertes con mucho cuidado.
+      - Los objetos se dibujan en la frontera entre dos líquidos, sin mostrar qué parte queda sumergida.
+      - Las densidades son valores típicos. Las de un huevo o una uva cambian de uno a otro.
+  calor:
+    pregunta: "¿La temperatura del agua sube siempre que la calientas?"
+    hipotesis: [Sí mientras haya fuego, No porque se detiene al derretirse y al hervir, Solo se detiene cuando hierve]
+    cambias: El lugar donde está la olla, que cambia la presión del aire.
+    observas: La temperatura, el tiempo y el estado del agua.
+    igual: La cantidad de hielo y la potencia de la parrilla.
+    pasos:
+      - Elige nivel del mar, calienta y anota dos veces mientras se derrite el hielo.
+      - Sigue calentando y anota cuando hierva.
+      - Repite en Zacatecas y compara a qué temperatura hierve.
+    frases: [Mientras el hielo se derretía…, La energía se usó en…, En Zacatecas hierve a… porque…]
+    ideas:
+      - La temperatura no sube mientras el agua cambia de estado.
+      - Durante el cambio de estado, la energía se usa en separar las partículas.
+      - Con menos presión del aire, el agua hierve a menos temperatura.
+    modelo: La temperatura se detiene en 0 °C mientras el hielo se derrite y otra vez cuando el agua hierve. En esos momentos la energía separa las partículas y no las hace ir más rápido. En Zacatecas hay menos presión del aire que en la costa, así que el agua hierve cerca de los 92 °C y no a 100 °C.
+    caso:
+      p: Los frijoles ya están hirviendo en una olla sin tapa y subes la flama al máximo. ¿Qué pasa con la temperatura del agua?
+      opciones: [Sube mucho, Casi no cambia y el agua se evapora más rápido, Baja]
+      correcta: 1
+      explica: Mientras hierve, la energía extra se va en formar vapor. Por eso puedes bajar la flama y los frijoles se cuecen casi igual.
+    limites:
+      - Todo el calor llega al agua. En una cocina se pierde una parte y tardas más.
+      - El agua es pura y no se evapora antes de hervir.
+      - La olla exprés ya empieza con 2 atm. Una real tarda en juntar esa presión.

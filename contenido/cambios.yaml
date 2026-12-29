@@ -1,6 +1,16 @@
 # Registro de cambios (cambios.html). La publicación más reciente va arriba.
 # fecha: AAAA-MM-DD · pr: número del cambio en GitHub (sirve para revertirlo) · titulo · cambios: lo que nota quien usa el sitio.
 - fecha: 2026-12-29
+  pr: 89
+  titulo: Laboratorio con pregunta y conclusión
+  cambios:
+    - Cada experimento empieza con una pregunta y dice qué cambias, qué observas y qué se queda igual.
+    - El botón «Anotar lo que veo ahora» guarda lo que marca el simulador para que compares tus pruebas.
+    - Al final escribes tu conclusión, la comparas con una explicación y la usas en otro caso.
+    - Puedes copiar o imprimir tu reporte.
+    - Cada experimento explica qué cosas de la vida real no muestra.
+    - Hay 2 logros nuevos por escribir conclusiones.
+- fecha: 2026-12-29
   pr: 88
   titulo: Misiones y logros equilibrados
   cambios:

@@ -199,3 +199,37 @@ html.ed .ti-gotas .lab-btn { text-transform: none; font-size: .88rem; letter-spa
 html.ed .lab-tarjeta .lab-ico { background: transparent; border: 1px solid var(--linea); }
 @media (prefers-reduced-motion: reduce) { .mz-burbujas i, .tiembla, .mz-fuego.activo, .de-o, .de-capa { animation: none !important; transition: none !important; } }
 html.sin-anim .mz-burbujas i { animation-duration: 3s; }
+
+/* Pregunta, observaciones y conclusión */
+.lab-guia, .lab-cierre { max-width: 70ch; }
+.lab-guia { margin: 0 0 1.2rem; }
+.lab-cierre { margin: 1.6rem 0 0; }
+.lab-paso { display: flex; align-items: center; gap: .6rem; margin: 1.5rem 0 .4rem; }
+.lab-paso:first-child { margin-top: 0; }
+.lab-paso span { flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--tinta); color: var(--fondo); font-size: .95rem; }
+.lab-pregunta { display: block; margin: 0 0 .6rem; font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+.lab-guia .lab-op, .lab-caso .lab-op { border-radius: 10px; text-align: left; }
+.lab-vars { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; margin: 0 0 .7rem; }
+.lab-vars div { padding: .6rem .8rem; border-left: 3px solid var(--acento); background: var(--tarjeta); }
+.lab-vars dt { font-size: .82rem; font-weight: 800; color: var(--suave); }
+.lab-vars dd { margin: 0; }
+.lab-pasos { margin: 0; padding-left: 1.4rem; }
+.lab-pasos li { margin: .25rem 0; }
+.lab-obs { margin: .6rem 0 0; padding-left: 1.6rem; }
+.lab-obs li { margin: .4rem 0; padding: .3rem 0; border-bottom: 1px solid var(--linea); overflow-wrap: anywhere; }
+.lab-quita { min-height: 32px; margin-left: .5rem; padding: .1rem .4rem; border: 0; background: none; color: var(--suave); font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer; }
+.lab-recuerda { margin: 0 0 .6rem; } .lab-recuerda:empty { display: none; }
+.lab-frases { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.lab-frase { min-height: 38px; padding: .35rem .8rem; border: 1px dashed var(--suave); border-radius: 10px; background: none; color: var(--tinta); font: inherit; font-size: .9rem; text-align: left; cursor: pointer; }
+.lab-cierre textarea { width: 100%; box-sizing: border-box; padding: .7rem .8rem; border: 1px solid var(--suave); border-radius: var(--radio); background: var(--tarjeta); color: var(--tinta); font: inherit; resize: vertical; }
+.lab-compara { margin-top: 1rem; padding: 1rem; border-radius: var(--radio); background: var(--tarjeta); border: 1px solid var(--linea); scroll-margin-top: 5rem; }
+.lab-compara:focus { outline: none; }
+.lab-compara fieldset { margin: .8rem 0 0; padding: 0; border: 0; min-width: 0; }
+.lab-compara legend { padding: 0; font-weight: 700; }
+.lab-idea { display: flex; gap: .6rem; align-items: flex-start; padding: .4rem 0; cursor: pointer; }
+.lab-idea input { flex: none; width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--acento); }
+.lab-compara .lab-sub:not(:first-child) { margin-top: 1.2rem; }
+.lab-limites { margin-top: 1.4rem; padding: .9rem 1rem; border-radius: var(--radio); background: var(--fondo-calido); }
+.lab-limites h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.lab-limites ul { margin: 0; padding-left: 1.2rem; }
+.lab-tarjeta .lab-estado { grid-column: 2; font-weight: 800; color: var(--bien); }

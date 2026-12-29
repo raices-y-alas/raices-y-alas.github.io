@@ -2197,15 +2197,15 @@ def construir_laboratorio(datos):
         f'<section class="lab-exp" id="lab-{esc(e["id"])}" data-exp="{esc(e["id"])}" hidden>'
         f'<a class="lab-volver" href="#">← Todos los experimentos</a>'
         f'<h2 aria-level="1">{e["emoji"]} {esc(e["nombre"])}</h2><p>{esc(e["texto"])}</p>'
-        f'<div class="lab-zona"></div><div class="lab-misiones"></div></section>'
+        f'<div class="lab-guia"></div><div class="lab-zona"></div><div class="lab-cierre"></div><div class="lab-misiones"></div></section>'
         for e in exps)
-    datos_js = {k: datos.get(k) for k in ("sustancias", "reacciones", "flama", "densidad", "gases", "misiones")}
+    datos_js = {k: datos.get(k) for k in ("sustancias", "reacciones", "flama", "densidad", "gases", "misiones", "guia")}
     script = "<script>window.LAB=" + json.dumps(datos_js, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script>"
     n_reac = len(datos.get("reacciones") or [])
     contenido = f"""<link rel="stylesheet" href="laboratorio.css?v={version("laboratorio.css")}">
 <section class="autor lab-cabeza">
   <h1>Laboratorio</h1>
-  <p>Tu laboratorio de bolsillo. Mezcla sustancias, calienta gases hasta que revienten, neutraliza ácidos gota a gota y descubre por qué unas cosas flotan y otras se hunden. Antes de cada experimento, predice qué va a pasar y luego compruébalo.</p>
+  <p>Tu laboratorio de bolsillo. Mezcla sustancias, calienta gases hasta que revienten, neutraliza ácidos gota a gota y descubre por qué unas cosas flotan y otras se hunden. Cada experimento empieza con una pregunta. Anota lo que observas y al final escribe tu conclusión.</p>
   <p class="lab-seguridad"><span aria-hidden="true">🥽</span><span><b>Todo es simulado.</b> Aquí puedes hacer lo que en la vida real sería peligroso, como echar sodio al agua o mezclar cloro con vinagre. No lo repitas en casa: los avisos de cada reacción te dicen por qué.</span></p>
 </section>
 <div id="lab-menu">
