@@ -39,6 +39,8 @@ function finge(o) {
     const sinMic = o.mic !== "ok" || (ajustes || {}).sinmic, sinVoz = o.voz !== "ok" || (ajustes || {}).sinaudio;
     const c = await b.newContext({ viewport: { width: 320, height: 720 }, serviceWorkers: "block" });
     await c.route(u => !u.href.startsWith(U), r => r.abort());
+    // Sin voz tampoco suenan las grabaciones; si no, el resultado depende de qué palabra toque en el sorteo.
+    if (o.voz !== "ok") await c.route("**/audios-ingles/**", r => r.abort());
     await c.addInitScript(finge, o);
     await c.addInitScript(a => { localStorage.setItem("ra-cartas-nombre", JSON.stringify("Prueba")); if (!localStorage.getItem("ra-ajustes")) localStorage.setItem("ra-ajustes", JSON.stringify(a)); }, { anim: false, sonido: false, ...ajustes });
     // Cada ejercicio en su propia pestaña con sesión nueva (la elección «sin micrófono» vive en la sesión).

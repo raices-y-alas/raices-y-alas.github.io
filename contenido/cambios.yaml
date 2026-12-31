@@ -1,5 +1,13 @@
 # Registro de cambios (cambios.html). La publicación más reciente va arriba.
 # fecha: AAAA-MM-DD · pr: número del cambio en GitHub (sirve para revertirlo) · titulo · cambios: lo que nota quien usa el sitio.
+- fecha: 2026-12-30
+  pr: 91
+  titulo: Del cielo a la raíz, un aspecto nuevo
+  cambios:
+    - La portada, los encabezados y el pie tienen imágenes nuevas del semidesierto de Zacatecas, con láminas, fotos e imágenes 3D.
+    - Cada experimento del Laboratorio y cada cuento en inglés tienen su propia imagen.
+    - Hay cuatro especies nuevas en «Naturaleza de México».
+    - La página de créditos dice de dónde sale cada imagen.
 - fecha: 2026-12-29
   pr: 90
   titulo: Proyectar la página en el salón

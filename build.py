@@ -4,6 +4,7 @@
 Uso: python3 build.py
 Requiere: pip install markdown pyyaml pillow (y, para minificar, npm install en herramientas/minificar)
 """
+import math
 import random
 import html
 import json
@@ -116,8 +117,8 @@ def optimizar_imagenes():
         peso = f.stat().st_size
         im = _abre(f)
         if f.name.startswith("banner-"):
-            # La cabecera se ve como franja (proporción 3:1 o más ancha): se recorta al centro a 12:5, que la contiene.
-            alto = round(im.width * 5 / 12)
+            # La cabecera va junto al título en proporción 8:5: se recorta al centro.
+            alto = round(im.width * 5 / 8)
             if im.height > alto:
                 arriba = (im.height - alto) // 2
                 im = im.crop((0, arriba, im.width, arriba + alto))
@@ -195,11 +196,107 @@ def credito_foto(c):
     return f'Foto: <a href="{esc(c["fuente"])}" target="_blank" rel="noopener">{esc(c["autor"])}</a>, {lic}, vía Wikimedia Commons'
 
 
-def cabecera_foto(nombre):
-    c = foto(nombre)
-    if not c:
-        return ""
-    return f"""<figure class="foto-cabecera">{img_html("fotos/" + c['archivo'], "", 'alt="" width="1280" height="400" fetchpriority="high"', "(max-width: 1200px) 100vw, 1200px")}<figcaption>{credito_foto(c)}</figcaption></figure>"""
+VISUAL = CONTENIDO / "visual"
+
+# Cabecera de cada página, según su título: (tipo, imagen, texto alternativo).
+# lamina = dibujo de Codex sobre el papel del sitio; tres-d = hecha con Blender; codigo = hecha con datos; foto = foto libre; esp = dibujo suelto.
+CABECERAS = {
+    "Trabajos": ("foto", "banner-trabajos", ""),
+    "Material didáctico": ("foto", "banner-material", ""),
+    "Noticias": ("foto", "banner-noticias", ""),
+    "Convocatorias": ("foto", "banner-convocatorias", "Cúpula del observatorio de San Pedro Mártir, Baja California"),
+    "Orientación vocacional": ("foto", "banner-orientacion", "Cerro de la Bufa, Zacatecas, al atardecer"),
+    "Situaciones en inglés": ("foto", "banner-situaciones", "Callejón de la ciudad de Zacatecas con sombrillas de colores"),
+    "Juegos": ("tres-d", "lab-juegos", ""),
+    "Laboratorio": ("tres-d", "lab-cabecera", ""),
+    "Estudiar": ("lamina", "estudiar", ""),
+    "Glosario científico": ("lamina", "glosario", ""),
+    "Técnicas de estudio": ("lamina", "tecnicas", "Seis etapas de un mezquite, de semilla a arbolito; la raíz siempre va adelante"),
+    "Mis logros": ("lamina", "logros", "Ciclo de vida de la mariposa monarca, de huevo a adulta"),
+    "Cuentos en inglés": ("lamina", "cuento-lost-in-the-city", ""),
+    "Acerca de Raíces y Alas": ("codigo", "relieve", "Relieve del estado de Zacatecas: azul lo más bajo, naranja lo más alto"),
+    "Mi perfil": ("esp", "esp-maguey", ""), "Buscar": ("esp", "esp-murcielago", ""), "Autores": ("esp", "esp-mezquite", ""),
+    "Privacidad: qué se guarda y quién lo ve": ("esp", "esp-biznaga", ""), "Qué ha cambiado": ("esp", "esp-tuna", ""),
+    "Créditos de imágenes y audios": ("esp", "esp-monarca", ""), "Guía de gramática": ("esp", "esp-mezquite", ""),
+}
+
+
+def visual_html(nombre, base, attrs, sizes="(max-width: 860px) 100vw, 760px"):
+    """<img> de contenido/visual/ con su medida, para que la página no brinque al cargar."""
+    f = VISUAL / f"{nombre}.webp"
+    if not f.exists():
+        raise SystemExit(f"Falta la imagen contenido/visual/{nombre}.webp")
+    with Image.open(f) as im:
+        w, h = im.size
+    chica = VISUAL / f"{nombre}-640.webp"
+    srcset = f' srcset="{base}visual/{nombre}-640.webp 640w, {base}visual/{nombre}.webp {w}w" sizes="{sizes}"' if chica.exists() else ""
+    return f'<img src="{base}visual/{nombre}.webp"{srcset} width="{w}" height="{h}" {attrs}>'
+
+
+def con_cabecera(contenido, base):
+    """Pone el título de la página y su primera frase junto a la imagen que le toca en CABECERAS."""
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", contenido, re.S)
+    clave = html_texto(m.group(1)) if m else ""
+    if clave not in CABECERAS:
+        return contenido
+    tipo, nombre, alt = CABECERAS[clave]
+    pie = ""
+    if tipo == "foto":
+        c = foto(nombre)
+        if not c:
+            return contenido
+        img = img_html("fotos/" + c["archivo"], base, f'alt="{esc(alt)}" width="1280" height="800" fetchpriority="high"', "(max-width: 860px) 100vw, 700px")
+        pie = f"<figcaption>{credito_foto(c)}</figcaption>"
+    else:
+        img = visual_html(nombre, base, f'alt="{esc(alt)}" fetchpriority="high"')
+        if tipo == "codigo":
+            pie = "<figcaption>Relieve hecho con datos reales de altitud (Terrain Tiles; límite: INEGI, vía geoBoundaries)</figcaption>"
+    resto = contenido[m.end():]
+    frase = re.match(r"\s*<p>.*?</p>", resto, re.S)
+    if frase and "nota" not in frase.group(0)[:20]:
+        resto = resto[frase.end():]
+    else:
+        frase = None
+    cab = f"""<header class="cab cab-{tipo}"><div class="cab-txt">{m.group(0)}{frase.group(0) if frase else ""}</div><figure>{img}{pie}</figure></header>"""
+    antes = contenido[:m.start()]
+    articulo = re.search(r"<article[^>]*>(\s*<div[^>]*>)?\s*$", antes)
+    if articulo:
+        return antes[:articulo.start()] + cab + articulo.group(0) + resto
+    antes = re.sub(r'<section class="autor([^"]*)"([^>]*)>\s*$', r'<section class="autor\1 con-cab"\2>', antes)
+    return antes + cab + resto
+
+
+def html_texto(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h)).strip()
+
+
+def tapa_generada(semilla, tipo):
+    """Portada propia para un escrito sin imagen: curvas de nivel de un terreno que sale del nombre del trabajo.
+    El mismo trabajo da siempre el mismo dibujo y no hay dos iguales."""
+    g = random.Random(semilla)
+    ondas = [(g.uniform(.05, .2) * g.choice((-1, 1)), g.uniform(.06, .24), g.uniform(0, 6.28), g.uniform(.5, 1)) for _ in range(5)]
+    f = lambda x, y: sum(a * math.sin(u * x + v * y + d) for u, v, d, a in ondas)
+    nx, ny = 48, 30
+    z = [[f(x, y) for x in range(nx + 1)] for y in range(ny + 1)]
+    trazos = []
+    for k in range(-9, 10):
+        nivel, d = k * .32 + .013, []
+        for y in range(ny):
+            for x in range(nx):
+                e = [(x, y, z[y][x]), (x + 1, y, z[y][x + 1]), (x + 1, y + 1, z[y + 1][x + 1]), (x, y + 1, z[y + 1][x])]
+                c = []
+                for i in range(4):
+                    (xa, ya, a), (xb, yb, b) = e[i], e[(i + 1) % 4]
+                    if (a < nivel) != (b < nivel):
+                        s = (nivel - a) / (b - a)
+                        c.append(f"{(xa + (xb - xa) * s) * 10:.0f} {(ya + (yb - ya) * s) * 10:.0f}")
+                for i in range(0, len(c) - 1, 2):
+                    if c[i] != c[i + 1]:
+                        d.append(f"M{c[i]}L{c[i + 1]}")
+        if d:
+            trazos.append(f'<path stroke-width="{2.6 if k % 4 == 0 else 1.1}" d="{"".join(d)}"/>')
+    return (f'<svg class="ed-curvas" viewBox="0 0 {nx * 10} {ny * 10}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" '
+            f'fill="none" stroke="currentColor" stroke-linecap="round">{"".join(trazos)}</svg>')
 
 
 NATURALEZA = [
@@ -207,6 +304,10 @@ NATURALEZA = [
     ("nat-monarca", "Mariposa monarca", "Danaus plexippus", "Vuela unos 4 000 km desde Canadá para pasar el invierno en los bosques de oyamel de Michoacán y el Estado de México."),
     ("nat-murcielago", "Murciélago magueyero", "Leptonycteris yerbabuenae", "Come néctar y, de flor en flor, poliniza magueyes y cactus. Sin él habría menos agaves."),
     ("nat-maguey", "Maguey pulquero", "Agave salmiana", "Crece en el altiplano, Zacatecas incluido. De él salen el aguamiel y el pulque."),
+    ("nat-correcaminos", "Correcaminos", "Geococcyx californianus", "Prefiere correr que volar. Caza lagartijas, insectos y hasta víboras de cascabel."),
+    ("nat-liebre", "Liebre de cola negra", "Lepus californicus", "Sus orejas enormes la ayudan a soltar el calor del cuerpo."),
+    ("nat-nopal", "Nopal cardón", "Opuntia streptacantha", "Forma las nopaleras del altiplano. De él sale la tuna cardona."),
+    ("nat-biznaga", "Biznaga burra", "Echinocactus platyacanthus", "Crece muy despacio y vive muchos años. En México está protegida: no se saca del campo."),
 ]
 
 
@@ -316,7 +417,7 @@ def pie_html(base):
   <span class="ed-raya" aria-hidden="true"></span>
   <nav aria-label="Enlaces del pie">{enlaces}</nav>
   <span class="ed-raya" aria-hidden="true"></span>
-  <p class="ed-pie-texto">{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}. Cada trabajo pertenece a sus autores.</p>
+  <p class="ed-pie-texto">{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}. Cada trabajo pertenece a sus autores. Láminas hechas con ayuda de inteligencia artificial, imágenes hechas con código y fotos libres: <a href="{base}creditos.html">créditos</a>.</p>
 </footer>"""
 
 
@@ -333,7 +434,12 @@ def pagina(titulo, contenido, base, descripcion="", og_tipo="website", datos=Non
         extra += '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
     ed = SITIO.get("diseno") == "editorial"
     css_ed = (f'<link rel="preload" href="{base}fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>\n'
-              f'<link rel="stylesheet" href="{base}editorial.css?v={version("editorial.css")}">\n') if ed else ""
+              f'<link rel="stylesheet" href="{base}editorial.css?v={version("editorial.css")}">\n'
+              f'<link rel="stylesheet" href="{base}visual.css?v={version("visual.css")}">\n') if ed else ""
+    if ed:
+        contenido = con_cabecera(contenido, base)
+    if 'class="ed-lamina"' in contenido:
+        extra += (f'<link rel="preload" as="image" href="{base}visual/portada-cel.webp" media="(max-width: 859px)" fetchpriority="high">\n')
     pie = pie_html(base) if ed else f"""<footer class="pie">
   <p>{SITIO['nombre']}: {SITIO['lema']}. Proyecto de {SITIO['autor']}.</p>
   <p>Cada trabajo pertenece a sus autores.</p>
@@ -532,7 +638,7 @@ def destacados_html(trabajos, base):
                 if t.get("imagen"):
                     img = img_trabajo(t, base, 'alt="" loading="lazy" decoding="async"')
                 else:
-                    img = f'<span class="destacado-resumen">{esc(t["resumen"])}</span>'
+                    img = f'<span class="ed-sin-imagen destacado-tapa fondo-{t["tipo"]}">{tapa_generada(t["slug"], t["tipo"])}</span><span class="destacado-resumen">{esc(t["resumen"])}</span>'
                 tarjetas.append(f"""<a class="destacado borde-{t['tipo']}" href="{base}trabajos/{t['slug']}.html">
   <span class="insignia">★ {etiqueta}</span>
   {img}
@@ -690,7 +796,7 @@ def construir_material(material):
               if any(c.get("tipo") == k for c in material["clases"])]
     chips = '<button class="chip activo" data-chip="">Todo</button>' + "".join(
         f'<button class="chip" data-chip="{k}">{TIPOS_MATERIAL[k][0]}</button>' for k in usados)
-    contenido = f"""{cabecera_foto("banner-material")}<section class="autor">
+    contenido = f"""<section class="autor">
   <h1>Material didáctico</h1>
   <p>Libros, apuntes de clase, guías de estudio y formatos. Todo se puede descargar gratis para estudiar.</p>
   <nav class="mat-indice"><a href="#libros">Libros y artículos</a><a href="#clases">Material de clase</a><a href="#formatos">Formatos</a></nav>
@@ -773,7 +879,7 @@ def noticia_inicio(noticias):
 
 def construir_noticias(noticias):
     lista = "".join(noticia_html(n, grande=False) for n in noticias) or "<p>Todavía no hay noticias.</p>"
-    contenido = f"""{cabecera_foto("banner-noticias")}<section class="autor"><h1>Noticias</h1>
+    contenido = f"""<section class="autor"><h1>Noticias</h1>
   <p>Cada semana, una noticia del mundo académico y escolar que vale la pena conocer.</p></section>
 <h2 class="solo-lector">Todas las noticias</h2>
 <div class="lista-noticias">{lista}</div>"""
@@ -832,7 +938,7 @@ SCRIPT_CONVOCATORIAS = """<script>
 def construir_convocatorias(convs):
     con = sorted([c for c in convs if c.get("cierre")], key=lambda c: c["cierre"])
     sin = [c for c in convs if not c.get("cierre")]
-    contenido = f"""{cabecera_foto("banner-convocatorias")}<section class="autor">
+    contenido = f"""<section class="autor">
   <h1>Convocatorias</h1>
   <p>Concursos, ferias de ciencia, olimpiadas, becas y apoyos para estudiantes de todo México. Revisa la fecha de cierre y entra a la convocatoria oficial antes de registrarte.</p>
 </section>
@@ -1216,7 +1322,7 @@ if(s&&F[0].length&&F[1].length)s.textContent="Hoy: «"+h(F[0])+"» y «"+h(F[1])
 try{if((JSON.parse(localStorage.getItem("rap-jugados"))||[]).length)document.getElementById("juegos-recientes").hidden=false}catch(e){}
 if(location.hash.length>1){document.getElementById("menu-juegos").hidden=true;var j=document.getElementById("juego");j.hidden=false;j.innerHTML='<p class="juego-abriendo" role="status">Abriendo el juego…</p>';(""" + json.dumps(previos, separators=(",", ":")) + """[location.hash.slice(1).split("/")[0]]||[]).forEach(function(u){var x=document.createElement("link");x.rel="preload";x.as="script";x.href=u;document.head.appendChild(x)})}})();</script>"""
     contenido = f"""<link rel="stylesheet" href="juegos-extra.css?v={version('juegos-extra.css')}"><section id="menu-juegos">
-  {cabecera_foto("banner-juegos")}<section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tus récords se guardan en tu teléfono. Si tu maestro te dio una clave, entra para ganar cupones de puntos y llevar tu racha.</p>
+  <section class="autor"><h1>Juegos</h1><p>Juegos cortos para repasar desde el celular. No necesitas cuenta: tus récords se guardan en tu teléfono. Si tu maestro te dio una clave, entra para ganar cupones de puntos y llevar tu racha.</p>
   <p class="nota-reco">Esta semana: <strong id="reto-titulo"></strong></p></section>
   <div id="juegos-ajustes" class="juegos-ajustes"></div>
   <div id="juegos-cuenta" class="juegos-cuenta"></div>
@@ -1246,6 +1352,12 @@ if(location.hash.length>1){document.getElementById("menu-juegos").hidden=true;va
         encoding="utf-8")
 
 
+def fotos_sitio():
+    """Fotos de contenido/fotos/ con el nombre de dónde se usan, para la página de créditos."""
+    d = json.loads((FOTOS / "creditos.json").read_text(encoding="utf-8"))
+    return {f"{c.get('uso') or k}{' (' + k.split('-', 1)[1] + ')' if not k.startswith('banner') else ''}": c for k, c in d.items() if (FOTOS / c["archivo"]).exists()}
+
+
 def construir_creditos():
     """creditos.html: autor, licencia y fuente de cada audio y foto de Wikimedia usados en los juegos."""
     if not (AUDIOS or FOTOS_VOCAB):
@@ -1257,13 +1369,19 @@ def construir_creditos():
             f'<a href="{esc(c.get("fuente", ""))}">Ver en Wikimedia Commons</a></li>'
             for k, c in sorted(datos.items()))
         return f'<h2>{titulo} ({len(datos)})</h2><p>{nota}</p><ul class="creditos-lista">{filas}</ul>' if datos else ""
-    contenido = f"""<section class="autor"><h1>Créditos de audios y fotos</h1>
+    contenido = f"""<section class="autor"><h1>Créditos de imágenes y audios</h1>
 <p>Los juegos de inglés usan pronunciaciones grabadas por personas reales y fotos con licencia libre de <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> y <a href="https://lingualibre.org/">Lingua Libre</a>. Gracias a cada autor. Si una palabra no tiene grabación, el juego usa la voz del navegador.</p></section>
+<h2>Imágenes del sitio</h2>
+<p><strong>Láminas de cuaderno de campo</strong> (portada, Estudiar, Glosario, Técnicas, Logros, cuentos y dibujos sueltos): hechas con ayuda de inteligencia artificial (Codex, de OpenAI) a partir de descripciones propias. Son ilustraciones, no sirven para identificar especies.</p>
+<p><strong>Laboratorio y Juegos en 3D</strong>: modelados con código propio y calculados con <a href="https://www.blender.org/">Blender</a>.</p>
+<p><strong>Raíces del pie de página</strong>: crecen con el algoritmo de colonización del espacio. <strong>Portadas de los escritos</strong>: curvas de nivel que salen del nombre de cada trabajo.</p>
+<p><strong>Relieve de Zacatecas</strong>: datos de altitud de <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> (SRTM y otras fuentes públicas); límite estatal de INEGI, vía <a href="https://www.geoboundaries.org/">geoBoundaries</a>, licencia CC BY 3.0 IGO.</p>
+{lista("Fotos del sitio", fotos_sitio(), "Fotos recortadas y reducidas de tamaño.")}
 {lista("Pronunciaciones en inglés", AUDIOS, "Audios convertidos a MP3 por Wikimedia Commons. Se usan sin otros cambios.")}
 {lista("Fotos del vocabulario", FOTOS_VOCAB, "Fotos reducidas de tamaño para los juegos.")}
 <p class="creditos-juegos">Ilustraciones de los juegos: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licencia CC BY 4.0.</p>"""
     (SALIDA / "creditos.html").write_text(
-        pagina("Créditos de audios y fotos", contenido, "", "Autores y licencias de las pronunciaciones y fotos libres que usan los juegos de inglés de Raíces y Alas.", indexar=False),
+        pagina("Créditos de imágenes y audios", contenido, "", "Autores y licencias de las pronunciaciones y fotos libres que usan los juegos de inglés de Raíces y Alas.", indexar=False),
         encoding="utf-8")
 
 
@@ -1398,7 +1516,7 @@ def construir_orientacion(datos):
             for t in testimonios) + "</div>"
     else:
         tes = '<div class="ov-pronto"><span class="ov-emoji">🎓</span><div><strong>Muy pronto</strong><p>Aquí vas a leer a exalumnos que ya están en la universidad: qué estudian, qué les costó trabajo y qué consejo te darían. ¿Eres exalumno y quieres participar? Cuéntale a tu docente.</p></div></div>'
-    contenido = f"""{cabecera_foto("banner-orientacion")}<section class="autor">
+    contenido = f"""<section class="autor">
   <h1>Orientación vocacional</h1>
   <p>¿No sabes qué estudiar después de la prepa? Haz el test, conoce las carreras y revisa dónde puedes estudiarlas en Zacatecas y cuándo abren sus convocatorias.</p>
   <div class="chips ov-saltos"><a class="chip" href="#test">🧭 Test</a><a class="chip" href="#carreras">📚 Carreras</a><a class="chip" href="#universidades">🏫 Universidades</a><a class="chip" href="#pasos">🗓️ Pasos de admisión</a><a class="chip" href="#testimonios">🎓 Testimonios</a></div>
@@ -1438,8 +1556,10 @@ def construir_orientacion(datos):
 
 
 def orientacion_inicio():
-    return """<section class="ov-inicio">
-  <span class="ov-emoji">🧭</span>
+    c = foto("banner-orientacion")
+    img = img_html("fotos/" + c["archivo"], "", 'alt="" loading="lazy" decoding="async"', "(max-width: 700px) 100vw, 420px") if c else ""
+    return f"""<section class="ov-inicio">
+  <span class="ov-img">{img}</span>
   <div><p class="conv-tema">Orientación vocacional</p><h2>¿Qué vas a estudiar después de la prepa?</h2>
   <p>Haz un test de 30 frases, conoce 16 carreras y revisa dónde estudiarlas en Zacatecas.</p></div>
   <a class="boton" href="orientacion.html">Hacer el test</a>
@@ -1451,7 +1571,7 @@ def laboratorio_inicio():
     if not n:
         return ""
     return f"""<section class="ov-inicio lab-inicio">
-  <span class="ov-emoji">🧪</span>
+  <span class="ov-img">{visual_html("lab-cabecera", "", 'alt="" loading="lazy" decoding="async"', "(max-width: 700px) 100vw, 420px")}</span>
   <div><p class="conv-tema">Laboratorio virtual</p><h2>Experimenta sin peligro</h2>
   <p>{n} experimentos: mezcla sustancias, calienta gases hasta que revienten, mide el pH y mira de qué color arde cada metal.</p></div>
   <a class="boton" href="laboratorio.html">Entrar al laboratorio</a>
@@ -1463,7 +1583,7 @@ def glosario_inicio():
     if not n:
         return ""
     return f"""<section class="ov-inicio glo-inicio">
-  <span class="ov-emoji">📖</span>
+  <span class="ov-img ov-lamina">{visual_html("glosario", "", 'alt="" loading="lazy" decoding="async"', "(max-width: 700px) 100vw, 420px")}</span>
   <div><p class="conv-tema">Glosario científico</p><h2>¿No entendiste una palabra?</h2>
   <p>{n} términos de Química, Biología y Desarrollo Sustentable, explicados con ejemplos.</p>
   <form class="glo-mini" action="glosario.html" role="search"><input name="q" type="search" placeholder="Ej. pH, mitosis, huella hídrica" aria-label="Buscar en el glosario"><button class="boton" type="submit">Buscar</button></form></div>
@@ -2088,7 +2208,7 @@ def construir_cuentos(cuentos):
     for n in niveles:
         tarjetas = "".join(
             f'<a class="cu-tarjeta" href="#{c["slug"]}" data-slug="{c["slug"]}">'
-            f'<span class="cu-emoji" aria-hidden="true">{c["emoji"]}</span>'
+            f'{visual_html("cuento-" + c["slug"], "", 'class="cu-img" alt="" loading="lazy" decoding="async"') if (VISUAL / ("cuento-" + c["slug"] + ".webp")).exists() else '<span class="cu-emoji" aria-hidden="true">' + c["emoji"] + '</span>'}'
             f'<span class="cu-etq">{n} · {esc(c["curso"])}</span>'
             f'<strong lang="en">{esc(c["titulo"])}</strong><em>{esc(c["titulo_es"])}</em>'
             f'<small>{esc(c["resumen"])}</small>'
@@ -2221,7 +2341,7 @@ def construir_laboratorio(datos):
     if not exps:
         return
     tarjetas = "".join(
-        f'<a class="lab-tarjeta" href="#{esc(e["id"])}"><span class="lab-ico" aria-hidden="true">{e["emoji"]}</span>'
+        f'<a class="lab-tarjeta" href="#{esc(e["id"])}">{visual_html("lab-" + e["id"], "", 'class="lab-img" alt="" loading="lazy" decoding="async"') if (VISUAL / ("lab-" + e["id"] + ".webp")).exists() else '<span class="lab-ico" aria-hidden="true">' + e["emoji"] + '</span>'}'
         f'<strong>{esc(e["nombre"])}</strong><small>{esc(e["texto"])}</small><span class="lab-num">{i:02d}</span></a>'
         for i, e in enumerate(exps, 1))
     secciones = "".join(
@@ -2466,7 +2586,7 @@ def ed_tarjeta(t, i):
     if t.get("imagen"):
         img = img_trabajo(t, "", 'alt="" loading="lazy" decoding="async"', "(max-width: 700px) 100vw, 400px")
     else:
-        img = f'<span class="ed-sin-imagen fondo-{t["tipo"]}"><span>{esc(t["titulo"])}</span></span>'
+        img = f'<span class="ed-sin-imagen fondo-{t["tipo"]}">{tapa_generada(t["slug"], t["tipo"])}<span>{esc(t["titulo"])}</span></span>'
     return f"""<article class="ed-tarjeta">
   <a class="ed-tarjeta-img" href="{enlace}" tabindex="-1" aria-hidden="true">{img}</a>
   <div class="ed-tarjeta-pie">
@@ -2477,12 +2597,24 @@ def ed_tarjeta(t, i):
 </article>"""
 
 
+EXPLORA_IMG = {   # imagen de cada acceso de «Explora»: ("foto" | "visual", nombre)
+    "trabajos": ("foto", "banner-trabajos"), "estudiar": ("visual", "estudiar"), "tecnicas": ("visual", "tecnicas"),
+    "juegos": ("visual", "lab-juegos"), "laboratorio": ("visual", "lab-cabecera"), "material": ("foto", "banner-material"),
+    "glosario": ("visual", "glosario"), "orientacion": ("foto", "banner-orientacion"), "convocatorias": ("foto", "banner-convocatorias"),
+}
+
+
+def explora_img(clave):
+    de, nombre = EXPLORA_IMG[clave]
+    attrs, sizes = 'alt="" loading="lazy" decoding="async"', "(max-width: 700px) 33vw, 380px"
+    if de == "foto":
+        c = foto(nombre)
+        return img_html("fotos/" + c["archivo"], "", attrs, sizes) if c else ed_icono(clave)
+    return visual_html(nombre, "", attrs, sizes)
+
+
 def inicio_editorial(trabajos):
-    """Portada del diseño editorial: letra grande, secciones numeradas, crema, azul y naranja."""
-    heroe = foto("nat-monarca")
-    sobre = foto("nat-maguey")
-    img_heroe = img_html("fotos/" + heroe["archivo"], "", 'alt="Mariposa monarca" width="640" height="640" fetchpriority="high"', "(max-width: 860px) 80vw, 480px") if heroe else ""
-    img_sobre = img_html("fotos/" + sobre["archivo"], "", 'alt="Maguey pulquero en el altiplano" loading="lazy" decoding="async"', "(max-width: 860px) 100vw, 560px") if sobre else ""
+    """Portada: baja del cielo a la raíz. Lámina arriba, contenido en medio y raíces en el pie."""
     tarjetas = "".join(ed_tarjeta(t, i) for i, t in enumerate(trabajos[:3], 1))
     secciones = [
         ("Actualidad", noticia_inicio(cargar_noticias())),
@@ -2506,9 +2638,7 @@ def inicio_editorial(trabajos):
         elif html.strip():
             n += 1
             bloques += f'<div class="ed-bloque">{ed_etiqueta(n, titulo)}{html}</div>\n'
-    explora = "".join(f'<a href="{h}">{ed_icono(c)}<span>{t}<small>{s}</small></span></a>' for c, h, t, s in ED_EXPLORA)
-    credito_h = f'<figcaption>{credito_foto(heroe)}</figcaption>' if heroe else ""
-    credito_s = f'<figcaption>{credito_foto(sobre)}</figcaption>' if sobre else ""
+    explora = "".join(f'<a href="{h}"><span class="ex-img ex-{EXPLORA_IMG[c][0]} ex-{c}">{explora_img(c)}</span><span>{t}<small>{s}</small></span></a>' for c, h, t, s in ED_EXPLORA)
     return f"""<div class="ed-inicio">
 {sigue_inicio()}<section class="ed-heroe">
   <div class="ed-heroe-texto">
@@ -2517,18 +2647,10 @@ def inicio_editorial(trabajos):
     <p class="ed-sub">Escritos, carteles y proyectos de ciencia hechos por alumnos, con juegos, material y convocatorias para seguir aprendiendo.</p>
     <a class="ed-boton" href="trabajos.html">Ver trabajos <span aria-hidden="true">→</span></a>
   </div>
-  <figure class="ed-arte">
-    <span class="ed-circulo" aria-hidden="true"></span>
-    <span class="ed-foto">{img_heroe}</span>
-    <svg class="ed-orbita" viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="200" rx="196" ry="78" transform="rotate(-24 200 200)"/><circle class="ed-punto" cx="352" cy="118" r="11"/></svg>
-    {credito_h}
-  </figure>
-  <ul class="ed-lado" aria-label="Qué publicamos">
-    <li>Escritos</li><li>Carteles</li><li>Proyectos</li><li>Juegos</li>
-  </ul>
+  <figure class="ed-lamina"><picture><source media="(max-width: 859px)" srcset="visual/portada-cel.webp">{visual_html("portada", "", 'alt="Corte del semidesierto de Zacatecas: murciélagos y monarcas junto a un maguey en flor, y debajo del suelo sus raíces, las de un mezquite y un hormiguero" fetchpriority="high"', "(max-width: 1200px) 88vw, 1080px")}</picture></figure>
 </section>
 <section class="ed-sobre">
-  <figure class="ed-sobre-img">{img_sobre}{credito_s}</figure>
+  <figure class="ed-relieve">{visual_html("relieve", "", 'alt="Relieve del estado de Zacatecas: azul lo más bajo, naranja lo más alto" loading="lazy" decoding="async"', "(max-width: 860px) 90vw, 520px")}<figcaption>Zacatecas en relieve, hecho con datos reales de altitud</figcaption></figure>
   <div class="ed-sobre-texto">
     {ed_etiqueta(1, "El proyecto")}
     <h2>Hecho para que se lea</h2>
@@ -2548,7 +2670,7 @@ def inicio_editorial(trabajos):
     <p>Pídele a tu docente que lo publique en Raíces y Alas. Descarga el formato, llénalo con tu equipo y entrégalo junto con tu trabajo.</p>
     <a class="ed-boton" href="material/formato-de-entrega.pdf" download>Formato de entrega <span aria-hidden="true">→</span></a>
   </div>
-  <svg class="ed-ola" viewBox="0 0 320 160" preserveAspectRatio="none" aria-hidden="true"><path class="ed-ola-azul" d="M0 160C90 150 170 110 220 60 250 30 285 10 320 0v160z"/><circle class="ed-ola-sol" cx="300" cy="150" r="44"/></svg>
+  <div class="ed-plantas" aria-hidden="true">{visual_html("planta-maguey", "", 'class="pl-maguey" alt="" loading="lazy" decoding="async"')}{visual_html("planta-biznaga", "", 'class="pl-biznaga" alt="" loading="lazy" decoding="async"')}</div>
 </section>
 </div>"""
 
@@ -2625,7 +2747,7 @@ def construir_muro(trabajos):
         + opciones("generacion", valores("generacion"), "Generación")
     )
     posts = "\n".join(publicacion(t, base) for t in trabajos)
-    contenido = f"""{cabecera_foto("banner-trabajos")}<h1 class="titulo-muro">Trabajos</h1>
+    contenido = f"""<h1 class="titulo-muro">Trabajos</h1>
 <p><a href="{base}autores/index.html">✍️ Ver a los autores ›</a></p>
 <p class="nota-reco">Escritos, carteles y proyectos de alumnos. Lee, descarga y comparte.</p>
 <div class="inicio">
@@ -2879,6 +3001,8 @@ def main():
     mat = CONTENIDO / "material"
     if mat.exists():
         shutil.copytree(mat, SALIDA / "material")
+    if VISUAL.exists():
+        shutil.copytree(VISUAL, SALIDA / "visual")
     if FOTOS.exists():
         shutil.copytree(FOTOS, SALIDA / "fotos", ignore=shutil.ignore_patterns("*.json"))
     reco_img = CONTENIDO / "recomendados"

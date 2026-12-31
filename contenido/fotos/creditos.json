@@ -19,30 +19,21 @@
   },
   "banner-convocatorias": {
     "archivo": "banner-convocatorias.jpg",
-    "titulo": "File:Trail left by BlueWalker 3 over Observatorio Astronomico Nacional, San Pedro Martir, Mexico (ann23034a).jpg",
-    "autor": "I. Plauchu-Frayn",
-    "licencia": "CC BY 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
-    "fuente": "https://commons.wikimedia.org/wiki/File:Trail_left_by_BlueWalker_3_over_Observatorio_Astronomico_Nacional,_San_Pedro_Martir,_Mexico_(ann23034a).jpg",
+    "titulo": "File:1.5m Telescope-SanPedroMartir Observatory-BajaCalifornia-Mexico.jpg",
+    "autor": "Jsanchezd",
+    "licencia": "CC BY-SA 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "fuente": "https://commons.wikimedia.org/wiki/File:1.5m_Telescope-SanPedroMartir_Observatory-BajaCalifornia-Mexico.jpg",
     "uso": "Cabecera de Convocatorias"
   },
   "banner-orientacion": {
     "archivo": "banner-orientacion.jpg",
-    "titulo": "File:Biblioteca Central CU.jpg",
-    "autor": "Carlos Valenzuela",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "fuente": "https://commons.wikimedia.org/wiki/File:Biblioteca_Central_CU.jpg",
+    "titulo": "File:Cerro de la Bufa - panoramio (2).jpg",
+    "autor": "JavierDo",
+    "licencia": "CC BY-SA 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cerro_de_la_Bufa_-_panoramio_(2).jpg",
     "uso": "Cabecera de Orientación"
-  },
-  "banner-juegos": {
-    "archivo": "banner-juegos.jpg",
-    "titulo": "File:Still a favourite board game (explore) - Flickr - Maria Eklind.jpg",
-    "autor": "Maria Eklind",
-    "licencia": "CC BY-SA 2.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "fuente": "https://commons.wikimedia.org/wiki/File:Still_a_favourite_board_game_(explore)_-_Flickr_-_Maria_Eklind.jpg",
-    "uso": "Cabecera de Juegos"
   },
   "area-salud": {
     "archivo": "area-salud.jpg",
@@ -142,5 +133,50 @@
     "licencia_url": "https://creativecommons.org/licenses/by/3.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:%C3%9Altimo_Maguey_pulquero._-_panoramio.jpg",
     "uso": "Portada: Naturaleza de México"
+  },
+  "nat-correcaminos": {
+    "archivo": "nat-correcaminos.jpg",
+    "titulo": "File:2025-02-02 04 Greater roadrunner (Geococcyx californianus) - AZ USA.jpg",
+    "autor": "Gordon Leggett",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2025-02-02_04_Greater_roadrunner_(Geococcyx_californianus)_-_AZ_USA.jpg",
+    "uso": "Naturaleza de México (portada)"
+  },
+  "nat-liebre": {
+    "archivo": "nat-liebre.jpg",
+    "titulo": "File:Black tailed jackrabbit close up face.jpg",
+    "autor": "Scott Rheam, U.S. Fish and Wildlife Service",
+    "licencia": "Dominio público",
+    "licencia_url": "",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Black_tailed_jackrabbit_close_up_face.jpg",
+    "uso": "Naturaleza de México (portada)"
+  },
+  "nat-nopal": {
+    "archivo": "nat-nopal.jpg",
+    "titulo": "File:Opuntia streptacantha - Jardín Botánico Canario Viera y Clavijo - Gran Canaria - 02.jpg",
+    "autor": "H. Zell",
+    "licencia": "CC BY-SA 3.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Opuntia_streptacantha_-_Jard%C3%ADn_Bot%C3%A1nico_Canario_Viera_y_Clavijo_-_Gran_Canaria_-_02.jpg",
+    "uso": "Naturaleza de México (portada)"
+  },
+  "nat-biznaga": {
+    "archivo": "nat-biznaga.jpg",
+    "titulo": "File:Candy Barrel Cactus (Echinocactus platyacanthus), Hidalgo, MX imported from iNaturalist photo 774402492.jpg",
+    "autor": "Cody Hinchliff",
+    "licencia": "CC BY 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Candy_Barrel_Cactus_(Echinocactus_platyacanthus),_Hidalgo,_MX_imported_from_iNaturalist_photo_774402492.jpg",
+    "uso": "Naturaleza de México (portada)"
+  },
+  "banner-situaciones": {
+    "archivo": "banner-situaciones.jpg",
+    "titulo": "File:Callejón de San Agustín, Zacatecas, Zacatecas.JPG",
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY-SA 4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Callej%C3%B3n_de_San_Agust%C3%ADn,_Zacatecas,_Zacatecas.JPG",
+    "uso": "Cabecera de Situaciones en inglés"
   }
 }
